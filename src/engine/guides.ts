@@ -180,8 +180,18 @@ export interface StrategyRoute {
   equipment: { equipId: string; why: string[] }[];
   phases: Phases;
 }
+export interface CommunityRoute {
+  /** bonds chosen by community co-occurrence (D); lineup computed by the engine for those bonds */
+  bondIds: string[];
+  archetypes: { id: string; name: string }[];
+  support: number;
+  routes: Partial<Record<RouteKind, LineupSummary>>;
+}
+export interface CommunityInput { items: { id: string; name: string; bonds: { id: string | null }[]; strategies: { id: string | null }[]; sources: unknown[] }[] }
+
 export interface StrategyGuide {
   strategyId: string;
+  communityRoute?: CommunityRoute | null;
   families: string[];
   generic: boolean;
   /** 'core' = direct core-bond link; 'additional' = only an additional bond links; 'generic' = no link */
@@ -202,7 +212,29 @@ const FAMILY_TIPS: Record<string, string> = {
   active_count: '按激活盟约数量增益：倾向多盟约同时激活的阵容（见计算器“多盟约联动”目标）。',
 };
 
-export function strategyGuide(d: SeasonData, s: Strategy, pairs: PairAnalysis[], calcWidth = 20): StrategyGuide {
+/** Community route: bonds that co-occur with the strategy in ≥2 community archetypes (core first, up to 3 bonds). */
+export function communityRoute(d: SeasonData, strategyId: string, community: CommunityInput | null, calcWidth = 20): CommunityRoute | null {
+  if (!community) return null;
+  const hits = community.items.filter((it) => it.strategies.some((x) => x.id === strategyId));
+  if (hits.length < 2) return null;
+  // weight each archetype by its number of sources; keep bonds supported by ≥30% of the total weight
+  const cnt = new Map<string, number>();
+  let total = 0;
+  for (const it of hits) {
+    const w = Math.max(1, it.sources.length); total += w;
+    for (const b of new Set(it.bonds.map((x) => x.id).filter((x): x is string => !!x))) cnt.set(b, (cnt.get(b) ?? 0) + w);
+  }
+  const kind = (id: string) => d.bonds.find((b) => b.id === id)?.kind;
+  const ranked = [...cnt.entries()].filter(([, n]) => n >= total * 0.3).sort((a, b) => b[1] - a[1] || (kind(a[0]) === 'core' ? -1 : 1));
+  if (!ranked.length) return null;
+  const core = ranked.filter(([b]) => kind(b) === 'core').slice(0, 1).map(([b]) => b);
+  const add = ranked.filter(([b]) => kind(b) === 'additional').slice(0, 3).map(([b]) => b);
+  const bondIds = [...core, ...add];
+  const r = guideCalc(d, bondIds, strategyId, calcWidth);
+  return { bondIds, archetypes: hits.map((h) => ({ id: h.id, name: h.name })), support: hits.length, routes: routesFrom(r, d) };
+}
+
+export function strategyGuide(d: SeasonData, s: Strategy, pairs: PairAnalysis[], calcWidth = 20, community: CommunityInput | null = null): StrategyGuide {
   const prof = profileStrategy(s);
   const aff = bondAffinities(d, s);
   const kind = (id: string) => d.bonds.find((b) => b.id === id)!.kind;
@@ -247,7 +279,7 @@ export function strategyGuide(d: SeasonData, s: Strategy, pairs: PairAnalysis[],
   });
   const notRecommended = plan.length ? pairs.filter((p) => p.a === plan[0].coreId && p.grade === 'not_recommended').slice(0, 5)
     .map((p) => ({ bondId: p.b, why: p.cautions[0] ?? '无联动' })) : [];
-  return { strategyId: s.id, families: prof.families.map((f) => f.label), generic: linkLevel === 'generic', linkLevel, summary, tips, routes, notRecommended };
+  return { strategyId: s.id, families: prof.families.map((f) => f.label), generic: linkLevel === 'generic', linkLevel, summary, tips, routes, notRecommended, communityRoute: communityRoute(d, s.id, community, calcWidth) };
 }
 
 const GRADE_SHORT = (g: PairAnalysis['grade']) => ({ S: 'S 级组合', A: 'A 级组合', B: 'B 级组合', C: 'C 级组合', conditional: '特定条件成立', not_recommended: '无联动' })[g];

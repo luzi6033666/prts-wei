@@ -28,9 +28,15 @@ for (const [pi, p] of cand.entries()) {
     const out = path.join(OUT, `${p.id}_${n}.md`);
     if (fs.existsSync(out)) continue;
     try {
-      const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(30000) });
-      if (!r.ok) continue;
-      const buf = Buffer.from(await r.arrayBuffer());
+      let buf = null;
+      for (let k = 0; k < 4 && !buf; k++) {
+        try {
+          const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0', Referer: 'https://www.skland.com/' }, signal: AbortSignal.timeout(45000) });
+          if (r.ok) buf = Buffer.from(await r.arrayBuffer());
+        } catch { /* retry */ }
+        if (!buf) await new Promise((x) => setTimeout(x, 3000 * (k + 1)));
+      }
+      if (!buf) { console.log('fail', p.id, n, 'image download failed after retries'); continue; }
       const meta = await sharp(buf).metadata();
       const file = path.join(WORK, 'img.png');
       await sharp(buf).resize({ width: Math.min(meta.width || 1600, 1600), withoutEnlargement: true }).png().toFile(file);

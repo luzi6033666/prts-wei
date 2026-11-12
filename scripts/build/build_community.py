@@ -310,6 +310,15 @@ if os.path.exists(ver_p) and os.path.exists(idx_p):
             tiers.append({'strategy': resolve('strat', c['subject']), 'opinion': c['statement'], 'sources': [{'sourceId': e['sourceId']} for e in c['evidence']], 'quotes': [e['quote'] for e in c['evidence']]})
     notes.append(f"agy 依据本地语料抽取 {ver['stats']['claims']} 条结论，逐条核对原文引文后保留 {ver['stats']['verified']} 条")
 
+# strategy inferred from archetype name: initiator name (复奏/森蚺/杜遥夜/裁度…) or common nicknames
+NICK = {'大丑': '暴躁铁皮', '铁皮': '暴躁铁皮', '优等生': '优等生', '大变': '变形同构', '变形者': '变形同构'}
+for a in archetypes:
+    have = {x['id'] for x in a['strategies'] if x['id']}
+    for s_ in strats:
+        names_ = [s_.get('initiator') or '', s_['name']] + [k for k, v in NICK.items() if v == s_['name']]
+        if any(n and len(n) >= 2 and n.strip('“”') in a['name'] for n in names_) and s_['id'] not in have:
+            a['strategies'].append({'raw': s_['name'] + '（由流派名推断）', 'id': s_['id']}); have.add(s_['id'])
+
 items = []
 for i, a in enumerate(a for a in archetypes if a['sources']):
     items.append({'id': f'community.{i + 1:03d}', **{k: v for k, v in a.items() if k != 'job'}, 'jobs': [a['job']],

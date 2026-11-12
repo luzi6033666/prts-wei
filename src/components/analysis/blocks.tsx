@@ -132,6 +132,16 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
         const lv = Object.values(mode?.shopLevels ?? {}).map((x) => ({ level: x.shopLevel, upgradePrice: x.initialUpgradePrice }));
         return lv.length ? <Sub title="运营规划（升本时机与晋升奖励）" note="已知规则推演；晋升次数与升本时机可改；以规程等级10的升级价为例"><OperationPlanner levels={lv} rounds={14} defaultDuet={id === 'strat.band_bonus'} /></Sub> : null;
       })()}
+      {g.communityRoute && (
+        <div className="mt-5 border border-conf-d/40 bg-conf-d/5 p-3">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="cb D">D</span><b className="text-ink">社区路线</b>
+            {g.communityRoute.bondIds.map((b) => <BondLink key={b} season={season} id={b} />)}
+          </div>
+          <p className="mt-1 text-[11px] text-muted">盟约组合取自 {g.communityRoute.support} 个使用该策略的社区流派（{g.communityRoute.archetypes.map((a) => a.name).join('、')}）中按来源数加权、支持度 ≥30% 的盟约；阵容由引擎针对这些盟约计算。社区选择这组盟约的理由（如伤害、装备、三连经济）引擎无法验证。</p>
+          {g.communityRoute.routes.theory && <div className="mt-2"><Routes season={season} routes={g.communityRoute.routes} /></div>}
+        </div>
+      )}
       <CommunityPairing season={season} strategyId={id} />
       <StrategyOpinions season={season} id={id} />
       <CommunityBlock season={season} items={communityFor(season, (it) => it.strategies.some((x) => x.id === id))} title="使用该策略的社区流派" />
