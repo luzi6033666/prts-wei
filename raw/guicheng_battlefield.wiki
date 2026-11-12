@@ -1,0 +1,326 @@
+==共通==
+* 部署上限：8
+* 初始COST：0
+* COST上限：99
+* 远程单位可部署于近战位
+===通用地图装置===
+{{关卡装置
+|装置名称=阻隔工事
+|装置等级=1
+|装置技能=阻隔工事
+}}
+{{关卡装置
+|装置名称=射击台
+|装置等级=1
+|装置技能=射击台
+}}
+
+==#01==
+* 该地图是【入门协议】、【极速模拟】、【{{color|#f6a329|'''标准模拟'''}}】及【规程等级1】~【规程等级4】的固定地图。
+* 该地图也可出现于【{{color|#e85a1a|'''险境模拟'''}}】及【规程等级5】~【规程等级8】中。
+* 地图装置：[[阻隔工事]]
+<tabber>
+场地1=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场01 场地1 地图.png|600px]]
+|}
+|-|
+场地2=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场01 场地2 地图.png|600px]]
+|}
+|-|
+场地3=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场01 场地3 地图.png|600px]]
+|}
+</tabber>
+===入门协议关卡内剧情===
+{{#invoke:IngameStory|list
+|data=S;;4;;头像 阿米娅;;博士，欢迎来到卫戍协议模拟训练场！
+S;;在这里，博士可以和队友进行模拟训练，我们这就去联合模拟的场地看看吧！
+S;;卫戍协议有多种不同的模拟难度，高难度模拟中敌人攻击的强度更高，作战环境更加恶劣，但奖励也会更加丰厚。
+S;;现在，我们开始实际模拟看看吧！
+S;;9;;头像 阿米娅;;博士，在卫戍协议中，每一次模拟的战场环境都会发生{{color|#0098DC|随机改变}}，我们先来确认一下模拟的一些基础信息吧！
+S;;模拟的最终目标是击败敌方领袖，在这里会显示本次模拟中敌方领袖的信息，以及其带领队伍的构成，博士一定要小心应对。
+S;;盟约在模拟中非常重要，可以为战斗提供多种{{color|#0098DC|加成效果}}，博士可以通过部署特定的干员来激活与其对应的盟约。
+S;;每次模拟中，都将只有随机{{color|#0098DC|部分盟约可用}}，模拟进行前将先根据核心盟约的随机情况进行盟约选择。
+S;;盟约图标点亮意味着在本次模拟中，所有该核心盟约下的干员都将进入调度中心，该盟约可以{{color|#0098DC|正常激活}}。
+S;;而盟约图标置灰代表所有归属于该核心盟约的干员均不会进入调度中心，因此该盟约在本次模拟中{{color|#0098DC|无法激活}}。
+S;;这里可以看到本次模拟中附加盟约的随机结果，不同于核心盟约，只有当一位干员所归属的所有附加盟约全部置灰时，该干员才不会出现在本次模拟的调度中心之中。
+S;;在这里，博士可以查看{{color|#0098DC|不会出现}}在本次模拟中的干员。
+S;;这就是卫戍协议模拟训练的所有注意事项了。看起来已经有队友在等着我们了，博士，我们也点击这里准备模拟吧！
+S;;4;;头像 阿米娅;;模拟正式开始之前，会以随机顺序进行策略轮选，顺序会显示在左侧，似乎已经有人选好了呢！
+S;;博士可以在另一侧看到所有可选的策略标识，我们也选择一个策略试一试吧！
+S;;选择策略之后，博士可以在这里确认策略提供的初始生命值以及特殊效果，后者在整场模拟中会一直生效。
+S;;这个策略应该很不错，博士，我们就选它吧！
+S;;6;;头像 阿米娅;;通过在调度中心中编辑自选编队，博士就可以在模拟中带入选定的干员。
+S;;这一次模拟的自选编队我已经帮博士设定好了，在入门协议结束之后博士可以在调度中心中自行编辑编队哦~
+S;;不过博士要注意，自选编队同样遵循盟约相关规则，即如果所属的核心盟约被禁用，则无法选择相关干员进入自选编队。
+S;;这一次我们就选择这位干员编入自选编队。
+S;;博士可以在每一个阶级中编入最多{{color|#0098DC|两位}}干员，不同的选择也就对应了不同的模拟战术。这里我们就先这样选择，之后就期待博士自己的决策啦！
+S;;好的，这样就选好了，我们这就开始模拟吧！
+S;;6;;头像 阿米娅;;博士，我们已经接入模拟指挥系统了。接下来，我们需要抵御敌人多个回合的进攻，最后战胜敌方领袖。让我来为你介绍一下模拟训练中的各种操作吧！
+S;;每次进入新的回合，博士都会获得一定量的{{color|#0098DC|资金}}用于调度干员或购买装备，一定要合理利用哦！
+S;;在这里，干员将以模拟数据的形式参与战斗，先试着用资金调度一位干员吧。
+S;;博士你看，模拟中干员具有可在不同时机触发的{{color|#0098DC|特质}}，有效利用这些特质是达成完美作战的关键。
+S;;就选择调度这位干员吧~
+S;;这里是{{color|#0098DC|整备区}}，是干员的待命场地。
+S;;X;;头像 阿米娅;;博士应该很熟悉部署干员的方式吧？没错！只要{{color|#0098DC|拖拽干员}}就可以把他们从整备区部署到战场区。
+S;;7;;头像 阿米娅;;另外，博士也可以直接拖拽已经部署完毕的干员来改变他们的作战位置。
+S;;看，博士！场上部署干员后，干员的{{color|#0098DC|盟约}}就会显现，不过我们现在还没有{{color|#0098DC|激活盟约}}，只有场上归属于相同盟约的干员{{color|#0098DC|人数达标}}之后，盟约才能激活。
+S;;我们触发了刚刚调度的干员的特质效果，现在我们已经拥有一定层数的基础盟约。不断积累盟约层数就可以激活或强化它的效果，而盟约层数的累计在整局模拟中都有效。
+S;;博士，我们还有剩余的资金，这些资金{{color|#0098DC|不能留到下一回合}}。让我们来看看还有什么事情可以做吧！
+S;;这里恰好有一个售价1资金的装备，装备可以为博士提供各种作战效果，一些特殊装备还能提供额外的盟约。
+S;;我们购买这个装备吧！
+S;;这里是{{color|#0098DC|装备专用的整备区}}，我们获得的所有装备都会首先放置在这里。
+S;;X;;头像 阿米娅;;博士需要注意，装备一旦获得之后就{{color|#0098DC|无法售出}}，不需要的装备只能进行销毁。接下来博士可以把我们刚刚获得的装备拖拽并配置到干员身上，就可以完成装备配置了。
+S;;X;;头像 阿米娅;;现在，我们已经没有剩余的可用资金了，开始作战吧！
+S;;10;;头像 阿米娅;;调度中心里似乎没有我们需要的干员呢，不过别担心博士，我们可以花费资金来{{color|#0098DC|刷新}}调度中心。刷新之后调度中心中的干员和装备会被替换，我们这就来试试。
+S;;博士应该注意到了，因为采用模拟数据，调度中心里出现了多个同名的干员。获取了三位同名干员之后，该干员就会自动{{color|#0098DC|晋级}}，博士可以试着选择一位已有干员的同名干员——
+S;;接着确认购买。
+S;;然后再选择一次同名干员——
+S;;执行同样的操作。
+S;;这样，我们就获得了自动{{color|#0098DC|晋级}}之后的精锐干员。精锐干员拥有更强的战斗属性，能在模拟中发挥更大的作用。
+S;;每次晋级干员，博士都可以{{color|#0098DC|免费获取}}一位比当前调度中心等级{{color|#0098DC|高出一级}}的干员。这一次，我们选择这个吧！
+S;;此特质可以在战斗中{{color|#0098DC|不断叠加}}盟约效果。盟约可以在整场模拟中多次叠加，层数越多，它的效果就越强。
+S;;当然博士也要注意，除了一部分{{color|#0098DC|获得时}}即可生效的特质效果，其余叠加盟约特质效果都需要盟约被{{color|#0098DC|激活}}之后才能生效哦！
+S;;但一定要注意，奖励干员在刷新调度中心后无法保留，博士不要错过获取奖励的机会哦~
+S;;X;;头像 阿米娅;;之前提到过，想要{{color|#0098DC|激活盟约}}的话，需要部署一定数量的对应干员。事不宜迟，我们快部署干员上场吧！
+S;;X;;头像 阿米娅;;只要部署人数满足条件，盟约就能{{color|#0098DC|激活}}，给我们带来战斗中的各种{{color|#0098DC|效果加成}}。
+S;;X;;头像 阿米娅;;干员晋升之后，已经配置的装备会被卸下，另外获取同名装备使装备晋级之后也会取消配置，我们需要重新进行装备配置。
+S;;3;;头像 阿米娅;;另外，除了晋级干员，我们也可以使用资金{{color|#0098DC|升级}}调度中心，从而获取{{color|#0098DC|更高}}等级的干员。
+S;;调度中心升级后，会解锁更多栏位。如果博士手头没有足够的资金也不必担忧，升级调度中心所需的资金每一回合都会减少。
+S;;这一回合的休整就到此为止，博士，再次开始战斗吧！
+S;;2;;头像 阿米娅;;博士你看，干员已经准备部署了。模拟训练中干员部署有一定的先后关系，会依照从左至右、从上到下的顺序依次进行部署。当然，和常规作战相同，敌人会优先攻击最后部署的干员。
+S;;不过和常规作战不同的是，在模拟训练中，干员们会{{color|#0098DC|自主开启技能}}。当敌人进入干员的{{color|#0098DC|技能范围内}}时，如果该干员的技能已经准备完毕，技能就会自动开启。
+S;;3;;头像 阿米娅;;有入侵的敌人突破了防线？别担心，在模拟中博士并不是孤军奋战！
+S;;模拟中只要有队友达成完美作战，就可以前来进行{{color|#0098DC|联防}}，联防成功的话，将不会扣除我方的生命值。
+S;;在{{color|#0098DC|作战时间结束}}后，如果战场中存在{{color|#0098DC|仍未被击杀}}的敌人，就无法达成完美作战。
+S;;11;;头像 阿米娅;;在特定回合的休整期会出现机变阶段，这时会有许多额外内容供参与者轮流挑选。比如本次出现的选项是道具补给，博士可以在这里选择并免费获取一件装备。
+S;;每项额外内容只能选择一次，不能重复选择，所有参与者都选择完毕后，机变阶段就会结束。
+S;;博士，这次我们就先选这个吧！
+S;;博士可以通过点击这里来查看本回合战斗期将会遇到的敌人。
+S;;在这里将会分类列出本回合中将会出现的所有敌人。
+S;;即将袭来的敌人会聚集在模拟场上的两个侵入点，博士可以根据敌人的出现位置来调整战术。
+S;;现在我们一起返回模拟场，去试一下其他的策略操作吧！
+S;;开始作战之前，我们可以从此处查看和使用已选择的策略。
+S;;点击此处就可以随时查看策略的详细效果。
+S;;不同的策略在模拟中拥有不同的效果，其中部分策略需要满足特定条件后才能使用。不过我们现在已经满足了策略的使用条件，这就使用它试试吧！
+S;;使用这个策略，我们就可以获得一名随机的【炎】干员。在此之后，就让我们通过调度更多相同盟约的干员的方式来叠加更多层数吧！
+S;;6;;头像 阿米娅;;在最后一个回合，也就是最终攻势阶段，我们将会{{color|#0098DC|直面敌方领袖}}。此时整个队伍的生命值会{{color|#0098DC|合并}}，我们将协力应对这个最强大的敌人！
+S;;在这个阶段，参与者将被{{color|#0098DC|两两分组}}，每一组都会进入一个合并场地进行协同战斗。
+S;;小心！作战期开始后敌方领袖就会发起进攻。博士，请快做好准备，和队友一起应对这场决战吧！
+S;;如果希望把握模拟中的合作情况，博士可以在战斗期开始前，通过点击头像来查看其作战情况。
+S;;在这里我们可以看到队友的作战概况，再次点击队友的头像就可以直接前往队友所在的模拟训练场进行查看。
+S;;确认队友的作战情况也有助于博士制定战术，这一次我们就先返回自己的模拟训练场吧~
+}}
+
+==#02==
+* 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
+<tabber>
+场地1=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场02 场地1 地图.png|600px]]
+|}
+|-|
+场地2=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场02 场地2 地图.png|600px]]
+|}
+|-|
+场地3=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场02 场地3 地图.png|600px]]
+|}
+</tabber>
+
+==#03==
+* 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
+* 地图装置：[[阻隔工事]]、[[射击台]]
+<tabber>
+场地1=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场03 场地1 地图.png|600px]]
+|}
+|-|
+场地2=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场03 场地2 地图.png|600px]]
+|}
+|-|
+场地3=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场03 场地3 地图.png|600px]]
+|}
+</tabber>
+
+==#04==
+* 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
+* 地图装置：[[阻隔工事]]
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+!特殊地形效果
+|colspan=5|'''活性源石'''<br>部署的友军和经过的敌军获得攻击力和攻击速度提升的效果，但会持续失去生命
+|}
+<tabber>
+场地1=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场04 场地1 地图.png|600px]]
+|}
+|-|
+场地2=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场04 场地2 地图.png|600px]]
+|}
+|-|
+场地3=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场04 场地3 地图.png|600px]]
+|}
+</tabber>
+
+==#05==
+* 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
+<tabber>
+场地1=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场05 场地1 地图.png|600px]]
+|}
+|-|
+场地2=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场05 场地2 地图.png|600px]]
+|}
+|-|
+场地3=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场05 场地3 地图.png|600px]]
+|}
+</tabber>
+===地图装置===
+{{关卡装置
+|装置名称=源石流发生装置
+|装置等级=1
+|装置技能=气流
+|技能等级=2
+|备注={{color|#FF6237|同向}}移动的敌人移速{{color|#FF6237|提升50%}}
+}}
+
+==#06==
+* 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
+* 地图装置：[[阻隔工事]]
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+!特殊地形效果
+|colspan=5|'''沼泽地段'''<br>置于其中的干员攻击速度逐渐降低，经过的敌人攻击速度和移动速度逐渐降低
+|}
+<tabber>
+场地1=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场06 场地1 地图.png|600px]]
+|}
+|-|
+场地2=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场06 场地2 地图.png|600px]]
+|}
+|-|
+场地3=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场06 场地3 地图.png|600px]]
+|}
+</tabber>
+===环境调控装置===
+{{关卡装置
+|装置名称=沼泽控制
+}}
+
+==#09==
+* 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
+* 地图装置：[[阻隔工事]]
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+!特殊地形效果
+|colspan=5|'''[[隐匿模块]]'''<br>位于其上的单位和敌人获得隐匿
+|}
+<tabber>
+场地1=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场09 场地1 地图.png|600px]]
+|}
+|-|
+场地2=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场09 场地2 地图.png|600px]]
+|}
+|-|
+场地3=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场09 场地3 地图.png|600px]]
+|}
+</tabber>
+
+==#10==
+* 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
+<tabber>
+场地1=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场10 场地1 地图.png|600px]]
+|}
+|-|
+场地2=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场10 场地2 地图.png|600px]]
+|}
+|-|
+场地3=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场10 场地3 地图.png|600px]]
+|}
+</tabber>
+===地图装置===
+{{关卡装置
+|装置名称=盐坨子炮
+|装置等级=1
+|装置技能=吃盐坨子吧！
+}}
+
+==#11==
+* 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
+<tabber>
+场地1=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场11 场地1 地图.png|600px]]
+|}
+|-|
+场地2=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场11 场地2 地图.png|600px]]
+|}
+|-|
+场地3=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场11 场地3 地图.png|600px]]
+|}
+</tabber>
+
+==#12==
+* 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+!特殊地形效果
+|colspan=5|'''[[优化模块]]'''<br>位于其上的干员攻击速度提升；经过的敌人移动速度提升
+|}
+<tabber>
+场地1=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场12 场地1 地图.png|600px]]
+|}
+|-|
+场地2=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场12 场地2 地图.png|600px]]
+|}
+|-|
+场地3=
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+|style="padding:0"|[[文件:卫戍协议规程 战场12 场地3 地图.png|600px]]
+|}
+</tabber>

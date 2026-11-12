@@ -1,0 +1,54 @@
+/**
+ * Server-side data access (build time). Pages and scripts read the JSON database through this module only.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import type { SeasonData, Season, Bond, Operator, Strategy, Equipment, GameEvent, Mode, SourceEntry } from './schema';
+
+const DATA_DIR = path.join(process.cwd(), 'data');
+
+function read<T>(...p: string[]): T {
+  return JSON.parse(fs.readFileSync(path.join(DATA_DIR, ...p), 'utf8')) as T;
+}
+
+export interface SeasonIndexEntry { id: string; name: string; sequence: string | null; phase: string; isCurrent: boolean; dataVersion: string; counts: Record<string, number> }
+export interface DataIndex { current: string; generatedAt: string; seasons: SeasonIndexEntry[] }
+
+let indexCache: DataIndex | null = null;
+export function getIndex(): DataIndex {
+  return (indexCache ??= read<DataIndex>('index.json'));
+}
+
+const cache = new Map<string, SeasonData>();
+export function loadSeason(seasonId: string): SeasonData {
+  const hit = cache.get(seasonId);
+  if (hit) return hit;
+  if (!getIndex().seasons.some((s) => s.id === seasonId)) throw new Error(`unknown season ${seasonId}`);
+  const ev = read<{ events: GameEvent[] }>('seasons', seasonId, 'events.json');
+  const d: SeasonData = {
+    season: read<Season>('seasons', seasonId, 'season.json'),
+    bonds: read<Bond[]>('seasons', seasonId, 'bonds.json'),
+    operators: read<Operator[]>('seasons', seasonId, 'operators.json'),
+    strategies: read<Strategy[]>('seasons', seasonId, 'strategies.json'),
+    equipment: read<Equipment[]>('seasons', seasonId, 'equipment.json'),
+    events: ev.events,
+    modes: read<Mode[]>('seasons', seasonId, 'modes.json'),
+  };
+  cache.set(seasonId, d);
+  return d;
+}
+
+export function loadCurrent(): SeasonData {
+  return loadSeason(getIndex().current);
+}
+
+let srcCache: SourceEntry[] | null = null;
+export function getSources(): SourceEntry[] {
+  return (srcCache ??= read<SourceEntry[]>('sources.json'));
+}
+
+/** Curated research layer (mechanics notes, verified analysis). Optional per season. */
+export function loadCurated<T>(seasonId: string, file: string, fallback: T): T {
+  const p = path.join(DATA_DIR, 'curated', seasonId, file);
+  return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')) as T) : fallback;
+}

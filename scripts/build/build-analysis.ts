@@ -1,0 +1,32 @@
+/**
+ * npm run build:analysis — precompute guide-layer outputs for the current season into data/derived/<season>/.
+ * Derived data is engine output (grade D: 引擎推导，未经实测) and is regenerated from the database each build.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { loadSeasonForTest } from '../../tests/helpers';
+import { analyzeAllPairs, bondGuide, strategyGuide, operatorAdvice, equipmentAdvice, stackingOverview } from '../../src/engine/guides';
+import { DEFAULT_ASSUMPTIONS } from '../../src/engine/assumptions';
+import { LIMITATIONS } from '../../src/engine/lineup';
+
+const index = JSON.parse(fs.readFileSync('data/index.json', 'utf8'));
+const sid: string = process.argv[2] ?? index.current;
+const d = loadSeasonForTest(sid);
+const out = path.join('data', 'derived', sid);
+fs.mkdirSync(out, { recursive: true });
+const w = (f: string, v: unknown) => fs.writeFileSync(path.join(out, f), JSON.stringify(v));
+const t0 = Date.now();
+const pairs = analyzeAllPairs(d);
+w('pairs.json', pairs.map((p) => ({ ...p, crossStackers: p.crossStackers.map((c) => ({ opId: c.opId, direction: c.direction, typical: +c.typical.toFixed(2) })), score: +p.score.toFixed(2) })));
+console.log('pairs', pairs.length, Date.now() - t0, 'ms');
+const bonds = Object.fromEntries(d.bonds.map((b) => [b.id, bondGuide(d, b.id, pairs)]));
+w('bond-guides.json', bonds);
+console.log('bond guides', Date.now() - t0, 'ms');
+const strategies = Object.fromEntries(d.strategies.map((s) => [s.id, strategyGuide(d, s, pairs)]));
+w('strategy-guides.json', strategies);
+console.log('strategy guides', Date.now() - t0, 'ms');
+w('operator-advice.json', Object.fromEntries(d.operators.map((o) => [o.id, operatorAdvice(d, o, pairs)])));
+w('equipment-advice.json', Object.fromEntries(d.equipment.map((e) => [e.id, equipmentAdvice(d, e)])));
+w('stacking.json', stackingOverview(d));
+w('meta.json', { seasonId: sid, dataVersion: d.season.dataVersion, generatedAt: new Date().toISOString(), assumptions: DEFAULT_ASSUMPTIONS, limitations: LIMITATIONS, grade: 'D', note: '本目录全部为攻略引擎根据 B 级数据推导的结果，非游戏内实测；评分不是游戏内属性。' });
+console.log('done', Date.now() - t0, 'ms →', out);

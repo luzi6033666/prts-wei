@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b0e10;
+  --color-panel: #12161a;
+  --color-panel2: #181d22;
+  --color-line: #262d34;
+  --color-line2: #39424b;
+  --color-ink: #d6dce1;
+  --color-muted: #8a949d;
+  --color-dim: #5d666e;
+  --color-accent: #2ad4c0;
+  --color-accent2: #e6c34a;
+  --color-warn: #ff6a3d;
+  --color-conf-a: #4cd38a;
+  --color-conf-b: #4aa6ff;
+  --color-conf-c: #e6c34a;
+  --color-conf-d: #ff6a3d;
+  --font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+html { background: var(--color-bg); color: var(--color-ink); color-scheme: dark; }
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 32px 32px;
+  min-height: 100vh;
+}
+a { color: inherit; }
+::selection { background: color-mix(in srgb, var(--color-accent) 35%, transparent); }
+
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+
+/* chamfered panel: outer layer draws the 1px frame, inner layer the fill */
+.cut { clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+.cut-sm { clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+.frame { background: var(--color-line); padding: 1px; min-width: 0; }
+main section, main aside, .grid > * { min-width: 0; }
+.frame:hover.frame-hover { background: var(--color-line2); }
+
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+.tbl th { text-align: left; font-weight: 500; color: var(--color-muted); background: var(--color-panel2); border-bottom: 1px solid var(--color-line2); padding: 6px 10px; white-space: nowrap; font-size: 0.75rem; letter-spacing: 0.04em; }
+.tbl td { border-bottom: 1px solid var(--color-line); padding: 6px 10px; vertical-align: top; }
+.tbl .missing { white-space: nowrap; }
+.tbl tr:hover td { background: rgba(42, 212, 192, 0.035); }
+
+.prose-game { white-space: pre-line; line-height: 1.75; }
+.hl-bond { color: var(--color-accent); }
+.hl-cond { color: var(--color-accent2); }
+
+.scan { position: relative; }
+.scan::after { content: ""; position: absolute; left: 0; top: 0; width: 28px; height: 2px; background: var(--color-accent); }

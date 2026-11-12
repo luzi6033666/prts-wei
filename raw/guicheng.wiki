@@ -1,0 +1,994 @@
+<center>{{卫戍协议导航}}</center>
+{{活动信息
+|类型=卫戍协议
+|名称=卫戍协议·规程
+|名称缩短=卫戍协议·规程
+|副标题=STRONGHOLD PROTOCOL: REGULATION
+|活动开始时间=2026-11-08 16:00
+|活动结束时间=2027-11-07 03:59
+|兑换结束时间=2027-11-07 03:59
+|标题图文件名=活动预告 感谢庆典2026 33.JPG
+|官网链接=0787
+|公告=感谢庆典2026/活动公告#2026「感谢庆典」限时活动 Part.2
+|参加条件关卡=[[1-10|主线关卡1-10]]
+}}
+{{活动时间轴
+|id=spseason
+|basecss=background:#0b0e0f;color:#fff;
+|css=.title::color:#41dbb2;
+.title.open::color:#e94b31;
+.title.offline::color:#818082;
+.track::background:#155544;
+|pre=卫戍协议·规程 即将开放;;开放时将进入【序列Ⅰ】，请注意掌握活动时间。
+|t0=2026-11-08 16:00;;卫戍协议·规程【序列Ⅰ】开放中///open;;【序列Ⅰ】开放;;【序列Ⅰ】开放///normal;;可进行联合模拟、达成关键目标、获取蚀刻章及兑换序列限时报酬。<br>请注意掌握活动时间。
+|t1=unknown///minor;;卫戍协议·规程【序列Ⅰ】内容已更新///open;;【序列Ⅰ】内容更新;;内容更新///normal;;可进行联合模拟、达成关键目标、获取蚀刻章及兑换序列限时报酬。<br>请注意掌握活动时间。
+|t2=unknown;;卫戍协议·规程【序列Ⅰ】已进入修订期;;【序列Ⅰ】转入修订期;;转入修订期;;联合模拟和关键目标已关闭、蚀刻章无法获取、部分策略已禁用。<br>您仍可通过完成个人模拟兑换序列限时报酬，请注意掌握活动时间。
+|t3=unknown///important;;卫戍协议·规程【序列Ⅰ】已进入终止期;offline;;【序列Ⅰ】终止;;序列终止;;模拟已禁用。您仍可兑换序列限时报酬，请注意及时兑换。<br>本赛季的【序列Ⅱ】将于不久后开放。
+<!--
+
+|t4=2026-12-26 16:00;;卫戍协议·规程【序列Ⅱ】开放中///open;;【序列Ⅱ】开放;;【序列Ⅱ】开放///normal;;可进行联合模拟、达成关键目标、获取蚀刻章及兑换序列限时报酬。<br>请注意掌握活动时间。
+|t5=2027-01-02 16:00///minor;;卫戍协议·规程【序列Ⅱ】内容已更新;;【序列Ⅱ】内容更新;;内容更新///normal;;可进行联合模拟、达成关键目标、获取蚀刻章及兑换序列限时报酬。<br>请注意掌握活动时间。
+|t6=2027-01-09 16:00;;卫戍协议·规程【序列Ⅱ】已进入修订期;;【序列Ⅱ】转入修订期;;转入修订期;;联合模拟和关键目标已关闭、蚀刻章无法获取、部分策略已禁用。<br>您仍可通过完成个人模拟兑换序列限时报酬，请注意掌握活动时间。
+|t7=unknown///minor;;卫戍协议·规程【序列Ⅱ】已进入终止期;offline;;赛季结束;;;;模拟已禁用。您仍可兑换序列限时报酬，请注意及时兑换。<br>本赛季已结束，敬请期待下个赛季。
+-->
+}}
+{{Cbox2|lv=1|mdi=true|icon=information-variant-circle|title=PC端性能优化相关|text=若您在PC端游玩卫戍协议时遭遇战斗内严重卡顿，可在设置内将画质调为低画质以暂时性的解决问题。}}
+
+==战场模拟数据库==
+{{登场敌人
+|标题=卫戍协议·规程
+|活动名称=卫戍协议·规程
+|环境信息=新的威胁正与日俱增，新的假想敌数据已录入协议。<br>来自谢拉格和莱塔尼亚的干员分享了各自地域的独特技艺，而新的策略也带来了新的支援选择。
+|标题样式=color: #fff;text-shadow: 0 0 5px #717171, 0 0 5px #000;background: linear-gradient(90deg, #0000 35%, #922d21 35% 65%, #0000 65%), linear-gradient(90deg, #131b1c 20%, #bd6e4f 30%, #b44734 40%, #b44734 60%, #bd6e4f 70%, #131b1c 80%);position:relative;
+}}
+{{#lsth:关卡一览/活动关卡|卫戍协议·规程}}
+
+===模拟配置===
+{{#widget:AKCollapse}}
+{{AKCollapse|css=max-width:800px;}}
+{{模板:AKCollapse/title|{{mdi|shield-star}} 等阶与养成状态}}
+<div class="AKCollapse-content" style="display: flex;justify-content: center;">
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;--color-base:white;"
+|- style="background:#115959;"
+| rowspan=2 | '''等阶 '''
+| colspan=3 | '''初始状态'''
+| colspan=3 | '''精锐状态'''
+|- style="background:#115959;"
+| '''干员等级''' || '''技能等级''' || '''模组等级'''
+| '''干员等级''' || '''技能等级''' || '''模组等级'''
+|-
+|style="background:#000;color:#c5c5c5;"| '''Ⅰ'''
+| [[文件:精英 1.png|x20px|link=]] Lv.55 || Rank 4 || {{mdi|cancel|color=grey}}
+| [[文件:精英 2.png|x20px|link=]] Lv.50 || Rank 7 || Stg.1
+|-
+|style="background:#000;"| '''Ⅱ'''
+| [[文件:精英 1.png|x20px|link=]] Lv.60 || Rank 4 || {{mdi|cancel|color=grey}}
+| [[文件:精英 2.png|x20px|link=]] Lv.55 || Rank 7 || Stg.1
+|-
+|style="background:#000;color:#46efbc;"| '''Ⅲ'''
+| [[文件:精英 2.png|x20px|link=]] Lv.1 || Rank 4 || {{mdi|slash-forward|flip=h}}
+| [[文件:精英 2.png|x20px|link=]] Lv.60 || Rank 7 || Stg.1
+|-
+|style="background:#000;color:#33c9da;"| '''Ⅳ'''
+| [[文件:精英 2.png|x20px|link=]] Lv.1 || Rank 4 || {{mdi|slash-forward|flip=h}}
+| [[文件:精英 2.png|x20px|link=]] Lv.60 || Rank 7 || Stg.1
+|-
+|style="background:#000;color:#f6c60f;"| '''Ⅴ'''
+| [[文件:精英 2.png|x20px|link=]] Lv.1 || Rank 4 || {{mdi|slash-forward|flip=h}}
+| [[文件:精英 2.png|x20px|link=]] Lv.60 || Rank 7 || Stg.1
+|-
+|style="background:#000;color:#e88c1a;"| '''Ⅵ'''
+| [[文件:精英 2.png|x20px|link=]] Lv.1 || Rank 4 || {{mdi|slash-forward|flip=h}}
+| [[文件:精英 2.png|x20px|link=]] Lv.60 || Rank 7 || Stg.3
+|-
+|colspan=7|※所有干员信赖值均为0%
+|}
+</div>
+{{模板:AKCollapse/title|{{mdi|account-star}} 自持有加成}}
+<div class="AKCollapse-content" style="display: flex;justify-content: center;">
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;--color-base:white;"
+|- style="background:#115959;"
+| rowspan=2 | '''实际养成状态'''
+| colspan=3 | '''模拟作战属性加成'''
+|- style="background:#115959;"
+| '''攻击力''' || '''防御力''' || '''最大生命'''
+|-
+| [[文件:精英 0.png|x20px|link=]] Lv.1
+| {{mdi|slash-forward|flip=h}} || {{mdi|slash-forward|flip=h}} || {{mdi|slash-forward|flip=h}}
+|-
+| [[文件:精英 1.png|x20px|link=]] Lv.1
+| +5% || +5% || {{mdi|slash-forward|flip=h}}
+|-
+| [[文件:精英 2.png|x20px|link=]] Lv.1
+| +10% || +5% || +5%
+|-
+| [[文件:精英 2.png|x20px|link=]] Lv.60
+| +10% || +10% || +10%
+|}
+</div>
+{{模板:AKCollapse/title|{{mdi|account-multiple}} 干员名单}}
+<div class="AKCollapse-content" style="display: flex;justify-content: center;flex-direction: column;">
+<tabber>
+默认阵容=
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;--color-base:white;"
+|- style="background:#115959;"
+| colspan=2 | '''参战干员一览'''
+|- style="background:#115959;"
+|style="width:2em"|'''等阶 '''
+| '''干员'''
+|-
+|style="background:#000;color:#c5c5c5;"| '''Ⅰ'''
+|{{干员头像|折桠|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|艾丝黛尔|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|幽灵鲨|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|野鬃|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|慕斯|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|角峰|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|灰喉|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|深靛|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|卡达|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|摆渡人|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|夏栎|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|杰克|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|霜叶|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|拜松|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|褐果|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|烈夏|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|陨星|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|拉普兰德|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|地灵|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}
+|-
+|style="background:#000;"| '''Ⅱ'''
+|{{干员头像|折光|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|蓝毒|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|泡泡|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|莎草|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|雪猎|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|砾|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|复奏|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|奥斯塔|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|Miss.Christine|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|哈洛德|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|云迹|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|蛇屠箱|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|波登可|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|承曦格雷伊|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|锡人|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|宴|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|渡桥|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|矩|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|星极|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|瑰盐|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|真理|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|铸铁|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|星源|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|安哲拉|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}
+|-
+|style="background:#000;color:#46efbc;"| '''Ⅲ'''
+|{{干员头像|车尔尼|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|卡涅利安|50px}}{{干员头像|乌啾|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|海沫|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|旅骨|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|风絮|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|极光|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|耶拉|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|初雪|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|深巡|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|斯卡蒂|50px}}{{干员头像|瑕光|50px}}{{干员头像|忍冬|50px}}{{干员头像|伺夜|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|水灯心|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|空弦|50px}}{{干员头像|吉星|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|伊桑|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|罗比菈塔|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|乌有|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|历阵锐枪芬|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|凯瑟琳|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|风丸|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|至简|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|奥尔佳|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|青枳|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}
+|-
+|style="background:#000;color:#33c9da;"| '''Ⅳ'''
+|{{干员头像|黑键|50px}}{{干员头像|艾雅法拉|50px}}{{干员头像|赫拉格|50px}}{{干员头像|维伊|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|温蒂|50px}}{{干员头像|流明|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|余|50px}}{{干员头像|森蚺|50px}}{{干员头像|灵知|50px}}{{干员头像|归溟幽灵鲨|50px}}{{干员头像|水月|50px}}{{干员头像|远牙|50px}}{{干员头像|玛恩纳|50px}}{{干员头像|涤火杰西卡|50px}}{{干员头像|白铁|50px}}{{干员头像|斥罪|50px}}{{干员头像|W|50px}}{{干员头像|霍尔海雅|50px}}{{干员头像|山|50px}}{{干员头像|淬羽赫默|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|赫德雷|50px}}{{干员头像|夜莺|50px}}{{干员头像|仇白|50px}}{{干员头像|异客|50px}}{{干员头像|安洁莉娜|50px}}{{干员头像|华法琳|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|寒檀|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}
+|-
+|style="background:#000;color:#f6c60f;"| '''Ⅴ'''
+|{{干员头像|纯烬艾雅法拉|50px}}{{干员头像|怒潮凛冬|50px}}{{干员头像|艾丽妮|50px}}{{干员头像|棘刺|50px}}{{干员头像|黍|50px}}{{干员头像|佩佩|50px}}{{干员头像|圣聆初雪|50px}}{{干员头像|凛御银灰|50px}}{{干员头像|歌蕾蒂娅|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|乌尔比安|50px}}{{干员头像|薇薇安娜|50px}}{{干员头像|铃兰|50px}}{{干员头像|贝洛内|50px}}{{干员头像|维娜·维多利亚|50px}}{{干员头像|迷迭香|50px}}{{干员头像|隐德来希|50px}}{{干员头像|塞雷娅|50px}}{{干员头像|溯光星源|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|老鲤|50px}}{{干员头像|Mon3tr|50px}}{{干员头像|可露希尔|50px}}{{干员头像|鸿雪|50px}}{{干员头像|焰尾|50px}}{{干员头像|冻河|50px}}{{干员头像|阿米娅|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}
+|-
+|style="background:#000;color:#e88c1a;"| '''Ⅵ'''
+|{{干员头像|引星棘刺|50px}}{{干员头像|烛煌|50px}}{{干员头像|浊心斯卡蒂|50px}}{{干员头像|克莱门莎|50px}}{{干员头像|耀骑士临光|50px}}{{干员头像|荒芜拉普兰德|50px}}{{干员头像|酒神|50px}}{{干员头像|逻各斯|50px}}{{干员头像|真言|50px}}{{干员头像|妮芙|50px}}{{干员头像|遥|50px}}{{干员头像|魔王|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|史尔特尔|50px}}{{干员头像|锏|50px}}{{干员头像|机械师|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|塔露拉|50px}}{{干员头像|夕|50px}}{{干员头像|蕾缪安|50px}}{{干员头像|缪尔赛思|50px}}{{干员头像|帕拉斯|50px}}
+|-
+|colspan=2|{{mdi|bookmark|color=#297DCE}}：未设置原型干员
+|}
+|-|
+原型补位=
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;--color-base:white;"
+|- style="background:#27c8;"
+| colspan=2 | '''原型干员一览'''
+|- style="background:#27c8;"
+|style="width:2em"|'''等阶 '''
+| '''干员'''
+|-
+|style="background:#000;color:#c5c5c5;"| '''Ⅰ'''
+|{{干员头像|折桠|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|艾丝黛尔|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|幽灵鲨|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|野鬃|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|慕斯|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|角峰|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|灰喉|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|深靛|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|卡达|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|摆渡人|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|夏栎|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|杰克|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|霜叶|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|拜松|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|褐果|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|烈夏|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|陨星|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|拉普兰德|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|地灵|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}
+|-
+|style="background:#000;"| '''Ⅱ'''
+|{{干员头像|折光|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|蓝毒|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|泡泡|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|莎草|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|雪猎|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|砾|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|复奏|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|奥斯塔|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|Miss.Christine|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|哈洛德|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|云迹|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|蛇屠箱|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|波登可|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|承曦格雷伊|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|锡人|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|宴|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|渡桥|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|矩|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|星极|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|瑰盐|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|真理|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|铸铁|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|星源|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|安哲拉|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}
+|-
+|style="background:#000;color:#46efbc;"| '''Ⅲ'''
+|{{干员头像|车尔尼|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|Pith(卫戍协议)|50px}}{{干员头像|乌啾|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|海沫|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|旅骨|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|风絮|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|极光|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|耶拉|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|初雪|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|深巡|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|Sharp(卫戍协议)|50px}}{{干员头像|预备干员-重装(卫戍协议)|50px}}{{干员头像|郁金香(卫戍协议)|50px}}{{干员头像|伺夜|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|水灯心|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|Stormeye(卫戍协议)|50px}}{{干员头像|吉星|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|伊桑|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|罗比菈塔|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|乌有|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|历阵锐枪芬|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|凯瑟琳|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|风丸|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|至简|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|奥尔佳|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|青枳|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}
+|-
+|style="background:#000;color:#33c9da;"| '''Ⅳ'''
+|{{干员头像|Pith(卫戍协议)|50px}}{{干员头像|预备干员-术师(卫戍协议)|50px}}{{干员头像|预备干员-近卫(卫戍协议)|50px}}{{干员头像|维伊|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|Misery(卫戍协议)|50px}}{{干员头像|流明|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|Mechanist(卫戍协议)|50px}}{{干员头像|Sharp(卫戍协议)|50px}}{{干员头像|Raidian(卫戍协议)|50px}}{{干员头像|Misery(卫戍协议)|50px}}{{干员头像|Misery(卫戍协议)|50px}}{{干员头像|Stormeye(卫戍协议)|50px}}{{干员头像|领主·Sharp|50px}}{{干员头像|Mechanist(卫戍协议)|50px}}{{干员头像|Raidian(卫戍协议)|50px}}{{干员头像|Mechanist(卫戍协议)|50px}}{{干员头像|Stormeye(卫戍协议)|50px}}{{干员头像|Pith(卫戍协议)|50px}}{{干员头像|预备干员-近卫(卫戍协议)|50px}}{{干员头像|淬羽赫默|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|Sharp(卫戍协议)|50px}}{{干员头像|Touch(卫戍协议)|50px}}{{干员头像|Sharp(卫戍协议)|50px}}{{干员头像|Pith(卫戍协议)|50px}}{{干员头像|Raidian(卫戍协议)|50px}}{{干员头像|华法琳|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}{{干员头像|寒檀|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}
+|-
+|style="background:#000;color:#f6c60f;"| '''Ⅴ'''
+|{{干员头像|Touch(卫戍协议)|50px}}{{干员头像|领主·Sharp|50px}}{{干员头像|预备干员-近卫(卫戍协议)|50px}}{{干员头像|领主·Sharp|50px}}{{干员头像|Mechanist(卫戍协议)|50px}}{{干员头像|Sharp(卫戍协议)|50px}}{{干员头像|Pith(卫戍协议)|50px}}{{干员头像|郁金香(卫戍协议)|50px}}{{干员头像|歌蕾蒂娅|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|预备干员-近卫(卫戍协议)|50px}}{{干员头像|郁金香(卫戍协议)|50px}}{{干员头像|Raidian(卫戍协议)|50px}}{{干员头像|Sharp(卫戍协议)|50px}}{{干员头像|领主·Sharp|50px}}{{干员头像|Stormeye(卫戍协议)|50px}}{{干员头像|Sharp(卫戍协议)|50px}}{{干员头像|Mechanist(卫戍协议)|50px}}{{干员头像|溯光星源|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|Misery(卫戍协议)|50px}}{{干员头像|Touch(卫戍协议)|50px}}{{干员头像|郁金香(卫戍协议)|50px}}{{干员头像|Stormeye(卫戍协议)|50px}}{{干员头像|预备干员-先锋(卫戍协议)|50px}}{{干员头像|Stormeye(卫戍协议)|50px}}{{干员头像|阿米娅|50px|extext={{mdi|bookmark|color=#297DCE|size=0.8em}}}}
+|-
+|style="background:#000;color:#e88c1a;"| '''Ⅵ'''
+|{{干员头像|Misery(卫戍协议)|50px}}{{干员头像|预备干员-术师(卫戍协议)|50px}}{{干员头像|Raidian(卫戍协议)|50px}}{{干员头像|领主·Sharp|50px}}{{干员头像|预备干员-近卫(卫戍协议)|50px}}{{干员头像|Pith(卫戍协议)|50px}}{{干员头像|Raidian(卫戍协议)|50px}}{{干员头像|Pith(卫戍协议)|50px}}{{干员头像|预备干员-术师(卫戍协议)|50px}}{{干员头像|预备干员-术师(卫戍协议)|50px}}{{干员头像|Raidian(卫戍协议)|50px}}{{干员头像|魔王|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|Sharp(卫戍协议)|50px}}{{干员头像|Sharp(卫戍协议)|50px}}{{干员头像|机械师|50px|extext={{mdi|bookmark|color=#297DCE}}}}{{干员头像|Sharp(卫戍协议)|50px}}{{干员头像|Pith(卫戍协议)|50px}}{{干员头像|Stormeye(卫戍协议)|50px}}{{干员头像|郁金香(卫戍协议)|50px}}{{干员头像|Mechanist(卫戍协议)|50px}}
+|-
+|colspan=2|{{mdi|bookmark|color=#297DCE}}：未设置原型干员
+|}
+|-|
+文字速查=
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;--color-base:white;"
+|- style="background:#115959;"
+| colspan=10 | '''参战干员一览'''
+|- style="background:#115959;"
+|style="width:2em"|'''等阶 '''
+|colspan=9| '''干员'''
+|-
+|rowspan=4 style="background:#000;color:#c5c5c5;"| '''Ⅰ'''
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[折桠]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[艾丝黛尔]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[幽灵鲨]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[野鬃]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[慕斯]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[角峰]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[灰喉]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[深靛]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[卡达]]
+|-
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[摆渡人]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[夏栎]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[杰克]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[霜叶]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[拜松]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[褐果]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[烈夏]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[陨星]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[拉普兰德]]
+|-
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[地灵]]
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+|- style="background:#27c8;"
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+|-
+|rowspan=4 style="background:#000;"| '''Ⅱ'''
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[折光]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[蓝毒]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[泡泡]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[莎草]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[雪猎]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[砾]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[复奏]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[奥斯塔]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[Miss.Christine]]
+|-
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[哈洛德]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[云迹]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[蛇屠箱]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[波登可]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[承曦格雷伊]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[锡人]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[宴]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[渡桥]]
+|style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[矩]]
+|-
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[星极]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[瑰盐]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[真理]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[铸铁]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[星源]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[安哲拉]]
+| 
+| 
+| 
+|- style="background:#27c8;"
+| 
+| 
+| 
+|-
+|rowspan=6 style="background:#000;color:#46efbc;"| '''Ⅲ'''
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[车尔尼]]
+| [[卡涅利安]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[乌啾]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[海沫]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[旅骨]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[风絮]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[极光]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[耶拉]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[初雪]]
+|- style="background:#27c8;"
+| [[Pith(卫戍协议)|Pith]]
+|-
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[深巡]]
+| [[斯卡蒂]]
+| [[瑕光]]
+| [[忍冬]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[伺夜]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[水灯心]]
+| [[空弦]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[吉星]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[伊桑]]
+|- style="background:#27c8;"
+| [[Sharp(卫戍协议)|Sharp]]
+| [[预备干员-重装(卫戍协议)|预备干员-重装]]
+| [[郁金香(卫戍协议)|郁金香]]
+| [[Stormeye(卫戍协议)|Stormeye]]
+|-
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[罗比菈塔]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[乌有]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[历阵锐枪芬]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[凯瑟琳]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[风丸]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[至简]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[奥尔佳]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[青枳]]
+| 
+|- style="background:#27c8;"
+| 
+|-
+|rowspan=6 style="background:#000;color:#33c9da;"| '''Ⅳ'''
+| [[黑键]]
+| [[艾雅法拉]]
+| [[赫拉格]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[维伊]]
+| [[温蒂]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[流明]]
+| [[余]]
+| [[森蚺]]
+| [[灵知]]
+|- style="background:#27c8;"
+| [[Pith(卫戍协议)|Pith]]
+| [[预备干员-术师(卫戍协议)|预备干员-术师]]
+| [[预备干员-近卫(卫戍协议)|预备干员-近卫]]
+| [[Misery(卫戍协议)|Misery]]
+| [[Mechanist(卫戍协议)|Mechanist]]
+| [[Sharp(卫戍协议)|Sharp]]
+| [[Raidian(卫戍协议)|Raidian]]
+|-
+| [[归溟幽灵鲨]]
+| [[水月]]
+| [[远牙]]
+| [[玛恩纳]]
+| [[涤火杰西卡]]
+| [[白铁]]
+| [[斥罪]]
+| [[W]]
+| [[霍尔海雅]]
+|- style="background:#27c8;"
+| [[Misery(卫戍协议)|Misery]]
+| [[Misery(卫戍协议)|Misery]]
+| [[Stormeye(卫戍协议)|Stormeye]]
+| [[领主·Sharp|领主·Sharp]]
+| [[Mechanist(卫戍协议)|Mechanist]]
+| [[Raidian(卫戍协议)|Raidian]]
+| [[Mechanist(卫戍协议)|Mechanist]]
+| [[Stormeye(卫戍协议)|Stormeye]]
+| [[Pith(卫戍协议)|Pith]]
+|-
+| [[山]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[淬羽赫默]]
+| [[赫德雷]]
+| [[夜莺]]
+| [[仇白]]
+| [[异客]]
+| [[安洁莉娜]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[华法琳]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[寒檀]]
+|- style="background:#27c8;"
+| [[预备干员-近卫(卫戍协议)|预备干员-近卫]]
+| [[Sharp(卫戍协议)|Sharp]]
+| [[Touch(卫戍协议)|Touch]]
+| [[Sharp(卫戍协议)|Sharp]]
+| [[Pith(卫戍协议)|Pith]]
+| [[Raidian(卫戍协议)|Raidian]]
+|-
+|rowspan=6 style="background:#000;color:#f6c60f;"| '''Ⅴ'''
+| [[纯烬艾雅法拉]]
+| [[怒潮凛冬]]
+| [[艾丽妮]]
+| [[棘刺]]
+| [[黍]]
+| [[佩佩]]
+| [[圣聆初雪]]
+| [[凛御银灰]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[歌蕾蒂娅]]
+|- style="background:#27c8;"
+| [[Touch(卫戍协议)|Touch]]
+| [[领主·Sharp|领主·Sharp]]
+| [[预备干员-近卫(卫戍协议)|预备干员-近卫]]
+| [[领主·Sharp|领主·Sharp]]
+| [[Mechanist(卫戍协议)|Mechanist]]
+| [[Sharp(卫戍协议)|Sharp]]
+| [[Pith(卫戍协议)|Pith]]
+| [[郁金香(卫戍协议)|郁金香]]
+|-
+| [[乌尔比安]]
+| [[薇薇安娜]]
+| [[铃兰]]
+| [[贝洛内]]
+| [[维娜·维多利亚]]
+| [[迷迭香]]
+| [[隐德来希]]
+| [[塞雷娅]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[溯光星源]]
+|- style="background:#27c8;"
+| [[预备干员-近卫(卫戍协议)|预备干员-近卫]]
+| [[郁金香(卫戍协议)|郁金香]]
+| [[Raidian(卫戍协议)|Raidian]]
+| [[Sharp(卫戍协议)|Sharp]]
+| [[领主·Sharp|领主·Sharp]]
+| [[Stormeye(卫戍协议)|Stormeye]]
+| [[Sharp(卫戍协议)|Sharp]]
+| [[Mechanist(卫戍协议)|Mechanist]]
+|-
+| [[老鲤]]
+| [[Mon3tr]]
+| [[可露希尔]]
+| [[鸿雪]]
+| [[焰尾]]
+| [[冻河]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[阿米娅]]
+| 
+| 
+|- style="background:#27c8;"
+| [[Misery(卫戍协议)|Misery]]
+| [[Touch(卫戍协议)|Touch]]
+| [[郁金香(卫戍协议)|郁金香]]
+| [[Stormeye(卫戍协议)|Stormeye]]
+| [[预备干员-先锋(卫戍协议)|预备干员-先锋]]
+| [[Stormeye(卫戍协议)|Stormeye]]
+| 
+| 
+|-
+|rowspan=6 style="background:#000;color:#e88c1a;"| '''Ⅵ'''
+| [[引星棘刺]]
+| [[烛煌]]
+| [[浊心斯卡蒂]]
+| [[克莱门莎]]
+| [[耀骑士临光]]
+| [[荒芜拉普兰德]]
+| [[酒神]]
+| [[逻各斯]]
+| [[真言]]
+|- style="background:#27c8;"
+| [[Misery(卫戍协议)|Misery]]
+| [[预备干员-术师(卫戍协议)|预备干员-术师]]
+| [[Raidian(卫戍协议)|Raidian]]
+| [[领主·Sharp|领主·Sharp]]
+| [[预备干员-近卫(卫戍协议)|预备干员-近卫]]
+| [[Pith(卫戍协议)|Pith]]
+| [[Raidian(卫戍协议)|Raidian]]
+| [[Pith(卫戍协议)|Pith]]
+| [[预备干员-术师(卫戍协议)|预备干员-术师]]
+|-
+| [[妮芙]]
+| [[遥]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[魔王]]
+| [[史尔特尔]]
+| [[锏]]
+|rowspan=2 style="background:linear-gradient(180deg, #00ffac26, #27c8);"| [[机械师]]
+| [[塔露拉]]
+| [[夕]]
+| [[蕾缪安]]
+|- style="background:#27c8;"
+| [[预备干员-术师(卫戍协议)|预备干员-术师]]
+| [[Raidian(卫戍协议)|Raidian]]
+| [[Sharp(卫戍协议)|Sharp]]
+| [[Sharp(卫戍协议)|Sharp]]
+| [[Sharp(卫戍协议)|Sharp]]
+| [[Pith(卫戍协议)|Pith]]
+| [[Stormeye(卫戍协议)|Stormeye]]
+|-
+| [[缪尔赛思]]
+| [[帕拉斯]]
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+|- style="background:#27c8;"
+| [[郁金香(卫戍协议)|郁金香]]
+| [[Mechanist(卫戍协议)|Mechanist]]
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+|}
+</tabber>
+</div>
+</div>
+
+==开始模拟==
+在开始履行卫戍协议前，需要选择'''联机游戏方式'''及'''游戏难度模式'''。
+* 在本赛季中，不同联机方式的游戏难度开放将有较大差别。
+<tabber>
+个人模拟=
+单人游玩的模拟作战。
+* 决策时间无限。
+* 允许暂离作战。
+* 在任务简报阶段，核心盟约将会分为两组。<br>玩家需选择其中一组作为出战盟约，未选择一组的核心盟约所属干员将全部离开本次模拟。
+个人模拟分为两个子模式：
+* '''极速模拟'''<br>时长较短（仅有9回合）的模拟训练。
+** 因回合数压缩，资金供给及调度中心升级需求有较大调整。
+** 极速模拟可照常获取卫戍认证报酬及完成可在此子模式下完成的任务。
+* '''标准独立模拟'''<br>标准长度（14回合）的模拟模式。
+** 初始开放<规程等级1>，通关一个难度等级即可解锁其下一级的难度等级。
+** '''联合交叉开放：'''在<联合模拟>中解锁联合模拟难度，可直接开放标准独立模拟的对应等级：
+*** 解锁<{{color|#e85a1a|'''险境模拟'''}}>时，标准独立模拟解锁至<规程等级3>；
+*** 解锁<{{color|#e73118|'''绝境模拟'''}}>时，标准独立模拟解锁至<规程等级7>；
+*** 解锁<{{color|#ff0024|'''终极模拟'''}}>时，标准独立模拟解锁至<规程等级13>。
+** '''挑战跨级开放：'''在<标准独立模拟>中通关时，若达成下列挑战目标：<br>{{mdi|circle-small}}击败隐秘核心；<br>{{mdi|circle-small}}剩余目标生命大于一定值。<br>则每个完成的挑战目标可追加解锁1个其后的规程等级，最多可跨级解锁至<规程等级15>。
+*** 例：在<规程等级3>通关时剩余目标生命大于一定值，则在解锁<规程等级4>的基础上，额外解锁<规程等级5>。
+{| class="wikitable" style="text-align:center;white-space:normal;width:100%;background:#2f2f2f;color:#fff;"
+! 
+! 模式·等级
+! 追加条件
+! 认证获取效率 {{popup|内容=按叠加方向叠加后的'''最终值'''}}
+! 模拟强度
+|-
+| {{mdi|lightning-bolt}}
+|style="text-align:left;"|'''极速模拟'''
+|style="text-align:left;"|时长较短的模拟训练
+| 100%
+| ——
+|-
+|colspan=5|
+|-
+|{{mdi|human-male}}
+|style="text-align:left;"|{{color|#f6a329|'''规程等级1'''}}
+|style="text-align:left;"|
+| 100%
+| ——
+|-
+| 
+|style="text-align:left;"|{{color|#f6a329|'''规程等级2'''}}
+|style="text-align:left;"|
+| 105%
+| +1
+|-
+| 
+|style="text-align:left;"|{{color|#f6a329|'''规程等级3'''}}
+|style="text-align:left;"|
+| 110%
+| +2
+|-
+| 
+|style="text-align:left;"|{{color|#f6a329|'''规程等级4'''}}
+|style="text-align:left;"|
+| 115%
+| +3
+|-
+| 
+|style="text-align:left;"|{{color|#e85a1a|'''规程等级5'''}}
+|style="text-align:left;"|开放更多盟约
+| 120%
+| +4
+|-
+| 
+|style="text-align:left;"|{{color|#e85a1a|'''规程等级6'''}}
+|style="text-align:left;"|
+| 125%
+| +5
+|-
+| 
+|style="text-align:left;"|{{color|#e85a1a|'''规程等级7'''}}
+|style="text-align:left;"|
+| 130%
+| +6
+|-
+| 
+|style="text-align:left;"|{{color|#e85a1a|'''规程等级8'''}}
+|style="text-align:left;"|
+| 130%
+| +7
+|-
+| 
+|style="text-align:left;"|{{color|#e73118|'''规程等级9'''}}
+|style="text-align:left;"|追加更多敌人，解锁时可开放至【险境模拟】
+| 135%
+| +8
+|-
+| 
+|style="text-align:left;"|{{color|#e73118|'''规程等级10'''}}
+|style="text-align:left;"|
+| 135%
+| +9
+|-
+| 
+|style="text-align:left;"|{{color|#e73118|'''规程等级11'''}}
+|style="text-align:left;"|
+| 140%
+| +10
+|-
+| 
+|style="text-align:left;"|{{color|#e73118|'''规程等级12'''}}
+|style="text-align:left;"|
+| 140%
+| +11
+|-
+| 
+|style="text-align:left;"|{{color|#e73118|'''规程等级13'''}}
+|style="text-align:left;"|
+| 145%
+| +12
+|-
+| 
+|style="text-align:left;"|{{color|#e73118|'''规程等级14'''}}
+|style="text-align:left;"|
+| 145%
+| +13
+|-
+| 
+|style="text-align:left;"|{{color|#ff0024|'''规程等级15'''}}
+|style="text-align:left;"|解锁时可开放至【绝境模拟】
+| 150%
+| +14
+|-
+| 
+|style="text-align:left;"|{{color|#ff0024|'''规程等级16'''}}
+|style="text-align:left;"|
+| 150%
+| +15
+|-
+| 
+|style="text-align:left;"|{{color|#ff0024|'''规程等级17'''}}
+|style="text-align:left;"|
+| 150%
+| +16
+|-
+| 
+|style="text-align:left;"|{{color|#ff0024|'''规程等级18'''}}
+|style="text-align:left;"|
+| 150%
+| +17
+|-
+| 
+|style="text-align:left;"|{{color|#ff0024|'''规程等级19'''}}
+|style="text-align:left;"|
+| 150%
+| +18
+|-
+| 
+|style="text-align:left;"|{{color|#ff0024|'''规程等级20'''}}
+|style="text-align:left;"|
+| 150%
+| +19
+|}
+
+|-|
+联合模拟=
+与最多其他3名玩家组成4人互助战线，合作击败敌人的多人模拟作战。
+* 局内可使用部分表情进行交流，参见[[表情套组]]。
+* '''可以联防：'''战斗中若不是所有玩家均完成完美作战，进入联防阶段时，1~2名完美作战玩家的阵地以其当前状态，迎接所有非完美作战玩家未能击杀的敌人的集合。该阶段不能叠加层数。
+* 进入最终领袖轮时，所有玩家剩余的目标生命值将合并。领袖轮战斗每超时1秒扣除1目标生命值。此外，如果波次原本配置的敌人进入目标点而使目标生命值扣除至0，则无视倒计时直接失败。
+** 玩家将两两一组，在同一场地的左右侧分别应对领袖敌人，如有落单的玩家将单独成组。<br>对于可移动的领袖敌人，将在每个存活玩家的一侧生成并行动。
+** {{color|red|警告：当帧率过低时，虽倒计时正常计数，但干员将出现严重的丢失伤害问题！}}
+* 模拟完成后可获得该模式限定的“成就奖杯”。
+* 可点击左侧玩家头像快速查看该玩家的终端主题、盟约状态、在场干员（含进阶状态和装备装配状态）。
+* [PC端]作战期间可双击左侧玩家头像跳转观战。
+初始开放<标准模拟>，达成特定条件可解锁后续联合模拟难度。
+* 该限制仅对搜寻队友（随机匹配）和创建同盟（自建房间）有效。接受邀请加入联合模拟不受难度解锁限制。
+* '''独立交叉开放：'''在<独立模拟>中解锁特定标准独立模拟难度，可直接开放联合模拟的对应难度：
+** 解锁<{{color|#e73118|'''规程等级9'''}}>时，联合模拟解锁<险境模拟>；
+** 解锁<{{color|#ff0024|'''规程等级15'''}}>时，联合模拟解锁<绝境模拟>。
+{{#widget:style|style=.sp-mode-table {display: table;white-space: normal;width: 100%;max-width: 500px;background: #2f2f2f;color: #fff;} .sp-coop .AKCollapse-title {background: #535252;box-shadow:none;padding: 0.3em;--content-padding: 0.6em;} .sp-coop .AKCollapse-title:nth-child(n+2) {margin-top: 0.2em;} .sp-coop .AKCollapse-content {background:#2f2f2f;} }}
+{| class="wikitable sp-mode-table"
+|'''加入联合模拟'''
+|-
+|{{AKCollapse|class=sp-coop}}
+{{模板:AKCollapse/title|搜寻队友}}
+<div class="AKCollapse-content">
+通过全域搜索，随机匹配玩家组成同盟的联机方式。
+
+选择意向难度模式及'''搜寻模式'''，即可开始搜寻。
+
+※搜寻模式分为两种：
+* '''快速搜寻''' 搜寻任何等待加入联机的玩家。
+* '''精确搜寻''' 以当前的成就奖杯等级为基准，搜寻相同或相近等级的玩家。
+</div>
+{{模板:AKCollapse/title|同盟模拟}}
+<div class="AKCollapse-content">
+创建同盟后，定向邀请玩家加入的联机方式。
+* 创建同盟，你将作为创建者：
+** 修改模拟难度。
+** 邀请其他人加入（通过分享同盟密钥或好友邀请），或是搜寻玩家加入（可修改搜寻模式）。
+** 请离参加者。
+* 作为参加者加入同盟后：
+** 准备加入模拟。
+** 离开同盟。
+* 同盟中的所有人可以：
+** 查看对方名片、发送好友申请（均仅限同服务器玩家）。
+</div>
+</div>
+|}
+{| class="wikitable sp-mode-table"
+|-
+|style="background:#4ed8af;color:#2f2f2f;"|'''入门协议'''
+|-
+| ''用以熟悉协议内容的模式''
+* 教程和练习协议模式，仅可使用预置的调配干员。
+* '''不会获得卫戍认证。不会累计包括策略、任务、蚀刻章解锁进度在内的任何进度。'''
+|-
+|style="background:#f6a329;color:#2f2f2f;"|'''标准模拟'''
+|-
+|轻松的协议模式，作战环境较为温和，初始资源更加丰富，升级条件更加宽松。
+* 认证获取效率100%，模拟强度+8，奖杯获取效率低。
+* '''无法使用全部盟约。'''
+|-
+|style="background:#e85a1a;color:#fff;"|'''险境模拟'''
+|-
+|普通的协议模式，战斗将更加激烈。
+{{mdi|lock-open-variant}} '''通关【标准模拟】解锁'''
+* 认证获取效率120%，模拟强度+13，奖杯获取效率中等。
+* 追加更多盟约。
+|-
+|style="background:#e73118;color:#fff;"|'''绝境模拟'''
+|-
+|困难的协议模式，战斗难度大幅提升。
+{{mdi|lock-open-variant}} '''通关【险境模拟】解锁'''
+* 认证获取效率135%，模拟强度+19，奖杯获取效率高。
+* '''追加更多敌人。'''
+|-
+|style="background:#ff0024;color:#fff;"|'''终极模拟'''
+|-
+|无比困难的协议模式，战斗难度极大幅提升。
+{{mdi|lock-open-variant}} '''通关3次【绝境模拟】解锁'''
+* 认证获取效率150%，模拟强度+20，奖杯获取效率高。
+|}
+</tabber>
+
+开始模拟后将会打印本次模拟简报，包括：
+* 本次模拟的'''作战地图'''、'''最终领袖敌人'''及'''特训敌人组合'''
+* 本次模拟可用的盟约
+* 本次模拟中盟约的缺席情况及被禁用干员
+确认简报后，玩家需要根据给出的势力选择具有初始效果的初始策略。
+* 在本赛季中，除了部分与以往相同的策略（被动策略），还新增了两种新类型的策略：
+** '''主动策略：'''拥有【指令】，根据配置不同，指令可以点击使用，或是拖放到目标位置发挥作用。<br>不同策略的指令在单回合内的使用次数、资金消耗和冷却回合数不同。
+** '''变换策略：'''常见于盟约类策略，此类策略在达成特定条件后，策略的整体效果发生变化。
+选择开局策略后，若玩家配置了自选编队，则可在此时根据上述信息，从第Ⅴ阶和第Ⅵ阶各选择0~2名已配置的自选干员加入本次模拟作战。
+* 若自选干员所属盟约被禁用，则同样无法选择加入。
+完成上述步骤后即可开始本次模拟作战。
+===隐秘核心===
+===联合成就奖杯与成就===
+仅在联合模拟中完成模拟时可获得成就奖杯，代表玩家在联合模拟中的活跃度和经验丰富度。
+
+{|class="wikitable" style="width:min(400px, 100%);text-align:center;display:table;white-space:normal;"
+! 模拟难度 !! 奖杯
+|-
+| style="background:#f6a329;color:#fff;" | '''标准模拟''' || 低
+|-
+| style="background:#e85a1a;color:#fff;" | '''险境模拟''' || 中
+|-
+| style="background:#e73118;color:#fff;" | '''绝境模拟''' || 高
+|-
+| style="background:#ff0024;color:#fff;" | '''终极模拟''' || 高
+|}
+
+累计奖杯数决定成就奖杯等级。奖杯等级会在联合模拟中对外公开。
+{|class="wikitable logo" style="display:table;white-space:normal;table-layout:fixed;"
+!0
+!10
+!30
+!60
+!100
+|-style="background:#212121;text-align:center;"
+|[[文件:卫戍协议·规程 trophy_level1_icon.png|45px|link=]]
+|[[文件:卫戍协议·规程 trophy_level2_icon.png|45px|link=]]
+|[[文件:卫戍协议·规程 trophy_level3_icon.png|45px|link=]]
+|[[文件:卫戍协议·规程 trophy_level4_icon.png|45px|link=]]
+|[[文件:卫戍协议·规程 trophy_level5_icon.png|45px|link=]]
+|-
+!150
+!200
+!300+
+!
+!
+|-style="background:#212121;text-align:center;"
+|[[文件:卫戍协议·规程 trophy_level6_icon.png|45px|link=]]
+|[[文件:卫戍协议·规程 trophy_level7_icon.png|45px|link=]]
+|[[文件:卫戍协议·规程 trophy_level8_icon.png|45px|link=]]
+|
+|
+|}
+根据局内行为，结算时还可获得各类成就称号，可在本赛季的成就统计中查看成就六维图。
+* 成就统计页面每日10:00刷新一次。
+* 成就六维包括：
+** '''盟约理解：'''在多个对局中对盟约层数和种类的掌控程度。<br>来源于：坚实盟约、不朽盟约、'''（特殊）'''百花齐放
+** '''补救能力：'''在多个对局中参与联防阶段，为盟友拦截敌人的表现。<br>来源于：可靠后盾、力挽狂澜、'''（特殊）'''救火队长
+** '''装备活用：'''在多个对局中获得与使用装备的表现<br>来源于：有备无患、万事俱备、'''（特殊）'''精挑细选
+** '''资金管理：'''在多个对局中获取与利用资金的能力<br>来源于：一掷百金、挥金如土、'''（特殊）'''富贵浮云
+** '''人力调度：'''在多个对局中完成干员精锐化的能力<br>来源于：汇聚人才、精英云集、'''（特殊）'''孤胆先锋
+** '''领袖挑战：'''在多个对局中对领袖造成杀伤的能力<br>来源于：中流砥柱、绝对核心、'''（特殊）'''幕后领袖
+
+==关键目标==
+本次卫戍协议中，任务的完成和报酬的领取方式均有变化。
+* 完成任务不会直接获得报酬，而是获得【卫戍节点】。
+* 卫戍节点累计一定数量，即可自动获取卫戍认证报酬。
+{|class = "wikitable mw-collapsible mw-collapsed" style = "text-align:center; display:table; white-space:normal; width:min(800px, 100%);"
+!colspan=3|节点报酬表
+|-
+!节点需求
+!报酬
+|-
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×2}}
+|{{道具图标|卫戍认证|150|50px}}
+|-
+|colspan=2|共10组（合计20节点 / 1500点认证）
+|-
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×2}}
+|{{道具图标|卫戍认证|100|50px}}
+|-
+|colspan=2|共10组（合计20节点 / 1000点认证）
+|-
+!报酬合计
+|{{道具图标|卫戍认证|2500|50px}}
+|}
+{|class = "wikitable mw-collapsible mw-collapsed" style = "text-align:center; display:table; white-space:normal; width:min(800px, 100%);"
+|-
+!内容||奖励节点
+|-
+|在【标准模拟】或【规程等级1~4】中通过第3回合
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×1}}
+|-
+|在【标准模拟】或【规程等级1~4】中通过第6回合
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×1}}
+|-
+|在【标准模拟】或【规程等级1~4】中通过第9回合
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×1}}
+|-
+|通关1次【标准模拟】或【规程等级1~4】
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×2}}
+|-
+|在【险境模拟】或【规程等级5~8】中通过第3回合
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×1}}
+|-
+|在【险境模拟】或【规程等级5~8】中通过第6回合
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×1}}
+|-
+|在【险境模拟】或【规程等级5~8】中通过第9回合
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×2}}
+|-
+|通关1次【险境模拟】或【规程等级5~8】
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×2}}
+|-
+|任意模拟结算时，已激活的【炎】【莱塔尼亚】【奥术】中盟约最高层数达到100层
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×1}}
+|-
+|任意模拟结算时，已激活的【阿戈尔】【卡西米尔】【突袭】中盟约最高层数达到100层
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×1}}
+|-
+|任意模拟结算时，已激活的【叙拉古】【萨尔贡】【精准】中盟约最高层数达到100层
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×1}}
+|-
+|任意模拟结算时，已激活的【维多利亚】【谢拉格】【灵巧】中盟约最高层数达到100层
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×1}}
+|-
+|任意模拟结算时，已激活的【乌萨斯】【伊比利亚】【聚合】中盟约最高层数达到100层
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×1}}
+|-
+|任意模拟结算时，已激活的【奇迹】【远见】【投资人】中盟约最高层数达到50层
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×1}}
+|-
+|任意模拟结算时，已激活的【迅捷】【不屈】【坚守】【助力】中盟约最高层数达到50层
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×1}}
+|-
+|活动期间，累计通关任意模拟2次
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×2}}
+|-
+|活动期间，累计通关任意模拟4次
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×2}}
+|-
+|活动期间，累计通关任意模拟6次
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×2}}
+|-
+|活动期间，累计通关任意模拟8次
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×3}}
+|-
+|活动期间，累计通关任意模拟10次
+|style="background:#070f0f"|{{数量|icon=卫戍协议 卫戍节点.png|size=45px|num=×3}}
+|-
+|{{调查中|2|text=新目标待追加……}}
+|}
+
+==功勋兑换处限时兑换==
+获得[[文件:道具 带框 卫戍认证.png|40px|link=卫戍认证]][[卫戍认证]]可在功勋兑换处中兑换奖励。
+
+卫戍认证可以通过以下方式获得：
+* 以任意联机方式游玩任意难度模式，根据通过回合数、难度及是否联机获得卫戍认证及增量倍率：
+:{| class="wikitable prts-table-dark" style="display:table;width:min(500px, 100%);text-align:center;table-layout:fixed;background:#000;color:#fff;"
+|-
+| colspan=6 style="background: #3877b0;"| '''通过回合数-认证获取表'''
+|- style="background:#074b3b;"
+| style="background:#1c7b6b;" | '''R'''
+| 1 || 2 || 3 || 4 || 5
+|-
+!style="background:#3d3d3d;"|获得认证
+| 10 || 20 || 30 || 40 || 50
+|- style="background:#074b3b;"
+| style="background:#1c7b6b;" | '''R'''
+| 6 || 7 || 8 || 9 || 10
+|-
+!style="background:#3d3d3d;"|获得认证
+| 60 || 70 || 80 || 90 || 100
+|- style="background:#074b3b;"
+| style="background:#1c7b6b;" | '''R'''
+| 11 || 12 || 13 || 14+ || 
+|-
+!style="background:#3d3d3d;"|获得认证
+| 120 || 140 || 160 || 200 ||
+|-
+!colspan=3 style="background:#1c7b6b;"|击败最终领袖敌人
+|colspan=3| +50
+|}
+:以上数值算出后乘以难度提供的效率倍率即为最终认证获取量。
+:* '''存在获取上限：'''序列开放时仅可以此方式获取'''6250'''点认证。
+* 完成【关键目标】任务获得卫戍认证，不计入上述上限。
+* {{color|red|'''所有获取的卫戍认证将在本赛季结束后清空。'''}}请及时兑换所需物资。
+<tabber>
+序列I=
+{| class="wikitable" style="display:table;white-space:normal;width:600px;max-width:100%;background:#2f2f2f;color:#fff;"
+!style="background:#b43e2e;color:#fff;"|卫戍认证累计消耗报酬
+|-
+| ※在功勋兑换处中消耗卫戍认证兑换'''限时兑换'''物资，累计达到一定消耗量时即可领取特殊报酬
+|-
+|style="padding:0"|
+{| class="wikitable mw-collapsible mw-collapsed" style="display:table;width:100%;margin:0;background:#2f2f2f;color:#fff;"
+!style="width:8em;background:#b43e2e;color:#fff;"|3000
+| 卫戍协议终端主题【乌萨斯齐心团】
+|-
+|style="text-align:center;background:conic-gradient(at 50% -50%, #2f2f2f 40%,#f54b35,#2f2f2f 60%);"|[[文件:卫戍主题 乌萨斯齐心团 道具.png|70px|link=卫戍协议/终端主题一览#乌萨斯齐心团]]
+|''能够大声传达出积极情绪的喉咙，面对任何问题都能快意挥舞手中工具的良好心态，这些特质即便在模拟中也相当有用。齐心团团长，带领全体团员向您问好。''
+|}
+|-
+|style="padding:0"|
+{| class="wikitable mw-collapsible mw-collapsed" style="display:table;width:100%;margin:0;background:#2f2f2f;color:#fff;"
+!style="width:8em;background:#b43e2e;color:#fff;"|6000
+| 可交互家具【“卫戍之光”投币玩偶】
+|-
+|style="text-align:center;background:conic-gradient(at 50% -50%, #2f2f2f 40%,#f54b35,#2f2f2f 60%);"|{{家具|“卫戍之光”投币玩偶|px=70}}
+|''在调度中心花费的每一笔资金，都会让你离胜利更近一步！至少，她是这么向你保证的。''
+|}
+|-
+|style="padding:0"|
+{| class="wikitable mw-collapsible mw-collapsed" style="display:table;width:100%;margin:0;background:#2f2f2f;color:#fff;"
+!style="width:8em;background:#b43e2e;color:#fff;"|????
+| '''待扩充：'''海霓形象时装
+|-
+|style="text-align:center;background:conic-gradient(at 50% -50%, #2f2f2f 40%,#f54b35,#2f2f2f 60%);"|{{mdi|help-circle|size=2em}}
+|''从脑海中诞生出第一个想法开始算起，卢契拉已经在厨房里待了整整一天了。<br>每一次装点奶油时做出的形状，都让她能获得更多的灵感。<br>清甜的香味已经散出了房间，她的创作还远未停止。''
+|}
+|-
+|style="padding:0"|
+{| class="wikitable mw-collapsible mw-collapsed" style="display:table;width:100%;margin:0;background:#2f2f2f;color:#fff;"
+!style="width:8em;background:#b43e2e;color:#fff;"|????
+| '''待扩充：'''神秘头像
+|-
+|style="text-align:center;background:conic-gradient(at 50% -50%, #2f2f2f 40%,#f54b35,#2f2f2f 60%);"|{{mdi|help-circle|size=2em}}
+|''还有什么比模拟开始更激动人心呢？看看终端上显示出来的表情，大家的心情一目了然。''
+|}
+|}
+{{#invoke:EventShopList|list
+|token_alias=带框_卫戍认证
+|data=
+1;;{{道具图标|晶体电子单元||30px}} 晶体电子单元;;2;;600;;金
+1;;{{道具图标|模组数据块||30px}} 模组数据块;;3;;300;;金
+1;;{{道具图标|切削原液||30px}} 切削原液;;2;;200;;紫
+1;;{{道具图标|固化纤维板||30px}} 固化纤维板;;2;;200;;紫
+1;;{{道具图标|晶体电路||30px}} 晶体电路;;2;;200;;紫
+0;;{{道具图标|龙门币||30px}} 龙门币<small>'''×10000'''</small>;;15;;100;;
+0;;{{道具图标|中级作战记录||30px}} 中级作战记录<small>'''×10'''</small>;;10;;100;;
+0;;{{道具图标|技巧概要·卷3||30px}} 技巧概要·卷3<small>'''×2'''</small>;;5;;50;;
+1;;{{道具图标|晶体元件||30px}} 晶体元件;;4;;60;;蓝
+1;;{{道具图标|褐素纤维||30px}} 褐素纤维;;4;;60;;蓝
+1;;{{道具图标|电极单元||30px}} 电极单元;;4;;60;;蓝
+1;;{{道具图标|类凝结核||30px}} 类凝结核;;4;;60;;蓝
+0;;{{道具图标|初级作战记录||30px}} 初级作战记录;;100;;4;;
+0;;{{道具图标|技巧概要·卷2||30px}} 技巧概要·卷2;;40;;12;;
+0;;{{道具图标|技巧概要·卷1||30px}} 技巧概要·卷1;;60;;6;;
+X;;{{color|#fff|新商品待追加……}};;linear-gradient(90deg, #681515,#b32424,#b32424,#681515)
+}}
+</tabber>
+
+==PRTS盟约记录==
+在此查看由PRTS整理的各项《卫戍协议·规程》相关内容集合：
+* 记录了防守方（我方）盟约的'''S.W.E.E.P.盟约报告'''。
+* 记录了防守方（我方）策略的'''S.W.E.E.P.策略报告'''。
+* 记录了进攻方（敌方）的'''敌方资料'''。
+* 记录了物资调配处选调的干员的'''干员数据库'''。
+* 记录了物资调配处投放的道具的'''道具数据库'''。
+* 记载了在本次活动过场界面中出现的所有特殊提示文本的'''专属贴士'''。
+{{参阅|卫戍协议·规程/PRTS盟约记录|《卫戍协议》相关内容的详细信息}}
+
+==蚀刻章套组==
+{{#widget:MedalShowcase}}
+{{蚀刻章展示|medalgroup=medalGroupActivity3autochess}}
+
+==音乐鉴赏==
+{{#invoke:MusicTable|table|表格标题=[[文件:图标_卫戍协议·规程.png|link=]]
+
+|标题1=Kernel Overflow
+|样式1=
+|资源1=https://music.163.com/song/media/outer/url?id=3459345834
+
+|标题2=Restore
+|样式2=旧曲
+|资源2=https://music.163.com/song/media/outer/url?id=2646851547
+
+|标题3=Ens Inexorabile
+|样式3=Boss
+|资源3=https://music.163.com/song/media/outer/url?id=3459345835
+
+|标题4=Systematic Violation
+|样式4=Boss
+|资源4=https://music.163.com/song/media/outer/url?id=3459344368
+
+}}

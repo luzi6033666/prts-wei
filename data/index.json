@@ -1,0 +1,60 @@
+{
+ "current": "regulation-s1",
+ "generatedAt": "2026-11-12",
+ "seasons": [
+  {
+   "id": "regulation-s1",
+   "name": "卫戍协议·规程",
+   "sequence": "Ⅰ",
+   "phase": "open",
+   "isCurrent": true,
+   "dataVersion": "26-11-06-12-56-09",
+   "counts": {
+    "coreBonds": 10,
+    "additionalBonds": 16,
+    "operators": 143,
+    "recruitableOperators": 141,
+    "strategies": 61,
+    "equipment": 70,
+    "events": 146,
+    "modes": 26
+   }
+  },
+  {
+   "id": "alliance-2",
+   "name": "卫戍协议：盟约（下半）",
+   "sequence": null,
+   "phase": "ended",
+   "isCurrent": false,
+   "dataVersion": "26-10-22-14-02-11",
+   "counts": {
+    "coreBonds": 8,
+    "additionalBonds": 15,
+    "operators": 121,
+    "recruitableOperators": 110,
+    "strategies": 40,
+    "equipment": 59,
+    "events": 173,
+    "modes": 9
+   }
+  },
+  {
+   "id": "alliance-1",
+   "name": "卫戍协议：盟约（上半）",
+   "sequence": null,
+   "phase": "ended",
+   "isCurrent": false,
+   "dataVersion": "26-10-22-14-02-11",
+   "counts": {
+    "coreBonds": 6,
+    "additionalBonds": 12,
+    "operators": 96,
+    "recruitableOperators": 95,
+    "strategies": 30,
+    "equipment": 46,
+    "events": 93,
+    "modes": 7
+   }
+  }
+ ]
+}

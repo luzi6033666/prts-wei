@@ -1,0 +1,510 @@
+#!/usr/bin/env python3
+"""Build the Protocol Lab database from pinned raw sources.
+
+raw/gamedata (unpacked client data, Kengxxiao) + raw/parsed (PRTS) + /tmp/agd tables
+  -> data/seasons/<seasonId>/*.json, data/index.json, data/sources.json
+
+Every entity carries sources[], confidence, crossVerified, verifiedAt. Nothing is hand-typed here except
+season metadata taken from the P0 research reports (docs/research/version-report.md).
+Usage: python3 scripts/build/build_data.py
+"""
+import json, os, re, sys, datetime
+sys.path.insert(0, os.path.dirname(__file__))
+from traits import parse_trait
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+RAW = os.path.join(ROOT, 'raw')
+OUT = os.path.join(ROOT, 'data')
+CACHE = os.environ.get('AGD_CACHE', '/tmp/agd')
+VERIFIED_AT = '2026-11-12'
+
+PROF = {'PIONEER': '先锋', 'WARRIOR': '近卫', 'TANK': '重装', 'SNIPER': '狙击', 'CASTER': '术师',
+        'MEDIC': '医疗', 'SUPPORT': '辅助', 'SPECIAL': '特种', 'TOKEN': '召唤物', 'TRAP': '装置'}
+
+
+def jload(p):
+    with open(p, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def jdump(obj, p):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+
+
+def strip(s):
+    if s is None:
+        return None
+    s = s.replace('\\n', '\n')
+    s = re.sub(r'<@[^>]*>|</>|<\$[^>]*>', '', s)
+    return s.strip()
+
+
+def fmt_skill(desc, bb):
+    """Substitute {key:0%} placeholders in a skill description with blackboard values."""
+    vals = {x['key'].lower(): x['value'] for x in bb}
+    def rep(m):
+        neg, key, f = m.group(1), m.group(2).lower(), m.group(3) or ''
+        if key not in vals:
+            return m.group(0)
+        v = vals[key] * (-1 if neg else 1)
+        if f.endswith('%'):
+            dec = len(f.split('.')[1]) - 1 if '.' in f else 0
+            return f'{v * 100:.{dec}f}%'
+        return ('%g' % v)
+    return strip(re.sub(r'\{(-)?([^{}:]+)(?::([^{}]*))?\}', rep, desc or ''))
+
+
+def find_container(d, key):
+    if isinstance(d, dict):
+        if key in d:
+            return d
+        for v in d.values():
+            r = find_container(v, key)
+            if r is not None:
+                return r
+    return None
+
+
+def src(sid, ref=None):
+    return {'sourceId': sid, 'ref': ref} if ref else {'sourceId': sid}
+
+
+# ---------------------------------------------------------------- season definitions
+SEASONS = [
+    {
+        'id': 'regulation-s1', 'name': '卫戍协议·规程', 'subtitle': 'STRONGHOLD PROTOCOL: REGULATION',
+        'sequence': 'Ⅰ', 'phase': 'open', 'isCurrent': True, 'server': 'CN',
+        'actId': 'act3autochess', 'versionId': 'V3_1',
+        'gamedata': 'autochess_current.json', 'prts': 'guicheng_record.json',
+        'gdSource': 'src-gd-kengxxiao', 'prtsSource': 'src-prts-record',
+        'dataVersion': '26-11-06-12-56-09', 'clientVersion': '2.7.91',
+        'dates': {
+            'plannedOpen': {'value': '2026-11-08T16:00:00+08:00', 'confidence': 'A', 'sources': ['src-official-0787']},
+            'actualOpen': {'value': '2026-11-08T17:45:00+08:00', 'confidence': 'B', 'note': '服务器延迟开启；时刻取自官网维护结束公告的列表时间，正文无具体时刻', 'sources': ['src-official-0786', 'src-official-5197']},
+            'seasonEnd': {'value': '2027-11-07T03:59:00+08:00', 'confidence': 'C', 'note': '仅见于 PRTS 活动信息模板，官方未公布，解包 endTime 为 2099 年常驻占位值', 'sources': ['src-prts-main']},
+            'contentUpdate': {'value': None, 'confidence': None, 'note': '官方称开放期内将进行一次内容更新，日期未公布', 'sources': ['src-official-0787']},
+            'revisionPeriod': {'value': None, 'confidence': None, 'note': '未公布', 'sources': []},
+            'terminationPeriod': {'value': None, 'confidence': None, 'note': '未公布', 'sources': []},
+        },
+    },
+    {
+        'id': 'alliance-2', 'name': '卫戍协议：盟约（下半）', 'subtitle': 'STRONGHOLD PROTOCOL: ALLIANCE',
+        'sequence': None, 'phase': 'ended', 'isCurrent': False, 'server': 'CN',
+        'actId': 'act2autochess', 'versionId': None,
+        'gamedata': 'autochess_mengyue_act2autochess.json', 'prts': 'mengyue2_record.json',
+        'gdSource': 'src-gd-kengxxiao-prev', 'prtsSource': 'src-prts-mengyue2',
+        'dataVersion': '26-10-22-14-02-11', 'clientVersion': '2.7.81',
+        'dates': {
+            'plannedOpen': {'value': '2026-03-14T16:00:00+08:00', 'confidence': 'B', 'sources': ['src-gd-kengxxiao-prev']},
+            'seasonEnd': {'value': '2026-04-25T03:59:00+08:00', 'confidence': 'B', 'sources': ['src-gd-kengxxiao-prev']},
+        },
+        'note': '历史版本：仅供对比，数据为 2026-10-24 解包最终快照（赛季中途有棋子增补，不反映逐版本变化）',
+    },
+    {
+        'id': 'alliance-1', 'name': '卫戍协议：盟约（上半）', 'subtitle': 'STRONGHOLD PROTOCOL: ALLIANCE',
+        'sequence': None, 'phase': 'ended', 'isCurrent': False, 'server': 'CN',
+        'actId': 'act1autochess', 'versionId': None,
+        'gamedata': 'autochess_mengyue_act1autochess.json', 'prts': 'mengyue_record.json',
+        'gdSource': 'src-gd-kengxxiao-prev', 'prtsSource': 'src-prts-mengyue',
+        'dataVersion': '26-10-22-14-02-11', 'clientVersion': '2.7.81',
+        'dates': {
+            'plannedOpen': {'value': '2025-11-14T16:00:00+08:00', 'confidence': 'B', 'sources': ['src-gd-kengxxiao-prev']},
+            'seasonEnd': {'value': '2025-12-12T03:59:00+08:00', 'confidence': 'B', 'sources': ['src-gd-kengxxiao-prev']},
+        },
+        'note': '历史版本：仅供对比',
+    },
+]
+
+_SUB = os.path.join(RAW, 'gamedata', 'tables_subset.json')
+if os.path.exists(_SUB):  # pinned subset committed with the repo (see _meta inside)
+    _t = jload(_SUB)
+    ct, st, ue = _t['character_table'], _t['skill_table'], _t['uniequip_table']
+else:  # full tables downloaded by scripts/extract_autochess.py into AGD_CACHE
+    ct = jload(os.path.join(CACHE, '6f63c14e27_character_table.json'))
+    st = jload(os.path.join(CACHE, '6f63c14e27_skill_table.json'))
+    ue = jload(os.path.join(CACHE, '6f63c14e27_uniequip_table.json'))['equipDict']
+
+
+def char_info(char_id, tmpl_id):
+    c = ct.get(char_id) or {}
+    if tmpl_id and c.get('charTemplate', {}).get(tmpl_id):
+        t = c['charTemplate'][tmpl_id]
+        return {**c, 'skills': t.get('skills', c.get('skills')), 'name': t.get('name', c.get('name')),
+                'profession': t.get('profession', c.get('profession'))}
+    return c
+
+
+def skill_info(c, idx, level):
+    skills = c.get('skills') or []
+    if idx is None or idx < 0 or idx >= len(skills):
+        return None
+    sid = skills[idx]['skillId']
+    s = st.get(sid)
+    if not s:
+        return {'skillId': sid, 'name': None}
+    lv = s['levels'][min(level, len(s['levels'])) - 1]
+    sp = lv.get('spData') or {}
+    return {'skillId': sid, 'index': idx, 'name': lv.get('name'), 'level': level,
+            'description': fmt_skill(lv.get('description'), lv.get('blackboard') or []),
+            'skillType': lv.get('skillType'), 'durationType': lv.get('durationType'), 'duration': lv.get('duration'),
+            'spType': sp.get('spType'), 'spCost': sp.get('spCost'), 'initSp': sp.get('initSp'),
+            'maxChargeTime': sp.get('maxChargeTime')}
+
+
+PHASE_NUM = {'PHASE_0': 0, 'PHASE_1': 1, 'PHASE_2': 2}
+
+
+def build_season(S):
+    gd_all = jload(os.path.join(RAW, 'gamedata', S['gamedata']))
+    G = gd_all.get('global')
+    if isinstance(G, str):  # act1 file points to the shared global block saved with act2
+        G = jload(os.path.join(RAW, 'gamedata', 'autochess_mengyue_act2autochess.json'))['global']
+    V = gd_all['season'][S['versionId']] if S['versionId'] else gd_all['season']
+    P = jload(os.path.join(RAW, 'parsed', S['prts']))
+    sid = S['id']
+    GD, PR = S['gdSource'], S['prtsSource']
+    issues = []
+
+    gbond = G.get('bondInfoDict', {})
+    eff_desc = V.get('effectDescParamDataDict', {})
+    ebuf = V.get('effectBuffInfoDataDict', {})
+    einfo = V.get('effectInfoDataDict', {})
+
+    # ---------- operators (chess) ----------
+    shop = V['charShopChessDatas']
+    chess = V['charChessDataDict']
+    gar = V.get('garrisonDataDict', {})
+    tier_status = {}
+    for lvl, rows in (V.get('shopCharChessInfoData') or {}).items():
+        for r in rows:
+            tier_status[(int(lvl), r['isGolden'])] = r
+    prts_ops = {o['name']: o for o in P['operators']}
+    chess_to_op = {}
+    ops = {}
+    for cid, sh in shop.items():
+        if sh['chessType'] == 'DIY' or not sh.get('charId'):
+            continue
+        char_id, tmpl = sh['charId'], sh.get('tmplId')
+        opid = 'op.' + (tmpl or char_id)
+        a = chess.get(cid, {})
+        b = chess.get(sh.get('goldenChessId') or '', {})
+        chess_to_op[cid] = opid
+        if sh.get('goldenChessId'):
+            chess_to_op[sh['goldenChessId']] = opid
+        if opid in ops:
+            continue
+        c = char_info(char_id, tmpl)
+        name = c.get('name')
+
+        def trait_text(x):
+            if x.get('desc'):
+                return strip(x['desc'])
+            return strip('\n'.join(gar[g]['garrisonDesc'] for g in (x.get('garrisonIds') or []) if g in gar)) or None
+        ta, tb = trait_text(a), trait_text(b)
+        gtype = None
+        if a.get('garrisonIds'):
+            gtype = gar.get(a['garrisonIds'][0], {}).get('eventTypeDesc')
+        lvl = sh['chessLevel']
+        stat_a = a.get('status') or {}
+        stat_b = b.get('status') or {}
+        def status(x):
+            return {'elite': PHASE_NUM.get(x.get('evolvePhase')), 'level': x.get('charLevel'),
+                    'skillLevel': x.get('skillLevel'), 'moduleLevel': x.get('equipLevel')} if x else None
+        def price(golden):
+            r = tier_status.get((lvl, golden))
+            return {'buy': r['purchasePrice'], 'sell': r['chessSoldPrice']} if r else None
+        dsi = sh.get('defaultSkillIndex')
+        uni = sh.get('defaultUniEquipId')
+        p = prts_ops.get(name)
+        bonds = ['bond.' + x for x in (a.get('bondIds') or [])]
+        cross = bool(p) and p['tier_from_table'] == lvl and sorted(p['bonds']) == sorted(gbond.get(x[5:], {}).get('name') or V['bondInfoDict'].get(x[5:], {}).get('name') for x in bonds)
+        if not p:
+            issues.append(f'operator {name} not in PRTS')
+        ops[opid] = {
+            'id': opid, 'seasonId': sid, 'name': name, 'charId': char_id, 'templateId': tmpl,
+            'appellation': c.get('appellation'),
+            'profession': c.get('profession'), 'professionName': PROF.get(c.get('profession')),
+            'subProfessionId': c.get('subProfessionId'), 'position': c.get('position'),
+            'rarity': int(c['rarity'].split('_')[1]) if c.get('rarity') else None,
+            'tier': lvl, 'chessType': sh['chessType'], 'isSpecial': bool(sh.get('isHidden')),
+            'bondIds': bonds,
+            'trait': {
+                'type': gtype,
+                'base': ta, 'elite': tb if tb else ta, 'eliteSameAsBase': (tb or ta) == ta,
+                'components': {'base': parse_trait(ta), 'elite': parse_trait(tb or ta)},
+            },
+            'states': {
+                'base': {**(status(stat_a) or {}), 'price': price(False), 'equipSlots': a.get('equipSlotNum')},
+                'elite': {**(status(stat_b) or {}), 'price': price(True), 'equipSlots': b.get('equipSlotNum'),
+                          'upgradeFrom': a.get('upgradeNum')},
+            },
+            'gameSkill': {
+                'base': skill_info(c, dsi, stat_a.get('skillLevel') or 1) if dsi is not None else None,
+                'elite': skill_info(c, dsi, stat_b.get('skillLevel') or 1) if dsi is not None else None,
+                'module': ({'id': uni, 'name': ue.get(uni, {}).get('uniEquipName')} if uni else None),
+                'note': '干员原本技能（默认携带技能，按该阶级养成状态的技能等级）；与卫戍协议特质、盟约效果相互独立',
+            },
+            'prototype': (p or {}).get('extra_params', {}).get('原型'),
+            'sources': [src(GD, f"charShopChessDatas.{cid}"), src('src-gd-kengxxiao', 'character_table/skill_table'), *( [src(PR)] if p else [])],
+            'crossVerified': cross, 'confidence': 'B' if cross else 'C', 'verifiedAt': VERIFIED_AT,
+        }
+        if p and p.get('trait_base') and strip(p['trait_base']).replace(' ', '') != (ta or '').replace(' ', '').replace('\n', ''):
+            if re.sub(r'\s', '', p['trait_base']) != re.sub(r'\s', '', ta or ''):
+                issues.append(f'trait text differs PRTS vs gamedata: {name}')
+
+    # ---------- bonds ----------
+    prts_bonds = {b['name']: b for b in P['bonds']}
+    bonds = {}
+    for bid, b in V['bondInfoDict'].items():
+        gb = gbond.get(bid, {})
+        p = prts_bonds.get(b['name'])
+        eid = b.get('effectId')
+        params = []
+        bb = {}
+        for e in ebuf.get(eid, []) or []:
+            for x in e.get('blackboard', []):
+                bb[x['key']] = x['value'] if x.get('valueStr') is None else x['valueStr']
+        dp = eff_desc.get(eid) or {}
+        for d in dp.get('descParamInfos', []):
+            def look(k):
+                if k is None: return None
+                if k in bb: return bb[k]
+                tail = k.split('.')[-1]
+                for kk, vv in bb.items():
+                    if kk.endswith(tail): return vv
+                return None
+            params.append({'baseKey': d['descParamBase'], 'perStackKey': d['descParamPerStack'],
+                           'base': look(d['descParamBase']), 'perStack': look(d['descParamPerStack']),
+                           'max': d.get('descParamMax') or None})
+        text = (p or {}).get('effect')
+        milestones = []
+        for m in re.finditer(r'<(在场(\d+)名[^>]*|每叠加(\d+)层|达到(\d+)层)>', text or ''):
+            if m.group(2): milestones.append({'type': 'people', 'value': int(m.group(2)), 'label': m.group(1)})
+            elif m.group(3): milestones.append({'type': 'every_layers', 'value': int(m.group(3)), 'label': m.group(1)})
+            else: milestones.append({'type': 'reach_layers', 'value': int(m.group(4)), 'label': m.group(1)})
+        # numeric cross-check: PRTS formula numbers vs blackboard
+        check = None
+        if text and params:
+            nums = set(re.findall(r'\((\d+(?:\.\d+)?)\+(\d+(?:\.\d+)?)×层数\)', text))
+            exp = set()
+            for pr in params:
+                if isinstance(pr['base'], (int, float)) and isinstance(pr['perStack'], (int, float)):
+                    exp.add((pr['base'], pr['perStack']))
+            ok = 0
+            for a_, b_ in nums:
+                a_, b_ = float(a_), float(b_)
+                if any((abs(x * 100 - a_) < 1e-6 and abs(y * 100 - b_) < 1e-6) or (abs(x - a_) < 1e-6 and abs(y - b_) < 1e-6) for x, y in exp):
+                    ok += 1
+            check = {'formulas': len(nums), 'matched': ok}
+            if ok < len(nums):
+                issues.append(f'bond {b["name"]}: PRTS formula numbers not all matched blackboard ({ok}/{len(nums)})')
+        members = sorted({chess_to_op[c] for c in (b.get('chessIdList') or []) if c in chess_to_op})
+        cross = bool(p) and str(p['activation_count']) == str(b['activeCount']) and sorted(ops[m]['name'] for m in members) == sorted(x['name'] for x in p['members'])
+        kind = 'core' if gb.get('bondType') == 'SEASON' or gb.get('isPower') else 'additional'
+        bonds['bond.' + bid] = {
+            'id': 'bond.' + bid, 'seasonId': sid, 'name': b['name'], 'kind': kind, 'iconId': b.get('iconId'),
+            'powerIds': gb.get('powerIdList'),
+            'activation': {'count': b['activeCount'], 'condition': b.get('activeCondition'),
+                           'phaseCounts': dp.get('bondPhaseCountList') or [], 'activeType': b.get('activeType'),
+                           'activeInDeck': b.get('isActiveInDeck'), 'noStack': b.get('noStack')},
+            'effect': {'text': text, 'textGame': strip(b.get('desc')), 'effectId': eid, 'params': params,
+                       'blackboard': bb, 'milestones': milestones, 'formulaCheck': check},
+            'memberIds': members,
+            'sources': [src(GD, f'bondInfoDict.{bid}'), *([src(PR)] if p else [])],
+            'crossVerified': cross, 'confidence': 'B' if cross else 'C', 'verifiedAt': VERIFIED_AT,
+        }
+    bond_by_name = {b['name']: k for k, b in bonds.items()}
+
+    # resolve trait bond names -> ids (operators now; strategies/equipment after they are built)
+    def resolve(comps, owner):
+            for comp in comps:
+                names = comp.get('target', {}).get('bonds') if comp.get('target') else comp.get('bonds')
+                if names is None:
+                    continue
+                ids = []
+                for n in names:
+                    if n in bond_by_name: ids.append(bond_by_name[n])
+                    else: issues.append(f'{owner}: component references unknown bond {n}')
+                if comp.get('target'): comp['target']['bondIds'] = ids
+                else: comp['bondIds'] = ids
+                comp.pop('bonds', None)
+                if comp.get('target'): comp['target'].pop('bonds', None)
+    for o in ops.values():
+        resolve(o['trait']['components']['base'], o['name']); resolve(o['trait']['components']['elite'], o['name'])
+
+    # ---------- strategies ----------
+    eff_to_bond = {v.get('effectId'): 'bond.' + k for k, v in V['bondInfoDict'].items()}
+    def bb_of(eid):
+        out = {}
+        for e in ebuf.get(eid, []) or []:
+            for x in e.get('blackboard', []):
+                out[x['key']] = x['value'] if x.get('valueStr') is None else x['valueStr']
+        return out
+    def replacements(eid):
+        res = []
+        for e in ebuf.get(eid, []) or []:
+            if e.get('key') != 'auto_chess_effect_replace':
+                continue
+            for x in e.get('blackboard', []):
+                frm, to = x['key'], x.get('valueStr')
+                bond_id = eff_to_bond.get(frm)
+                res.append({'bondId': bond_id, 'fromEffectId': frm, 'toEffectId': to,
+                            'params': bb_of(to), 'paramsAvailable': bool(ebuf.get(to))})
+        return res
+    gband = G.get('bandDataDict', {})
+    skinfo = V.get('skillInfoDataDict', {})
+    prts_str = {s['name']: s for s in P['strategies']}
+    strategies = {}
+    modes = V.get('modeDataDict', {})
+    for bid, b in V['bandDataListDict'].items():
+        eff = einfo.get(b['effectId'], {})
+        name = eff.get('effectName')
+        desc = strip(b.get('bandDesc'))
+        desc_body = re.sub(r'^【[^】]*】\s*', '', desc or '')
+        sk = skinfo.get(b['effectId'])
+        p = prts_str.get(name)
+        rel = [('bond.' + x) for x in (b.get('relateBondList') or [])]
+        mentioned = sorted({bond_by_name[n] for n in re.findall(r'【([^】]+)】', desc_body) if n in bond_by_name})
+        bbs = {}
+        for e in ebuf.get(b['effectId'], []) or []:
+            bbs.setdefault(e['key'], []).append({x['key']: (x['value'] if x.get('valueStr') is None else x['valueStr']) for x in e.get('blackboard', [])})
+        cross = bool(p) and re.sub(r'\s', '', p['effect'] or '') == re.sub(r'\s', '', desc_body) and str(p['hp']) == str(b['totalHp'])
+        strategies['strat.' + bid] = {
+            'id': 'strat.' + bid, 'seasonId': sid, 'name': name, 'initiator': gband.get(bid, {}).get('bandName') or (p or {}).get('initiator'),
+            'bandType': b.get('bandType'), 'initialHp': b.get('totalHp'),
+            'effect': desc_body,
+            'skill': ({'type': sk['skillType'], 'cost': sk['skillCost'], 'availType': sk['skillAvailType'],
+                       'availCount': sk['skillAvailCount'], 'targetType': sk.get('targetType'),
+                       'targetFilter': sk.get('targetFilterType'), 'targetTip': strip(sk.get('targetTip'))} if sk else None),
+            'params': bbs,
+            'relatedBondIds': sorted(set(rel) | set(mentioned)), 'declaredBondIds': rel,
+            'inactiveModeIds': ['mode.' + m for m in (b.get('inactiveModeIdList') or [])],
+            'components': parse_trait(desc_body),
+            'bondEffectReplacements': replacements(b['effectId']),
+            'unlock': strip(gband.get(bid, {}).get('unlockDesc')) or ((p or {}).get('unlock') or None),
+            'sources': [src(GD, f'bandDataListDict.{bid}'), *([src(PR)] if p else [])],
+            'crossVerified': cross, 'confidence': 'B' if cross else 'C', 'verifiedAt': VERIFIED_AT,
+        }
+
+    # ---------- equipment ----------
+    tshop = V.get('trapShopChessDatas', {})
+    tchess = V.get('trapChessDataDict', {})
+    prts_eq = {e['name']: e for e in P['equipment']}
+    equipment = {}
+    item_to_eq = {}
+    for iid, t in tshop.items():
+        eqid = 'equip.' + t['trapId']
+        item_to_eq[iid] = eqid
+        if t.get('goldenItemId'): item_to_eq[t['goldenItemId']] = eqid
+    for iid, t in tshop.items():
+        a = tchess.get(iid, {}); g = tchess.get(t.get('goldenItemId') or '', {})
+        name = (ct.get(t['trapId']) or {}).get('name')
+        p = prts_eq.get(name)
+        ea, eg = einfo.get(a.get('effectId'), {}), einfo.get(g.get('effectId'), {})
+        def fuse(x):
+            if not x.get('canFuse'): return None
+            return {'with': item_to_eq.get(x.get('fuseWith')), 'result': item_to_eq.get(x.get('fuseResult'))}
+        cross = bool(p) and str(p['tier']) == str(t['itemLevel']) and str(p['price']) == str(a.get('purchasePrice'))
+        bbs = {}
+        for e in ebuf.get(a.get('effectId'), []) or []:
+            for x in e.get('blackboard', []):
+                bbs[x['key']] = x['value'] if x.get('valueStr') is None else x['valueStr']
+        equipment[item_to_eq[iid]] = {
+            'id': item_to_eq[iid], 'seasonId': sid, 'name': name, 'trapId': t['trapId'], 'type': t.get('itemType'),
+            'tier': t['itemLevel'], 'price': a.get('purchasePrice'), 'hideInShop': t.get('hideInShop'),
+            'effect': {'base': strip(ea.get('effectDesc')), 'advanced': strip(eg.get('effectDesc')), 'textPrts': (p or {}).get('effect')},
+            'params': bbs,
+            'giveBondId': ('bond.' + a['giveBondId']) if a.get('giveBondId') and a.get('canGiveBond') else None,
+            'themeBondId': ('bond.' + a['giveBondId']) if a.get('giveBondId') and ('bond.' + a['giveBondId']) in bonds else None,
+            'upgradeNum': a.get('upgradeNum'), 'fuse': fuse(a),
+            'components': {'base': parse_trait(strip(ea.get('effectDesc'))), 'advanced': parse_trait(strip(eg.get('effectDesc')))},
+            'description': (p or {}).get('description'),
+            'sources': [src(GD, f'trapShopChessDatas.{iid}'), *([src(PR)] if p else [])],
+            'crossVerified': cross, 'confidence': 'B' if cross else 'C', 'verifiedAt': VERIFIED_AT,
+        }
+    for s_ in strategies.values():
+        resolve(s_['components'], s_['name'])
+    for e_ in equipment.values():
+        resolve(e_['components']['base'], e_['name']); resolve(e_['components']['advanced'], e_['name'])
+    eq_by_name = {e['name']: k for k, e in equipment.items()}
+    # equipment referenced by name in traits / bonds / strategies
+    def eq_refs(text):
+        return sorted({eq_by_name[n] for n in eq_by_name if n and text and n in text})
+    for o in ops.values():
+        o['equipmentRefIds'] = eq_refs((o['trait']['base'] or '') + (o['trait']['elite'] or ''))
+    for b in bonds.values():
+        b['equipmentRefIds'] = eq_refs((b['effect']['text'] or '') + (b['effect']['textGame'] or ''))
+    for s in strategies.values():
+        s['equipmentRefIds'] = eq_refs(s['effect'])
+        s['operatorRefIds'] = sorted({k for k, o in ops.items() if o['name'] and len(o['name']) > 1 and o['name'] in s['effect']})
+
+    # ---------- events (机变) ----------
+    events = []
+    einfo_by_name = {}
+    for k, v in einfo.items():
+        if v.get('effectType') in ('ENEMY_GAIN', 'BUFF_GAIN', 'ENEMY'):
+            einfo_by_name.setdefault(v.get('effectName'), []).append((k, v))
+    norm_ = lambda x: re.sub(r'\s', '', x or '')
+    for e in P.get('jibian', []):
+        cands_ = einfo_by_name.get(e['name'], [])
+        g = next((c for c in cands_ if norm_(strip(c[1].get('effectDesc'))) == norm_(e['effect'])), cands_[0] if cands_ else None)
+        same = bool(g) and re.sub(r'\s', '', strip(g[1].get('effectDesc')) or '') == re.sub(r'\s', '', e['effect'] or '')
+        if g and not same:
+            issues.append(f'event {e["name"]}: PRTS text differs from gamedata')
+        events.append({'id': f"event.{len(events) + 1:03d}", 'seasonId': sid, 'group': e['group'], 'name': e['name'],
+                       'effect': e['effect'], 'bondIds': sorted({bond_by_name[n] for n in re.findall(r'【([^】]+)】', e['effect'] or '') if n in bond_by_name}),
+                       'effectId': g[0] if g else None, 'goldReward': (g[1].get('enemyPrice') or None) if g else None,
+                       'sources': [*([src(GD, f'effectInfoDataDict.{g[0]}')] if g else []), src(PR)],
+                       'crossVerified': same, 'confidence': 'B' if same else 'C', 'verifiedAt': VERIFIED_AT})
+    choice_groups = [{'id': 'choice.' + k, 'name': v['name'], 'type': v['choiceType'], 'desc': strip(v['desc'])} for k, v in (V.get('effectChoiceInfoDict') or {}).items()]
+
+    # ---------- modes ----------
+    mode_list = [{'id': 'mode.' + k, 'name': m['name'], 'code': m.get('code'), 'type': m.get('modeType'),
+                  'difficulty': m.get('modeDifficulty'), 'unlockText': strip(m.get('unlockText')),
+                  'activeBondIds': ['bond.' + x for x in (m.get('activeBondIdList') or []) if 'bond.' + x in bonds],
+                  'shopLevels': (V.get('shopLevelDataDict') or {}).get(k)} for k, m in modes.items()]
+
+    const = V.get('constData') or {}
+    season = {k: v for k, v in S.items() if k not in ('gamedata', 'prts', 'gdSource', 'prtsSource')}
+    season.update({
+        'constants': {'maxBoard': const.get('maxBattleChessCnt'), 'maxDeck': const.get('maxDeckChessCnt'),
+                      'maxDeckEquipment': const.get('maxDeckEquipmentChessCnt'), 'refreshPrice': const.get('shopRefreshPrice'),
+                      'borrowCount': const.get('borrowCount'), 'diyLimitPerTier': const.get('diyCharLimitForLevels'),
+                      'bondVoiceLayers': const.get('bondVoiceLayers')},
+        'tierPricing': [{'tier': k[0], 'golden': k[1], 'buy': v['purchasePrice'], 'sell': v['chessSoldPrice'],
+                         'elite': PHASE_NUM.get(v['evolvePhase']), 'level': v['charLevel'], 'skillLevel': v['skillLevel'],
+                         'moduleLevel': v['equipLevel']} for k, v in sorted(tier_status.items())],
+        'diySlots': sum(1 for s_ in shop.values() if s_['chessType'] == 'DIY'),
+        'sources': [S['gdSource'], S['prtsSource']],
+        'counts': {'coreBonds': sum(1 for b in bonds.values() if b['kind'] == 'core'),
+                   'additionalBonds': sum(1 for b in bonds.values() if b['kind'] == 'additional'),
+                   'operators': len(ops), 'recruitableOperators': sum(1 for o in ops.values() if not o['isSpecial']),
+                   'strategies': len(strategies), 'equipment': len(equipment), 'events': len(events), 'modes': len(mode_list)},
+        'buildIssues': issues,
+    })
+    out = os.path.join(OUT, 'seasons', sid)
+    jdump(season, os.path.join(out, 'season.json'))
+    jdump(sorted(bonds.values(), key=lambda b: (b['kind'] != 'core', b['id'])), os.path.join(out, 'bonds.json'))
+    jdump(sorted(ops.values(), key=lambda o: (o['tier'], o['id'])), os.path.join(out, 'operators.json'))
+    jdump(list(strategies.values()), os.path.join(out, 'strategies.json'))
+    jdump(sorted(equipment.values(), key=lambda e: (e['tier'], e['id'])), os.path.join(out, 'equipment.json'))
+    jdump({'events': events, 'choiceGroups': choice_groups}, os.path.join(out, 'events.json'))
+    jdump(mode_list, os.path.join(out, 'modes.json'))
+    return season
+
+
+def main():
+    built = [build_season(S) for S in SEASONS]
+    jdump({'current': 'regulation-s1', 'generatedAt': VERIFIED_AT,
+           'seasons': [{'id': s['id'], 'name': s['name'], 'sequence': s['sequence'], 'phase': s['phase'],
+                        'isCurrent': s['isCurrent'], 'dataVersion': s['dataVersion'], 'counts': s['counts']} for s in built]},
+          os.path.join(OUT, 'index.json'))
+    for s in built:
+        print(s['id'], s['counts'], 'issues:', len(s['buildIssues']))
+        for i in s['buildIssues'][:15]: print('   ', i)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,6523 @@
+{
+ "_meta": {
+  "source_repo": "https://github.com/Kengxxiao/ArknightsGameData",
+  "commit": "fe7d8d05ed",
+  "file": "zh_CN/gamedata/excel/activity_table.json",
+  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/fe7d8d05ed/zh_CN/gamedata/excel/activity_table.json",
+  "accessed": "2026-11-12 17:00 UTC+8",
+  "activity_basicInfo": {
+   "act2autochess": {
+    "id": "act2autochess",
+    "type": "AUTOCHESS_SEASON",
+    "displayType": "NONE",
+    "name": "卫戍协议:盟约",
+    "startTime": 1773475200,
+    "endTime": 1777060799,
+    "rewardEndTime": 1777319999,
+    "displayOnHome": true,
+    "hasStage": true,
+    "templateShopId": null,
+    "medalGroupId": null,
+    "ungroupedMedalIds": [
+     "medal_activity_2autochess_01",
+     "medal_activity_2autochess_02",
+     "medal_activity_2autochess_03",
+     "medal_activity_2autochess_04",
+     "medal_activity_2autochess_05"
+    ],
+    "isReplicate": false,
+    "needFixedSync": false,
+    "trapDomainId": null,
+    "recType": "SPECIAL",
+    "isPageEntry": false,
+    "isMagnify": false,
+    "picGroup": [],
+    "usePicGroup": false,
+    "startTime_cn": "2026-03-14 16:00 UTC+8",
+    "endTime_cn": "2026-04-25 03:59 UTC+8"
+   },
+   "act1autochess": {
+    "id": "act1autochess",
+    "type": "AUTOCHESS_SEASON",
+    "displayType": "NONE",
+    "name": "卫戍协议:盟约",
+    "startTime": 1763107200,
+    "endTime": 1765483199,
+    "rewardEndTime": 1765742399,
+    "displayOnHome": true,
+    "hasStage": true,
+    "templateShopId": null,
+    "medalGroupId": null,
+    "ungroupedMedalIds": [
+     "medal_activity_1autochess_01",
+     "medal_activity_1autochess_02",
+     "medal_activity_1autochess_03",
+     "medal_activity_1autochess_04",
+     "medal_activity_1autochess_05"
+    ],
+    "isReplicate": false,
+    "needFixedSync": false,
+    "trapDomainId": null,
+    "recType": "SPECIAL",
+    "isPageEntry": false,
+    "isMagnify": false,
+    "picGroup": [],
+    "usePicGroup": false,
+    "startTime_cn": "2025-11-14 16:00 UTC+8",
+    "endTime_cn": "2025-12-12 03:59 UTC+8"
+   },
+   "act1vautochess": {
+    "id": "act1vautochess",
+    "type": "AUTOCHESS_VERIFY1",
+    "displayType": "NONE",
+    "name": "卫戍协议",
+    "startTime": 1731657600,
+    "endTime": 1732823999,
+    "rewardEndTime": 1733083199,
+    "displayOnHome": true,
+    "hasStage": true,
+    "templateShopId": null,
+    "medalGroupId": null,
+    "ungroupedMedalIds": [
+     "medal_activity_1vautochess_01",
+     "medal_activity_1vautochess_02",
+     "medal_activity_1vautochess_03",
+     "medal_activity_1vautochess_04",
+     "medal_activity_1vautochess_05"
+    ],
+    "isReplicate": false,
+    "needFixedSync": false,
+    "trapDomainId": null,
+    "recType": "SPECIAL",
+    "isPageEntry": true,
+    "isMagnify": false,
+    "picGroup": [],
+    "usePicGroup": false,
+    "startTime_cn": "2024-11-15 16:00 UTC+8",
+    "endTime_cn": "2024-11-29 03:59 UTC+8"
+   }
+  },
+  "note": "盟约 (act1autochess=上半, act2autochess=下半)"
+ },
+ "act1autochess": {
+  "chars": [
+   {
+    "chessId": "chess_char_1_01_a",
+    "goldenChessId": "chess_char_1_01_b",
+    "charId": "char_498_inside",
+    "name": "隐现",
+    "appellation": "Insider",
+    "rarity": "TIER_5",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_inside",
+    "bondIds": [
+     "lateranoShip"
+    ],
+    "bondNames": [
+     "拉特兰"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_02_a",
+    "goldenChessId": "chess_char_1_02_b",
+    "charId": "char_198_blackd",
+    "name": "讯使",
+    "appellation": "Courier",
+    "rarity": "TIER_4",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_blackd",
+    "bondIds": [
+     "kjeragShip",
+     "indomShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_03_a",
+    "goldenChessId": "chess_char_1_03_b",
+    "charId": "char_306_leizi",
+    "name": "惊蛰",
+    "appellation": "Leizi",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_leizi",
+    "bondIds": [
+     "yanShip"
+    ],
+    "bondNames": [
+     "炎"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_04_a",
+    "goldenChessId": "chess_char_1_04_b",
+    "charId": "char_143_ghost",
+    "name": "幽灵鲨",
+    "appellation": "Specter",
+    "rarity": "TIER_5",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_ghost",
+    "bondIds": [
+     "egirShip"
+    ],
+    "bondNames": [
+     "阿戈尔"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_05_a",
+    "goldenChessId": "chess_char_1_05_b",
+    "charId": "char_290_vigna",
+    "name": "红豆",
+    "appellation": "Vigna",
+    "rarity": "TIER_4",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_vigna",
+    "bondIds": [
+     "indomShip"
+    ],
+    "bondNames": [
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_06_a",
+    "goldenChessId": "chess_char_1_06_b",
+    "charId": "char_133_mm",
+    "name": "梅",
+    "appellation": "May",
+    "rarity": "TIER_4",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_mm",
+    "bondIds": [
+     "victoriaShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "维多利亚",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_07_a",
+    "goldenChessId": "chess_char_1_07_b",
+    "charId": "char_140_whitew",
+    "name": "拉普兰德",
+    "appellation": "Lappland",
+    "rarity": "TIER_5",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_whitew",
+    "bondIds": [
+     "emptyShip"
+    ],
+    "bondNames": [
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_08_a",
+    "goldenChessId": "chess_char_1_08_b",
+    "charId": "char_102_texas",
+    "name": "德克萨斯",
+    "appellation": "Texas",
+    "rarity": "TIER_5",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_texas",
+    "bondIds": [
+     "swiftShip"
+    ],
+    "bondNames": [
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_09_a",
+    "goldenChessId": "chess_char_1_09_b",
+    "charId": "char_4100_caper",
+    "name": "跃跃",
+    "appellation": "Caper",
+    "rarity": "TIER_4",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_caper",
+    "bondIds": [
+     "preciShip"
+    ],
+    "bondNames": [
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_10_a",
+    "goldenChessId": "chess_char_1_10_b",
+    "charId": "char_150_snakek",
+    "name": "蛇屠箱",
+    "appellation": "Cuora",
+    "rarity": "TIER_4",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_snakek",
+    "bondIds": [
+     "steadShip"
+    ],
+    "bondNames": [
+     "坚守"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_11_a",
+    "goldenChessId": "chess_char_1_11_b",
+    "charId": "char_109_fmout",
+    "name": "远山",
+    "appellation": "Gitano",
+    "rarity": "TIER_4",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_fmout",
+    "bondIds": [
+     "miraShip",
+     "visiShip"
+    ],
+    "bondNames": [
+     "奇迹",
+     "远见"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_12_a",
+    "goldenChessId": "chess_char_1_12_b",
+    "charId": "char_215_mantic",
+    "name": "狮蝎",
+    "appellation": "Manticore",
+    "rarity": "TIER_5",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_mantic",
+    "bondIds": [
+     "sargonShip",
+     "raidShip"
+    ],
+    "bondNames": [
+     "萨尔贡",
+     "突袭"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_13_a",
+    "goldenChessId": "chess_char_1_13_b",
+    "charId": "char_230_savage",
+    "name": "暴行",
+    "appellation": "Savage",
+    "rarity": "TIER_5",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_savage",
+    "bondIds": [
+     "deputShip"
+    ],
+    "bondNames": [
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_14_a",
+    "goldenChessId": "chess_char_1_14_b",
+    "charId": "char_4004_pudd",
+    "name": "布丁",
+    "appellation": "Pudding",
+    "rarity": "TIER_4",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_pudd",
+    "bondIds": [
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_15_a",
+    "goldenChessId": "chess_char_1_15_b",
+    "charId": "char_616_pithst",
+    "name": "盟约·辅助干员",
+    "appellation": "Alliance/Supportive Opertator",
+    "rarity": "TIER_4",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "NORMAL",
+    "isHidden": true,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_pithst",
+    "bondIds": [
+     "maniShip",
+     "emptyShip"
+    ],
+    "bondNames": [
+     "调和",
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_01_a",
+    "goldenChessId": "chess_char_2_01_b",
+    "charId": "char_279_excu",
+    "name": "送葬人",
+    "appellation": "Executor",
+    "rarity": "TIER_5",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_excu",
+    "bondIds": [
+     "lateranoShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "拉特兰",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_02_a",
+    "goldenChessId": "chess_char_2_02_b",
+    "charId": "char_108_silent",
+    "name": "赫默",
+    "appellation": "Silence",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_silent",
+    "bondIds": [
+     "visiShip"
+    ],
+    "bondNames": [
+     "远见"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_03_a",
+    "goldenChessId": "chess_char_2_03_b",
+    "charId": "char_199_yak",
+    "name": "角峰",
+    "appellation": "Matterhorn",
+    "rarity": "TIER_4",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_yak",
+    "bondIds": [
+     "kjeragShip",
+     "steadShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "坚守"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_04_a",
+    "goldenChessId": "chess_char_2_04_b",
+    "charId": "char_4119_wanqin",
+    "name": "万顷",
+    "appellation": "Wanqing",
+    "rarity": "TIER_5",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_wanqin",
+    "bondIds": [
+     "yanShip"
+    ],
+    "bondNames": [
+     "炎"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_05_a",
+    "goldenChessId": "chess_char_2_05_b",
+    "charId": "char_4114_harold",
+    "name": "哈洛德",
+    "appellation": "Harold",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_harold",
+    "bondIds": [
+     "kjeragShip",
+     "victoriaShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "维多利亚"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_06_a",
+    "goldenChessId": "chess_char_2_06_b",
+    "charId": "char_4139_papyrs",
+    "name": "莎草",
+    "appellation": "Papyrus",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_papyrs",
+    "bondIds": [
+     "sargonShip"
+    ],
+    "bondNames": [
+     "萨尔贡"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_07_a",
+    "goldenChessId": "chess_char_2_07_b",
+    "charId": "char_4137_udflow",
+    "name": "深巡",
+    "appellation": "Underflow",
+    "rarity": "TIER_5",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_udflow",
+    "bondIds": [
+     "egirShip"
+    ],
+    "bondNames": [
+     "阿戈尔"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_08_a",
+    "goldenChessId": "chess_char_2_08_b",
+    "charId": "char_304_zebra",
+    "name": "暴雨",
+    "appellation": "Heavyrain",
+    "rarity": "TIER_5",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_zebra",
+    "bondIds": [
+     "sargonShip",
+     "steadShip"
+    ],
+    "bondNames": [
+     "萨尔贡",
+     "坚守"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_09_a",
+    "goldenChessId": "chess_char_2_09_b",
+    "charId": "char_337_utage",
+    "name": "宴",
+    "appellation": "Utage",
+    "rarity": "TIER_4",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_utage",
+    "bondIds": [
+     "raidShip",
+     "deputShip"
+    ],
+    "bondNames": [
+     "突袭",
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_10_a",
+    "goldenChessId": "chess_char_2_10_b",
+    "charId": "char_4040_rockr",
+    "name": "洛洛",
+    "appellation": "Rockrock",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_rockr",
+    "bondIds": [
+     "victoriaShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "维多利亚",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_11_a",
+    "goldenChessId": "chess_char_2_11_b",
+    "charId": "char_4016_kazema",
+    "name": "风丸",
+    "appellation": "Kazemaru",
+    "rarity": "TIER_5",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_kazema",
+    "bondIds": [
+     "miraShip",
+     "indomShip"
+    ],
+    "bondNames": [
+     "奇迹",
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_12_a",
+    "goldenChessId": "chess_char_2_12_b",
+    "charId": "char_237_gravel",
+    "name": "砾",
+    "appellation": "Gravel",
+    "rarity": "TIER_4",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_gravel",
+    "bondIds": [
+     "indomShip",
+     "raidShip"
+    ],
+    "bondNames": [
+     "不屈",
+     "突袭"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_13_a",
+    "goldenChessId": "chess_char_2_13_b",
+    "charId": "char_4151_tinman",
+    "name": "锡人",
+    "appellation": "Tin Man",
+    "rarity": "TIER_5",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_tinman",
+    "bondIds": [
+     "swiftShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "迅捷",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_14_a",
+    "goldenChessId": "chess_char_2_14_b",
+    "charId": "char_348_ceylon",
+    "name": "锡兰",
+    "appellation": "Ceylon",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_ceylon",
+    "bondIds": [
+     "deputShip"
+    ],
+    "bondNames": [
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_15_a",
+    "goldenChessId": "chess_char_2_15_b",
+    "charId": "char_271_spikes",
+    "name": "芳汀",
+    "appellation": "Arene",
+    "rarity": "TIER_4",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_spikes",
+    "bondIds": [
+     "lateranoShip"
+    ],
+    "bondNames": [
+     "拉特兰"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_01_a",
+    "goldenChessId": "chess_char_3_01_b",
+    "charId": "char_103_angel",
+    "name": "能天使",
+    "appellation": "Exusiai",
+    "rarity": "TIER_6",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_angel",
+    "bondIds": [
+     "lateranoShip",
+     "miraShip"
+    ],
+    "bondNames": [
+     "拉特兰",
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_02_a",
+    "goldenChessId": "chess_char_3_02_b",
+    "charId": "char_422_aurora",
+    "name": "极光",
+    "appellation": "Aurora",
+    "rarity": "TIER_5",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_aurora",
+    "bondIds": [
+     "kjeragShip"
+    ],
+    "bondNames": [
+     "谢拉格"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_03_a",
+    "goldenChessId": "chess_char_3_03_b",
+    "charId": "char_243_waaifu",
+    "name": "槐琥",
+    "appellation": "Waai Fu",
+    "rarity": "TIER_5",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_waaifu",
+    "bondIds": [
+     "yanShip",
+     "indomShip"
+    ],
+    "bondNames": [
+     "炎",
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_04_a",
+    "goldenChessId": "chess_char_3_04_b",
+    "charId": "char_1033_swire2",
+    "name": "琳琅诗怀雅",
+    "appellation": "Swire the Elegant Wit",
+    "rarity": "TIER_6",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_swire2",
+    "bondIds": [
+     "yanShip",
+     "investShip"
+    ],
+    "bondNames": [
+     "炎",
+     "投资人"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_05_a",
+    "goldenChessId": "chess_char_3_05_b",
+    "charId": "char_263_skadi",
+    "name": "斯卡蒂",
+    "appellation": "Skadi",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_skadi",
+    "bondIds": [
+     "egirShip",
+     "steadShip",
+     "raidShip"
+    ],
+    "bondNames": [
+     "阿戈尔",
+     "坚守",
+     "突袭"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_06_a",
+    "goldenChessId": "chess_char_3_06_b",
+    "charId": "char_4148_philae",
+    "name": "菲莱",
+    "appellation": "Philae",
+    "rarity": "TIER_5",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": null,
+    "bondIds": [
+     "sargonShip"
+    ],
+    "bondNames": [
+     "萨尔贡"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_07_a",
+    "goldenChessId": "chess_char_3_07_b",
+    "charId": "char_4036_forcer",
+    "name": "见行者",
+    "appellation": "Enforcer",
+    "rarity": "TIER_5",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_forcer",
+    "bondIds": [
+     "lateranoShip"
+    ],
+    "bondNames": [
+     "拉特兰"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_08_a",
+    "goldenChessId": "chess_char_3_08_b",
+    "charId": "char_4045_heidi",
+    "name": "海蒂",
+    "appellation": "Heidi",
+    "rarity": "TIER_5",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_heidi",
+    "bondIds": [
+     "victoriaShip",
+     "deputShip"
+    ],
+    "bondNames": [
+     "维多利亚",
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_09_a",
+    "goldenChessId": "chess_char_3_09_b",
+    "charId": "char_449_glider",
+    "name": "蜜莓",
+    "appellation": "Honeyberry",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_glider",
+    "bondIds": [
+     "emptyShip"
+    ],
+    "bondNames": [
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_10_a",
+    "goldenChessId": "chess_char_3_10_b",
+    "charId": "char_218_cuttle",
+    "name": "安哲拉",
+    "appellation": "Andreana",
+    "rarity": "TIER_5",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_cuttle",
+    "bondIds": [
+     "egirShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "阿戈尔",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_11_a",
+    "goldenChessId": "chess_char_3_11_b",
+    "charId": "char_4211_snhunt",
+    "name": "雪猎",
+    "appellation": "Snow Hunter",
+    "rarity": "TIER_5",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_snhunt",
+    "bondIds": [
+     "kjeragShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_12_a",
+    "goldenChessId": "chess_char_3_12_b",
+    "charId": "char_355_ethan",
+    "name": "伊桑",
+    "appellation": "Ethan",
+    "rarity": "TIER_4",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_ethan",
+    "bondIds": [
+     "emptyShip"
+    ],
+    "bondNames": [
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_13_a",
+    "goldenChessId": "chess_char_3_13_b",
+    "charId": "char_4054_malist",
+    "name": "至简",
+    "appellation": "Minimalist",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_malist",
+    "bondIds": [
+     "sargonShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "萨尔贡",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_14_a",
+    "goldenChessId": "chess_char_3_14_b",
+    "charId": "char_4013_kjera",
+    "name": "耶拉",
+    "appellation": "Kjera",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_kjera",
+    "bondIds": [
+     "kjeragShip",
+     "visiShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "远见"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_01_a",
+    "goldenChessId": "chess_char_4_01_b",
+    "charId": "char_4194_rmixer",
+    "name": "信仰搅拌机",
+    "appellation": "Sankta Miksaparato",
+    "rarity": "TIER_6",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_rmixer",
+    "bondIds": [
+     "lateranoShip",
+     "steadShip"
+    ],
+    "bondNames": [
+     "拉特兰",
+     "坚守"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_02_a",
+    "goldenChessId": "chess_char_4_02_b",
+    "charId": "char_300_phenxi",
+    "name": "菲亚梅塔",
+    "appellation": "Fiammetta",
+    "rarity": "TIER_6",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_phenxi",
+    "bondIds": [
+     "lateranoShip"
+    ],
+    "bondNames": [
+     "拉特兰"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_03_a",
+    "goldenChessId": "chess_char_4_03_b",
+    "charId": "char_174_slbell",
+    "name": "初雪",
+    "appellation": "Pramanix",
+    "rarity": "TIER_5",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_slbell",
+    "bondIds": [
+     "kjeragShip",
+     "deputShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_04_a",
+    "goldenChessId": "chess_char_4_04_b",
+    "charId": "char_4087_ines",
+    "name": "伊内丝",
+    "appellation": "Ines",
+    "rarity": "TIER_6",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_ines",
+    "bondIds": [
+     "visiShip",
+     "raidShip"
+    ],
+    "bondNames": [
+     "远见",
+     "突袭"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_05_a",
+    "goldenChessId": "chess_char_4_05_b",
+    "charId": "char_416_zumama",
+    "name": "森蚺",
+    "appellation": "Eunectes",
+    "rarity": "TIER_6",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_zumama",
+    "bondIds": [
+     "sargonShip"
+    ],
+    "bondNames": [
+     "萨尔贡"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_06_a",
+    "goldenChessId": "chess_char_4_06_b",
+    "charId": "char_1021_kroos2",
+    "name": "寒芒克洛丝",
+    "appellation": "Kroos the Keen Glint",
+    "rarity": "TIER_5",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_kroos2",
+    "bondIds": [
+     "preciShip"
+    ],
+    "bondNames": [
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_07_a",
+    "goldenChessId": "chess_char_4_07_b",
+    "charId": "char_222_bpipe",
+    "name": "风笛",
+    "appellation": "Bagpipe",
+    "rarity": "TIER_6",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_bpipe",
+    "bondIds": [
+     "victoriaShip",
+     "visiShip",
+     "indomShip"
+    ],
+    "bondNames": [
+     "维多利亚",
+     "远见",
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_08_a",
+    "goldenChessId": "chess_char_4_08_b",
+    "charId": "char_264_f12yin",
+    "name": "山",
+    "appellation": "Mountain",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_f12yin",
+    "bondIds": [
+     "investShip"
+    ],
+    "bondNames": [
+     "投资人"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_09_a",
+    "goldenChessId": "chess_char_4_09_b",
+    "charId": "char_437_mizuki",
+    "name": "水月",
+    "appellation": "Mizuki",
+    "rarity": "TIER_6",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_mizuki",
+    "bondIds": [
+     "egirShip",
+     "swiftShip"
+    ],
+    "bondNames": [
+     "阿戈尔",
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_10_a",
+    "goldenChessId": "chess_char_4_10_b",
+    "charId": "char_4026_vulpis",
+    "name": "忍冬",
+    "appellation": "Vulpisfoglia",
+    "rarity": "TIER_6",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_vulpis",
+    "bondIds": [
+     "raidShip",
+     "swiftShip"
+    ],
+    "bondNames": [
+     "突袭",
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_11_a",
+    "goldenChessId": "chess_char_4_11_b",
+    "charId": "char_171_bldsk",
+    "name": "华法琳",
+    "appellation": "Warfarin",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_bldsk",
+    "bondIds": [
+     "miraShip"
+    ],
+    "bondNames": [
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_12_a",
+    "goldenChessId": "chess_char_4_12_b",
+    "charId": "char_135_halo",
+    "name": "星源",
+    "appellation": "Astgenne",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_halo",
+    "bondIds": [
+     "miraShip"
+    ],
+    "bondNames": [
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_13_a",
+    "goldenChessId": "chess_char_4_13_b",
+    "charId": "char_206_gnosis",
+    "name": "灵知",
+    "appellation": "Gnosis",
+    "rarity": "TIER_6",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_gnosis",
+    "bondIds": [
+     "kjeragShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_14_a",
+    "goldenChessId": "chess_char_4_14_b",
+    "charId": "char_373_lionhd",
+    "name": "莱恩哈特",
+    "appellation": "Leonhardt",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_lionhd",
+    "bondIds": [
+     "swiftShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "迅捷",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_15_a",
+    "goldenChessId": "chess_char_4_15_b",
+    "charId": "char_473_mberry",
+    "name": "桑葚",
+    "appellation": "Mulberry",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_mberry",
+    "bondIds": [
+     "yanShip",
+     "deputShip"
+    ],
+    "bondNames": [
+     "炎",
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_16_a",
+    "goldenChessId": "chess_char_4_16_b",
+    "charId": "char_1028_texas2",
+    "name": "缄默德克萨斯",
+    "appellation": "Texas the Omertosa",
+    "rarity": "TIER_6",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_texas2",
+    "bondIds": [
+     "raidShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "突袭",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_17_a",
+    "goldenChessId": "chess_char_4_17_b",
+    "charId": "char_017_huang",
+    "name": "煌",
+    "appellation": "Blaze",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_huang",
+    "bondIds": [
+     "yanShip",
+     "victoriaShip"
+    ],
+    "bondNames": [
+     "炎",
+     "维多利亚"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_18_a",
+    "goldenChessId": "chess_char_4_18_b",
+    "charId": "char_345_folnic",
+    "name": "亚叶",
+    "appellation": "Folinic",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_folnic",
+    "bondIds": [
+     "deputShip",
+     "emptyShip"
+    ],
+    "bondNames": [
+     "助力",
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_01_a",
+    "goldenChessId": "chess_char_5_01_b",
+    "charId": "char_1032_excu2",
+    "name": "圣约送葬人",
+    "appellation": "Executor the Ex Foedere",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_excu2",
+    "bondIds": [
+     "lateranoShip",
+     "visiShip"
+    ],
+    "bondNames": [
+     "拉特兰",
+     "远见"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_02_a",
+    "goldenChessId": "chess_char_5_02_b",
+    "charId": "char_472_pasngr",
+    "name": "异客",
+    "appellation": "Passenger",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_pasngr",
+    "bondIds": [
+     "sargonShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "萨尔贡",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_03_a",
+    "goldenChessId": "chess_char_5_03_b",
+    "charId": "char_1040_blaze2",
+    "name": "烛煌",
+    "appellation": "Blaze the Igniting Spark",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_blaze2",
+    "bondIds": [
+     "victoriaShip",
+     "yanShip"
+    ],
+    "bondNames": [
+     "维多利亚",
+     "炎"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_04_a",
+    "goldenChessId": "chess_char_5_04_b",
+    "charId": "char_4121_zuole",
+    "name": "左乐",
+    "appellation": "Zuo Le",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_zuole",
+    "bondIds": [
+     "yanShip"
+    ],
+    "bondNames": [
+     "炎"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_05_a",
+    "goldenChessId": "chess_char_5_05_b",
+    "charId": "char_4145_ulpia",
+    "name": "乌尔比安",
+    "appellation": "Ulpianus",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_ulpia",
+    "bondIds": [
+     "egirShip"
+    ],
+    "bondNames": [
+     "阿戈尔"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_06_a",
+    "goldenChessId": "chess_char_5_06_b",
+    "charId": "char_474_glady",
+    "name": "歌蕾蒂娅",
+    "appellation": "Gladiia",
+    "rarity": "TIER_6",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_glady",
+    "bondIds": [
+     "egirShip"
+    ],
+    "bondNames": [
+     "阿戈尔"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_07_a",
+    "goldenChessId": "chess_char_5_07_b",
+    "charId": "char_350_surtr",
+    "name": "史尔特尔",
+    "appellation": "Surtr",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_surtr",
+    "bondIds": [
+     "raidShip"
+    ],
+    "bondNames": [
+     "突袭"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_08_a",
+    "goldenChessId": "chess_char_5_08_b",
+    "charId": "char_1034_jesca2",
+    "name": "涤火杰西卡",
+    "appellation": "Jessica the Liberated",
+    "rarity": "TIER_6",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_jesca2",
+    "bondIds": [
+     "victoriaShip",
+     "investShip"
+    ],
+    "bondNames": [
+     "维多利亚",
+     "投资人"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_09_a",
+    "goldenChessId": "chess_char_5_09_b",
+    "charId": "char_4134_cetsyr",
+    "name": "魔王",
+    "appellation": "Civilight Eterna",
+    "rarity": "TIER_6",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_cetsyr",
+    "bondIds": [
+     "miraShip",
+     "emptyShip"
+    ],
+    "bondNames": [
+     "奇迹",
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_10_a",
+    "goldenChessId": "chess_char_5_10_b",
+    "charId": "char_358_lisa",
+    "name": "铃兰",
+    "appellation": "Suzuran",
+    "rarity": "TIER_6",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_lisa",
+    "bondIds": [
+     "emptyShip"
+    ],
+    "bondNames": [
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_11_a",
+    "goldenChessId": "chess_char_5_11_b",
+    "charId": "char_202_demkni",
+    "name": "塞雷娅",
+    "appellation": "Saria",
+    "rarity": "TIER_6",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_demkni",
+    "bondIds": [
+     "steadShip"
+    ],
+    "bondNames": [
+     "坚守"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_12_a",
+    "goldenChessId": "chess_char_5_12_b",
+    "charId": "char_4080_lin",
+    "name": "林",
+    "appellation": "Lin",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_lin",
+    "bondIds": [
+     "yanShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "炎",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_13_a",
+    "goldenChessId": "chess_char_5_13_b",
+    "charId": "char_1023_ghost2",
+    "name": "归溟幽灵鲨",
+    "appellation": "Specter the Unchained",
+    "rarity": "TIER_6",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_ghost2",
+    "bondIds": [
+     "egirShip",
+     "indomShip"
+    ],
+    "bondNames": [
+     "阿戈尔",
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_14_a",
+    "goldenChessId": "chess_char_5_14_b",
+    "charId": "char_172_svrash",
+    "name": "银灰",
+    "appellation": "SilverAsh",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_svrash",
+    "bondIds": [
+     "kjeragShip",
+     "miraShip",
+     "investShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "奇迹",
+     "投资人"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_15_a",
+    "goldenChessId": "chess_char_5_15_b",
+    "charId": "char_1039_thorn2",
+    "name": "引星棘刺",
+    "appellation": "Thorns the Lodestar",
+    "rarity": "TIER_6",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_thorn2",
+    "bondIds": [
+     "swiftShip",
+     "miraShip"
+    ],
+    "bondNames": [
+     "迅捷",
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_16_a",
+    "goldenChessId": "chess_char_5_16_b",
+    "charId": "char_128_plosis",
+    "name": "白面鸮",
+    "appellation": "Ptilopsis",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_plosis",
+    "bondIds": [
+     "deputShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "助力",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_17_a",
+    "goldenChessId": "chess_char_5_17_b",
+    "charId": "char_4163_rosesa",
+    "name": "瑰盐",
+    "appellation": "Rose Salt",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_rosesa",
+    "bondIds": [
+     "swiftShip"
+    ],
+    "bondNames": [
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_18_a",
+    "goldenChessId": "chess_char_5_18_b",
+    "charId": "char_2012_typhon",
+    "name": "提丰",
+    "appellation": "Typhon",
+    "rarity": "TIER_6",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_typhon",
+    "bondIds": [
+     "preciShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "精准",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_diy1_a",
+    "goldenChessId": "chess_char_5_diy1_b",
+    "charId": null,
+    "name": null,
+    "appellation": null,
+    "rarity": null,
+    "profession": null,
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "DIY",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": null,
+    "bondIds": [],
+    "bondNames": []
+   },
+   {
+    "chessId": "chess_char_5_diy2_a",
+    "goldenChessId": "chess_char_5_diy2_b",
+    "charId": null,
+    "name": null,
+    "appellation": null,
+    "rarity": null,
+    "profession": null,
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "DIY",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": null,
+    "bondIds": [],
+    "bondNames": []
+   },
+   {
+    "chessId": "chess_char_6_01_a",
+    "goldenChessId": "chess_char_6_01_b",
+    "charId": "char_4193_lemuen",
+    "name": "蕾缪安",
+    "appellation": "Lemuen",
+    "rarity": "TIER_6",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_lemuen",
+    "bondIds": [
+     "lateranoShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "拉特兰",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_02_a",
+    "goldenChessId": "chess_char_6_02_b",
+    "charId": "char_4116_blkkgt",
+    "name": "锏",
+    "appellation": "Degenbrecher",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_blkkgt",
+    "bondIds": [
+     "kjeragShip",
+     "swiftShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_03_a",
+    "goldenChessId": "chess_char_6_03_b",
+    "charId": "char_2026_yu",
+    "name": "余",
+    "appellation": "Yu",
+    "rarity": "TIER_6",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": null,
+    "bondIds": [
+     "yanShip",
+     "steadShip"
+    ],
+    "bondNames": [
+     "炎",
+     "坚守"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_04_a",
+    "goldenChessId": "chess_char_6_04_b",
+    "charId": "char_1012_skadi2",
+    "name": "浊心斯卡蒂",
+    "appellation": "Skadi the Corrupting Heart",
+    "rarity": "TIER_6",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_skadi2",
+    "bondIds": [
+     "egirShip"
+    ],
+    "bondNames": [
+     "阿戈尔"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_05_a",
+    "goldenChessId": "chess_char_6_05_b",
+    "charId": "char_4138_narant",
+    "name": "娜仁图亚",
+    "appellation": "Narantuya",
+    "rarity": "TIER_6",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_narant",
+    "bondIds": [
+     "sargonShip"
+    ],
+    "bondNames": [
+     "萨尔贡"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_06_a",
+    "goldenChessId": "chess_char_6_06_b",
+    "charId": "char_4058_pepe",
+    "name": "佩佩",
+    "appellation": "Pepe",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_pepe",
+    "bondIds": [
+     "sargonShip",
+     "indomShip"
+    ],
+    "bondNames": [
+     "萨尔贡",
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_07_a",
+    "goldenChessId": "chess_char_6_07_b",
+    "charId": "char_1019_siege2",
+    "name": "维娜·维多利亚",
+    "appellation": "Vina Victoria",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_siege2",
+    "bondIds": [
+     "victoriaShip",
+     "miraShip"
+    ],
+    "bondNames": [
+     "维多利亚",
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_08_a",
+    "goldenChessId": "chess_char_6_08_b",
+    "charId": "char_377_gdglow",
+    "name": "澄闪",
+    "appellation": "Goldenglow",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_gdglow",
+    "bondIds": [
+     "victoriaShip"
+    ],
+    "bondNames": [
+     "维多利亚"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_09_a",
+    "goldenChessId": "chess_char_6_09_b",
+    "charId": "char_1016_agoat2",
+    "name": "纯烬艾雅法拉",
+    "appellation": "Eyjafjalla the Hvít Aska",
+    "rarity": "TIER_6",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_agoat2",
+    "bondIds": [
+     "emptyShip"
+    ],
+    "bondNames": [
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_10_a",
+    "goldenChessId": "chess_char_6_10_b",
+    "charId": "char_450_necras",
+    "name": "死芒",
+    "appellation": "Necrass",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_necras",
+    "bondIds": [
+     "swiftShip"
+    ],
+    "bondNames": [
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_11_a",
+    "goldenChessId": "chess_char_6_11_b",
+    "charId": "char_249_mlyss",
+    "name": "缪尔赛思",
+    "appellation": "Muelsyse",
+    "rarity": "TIER_6",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_mlyss",
+    "bondIds": [
+     "maniShip"
+    ],
+    "bondNames": [
+     "调和"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_12_a",
+    "goldenChessId": "chess_char_6_12_b",
+    "charId": "char_134_ifrit",
+    "name": "伊芙利特",
+    "appellation": "Ifrit",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_ifrit",
+    "bondIds": [
+     "preciShip"
+    ],
+    "bondNames": [
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_13_a",
+    "goldenChessId": "chess_char_6_13_b",
+    "charId": "char_1041_angel2",
+    "name": "新约能天使",
+    "appellation": "Exusiai the New Covenant",
+    "rarity": "TIER_6",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_angel2",
+    "bondIds": [
+     "lateranoShip"
+    ],
+    "bondNames": [
+     "拉特兰"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_14_a",
+    "goldenChessId": "chess_char_6_14_b",
+    "charId": "char_4042_lumen",
+    "name": "流明",
+    "appellation": "Lumen",
+    "rarity": "TIER_6",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_lumen",
+    "bondIds": [
+     "deputShip",
+     "emptyShip"
+    ],
+    "bondNames": [
+     "助力",
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_15_a",
+    "goldenChessId": "chess_char_6_15_b",
+    "charId": "char_1031_slent2",
+    "name": "淬羽赫默",
+    "appellation": "Silence the Paradigmatic",
+    "rarity": "TIER_6",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_slent2",
+    "bondIds": [
+     "skillfulShip",
+     "emptyShip"
+    ],
+    "bondNames": [
+     "灵巧",
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_16_a",
+    "goldenChessId": "chess_char_6_16_b",
+    "charId": "char_311_mudrok",
+    "name": "泥岩",
+    "appellation": "Mudrock",
+    "rarity": "TIER_6",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_mudrok",
+    "bondIds": [
+     "steadShip",
+     "indomShip"
+    ],
+    "bondNames": [
+     "坚守",
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_diy1_a",
+    "goldenChessId": "chess_char_6_diy1_b",
+    "charId": null,
+    "name": null,
+    "appellation": null,
+    "rarity": null,
+    "profession": null,
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "DIY",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": null,
+    "bondIds": [],
+    "bondNames": []
+   },
+   {
+    "chessId": "chess_char_6_diy2_a",
+    "goldenChessId": "chess_char_6_diy2_b",
+    "charId": null,
+    "name": null,
+    "appellation": null,
+    "rarity": null,
+    "profession": null,
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "DIY",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": null,
+    "bondIds": [],
+    "bondNames": []
+   }
+  ],
+  "equips": [
+   {
+    "itemId": "chess_item_1_01_e_a",
+    "goldenItemId": "chess_item_1_01_e_b",
+    "trapId": "trap_1041_acarm041",
+    "name": "维式重锤",
+    "itemLevel": 1,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": "victoriaShip",
+    "effectId": "eff_acarm041"
+   },
+   {
+    "itemId": "chess_item_1_02_e_a",
+    "goldenItemId": "chess_item_1_02_e_b",
+    "trapId": "trap_1046_acarm046",
+    "name": "阿戈尔重刃",
+    "itemLevel": 1,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": "egirShip",
+    "effectId": "eff_acarm046"
+   },
+   {
+    "itemId": "chess_item_1_03_e_a",
+    "goldenItemId": "chess_item_1_03_e_b",
+    "trapId": "trap_1047_acarm047",
+    "name": "坚守盾牌",
+    "itemLevel": 1,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": "steadShip",
+    "effectId": "eff_acarm047"
+   },
+   {
+    "itemId": "chess_item_1_04_e_a",
+    "goldenItemId": "chess_item_1_04_e_b",
+    "trapId": "trap_1048_acarm048",
+    "name": "奥术法阵",
+    "itemLevel": 1,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm048"
+   },
+   {
+    "itemId": "chess_item_1_05_e_a",
+    "goldenItemId": "chess_item_1_05_e_b",
+    "trapId": "trap_1056_acarm056",
+    "name": "不屈弹射器",
+    "itemLevel": 1,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": "indomShip",
+    "effectId": "eff_acarm056"
+   },
+   {
+    "itemId": "chess_item_2_01_e_a",
+    "goldenItemId": "chess_item_2_01_e_b",
+    "trapId": "trap_1049_acarm049",
+    "name": "歌利亚头盔",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm049"
+   },
+   {
+    "itemId": "chess_item_2_02_e_a",
+    "goldenItemId": "chess_item_2_02_e_b",
+    "trapId": "trap_1040_acarm040",
+    "name": "炎国短刀",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": "yanShip",
+    "effectId": "eff_acarm040"
+   },
+   {
+    "itemId": "chess_item_2_03_e_a",
+    "goldenItemId": "chess_item_2_03_e_b",
+    "trapId": "trap_1042_acarm042",
+    "name": "灼燃维式重锤",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "victoriaShip",
+    "effectId": "eff_acarm042"
+   },
+   {
+    "itemId": "chess_item_2_04_e_a",
+    "goldenItemId": "chess_item_2_04_e_b",
+    "trapId": "trap_1043_acarm043",
+    "name": "坚固维式重锤",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "victoriaShip",
+    "effectId": "eff_acarm043"
+   },
+   {
+    "itemId": "chess_item_2_05_e_a",
+    "goldenItemId": "chess_item_2_05_e_b",
+    "trapId": "trap_1044_acarm044",
+    "name": "加速维式重锤",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "victoriaShip",
+    "effectId": "eff_acarm044"
+   },
+   {
+    "itemId": "chess_item_2_06_e_a",
+    "goldenItemId": "chess_item_2_06_e_b",
+    "trapId": "trap_1045_acarm045",
+    "name": "战栗维式重锤",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "victoriaShip",
+    "effectId": "eff_acarm045"
+   },
+   {
+    "itemId": "chess_item_2_07_e_a",
+    "goldenItemId": "chess_item_2_07_e_b",
+    "trapId": "trap_1051_acarm051",
+    "name": "迅捷作战粮",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "swiftShip",
+    "effectId": "eff_acarm051"
+   },
+   {
+    "itemId": "chess_item_2_08_e_a",
+    "goldenItemId": "chess_item_2_08_e_b",
+    "trapId": "trap_1052_acarm052",
+    "name": "有限加速器",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm052"
+   },
+   {
+    "itemId": "chess_item_2_09_e_a",
+    "goldenItemId": "chess_item_2_09_e_b",
+    "trapId": "trap_1053_acarm053",
+    "name": "激光发射器",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm053"
+   },
+   {
+    "itemId": "chess_item_2_10_e_a",
+    "goldenItemId": "chess_item_2_10_e_b",
+    "trapId": "trap_1054_acarm054",
+    "name": "蜂鸣器",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": null,
+    "effectId": "eff_acarm054"
+   },
+   {
+    "itemId": "chess_item_3_01_e_a",
+    "goldenItemId": "chess_item_3_01_e_b",
+    "trapId": "trap_1057_acarm057",
+    "name": "拉特兰桥夹",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "lateranoShip",
+    "effectId": "eff_acarm057"
+   },
+   {
+    "itemId": "chess_item_3_02_e_a",
+    "goldenItemId": "chess_item_3_02_e_b",
+    "trapId": "trap_1063_acarm063",
+    "name": "精准狙击镜",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "preciShip",
+    "effectId": "eff_acarm063"
+   },
+   {
+    "itemId": "chess_item_3_03_e_a",
+    "goldenItemId": "chess_item_3_03_e_b",
+    "trapId": "trap_1064_acarm064",
+    "name": "突袭手雷",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": "raidShip",
+    "effectId": "eff_acarm064"
+   },
+   {
+    "itemId": "chess_item_3_04_e_a",
+    "goldenItemId": "chess_item_3_04_e_b",
+    "trapId": "trap_1050_acarm050",
+    "name": "萨尔贡浓茶",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "sargonShip",
+    "effectId": "eff_acarm050"
+   },
+   {
+    "itemId": "chess_item_3_05_e_a",
+    "goldenItemId": "chess_item_3_05_e_b",
+    "trapId": "trap_1055_acarm055",
+    "name": "伪装服",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": null,
+    "effectId": "eff_acarm055"
+   },
+   {
+    "itemId": "chess_item_3_06_e_a",
+    "goldenItemId": "chess_item_3_06_e_b",
+    "trapId": "trap_1060_acarm060",
+    "name": "防暴盾",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm060"
+   },
+   {
+    "itemId": "chess_item_4_01_e_a",
+    "goldenItemId": "chess_item_4_01_e_b",
+    "trapId": "trap_1058_acarm058",
+    "name": "催泪瓦斯",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm058"
+   },
+   {
+    "itemId": "chess_item_4_02_e_a",
+    "goldenItemId": "chess_item_4_02_e_b",
+    "trapId": "trap_1062_acarm062",
+    "name": "谢拉格不融冰",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "kjeragShip",
+    "effectId": "eff_acarm062"
+   },
+   {
+    "itemId": "chess_item_4_03_e_a",
+    "goldenItemId": "chess_item_4_03_e_b",
+    "trapId": "trap_1065_acarm065",
+    "name": "休眠子裔",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": null,
+    "effectId": "eff_acarm065"
+   },
+   {
+    "itemId": "chess_item_4_04_e_a",
+    "goldenItemId": "chess_item_4_04_e_b",
+    "trapId": "trap_1066_acarm066",
+    "name": "盟约之币",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 3,
+    "giveBondId": "investShip",
+    "effectId": "eff_acarm066"
+   },
+   {
+    "itemId": "chess_item_4_05_e_a",
+    "goldenItemId": "chess_item_4_05_e_b",
+    "trapId": "trap_1059_acarm059",
+    "name": "浓缩嗅盐",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm059"
+   },
+   {
+    "itemId": "chess_item_4_06_e_a",
+    "goldenItemId": "chess_item_4_06_e_b",
+    "trapId": "trap_1061_acarm061",
+    "name": "护盾无人机",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 3,
+    "giveBondId": null,
+    "effectId": "eff_acarm061"
+   },
+   {
+    "itemId": "chess_item_4_07_e_a",
+    "goldenItemId": "chess_item_4_07_e_b",
+    "trapId": "trap_1067_acarm067",
+    "name": "双模机械臂",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm067"
+   },
+   {
+    "itemId": "chess_item_4_08_e_a",
+    "goldenItemId": "chess_item_4_08_e_b",
+    "trapId": "trap_1068_acarm068",
+    "name": "M3茧甲",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 3,
+    "giveBondId": null,
+    "effectId": "eff_acarm068"
+   },
+   {
+    "itemId": "chess_item_5_01_e_a",
+    "goldenItemId": "chess_item_5_01_e_b",
+    "trapId": "trap_1069_acarm069",
+    "name": "拟态物质",
+    "itemLevel": 5,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm069"
+   },
+   {
+    "itemId": "chess_item_5_02_e_a",
+    "goldenItemId": "chess_item_5_02_e_b",
+    "trapId": "trap_1071_acarm071",
+    "name": "博士投影",
+    "itemLevel": 5,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 5,
+    "giveBondId": null,
+    "effectId": "eff_acarm071"
+   },
+   {
+    "itemId": "chess_item_5_03_e_a",
+    "goldenItemId": "chess_item_5_03_e_b",
+    "trapId": "trap_1075_acarm075",
+    "name": "寻呼模块",
+    "itemLevel": 5,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm075"
+   },
+   {
+    "itemId": "chess_item_5_04_e_a",
+    "goldenItemId": "chess_item_5_04_e_b",
+    "trapId": "trap_1109_acarm109",
+    "name": "信标",
+    "itemLevel": 5,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": null,
+    "effectId": "eff_acarm109"
+   },
+   {
+    "itemId": "chess_item_6_01_e_a",
+    "goldenItemId": "chess_item_6_01_e_b",
+    "trapId": "trap_1076_acarm076",
+    "name": "铳骑之威",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm076"
+   },
+   {
+    "itemId": "chess_item_6_01_m",
+    "goldenItemId": null,
+    "trapId": "trap_1108_acdisney",
+    "name": "“神秘顾客”",
+    "itemLevel": 6,
+    "itemType": "MAGIC",
+    "hideInShop": true,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acdisney"
+   },
+   {
+    "itemId": "chess_item_6_02_e_a",
+    "goldenItemId": "chess_item_6_02_e_b",
+    "trapId": "trap_1077_acarm077",
+    "name": "天师古鼎",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm077"
+   },
+   {
+    "itemId": "chess_item_6_02_m",
+    "goldenItemId": null,
+    "trapId": "trap_1110_accopy",
+    "name": "画卷",
+    "itemLevel": 6,
+    "itemType": "MAGIC",
+    "hideInShop": true,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_accopy"
+   },
+   {
+    "itemId": "chess_item_6_03_e_a",
+    "goldenItemId": "chess_item_6_03_e_b",
+    "trapId": "trap_1078_acarm078",
+    "name": "海沟实验体",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm078"
+   },
+   {
+    "itemId": "chess_item_6_03_m",
+    "goldenItemId": null,
+    "trapId": "trap_1111_acchal",
+    "name": "教鞭",
+    "itemLevel": 6,
+    "itemType": "MAGIC",
+    "hideInShop": true,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acchal"
+   },
+   {
+    "itemId": "chess_item_6_04_e_a",
+    "goldenItemId": "chess_item_6_04_e_b",
+    "trapId": "trap_1079_acarm079",
+    "name": "蒸汽之心",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm079"
+   },
+   {
+    "itemId": "chess_item_6_05_e_a",
+    "goldenItemId": "chess_item_6_05_e_b",
+    "trapId": "trap_1102_acarm102",
+    "name": "耶拉冈德之泪",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm102"
+   },
+   {
+    "itemId": "chess_item_6_06_e_a",
+    "goldenItemId": "chess_item_6_06_e_b",
+    "trapId": "trap_1103_acarm103",
+    "name": "黄沙罗盘",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm103"
+   },
+   {
+    "itemId": "chess_item_6_07_e_a",
+    "goldenItemId": "chess_item_6_07_e_b",
+    "trapId": "trap_1070_acarm070",
+    "name": "人事部文档",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 5,
+    "giveBondId": null,
+    "effectId": "eff_acarm070"
+   },
+   {
+    "itemId": "chess_item_6_08_e_a",
+    "goldenItemId": "chess_item_6_08_e_b",
+    "trapId": "trap_1072_acarm072",
+    "name": "突变细胞",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm072"
+   },
+   {
+    "itemId": "chess_item_6_09_e_a",
+    "goldenItemId": "chess_item_6_09_e_b",
+    "trapId": "trap_1073_acarm073",
+    "name": "变形同构体",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm073"
+   },
+   {
+    "itemId": "chess_item_6_10_e_a",
+    "goldenItemId": "chess_item_6_10_e_b",
+    "trapId": "trap_1074_acarm074",
+    "name": "商业包装方案",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 3,
+    "giveBondId": null,
+    "effectId": "eff_acarm074"
+   }
+  ]
+ },
+ "act2autochess": {
+  "chars": [
+   {
+    "chessId": "chess_char_1_01_a",
+    "goldenChessId": "chess_char_1_01_b",
+    "charId": "char_498_inside",
+    "name": "隐现",
+    "appellation": "Insider",
+    "rarity": "TIER_5",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_inside",
+    "bondIds": [
+     "lateranoShip",
+     "swiftShip"
+    ],
+    "bondNames": [
+     "拉特兰",
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_02_a",
+    "goldenChessId": "chess_char_1_02_b",
+    "charId": "char_199_yak",
+    "name": "角峰",
+    "appellation": "Matterhorn",
+    "rarity": "TIER_4",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_yak",
+    "bondIds": [
+     "kjeragShip",
+     "steadShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "坚守"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_03_a",
+    "goldenChessId": "chess_char_1_03_b",
+    "charId": "char_306_leizi",
+    "name": "惊蛰",
+    "appellation": "Leizi",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_leizi",
+    "bondIds": [
+     "yanShip"
+    ],
+    "bondNames": [
+     "炎"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_04_a",
+    "goldenChessId": "chess_char_1_04_b",
+    "charId": "char_4137_udflow",
+    "name": "深巡",
+    "appellation": "Underflow",
+    "rarity": "TIER_5",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_udflow",
+    "bondIds": [
+     "egirShip"
+    ],
+    "bondNames": [
+     "阿戈尔"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_05_a",
+    "goldenChessId": "chess_char_1_05_b",
+    "charId": "char_290_vigna",
+    "name": "红豆",
+    "appellation": "Vigna",
+    "rarity": "TIER_4",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_vigna",
+    "bondIds": [
+     "indomShip"
+    ],
+    "bondNames": [
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_06_a",
+    "goldenChessId": "chess_char_1_06_b",
+    "charId": "char_494_vendla",
+    "name": "刺玫",
+    "appellation": "Vendela",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_vendla",
+    "bondIds": [
+     "victoriaShip",
+     "deputShip"
+    ],
+    "bondNames": [
+     "维多利亚",
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_07_a",
+    "goldenChessId": "chess_char_1_07_b",
+    "charId": "char_145_prove",
+    "name": "普罗旺斯",
+    "appellation": "Provence",
+    "rarity": "TIER_5",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_prove",
+    "bondIds": [
+     "siracusaShip"
+    ],
+    "bondNames": [
+     "叙拉古"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_08_a",
+    "goldenChessId": "chess_char_1_08_b",
+    "charId": "char_102_texas",
+    "name": "德克萨斯",
+    "appellation": "Texas",
+    "rarity": "TIER_5",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_texas",
+    "bondIds": [
+     "soloShip",
+     "siracusaShip"
+    ],
+    "bondNames": [
+     "独行",
+     "叙拉古"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_09_a",
+    "goldenChessId": "chess_char_1_09_b",
+    "charId": "char_4100_caper",
+    "name": "跃跃",
+    "appellation": "Caper",
+    "rarity": "TIER_4",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_caper",
+    "bondIds": [
+     "preciShip"
+    ],
+    "bondNames": [
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_10_a",
+    "goldenChessId": "chess_char_1_10_b",
+    "charId": "char_196_sunbr",
+    "name": "古米",
+    "appellation": "Гум",
+    "rarity": "TIER_4",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_sunbr",
+    "bondIds": [
+     "steadShip"
+    ],
+    "bondNames": [
+     "坚守"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_11_a",
+    "goldenChessId": "chess_char_1_11_b",
+    "charId": "char_183_skgoat",
+    "name": "地灵",
+    "appellation": "Earthspirit",
+    "rarity": "TIER_4",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_skgoat",
+    "bondIds": [
+     "miraShip",
+     "visiShip"
+    ],
+    "bondNames": [
+     "奇迹",
+     "远见"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_12_a",
+    "goldenChessId": "chess_char_1_12_b",
+    "charId": "char_127_estell",
+    "name": "艾丝黛尔",
+    "appellation": "Estelle",
+    "rarity": "TIER_4",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_estell",
+    "bondIds": [
+     "sargonShip"
+    ],
+    "bondNames": [
+     "萨尔贡"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_13_a",
+    "goldenChessId": "chess_char_1_13_b",
+    "charId": "char_258_podego",
+    "name": "波登可",
+    "appellation": "Podenco",
+    "rarity": "TIER_4",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_podego",
+    "bondIds": [
+     "deputShip"
+    ],
+    "bondNames": [
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_14_a",
+    "goldenChessId": "chess_char_1_14_b",
+    "charId": "char_253_greyy",
+    "name": "格雷伊",
+    "appellation": "Greyy",
+    "rarity": "TIER_4",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_greyy",
+    "bondIds": [
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_15_a",
+    "goldenChessId": "chess_char_1_15_b",
+    "charId": "char_616_pithst",
+    "name": "盟约·辅助干员",
+    "appellation": "Alliance/Supportive Opertator",
+    "rarity": "TIER_4",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_pithst",
+    "bondIds": [
+     "maniShip",
+     "emptyShip"
+    ],
+    "bondNames": [
+     "调和",
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_16_a",
+    "goldenChessId": "chess_char_1_16_b",
+    "charId": "char_4151_tinman",
+    "name": "锡人",
+    "appellation": "Tin Man",
+    "rarity": "TIER_5",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_tinman",
+    "bondIds": [
+     "investShip",
+     "swiftShip"
+    ],
+    "bondNames": [
+     "投资人",
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_17_a",
+    "goldenChessId": "chess_char_1_17_b",
+    "charId": "char_469_indigo",
+    "name": "深靛",
+    "appellation": "Indigo",
+    "rarity": "TIER_4",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_indigo",
+    "bondIds": [
+     "arcaneShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "奥术",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_18_a",
+    "goldenChessId": "chess_char_1_18_b",
+    "charId": "char_337_utage",
+    "name": "宴",
+    "appellation": "Utage",
+    "rarity": "TIER_4",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_utage",
+    "bondIds": [
+     "raidShip"
+    ],
+    "bondNames": [
+     "突袭"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_19_a",
+    "goldenChessId": "chess_char_1_19_b",
+    "charId": "char_496_wildmn",
+    "name": "野鬃",
+    "appellation": "Wild Mane",
+    "rarity": "TIER_5",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_wildmn",
+    "bondIds": [
+     "kazimierzShip",
+     "swiftShip"
+    ],
+    "bondNames": [
+     "卡西米尔",
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_1_20_a",
+    "goldenChessId": "chess_char_1_20_b",
+    "charId": "char_107_liskam",
+    "name": "雷蛇",
+    "appellation": "Liskarm",
+    "rarity": "TIER_5",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 1,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_liskam",
+    "bondIds": [
+     "indomShip"
+    ],
+    "bondNames": [
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_01_a",
+    "goldenChessId": "chess_char_2_01_b",
+    "charId": "char_279_excu",
+    "name": "送葬人",
+    "appellation": "Executor",
+    "rarity": "TIER_5",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_excu",
+    "bondIds": [
+     "lateranoShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "拉特兰",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_02_a",
+    "goldenChessId": "chess_char_2_02_b",
+    "charId": "char_108_silent",
+    "name": "赫默",
+    "appellation": "Silence",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_silent",
+    "bondIds": [
+     "visiShip"
+    ],
+    "bondNames": [
+     "远见"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_03_a",
+    "goldenChessId": "chess_char_2_03_b",
+    "charId": "char_173_slchan",
+    "name": "崖心",
+    "appellation": "Cliffheart",
+    "rarity": "TIER_5",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_slchan",
+    "bondIds": [
+     "kjeragShip",
+     "indomShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_04_a",
+    "goldenChessId": "chess_char_2_04_b",
+    "charId": "char_4122_grabds",
+    "name": "小满",
+    "appellation": "Grain Buds",
+    "rarity": "TIER_5",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_grabds",
+    "bondIds": [
+     "yanShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "炎",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_05_a",
+    "goldenChessId": "chess_char_2_05_b",
+    "charId": "char_4114_harold",
+    "name": "哈洛德",
+    "appellation": "Harold",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_harold",
+    "bondIds": [
+     "kjeragShip",
+     "victoriaShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "维多利亚"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_06_a",
+    "goldenChessId": "chess_char_2_06_b",
+    "charId": "char_4139_papyrs",
+    "name": "莎草",
+    "appellation": "Papyrus",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_papyrs",
+    "bondIds": [
+     "sargonShip"
+    ],
+    "bondNames": [
+     "萨尔贡"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_07_a",
+    "goldenChessId": "chess_char_2_07_b",
+    "charId": "char_143_ghost",
+    "name": "幽灵鲨",
+    "appellation": "Specter",
+    "rarity": "TIER_5",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_ghost",
+    "bondIds": [
+     "egirShip"
+    ],
+    "bondNames": [
+     "阿戈尔"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_08_a",
+    "goldenChessId": "chess_char_2_08_b",
+    "charId": "char_381_bubble",
+    "name": "泡泡",
+    "appellation": "Bubble",
+    "rarity": "TIER_4",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_bubble",
+    "bondIds": [
+     "sargonShip",
+     "steadShip"
+    ],
+    "bondNames": [
+     "萨尔贡",
+     "坚守"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_09_a",
+    "goldenChessId": "chess_char_2_09_b",
+    "charId": "char_491_humus",
+    "name": "休谟斯",
+    "appellation": "Humus",
+    "rarity": "TIER_4",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_humus",
+    "bondIds": [
+     "raidShip"
+    ],
+    "bondNames": [
+     "突袭"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_10_a",
+    "goldenChessId": "chess_char_2_10_b",
+    "charId": "char_4040_rockr",
+    "name": "洛洛",
+    "appellation": "Rockrock",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_rockr",
+    "bondIds": [
+     "victoriaShip",
+     "arcaneShip"
+    ],
+    "bondNames": [
+     "维多利亚",
+     "奥术"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_11_a",
+    "goldenChessId": "chess_char_2_11_b",
+    "charId": "char_4016_kazema",
+    "name": "风丸",
+    "appellation": "Kazemaru",
+    "rarity": "TIER_5",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_kazema",
+    "bondIds": [
+     "miraShip"
+    ],
+    "bondNames": [
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_12_a",
+    "goldenChessId": "chess_char_2_12_b",
+    "charId": "char_237_gravel",
+    "name": "砾",
+    "appellation": "Gravel",
+    "rarity": "TIER_4",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_gravel",
+    "bondIds": [
+     "kazimierzShip",
+     "indomShip"
+    ],
+    "bondNames": [
+     "卡西米尔",
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_13_a",
+    "goldenChessId": "chess_char_2_13_b",
+    "charId": "char_4191_tippi",
+    "name": "蒂比",
+    "appellation": "Tippi",
+    "rarity": "TIER_5",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": null,
+    "bondIds": [
+     "swiftShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "迅捷",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_14_a",
+    "goldenChessId": "chess_char_2_14_b",
+    "charId": "char_181_flower",
+    "name": "调香师",
+    "appellation": "Perfumer",
+    "rarity": "TIER_4",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_flower",
+    "bondIds": [
+     "deputShip",
+     "emptyShip"
+    ],
+    "bondNames": [
+     "助力",
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_15_a",
+    "goldenChessId": "chess_char_2_15_b",
+    "charId": "char_4051_akkord",
+    "name": "协律",
+    "appellation": "Akkord",
+    "rarity": "TIER_4",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_akkord",
+    "bondIds": [
+     "arcaneShip",
+     "deputShip"
+    ],
+    "bondNames": [
+     "奥术",
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_16_a",
+    "goldenChessId": "chess_char_2_16_b",
+    "charId": "char_140_whitew",
+    "name": "拉普兰德",
+    "appellation": "Lappland",
+    "rarity": "TIER_5",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_whitew",
+    "bondIds": [
+     "siracusaShip"
+    ],
+    "bondNames": [
+     "叙拉古"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_17_a",
+    "goldenChessId": "chess_char_2_17_b",
+    "charId": "char_4207_branch",
+    "name": "折桠",
+    "appellation": "Веточки",
+    "rarity": "TIER_5",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_branch",
+    "bondIds": [
+     "steadShip",
+     "soloShip"
+    ],
+    "bondNames": [
+     "坚守",
+     "独行"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_18_a",
+    "goldenChessId": "chess_char_2_18_b",
+    "charId": "char_431_ashlok",
+    "name": "灰毫",
+    "appellation": "Ashlock",
+    "rarity": "TIER_5",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_ashlok",
+    "bondIds": [
+     "kazimierzShip",
+     "steadShip"
+    ],
+    "bondNames": [
+     "卡西米尔",
+     "坚守"
+    ]
+   },
+   {
+    "chessId": "chess_char_2_19_a",
+    "goldenChessId": "chess_char_2_19_b",
+    "charId": "char_4151_tinman",
+    "name": "锡人",
+    "appellation": "Tin Man",
+    "rarity": "TIER_5",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 2,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_tinman",
+    "bondIds": [
+     "investShip",
+     "swiftShip"
+    ],
+    "bondNames": [
+     "投资人",
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_01_a",
+    "goldenChessId": "chess_char_3_01_b",
+    "charId": "char_103_angel",
+    "name": "能天使",
+    "appellation": "Exusiai",
+    "rarity": "TIER_6",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_angel",
+    "bondIds": [
+     "lateranoShip",
+     "miraShip"
+    ],
+    "bondNames": [
+     "拉特兰",
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_02_a",
+    "goldenChessId": "chess_char_3_02_b",
+    "charId": "char_294_ayer",
+    "name": "断崖",
+    "appellation": "Ayerscarpe",
+    "rarity": "TIER_5",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_ayer",
+    "bondIds": [
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_03_a",
+    "goldenChessId": "chess_char_3_03_b",
+    "charId": "char_308_swire",
+    "name": "诗怀雅",
+    "appellation": "Swire",
+    "rarity": "TIER_5",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_swire",
+    "bondIds": [
+     "yanShip",
+     "visiShip"
+    ],
+    "bondNames": [
+     "炎",
+     "远见"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_04_a",
+    "goldenChessId": "chess_char_3_04_b",
+    "charId": "char_1033_swire2",
+    "name": "琳琅诗怀雅",
+    "appellation": "Swire the Elegant Wit",
+    "rarity": "TIER_6",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_swire2",
+    "bondIds": [
+     "yanShip",
+     "investShip"
+    ],
+    "bondNames": [
+     "炎",
+     "投资人"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_05_a",
+    "goldenChessId": "chess_char_3_05_b",
+    "charId": "char_263_skadi",
+    "name": "斯卡蒂",
+    "appellation": "Skadi",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_skadi",
+    "bondIds": [
+     "egirShip",
+     "steadShip",
+     "raidShip"
+    ],
+    "bondNames": [
+     "阿戈尔",
+     "坚守",
+     "突袭"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_06_a",
+    "goldenChessId": "chess_char_3_06_b",
+    "charId": "char_4148_philae",
+    "name": "菲莱",
+    "appellation": "Philae",
+    "rarity": "TIER_5",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_philae",
+    "bondIds": [
+     "sargonShip"
+    ],
+    "bondNames": [
+     "萨尔贡"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_07_a",
+    "goldenChessId": "chess_char_3_07_b",
+    "charId": "char_4036_forcer",
+    "name": "见行者",
+    "appellation": "Enforcer",
+    "rarity": "TIER_5",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_forcer",
+    "bondIds": [
+     "lateranoShip"
+    ],
+    "bondNames": [
+     "拉特兰"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_08_a",
+    "goldenChessId": "chess_char_3_08_b",
+    "charId": "char_388_mint",
+    "name": "薄绿",
+    "appellation": "Mint",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_mint",
+    "bondIds": [
+     "victoriaShip"
+    ],
+    "bondNames": [
+     "维多利亚"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_09_a",
+    "goldenChessId": "chess_char_3_09_b",
+    "charId": "char_4079_haini",
+    "name": "海霓",
+    "appellation": "Lucilla",
+    "rarity": "TIER_5",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_haini",
+    "bondIds": [
+     "egirShip",
+     "arcaneShip"
+    ],
+    "bondNames": [
+     "阿戈尔",
+     "奥术"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_10_a",
+    "goldenChessId": "chess_char_3_10_b",
+    "charId": "char_440_pinecn",
+    "name": "松果",
+    "appellation": "Pinecone",
+    "rarity": "TIER_4",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_pinecn",
+    "bondIds": [
+     "swiftShip",
+     "emptyShip"
+    ],
+    "bondNames": [
+     "迅捷",
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_11_a",
+    "goldenChessId": "chess_char_3_11_b",
+    "charId": "char_4211_snhunt",
+    "name": "雪猎",
+    "appellation": "Snow Hunter",
+    "rarity": "TIER_5",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_snhunt",
+    "bondIds": [
+     "kjeragShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_12_a",
+    "goldenChessId": "chess_char_3_12_b",
+    "charId": "char_423_blemsh",
+    "name": "瑕光",
+    "appellation": "Blemishine",
+    "rarity": "TIER_6",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_blemsh",
+    "bondIds": [
+     "kazimierzShip",
+     "raidShip"
+    ],
+    "bondNames": [
+     "卡西米尔",
+     "突袭"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_13_a",
+    "goldenChessId": "chess_char_3_13_b",
+    "charId": "char_4054_malist",
+    "name": "至简",
+    "appellation": "Minimalist",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_malist",
+    "bondIds": [
+     "sargonShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "萨尔贡",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_14_a",
+    "goldenChessId": "chess_char_3_14_b",
+    "charId": "char_174_slbell",
+    "name": "初雪",
+    "appellation": "Pramanix",
+    "rarity": "TIER_5",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_slbell",
+    "bondIds": [
+     "kjeragShip",
+     "visiShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "远见"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_15_a",
+    "goldenChessId": "chess_char_3_15_b",
+    "charId": "char_254_vodfox",
+    "name": "巫恋",
+    "appellation": "Shamare",
+    "rarity": "TIER_5",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_vodfox",
+    "bondIds": [
+     "siracusaShip",
+     "deputShip"
+    ],
+    "bondNames": [
+     "叙拉古",
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_16_a",
+    "goldenChessId": "chess_char_3_16_b",
+    "charId": "char_150_snakek",
+    "name": "蛇屠箱",
+    "appellation": "Cuora",
+    "rarity": "TIER_4",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_snakek",
+    "bondIds": [
+     "steadShip",
+     "indomShip"
+    ],
+    "bondNames": [
+     "坚守",
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_17_a",
+    "goldenChessId": "chess_char_3_17_b",
+    "charId": "char_126_shotst",
+    "name": "流星",
+    "appellation": "Meteor",
+    "rarity": "TIER_4",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_shotst",
+    "bondIds": [
+     "kazimierzShip",
+     "soloShip"
+    ],
+    "bondNames": [
+     "卡西米尔",
+     "独行"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_18_a",
+    "goldenChessId": "chess_char_3_18_b",
+    "charId": "char_4026_vulpis",
+    "name": "忍冬",
+    "appellation": "Vulpisfoglia",
+    "rarity": "TIER_6",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_vulpis",
+    "bondIds": [
+     "siracusaShip",
+     "swiftShip"
+    ],
+    "bondNames": [
+     "叙拉古",
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_19_a",
+    "goldenChessId": "chess_char_3_19_b",
+    "charId": "char_427_vigil",
+    "name": "伺夜",
+    "appellation": "Vigil",
+    "rarity": "TIER_6",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_vigil",
+    "bondIds": [
+     "siracusaShip",
+     "miraShip"
+    ],
+    "bondNames": [
+     "叙拉古",
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_20_a",
+    "goldenChessId": "chess_char_3_20_b",
+    "charId": "char_4013_kjera",
+    "name": "耶拉",
+    "appellation": "Kjera",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_kjera",
+    "bondIds": [
+     "kjeragShip",
+     "deputShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_3_21_a",
+    "goldenChessId": "chess_char_3_21_b",
+    "charId": "char_332_archet",
+    "name": "空弦",
+    "appellation": "Archetto",
+    "rarity": "TIER_6",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 3,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_archet",
+    "bondIds": [
+     "lateranoShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "拉特兰",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_01_a",
+    "goldenChessId": "chess_char_4_01_b",
+    "charId": "char_4194_rmixer",
+    "name": "信仰搅拌机",
+    "appellation": "Sankta Miksaparato",
+    "rarity": "TIER_6",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_rmixer",
+    "bondIds": [
+     "lateranoShip",
+     "steadShip"
+    ],
+    "bondNames": [
+     "拉特兰",
+     "坚守"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_02_a",
+    "goldenChessId": "chess_char_4_02_b",
+    "charId": "char_213_mostma",
+    "name": "莫斯提马",
+    "appellation": "Mostima",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_mostma",
+    "bondIds": [
+     "lateranoShip",
+     "arcaneShip"
+    ],
+    "bondNames": [
+     "拉特兰",
+     "奥术"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_03_a",
+    "goldenChessId": "chess_char_4_03_b",
+    "charId": "char_4013_kjera",
+    "name": "耶拉",
+    "appellation": "Kjera",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_kjera",
+    "bondIds": [
+     "kjeragShip",
+     "deputShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_04_a",
+    "goldenChessId": "chess_char_4_04_b",
+    "charId": "char_4087_ines",
+    "name": "伊内丝",
+    "appellation": "Ines",
+    "rarity": "TIER_6",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_ines",
+    "bondIds": [
+     "visiShip",
+     "raidShip"
+    ],
+    "bondNames": [
+     "远见",
+     "突袭"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_05_a",
+    "goldenChessId": "chess_char_4_05_b",
+    "charId": "char_344_beewax",
+    "name": "蜜蜡",
+    "appellation": "Beeswax",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_beewax",
+    "bondIds": [
+     "sargonShip",
+     "deputShip"
+    ],
+    "bondNames": [
+     "萨尔贡",
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_06_a",
+    "goldenChessId": "chess_char_4_06_b",
+    "charId": "char_1021_kroos2",
+    "name": "寒芒克洛丝",
+    "appellation": "Kroos the Keen Glint",
+    "rarity": "TIER_5",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_kroos2",
+    "bondIds": [
+     "preciShip"
+    ],
+    "bondNames": [
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_07_a",
+    "goldenChessId": "chess_char_4_07_b",
+    "charId": "char_222_bpipe",
+    "name": "风笛",
+    "appellation": "Bagpipe",
+    "rarity": "TIER_6",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_bpipe",
+    "bondIds": [
+     "victoriaShip",
+     "visiShip",
+     "indomShip"
+    ],
+    "bondNames": [
+     "维多利亚",
+     "远见",
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_08_a",
+    "goldenChessId": "chess_char_4_08_b",
+    "charId": "char_4163_rosesa",
+    "name": "瑰盐",
+    "appellation": "Rose Salt",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_rosesa",
+    "bondIds": [
+     "emptyShip"
+    ],
+    "bondNames": [
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_09_a",
+    "goldenChessId": "chess_char_4_09_b",
+    "charId": "char_437_mizuki",
+    "name": "水月",
+    "appellation": "Mizuki",
+    "rarity": "TIER_6",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_mizuki",
+    "bondIds": [
+     "egirShip",
+     "soloShip"
+    ],
+    "bondNames": [
+     "阿戈尔",
+     "独行"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_10_a",
+    "goldenChessId": "chess_char_4_10_b",
+    "charId": "char_446_aroma",
+    "name": "阿罗玛",
+    "appellation": "Aroma",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_aroma",
+    "bondIds": [
+     "siracusaShip",
+     "arcaneShip"
+    ],
+    "bondNames": [
+     "叙拉古",
+     "奥术"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_11_a",
+    "goldenChessId": "chess_char_4_11_b",
+    "charId": "char_4162_cathy",
+    "name": "凯瑟琳",
+    "appellation": "Catherine",
+    "rarity": "TIER_5",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_cathy",
+    "bondIds": [
+     "victoriaShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "维多利亚",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_12_a",
+    "goldenChessId": "chess_char_4_12_b",
+    "charId": "char_474_glady",
+    "name": "歌蕾蒂娅",
+    "appellation": "Gladiia",
+    "rarity": "TIER_6",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_glady",
+    "bondIds": [
+     "egirShip"
+    ],
+    "bondNames": [
+     "阿戈尔"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_13_a",
+    "goldenChessId": "chess_char_4_13_b",
+    "charId": "char_206_gnosis",
+    "name": "灵知",
+    "appellation": "Gnosis",
+    "rarity": "TIER_6",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_gnosis",
+    "bondIds": [
+     "kjeragShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_14_a",
+    "goldenChessId": "chess_char_4_14_b",
+    "charId": "char_373_lionhd",
+    "name": "莱恩哈特",
+    "appellation": "Leonhardt",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_lionhd",
+    "bondIds": [
+     "swiftShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "迅捷",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_15_a",
+    "goldenChessId": "chess_char_4_15_b",
+    "charId": "char_4196_reckpr",
+    "name": "录武官",
+    "appellation": "Record Keeper",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_reckpr",
+    "bondIds": [
+     "yanShip",
+     "miraShip"
+    ],
+    "bondNames": [
+     "炎",
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_16_a",
+    "goldenChessId": "chess_char_4_16_b",
+    "charId": "char_1028_texas2",
+    "name": "缄默德克萨斯",
+    "appellation": "Texas the Omertosa",
+    "rarity": "TIER_6",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_texas2",
+    "bondIds": [
+     "siracusaShip",
+     "raidShip"
+    ],
+    "bondNames": [
+     "叙拉古",
+     "突袭"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_17_a",
+    "goldenChessId": "chess_char_4_17_b",
+    "charId": "char_136_hsguma",
+    "name": "星熊",
+    "appellation": "Hoshiguma",
+    "rarity": "TIER_6",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_hsguma",
+    "bondIds": [
+     "yanShip"
+    ],
+    "bondNames": [
+     "炎"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_18_a",
+    "goldenChessId": "chess_char_4_18_b",
+    "charId": "char_311_mudrok",
+    "name": "泥岩",
+    "appellation": "Mudrock",
+    "rarity": "TIER_6",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_mudrok",
+    "bondIds": [
+     "soloShip"
+    ],
+    "bondNames": [
+     "独行"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_19_a",
+    "goldenChessId": "chess_char_4_19_b",
+    "charId": "char_420_flamtl",
+    "name": "焰尾",
+    "appellation": "Flametail",
+    "rarity": "TIER_6",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_flamtl",
+    "bondIds": [
+     "kazimierzShip"
+    ],
+    "bondNames": [
+     "卡西米尔"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_20_a",
+    "goldenChessId": "chess_char_4_20_b",
+    "charId": "char_430_fartth",
+    "name": "远牙",
+    "appellation": "Fartooth",
+    "rarity": "TIER_6",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_fartth",
+    "bondIds": [
+     "kazimierzShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "卡西米尔",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_21_a",
+    "goldenChessId": "chess_char_4_21_b",
+    "charId": "char_128_plosis",
+    "name": "白面鸮",
+    "appellation": "Ptilopsis",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_plosis",
+    "bondIds": [
+     "deputShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "助力",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_22_a",
+    "goldenChessId": "chess_char_4_22_b",
+    "charId": "char_172_svrash",
+    "name": "银灰",
+    "appellation": "SilverAsh",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_svrash",
+    "bondIds": [
+     "kjeragShip"
+    ],
+    "bondNames": [
+     "谢拉格"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_23_a",
+    "goldenChessId": "chess_char_4_23_b",
+    "charId": "char_1026_gvial2",
+    "name": "百炼嘉维尔",
+    "appellation": "Gavial the Invincible",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_gvial2",
+    "bondIds": [
+     "sargonShip"
+    ],
+    "bondNames": [
+     "萨尔贡"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_24_a",
+    "goldenChessId": "chess_char_4_24_b",
+    "charId": "char_426_billro",
+    "name": "卡涅利安",
+    "appellation": "Carnelian",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_billro",
+    "bondIds": [
+     "sargonShip",
+     "deputShip"
+    ],
+    "bondNames": [
+     "萨尔贡",
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_25_a",
+    "goldenChessId": "chess_char_4_25_b",
+    "charId": "char_4134_cetsyr",
+    "name": "魔王",
+    "appellation": "Civilight Eterna",
+    "rarity": "TIER_6",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_cetsyr",
+    "bondIds": [
+     "emptyShip"
+    ],
+    "bondNames": [
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_4_26_a",
+    "goldenChessId": "chess_char_4_26_b",
+    "charId": "char_171_bldsk",
+    "name": "华法琳",
+    "appellation": "Warfarin",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 4,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_bldsk",
+    "bondIds": [
+     "miraShip"
+    ],
+    "bondNames": [
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_22_a",
+    "goldenChessId": "chess_char_5_22_b",
+    "charId": "char_4146_nymph",
+    "name": "妮芙",
+    "appellation": "Nymph",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_nymph",
+    "bondIds": [
+     "swiftShip"
+    ],
+    "bondNames": [
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_01_a",
+    "goldenChessId": "chess_char_5_01_b",
+    "charId": "char_1032_excu2",
+    "name": "圣约送葬人",
+    "appellation": "Executor the Ex Foedere",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_excu2",
+    "bondIds": [
+     "lateranoShip",
+     "visiShip"
+    ],
+    "bondNames": [
+     "拉特兰",
+     "远见"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_02_a",
+    "goldenChessId": "chess_char_5_02_b",
+    "charId": "char_4056_titi",
+    "name": "缇缇",
+    "appellation": "Titi",
+    "rarity": "TIER_6",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_titi",
+    "bondIds": [
+     "sargonShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "萨尔贡",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_03_a",
+    "goldenChessId": "chess_char_5_03_b",
+    "charId": "char_1040_blaze2",
+    "name": "烛煌",
+    "appellation": "Blaze the Igniting Spark",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_blaze2",
+    "bondIds": [
+     "victoriaShip",
+     "yanShip"
+    ],
+    "bondNames": [
+     "维多利亚",
+     "炎"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_04_a",
+    "goldenChessId": "chess_char_5_04_b",
+    "charId": "char_171_bldsk",
+    "name": "华法琳",
+    "appellation": "Warfarin",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_bldsk",
+    "bondIds": [
+     "miraShip"
+    ],
+    "bondNames": [
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_05_a",
+    "goldenChessId": "chess_char_5_05_b",
+    "charId": "char_4145_ulpia",
+    "name": "乌尔比安",
+    "appellation": "Ulpianus",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_ulpia",
+    "bondIds": [
+     "egirShip"
+    ],
+    "bondNames": [
+     "阿戈尔"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_06_a",
+    "goldenChessId": "chess_char_5_06_b",
+    "charId": "char_4010_etlchi",
+    "name": "隐德来希",
+    "appellation": "Entelechia",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_etlchi",
+    "bondIds": [
+     "indomShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "不屈",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_07_a",
+    "goldenChessId": "chess_char_5_07_b",
+    "charId": "char_350_surtr",
+    "name": "史尔特尔",
+    "appellation": "Surtr",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_surtr",
+    "bondIds": [
+     "raidShip",
+     "arcaneShip"
+    ],
+    "bondNames": [
+     "突袭",
+     "奥术"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_08_a",
+    "goldenChessId": "chess_char_5_08_b",
+    "charId": "char_4039_horn",
+    "name": "号角",
+    "appellation": "Horn",
+    "rarity": "TIER_6",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_horn",
+    "bondIds": [
+     "victoriaShip"
+    ],
+    "bondNames": [
+     "维多利亚"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_09_a",
+    "goldenChessId": "chess_char_5_09_b",
+    "charId": "char_4134_cetsyr",
+    "name": "魔王",
+    "appellation": "Civilight Eterna",
+    "rarity": "TIER_6",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_cetsyr",
+    "bondIds": [
+     "emptyShip"
+    ],
+    "bondNames": [
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_10_a",
+    "goldenChessId": "chess_char_5_10_b",
+    "charId": "char_358_lisa",
+    "name": "铃兰",
+    "appellation": "Suzuran",
+    "rarity": "TIER_6",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_lisa",
+    "bondIds": [
+     "siracusaShip",
+     "emptyShip"
+    ],
+    "bondNames": [
+     "叙拉古",
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_11_a",
+    "goldenChessId": "chess_char_5_11_b",
+    "charId": "char_202_demkni",
+    "name": "塞雷娅",
+    "appellation": "Saria",
+    "rarity": "TIER_6",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_demkni",
+    "bondIds": [
+     "steadShip",
+     "soloShip"
+    ],
+    "bondNames": [
+     "坚守",
+     "独行"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_12_a",
+    "goldenChessId": "chess_char_5_12_b",
+    "charId": "char_2015_dusk",
+    "name": "夕",
+    "appellation": "Dusk",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_dusk",
+    "bondIds": [
+     "yanShip",
+     "arcaneShip"
+    ],
+    "bondNames": [
+     "炎",
+     "奥术"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_13_a",
+    "goldenChessId": "chess_char_5_13_b",
+    "charId": "char_1023_ghost2",
+    "name": "归溟幽灵鲨",
+    "appellation": "Specter the Unchained",
+    "rarity": "TIER_6",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_ghost2",
+    "bondIds": [
+     "egirShip",
+     "indomShip"
+    ],
+    "bondNames": [
+     "阿戈尔",
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_14_a",
+    "goldenChessId": "chess_char_5_14_b",
+    "charId": "char_1045_svash2",
+    "name": "凛御银灰",
+    "appellation": "SilverAsh the Reignfrost",
+    "rarity": "TIER_6",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": null,
+    "bondIds": [
+     "kjeragShip",
+     "investShip",
+     "swiftShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "投资人",
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_15_a",
+    "goldenChessId": "chess_char_5_15_b",
+    "charId": "char_1039_thorn2",
+    "name": "引星棘刺",
+    "appellation": "Thorns the Lodestar",
+    "rarity": "TIER_6",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_thorn2",
+    "bondIds": [
+     "swiftShip",
+     "miraShip"
+    ],
+    "bondNames": [
+     "迅捷",
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_16_a",
+    "goldenChessId": "chess_char_5_16_b",
+    "charId": "char_128_plosis",
+    "name": "白面鸮",
+    "appellation": "Ptilopsis",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "PRESET",
+    "isHidden": true,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_plosis",
+    "bondIds": [
+     "deputShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "助力",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_17_a",
+    "goldenChessId": "chess_char_5_17_b",
+    "charId": "char_264_f12yin",
+    "name": "山",
+    "appellation": "Mountain",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_f12yin",
+    "bondIds": [
+     "investShip"
+    ],
+    "bondNames": [
+     "投资人"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_18_a",
+    "goldenChessId": "chess_char_5_18_b",
+    "charId": "char_1026_gvial2",
+    "name": "百炼嘉维尔",
+    "appellation": "Gavial the Invincible",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": true,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_gvial2",
+    "bondIds": [
+     "sargonShip"
+    ],
+    "bondNames": [
+     "萨尔贡"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_19_a",
+    "goldenChessId": "chess_char_5_19_b",
+    "charId": "char_4064_mlynar",
+    "name": "玛恩纳",
+    "appellation": "Młynar",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_mlynar",
+    "bondIds": [
+     "kazimierzShip"
+    ],
+    "bondNames": [
+     "卡西米尔"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_20_a",
+    "goldenChessId": "chess_char_5_20_b",
+    "charId": "char_291_aglina",
+    "name": "安洁莉娜",
+    "appellation": "Angelina",
+    "rarity": "TIER_6",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_aglina",
+    "bondIds": [
+     "siracusaShip",
+     "miraShip"
+    ],
+    "bondNames": [
+     "叙拉古",
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_21_a",
+    "goldenChessId": "chess_char_5_21_b",
+    "charId": "char_341_sntlla",
+    "name": "寒檀",
+    "appellation": "Santalla",
+    "rarity": "TIER_5",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_sntlla",
+    "bondIds": [
+     "visiShip"
+    ],
+    "bondNames": [
+     "远见"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_23_a",
+    "goldenChessId": "chess_char_5_23_b",
+    "charId": "char_4196_reckpr",
+    "name": "录武官",
+    "appellation": "Record Keeper",
+    "rarity": "TIER_5",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_reckpr",
+    "bondIds": [
+     "yanShip",
+     "miraShip"
+    ],
+    "bondNames": [
+     "炎",
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_5_diy1_a",
+    "goldenChessId": "chess_char_5_diy1_b",
+    "charId": null,
+    "name": null,
+    "appellation": null,
+    "rarity": null,
+    "profession": null,
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "DIY",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": null,
+    "bondIds": [],
+    "bondNames": []
+   },
+   {
+    "chessId": "chess_char_5_diy2_a",
+    "goldenChessId": "chess_char_5_diy2_b",
+    "charId": null,
+    "name": null,
+    "appellation": null,
+    "rarity": null,
+    "profession": null,
+    "tmplId": null,
+    "chessLevel": 5,
+    "chessType": "DIY",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": null,
+    "bondIds": [],
+    "bondNames": []
+   },
+   {
+    "chessId": "chess_char_6_01_a",
+    "goldenChessId": "chess_char_6_01_b",
+    "charId": "char_4193_lemuen",
+    "name": "蕾缪安",
+    "appellation": "Lemuen",
+    "rarity": "TIER_6",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_lemuen",
+    "bondIds": [
+     "lateranoShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "拉特兰",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_02_a",
+    "goldenChessId": "chess_char_6_02_b",
+    "charId": "char_1046_sbell2",
+    "name": "圣聆初雪",
+    "appellation": "Pramanix the Prerita",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_sbell2",
+    "bondIds": [
+     "kjeragShip",
+     "arcaneShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "奥术"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_03_a",
+    "goldenChessId": "chess_char_6_03_b",
+    "charId": "char_2026_yu",
+    "name": "余",
+    "appellation": "Yu",
+    "rarity": "TIER_6",
+    "profession": "TANK",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_yu",
+    "bondIds": [
+     "yanShip",
+     "steadShip"
+    ],
+    "bondNames": [
+     "炎",
+     "坚守"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_04_a",
+    "goldenChessId": "chess_char_6_04_b",
+    "charId": "char_1012_skadi2",
+    "name": "浊心斯卡蒂",
+    "appellation": "Skadi the Corrupting Heart",
+    "rarity": "TIER_6",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_skadi2",
+    "bondIds": [
+     "egirShip"
+    ],
+    "bondNames": [
+     "阿戈尔"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_05_a",
+    "goldenChessId": "chess_char_6_05_b",
+    "charId": "char_472_pasngr",
+    "name": "异客",
+    "appellation": "Passenger",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_pasngr",
+    "bondIds": [
+     "sargonShip",
+     "swiftShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "萨尔贡",
+     "迅捷",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_06_a",
+    "goldenChessId": "chess_char_6_06_b",
+    "charId": "char_4058_pepe",
+    "name": "佩佩",
+    "appellation": "Pepe",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_pepe",
+    "bondIds": [
+     "sargonShip",
+     "indomShip"
+    ],
+    "bondNames": [
+     "萨尔贡",
+     "不屈"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_07_a",
+    "goldenChessId": "chess_char_6_07_b",
+    "charId": "char_1019_siege2",
+    "name": "维娜·维多利亚",
+    "appellation": "Vina Victoria",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_siege2",
+    "bondIds": [
+     "victoriaShip",
+     "miraShip"
+    ],
+    "bondNames": [
+     "维多利亚",
+     "奇迹"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_08_a",
+    "goldenChessId": "chess_char_6_08_b",
+    "charId": "char_1020_reed2",
+    "name": "焰影苇草",
+    "appellation": "Reed The Flame Shadow",
+    "rarity": "TIER_6",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_reed2",
+    "bondIds": [
+     "victoriaShip",
+     "preciShip"
+    ],
+    "bondNames": [
+     "维多利亚",
+     "精准"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_09_a",
+    "goldenChessId": "chess_char_6_09_b",
+    "charId": "char_245_cello",
+    "name": "塑心",
+    "appellation": "Virtuosa",
+    "rarity": "TIER_6",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": "uniequip_002_cello",
+    "bondIds": [
+     "lateranoShip"
+    ],
+    "bondNames": [
+     "拉特兰"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_10_a",
+    "goldenChessId": "chess_char_6_10_b",
+    "charId": "char_4146_nymph",
+    "name": "妮芙",
+    "appellation": "Nymph",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": true,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_nymph",
+    "bondIds": [
+     "swiftShip"
+    ],
+    "bondNames": [
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_11_a",
+    "goldenChessId": "chess_char_6_11_b",
+    "charId": "char_249_mlyss",
+    "name": "缪尔赛思",
+    "appellation": "Muelsyse",
+    "rarity": "TIER_6",
+    "profession": "PIONEER",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_mlyss",
+    "bondIds": [
+     "maniShip"
+    ],
+    "bondNames": [
+     "调和"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_12_a",
+    "goldenChessId": "chess_char_6_12_b",
+    "charId": "char_391_rosmon",
+    "name": "迷迭香",
+    "appellation": "Rosmontis",
+    "rarity": "TIER_6",
+    "profession": "SNIPER",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_rosmon",
+    "bondIds": [
+     "preciShip",
+     "visiShip",
+     "emptyShip"
+    ],
+    "bondNames": [
+     "精准",
+     "远见",
+     "协防干员"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_13_a",
+    "goldenChessId": "chess_char_6_13_b",
+    "charId": "char_1041_angel2",
+    "name": "新约能天使",
+    "appellation": "Exusiai the New Covenant",
+    "rarity": "TIER_6",
+    "profession": "SPECIAL",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 1,
+    "defaultUniEquipId": "uniequip_002_angel2",
+    "bondIds": [
+     "lateranoShip"
+    ],
+    "bondNames": [
+     "拉特兰"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_14_a",
+    "goldenChessId": "chess_char_6_14_b",
+    "charId": "char_4042_lumen",
+    "name": "流明",
+    "appellation": "Lumen",
+    "rarity": "TIER_6",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_lumen",
+    "bondIds": [
+     "deputShip"
+    ],
+    "bondNames": [
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_15_a",
+    "goldenChessId": "chess_char_6_15_b",
+    "charId": "char_4082_qiubai",
+    "name": "仇白",
+    "appellation": "Qiubai",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_qiubai",
+    "bondIds": [
+     "yanShip",
+     "raidShip"
+    ],
+    "bondNames": [
+     "炎",
+     "突袭"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_16_a",
+    "goldenChessId": "chess_char_6_16_b",
+    "charId": "char_1047_halo2",
+    "name": "溯光星源",
+    "appellation": "Astgenne the Lightchaser",
+    "rarity": "TIER_6",
+    "profession": "SUPPORT",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "PRESET",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_halo2",
+    "bondIds": [
+     "arcaneShip",
+     "skillfulShip"
+    ],
+    "bondNames": [
+     "奥术",
+     "灵巧"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_17_a",
+    "goldenChessId": "chess_char_6_17_b",
+    "charId": "char_1014_nearl2",
+    "name": "耀骑士临光",
+    "appellation": "Nearl the Radiant Knight",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_nearl2",
+    "bondIds": [
+     "kazimierzShip",
+     "raidShip"
+    ],
+    "bondNames": [
+     "卡西米尔",
+     "突袭"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_18_a",
+    "goldenChessId": "chess_char_6_18_b",
+    "charId": "char_1038_whitw2",
+    "name": "荒芜拉普兰德",
+    "appellation": "Lappland the Decadenza",
+    "rarity": "TIER_6",
+    "profession": "CASTER",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_whitw2",
+    "bondIds": [
+     "siracusaShip"
+    ],
+    "bondNames": [
+     "叙拉古"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_19_a",
+    "goldenChessId": "chess_char_6_19_b",
+    "charId": "char_4116_blkkgt",
+    "name": "锏",
+    "appellation": "Degenbrecher",
+    "rarity": "TIER_6",
+    "profession": "WARRIOR",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_blkkgt",
+    "bondIds": [
+     "kjeragShip",
+     "kazimierzShip",
+     "swiftShip"
+    ],
+    "bondNames": [
+     "谢拉格",
+     "卡西米尔",
+     "迅捷"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_20_a",
+    "goldenChessId": "chess_char_6_20_b",
+    "charId": "char_1016_agoat2",
+    "name": "纯烬艾雅法拉",
+    "appellation": "Eyjafjalla the Hvít Aska",
+    "rarity": "TIER_6",
+    "profession": "MEDIC",
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "NORMAL",
+    "isHidden": false,
+    "defaultSkillIndex": 2,
+    "defaultUniEquipId": "uniequip_002_agoat2",
+    "bondIds": [
+     "deputShip"
+    ],
+    "bondNames": [
+     "助力"
+    ]
+   },
+   {
+    "chessId": "chess_char_6_diy1_a",
+    "goldenChessId": "chess_char_6_diy1_b",
+    "charId": null,
+    "name": null,
+    "appellation": null,
+    "rarity": null,
+    "profession": null,
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "DIY",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": null,
+    "bondIds": [],
+    "bondNames": []
+   },
+   {
+    "chessId": "chess_char_6_diy2_a",
+    "goldenChessId": "chess_char_6_diy2_b",
+    "charId": null,
+    "name": null,
+    "appellation": null,
+    "rarity": null,
+    "profession": null,
+    "tmplId": null,
+    "chessLevel": 6,
+    "chessType": "DIY",
+    "isHidden": false,
+    "defaultSkillIndex": 0,
+    "defaultUniEquipId": null,
+    "bondIds": [],
+    "bondNames": []
+   }
+  ],
+  "equips": [
+   {
+    "itemId": "chess_item_1_01_e_a",
+    "goldenItemId": "chess_item_1_01_e_b",
+    "trapId": "trap_1041_acarm041",
+    "name": "维式重锤",
+    "itemLevel": 1,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": "victoriaShip",
+    "effectId": "eff_acarm041"
+   },
+   {
+    "itemId": "chess_item_1_02_e_a",
+    "goldenItemId": "chess_item_1_02_e_b",
+    "trapId": "trap_1047_acarm047",
+    "name": "坚守盾牌",
+    "itemLevel": 1,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": "steadShip",
+    "effectId": "eff_acarm047"
+   },
+   {
+    "itemId": "chess_item_1_03_e_a",
+    "goldenItemId": "chess_item_1_03_e_b",
+    "trapId": "trap_1066_acarm066",
+    "name": "盟约之币",
+    "itemLevel": 1,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": null,
+    "effectId": "eff_acarm066"
+   },
+   {
+    "itemId": "chess_item_1_04_e_a",
+    "goldenItemId": "chess_item_1_04_e_b",
+    "trapId": "trap_1124_acarm124",
+    "name": "随身身份牌",
+    "itemLevel": 1,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": null,
+    "effectId": "eff_acarm124"
+   },
+   {
+    "itemId": "chess_item_1_05_e_a",
+    "goldenItemId": "chess_item_1_05_e_b",
+    "trapId": "trap_1125_acarm125",
+    "name": "源石溶剂",
+    "itemLevel": 1,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": null,
+    "effectId": "eff_acarm125"
+   },
+   {
+    "itemId": "chess_item_2_01_e_a",
+    "goldenItemId": "chess_item_2_01_e_b",
+    "trapId": "trap_1056_acarm056",
+    "name": "不屈弹射器",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": "indomShip",
+    "effectId": "eff_acarm056"
+   },
+   {
+    "itemId": "chess_item_2_02_e_a",
+    "goldenItemId": "chess_item_2_02_e_b",
+    "trapId": "trap_1115_acarm115",
+    "name": "紧急调度券",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm115"
+   },
+   {
+    "itemId": "chess_item_2_03_e_a",
+    "goldenItemId": "chess_item_2_03_e_b",
+    "trapId": "trap_1045_acarm045",
+    "name": "战栗维式重锤",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "victoriaShip",
+    "effectId": "eff_acarm045"
+   },
+   {
+    "itemId": "chess_item_2_04_e_a",
+    "goldenItemId": "chess_item_2_04_e_b",
+    "trapId": "trap_1050_acarm050",
+    "name": "萨尔贡浓茶",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "sargonShip",
+    "effectId": "eff_acarm050"
+   },
+   {
+    "itemId": "chess_item_2_05_e_a",
+    "goldenItemId": "chess_item_2_05_e_b",
+    "trapId": "trap_1113_acarm113",
+    "name": "精打细算玩偶",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 3,
+    "giveBondId": null,
+    "effectId": "eff_acarm113"
+   },
+   {
+    "itemId": "chess_item_2_06_e_a",
+    "goldenItemId": "chess_item_2_06_e_b",
+    "trapId": "trap_1114_acarm114",
+    "name": "简易通讯机",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm114"
+   },
+   {
+    "itemId": "chess_item_2_07_e_a",
+    "goldenItemId": "chess_item_2_07_e_b",
+    "trapId": "trap_1116_acarm116",
+    "name": "见钱眼开玩偶",
+    "itemLevel": 2,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": null,
+    "effectId": "eff_acarm116"
+   },
+   {
+    "itemId": "chess_item_3_01_e_a",
+    "goldenItemId": "chess_item_3_01_e_b",
+    "trapId": "trap_1121_acarm121",
+    "name": "叙拉古正装",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "siracusaShip",
+    "effectId": "eff_acarm121"
+   },
+   {
+    "itemId": "chess_item_3_02_e_a",
+    "goldenItemId": "chess_item_3_02_e_b",
+    "trapId": "trap_1063_acarm063",
+    "name": "精准狙击镜",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "preciShip",
+    "effectId": "eff_acarm063"
+   },
+   {
+    "itemId": "chess_item_3_03_e_a",
+    "goldenItemId": "chess_item_3_03_e_b",
+    "trapId": "trap_1053_acarm053",
+    "name": "激光发射器",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm053"
+   },
+   {
+    "itemId": "chess_item_3_04_e_a",
+    "goldenItemId": "chess_item_3_04_e_b",
+    "trapId": "trap_1040_acarm040",
+    "name": "炎国短刀",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "yanShip",
+    "effectId": "eff_acarm040"
+   },
+   {
+    "itemId": "chess_item_3_05_e_a",
+    "goldenItemId": "chess_item_3_05_e_b",
+    "trapId": "trap_1051_acarm051",
+    "name": "迅捷作战粮",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "swiftShip",
+    "effectId": "eff_acarm051"
+   },
+   {
+    "itemId": "chess_item_3_06_e_a",
+    "goldenItemId": "chess_item_3_06_e_b",
+    "trapId": "trap_1049_acarm049",
+    "name": "歌利亚头盔",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm049"
+   },
+   {
+    "itemId": "chess_item_3_07_e_a",
+    "goldenItemId": "chess_item_3_07_e_b",
+    "trapId": "trap_1046_acarm046",
+    "name": "阿戈尔重刃",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "egirShip",
+    "effectId": "eff_acarm046"
+   },
+   {
+    "itemId": "chess_item_3_08_e_a",
+    "goldenItemId": "chess_item_3_08_e_b",
+    "trapId": "trap_1048_acarm048",
+    "name": "奥术法阵",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": "arcaneShip",
+    "effectId": "eff_acarm048"
+   },
+   {
+    "itemId": "chess_item_3_09_e_a",
+    "goldenItemId": "chess_item_3_09_e_b",
+    "trapId": "trap_1043_acarm043",
+    "name": "坚固维式重锤",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "victoriaShip",
+    "effectId": "eff_acarm043"
+   },
+   {
+    "itemId": "chess_item_3_10_e_a",
+    "goldenItemId": "chess_item_3_10_e_b",
+    "trapId": "trap_1044_acarm044",
+    "name": "加速维式重锤",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "victoriaShip",
+    "effectId": "eff_acarm044"
+   },
+   {
+    "itemId": "chess_item_3_11_e_a",
+    "goldenItemId": "chess_item_3_11_e_b",
+    "trapId": "trap_1064_acarm064",
+    "name": "突袭手雷",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": "raidShip",
+    "effectId": "eff_acarm064"
+   },
+   {
+    "itemId": "chess_item_3_12_e_a",
+    "goldenItemId": "chess_item_3_12_e_b",
+    "trapId": "trap_1123_acarm123",
+    "name": "骑士储蓄罐",
+    "itemLevel": 3,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 3,
+    "giveBondId": null,
+    "effectId": "eff_acarm123"
+   },
+   {
+    "itemId": "chess_item_4_01_e_a",
+    "goldenItemId": "chess_item_4_01_e_b",
+    "trapId": "trap_1075_acarm075",
+    "name": "寻呼模块",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm075"
+   },
+   {
+    "itemId": "chess_item_4_02_e_a",
+    "goldenItemId": "chess_item_4_02_e_b",
+    "trapId": "trap_1054_acarm054",
+    "name": "蜂鸣器",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": null,
+    "effectId": "eff_acarm054"
+   },
+   {
+    "itemId": "chess_item_4_03_e_a",
+    "goldenItemId": "chess_item_4_03_e_b",
+    "trapId": "trap_1052_acarm052",
+    "name": "有限加速器",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm052"
+   },
+   {
+    "itemId": "chess_item_4_04_e_a",
+    "goldenItemId": "chess_item_4_04_e_b",
+    "trapId": "trap_1055_acarm055",
+    "name": "伪装服",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": null,
+    "effectId": "eff_acarm055"
+   },
+   {
+    "itemId": "chess_item_4_05_e_a",
+    "goldenItemId": "chess_item_4_05_e_b",
+    "trapId": "trap_1060_acarm060",
+    "name": "防暴盾",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm060"
+   },
+   {
+    "itemId": "chess_item_4_06_e_a",
+    "goldenItemId": "chess_item_4_06_e_b",
+    "trapId": "trap_1065_acarm065",
+    "name": "休眠子裔",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm065"
+   },
+   {
+    "itemId": "chess_item_4_07_e_a",
+    "goldenItemId": "chess_item_4_07_e_b",
+    "trapId": "trap_1119_acarm119",
+    "name": "卡西米尔竞技旗",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "kazimierzShip",
+    "effectId": "eff_acarm119"
+   },
+   {
+    "itemId": "chess_item_4_08_e_a",
+    "goldenItemId": "chess_item_4_08_e_b",
+    "trapId": "trap_1057_acarm057",
+    "name": "拉特兰桥夹",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 1,
+    "giveBondId": "lateranoShip",
+    "effectId": "eff_acarm057"
+   },
+   {
+    "itemId": "chess_item_4_09_e_a",
+    "goldenItemId": "chess_item_4_09_e_b",
+    "trapId": "trap_1042_acarm042",
+    "name": "灼燃维式重锤",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "victoriaShip",
+    "effectId": "eff_acarm042"
+   },
+   {
+    "itemId": "chess_item_4_10_e_a",
+    "goldenItemId": "chess_item_4_10_e_b",
+    "trapId": "trap_1059_acarm059",
+    "name": "浓缩嗅盐",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm059"
+   },
+   {
+    "itemId": "chess_item_4_11_e_a",
+    "goldenItemId": "chess_item_4_11_e_b",
+    "trapId": "trap_1061_acarm061",
+    "name": "护盾无人机",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm061"
+   },
+   {
+    "itemId": "chess_item_4_12_e_a",
+    "goldenItemId": "chess_item_4_12_e_b",
+    "trapId": "trap_1068_acarm068",
+    "name": "M3茧甲",
+    "itemLevel": 4,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 3,
+    "giveBondId": null,
+    "effectId": "eff_acarm068"
+   },
+   {
+    "itemId": "chess_item_5_01_e_a",
+    "goldenItemId": "chess_item_5_01_e_b",
+    "trapId": "trap_1058_acarm058",
+    "name": "催泪瓦斯",
+    "itemLevel": 5,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm058"
+   },
+   {
+    "itemId": "chess_item_5_02_e_a",
+    "goldenItemId": "chess_item_5_02_e_b",
+    "trapId": "trap_1062_acarm062",
+    "name": "谢拉格不融冰",
+    "itemLevel": 5,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": "kjeragShip",
+    "effectId": "eff_acarm062"
+   },
+   {
+    "itemId": "chess_item_5_03_e_a",
+    "goldenItemId": "chess_item_5_03_e_b",
+    "trapId": "trap_1067_acarm067",
+    "name": "双模机械臂",
+    "itemLevel": 5,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 3,
+    "giveBondId": null,
+    "effectId": "eff_acarm067"
+   },
+   {
+    "itemId": "chess_item_5_04_e_a",
+    "goldenItemId": "chess_item_5_04_e_b",
+    "trapId": "trap_1109_acarm109",
+    "name": "信标",
+    "itemLevel": 5,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 3,
+    "giveBondId": null,
+    "effectId": "eff_acarm109"
+   },
+   {
+    "itemId": "chess_item_5_05_e_a",
+    "goldenItemId": "chess_item_5_05_e_b",
+    "trapId": "trap_1069_acarm069",
+    "name": "拟态物质",
+    "itemLevel": 5,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm069"
+   },
+   {
+    "itemId": "chess_item_5_06_e_a",
+    "goldenItemId": "chess_item_5_06_e_b",
+    "trapId": "trap_1071_acarm071",
+    "name": "博士投影",
+    "itemLevel": 5,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 5,
+    "giveBondId": null,
+    "effectId": "eff_acarm071"
+   },
+   {
+    "itemId": "chess_item_5_07_e_a",
+    "goldenItemId": "chess_item_5_07_e_b",
+    "trapId": "trap_1074_acarm074",
+    "name": "商业包装方案",
+    "itemLevel": 5,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 3,
+    "giveBondId": null,
+    "effectId": "eff_acarm074"
+   },
+   {
+    "itemId": "chess_item_5_08_e_a",
+    "goldenItemId": "chess_item_5_08_e_b",
+    "trapId": "trap_1072_acarm072",
+    "name": "突变细胞",
+    "itemLevel": 5,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acarm072"
+   },
+   {
+    "itemId": "chess_item_5_09_e_a",
+    "goldenItemId": "chess_item_5_09_e_b",
+    "trapId": "trap_1118_acarm118",
+    "name": "天马之盔",
+    "itemLevel": 5,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 3,
+    "giveBondId": null,
+    "effectId": "eff_acarm118"
+   },
+   {
+    "itemId": "chess_item_6_01_e_a",
+    "goldenItemId": "chess_item_6_01_e_b",
+    "trapId": "trap_1117_acarm117",
+    "name": "天马之枪",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 3,
+    "giveBondId": null,
+    "effectId": "eff_acarm117"
+   },
+   {
+    "itemId": "chess_item_6_01_m",
+    "goldenItemId": null,
+    "trapId": "trap_1108_acdisney",
+    "name": "“神秘顾客”",
+    "itemLevel": 6,
+    "itemType": "MAGIC",
+    "hideInShop": true,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acdisney"
+   },
+   {
+    "itemId": "chess_item_6_02_e_a",
+    "goldenItemId": "chess_item_6_02_e_b",
+    "trapId": "trap_1076_acarm076",
+    "name": "铳骑之威",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm076"
+   },
+   {
+    "itemId": "chess_item_6_02_m",
+    "goldenItemId": null,
+    "trapId": "trap_1110_accopy",
+    "name": "画卷",
+    "itemLevel": 6,
+    "itemType": "MAGIC",
+    "hideInShop": true,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_accopy"
+   },
+   {
+    "itemId": "chess_item_6_03_e_a",
+    "goldenItemId": "chess_item_6_03_e_b",
+    "trapId": "trap_1077_acarm077",
+    "name": "天师古鼎",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm077"
+   },
+   {
+    "itemId": "chess_item_6_03_m",
+    "goldenItemId": null,
+    "trapId": "trap_1111_acchal",
+    "name": "教鞭",
+    "itemLevel": 6,
+    "itemType": "MAGIC",
+    "hideInShop": true,
+    "purchasePrice": 2,
+    "giveBondId": null,
+    "effectId": "eff_acchal"
+   },
+   {
+    "itemId": "chess_item_6_04_e_a",
+    "goldenItemId": "chess_item_6_04_e_b",
+    "trapId": "trap_1078_acarm078",
+    "name": "海沟实验体",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm078"
+   },
+   {
+    "itemId": "chess_item_6_05_e_a",
+    "goldenItemId": "chess_item_6_05_e_b",
+    "trapId": "trap_1079_acarm079",
+    "name": "蒸汽之心",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm079"
+   },
+   {
+    "itemId": "chess_item_6_06_e_a",
+    "goldenItemId": "chess_item_6_06_e_b",
+    "trapId": "trap_1102_acarm102",
+    "name": "耶拉冈德之泪",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm102"
+   },
+   {
+    "itemId": "chess_item_6_07_e_a",
+    "goldenItemId": "chess_item_6_07_e_b",
+    "trapId": "trap_1103_acarm103",
+    "name": "黄沙罗盘",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm103"
+   },
+   {
+    "itemId": "chess_item_6_08_e_a",
+    "goldenItemId": "chess_item_6_08_e_b",
+    "trapId": "trap_1070_acarm070",
+    "name": "人事部文档",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm070"
+   },
+   {
+    "itemId": "chess_item_6_09_e_a",
+    "goldenItemId": "chess_item_6_09_e_b",
+    "trapId": "trap_1073_acarm073",
+    "name": "变形同构体",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 3,
+    "giveBondId": null,
+    "effectId": "eff_acarm073"
+   },
+   {
+    "itemId": "chess_item_6_10_e_a",
+    "goldenItemId": "chess_item_6_10_e_b",
+    "trapId": "trap_1120_acarm120",
+    "name": "骑士戒律",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm120"
+   },
+   {
+    "itemId": "chess_item_6_11_e_a",
+    "goldenItemId": "chess_item_6_11_e_b",
+    "trapId": "trap_1122_acarm122",
+    "name": "家族徽章",
+    "itemLevel": 6,
+    "itemType": "EQUIP",
+    "hideInShop": false,
+    "purchasePrice": 4,
+    "giveBondId": null,
+    "effectId": "eff_acarm122"
+   }
+  ]
+ }
+}

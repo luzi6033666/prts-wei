@@ -1,0 +1,4358 @@
+{
+ "bonds": [
+  {
+   "name": "炎",
+   "kind": "core",
+   "activation_count": "3",
+   "effect": "【炎】干员攻击力+(23+0.9×层数)%\n<在场6名不同【炎】干员>战斗开始时收集【炎】干员部分属性召唤“炎佑”（其攻击力和生命值为【炎】干员攻击力和生命值总和的30%）；“炎佑”同时攻击3个目标，攻击附带20%攻击力的灼燃损伤，周围敌人受到20%的元素脆弱，周期性使用“祛恶之焰”\n<在场9名不同【炎】干员>改为召唤2只“炎佑”；“炎佑”攻击力提升至1.5倍，受到的伤害-90%<hr>※“炎佑”不会计算场上【调和】干员的属性（除非该干员同时为【炎】干员）",
+   "effect_raw": "【炎】干员攻击力{{color|#0098DC|+(23+0.9×层数)%}}<br><在场{{color|#0098DC|6}}名不同【炎】干员>战斗开始时收集【炎】干员部分属性召唤[[“炎佑”|{{color|orange|“炎佑”}}]]（其攻击力和生命值为【炎】干员攻击力和生命值总和的30%）；“炎佑”同时攻击3个目标，攻击附带20%{{color|#0098DC|攻击力}}的{{color|#0098DC|灼燃损伤}}，周围敌人受到20%的{{color|#0098DC|元素脆弱}}，周期性使用“祛恶之焰”<br><在场{{color|#0098DC|9}}名不同【炎】干员>改为召唤2只“炎佑”；“炎佑”攻击力提升至1.5倍，受到的伤害-90%<hr>※“炎佑”不会计算场上【调和】干员的属性（除非该干员同时为【炎】干员）",
+   "members": [
+    {
+     "name": "惊蛰",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "小满",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "诗怀雅",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "琳琅诗怀雅",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "星熊",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "录武官",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "烛煌",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "夕",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "余",
+     "tier": 6,
+     "special_label": null
+    },
+    {
+     "name": "仇白",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_yan,['base_atk'],['atk_per_stack']"
+  },
+  {
+   "name": "萨尔贡",
+   "kind": "core",
+   "activation_count": "3",
+   "effect": "【萨尔贡】干员开启技能时，所有【萨尔贡】干员攻击速度+12（至多+300），持续(5+0.22×层数)秒（每层持续时间独立计算）\n<在场6名不同【萨尔贡】干员>开启技能还会使所有【萨尔贡】干员攻击力+12%（至多+300%）\n选择策略【娜仁图亚】时，<在场6名不同【萨尔贡】干员>的效果会有所改变<hr>※关卡内盟约详情界面中显示的持续时间为实际持续时间的两倍，为显示错误，本表格以实际持续时间为准",
+   "effect_raw": "【萨尔贡】干员开启技能时，所有【萨尔贡】干员攻击速度+12（至多{{color|#0098DC|+300}}），持续{{color|#0098DC|(5+0.22×层数)}}秒（每层持续时间独立计算）<br><在场{{color|#0098DC|6}}名不同【萨尔贡】干员>开启技能还会使所有【萨尔贡】干员攻击力+12%（至多{{color|#0098DC|+300%}}）<br>{{color|#727272|选择策略【娜仁图亚】时，<在场6名不同【萨尔贡】干员>的效果会[[#S.W.E.E.P.策略报告|{{color|#41CF88|有所改变}}]]}}<hr>※关卡内盟约详情界面中显示的持续时间为实际持续时间的两倍，为显示错误，本表格以实际持续时间为准",
+   "members": [
+    {
+     "name": "艾丝黛尔",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "莎草",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "泡泡",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "菲莱",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "至简",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "卡涅利安",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "百炼嘉维尔",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "缇缇",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "异客",
+     "tier": 6,
+     "special_label": null
+    },
+    {
+     "name": "佩佩",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_sargon,['base_time'],['time_per_stack']"
+  },
+  {
+   "name": "维多利亚",
+   "kind": "core",
+   "activation_count": "3",
+   "effect": "携带装备的【维多利亚】干员伤害提升至(125+0.8×层数)%\n<每叠加25层>获得一件带有随机特殊效果的维式重锤\n<在场6名不同【维多利亚】干员>【维多利亚】干员每携带1件装备攻击力+50%，携带进阶装备改为+80%",
+   "effect_raw": "{{color|#0098DC|携带装备}}的【维多利亚】干员伤害提升至{{color|#0098DC|(125+0.8×层数)%}}<br><每叠加{{color|#0098DC|25}}层>获得一件带有随机特殊效果的维式重锤<br><在场{{color|#0098DC|6}}名不同【维多利亚】干员>【维多利亚】干员每携带1件装备攻击力{{color|#0098DC|+50%}}，携带进阶装备改为{{color|#0098DC|+80%}}",
+   "members": [
+    {
+     "name": "刺玫",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "哈洛德",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "洛洛",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "薄绿",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "风笛",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "凯瑟琳",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "烛煌",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "号角",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "维娜·维多利亚",
+     "tier": 6,
+     "special_label": null
+    },
+    {
+     "name": "焰影苇草",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_victoria,['base_damage_scale'],['damage_scale_per_stack']"
+  },
+  {
+   "name": "谢拉格",
+   "kind": "core",
+   "activation_count": "3",
+   "effect": "【谢拉格】干员伤害提升至125%，对寒冷和冻结敌人额外提升至(135+1×层数)%\n<在场6名不同【谢拉格】干员>战场上每25秒吹过一阵寒风使敌人寒冷(20+0.1×层数)秒",
+   "effect_raw": "【谢拉格】干员伤害提升至{{color|#0098DC|125%}}，对寒冷和冻结敌人额外提升至{{color|#0098DC|(135+1×层数)%}}<br><在场{{color|#0098DC|6}}名不同【谢拉格】干员>战场上每25秒吹过一阵寒风使敌人寒冷{{color|#0098DC|(20+0.1×层数)秒}}",
+   "members": [
+    {
+     "name": "角峰",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "哈洛德",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "雪猎",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "初雪",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "耶拉",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "灵知",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "银灰",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "凛御银灰",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "圣聆初雪",
+     "tier": 6,
+     "special_label": null
+    },
+    {
+     "name": "锏",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_kjerag,['base_ex_damage_scale', 'bond_eff_kjerag[storm].base_time'],['ex_damage_scale_per_stack', 'bond_eff_kjerag[storm].time_per_stack']"
+  },
+  {
+   "name": "拉特兰",
+   "kind": "core",
+   "activation_count": "3",
+   "effect": "【拉特兰】干员开启技能时获得的弹药量+(5+1.5×层数)%（会取整）\n<在场6名不同【拉特兰】干员>任意【拉特兰】干员每消耗1发弹药，全体【拉特兰】干员攻击力+4%，至多+200%",
+   "effect_raw": "【拉特兰】干员开启技能时获得的弹药量{{color|#0098DC|+(5+1.5×层数)%（会取整）}}<br><在场{{color|#0098DC|6}}名不同【拉特兰】干员>任意【拉特兰】干员每消耗1发弹药，全体【拉特兰】干员攻击力+4%，至多{{color|#0098DC|+200%}}",
+   "members": [
+    {
+     "name": "隐现",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "送葬人",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "能天使",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "空弦",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "信仰搅拌机",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "莫斯提马",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "圣约送葬人",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "蕾缪安",
+     "tier": 6,
+     "special_label": null
+    },
+    {
+     "name": "塑心",
+     "tier": 6,
+     "special_label": null
+    },
+    {
+     "name": "新约能天使",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_laterano,['base_ammo_percent'],['ammo_percent_per_stack']"
+  },
+  {
+   "name": "阿戈尔",
+   "kind": "core",
+   "activation_count": "3",
+   "effect": "【阿戈尔】干员生命值+(35+1×层数)%\n战斗开始时【阿戈尔】干员依次吞噬身前一格干员{{修正|以及被自身吞噬的【阿戈尔】干员身前一格干员|原因=7|group=阿戈尔|bc=#41CF88}}造成5000点{{修正|物理流失|原文=物理伤害|原因=6|group=阿戈尔|bc=#41CF88}}并获得其基础攻击力和阻挡数，并叠加等于被吞噬者等阶的盟约层数（【阿戈尔】之间优先更靠左和靠上的干员发起吞噬）\n<在场5名不同【阿戈尔】干员>前3名【阿戈尔】干员首次被击倒时立刻复活<hr>※从最先部署（更靠左和靠上的）的【阿戈尔】干员开始，其对其“身前一格干员”与“有自身标记的【阿戈尔】干员的身前一格干员”付与自身标记（不会向“自身”/“自身已付与过标记的单位”/“已将标记付与自身的单位”付与自身标记）；该付与来源获得所有标记单位的基础攻击力（最终加算）和阻挡数。所有【阿戈尔】干员完成标记后，每个标记令目标受到一次5000点物理流失的【吞噬】效果；每个被【吞噬】的目标仅1次叠加等同于自身等阶的【阿戈尔】盟约层数（下回合刷新次数）\n※标记按付与顺序触发【吞噬】效果，目标首次被击倒后解除自身被付与但还未触发的【吞噬】效果\n※【吞噬】的物理流失来源为被付与目标自身；单位被【吞噬】击杀时，击杀来源始终为对应标记的付与来源\n※“复活”的实现方式为：受益者因移动之外的原因退场时下次部署的再部署时间和费用归零",
+   "effect_raw": "【阿戈尔】干员生命值{{color|#0098DC|+(35+1×层数)%}}<br>战斗开始时【阿戈尔】干员依次吞噬身前一格干员{{修正|以及被自身吞噬的【阿戈尔】干员身前一格干员|原因=7|group=阿戈尔|bc=#41CF88}}造成{{color|#FF6237|5000}}点{{修正|物理流失|原文=物理伤害|原因=6|group=阿戈尔|bc=#41CF88}}并获得其{{color|#0098DC|基础攻击力}}和{{color|#0098DC|阻挡数}}，并叠加等于被吞噬者等阶的盟约层数{{color|#727272|（【阿戈尔】之间优先更靠左和靠上的干员发起吞噬）}}<br><在场{{color|#0098DC|5}}名不同【阿戈尔】干员>前3名【阿戈尔】干员首次被击倒时{{color|#0098DC|立刻复活}}<hr>※从最先部署（更靠左和靠上的）的【阿戈尔】干员开始，其对其“身前一格干员”与“有自身标记的【阿戈尔】干员的身前一格干员”付与自身标记（不会向“自身”/“自身已付与过标记的单位”/“已将标记付与自身的单位”<!--原理未知-->付与自身标记）；该付与来源获得所有标记单位的基础攻击力（最终加算）和阻挡数。所有【阿戈尔】干员完成标记后，每个标记令目标受到一次5000点物理流失的【吞噬】效果；每个被【吞噬】的目标仅1次叠加等同于自身等阶的【阿戈尔】盟约层数（下回合刷新次数）<br>※标记按付与顺序触发【吞噬】效果，目标首次被击倒后解除自身被付与但还未触发的【吞噬】效果<br>※【吞噬】的物理流失来源为被付与目标自身；单位被【吞噬】击杀时，击杀来源始终为对应标记的付与来源<br>※“复活”的实现方式为：受益者因{{术语|ba.addash|移动}}之外的原因退场时下次部署的再部署时间和费用归零",
+   "members": [
+    {
+     "name": "深巡",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "幽灵鲨",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "斯卡蒂",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "海霓",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "水月",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "歌蕾蒂娅",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "乌尔比安",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "归溟幽灵鲨",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "浊心斯卡蒂",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_egir,['base_max_hp'],['max_hp_per_stack']"
+  },
+  {
+   "name": "叙拉古",
+   "kind": "core",
+   "activation_count": "3",
+   "effect": "【叙拉古】干员部署后攻击速度+(25+0.8×层数)，持续(32+0.4×层数)秒\n<在场6名不同【叙拉古】干员>【叙拉古】干员部署后还会进入等时长的隐匿状态，【叙拉古】干员在隐匿状态和脱离隐匿10秒内对敌人攻击时有3%概率造成(5000+50×层数)点真实伤害并恐惧目标3秒<hr>※脱离隐匿10秒内若自身的异常效果/异常效果免疫发生变动将刷新加成倒计时\n※仅在造成普通伤害时尝试造成来源为干员自身的真实附加伤害和恐惧\n※在场【叙拉古】干员共享同一累计计数器，按伪随机分布保底机制判定。每次造成普通伤害时尝试触发，基础概率0.139%。未触发时累加共享计数器，判定概率递增0.139%，直至必然触发（至多720次）;触发后计数器清零",
+   "effect_raw": "【叙拉古】干员部署后攻击速度{{color|#0098DC|+(25+0.8×层数)}}，持续{{color|#0098DC|(32+0.4×层数)秒}}<br><在场{{color|#0098DC|6}}名不同【叙拉古】干员>【叙拉古】干员部署后还会进入等时长的隐匿状态，【叙拉古】干员在隐匿状态和脱离隐匿10秒内对敌人攻击时有3%概率造成{{color|#0098DC|(5000+50×层数)}}点真实伤害并{{color|#0098DC|恐惧}}目标3秒<hr>※脱离隐匿10秒内若自身的异常效果/异常效果免疫发生变动将刷新加成倒计时<br>※仅在造成普通伤害时尝试造成来源为干员自身的真实附加伤害和恐惧<br>※在场【叙拉古】干员共享同一累计计数器，按伪随机分布保底机制判定。每次造成普通伤害时尝试触发，基础概率0.139%。未触发时累加共享计数器，判定概率递增0.139%，直至必然触发（至多720次）;触发后计数器清零",
+   "members": [
+    {
+     "name": "德克萨斯",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "普罗旺斯",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "拉普兰德",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "伺夜",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "忍冬",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "阿罗玛",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "缄默德克萨斯",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "铃兰",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "安洁莉娜",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "荒芜拉普兰德",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_siracusa,['base_attack_speed', 'base_duration', 'base_damage'],['attack_speed_per_stack', 'duration_per_stack', 'damage_per_stack']"
+  },
+  {
+   "name": "卡西米尔",
+   "kind": "core",
+   "activation_count": "3",
+   "effect": "每次有干员部署时【卡西米尔】干员攻击力+20%（至多+(50+1×层数)%）\n<在场6名不同【卡西米尔】干员>【卡西米尔】干员阻挡敌人时每2秒对周围（半径0.8）敌人造成120%攻击力真实伤害和0.1秒晕眩，未阻挡敌人时{{修正|每次造成伤害附带|原文=攻击附带|原因=6|group=卡西米尔|bc=#41CF88}}30%攻击力的真实伤害<hr>※阻挡敌人时造成来源为干员自身的真实普通伤害，未阻挡敌人时造成无来源真实附加伤害（仅在造成普通伤害时附带此真实伤害）",
+   "effect_raw": "每次有干员部署时【卡西米尔】干员攻击力+20%（至多{{color|#0098DC|+(50+1×层数)%}}）<br><在场{{color|#0098DC|6}}名不同【卡西米尔】干员>【卡西米尔】干员阻挡敌人时每2秒对周围（半径0.8）敌人造成{{color|#0098DC|120%}}攻击力真实伤害和{{color|#0098DC|0.1}}秒晕眩，未阻挡敌人时{{修正|每次造成伤害附带|原文=攻击附带|原因=6|group=卡西米尔|bc=#41CF88}}{{color|#0098DC|30%}}攻击力的真实伤害<hr>※阻挡敌人时造成来源为干员自身的真实普通伤害，未阻挡敌人时造成无来源真实附加伤害（仅在造成普通伤害时附带此真实伤害）",
+   "members": [
+    {
+     "name": "野鬃",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "砾",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "灰毫",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "瑕光",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "流星",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "焰尾",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "远牙",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "玛恩纳",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "耀骑士临光",
+     "tier": 6,
+     "special_label": null
+    },
+    {
+     "name": "锏",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_kazimierz,['base_max_atk_when_born'],['max_atk_when_born_per_stack']"
+  },
+  {
+   "name": "精准",
+   "kind": "additional",
+   "activation_count": "2",
+   "effect": "【精准】攻击力+(10+1.2×层数)%\n<在场3名不同【精准】干员>生效范围变为所有【精准】干员和远程干员，且攻击无视30%防御力和法术抗性",
+   "effect_raw": "【精准】攻击力{{color|#0098DC|+(10+1.2×层数)%}}<br><在场{{color|#0098DC|3}}名不同【精准】干员>生效范围变为所有【精准】干员和远程干员，且攻击无视{{color|#0098DC|30%}}防御力和法术抗性",
+   "members": [
+    {
+     "name": "跃跃",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "深靛",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "送葬人",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "雪猎",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "寒芒克洛丝",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "莱恩哈特",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "远牙",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "缇缇",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "异客",
+     "tier": 6,
+     "special_label": null
+    },
+    {
+     "name": "蕾缪安",
+     "tier": 6,
+     "special_label": null
+    },
+    {
+     "name": "焰影苇草",
+     "tier": 6,
+     "special_label": null
+    },
+    {
+     "name": "迷迭香",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_preci,['base_atk'],['atk_per_stack']"
+  },
+  {
+   "name": "迅捷",
+   "kind": "additional",
+   "activation_count": "2",
+   "effect": "【迅捷】干员技能结束时有(20+0.35×层数)%概率立刻回复12点技力\n<达到40层>所有干员技能结束时有等概率额外回复15点技力",
+   "effect_raw": "【迅捷】干员技能结束时有{{color|#0098DC|(20+0.35×层数)%}}概率立刻回复{{color|#0098DC|12}}点技力<br><达到{{color|#0098DC|40}}层>所有干员技能结束时有等概率额外回复{{color|#0098DC|15}}点技力",
+   "members": [
+    {
+     "name": "隐现",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "野鬃",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "锡人",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "蒂比",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "松果",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "忍冬",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "莱恩哈特",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "凛御银灰",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "引星棘刺",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "妮芙",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "异客",
+     "tier": 6,
+     "special_label": null
+    },
+    {
+     "name": "锏",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_swift,['base_prob'],['prob_per_stack']"
+  },
+  {
+   "name": "灵巧",
+   "kind": "additional",
+   "activation_count": "2",
+   "effect": "【灵巧】干员及周围4格的干员攻击速度+(10+1×层数)\n <达到40层>生效范围变为【灵巧】干员周围8格",
+   "effect_raw": "【灵巧】干员及周围4格的干员攻击速度{{color|#0098DC|+(10+1×层数)}}<br> <达到{{color|#0098DC|40}}层>生效范围变为【灵巧】干员周围8格",
+   "members": [
+    {
+     "name": "格雷伊",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "小满",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "蒂比",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "断崖",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "至简",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "空弦",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "凯瑟琳",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "灵知",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "白面鸮",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "隐德来希",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "溯光星源",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_skillful,['base_attack_speed'],['attack_speed_per_stack']"
+  },
+  {
+   "name": "奥术",
+   "kind": "additional",
+   "activation_count": "2",
+   "effect": "【奥术】干员造成法术伤害时使目标受到的法术伤害提升(20+1×层数)%，持续3秒\n<在场3名不同【奥术】干员>【奥术】干员对生命值低于50%的敌人施加的伤害提升比例为(68+1.4×层数)%<hr>※同一单位仅可对同一目标同时施加1个该盟约法术伤害提升效果",
+   "effect_raw": "【奥术】干员造成法术伤害时使目标受到的法术伤害提升{{color|#0098DC|(20+1×层数)%}}，持续3秒<br><在场{{color|#0098DC|3}}名不同【奥术】干员>【奥术】干员对生命值低于50%的敌人施加的伤害提升比例为{{color|#0098DC|(68+1.4×层数)%}}<hr>※同一单位仅可对同一目标同时施加1个该盟约法术伤害提升效果",
+   "members": [
+    {
+     "name": "深靛",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "洛洛",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "海霓",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "莫斯提马",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "阿罗玛",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "史尔特尔",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "夕",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "圣聆初雪",
+     "tier": 6,
+     "special_label": null
+    },
+    {
+     "name": "溯光星源",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_arcane,['base_damage_scale_show', 'base_damage_scale_show_ex'],['damage_scale_per_stack', 'damage_scale_per_stack_show_ex']"
+  },
+  {
+   "name": "坚守",
+   "kind": "additional",
+   "activation_count": "2",
+   "effect": "所有干员生命值+(25+1.2×层数)%\n<在场3名不同【坚守】干员>场上非【坚守】干员受到伤害时，所受伤害的40%由【坚守】干员平均承担；【坚守】干员受到伤害时，伤害来源受到(850+10×层数)点法术伤害（每0.2秒至多触发1次）和持续5秒的40%的脆弱效果<hr>※法术反伤效果每个干员独立计时；反伤不筛选伤害来源，直接选中伤害来源造成伤害，可被无来源伤害消耗反伤机会，造成无来源法术普通伤害",
+   "effect_raw": "所有干员生命值{{color|#0098DC|+(25+1.2×层数)%}}<br><在场{{color|#0098DC|3}}名不同【坚守】干员>场上非【坚守】干员受到伤害时，所受伤害的{{color|#0098DC|40%}}由【坚守】干员平均承担；【坚守】干员受到伤害时，伤害来源受到{{color|#0098DC|(850+10×层数)}}点法术伤害{{color|#727272|（每0.2秒至多触发1次）}}和持续5秒的{{color|#0098DC|40%}}的脆弱效果<hr>※法术反伤效果每个干员独立计时；反伤不筛选伤害来源，直接选中伤害来源造成伤害，可被无来源伤害消耗反伤机会，造成无来源法术普通伤害",
+   "members": [
+    {
+     "name": "角峰",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "古米",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "泡泡",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "折桠",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "灰毫",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "斯卡蒂",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "蛇屠箱",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "信仰搅拌机",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "塞雷娅",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "余",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_stead,['base_max_hp', 'base_damage_value'],['max_hp_per_stack', 'damage_value_per_stack']"
+  },
+  {
+   "name": "助力",
+   "kind": "additional",
+   "activation_count": "2",
+   "effect": "所有干员防御力+(15+1.2×层数)%，再部署时间-30%\n休整期结束时，使当前所有已激活的盟约层数+2\n<在场3名{{修正|不同名或不同精锐状态的|原文=不同|原因=6|group=助力|bc=#41CF88}}【助力】干员>改为层数+4<hr>※助力的3人效果仅需要满足所述条件，无需生效人数达3人",
+   "effect_raw": "所有干员防御力{{color|#0098DC|+(15+1.2×层数)%}}，再部署时间{{color|#0098DC|-30%}}<br>休整期结束时，使当前所有已激活的盟约层数{{color|#0098DC|+2}}<br><在场{{color|#0098DC|3}}名{{修正|不同名或不同精锐状态的|原文=不同|原因=6|group=助力|bc=#41CF88}}【助力】干员>改为层数{{color|#0098DC|+4}}<hr>※助力的3人效果仅需要满足所述条件，无需生效人数达3人",
+   "members": [
+    {
+     "name": "刺玫",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "波登可",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "调香师",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "耶拉",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "卡涅利安",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "白面鸮",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "流明",
+     "tier": 6,
+     "special_label": null
+    },
+    {
+     "name": "纯烬艾雅法拉",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_deput,['base_def'],['def_per_stack']"
+  },
+  {
+   "name": "远见",
+   "kind": "additional",
+   "activation_count": "2",
+   "effect": "<每叠加10层>获得一次2资金\n<首次到达80层>所有【远见】干员购买价格永久-1资金\n<首次到达150层>以上效果改为调度中心内所有干员的购买价格永久-1资金\n整备区的【远见】干员也可用于激活盟约",
+   "effect_raw": "<每叠加{{color|#0098DC|10}}层>获得一次{{color|#0098DC|2}}资金<br><首次到达{{color|#0098DC|80}}层>所有【远见】干员购买价格{{color|#0098DC|永久-1}}资金<br><首次到达{{color|#0098DC|150}}层>以上效果改为调度中心内所有干员的购买价格{{color|#0098DC|永久-1}}资金<br>整备区的【远见】干员也可用于激活盟约",
+   "members": [
+    {
+     "name": "赫默",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "诗怀雅",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "初雪",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "伊内丝",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "风笛",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "圣约送葬人",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "寒檀",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "迷迭香",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_visi,[],[]"
+  },
+  {
+   "name": "奇迹",
+   "kind": "additional",
+   "activation_count": "2",
+   "effect": "刷新调度中心时，有(18+0.3×层数)%概率使下次刷新不消耗资金\n<每叠加100层>获得20资金\n整备区的【奇迹】干员也可用于激活盟约<hr>※免费刷新效果仅在刷新后，免费刷新次数为0的情况下才有概率生效；效果为增加一次免费刷新次数",
+   "effect_raw": "刷新调度中心时，有{{color|#0098DC|(18+0.3×层数)%}}概率使下次刷新不消耗资金<br><每叠加{{color|#0098DC|100}}层>获得{{color|#0098DC|20}}资金<br>整备区的【奇迹】干员也可用于激活盟约<hr>※免费刷新效果仅在刷新后，免费刷新次数为0的情况下才有概率生效；效果为增加一次免费刷新次数",
+   "members": [
+    {
+     "name": "风丸",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "伺夜",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "能天使",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "华法琳",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "录武官",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "引星棘刺",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "安洁莉娜",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "维娜·维多利亚",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_mira,['baseprob'],['prob']"
+  },
+  {
+   "name": "投资人",
+   "kind": "additional",
+   "activation_count": "3",
+   "effect": "干员的“获得时”类特质每次触发2次\n<达到100层>“获得时”类特质每次触发3次\n整备区的【投资人】干员也可用于激活盟约",
+   "effect_raw": "干员的“获得时”类特质每次触发2次<br><达到{{color|#0098DC|100}}层>“获得时”类特质每次触发3次<br>整备区的【投资人】干员也可用于激活盟约",
+   "members": [
+    {
+     "name": "锡人",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "琳琅诗怀雅",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "凛御银灰",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "山",
+     "tier": 5,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_invest,[],[]"
+  },
+  {
+   "name": "突袭",
+   "kind": "additional",
+   "activation_count": "2",
+   "effect": "【突袭】干员10秒内未进行攻击或技能就绪时，若范围内没有敌人，则保留技力立即再部署至一名地面敌人周围，期间攻击力和生命值+(25+1×层数)%\n <达到50层>所有干员攻击速度+50",
+   "effect_raw": "【突袭】干员10秒内未进行攻击或技能就绪时，若范围内没有敌人，则保留技力立即再部署至一名地面敌人周围，期间攻击力和生命值{{color|#0098DC|+(25+1×层数)%}}<br> <达到{{color|#0098DC|50}}层>所有干员攻击速度{{color|#0098DC|+50}}",
+   "members": [
+    {
+     "name": "宴",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "休谟斯",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "斯卡蒂",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "瑕光",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "伊内丝",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "缄默德克萨斯",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "史尔特尔",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "仇白",
+     "tier": 6,
+     "special_label": null
+    },
+    {
+     "name": "耀骑士临光",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_raid,['base_atk'],['atk_per_stack']"
+  },
+  {
+   "name": "不屈",
+   "kind": "additional",
+   "activation_count": "2",
+   "effect": "地面干员{{修正|被击倒、撤退、切换<替身>与<本体>|原文=被击倒|原因=6|group=不屈|name=不屈|bc=#41CF88}}时，有(18+0.4×层数)%概率立刻重新部署\n<在场3名不同【不屈】干员>地面干员被击倒时使场上所有干员技力+5<hr>※“立刻重新部署”的实现方式为：令受益者下次部署的再部署时间和费用归零\n※持有“复活”效果时，即使触发了不屈的“重新部署”效果，也还是会消耗一次“复活”次数",
+   "effect_raw": "{{color|#0098DC|地面干员}}{{修正|被击倒、撤退、切换<替身>与<本体>|原文=被击倒|原因=6|group=不屈|name=不屈|bc=#41CF88}}时，有{{color|#0098DC|(18+0.4×层数)%}}概率立刻重新部署<br><在场{{color|#0098DC|3}}名不同【不屈】干员>{{color|#0098DC|地面干员}}被击倒时使场上所有干员技力{{color|#0098DC|+5}}<hr>※“立刻重新部署”的实现方式为：令受益者下次部署的再部署时间和费用归零<br>※持有“复活”效果时，即使触发了不屈的“重新部署”效果，也还是会消耗一次“复活”次数",
+   "members": [
+    {
+     "name": "雷蛇",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "砾",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "蛇屠箱",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "风笛",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "隐德来希",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "归溟幽灵鲨",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "佩佩",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_indom,['base_prob'],['prob_per_stack']"
+  },
+  {
+   "name": "调和",
+   "kind": "additional",
+   "activation_count": "1",
+   "effect": "激活时可以使场上核心盟约的激活人数+1，【调和】干员享受已激活的核心盟约的效果",
+   "effect_raw": "激活时可以使场上核心盟约的{{color|#0098DC|激活人数+1}}，【调和】干员{{color|#0098DC|享受}}已激活的核心盟约的效果",
+   "members": [
+    {
+     "name": "盟约·辅助干员",
+     "tier": null,
+     "special_label": "巫役"
+    },
+    {
+     "name": "缪尔赛思",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_mani,[],[]"
+  },
+  {
+   "name": "协防干员",
+   "kind": "additional",
+   "activation_count": "2",
+   "effect": "所有干员受到的物理和法术伤害-20%；【协防干员】伤害提升至120%，精锐【协防干员】造成伤害提升至140%",
+   "effect_raw": "所有干员受到的物理和法术伤害{{color|#0098DC|-20%}}；【协防干员】伤害提升至{{color|#0098DC|120%}}，精锐【协防干员】造成伤害提升至{{color|#0098DC|140%}}",
+   "members": [
+    {
+     "name": "盟约·辅助干员",
+     "tier": null,
+     "special_label": "巫役"
+    },
+    {
+     "name": "调香师",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "松果",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "魔王",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "铃兰",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "迷迭香",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_empty,[],[]"
+  },
+  {
+   "name": "独行",
+   "kind": "additional",
+   "activation_count": "1",
+   "effect": "<在场1名【独行】干员>【独行】干员攻击力和生命值+60%，{{修正|部署后技力|原文=初始技力|原因=6|group=独行|bc=#41CF88}}+15{{color|#727272|（在场2名及以上{{修正|不同|原因=7|group=独行|bc=#41CF88}}【独行】干员时失效）}}",
+   "effect_raw": "<在场{{color|#0098DC|1}}名【独行】干员>【独行】干员攻击力和生命值{{color|#0098DC|+60%}}，{{修正|部署后技力|原文=初始技力|原因=6|group=独行|bc=#41CF88}}{{color|#0098DC|+15}}{{color|#727272|（在场2名及以上{{修正|不同|原因=7|group=独行|bc=#41CF88}}【独行】干员时失效）}}",
+   "members": [
+    {
+     "name": "德克萨斯",
+     "tier": 1,
+     "special_label": null
+    },
+    {
+     "name": "折桠",
+     "tier": 2,
+     "special_label": null
+    },
+    {
+     "name": "流星",
+     "tier": 3,
+     "special_label": null
+    },
+    {
+     "name": "水月",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "泥岩",
+     "tier": 4,
+     "special_label": null
+    },
+    {
+     "name": "塞雷娅",
+     "tier": 5,
+     "special_label": null
+    },
+    {
+     "name": "异客",
+     "tier": 6,
+     "special_label": null
+    }
+   ],
+   "internal_comment": "bondeffect_solo,[],[]"
+  },
+  {
+   "name": "绝技",
+   "kind": "additional",
+   "activation_count": "2",
+   "effect": "<在场2名精锐状态的干员>精锐状态的干员攻击力+30%\n<在场5名精锐状态的干员>精锐状态的干员技力消耗-30%\n（所有干员的精锐状态均可激活本盟约）<hr>※绝技的生效人数仅为场上精锐干员的数量，精锐干员不属于绝技盟约干员，且同名精锐干员亦能计数\n※技力消耗降低效果为在战斗开始时，令所有精锐干员与其召唤物的技能所需SP降低为其原本的70%（向下取整；可以为0）",
+   "effect_raw": "<在场{{color|#0098DC|2}}名精锐状态的干员>精锐状态的干员攻击力{{color|#0098DC|+30%}}<br><在场{{color|#0098DC|5}}名精锐状态的干员>精锐状态的干员技力消耗{{color|#0098DC|-30%}}<br>{{color|#727272|（所有干员的精锐状态均可激活本盟约）}}<hr>※绝技的生效人数仅为场上精锐干员的数量，精锐干员不属于绝技盟约干员，且同名精锐干员亦能计数<br>※技力消耗降低效果为在战斗开始时，令所有精锐干员与其召唤物的技能所需SP降低为其原本的70%（向下取整；可以为0）",
+   "members": [],
+   "internal_comment": "bondeffect_sunt,[],[]"
+  }
+ ],
+ "operators": [
+  {
+   "name": "隐现",
+   "tier_from_table": 1,
+   "bonds": [
+    "拉特兰",
+    "迅捷"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "【拉特兰】每叠加5层，本干员攻击速度+1\n（※仅在每次部署时判定盟约层数）",
+   "trait_elite": "【拉特兰】每叠加5层，本干员攻击速度+2\n（※仅在每次部署时判定盟约层数）",
+   "extra_params": {}
+  },
+  {
+   "name": "角峰",
+   "tier_from_table": 1,
+   "bonds": [
+    "谢拉格",
+    "坚守"
+   ],
+   "trait_type": "单次叠加",
+   "trait_base": "<获得时>自身所属盟约层数+2（无需激活盟约）",
+   "trait_elite": "<获得时>自身所属盟约层数+4（无需激活盟约）",
+   "extra_params": {}
+  },
+  {
+   "name": "惊蛰",
+   "tier_from_table": 1,
+   "bonds": [
+    "炎"
+   ],
+   "trait_type": "单次叠加",
+   "trait_base": "<获得时>获得等于当前调度中心等级的【炎】层数（无需激活盟约）",
+   "trait_elite": "<获得时>获得等于两倍的当前调度中心等级的【炎】层数（无需激活盟约）",
+   "extra_params": {}
+  },
+  {
+   "name": "深巡",
+   "tier_from_table": 1,
+   "bonds": [
+    "阿戈尔"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "攻击海怪敌人时攻击力提升至150%",
+   "trait_elite": "攻击海怪敌人时攻击力提升至200%",
+   "extra_params": {}
+  },
+  {
+   "name": "刺玫",
+   "tier_from_table": 1,
+   "bonds": [
+    "维多利亚",
+    "助力"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>使已激活的【维多利亚】层数+1",
+   "trait_elite": "<休整期结束时>使已激活的【维多利亚】层数+2",
+   "extra_params": {}
+  },
+  {
+   "name": "普罗旺斯",
+   "tier_from_table": 1,
+   "bonds": [
+    "叙拉古"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<获得时>获得1次免费刷新",
+   "trait_elite": "<获得时>获得2次免费刷新",
+   "extra_params": {}
+  },
+  {
+   "name": "德克萨斯",
+   "tier_from_table": 1,
+   "bonds": [
+    "独行",
+    "叙拉古"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<售出时>获得1次免费刷新",
+   "trait_elite": "<售出时>获得2次免费刷新",
+   "extra_params": {}
+  },
+  {
+   "name": "跃跃",
+   "tier_from_table": 1,
+   "bonds": [
+    "精准"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "攻击无人机敌人时攻击力提升至150%",
+   "trait_elite": "攻击无人机敌人时攻击力提升至200%",
+   "extra_params": {}
+  },
+  {
+   "name": "古米",
+   "tier_from_table": 1,
+   "bonds": [
+    "坚守"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "技力自然恢复速度+0.15/秒",
+   "trait_elite": "技力自然恢复速度+0.3/秒",
+   "extra_params": {}
+  },
+  {
+   "name": "艾丝黛尔",
+   "tier_from_table": 1,
+   "bonds": [
+    "萨尔贡"
+   ],
+   "trait_type": "单次叠加",
+   "trait_base": "<获得时>自身所属盟约层数+2（无需激活盟约）",
+   "trait_elite": "<获得时>自身所属盟约层数+4（无需激活盟约）",
+   "extra_params": {}
+  },
+  {
+   "name": "波登可",
+   "tier_from_table": 1,
+   "bonds": [
+    "助力"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>当前激活且层数最多的盟约层数+1，此干员在整备区时也有效",
+   "trait_elite": "<休整期结束时>当前激活且层数最多的盟约层数+2，此干员在整备区时也有效",
+   "extra_params": {}
+  },
+  {
+   "name": "格雷伊",
+   "tier_from_table": 1,
+   "bonds": [
+    "灵巧"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<售出时>进入下个休整期额外获得1资金",
+   "trait_elite": "<售出时>进入下个休整期额外获得2资金",
+   "extra_params": {}
+  },
+  {
+   "name": "盟约·辅助干员",
+   "tier_from_table": 1,
+   "bonds": [
+    "调和",
+    "协防干员"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "攻击力和生命值+20%",
+   "trait_elite": "攻击力和生命值+40%",
+   "extra_params": {}
+  },
+  {
+   "name": "深靛",
+   "tier_from_table": 1,
+   "bonds": [
+    "奥术",
+    "精准"
+   ],
+   "trait_type": "单次叠加",
+   "trait_base": "<获得时>自身所属盟约层数+2（无需激活盟约）",
+   "trait_elite": "<获得时>自身所属盟约层数+4（无需激活盟约）",
+   "extra_params": {}
+  },
+  {
+   "name": "宴",
+   "tier_from_table": 1,
+   "bonds": [
+    "突袭"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "<战斗中>造成的伤害变为弱点伤害（基于敌人的防御力和法术抗性变换物理和法术伤害）",
+   "trait_elite": null,
+   "extra_params": {}
+  },
+  {
+   "name": "野鬃",
+   "tier_from_table": 1,
+   "bonds": [
+    "卡西米尔",
+    "迅捷"
+   ],
+   "trait_type": "单次叠加",
+   "trait_base": "<获得时>自身所属盟约层数+2（无需激活盟约）",
+   "trait_elite": "<获得时>自身所属盟约层数+4（无需激活盟约）",
+   "extra_params": {}
+  },
+  {
+   "name": "雷蛇",
+   "tier_from_table": 1,
+   "bonds": [
+    "不屈"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>使已激活的【不屈】层数+1",
+   "trait_elite": "<休整期结束时>使已激活的【不屈】层数+2",
+   "extra_params": {}
+  },
+  {
+   "name": "送葬人",
+   "tier_from_table": 2,
+   "bonds": [
+    "拉特兰",
+    "精准"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>首次击倒敌人时，使已激活的【精准】【拉特兰】层数+3",
+   "trait_elite": "<战斗中>首次击倒敌人时，使已激活的【精准】【拉特兰】层数+6",
+   "extra_params": {}
+  },
+  {
+   "name": "赫默",
+   "tier_from_table": 2,
+   "bonds": [
+    "远见"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<进入休整期时>使自身已激活的盟约层数+2",
+   "trait_elite": "<进入休整期时>使自身已激活的盟约层数+4",
+   "extra_params": {}
+  },
+  {
+   "name": "小满",
+   "tier_from_table": 2,
+   "bonds": [
+    "炎",
+    "灵巧"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>本回合每获得过1名干员，使已激活的【炎】层数+1",
+   "trait_elite": "<休整期结束时>本回合每获得过1名干员，使已激活的【炎】层数+2",
+   "extra_params": {}
+  },
+  {
+   "name": "哈洛德",
+   "tier_from_table": 2,
+   "bonds": [
+    "谢拉格",
+    "维多利亚"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "攻击力和生命值+20%；核心盟约每叠加3层，本干员攻击力和生命值+1%\n（※仅在每次部署时判定盟约层数）",
+   "trait_elite": "攻击力和生命值+40%；核心盟约每叠加3层，本干员攻击力和生命值+2%\n（※仅在每次部署时判定盟约层数）",
+   "extra_params": {}
+  },
+  {
+   "name": "莎草",
+   "tier_from_table": 2,
+   "bonds": [
+    "萨尔贡"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>首次开启技能时，使已激活的【萨尔贡】层数+5",
+   "trait_elite": "<战斗中>首次开启技能时，使已激活的【萨尔贡】层数+10",
+   "extra_params": {}
+  },
+  {
+   "name": "幽灵鲨",
+   "tier_from_table": 2,
+   "bonds": [
+    "阿戈尔"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>自身被击倒时，使已激活的【阿戈尔】层数+3",
+   "trait_elite": "<战斗中>自身被击倒时，使已激活的【阿戈尔】层数+6",
+   "extra_params": {}
+  },
+  {
+   "name": "泡泡",
+   "tier_from_table": 2,
+   "bonds": [
+    "萨尔贡",
+    "坚守"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "【萨尔贡】【坚守】每叠加3层，本干员防御力+1%\n（※仅在每次部署时判定盟约层数）",
+   "trait_elite": "【萨尔贡】【坚守】每叠加3层，本干员防御力+2%\n（※仅在每次部署时判定盟约层数）",
+   "extra_params": {}
+  },
+  {
+   "name": "休谟斯",
+   "tier_from_table": 2,
+   "bonds": [
+    "突袭"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>每击倒2名敌人时，使已激活的【突袭】层数+1",
+   "trait_elite": "<战斗中>每击倒2名敌人，使已激活的【突袭】层数+2",
+   "extra_params": {}
+  },
+  {
+   "name": "洛洛",
+   "tier_from_table": 2,
+   "bonds": [
+    "维多利亚",
+    "奥术"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<获得时>随机制造1件洛洛的定制品",
+   "trait_elite": "<获得时>随机制造2件洛洛的定制品",
+   "extra_params": {}
+  },
+  {
+   "name": "风丸",
+   "tier_from_table": 2,
+   "bonds": [
+    "奇迹"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "只需2个相同的本干员即可合成精锐",
+   "trait_elite": null,
+   "extra_params": {}
+  },
+  {
+   "name": "砾",
+   "tier_from_table": 2,
+   "bonds": [
+    "卡西米尔",
+    "不屈"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<部署时>使已激活的【卡西米尔】层数+1\n<被击倒时>使已激活的【不屈】层数+2",
+   "trait_elite": "<部署时>使已激活的【卡西米尔】层数+2\n<被击倒时>使已激活的【不屈】层数+4",
+   "extra_params": {}
+  },
+  {
+   "name": "蒂比",
+   "tier_from_table": 2,
+   "bonds": [
+    "迅捷",
+    "灵巧"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<进入休整期时>使自身已激活的盟约层数+2",
+   "trait_elite": "<进入休整期时>使自身已激活的盟约层数+4",
+   "extra_params": {}
+  },
+  {
+   "name": "调香师",
+   "tier_from_table": 2,
+   "bonds": [
+    "助力",
+    "协防干员"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>当前激活且层数最多的盟约层数+2，此干员在整备区时也有效",
+   "trait_elite": "<休整期结束时>当前激活且层数最多的盟约层数+4，此干员在整备区时也有效",
+   "extra_params": {}
+  },
+  {
+   "name": "拉普兰德",
+   "tier_from_table": 2,
+   "bonds": [
+    "叙拉古"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<刷新时>若为本回合首次主动刷新，使已激活的【叙拉古】层数+4，此干员在整备区时也有效",
+   "trait_elite": "<刷新时>若为本回合首次主动刷新，使已激活的【叙拉古】层数+8，此干员在整备区时也有效",
+   "extra_params": {}
+  },
+  {
+   "name": "折桠",
+   "tier_from_table": 2,
+   "bonds": [
+    "坚守",
+    "独行"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>使已激活的【坚守】层数+4",
+   "trait_elite": "<休整期结束时>使已激活的【坚守】层数+8",
+   "extra_params": {}
+  },
+  {
+   "name": "灰毫",
+   "tier_from_table": 2,
+   "bonds": [
+    "卡西米尔",
+    "坚守"
+   ],
+   "trait_type": "单次叠加",
+   "trait_base": "<获得时>当前激活且层数最多的盟约层数+3",
+   "trait_elite": "<获得时>当前激活且层数最多的盟约层数+6",
+   "extra_params": {}
+  },
+  {
+   "name": "锡人",
+   "tier_from_table": 2,
+   "bonds": [
+    "投资人",
+    "迅捷"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "攻击力和生命值+20%；【投资人】【迅捷】每叠加3层，本干员攻击力和生命值+1%",
+   "trait_elite": "攻击力和生命值+40%；【投资人】【迅捷】每叠加3层，本干员攻击力和生命值+2%",
+   "extra_params": {}
+  },
+  {
+   "name": "能天使",
+   "tier_from_table": 3,
+   "bonds": [
+    "拉特兰",
+    "奇迹"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<获得时>使下个休整期额外获得1资金",
+   "trait_elite": "<获得时>使下个休整期额外获得2资金",
+   "extra_params": {
+    "原型": "预备干员-狙击(卫戍协议)"
+   }
+  },
+  {
+   "name": "断崖",
+   "tier_from_table": 3,
+   "bonds": [
+    "灵巧"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>使自身及身后一格干员的已激活盟约分别各层数+3",
+   "trait_elite": "<休整期结束时>使自身及身后一格干员的已激活盟约分别各层数+6",
+   "extra_params": {}
+  },
+  {
+   "name": "诗怀雅",
+   "tier_from_table": 3,
+   "bonds": [
+    "炎",
+    "远见"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<获得时>获得1个“盟约之币”",
+   "trait_elite": "<获得时>获得2个“盟约之币”",
+   "extra_params": {}
+  },
+  {
+   "name": "琳琅诗怀雅",
+   "tier_from_table": 3,
+   "bonds": [
+    "炎",
+    "投资人"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<休整期结束时>使下个休整期额外获得1资金（若已激活【炎】/【投资人】此特质在整备区也有效）",
+   "trait_elite": "<休整期结束时>使下个休整期额外获得2资金（若已激活【炎】/【投资人】此特质在整备区也有效）",
+   "extra_params": {
+    "原型": "预备干员-医疗(卫戍协议)"
+   }
+  },
+  {
+   "name": "斯卡蒂",
+   "tier_from_table": 3,
+   "bonds": [
+    "阿戈尔",
+    "坚守",
+    "突袭"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>每击倒2名单位时，使已激活的【阿戈尔】【坚守】【突袭】层数+1",
+   "trait_elite": "<战斗中>每击倒2名敌人时，使已激活的【阿戈尔】【坚守】【突袭】层数+2",
+   "extra_params": {
+    "原型": "预备干员-近卫(卫戍协议)"
+   }
+  },
+  {
+   "name": "菲莱",
+   "tier_from_table": 3,
+   "bonds": [
+    "萨尔贡"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>开启技能时，使已激活的【萨尔贡】层数+6",
+   "trait_elite": "<战斗中>开启技能时，使已激活的【萨尔贡】层数+12",
+   "extra_params": {}
+  },
+  {
+   "name": "薄绿",
+   "tier_from_table": 3,
+   "bonds": [
+    "维多利亚"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>场上每有1名不同阶的【维多利亚】干员，使已激活的【维多利亚】层数+2",
+   "trait_elite": "<休整期结束时>场上每有1名不同阶的【维多利亚】干员，使已激活的【维多利亚】层数+4",
+   "extra_params": {}
+  },
+  {
+   "name": "海霓",
+   "tier_from_table": 3,
+   "bonds": [
+    "阿戈尔",
+    "奥术"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>首次击倒敌人或我方干员时，使已激活的【阿戈尔】【奥术】层数+3",
+   "trait_elite": "<战斗中>首次击倒敌人或我方干员时，使已激活的【阿戈尔】【奥术】层数+6",
+   "extra_params": {}
+  },
+  {
+   "name": "松果",
+   "tier_from_table": 3,
+   "bonds": [
+    "迅捷",
+    "协防干员"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<售出时>进行一次I阶干员的免费特殊招募\n本干员合成为精锐状态后，上述特殊招募变为V阶干员",
+   "trait_elite": "<售出时>进行一次V阶干员的免费特殊招募",
+   "extra_params": {}
+  },
+  {
+   "name": "雪猎",
+   "tier_from_table": 3,
+   "bonds": [
+    "谢拉格",
+    "精准"
+   ],
+   "trait_type": "单次叠加",
+   "trait_base": "<获得时>自身所属盟约层数+5（无需激活盟约）",
+   "trait_elite": "<获得时>自身所属盟约层数+10（无需激活盟约）",
+   "extra_params": {}
+  },
+  {
+   "name": "瑕光",
+   "tier_from_table": 3,
+   "bonds": [
+    "卡西米尔",
+    "突袭"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<部署时>使自身已激活的盟约层数+4（每场作战至多12层）",
+   "trait_elite": "<部署时>使自身已激活的盟约层数+8（每场作战至多24层）",
+   "extra_params": {
+    "原型": "郁金香(卫戍协议)"
+   }
+  },
+  {
+   "name": "至简",
+   "tier_from_table": 3,
+   "bonds": [
+    "萨尔贡",
+    "灵巧"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "购买价格为1",
+   "trait_elite": null,
+   "extra_params": {}
+  },
+  {
+   "name": "初雪",
+   "tier_from_table": 3,
+   "bonds": [
+    "谢拉格",
+    "远见"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>每当范围内1名敌人进入冻结时，有50%概率使已激活的【谢拉格】层数+1",
+   "trait_elite": "<战斗中>每当范围内1名敌人进入冻结时，有50%概率使已激活的【谢拉格】层数+2",
+   "extra_params": {}
+  },
+  {
+   "name": "蛇屠箱",
+   "tier_from_table": 3,
+   "bonds": [
+    "坚守",
+    "不屈"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>同一行每有1名干员，使已激活的【坚守】层数+1",
+   "trait_elite": "<休整期结束时>同一行每有1名干员，使已激活的【坚守】层数+2",
+   "extra_params": {}
+  },
+  {
+   "name": "流星",
+   "tier_from_table": 3,
+   "bonds": [
+    "卡西米尔",
+    "独行"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "<战斗中>攻击力和生命值+25%，造成的伤害变为弱点伤害（基于敌人的防御力和法术抗性变换物理和法术伤害）",
+   "trait_elite": "<战斗中>攻击力和生命值+50%，造成的伤害变为弱点伤害（基于敌人的防御力和法术抗性变换物理和法术伤害）",
+   "extra_params": {}
+  },
+  {
+   "name": "忍冬",
+   "tier_from_table": 3,
+   "bonds": [
+    "叙拉古",
+    "迅捷"
+   ],
+   "trait_type": "单次叠加",
+   "trait_base": "<获得时>自身所属盟约层数+6（无需激活盟约）",
+   "trait_elite": "<获得时>自身所属盟约层数+12（无需激活盟约）",
+   "extra_params": {
+    "原型": "Sharp(卫戍协议)"
+   }
+  },
+  {
+   "name": "伺夜",
+   "tier_from_table": 3,
+   "bonds": [
+    "叙拉古",
+    "奇迹"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>造成的伤害变为弱点伤害（基于敌人的防御力和法术抗性变换物理和法术伤害），前3次击倒敌人时使已激活的【叙拉古】层数+2、【奇迹】层数+1",
+   "trait_elite": "<战斗中>造成的伤害变为弱点伤害（基于敌人的防御力和法术抗性变换物理和法术伤害），前3次击倒敌人时使已激活的【叙拉古】层数+4、【奇迹】层数+2",
+   "extra_params": {}
+  },
+  {
+   "name": "耶拉",
+   "tier_from_table": 3,
+   "bonds": [
+    "谢拉格",
+    "助力"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<获得时>获得1件“谢拉格不融冰”",
+   "trait_elite": "<获得时>获得2件“谢拉格不融冰”",
+   "extra_params": {}
+  },
+  {
+   "name": "空弦",
+   "tier_from_table": 3,
+   "bonds": [
+    "拉特兰",
+    "灵巧"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<进入休整期时>使自身及身前一格干员的已激活盟约分别各层数+3",
+   "trait_elite": "<进入休整期时>使自身及身前一格干员的已激活盟约分别各层数+6",
+   "extra_params": {
+    "原型": "Stormeye(卫戍协议)"
+   }
+  },
+  {
+   "name": "信仰搅拌机",
+   "tier_from_table": 4,
+   "bonds": [
+    "拉特兰",
+    "坚守"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "【拉特兰】【坚守】每叠加3层，本干员防御力+1%\n（※仅在每次部署时判定盟约层数）",
+   "trait_elite": "【拉特兰】【坚守】每叠加3层，本干员防御力+2%\n（※仅在每次部署时判定盟约层数）",
+   "extra_params": {}
+  },
+  {
+   "name": "莫斯提马",
+   "tier_from_table": 4,
+   "bonds": [
+    "拉特兰",
+    "奥术"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>自身周围4格的干员{{修正|每总计消耗6次弹药|原文=每消耗6发弹药|原因=6|group=干员|name=莫斯提马|bc=#41CF88}}，使已激活的【拉特兰】层数+1",
+   "trait_elite": "<战斗中>自身周围4格的干员{{修正|每总计消耗6次弹药|原文=每消耗6发弹药|原因=6|group=干员|name=莫斯提马|bc=#41CF88}}，使已激活的【拉特兰】层数+2",
+   "extra_params": {
+    "原型": "Stormeye(卫戍协议)"
+   }
+  },
+  {
+   "name": "伊内丝",
+   "tier_from_table": 4,
+   "bonds": [
+    "远见",
+    "突袭"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>使自身已激活的盟约层数+5",
+   "trait_elite": "<休整期结束时>使自身已激活的盟约层数+10",
+   "extra_params": {
+    "原型": "预备干员-特种(卫戍协议)"
+   }
+  },
+  {
+   "name": "蜜蜡",
+   "tier_from_table": 4,
+   "bonds": [
+    "萨尔贡",
+    "助力"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<获得时>获得1件“迅捷作战粮”",
+   "trait_elite": "<获得时>获得2件“迅捷作战粮”",
+   "extra_params": {}
+  },
+  {
+   "name": "寒芒克洛丝",
+   "tier_from_table": 4,
+   "bonds": [
+    "精准"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗开始时>使身前一格干员获得特质“开启技能时使已激活【精准】层数+1”（每场战斗至多10层）",
+   "trait_elite": "<战斗开始时>使身前一格干员获得特质“开启技能时使已激活【精准】层数+2”（每场战斗至多20层）",
+   "extra_params": {}
+  },
+  {
+   "name": "风笛",
+   "tier_from_table": 4,
+   "bonds": [
+    "维多利亚",
+    "远见",
+    "不屈"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>前3次击倒敌人时，使已激活的【维多利亚】【远见】【不屈】层数+2",
+   "trait_elite": "<战斗中>前3次击倒敌人时，使已激活的【维多利亚】【远见】【不屈】层数+4",
+   "extra_params": {
+    "原型": "预备干员-近卫(卫戍协议)"
+   }
+  },
+  {
+   "name": "瑰盐",
+   "tier_from_table": 4,
+   "bonds": [
+    "协防干员"
+   ],
+   "trait_type": "特异化",
+   "trait_base": "<售出时>触发场上一名拥有“休整期结束时”的干员的特质（优先触发部署位置更靠上的和更靠右的）",
+   "trait_elite": null,
+   "extra_params": {}
+  },
+  {
+   "name": "水月",
+   "tier_from_table": 4,
+   "bonds": [
+    "阿戈尔",
+    "独行"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "【阿戈尔】每叠加3层，本干员攻击力+1%\n（※仅在每次部署时判定盟约层数）",
+   "trait_elite": "【阿戈尔】每叠加3层，本干员攻击力+2%\n（※仅在每次部署时判定盟约层数）",
+   "extra_params": {
+    "原型": "领主·Sharp"
+   }
+  },
+  {
+   "name": "阿罗玛",
+   "tier_from_table": 4,
+   "bonds": [
+    "叙拉古",
+    "奥术"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>本回合每刷新过1次，使已激活的【叙拉古】【奥术】层数+2（至多6层）",
+   "trait_elite": "<休整期结束时>本回合每刷新过1次，使已激活的【叙拉古】【奥术】层数+4（每回合至多12层）",
+   "extra_params": {}
+  },
+  {
+   "name": "凯瑟琳",
+   "tier_from_table": 4,
+   "bonds": [
+    "维多利亚",
+    "灵巧"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<进入休整期时>若当前为奇数回合，获得1件随机装备",
+   "trait_elite": "<进入休整期时>若当前为奇数回合，获得2件随机装备",
+   "extra_params": {}
+  },
+  {
+   "name": "歌蕾蒂娅",
+   "tier_from_table": 4,
+   "bonds": [
+    "阿戈尔"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<进入休整期时>若同一行有3名干员，获得1个斯卡蒂、幽灵鲨或深巡",
+   "trait_elite": "<进入休整期时>若同一行有3名干员，获得1个斯卡蒂、幽灵鲨或深巡，重复2次",
+   "extra_params": {}
+  },
+  {
+   "name": "灵知",
+   "tier_from_table": 4,
+   "bonds": [
+    "谢拉格",
+    "灵巧"
+   ],
+   "trait_type": "单次叠加",
+   "trait_base": "<获得时>自身所属盟约层数+5（无需激活盟约）",
+   "trait_elite": "<获得时>自身所属盟约层数+10（无需激活盟约）",
+   "extra_params": {
+    "原型": "Raidian(卫戍协议)"
+   }
+  },
+  {
+   "name": "莱恩哈特",
+   "tier_from_table": 4,
+   "bonds": [
+    "迅捷",
+    "精准"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>使自身已激活的盟约层数+5",
+   "trait_elite": "<休整期结束时>使自身已激活的盟约层数+10",
+   "extra_params": {}
+  },
+  {
+   "name": "缄默德克萨斯",
+   "tier_from_table": 4,
+   "bonds": [
+    "叙拉古",
+    "突袭"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<进入休整期时>获得1次免费刷新",
+   "trait_elite": "<进入休整期时>获得2次免费刷新",
+   "extra_params": {
+    "原型": "Misery(卫戍协议)"
+   }
+  },
+  {
+   "name": "星熊",
+   "tier_from_table": 4,
+   "bonds": [
+    "炎"
+   ],
+   "trait_type": "单次叠加",
+   "trait_base": "<获得时>自身所属盟约层数+8（无需激活盟约）",
+   "trait_elite": "<获得时>自身所属盟约层数+16（无需激活盟约）",
+   "extra_params": {
+    "原型": "Mechanist(卫戍协议)"
+   }
+  },
+  {
+   "name": "泥岩",
+   "tier_from_table": 4,
+   "bonds": [
+    "独行"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<售出时>进入下个休整期额外获得2资金",
+   "trait_elite": "<售出时>进入下个休整期额外获得4资金",
+   "extra_params": {
+    "原型": "预备干员-重装(卫戍协议)"
+   }
+  },
+  {
+   "name": "焰尾",
+   "tier_from_table": 4,
+   "bonds": [
+    "卡西米尔"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<获得时>获得1个野鬃或灰毫，小概率获得远牙",
+   "trait_elite": "<获得时>获得2个野鬃或灰毫，小概率获得远牙",
+   "extra_params": {
+    "原型": "郁金香(卫戍协议)"
+   }
+  },
+  {
+   "name": "远牙",
+   "tier_from_table": 4,
+   "bonds": [
+    "卡西米尔",
+    "精准"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗开始时>使同一行最右边一名干员获得特质“<部署时>使已激活的【卡西米尔】【精准】层数+4（每场作战至多24层）”",
+   "trait_elite": "<战斗开始时>使同一行最右边一名干员获得特质“<部署时>使已激活的【卡西米尔】【精准】层数+8（每场作战至多48层）”",
+   "extra_params": {
+    "原型": "预备干员-狙击(卫戍协议)"
+   }
+  },
+  {
+   "name": "白面鸮",
+   "tier_from_table": 4,
+   "bonds": [
+    "助力",
+    "灵巧"
+   ],
+   "trait_type": "特异化",
+   "trait_base": "身前一格干员若为“进入休整期时”特质，本干员的特质与其相同",
+   "trait_elite": null,
+   "extra_params": {}
+  },
+  {
+   "name": "银灰",
+   "tier_from_table": 4,
+   "bonds": [
+    "谢拉格"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>每当范围内1名敌人进入冻结时，有50%概率使已激活的【谢拉格】层数+1",
+   "trait_elite": "<战斗中>每当范围内1名敌人进入冻结时，有50%概率使已激活的【谢拉格】层数+2",
+   "extra_params": {
+    "原型": "Sharp(卫戍协议)"
+   }
+  },
+  {
+   "name": "百炼嘉维尔",
+   "tier_from_table": 4,
+   "bonds": [
+    "萨尔贡"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>开启技能时，使已激活的【萨尔贡】层数+9",
+   "trait_elite": "<战斗中>开启技能时，使已激活的【萨尔贡】层数+18",
+   "extra_params": {
+    "原型": "Sharp(卫戍协议)"
+   }
+  },
+  {
+   "name": "卡涅利安",
+   "tier_from_table": 4,
+   "bonds": [
+    "萨尔贡",
+    "助力"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<获得时>获得1件“迅捷作战粮”",
+   "trait_elite": "<获得时>获得2件“迅捷作战粮”",
+   "extra_params": {
+    "原型": "预备干员-术师(卫戍协议)"
+   }
+  },
+  {
+   "name": "魔王",
+   "tier_from_table": 4,
+   "bonds": [
+    "协防干员"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "<战斗中>战斗中当本干员身前一格的干员因特质使层数提升时，使其额外层数+1",
+   "trait_elite": "<战斗中>战斗中当本干员身前一格的干员因特质使层数提升时，使其额外层数+2",
+   "extra_params": {}
+  },
+  {
+   "name": "华法琳",
+   "tier_from_table": 4,
+   "bonds": [
+    "奇迹"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗开始时>使身前一格干员获得特质“开启技能时使自身所属已激活盟约层数+1”（每场战斗至多7层）",
+   "trait_elite": "<战斗开始时>使身前一格干员获得特质“开启技能时使自身所属已激活盟约层数+2”（每场战斗至多14层）",
+   "extra_params": {}
+  },
+  {
+   "name": "妮芙",
+   "tier_from_table": 5,
+   "bonds": [
+    "迅捷"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>整备区每有1个干员，使已激活的【迅捷】层数+2",
+   "trait_elite": "<休整期结束时>整备区每有1个干员，使已激活的【迅捷】层数+4",
+   "extra_params": {
+    "原型": "Stormeye(卫戍协议)"
+   }
+  },
+  {
+   "name": "圣约送葬人",
+   "tier_from_table": 5,
+   "bonds": [
+    "拉特兰",
+    "远见"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>自身每消耗7发子弹，使已激活的【拉特兰】层数+7、【远见】层数+3（每场战斗分别至多触发7次）",
+   "trait_elite": "<战斗中>自身每消耗7发子弹，使已激活的【拉特兰】层数+14、【远见】层数+6（每场战斗至多触发7次）",
+   "extra_params": {
+    "原型": "预备干员-先锋(卫戍协议)"
+   }
+  },
+  {
+   "name": "缇缇",
+   "tier_from_table": 5,
+   "bonds": [
+    "萨尔贡",
+    "精准"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>每当范围内有敌人或干员进入沉睡或晕眩时，使已激活的【萨尔贡】【精准】层数+1（每场战斗至多24层）\n{{color|#777777|（※不包括{{异常效果|小睡|color=darkcyan}}；同一单位每0.05秒仅能使缇缇叠加1次盟约层数，但若该单位同时位于多个缇缇的范围内时，仅1个缇缇会受此限制）}}",
+   "trait_elite": "<战斗中>每当范围内有敌人或干员进入沉睡或晕眩时，使已激活的【萨尔贡】【精准】层数+2（每场战斗至多48层）\n{{color|#777777|（※不包括{{异常效果|小睡|color=darkcyan}}；同一单位每0.05秒仅能使缇缇叠加1次盟约层数，但若该单位同时位于多个缇缇的范围内时，仅1个缇缇会受此限制）}}",
+   "extra_params": {
+    "原型": "预备干员-术师(卫戍协议)"
+   }
+  },
+  {
+   "name": "烛煌",
+   "tier_from_table": 5,
+   "bonds": [
+    "维多利亚",
+    "炎"
+   ],
+   "trait_type": "单次叠加",
+   "trait_base": "<获得时>【炎】【维多利亚】层数+5（无需激活盟约）",
+   "trait_elite": "<获得时>【炎】【维多利亚】层数+10（无需激活盟约）",
+   "extra_params": {
+    "原型": "Pith(卫戍协议)"
+   }
+  },
+  {
+   "name": "乌尔比安",
+   "tier_from_table": 5,
+   "bonds": [
+    "阿戈尔"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "【阿戈尔】每叠加2层，本干员攻击力+1%\n（※仅在每次部署时判定盟约层数）",
+   "trait_elite": "【阿戈尔】每叠加2层，本干员攻击力+2%\n（※仅在每次部署时判定盟约层数）",
+   "extra_params": {
+    "原型": "预备干员-重装(卫戍协议)"
+   }
+  },
+  {
+   "name": "隐德来希",
+   "tier_from_table": 5,
+   "bonds": [
+    "不屈",
+    "灵巧"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "核心盟约每叠加3层，本干员攻击力和生命值+1%\n（※仅在每次部署时判定盟约层数）",
+   "trait_elite": "核心盟约每叠加3层，本干员攻击力和生命值+2%\n（※仅在每次部署时判定盟约层数）",
+   "extra_params": {
+    "原型": "Sharp(卫戍协议)"
+   }
+  },
+  {
+   "name": "史尔特尔",
+   "tier_from_table": 5,
+   "bonds": [
+    "突袭",
+    "奥术"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<部署时>使已激活的【突袭】层数+8（每场作战至多50层）",
+   "trait_elite": "<部署时>使已激活的【突袭】层数+16（每场作战至多100层）",
+   "extra_params": {
+    "原型": "预备干员-近卫(卫戍协议)"
+   }
+  },
+  {
+   "name": "号角",
+   "tier_from_table": 5,
+   "bonds": [
+    "维多利亚"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>当前已激活且层数最多的盟约每有1名不同阶干员在场，层数+2",
+   "trait_elite": "<休整期结束时>当前已激活且层数最多的盟约每有1名不同阶干员在场，层数+4",
+   "extra_params": {
+    "原型": "Mechanist(卫戍协议)"
+   }
+  },
+  {
+   "name": "铃兰",
+   "tier_from_table": 5,
+   "bonds": [
+    "叙拉古",
+    "协防干员"
+   ],
+   "trait_type": "特异化",
+   "trait_base": "<进入休整期时>触发身前一格的其他干员的“获得时”类效果",
+   "trait_elite": "<进入休整期时>触发身前两格的其他干员的“获得时”类效果",
+   "extra_params": {
+    "原型": "预备干员-辅助(卫戍协议)"
+   }
+  },
+  {
+   "name": "塞雷娅",
+   "tier_from_table": 5,
+   "bonds": [
+    "坚守",
+    "独行"
+   ],
+   "trait_type": "特异化",
+   "trait_base": "身前一格干员若为“休整期结束时”特质，本干员的特质与其相同",
+   "trait_elite": null,
+   "extra_params": {
+    "原型": "Touch(卫戍协议)"
+   }
+  },
+  {
+   "name": "夕",
+   "tier_from_table": 5,
+   "bonds": [
+    "炎",
+    "奥术"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>当前休整期每获得过一名干员，使已激活的【炎】【奥术】层数+2",
+   "trait_elite": "<休整期结束时>当前休整期每获得过一名干员，使已激活的【炎】【奥术】层数+4",
+   "extra_params": {
+    "原型": "Raidian(卫戍协议)"
+   }
+  },
+  {
+   "name": "归溟幽灵鲨",
+   "tier_from_table": 5,
+   "bonds": [
+    "阿戈尔",
+    "不屈"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>自身被击倒或替身与本体进行切换时，使已激活的【阿戈尔】层数+5、【不屈】层数+5",
+   "trait_elite": "<战斗中>自身被击倒或替身与本体进行切换时，使已激活的【阿戈尔】层数+10、【不屈】层数+10",
+   "extra_params": {
+    "原型": "Sharp(卫戍协议)"
+   }
+  },
+  {
+   "name": "凛御银灰",
+   "tier_from_table": 5,
+   "bonds": [
+    "谢拉格",
+    "投资人",
+    "迅捷"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗开始时>使身前一格【谢拉格】干员获得特质“范围内1名敌人进入冻结时，有60%概率使已激活的【谢拉格】层数+1”",
+   "trait_elite": "<战斗开始时>使身前一格【谢拉格】干员获得特质“范围内1名敌人进入冻结时，有60%概率使已激活的【谢拉格】层数+2”",
+   "extra_params": {
+    "原型": "郁金香(卫戍协议)"
+   }
+  },
+  {
+   "name": "引星棘刺",
+   "tier_from_table": 5,
+   "bonds": [
+    "迅捷",
+    "奇迹"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>使自身及身前一格干员的已激活盟约分别各层数+4",
+   "trait_elite": "<休整期结束时>使自身及身前一格干员的已激活盟约分别各层数+8",
+   "extra_params": {
+    "原型": "预备干员-狙击(卫戍协议)"
+   }
+  },
+  {
+   "name": "山",
+   "tier_from_table": 5,
+   "bonds": [
+    "投资人"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>本回合每获得过1名干员，使已激活的【投资人】层数+1",
+   "trait_elite": "<休整期结束时>本回合每获得过1名干员，使已激活的【投资人】层数+2",
+   "extra_params": {
+    "原型": "Misery(卫戍协议)"
+   }
+  },
+  {
+   "name": "玛恩纳",
+   "tier_from_table": 5,
+   "bonds": [
+    "卡西米尔"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "【卡西米尔】每叠加5层，本干员部署后100秒内基础攻击力+10、基础生命值+50",
+   "trait_elite": "【卡西米尔】每叠加5层，本干员部署后100秒内基础攻击力+20、基础生命值+100",
+   "extra_params": {
+    "原型": "领主·Sharp"
+   }
+  },
+  {
+   "name": "安洁莉娜",
+   "tier_from_table": 5,
+   "bonds": [
+    "叙拉古",
+    "奇迹"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>本回合每刷新过1次，使已激活的【叙拉古】层数+4（每回合至多12层）",
+   "trait_elite": "<休整期结束时>本回合每刷新过1次，使已激活的【叙拉古】层数+8（每回合至多24层）",
+   "extra_params": {
+    "原型": "Raidian(卫戍协议)"
+   }
+  },
+  {
+   "name": "寒檀",
+   "tier_from_table": 5,
+   "bonds": [
+    "远见"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<进入休整期时><休整期结束时>使已激活的【远见】层数+4",
+   "trait_elite": "<进入休整期时><休整期结束时>使已激活的【远见】层数+8",
+   "extra_params": {}
+  },
+  {
+   "name": "录武官",
+   "tier_from_table": 5,
+   "bonds": [
+    "炎",
+    "奇迹"
+   ],
+   "trait_type": "单次叠加",
+   "trait_base": "<获得时>【炎】层数+6、【奇迹】层数+3（无需激活盟约）",
+   "trait_elite": "<获得时>【炎】层数+12、【奇迹】层数+6（无需激活盟约）",
+   "extra_params": {}
+  },
+  {
+   "name": "蕾缪安",
+   "tier_from_table": 6,
+   "bonds": [
+    "拉特兰",
+    "精准"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>自身每消耗10发子弹，若同一行有3名干员，使已激活的【拉特兰】【精准】层数+2",
+   "trait_elite": "<战斗中>自身每消耗10发子弹，若同一行有3名干员，使已激活的【拉特兰】【精准】层数+4",
+   "extra_params": {
+    "原型": "Stormeye(卫戍协议)"
+   }
+  },
+  {
+   "name": "圣聆初雪",
+   "tier_from_table": 6,
+   "bonds": [
+    "谢拉格",
+    "奥术"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "【谢拉格】【奥术】每叠加3层，本干员攻击力+1%\n（※仅在每次部署时判定盟约层数）",
+   "trait_elite": "【谢拉格】【奥术】每叠加3层，本干员攻击力+2%\n（※仅在每次部署时判定盟约层数）",
+   "extra_params": {
+    "原型": "郁金香(卫戍协议)"
+   }
+  },
+  {
+   "name": "余",
+   "tier_from_table": 6,
+   "bonds": [
+    "炎",
+    "坚守"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<进入休整期时>若同一行有3名干员，随机获得1名当前人数最多盟约的干员",
+   "trait_elite": "<进入休整期时>随机获得1名当前人数最多盟约的干员",
+   "extra_params": {
+    "原型": "Mechanist(卫戍协议)"
+   }
+  },
+  {
+   "name": "浊心斯卡蒂",
+   "tier_from_table": 6,
+   "bonds": [
+    "阿戈尔"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "【阿戈尔】每叠加10层，本干员每秒回复50生命，自然技力回复速度+0.15/秒\n（※生命回复的实现方式为增加生命回复速度，且仅在每次部署时判定盟约层数）",
+   "trait_elite": "【阿戈尔】每叠加10层，本干员每秒回复100生命，自然技力回复速度+0.3/秒\n（※生命回复的实现方式为增加生命回复速度，且仅在每次部署时判定盟约层数）",
+   "extra_params": {
+    "原型": "Raidian(卫戍协议)"
+   }
+  },
+  {
+   "name": "异客",
+   "tier_from_table": 6,
+   "bonds": [
+    "萨尔贡",
+    "迅捷",
+    "精准"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "【萨尔贡】【迅捷】【精准】每叠加3层，本干员攻击力+2%\n（※仅在每次部署时判定盟约层数）",
+   "trait_elite": "【萨尔贡】【迅捷】【精准】每叠加3层，本干员攻击力+4%\n（※仅在每次部署时判定盟约层数）",
+   "extra_params": {
+    "原型": "Stormeye(卫戍协议)"
+   }
+  },
+  {
+   "name": "佩佩",
+   "tier_from_table": 6,
+   "bonds": [
+    "萨尔贡",
+    "不屈"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<进入休整期时>获得1件“盟约之币”或“萨尔贡浓茶”，有小概率发现“黄沙罗盘”",
+   "trait_elite": "<进入休整期时>获得2件“盟约之币”或“萨尔贡浓茶”，有概率发现“黄沙罗盘”",
+   "extra_params": {
+    "原型": "Sharp(卫戍协议)"
+   }
+  },
+  {
+   "name": "维娜·维多利亚",
+   "tier_from_table": 6,
+   "bonds": [
+    "维多利亚",
+    "奇迹"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>场上每有1名不同阶的【维多利亚】/【奇迹】干员使已激活的【维多利亚】层数+3/【奇迹】层数+2",
+   "trait_elite": "<休整期结束时>场上每有1名不同阶的【维多利亚】/【奇迹】干员使已激活的【维多利亚】层数+6/【奇迹】层数+4",
+   "extra_params": {
+    "原型": "领主·Sharp"
+   }
+  },
+  {
+   "name": "焰影苇草",
+   "tier_from_table": 6,
+   "bonds": [
+    "维多利亚",
+    "精准"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "【维多利亚】每叠加3层，本干员攻击速度+1\n（※仅在每次部署时判定盟约层数）",
+   "trait_elite": "【维多利亚】每叠加3层，本干员攻击速度+2\n（※仅在每次部署时判定盟约层数）",
+   "extra_params": {
+    "原型": "Pith(卫戍协议)"
+   }
+  },
+  {
+   "name": "塑心",
+   "tier_from_table": 6,
+   "bonds": [
+    "拉特兰"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>开启技能时，同一行每有1名干员，当前已激活且层数最多的盟约层数+1（每场作战至多10层）",
+   "trait_elite": "<战斗中>开启技能时，同一行每有1名干员，当前已激活且层数最多的盟约层数+2（每场作战至多20层）",
+   "extra_params": {
+    "原型": "Touch(卫戍协议)"
+   }
+  },
+  {
+   "name": "缪尔赛思",
+   "tier_from_table": 6,
+   "bonds": [
+    "调和"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<获得时>获得1个“变形同构体”",
+   "trait_elite": "<获得时>获得2个“变形同构体”",
+   "extra_params": {
+    "原型": "郁金香(卫戍协议)"
+   }
+  },
+  {
+   "name": "迷迭香",
+   "tier_from_table": 6,
+   "bonds": [
+    "精准",
+    "远见",
+    "协防干员"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "攻击力和生命值+20%；核心盟约每叠加3层，本干员攻击力和生命值+1%\n（※仅在每次部署时判定盟约层数）",
+   "trait_elite": "攻击力和生命值+40%；核心盟约每叠加3层，本干员攻击力和生命值+2%\n（※仅在每次部署时判定盟约层数）",
+   "extra_params": {
+    "原型": "Pith(卫戍协议)"
+   }
+  },
+  {
+   "name": "新约能天使",
+   "tier_from_table": 6,
+   "bonds": [
+    "拉特兰"
+   ],
+   "trait_type": "整备能力",
+   "trait_base": "<获得时>使下个休整期额外获得2资金",
+   "trait_elite": "<获得时>使下个休整期额外获得4资金",
+   "extra_params": {
+    "原型": "Misery(卫戍协议)"
+   }
+  },
+  {
+   "name": "流明",
+   "tier_from_table": 6,
+   "bonds": [
+    "助力"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>整备区中每名干员所在的已激活盟约分别层数+2",
+   "trait_elite": "<休整期结束时>整备区中每名干员所在的已激活盟约分别层数+4",
+   "extra_params": {}
+  },
+  {
+   "name": "仇白",
+   "tier_from_table": 6,
+   "bonds": [
+    "炎",
+    "突袭"
+   ],
+   "trait_type": "作战能力",
+   "trait_base": "【炎】【突袭】每叠加3层，本干员攻击束缚和停顿状态的敌人造成的伤害提升1%",
+   "trait_elite": "【炎】【突袭】每叠加3层，本干员攻击束缚和停顿状态的敌人造成的伤害提升2%",
+   "extra_params": {
+    "原型": "Raidian(卫戍协议)"
+   }
+  },
+  {
+   "name": "溯光星源",
+   "tier_from_table": 6,
+   "bonds": [
+    "奥术",
+    "灵巧"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<休整期结束时>本回合每花费3资金，使已激活的【灵巧】【奥术】层数+2",
+   "trait_elite": "<休整期结束时>本回合每花费3资金，使已激活的【灵巧】【奥术】层数+4",
+   "extra_params": {}
+  },
+  {
+   "name": "耀骑士临光",
+   "tier_from_table": 6,
+   "bonds": [
+    "卡西米尔",
+    "突袭"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗开始时>使自身和身前一格干员获得特质“【卡西米尔】每叠加3层，本干员再部署时间-1.5%，攻击速度+0.5”",
+   "trait_elite": "<战斗开始时>使自身和身前一格干员获得特质“【卡西米尔】每叠加3层，本干员再部署时间-3%，攻击速度+1”",
+   "extra_params": {
+    "原型": "郁金香(卫戍协议)"
+   }
+  },
+  {
+   "name": "荒芜拉普兰德",
+   "tier_from_table": 6,
+   "bonds": [
+    "叙拉古"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>击倒敌人时，使已激活的【叙拉古】层数+2\\n<@ba.rem>将荒芜拉普兰德合成为精锐即可在战斗中使所有【叙拉古】干员获得该效果</>",
+   "trait_elite": "<战斗开始时>使所有【叙拉古】干员获得特质“击倒敌人时，使已激活的【叙拉古】层数+2”",
+   "extra_params": {
+    "原型": "Pith(卫戍协议)"
+   }
+  },
+  {
+   "name": "锏",
+   "tier_from_table": 6,
+   "bonds": [
+    "谢拉格",
+    "卡西米尔",
+    "迅捷"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<获得时>自身所属的盟约层数+8\\n<部署时>使自身已激活的盟约层数+8（至多24层）",
+   "trait_elite": "<获得时>自身所属的盟约层数+16\\n<部署时>使自身已激活的盟约层数+16（至多48层）",
+   "extra_params": {
+    "原型": "Misery(卫戍协议)"
+   }
+  },
+  {
+   "name": "纯烬艾雅法拉",
+   "tier_from_table": 6,
+   "bonds": [
+    "助力"
+   ],
+   "trait_type": "持续叠加",
+   "trait_base": "<战斗中>开启技能时，当前已激活且层数最多的盟约层数+3",
+   "trait_elite": "<战斗中>开启技能时，当前已激活且层数最多的盟约层数+6",
+   "extra_params": {
+    "原型": "Touch(卫戍协议)"
+   }
+  }
+ ],
+ "strategies": [
+  {
+   "initiator": "华法琳",
+   "name": "重点监护",
+   "hp": "28",
+   "effect": "开始作战时，使场上每个不同等阶的1个随机我方干员的所属盟约层数+2",
+   "unlock": "",
+   "note": null
+  },
+  {
+   "initiator": "阿米娅",
+   "name": "众志合一",
+   "hp": "25",
+   "effect": "场上存在3、4或5种以上激活盟约时，所有干员攻击力、生命值分别+20/30/40%",
+   "unlock": "",
+   "note": null
+  },
+  {
+   "initiator": "杜遥夜",
+   "name": "广交豪杰",
+   "hp": "29",
+   "effect": "每回合前2次主动刷新为特殊刷新：优先刷新出1名<炎>干员\n在<炎>部分干员缺席时体验可能不完整",
+   "unlock": "",
+   "note": null
+  },
+  {
+   "initiator": "歌利亚",
+   "name": "坚不可摧",
+   "hp": "45",
+   "effect": "初始目标生命值为45点",
+   "unlock": "",
+   "note": null
+  },
+  {
+   "initiator": "梓兰",
+   "name": "猎头顾问",
+   "hp": "30",
+   "effect": "每次主动刷新均变为特殊刷新：必定刷新2名同名干员，并冻结其中一名；第10回合获得1个<寻呼模块>\n<寻呼模块>：装备时销毁，立即在调度中心中刷新三名与该干员盟约相同的干员，免费获得其中一名!（不超过当前调度中心等级）",
+   "unlock": "在【标准模拟】中通过第9回合后解锁",
+   "note": null
+  },
+  {
+   "initiator": "小贾斯汀",
+   "name": "私募基金",
+   "hp": "23",
+   "effect": "在第1、4、7、10回合进入休整期时获得1个<骑士储蓄罐>\n<骑士储蓄罐>：装备时随机获得1~6资金并销毁",
+   "unlock": "通关【标准模拟】后解锁",
+   "note": null
+  },
+  {
+   "initiator": "埃芒加德",
+   "name": "命结之秘",
+   "hp": "27",
+   "effect": "战斗中前3个被击倒的干员立刻复活！",
+   "unlock": "在【险境模拟】中通过第9回合后解锁",
+   "note": "※“复活”的实现方式为：受益者因移动之外的原因退场时下次部署的再部署时间和费用归零"
+  },
+  {
+   "initiator": "老鲤",
+   "name": "得闲饮茶",
+   "hp": "27",
+   "effect": "第1、2回合的资金暂存至第3回合发放；第3回合进入休整期时，获得2、4阶随机干员各1名",
+   "unlock": "通关任意模拟2次解锁",
+   "note": null
+  },
+  {
+   "initiator": "绮良",
+   "name": "通关奖励",
+   "hp": "26",
+   "effect": "每使用20资金，获得一名不高于当前调度中心等级的随机干员",
+   "unlock": "在【险境模拟】中通过第13回合后解锁",
+   "note": null
+  },
+  {
+   "initiator": "佩佩",
+   "name": "博学多通",
+   "hp": "23",
+   "effect": "升级调度中心至2、4和6级后，获得1次特殊刷新：此次刷新出现的干员优先为<萨尔贡>干员\n在<萨尔贡>部分干员缺席时体验可能不完整",
+   "unlock": "通关时的结算阵容中，包含6名【萨尔贡】干员解锁",
+   "note": null
+  },
+  {
+   "initiator": "哈洛德",
+   "name": "人才盲盒",
+   "hp": "23",
+   "effect": "从第4回合开始每2回合获得1名<维多利亚>干员\n在<维多利亚>部分干员缺席时体验可能不完整",
+   "unlock": "通关时的结算阵容中，包含6名【维多利亚】干员解锁",
+   "note": null
+  },
+  {
+   "initiator": "休露丝",
+   "name": "雪域礼赠",
+   "hp": "24",
+   "effect": "每回合购买的首名<谢拉格>干员消耗资金为1\n在<谢拉格>部分干员缺席时体验可能不完整",
+   "unlock": "通关时的结算阵容中，包含6名【谢拉格】干员解锁",
+   "note": null
+  },
+  {
+   "initiator": "潘格尼尼",
+   "name": "定制铳械",
+   "hp": "24",
+   "effect": "累计花费55资金后，获得1名4阶及以上随机的精锐<拉特兰>干员\n在<拉特兰>部分干员缺席时体验可能不完整",
+   "unlock": "多场模拟中【拉特兰】盟约累计200层解锁",
+   "note": null
+  },
+  {
+   "initiator": "克莱门莎",
+   "name": "崇高牺牲",
+   "hp": "26",
+   "effect": "<阿戈尔>干员被击倒时，提供等同于该干员等阶的<阿戈尔>盟约层数\n在<阿戈尔>部分干员缺席时体验可能不完整",
+   "unlock": "多场模拟中【阿戈尔】盟约累计200层解锁",
+   "note": "※需要<阿戈尔>盟约激活时该策略才可生效"
+  },
+  {
+   "initiator": "大帝",
+   "name": "加急调派",
+   "hp": "26",
+   "effect": "我方干员每次部署后再部署时间减少50%",
+   "unlock": "通关时本局内，累计获取过6名特种干员解锁",
+   "note": "※该策略效果可无限叠加"
+  },
+  {
+   "initiator": "桑葚",
+   "name": "药枚实验",
+   "hp": "28",
+   "effect": "战斗开始时，使最右边的所有我方单位获得效果：每次攻击时有25%的概率获得1层护盾（最多1层）",
+   "unlock": "通关任意模拟4次解锁",
+   "note": null
+  },
+  {
+   "initiator": "休谟斯",
+   "name": "回收利用",
+   "hp": "24",
+   "effect": "地面干员技能结束时使周围四格随机1名干员获得3点技力",
+   "unlock": "通关任意模拟3次解锁",
+   "note": null
+  },
+  {
+   "initiator": "昆图斯",
+   "name": "不稳定要素",
+   "hp": "31",
+   "effect": "第3回合获得1件特殊装备<突变细胞>\n<突变细胞>：战斗结束后使装备者变为高一阶的随机干员（最高6阶）",
+   "unlock": "通关任意模拟3次解锁",
+   "note": null
+  },
+  {
+   "initiator": "余",
+   "name": "文火慢炖",
+   "hp": "27",
+   "effect": "第8回合开始时，若仅激活了1个盟约，使其增加36层；否则使所有已激活盟约增加12层",
+   "unlock": "在【标准模拟】中通过第9回合后解锁",
+   "note": null
+  },
+  {
+   "initiator": "杜宾",
+   "name": "加练！",
+   "hp": "30",
+   "effect": "每2个回合获得1个特殊法术<教鞭>\n<教鞭>：使用后为下场战斗添加额外敌人，若自身战斗完美作战可获得资金",
+   "unlock": "通关任意模拟1次解锁",
+   "note": null
+  },
+  {
+   "initiator": "凯瑟琳",
+   "name": "定向投放",
+   "hp": "26",
+   "effect": "每次升级调度中心时，在调度中心刷新随机3件装备，可以选择并获得其中1件",
+   "unlock": "",
+   "note": null
+  },
+  {
+   "initiator": "马克维茨",
+   "name": "商业包装",
+   "hp": "28",
+   "effect": "初始获得1个<商业包装方案>\n<商业包装方案>：每出售8名任意干员后，获得1名装备者的同盟约普通干员",
+   "unlock": "通关任意模拟1次解锁",
+   "note": null
+  },
+  {
+   "initiator": "卡莱莎",
+   "name": "食腐之蝶",
+   "hp": "26",
+   "effect": "我方干员被击倒时，场上剩余我方单位攻击力+20%（最大200%，持续至该干员被击倒或战斗结束）",
+   "unlock": "通关任意模拟1次解锁",
+   "note": null
+  },
+  {
+   "initiator": "陈",
+   "name": "以己之长",
+   "hp": "22",
+   "effect": "所有干员造成的物理和法术伤害变为弱点伤害（根据敌人的防御力和法术抗性变更伤害类型）",
+   "unlock": "",
+   "note": "※弱点伤害于每次计算伤害时处理，对干员的预计算伤害及无来源伤害无效"
+  },
+  {
+   "initiator": "“变形者集群”",
+   "name": "变形同构",
+   "hp": "29",
+   "effect": "每5回合获得1件特殊装备<变形同构体>\n<变形同构体>：与特定装备一同装备时装备者将视为特定盟约成员",
+   "unlock": "通关任意模拟1次解锁",
+   "note": null
+  },
+  {
+   "initiator": "Pith",
+   "name": "优等生",
+   "hp": "24",
+   "effect": "第1回合获得1名可以造成神经、灼燃、凋亡损伤的特殊干员，其属于调和盟约：可以使部分盟约人数计数+1",
+   "unlock": "",
+   "note": null
+  },
+  {
+   "initiator": "夕",
+   "name": "墨色真颜<br>幻画为真",
+   "hp": "28",
+   "effect": "若你的场上存在同名干员，这些干员攻击力+30%\n第1回合获得1个特殊法术<画卷>\n<画卷>：使用后可以复制该法术范围内的1名干员（包括精锐状态和携带的装备）",
+   "unlock": "通关任意模拟1次解锁",
+   "note": null
+  },
+  {
+   "initiator": "坎诺特",
+   "name": "利滚利",
+   "hp": "27",
+   "effect": "每回合剩余的资金可以继承，剩余至少5资金时，每回合额外获得1资金",
+   "unlock": "",
+   "note": null
+  },
+  {
+   "initiator": "鸭爵",
+   "name": "“神秘顾客”",
+   "hp": "29",
+   "effect": "从第5回合起，你和队友遭遇的部分敌人可能会替换为<鸭爵><高普尼克><流泪小子><圆仔>，击倒这些敌人者获得1资金奖励（包括联防阶段）",
+   "unlock": "通关任意模拟1次解锁",
+   "note": "※每回合将有0~2名敌人被替换为上述敌人之一，且上述敌人为特殊版本，相较于原版更弱{{popup|内容=鸭爵的基础生命值为6000，受伤后移动速度+300%；\n高普尼克的基础生命值为11000，基础攻击力为1600；\n流泪小子的基础生命值为4500，攻击附加3.5秒晕眩；\n圆仔的基础生命值为13000。}}，但进入保护目标点将减少1点目标生命值，且在最终回合和隐秘核心回合中仍然生效"
+  },
+  {
+   "initiator": "巫恋",
+   "name": "替身娃娃",
+   "hp": "22",
+   "effect": "每回合首次出售初始干员时，改为与调度中心中随机一名干员交换",
+   "unlock": "",
+   "note": null
+  },
+  {
+   "initiator": "伊奥莱塔·罗素",
+   "name": "统御号令",
+   "hp": "29",
+   "effect": "战斗开始时，场上每有一个精锐干员，精锐干员的攻击力，生命值+10%",
+   "unlock": "",
+   "note": null
+  },
+  {
+   "initiator": "松桐",
+   "name": "九流之缘",
+   "hp": "24",
+   "effect": "偶数回合的休整期开始时，随机获得调度中心的一名干员",
+   "unlock": "",
+   "note": null
+  },
+  {
+   "initiator": "玛恩纳",
+   "name": "业务指标",
+   "hp": "24",
+   "effect": "每购买一名<卡西米尔>干员，下回合开始时资金+1（每回合至多3资金）\n在<卡西米尔>部分干员缺席时体验可能不完整",
+   "unlock": "通关时的结算阵容中，包含6名【卡西米尔】干员解锁",
+   "note": null
+  },
+  {
+   "initiator": "贾维",
+   "name": "团伙行动",
+   "hp": "23",
+   "effect": "主动刷新6次调度中心后获得一名不高于当前调度中心等级的<叙拉古>干员（每回合至多获得2名）\n在<叙拉古>部分干员缺席时体验可能不完整",
+   "unlock": "通关时的结算阵容中，包含6名【叙拉古】干员解锁",
+   "note": null
+  },
+  {
+   "initiator": "娜仁图亚",
+   "name": "见者有份",
+   "hp": "26",
+   "effect": "偶数回合进入修整期时，调度中心特殊刷新两件装备，免费获取其中一件；萨尔贡盟约<在场6名不同【萨尔贡】干员>效果替换为【萨尔贡】干员技能开启后，周围八格干员同时享受该干员携带的不高于V阶的装备效果，持续60秒\n在<萨尔贡>部分干员缺席时体验可能不完整",
+   "unlock": "通关时的结算阵容中，包含6名【萨尔贡】干员解锁",
+   "note": null
+  },
+  {
+   "initiator": "Touch",
+   "name": "外勤医疗",
+   "hp": "28",
+   "effect": "所有玩家场地上出现一名<预备干员-医疗>；战斗开始时，若场上至少有两名精锐干员，则替换为<Touch>",
+   "unlock": "通关任意模拟3次解锁",
+   "note": null
+  },
+  {
+   "initiator": "铃兰",
+   "name": "御守之力",
+   "hp": "20",
+   "effect": "每个回合开始时，触发战场上一名干员的获得时效果一次（优先选择最靠右和最靠下）",
+   "unlock": "",
+   "note": "※优先靠下>靠右"
+  },
+  {
+   "initiator": "杰西卡",
+   "name": "集结指示",
+   "hp": "22",
+   "effect": "在第4、7、10、13回合进入休整期时获得1个<寻呼模块>\n<寻呼模块>：装备时销毁，立即在调度中心中刷新三名与该干员盟约相同的干员，免费获得其中一名!（不超过当前调度中心等级）",
+   "unlock": "通关任意模拟1次解锁",
+   "note": null
+  },
+  {
+   "initiator": "缪尔赛思",
+   "name": "至纯凝结",
+   "hp": "28",
+   "effect": "在第1回合开始时获得一个进阶<博士投影>\n进阶<博士投影>：任意干员可装备，立即使该干员晋升为精锐干员",
+   "unlock": "通关任意模拟1次解锁",
+   "note": null
+  },
+  {
+   "initiator": "芬",
+   "name": "协力共进",
+   "hp": "24",
+   "effect": "第8、10、12、14回合时，获得1个<信标>\n<信标>：装备后销毁携带干员，并在调度中心刷新两名同等阶干员免费获取其中一名；原干员在下回合传递给对应盟约人数最多的队友",
+   "unlock": "通关任意模拟3次解锁",
+   "note": null
+  }
+ ],
+ "equipment": [
+  {
+   "type": "装备",
+   "tier": "1",
+   "name": "维式重锤",
+   "price": "1",
+   "effect": "【基础】攻击力+15%\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+25%|1|文本颜色=white}}}}",
+   "description": "一柄曾在维多利亚的工厂内铸造和平的重锤。\n“用同样的铁与火，去终结那场战争。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "1",
+   "name": "坚守盾牌",
+   "price": "1",
+   "effect": "【基础】防御力+20%\n{{color|#b78000|【进阶】防御力{{发光|#b78000|+35%|1|文本颜色=white}}}}",
+   "description": "一面属于坚守之人的盾牌。\n“推击、拨挡、压制，主动防御的基础在于对盾的运用。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "1",
+   "name": "盟约之币",
+   "price": "1",
+   "effect": "【基础】装备时销毁，并获得1资金\n{{color|#b78000|【进阶】装备时销毁，并获得{{发光|#b78000|2资金|1|文本颜色=white}}}}",
+   "description": "“推动协议模拟进程的基础。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "1",
+   "name": "随身身份牌",
+   "price": "1",
+   "effect": "【基础】装备时销毁，并使携带者所属盟约层数+3（无需激活盟约）\n{{color|#b78000|【进阶】装备时销毁，并使携带者所属盟约层数{{发光|#b78000|+6|1|文本颜色=white}}（无需激活盟约）}}",
+   "description": "“一个可以证明身份的便携小装置。\n“欢迎进入模拟战场。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "1",
+   "name": "源石溶剂",
+   "price": "1",
+   "effect": "【基础】携带者每秒{{修正|受到60真实伤害|原文=流失60点生命值|原因=6|group=源石溶剂|name=并非流失}}，攻击力+40%\n{{color|#b78000|【进阶】携带者每秒{{修正|受到60真实伤害|原文=流失60点生命值|原因=6|group=源石溶剂|name=并非流失}}，攻击力{{发光|#b78000|+60%|1|文本颜色=white}}}}",
+   "description": "“经典的工业材料军事化应用案例。”",
+   "note": "造成无来源真实持续环境伤害\n携带后，全场范围内的所有敌人类我方单位也会获得此装备的“每秒受到60真实伤害”效果（该效果的付与为我方阵营索敌，可对空，无视目标可选性）"
+  },
+  {
+   "type": "装备",
+   "tier": "2",
+   "name": "不屈弹射器",
+   "price": "1",
+   "effect": "【基础】再部署时间-30%，生命值-30%\n{{color|#b78000|【进阶】再部署时间{{发光|#b78000|-50%|1|文本颜色=white}}，生命值-30%}}",
+   "description": "一台属于不屈之人的弹射器。\n“它能让你在各个平台间快速移动，前提是你学会使用它，而不是摔个佩洛啃泥。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "2",
+   "name": "紧急调度券",
+   "price": "2",
+   "effect": "【基础】装备时销毁，随机获取当前调度中心内的1名干员（调度中心中对应干员消失）\n{{color|#b78000|【进阶】装备时销毁，随机获取当前调度中心内的{{发光|#b78000|2名|1|文本颜色=white}}干员（调度中心中对应干员消失）}}",
+   "description": "“有时候成功是需要那么一点运气……”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "2",
+   "name": "战栗维式重锤",
+   "price": "2",
+   "effect": "【基础】攻击力+20%；若携带者是地面干员则{{修正|造成伤害时|原文=攻击时|原因=6|group=战栗维式重锤|name=并非攻击}}有10%概率使目标战栗2秒\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+35%|1|文本颜色=white}}；若携带者是地面干员则{{修正|造成伤害时|原文=攻击时|原因=6|group=战栗维式重锤|name=并非攻击}}有10%概率使目标战栗2秒}}",
+   "description": "一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的威名更盛。\n“用同样的铁与火，去终结那场战争。”",
+   "note": "受蒸汽之心强化后：10%概率使目标战栗2秒 → 10%概率使目标战栗4秒"
+  },
+  {
+   "type": "装备",
+   "tier": "2",
+   "name": "萨尔贡浓茶",
+   "price": "2",
+   "effect": "【基础】技力自然回复速度+0.15/秒\n{{color|#b78000|【进阶】技力自然回复速度{{发光|#b78000|+0.25/秒|1|文本颜色=white}}}}",
+   "description": "一种曾在萨尔贡的荒漠中救人性命的浓茶。\n“别畏惧苦涩，它能让你保持清醒，清醒地活下去。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "2",
+   "name": "精打细算玩偶",
+   "price": "3",
+   "effect": "【基础】装备时销毁，之后每回合开始时额外获得1资金\n{{color|#b78000|【进阶】装备时销毁，之后每回合开始时额外获得{{发光|#b78000|2资金|1|文本颜色=white}}}}",
+   "description": "“她总是想为你多省一点。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "2",
+   "name": "简易通讯机",
+   "price": "2",
+   "effect": "【基础】装备时销毁，随机获得1名与该干员有相同盟约的干员\n{{color|#b78000|【进阶】装备时销毁，随机获得{{发光|#b78000|2名|1|文本颜色=white}}与该干员有相同盟约的干员}}",
+   "description": "“我已到达接头地点。”",
+   "note": "获得的干员等阶不高于当前调度中心等级"
+  },
+  {
+   "type": "装备",
+   "tier": "2",
+   "name": "见钱眼开玩偶",
+   "price": "1",
+   "effect": "【基础】装备时销毁，下回合额外获得2资金\n{{color|#b78000|【进阶】装备时销毁，下回合额外获得{{发光|#b78000|4资金|1|文本颜色=white}}}}",
+   "description": "“看到你的钱包，她总是很开心。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "3",
+   "name": "叙拉古正装",
+   "price": "2",
+   "effect": "【基础】攻击速度+15，携带者部署方向左右两侧的我方干员攻击速度+10\n{{color|#b78000|【进阶】攻击速度{{发光|#b78000|+25|1|文本颜色=white}}，携带者部署方向左右两侧的我方干员攻击速度{{发光|#b78000|+15|1|文本颜色=white}}}}",
+   "description": "一套彰显家族成员身份的正式着装。\n“在这里，服装有言语不能说明的意义。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "3",
+   "name": "精准狙击镜",
+   "price": "2",
+   "effect": "【基础】{{修正|对距离自身3格及以上的目标造成的伤害|原文=攻击距离自身3格及以上的目标时，伤害|原因=6|group=精准狙击镜|name=并非攻击}}提高30%\n{{color|#b78000|【进阶】{{修正|对距离自身3格及以上的目标造成的伤害|原文=攻击距离自身3格及以上的目标时，伤害|原因=6|group=精准狙击镜|name=并非攻击}}提高{{发光|#b78000|50%|1|文本颜色=white}}}}",
+   "description": "一个属于精准之人的狙击镜。\n“定住身形，盯紧目标，钉死敌人。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "3",
+   "name": "激光发射器",
+   "price": "2",
+   "effect": "【基础】攻击无视目标25%法术抗性\n{{color|#b78000|【进阶】攻击无视目标{{发光|#b78000|45%|1|文本颜色=white}}法术抗性}}",
+   "description": "“除了有定位与穿透效用，也可作为诱饵使用。”",
+   "note": "实现方式为增加受益者的“法术穿透（百分比）”属性"
+  },
+  {
+   "type": "装备",
+   "tier": "3",
+   "name": "炎国短刀",
+   "price": "1",
+   "effect": "【基础】每开启一次技能，获得5%的攻击力加成（最多叠加10次)\n{{color|#b78000|【进阶】每开启一次技能，获得{{发光|#b78000|8%|1|文本颜色=white}}的攻击力加成（最多叠加10次)}}",
+   "description": "一把曾在炎国的江湖上铲除不义的短刀。\n“拔刀之前，先想清楚是否值得。拔出刀后，就不可再犹豫。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "3",
+   "name": "迅捷作战粮",
+   "price": "2",
+   "effect": "【基础】部署时，获得3点技力；每有一个同盟约的其他干员，额外获得3点技力\n{{color|#b78000|【进阶】部署时，获得{{发光|#b78000|6点|1|文本颜色=white}}技力；每有一个同盟约的其他干员，额外获得{{发光|#b78000|6点|1|文本颜色=white}}技力}}",
+   "description": "一份属于迅捷之人的作战粮。\n“它的作用是提供能量，不是满足口腹之欲。”",
+   "note": "无视阻回"
+  },
+  {
+   "type": "装备",
+   "tier": "3",
+   "name": "歌利亚头盔",
+   "price": "2",
+   "effect": "【基础】生命值+25%；部署时若身前一格没有其他干员，生命值额外+15%\n{{color|#b78000|【进阶】生命值{{发光|#b78000|+45%|1|文本颜色=white}}；部署时若身前一格没有其他干员，生命值额外{{发光|#b78000|+25%|1|文本颜色=white}}}}",
+   "description": "“锅炉工先生经常看着这个头盔发呆，他在想什么呢？”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "3",
+   "name": "阿戈尔重刃",
+   "price": "1",
+   "effect": "【基础】攻击力+40%，攻击速度-10\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+60%|1|文本颜色=white}}，攻击速度-10}}",
+   "description": "一把曾在阿戈尔的漩涡里击碎浪涛的重刃。\n“直面那些你必将战胜的目标，证明你比它们更强大。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "3",
+   "name": "奥术法阵",
+   "price": "2",
+   "effect": "【基础】法术抗性+20，{{修正|造成伤害时|原文=攻击|原因=6|group=奥术法阵|name=并非攻击}}使目标失去特殊能力5秒\n{{color|#b78000|【进阶】法术抗性{{发光|#b78000|+30|1|文本颜色=white}}，{{修正|造成伤害时|原文=攻击|原因=6|group=奥术法阵|name=并非攻击}}使目标失去特殊能力5秒}}",
+   "description": "“赶紧把术师们派到战场上去！”",
+   "note": "携带后，全场范围内的所有敌人类我方单位也会获得此装备的“造成伤害时使目标失去特殊能力5秒”效果（该效果的付与为我方阵营索敌，可对空，无视目标可选性）"
+  },
+  {
+   "type": "装备",
+   "tier": "3",
+   "name": "坚固维式重锤",
+   "price": "2",
+   "effect": "【基础】攻击力+25%；首次受到致命伤害时生命值不低于1，持续15秒\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+45%|1|文本颜色=white}}；首次受到致命伤害时生命值不低于1，持续15秒}}",
+   "description": "一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的质地更硬。\n“用同样的铁与火，去终结那场战争。”",
+   "note": "15秒内持有{{异常效果|不死|color=cyan}}\n受蒸汽之心强化后：持续15秒 → 持续30秒"
+  },
+  {
+   "type": "装备",
+   "tier": "3",
+   "name": "加速维式重锤",
+   "price": "2",
+   "effect": "【基础】攻击力+25%；攻击速度+30\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+45%|1|文本颜色=white}}；攻击速度+30}}",
+   "description": "一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的势头更猛。\n“用同样的铁与火，去终结那场战争。”",
+   "note": "受蒸汽之心强化后：攻击速度+30 → 攻击速度+60"
+  },
+  {
+   "type": "装备",
+   "tier": "3",
+   "name": "突袭手雷",
+   "price": "1",
+   "effect": "【基础】每次部署后的10秒内，{{修正|造成伤害时|原文=攻击时|原因=6|group=突袭手雷|name=并非攻击}}使目标晕眩2秒\n{{color|#b78000|【进阶】每次部署后的{{发光|#b78000|15秒|1|文本颜色=white}}内，{{修正|造成伤害时|原文=攻击时|原因=6|group=突袭手雷|name=并非攻击}}使目标晕眩2秒}}",
+   "description": "一枚属于突袭之人的手雷。\n“就是现在！！！”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "3",
+   "name": "骑士储蓄罐",
+   "price": "3",
+   "effect": "【基础】装备时销毁，并随机获得1~6资金\n{{color|#b78000|【进阶】装备时销毁，并随机获得{{发光|#b78000|2~12|1|文本颜色=white}}资金}}",
+   "description": "一款卡西米尔各大周边商城在售的储蓄罐。\n“将你积攒起的幸运传递给喜爱的选手吧。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "4",
+   "name": "寻呼模块",
+   "price": "4",
+   "effect": "【基础&进阶】装备时销毁，立即特殊刷新一次调度中心，出现三名与该干员有相同盟约的干员，免费获取其中一名！（不高于当前调度中心等级）",
+   "description": "“呼叫调度中心，呼叫调度中心，我们已准备好接收指令。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "4",
+   "name": "蜂鸣器",
+   "price": "1",
+   "effect": "【基础】更容易受到攻击，生命值+40%\n{{color|#b78000|【进阶】更容易受到攻击，生命值{{发光|#b78000|+60%|1|文本颜色=white}}}}",
+   "description": "“你们去救伤员，我来对付这些混蛋！”",
+   "note": "“更容易受到攻击”为嘲讽等级+1"
+  },
+  {
+   "type": "装备",
+   "tier": "4",
+   "name": "有限加速器",
+   "price": "2",
+   "effect": "【基础】{{修正|每对一个单位造成伤害或治疗，就令自身在|原文=每次攻击或治疗后，|原因=6|group=有限加速器|name=并非攻击或治疗}}本场战斗中攻击速度+1，最高60层\n{{color|#b78000|【进阶】{{修正|每对一个单位造成伤害或治疗，就令自身在|原文=每次攻击或治疗后，|原因=6|group=有限加速器|name=并非攻击或治疗}}本场战斗中攻击速度{{发光|#b78000|+2|1|文本颜色=white}}，最高60层}}",
+   "description": "“通过触摸有限的极致，我们得以观察无限的边缘。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "4",
+   "name": "伪装服",
+   "price": "2",
+   "effect": "【基础】首次受到伤害后获得隐匿，持续15秒\n{{color|#b78000|【进阶】首次受到伤害后获得隐匿，持续{{发光|#b78000|25秒|1|文本颜色=white}}}}",
+   "description": "“我会让你们记住这份教训，我将让你们永远对暗处怀有恐惧。”",
+   "note": "获得{{异常效果|隐匿|color=cyan}}（被阻挡时不会解除）"
+  },
+  {
+   "type": "装备",
+   "tier": "4",
+   "name": "防暴盾",
+   "price": "2",
+   "effect": "【基础】阻挡敌人时，受到来自非自身阻挡单位的伤害降低40%\n{{color|#b78000|【进阶】阻挡敌人时，受到来自非自身阻挡单位的伤害降低{{发光|#b78000|70%|1|文本颜色=white}}}}",
+   "description": "“我会保护好我的队友，我会保护好我自己。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "4",
+   "name": "休眠子裔",
+   "price": "2",
+   "effect": "【基础】{{修正|每对一个目标造成伤害就|原文=每攻击1个目标，|原因=6|group=休眠子裔|name=并非攻击}}回复自身2%最大生命值\n{{color|#b78000|【进阶】{{修正|每对一个目标造成伤害就|原文=每攻击1个目标，|原因=6|group=休眠子裔|name=并非攻击}}回复自身{{发光|#b78000|4%|1|文本颜色=white}}最大生命值}}",
+   "description": "“别把袋子戳破了，你不会想和这些小家伙亲密接触的。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "4",
+   "name": "卡西米尔竞技旗",
+   "price": "2",
+   "effect": "【基础】部署后15秒内造成的伤害提升至135%，随后逐渐衰减\n{{color|#b78000|【进阶】部署后15秒内造成的伤害提升至{{发光|#b78000|160%|1|文本颜色=white}}，随后逐渐衰减}}",
+   "description": "一面代表卡西米尔骑士竞技的旗帜。\n“看见它仿佛就能听到山呼海啸般的助威声。”",
+   "note": "装备的增益在15秒后每0.5秒【基础】衰减4%/【进阶】衰减7%，衰减至低于100%时增益解除，同名装备独立判定"
+  },
+  {
+   "type": "装备",
+   "tier": "4",
+   "name": "拉特兰桥夹",
+   "price": "1",
+   "effect": "【基础】子弹类技能首次剩余一发子弹时有50%概率恢复40%的子弹\n{{color|#b78000|【进阶】子弹类技能首次剩余一发子弹时有{{发光|#b78000|60%|1|文本颜色=white}}概率恢复{{发光|#b78000|60%|1|文本颜色=white}}的子弹}}",
+   "description": "一个曾在拉特兰的夜空里引发大爆炸的桥夹。\n“开火，别停下！克里夫，我们三个一定能闯出比这更辉煌的事业！”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "4",
+   "name": "灼燃维式重锤",
+   "price": "2",
+   "effect": "【基础】攻击力+30%；造成法术伤害附带相当于10%伤害的灼燃损伤\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+50%|1|文本颜色=white}}；造成法术伤害附带相当于10%伤害的灼燃损伤}}",
+   "description": "一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的火焰更旺。\n“用同样的铁与火，去终结那场战争。”",
+   "note": "受蒸汽之心强化后：10%伤害的灼燃损伤 → 20%伤害的灼燃损伤"
+  },
+  {
+   "type": "装备",
+   "tier": "4",
+   "name": "浓缩嗅盐",
+   "price": "2",
+   "effect": "【基础】生命值大于70%时，免疫晕眩、冻结等特殊状态\n{{color|#b78000|【进阶】生命值大于{{发光|#b78000|40%|1|文本颜色=white}}时，免疫晕眩、冻结等特殊状态}}",
+   "description": "“增强了烈性的配方，能让你保持清醒，前提是你能忍受那种奇特的味道。”",
+   "note": "效果包含{{异常效果|晕眩|免疫|color=cyan}}、{{异常效果|冻结|免疫|color=cyan}}、{{异常效果|浮空|免疫|color=cyan}}、{{异常效果|沉默|免疫|color=cyan}}、{{异常效果|沉睡|免疫|color=cyan}}"
+  },
+  {
+   "type": "装备",
+   "tier": "4",
+   "name": "护盾无人机",
+   "price": "2",
+   "effect": "【基础】治疗时有10%概率使目标获得1层护盾(最多1层)\n{{color|#b78000|【进阶】治疗时有{{发光|#b78000|15%|1|文本颜色=white}}概率使目标获得1层护盾(最多1层)}}",
+   "description": "“你可以用它来挡住一些攻击，它并不介意。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "4",
+   "name": "M3茧甲",
+   "price": "3",
+   "effect": "【基础】战斗阶段被击倒时立刻复活（一场战斗仅1次）\n{{color|#b78000|【进阶】战斗阶段被击倒时立刻复活（一场战斗仅{{发光|#b78000|2次|1|文本颜色=white}}）}}",
+   "description": "“她听懂了你说的那句谢谢，她很高兴能救下你。”",
+   "note": "“复活”的实现方式为：受益者因移动之外的原因退场时下次部署的再部署时间和费用归零\n同名装备的效果不可叠加"
+  },
+  {
+   "type": "装备",
+   "tier": "5",
+   "name": "催泪瓦斯",
+   "price": "2",
+   "effect": "【基础】{{修正|造成伤害时|原文=攻击时|原因=6|group=催泪瓦斯|name=并非攻击}}有3%概率使目标获得一层麻痹\n{{color|#b78000|【进阶】{{修正|造成伤害时|原文=攻击时|原因=6|group=催泪瓦斯|name=并非攻击}}有{{发光|#b78000|5%|1|文本颜色=white}}概率使目标获得一层麻痹}}",
+   "description": "“它能让目标痛到打滚，使用前一定要确认好风向。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "5",
+   "name": "谢拉格不融冰",
+   "price": "2",
+   "effect": "【基础】{{修正|造成伤害时|原文=攻击时|原因=6|group=谢拉格不融冰|name=并非攻击}}有12%概率对目标施加1.5秒的寒冷\n{{color|#b78000|【进阶】{{修正|造成伤害时|原文=攻击时|原因=6|group=谢拉格不融冰|name=并非攻击}}有{{发光|#b78000|20%|1|文本颜色=white}}概率对目标施加1.5秒的寒冷}}",
+   "description": "一块曾在谢拉格的山峰上见证日月升落的不融冰。\n“让自己冷静下来，如同冰川，不可被撼动，却能摧毁一切。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "5",
+   "name": "双模机械臂",
+   "price": "3",
+   "effect": "【基础】攻击力+30%，自身造成物理和法术伤害时，伤害类型转化为弱点伤害\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+50%|1|文本颜色=white}}，自身造成物理和法术伤害时，伤害类型转化为弱点伤害}}",
+   "description": "“是的，这台设备能帮上你不小的忙，但要获得胜利，还是得靠你自己。”",
+   "note": "弱点伤害于每次造成伤害时处理，对干员的预计算伤害及无来源伤害无效"
+  },
+  {
+   "type": "装备",
+   "tier": "5",
+   "name": "信标",
+   "price": "3",
+   "effect": "【基础&进阶】装备时，目标干员和本装备销毁并进行一次特殊刷新，出现两名与携带者同等阶的干员，免费获取其中一名。\n若在同盟模拟中且存在其他队友，下个休整期向相应盟约人数最多的队友发送1个原干员\n相应盟约人数相同则随机发送\n无法装备给自编干员",
+   "description": null,
+   "note": "于下个休整期开始时发送干员 颜色=orange"
+  },
+  {
+   "type": "装备",
+   "tier": "5",
+   "name": "拟态物质",
+   "price": "4",
+   "effect": "【基础&进阶】装备时销毁，若已拥有至少2名该初始干员，则再获得1名该初始干员；否则随机获得1名同盟约初始干员",
+   "description": "“这是一份礼物，你可以让它变成任何你想要的样子。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "5",
+   "name": "博士投影",
+   "price": "5",
+   "effect": "【基础】任意干员可装备，下个回合开始时销毁，并使该干员晋升为精锐干员\n{{color|#b78000|【进阶】任意干员可装备，{{修正|装备时销毁，|原因=7|group=注|bc=#e3e3e3}}{{发光|#b78000|立即使该干员晋升为精锐干员|1|文本颜色=white}}}}",
+   "description": "“仔细听，博士正在布置任务。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "5",
+   "name": "商业包装方案",
+   "price": "3",
+   "effect": "【基础】每出售8名干员，额外获得一个此装备携带者的同盟约初始干员（不高于当前调度中心等级）\n{{color|#b78000|【进阶】每出售{{发光|#b78000|7名|1|文本颜色=white}}干员，额外获得一个此装备携带者的同盟约初始干员（不高于当前调度中心等级）}}",
+   "description": "“端起酒杯，注意微笑的弧度，我保证你会火得一塌糊涂！不，现在还不够打动人，再去换一套衣服看看。”",
+   "note": "该装备被返还时重置计数"
+  },
+  {
+   "type": "装备",
+   "tier": "5",
+   "name": "突变细胞",
+   "price": "2",
+   "effect": "【基础&进阶】战斗结束后，装备者替换为高一阶的随机干员",
+   "description": "“代价……”",
+   "note": "生效时，原干员销毁，获得一名高一阶的随机初始干员（最高六阶）\n基于结算顺序，原干员无法参与任何干员（包括自身）的<进入休整期时>效果的判定"
+  },
+  {
+   "type": "装备",
+   "tier": "5",
+   "name": "天马之盔",
+   "price": "3",
+   "effect": "【基础】生命值+50%，若与“天马之枪”一起装备，每秒回复8%最大生命值\n{{color|#b78000|【进阶】生命值{{发光|#b78000|+75%|1|文本颜色=white}}，若与“天马之枪”一起装备，每秒回复8%最大生命值}}",
+   "description": "“见证过无数勇士与英豪的诞生。”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "6",
+   "name": "天马之枪",
+   "price": "5",
+   "effect": "【基础】攻击力+40%，若与“天马之盔”一起装备，{{修正|即将|原因=7|group=天马之枪|name=源源同款}}造成伤害时额外造成30%的真实伤害\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+60%|1|文本颜色=white}}，若与“天马之盔”一起装备，{{修正|即将|原因=7|group=天马之枪|name=源源同款}}造成伤害时额外造成30%的真实伤害}}",
+   "description": "“造就了无数血肉与精神的溃散。”",
+   "note": "仅在造成非附加伤害时额外造成无来源真伤附加伤害\n额外造成的伤害基于原伤害计算攻击倍率后、计算单位防御力/法术抗性以及所有伤判效果前的伤害数值，且先于原伤害处理完毕"
+  },
+  {
+   "type": "装备",
+   "tier": "6",
+   "name": "铳骑之威",
+   "price": "4",
+   "effect": "【基础】攻击力+40%；若携带者为【拉特兰】盟约干员，该干员每次攻击时，有35%概率对攻击范围内一名敌人发射子弹造成150%攻击力的物理伤害\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+60%|1|文本颜色=white}}；若携带者为【拉特兰】盟约干员，该干员每次攻击时，有35%概率对攻击范围内一名敌人发射子弹造成150%攻击力的物理伤害}}\n若该【拉特兰】盟约干员同时装备“拉特兰桥夹”，子弹伤害改为300%攻击力",
+   "description": "“拉特兰人从不曾怀疑过铳骑的威严。”",
+   "note": "子弹无视目标可选性，可对空，造成物理普通伤害，来源为干员自身"
+  },
+  {
+   "type": "装备",
+   "tier": "6",
+   "name": "天师古鼎",
+   "price": "4",
+   "effect": "【基础】生命值+45%；若携带者为【炎】盟约干员，本回合每获得过1名干员战斗开始后攻击速度+25（最多3层）\n{{color|#b78000|【进阶】生命值{{发光|#b78000|+70%|1|文本颜色=white}}；若携带者为【炎】盟约干员，本回合每获得过1名干员战斗开始后攻击速度+25（最多3层）}}\n若该【炎】盟约干员同时装备“炎国短刀”，每次获得干员时获得2资金（每回合最多3次）",
+   "description": "“炎国人相信那些关于天师的上古传说绝非完全出自虚构。”",
+   "note": "攻击速度增益同名装备不可叠加"
+  },
+  {
+   "type": "装备",
+   "tier": "6",
+   "name": "海沟实验体",
+   "price": "4",
+   "effect": "【基础】获得180点伤害减免；若携带者为【阿戈尔】盟约干员，自身受到伤害时对伤害来源造成自身攻击力50%的法术伤害（每0.5秒最多触发一次）\n{{color|#b78000|【进阶】获得{{发光|#b78000|300点|1|文本颜色=white}}伤害减免；若携带者为【阿戈尔】盟约干员，自身受到伤害时对伤害来源造成自身攻击力50%的法术伤害（每0.5秒最多触发一次）}}\n若该【阿戈尔】盟约干员同时装备“阿戈尔重刃”，则自身受到伤害时额外造成一次50%攻击力的法术伤害（每0.5秒最多触发一次）",
+   "description": "“属于阿戈尔人的秘密被埋葬在最深的海沟中，但它从未真正死去。”",
+   "note": "伤害减免效果同名装备不可叠加，反伤效果同名装备可叠加\n反伤不筛选伤害来源，直接选中伤害来源造成伤害，可被无来源伤害消耗反伤机会，造成来源为干员自身的法术普通伤害"
+  },
+  {
+   "type": "装备",
+   "tier": "6",
+   "name": "蒸汽之心",
+   "price": "4",
+   "effect": "【基础】攻击速度+35；若携带者为【维多利亚】盟约干员，该干员获得当前场上所有维式重锤特殊效果{{修正|（不包含攻击力增益）|原因=8|group=蒸汽之心|name=歧义}}\n{{color|#b78000|【进阶】攻击速度{{发光|#b78000|+55|1|文本颜色=white}}；若携带者为【维多利亚】盟约干员，该干员获得当前场上所有维式重锤特殊效果{{修正|（不包含攻击力增益）|原因=8|group=蒸汽之心|name=歧义}}}}\n若该【维多利亚】盟约干员同时携带“维式重锤”系列装备，该“维式重锤”装备特殊效果获得强化（效果变为2倍)",
+   "description": "“维多利亚人用数个时代证明了蒸汽与齿轮中蕴藏着真理。”",
+   "note": "在此装备“获得当前场上所有维式重锤特殊效果”的四种可获得效果中，仅<加速维式重锤>的效果（攻速+30）可叠加，其余三种不可叠加，单个此装备每种“维式重锤特殊效果”仅能各获得1个，可与“维式重锤”系列装备本体的效果同时生效"
+  },
+  {
+   "type": "装备",
+   "tier": "6",
+   "name": "耶拉冈德之泪",
+   "price": "4",
+   "effect": "【基础】法术抗性+30；若携带者为【谢拉格】盟约干员，该干员攻击范围内被寒冷或冻结的敌人每秒受到一次自身攻击力30%的法术伤害\n{{color|#b78000|【进阶】法术抗性{{发光|#b78000|+50|1|文本颜色=white}}；若携带者为【谢拉格】盟约干员，该干员攻击范围内被寒冷或冻结的敌人每秒受到一次自身攻击力30%的法术伤害}}\n若该【谢拉格】盟约干员同时装备“谢拉格不融冰”，则使自身攻击范围内被寒冷或冻结的敌人每秒受到的法术伤害提升至100%攻击力",
+   "description": "“谢拉格人相信冰川最深处的宝石是耶拉冈德的眼泪。”",
+   "note": "无视目标可选性，可对空，多件装备可叠加，造成无来源法术附加伤害"
+  },
+  {
+   "type": "装备",
+   "tier": "6",
+   "name": "黄沙罗盘",
+   "price": "4",
+   "effect": "【基础】{{修正|战斗开始时|原文=初始|原因=6|group=黄沙罗盘|name=SP}}技力+30；若携带者为【萨尔贡】盟约干员，该干员首次技能结束时立刻回复30点技力\n{{color|#b78000|【进阶】{{修正|战斗开始时|原文=初始|原因=6|group=黄沙罗盘|name=SP}}技力{{发光|#b78000|+50|1|文本颜色=white}}；若携带者为【萨尔贡】盟约干员，该干员首次技能结束时立刻回复30点技力}}\n若该【萨尔贡】盟约干员同时装备“萨尔贡浓茶”，每次开启技能时为全部【萨尔贡】干员回复3点技力",
+   "description": "“传说萨尔贡人将会在黄沙尽头找到时间回流的刻印。”",
+   "note": "提供技力均无视阻回"
+  },
+  {
+   "type": "装备",
+   "tier": "6",
+   "name": "人事部文档",
+   "price": "4",
+   "effect": "【基础&进阶】装备时销毁，最大可部署人数变为9",
+   "description": "“新来的这家伙肯定能帮上忙，不是吗？”",
+   "note": null
+  },
+  {
+   "type": "装备",
+   "tier": "6",
+   "name": "变形同构体",
+   "price": "4",
+   "effect": "【基础&进阶】携带者获得额外盟约（由另一件携带装备而定）\n炎国短刀→【炎】盟约\n“维式重锤”系列装备→【维多利亚】盟约\n阿戈尔重刃→【阿戈尔】盟约\n坚守盾牌→【坚守】盟约\n萨尔贡浓茶→【萨尔贡】盟约\n不屈弹射器→【不屈】盟约\n拉特兰桥夹→【拉特兰】盟约\n谢拉格不融冰→【谢拉格】盟约\n精准狙击镜→【精准】盟约\n突袭手雷→【突袭】盟约\n迅捷作战粮→【迅捷】盟约\n卡西米尔竞技旗→【卡西米尔】盟约\n叙拉古正装→【叙拉古】盟约\n奥术法阵→【奥术】盟约",
+   "description": "“变形者集群，我们早已见识到了你都能做到些什么……”",
+   "note": "该装备提供的盟约与装备干员重复时会显示多个同种盟约，但不会额外增加盟约激活计数"
+  },
+  {
+   "type": "装备",
+   "tier": "6",
+   "name": "骑士戒律",
+   "price": "4",
+   "effect": "【基础】再部署时间-40%；若携带者为【卡西米尔】盟约干员，开启技能后20s内，使攻击范围内敌人攻击速度-35%，移动速度-35%\n{{color|#b78000|【进阶】再部署时间{{发光|#b78000|-60%|1|文本颜色=white}}；若携带者为【卡西米尔】盟约干员，开启技能后20s内，使攻击范围内敌人攻击速度-35%，移动速度-35%}}\n若该【卡西米尔】盟约干员同时装备“卡西米尔竞技旗”，该卡西米尔干员技能持续期间，攻击力+100%，且受到致命伤害时不撤退，技能结束后退场",
+   "description": "一份为卡西米尔骑士定下的戒律。\n“诚实、坚定、勇敢、不屈。”",
+   "note": "降低攻击速度和移动速度的效果为最终乘算，无视目标可选性，可对空，同名装备可叠加\n同时装备“卡西米尔竞技旗”的情况下，技能期间持有{{异常效果|不死|color=cyan}}，攻击力增益同名装备不可叠加"
+  },
+  {
+   "type": "装备",
+   "tier": "6",
+   "name": "家族徽章",
+   "price": "4",
+   "effect": "【基础】技力自然回复速度+0.2/秒；若携带者为【叙拉古】盟约干员，该干员处于隐匿状态时攻击力逐渐提升至200%，持续至隐匿结束后首次造成伤害或干员离场\n{{color|#b78000|【进阶】技力自然回复速度{{发光|#b78000|+0.35/秒|1|文本颜色=white}}；若携带者为【叙拉古】盟约干员，该干员处于隐匿状态时攻击力逐渐提升至200%，持续至隐匿结束后首次造成伤害或干员离场}}\n若该【叙拉古】盟约干员同时装备“叙拉古正装”，该叙拉古干员失去隐匿后首次造成伤害时额外造成800%攻击力的真实伤害",
+   "description": "一枚能让人成为“家族成员”的叙拉古徽章。\n“学会陪伴你的家人，真正的，家人。”",
+   "note": "“首次造成伤害”仅限普通伤害，同时装备“叙拉古正装”的情况下造成的伤害为真实附加伤害，来源为干员自身\n“攻击力逐渐提升”及后续相关效果同名装备不可叠加"
+  },
+  {
+   "type": "法术",
+   "tier": "6",
+   "name": "画卷",
+   "price": "0",
+   "effect": "拖拽至场上使用后，获得范围{{popup/range|1-1}}内的干员（包括精锐状态和装备！）",
+   "description": null,
+   "note": "选择策略<夕>时可获得\n使用后销毁，获得的装备为未装备状态"
+  },
+  {
+   "type": "法术",
+   "tier": "6",
+   "name": "教鞭",
+   "price": "0",
+   "effect": "拖拽至场上使用后，选择一项悬赏任务进行挑战",
+   "description": null,
+   "note": "选择策略<杜宾>时可获得\n使用后销毁，于3个战术特训的悬赏任务中选择一项"
+  }
+ ],
+ "jibian": [
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "法术大师A2·悬赏",
+   "effect": "为自身下场作战添加1只法术大师A2，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "元核孽生者·悬赏",
+   "effect": "为自身下场作战添加1只元核孽生者，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "山海众头目·悬赏",
+   "effect": "为自身下场作战添加1只山海众头目，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "“萨科塔之眼”·悬赏",
+   "effect": "为自身下场作战添加1只“萨科塔之眼”，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "幽灵组长·悬赏",
+   "effect": "为自身下场作战添加1只幽灵组长，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "重装防御者·悬赏",
+   "effect": "为自身下场作战添加1只重装防御者，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "重弩突袭者·悬赏",
+   "effect": "为自身下场作战添加1只重弩突袭者，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "山海众头目·多轮悬赏",
+   "effect": "之后的每场作战添加1只山海众头目，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "鸭爵·悬赏",
+   "effect": "为自身下场作战添加1只鸭爵，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "高普尼克·悬赏",
+   "effect": "为自身下场作战添加1只高普尼克，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "流泪小子·悬赏",
+   "effect": "为自身下场作战添加1只流泪小子，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "圆仔·悬赏",
+   "effect": "为自身下场作战添加1只圆仔，将其击倒者获得3资金-->"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "碎骨·悬赏",
+   "effect": "为自身下场作战添加1个碎骨，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "萨卡兹百夫长·悬赏",
+   "effect": "为自身下场作战添加1个萨卡兹百夫长，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "弑君者·悬赏",
+   "effect": "为自身下场作战添加1个弑君者，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "泥岩·悬赏",
+   "effect": "为自身下场作战添加1个泥岩，将其击倒者获得4资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "腐败骑士·悬赏",
+   "effect": "为自身下场作战添加1个腐败骑士，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "凋零骑士·悬赏",
+   "effect": "为自身下场作战添加1个凋零骑士，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "“遗弃者”·悬赏",
+   "effect": "为自身下场作战添加1个“遗弃者”，将其击倒者获得4资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "喷气人·悬赏",
+   "effect": "为自身下场作战添加1个喷气人，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "杰斯顿·威廉姆斯·悬赏",
+   "effect": "为自身下场作战添加1个杰斯顿·威廉姆斯，将其击倒者获得4资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "W·悬赏",
+   "effect": "为自身下场作战添加1个W，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "“鼠王”·悬赏",
+   "effect": "为自身下场作战添加1个“鼠王”，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "“庞贝”·悬赏",
+   "effect": "为自身下场作战添加1个“庞贝”，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "大鲍勃·悬赏",
+   "effect": "为自身下场作战添加1个大鲍勃，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "“自在”·悬赏",
+   "effect": "为自身下场作战添加1个“自在”，将其击倒者获得4资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "锏·悬赏",
+   "effect": "为自身下场作战添加1个锏，将其击倒者获得5资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "扎罗，“狼之主”·悬赏",
+   "effect": "为自身下场作战添加1个扎罗，“狼之主”，将其击倒者获得5资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "“墓碑”·悬赏",
+   "effect": "为自身下场作战添加1个“墓碑”，将其击倒者获得4资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "迷路的巨像·悬赏",
+   "effect": "为自身下场作战添加1个迷路的巨像，将其击倒者获得5资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "澪·悬赏",
+   "effect": "为自身下场作战添加1个澪，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "巨大的丑东西·悬赏",
+   "effect": "为自身下场作战添加1个巨大的丑东西，将其击倒者获得5资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "“复仇者”·悬赏",
+   "effect": "为自身下场作战添加1个“复仇者”，将其击倒者获得6资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "“邪魔的利刃”·悬赏",
+   "effect": "为自身下场作战添加1个“邪魔的利刃”，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "陷落雪祀·悬赏",
+   "effect": "为自身下场作战添加1个陷落雪祀，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "纠缠藤蔓·悬赏",
+   "effect": "为自身下场作战添加1个纠缠藤蔓，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "多轮悬赏 · 假想敌：蚀裂",
+   "effect": "后续每场作战添加1只假想敌：蚀裂（被击倒时造成持续伤害），击倒它的你或队友获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "多轮悬赏 · 假想敌：淤困",
+   "effect": "后续每场作战添加1只假想敌：淤困（可造成元素损伤），击倒它的你或队友获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "多轮悬赏 · 假想敌：骨刺",
+   "effect": "后续每场作战添加1只假想敌：骨刺（拥有隐匿），击倒它的你或队友获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "多轮悬赏 · 假想敌：黑云",
+   "effect": "后续每场作战添加1只假想敌：黑云（空中敌人），击倒它的你或队友获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "多轮悬赏 · 假想敌：再生",
+   "effect": "后续每场作战添加1只假想敌：再生（需要一定攻击次数击破），击倒它的你或队友获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "多轮悬赏 · 假想敌：镜膜",
+   "effect": "后续每场作战添加1只假想敌：镜膜（拥有折射），击倒它的你或队友获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·飞行I",
+   "effect": "为自身接下来两场作战添加1只妖怪，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·飞行I",
+   "effect": "为自身下场战斗添加1只法术大师A2，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·飞行II",
+   "effect": "为自身接下来两场作战添加1只暴鸰，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·飞行II",
+   "effect": "为自身下场战斗添加1只枯朽萃聚使徒，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·飞行II",
+   "effect": "为自身接下来两场战斗添加1只吉兆飞鳞，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·飞行III",
+   "effect": "为自身接下来两场作战添加1只法术大师A1，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·频次I",
+   "effect": null
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·频次I",
+   "effect": "为自身下场战斗添加1只沏虹，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·频次I",
+   "effect": "为自身接下来两场战斗添加1只俗心，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·频次II",
+   "effect": "为自身接下来两场作战添加1只烹泉，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·频次II",
+   "effect": "为自身下场战斗添加1只新硎，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·频次III",
+   "effect": "为自身接下来两场作战添加1只沉沙，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤I",
+   "effect": "为自身接下来两场作战添加1只底海滑动者，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤I",
+   "effect": "为自身下场战斗添加1只灼藤，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤Ⅰ",
+   "effect": "为自身下场作战添加1只心虚设计师，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤Ⅰ",
+   "effect": "为自身下场作战添加1只临时收音师，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤II",
+   "effect": "为自身接下来两场作战添加1只控潮术师，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤II",
+   "effect": "为自身下场战斗添加1只异光体孽生者，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤II",
+   "effect": "为自身接下来两场战斗添加1只无胄盟清扫小队，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤III",
+   "effect": "为自身接下来两场作战添加1只术师快艇，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤III",
+   "effect": "为自身接下来两场作战添加1只主角阵营角色，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤III",
+   "effect": "为自身接下来两场作战添加1只反派阵营角色，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤III",
+   "effect": "为自身接下来两场作战添加1只鼎沸，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·持续I",
+   "effect": "为自身接下来两场作战添加1只萨卡兹枯朽战士组长，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·持续I",
+   "effect": "为自身下场战斗添加1只假想敌：蚀裂，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·持续I",
+   "effect": "为自身接下来两场战斗添加1只萨卡兹枯朽战士，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·持续II",
+   "effect": "为自身接下来两场作战添加1只逐腐兽，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·持续II",
+   "effect": "为自身下场战斗添加1只尖端萨卡兹枯朽战车，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·持续III",
+   "effect": "为自身接下来两场作战添加1只萨卡兹枯朽战车，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·隐匿I",
+   "effect": "为自身接下来两场作战添加1只隐形弩手，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·隐匿I",
+   "effect": "为自身下场战斗添加1只重弩突袭者，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·隐匿II",
+   "effect": "为自身接下来两场作战添加1只隐形术师，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·隐匿II",
+   "effect": "为自身下场战斗添加1只家族暗影灭迹人，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·隐匿III",
+   "effect": "为自身接下来两场作战添加1只山海众头目，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·折射I",
+   "effect": "为自身接下来两场作战添加1只深池方阵战士，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·折射I",
+   "effect": "为自身接下来两场战斗添加1只深池侦察犬pro，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·折射II",
+   "effect": "为自身下场战斗添加1只深池重甲卫士队长，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·折射II",
+   "effect": "为自身接下来两场作战添加1只深池暗影术师，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·折射II",
+   "effect": "为自身下场战斗添加1只愤怒的守墓石像，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·折射III",
+   "effect": "为自身接下来两场作战添加1只深池伙友卫队，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异Ⅰ",
+   "effect": "为自身下场作战添加1只转译基底·α，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异Ⅰ",
+   "effect": "为自身接下来两场作战添加1只雪孩子，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异Ⅰ",
+   "effect": "为自身接下来两场作战添加1只新手祭司学徒，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异Ⅰ",
+   "effect": "为自身接下来两场作战添加1只冒失的小弟，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异Ⅰ",
+   "effect": "为自身接下来两场作战添加1只迷茫的修理小助手，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异Ⅰ",
+   "effect": "为自身接下来两场作战添加1只高能源石虫，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异Ⅰ",
+   "effect": "为自身接下来两场作战添加1只节日气球，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异Ⅰ",
+   "effect": "为自身接下来两场作战添加1只简饲源石虫，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异Ⅰ",
+   "effect": "为自身接下来两场作战添加1只潜伏者，将其击倒者获得1资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身下场作战添加1只拥霜羽兽，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身下场作战添加1只异质裂兽·α，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身接下来两场作战添加1只骇笑看客，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身接下来两场作战添加1只水遁忍者，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身接下来两场作战添加1只圣堂剑士，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身接下来两场作战添加1只寻仇者，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身接下来两场作战添加1只咸鳞汁推荐者，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身接下来两场作战添加1只“独轮车玩具”，将其击倒者获得2资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场作战添加1只泥岩巨像，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身两场作战添加1只“越长尘”，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场作战添加1只狂暴宿主组长，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场作战添加1只温顺的武装大驮兽，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场作战添加1只萨卡兹骸骨拷打者，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场作战添加1只高准度伦蒂尼姆城防自行炮，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场作战添加1只乌顶巨角卢鲁，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场作战添加1只伊利昂的木驮兽，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身接下来两场作战添加1只自制投石机，将其击倒者获得3资金"
+  },
+  {
+   "group": "机变阶段·敌人轮选",
+   "name": "源石虫·特训",
+   "effect": "为自身下场作战添加1只源石虫，但不获得资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "无人机护障·P·战术特训",
+   "effect": "为自身下场作战添加3只无人机护障·P，若各自行动阶段就达成完美作战，获得2资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "法术大师A2·多轮战术特训",
+   "effect": "之后的每场作战添加2只法术大师A2，若各自行动阶段就达成完美作战，获得2资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·飞行I",
+   "effect": "为自身下场战斗添加1只妖怪，若各自行动阶段就达成完美作战，获得1资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·飞行II",
+   "effect": "为自身下场战斗添加1只暴鸰，若各自行动阶段就达成完美作战，获得2资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·飞行III",
+   "effect": "为自身下场战斗添加1只帝国炮火中枢先兆者，若各自行动阶段就达成完美作战，获得3资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·频次I",
+   "effect": "为自身下场战斗添加1只磨砻，若各自行动阶段就达成完美作战，获得1资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·频次II",
+   "effect": "为自身下场战斗添加1只烹泉，若各自行动阶段就达成完美作战，获得2资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·频次III",
+   "effect": "为自身下场战斗添加1只新硎，若各自行动阶段就达成完美作战，获得3资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·损伤I",
+   "effect": "为自身下场战斗添加1只底海滑动者，若各自行动阶段就达成完美作战，获得1资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·损伤II",
+   "effect": "为自身下场战斗添加1只炽焰源石虫，若各自行动阶段就达成完美作战，获得2资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·损伤III",
+   "effect": "为自身下场战斗添加1只灼藤，若各自行动阶段就达成完美作战，获得3资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·持续I",
+   "effect": "为自身下场战斗添加1只逐腐兽，若各自行动阶段就达成完美作战，获得1资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·持续II",
+   "effect": "为自身下场战斗添加1只萨卡兹枯朽战士组长，若各自行动阶段就达成完美作战，获得2资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·持续III",
+   "effect": "为自身下场战斗添加1只尖端萨卡兹枯朽战车，若各自行动阶段就达成完美作战，获得3资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·隐匿I",
+   "effect": "为自身下场战斗添加1只隐形弩手，若各自行动阶段就达成完美作战，获得1资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·隐匿II",
+   "effect": "为自身下场战斗添加1只节日爵士乐手，若各自行动阶段就达成完美作战，获得2资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·隐匿III",
+   "effect": "为自身下场战斗添加1只家族灭迹人，若各自行动阶段就达成完美作战，获得3资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·折射I",
+   "effect": "为自身下场战斗添加1只深池方阵战士，若各自行动阶段就达成完美作战，获得1资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·折射II",
+   "effect": "为自身下场战斗添加1只深池暗影术师队长，若各自行动阶段就达成完美作战，获得2资金"
+  },
+  {
+   "group": "※以下悬赏任务仅由法术教鞭生成",
+   "name": "战术特训·折射III",
+   "effect": "为自身下场战斗添加1只深池伙友卫队精英，若各自行动阶段就达成完美作战，获得3资金"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "斯卡蒂的盟誓",
+   "effect": "你的阿戈尔、突袭和坚守盟约层数+8，若存在其他队友则他们也获得"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "诗怀雅的盟誓",
+   "effect": "你的炎和投资人盟约层数+10，若存在其他队友则他们也获得"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "风笛的盟誓",
+   "effect": "你的维多利亚、远见和不屈盟约层数+8，若存在其他队友则他们也获得"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "银灰的盟誓",
+   "effect": "你的谢拉格、投资人、迅捷盟约层数+8，若存在其他队友则他们也获得"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "莫斯提马的盟誓",
+   "effect": "你的拉特兰、奥术盟约层数+10，若存在其他队友则他们也获得"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "缇缇的盟誓",
+   "effect": "你的萨尔贡、精准盟约层数+10，若存在其他队友则他们也获得"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "玛恩纳的盟誓",
+   "effect": "你的卡西米尔盟约层数+12，若存在其他队友则他们也获得"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "德克萨斯的盟誓",
+   "effect": "你的叙拉古、突袭盟约层数+10，若存在其他队友则他们也获得"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "补给",
+   "effect": "你接下来的2次刷新变为免费（可叠加），若存在其他队友则他们也获得"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "自愈",
+   "effect": "你获得：我方单位每次受到伤害时回复50点生命值；若存在其他队友则他们也获得此效果"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "火力",
+   "effect": "你获得：休整期结束时若手牌区至少有3个单位，我方所有干员无视敌人20法术抗性；若存在其他队友则他们也获得此效果"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "征召",
+   "effect": "你获得：开始作战时若场上至少有一行存在3名干员，所有干员的再部署时间-50%；若存在其他队友则他们也获得此效果"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "无瑕",
+   "effect": "你获得：干员在生命值为满时，攻击力、防御力+30%；若存在其他队友则他们也获得此效果"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "锐利",
+   "effect": "你获得：休整期结束时若手牌区为空，我方所有干员无视敌人30%的防御力；若存在其他队友则他们也获得此效果"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "列装",
+   "effect": "你获得2件随机1阶装备，若存在其他队友则他们也获得"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "财富",
+   "effect": "你获得1资金，若存在其他队友则他们也获得"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "排斥：乏力",
+   "effect": "全部敌人获得减益效果：攻击力-5%"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "排斥：脆弱",
+   "effect": "全部敌人获得减益效果：防御力-100"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "排斥：致幻",
+   "effect": "全部敌人获得减益效果：法术抗性-3"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "责罚：乏力",
+   "effect": "精英敌人获得减益效果：攻击力-6%"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "责罚：脆弱",
+   "effect": "精英敌人获得减益效果：防御力-150"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "责罚：致幻",
+   "effect": "精英敌人获得减益效果：法术抗性-5"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "裁决：乏力",
+   "effect": "领袖敌人获得减益效果：攻击力-7%"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "裁决：脆弱",
+   "effect": "领袖敌人获得减益效果：防御力-200"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "裁决：致幻",
+   "effect": "领袖敌人获得减益效果：法术抗性-7"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "整备",
+   "effect": "你接下来购买的1件装备变为进阶品质\n※无视部分装备的不可进阶限制"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "升华",
+   "effect": "你接下来购买的1名干员变为精锐状态"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "炎盟约驰援",
+   "effect": "你获得1名炎盟约的随机干员棋子"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "谢拉格驰援",
+   "effect": "你获得1名谢拉格盟约的随机干员棋子"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "萨尔贡驰援",
+   "effect": "你获得1名萨尔贡盟约的随机干员棋子"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "叙拉古驰援",
+   "effect": "你获得1名叙拉古盟约的随机干员棋子"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "卡西米尔驰援",
+   "effect": "你获得1名卡西米尔盟约的随机干员棋子"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "拉特兰驰援",
+   "effect": "你获得1名拉特兰盟约的随机干员棋子"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "维多利亚驰援",
+   "effect": "你获得1名维多利亚盟约的随机干员棋子"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "阿戈尔驰援",
+   "effect": "你获得1名阿戈尔盟约的随机干员棋子"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "colspan=2 style=\"padding:0\" |",
+   "effect": "模拟战场演变·模式一"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "移除场地上全部阻隔工事",
+   "effect": "模拟战场演变·模式二"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "场地上全部阻隔工事变为射击台",
+   "effect": "模拟战场演变·模式三"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "移除场地上全部阻隔工事",
+   "effect": "模拟战场演变·模式四"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "移除场地左侧的阻隔工事",
+   "effect": "模拟战场演变·模式五"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "场地右侧的射击台变为可以部署高台干员和地面干员的地面",
+   "effect": "模拟战场演变·模式六"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "移除场地上全部阻隔工事",
+   "effect": "模拟战场演变·模式八"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "场地中的沙尘暴停止",
+   "effect": "模拟战场演变·模式九"
+  },
+  {
+   "group": "机变阶段·联合增益/减益",
+   "name": "场上的树丛全部消失",
+   "effect": "colspan=2 | ※战场演变效果对所有玩家生效"
+  }
+ ]
+}

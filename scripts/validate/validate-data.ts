@@ -1,0 +1,153 @@
+/**
+ * npm run validate:data
+ * Validates every season in data/index.json plus curated research files, writes
+ * reports/validation/report.md + report.json, exits 1 on any error.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { z } from 'zod';
+import { Bond, Operator, Strategy, Equipment, GameEvent, Mode, Season, SourceEntry } from '../../src/lib/schema';
+
+const ROOT = process.cwd();
+const DATA = path.join(ROOT, 'data');
+const STALE_DAYS = 45;
+const today = new Date(process.env.VALIDATE_TODAY ?? new Date().toISOString().slice(0, 10));
+
+type Level = 'error' | 'warn' | 'info';
+interface Finding { level: Level; season: string; check: string; id?: string; message: string }
+const findings: Finding[] = [];
+const add = (level: Level, season: string, check: string, message: string, id?: string) => findings.push({ level, season, check, message, id });
+
+const read = (...p: string[]) => JSON.parse(fs.readFileSync(path.join(DATA, ...p), 'utf8'));
+const index = read('index.json') as { current: string; seasons: { id: string }[] };
+const sources = z.array(SourceEntry).parse(read('sources.json'));
+const sourceIds = new Set(sources.map((s) => s.id));
+// curated extra sources (data/curated/<season>/sources-extra.json) extend the registry
+for (const s of fs.existsSync(path.join(DATA, 'curated')) ? fs.readdirSync(path.join(DATA, 'curated')) : []) {
+  const p = path.join(DATA, 'curated', s, 'sources-extra.json');
+  if (fs.existsSync(p)) {
+    const r = z.array(SourceEntry).safeParse(JSON.parse(fs.readFileSync(p, 'utf8')));
+    if (r.success) r.data.forEach((x) => sourceIds.add(x.id));
+    else findings.push({ level: 'error', season: s, check: 'schema', message: 'sources-extra.json: ' + r.error.issues[0]?.message });
+  }
+}
+const ID_RX = /^(bond|op|strat|equip|mode|event)\.[A-Za-z0-9_#.-]+$/;
+
+function schemaCheck<T>(season: string, label: string, schema: z.ZodType<T>, rows: unknown[]): T[] {
+  const ok: T[] = [];
+  rows.forEach((row, i) => {
+    const r = schema.safeParse(row);
+    if (r.success) ok.push(r.data);
+    else add('error', season, 'schema', `${label}[${i}] (${(row as { id?: string }).id ?? '?'}): ${r.error.issues.slice(0, 3).map((x) => x.path.join('.') + ' ' + x.message).join('; ')}`, (row as { id?: string }).id);
+  });
+  return ok;
+}
+
+function walkIds(v: unknown, out: Set<string>) {
+  if (typeof v === 'string') { if (ID_RX.test(v)) out.add(v); return; }
+  if (Array.isArray(v)) { v.forEach((x) => walkIds(x, out)); return; }
+  if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (k !== 'raw' && k !== 'text') walkIds(x, out); }
+}
+
+const summary: Record<string, Record<string, number>> = {};
+
+for (const { id: sid } of index.seasons) {
+  const dir = path.join(DATA, 'seasons', sid);
+  if (!fs.existsSync(dir)) { add('error', sid, 'season-dir', 'season directory missing'); continue; }
+  const season = Season.safeParse(read('seasons', sid, 'season.json'));
+  if (!season.success) add('error', sid, 'schema', 'season.json: ' + season.error.issues[0]?.message);
+  const bonds = schemaCheck(sid, 'bonds', Bond, read('seasons', sid, 'bonds.json'));
+  const ops = schemaCheck(sid, 'operators', Operator, read('seasons', sid, 'operators.json'));
+  const strats = schemaCheck(sid, 'strategies', Strategy, read('seasons', sid, 'strategies.json'));
+  const equips = schemaCheck(sid, 'equipment', Equipment, read('seasons', sid, 'equipment.json'));
+  const events = schemaCheck(sid, 'events', GameEvent, read('seasons', sid, 'events.json').events);
+  const modes = schemaCheck(sid, 'modes', Mode, read('seasons', sid, 'modes.json'));
+  const all = [...bonds, ...ops, ...strats, ...equips, ...events] as { id: string; seasonId: string; name: string; sources: { sourceId: string }[]; verifiedAt: string; confidence: string; crossVerified: boolean }[];
+  summary[sid] = { bonds: bonds.length, operators: ops.length, strategies: strats.length, equipment: equips.length, events: events.length, modes: modes.length };
+
+  // duplicate ids
+  const seen = new Map<string, number>();
+  for (const e of [...all, ...modes] as { id: string }[]) seen.set(e.id, (seen.get(e.id) ?? 0) + 1);
+  for (const [k, n] of seen) if (n > 1) add('error', sid, 'duplicate-id', `id appears ${n} times`, k);
+  const ids = new Set(seen.keys());
+
+  for (const e of all) {
+    if (!e.name?.trim()) add('error', sid, 'missing-name', 'empty name', e.id);
+    if (e.seasonId !== sid) add('error', sid, 'season-mismatch', `seasonId=${e.seasonId}`, e.id);
+    if (!e.sources?.length) add('error', sid, 'missing-source', 'no sources', e.id);
+    for (const s of e.sources ?? []) if (!sourceIds.has(s.sourceId)) add('error', sid, 'unknown-source', `source ${s.sourceId} not in data/sources.json`, e.id);
+    const age = (today.getTime() - new Date(e.verifiedAt).getTime()) / 86400000;
+    if (age > STALE_DAYS) add('warn', sid, 'stale', `verifiedAt ${e.verifiedAt} older than ${STALE_DAYS} days`, e.id);
+    if (e.confidence === 'D') add('warn', sid, 'grade-d', 'D-grade entity in database (must not feed recommendations)', e.id);
+    if (!e.crossVerified) add(sid === index.current ? 'warn' : 'info', sid, 'not-cross-verified', 'single-source entity', e.id);
+  }
+  // effects
+  for (const b of bonds) {
+    if (!b.effect.text && !b.effect.textGame) add('error', sid, 'missing-effect', 'bond has no effect text', b.id);
+    if (b.effect.formulaCheck && b.effect.formulaCheck.matched < b.effect.formulaCheck.formulas) add('error', sid, 'formula-mismatch', `PRTS formula numbers vs blackboard: ${b.effect.formulaCheck.matched}/${b.effect.formulaCheck.formulas}`, b.id);
+    if (!b.memberIds.length && b.activation.condition !== 'BOARD_ALL_CHESS') add('warn', sid, 'empty-bond', 'bond has no members', b.id);
+  }
+  for (const o of ops) {
+    if (!o.trait.base) add('error', sid, 'missing-effect', 'operator has no trait text', o.id);
+    if (['持续叠加', '单次叠加'].includes(o.trait.type ?? '') && !o.trait.components.base.some((c) => /layers|stack|grant_trait|bond_enhance/.test(c.kind)))
+      add('warn', sid, 'trait-unparsed', 'stacking trait without parsed stacking component', o.id);
+    if (!o.gameSkill.base?.name) add('warn', sid, 'missing-skill', 'original game skill not resolved', o.id);
+  }
+  for (const s of strats) if (!s.effect) add('error', sid, 'missing-effect', 'strategy has no effect', s.id);
+  for (const e of equips) if (!e.effect.base) add('error', sid, 'missing-effect', 'equipment has no effect', e.id);
+
+  // referential integrity (bonds<->ops both directions)
+  const bondIds = new Set(bonds.map((b) => b.id));
+  for (const o of ops) for (const b of o.bondIds) {
+    if (!bondIds.has(b)) add('error', sid, 'dangling-bond', `operator references missing bond ${b}`, o.id);
+    else if (!bonds.find((x) => x.id === b)!.memberIds.includes(o.id) && !o.isSpecial) add('error', sid, 'asymmetric-membership', `not listed as member of ${b}`, o.id);
+  }
+  for (const b of bonds) for (const m of b.memberIds) {
+    const o = ops.find((x) => x.id === m);
+    if (!o) add('error', sid, 'dangling-operator', `member ${m} missing`, b.id);
+    else if (!o.bondIds.includes(b.id)) add('error', sid, 'asymmetric-membership', `member ${m} does not list bond`, b.id);
+  }
+  const allRefs = new Set<string>();
+  walkIds([...bonds, ...ops, ...strats, ...equips, ...events, ...modes].map((e) => ({ ...e, id: undefined })), allRefs);
+  for (const ref of allRefs) if (!ids.has(ref)) add('error', sid, 'dangling-ref', `reference to missing entity ${ref}`);
+
+  // equipment names quoted in trait text that are not in the shop equipment table
+  const eqNames = new Set(equips.map((e) => e.name));
+  for (const o of ops) for (const t of [o.trait.base, o.trait.elite]) for (const m of (t ?? '').matchAll(/“([^”]+)”/g))
+    if (!eqNames.has(m[1]) && !m[1].startsWith('<') && !/时$|类$/.test(m[1])) add('info', sid, 'unlisted-item', `trait mentions item “${m[1]}” not in shop equipment table (generated-only item)`, o.id);
+
+  // curated research files
+  const cdir = path.join(DATA, 'curated', sid);
+  if (fs.existsSync(cdir)) for (const f of fs.readdirSync(cdir).filter((x) => x.endsWith('.json') && x !== 'sources-extra.json')) {
+    const refs = new Set<string>();
+    const body = JSON.parse(fs.readFileSync(path.join(cdir, f), 'utf8'));
+    walkIds(body, refs);
+    for (const ref of refs) if (!ids.has(ref)) add('error', sid, 'curated-dangling-ref', `${f}: reference to missing entity ${ref}`);
+    const items: { confidence?: string; sources?: unknown[]; id?: string }[] = Array.isArray(body) ? body : body.items ?? [];
+    for (const it of items) {
+      for (const s of (it.sources ?? []) as { sourceId?: string }[]) if (s.sourceId && !sourceIds.has(s.sourceId)) add('error', sid, 'curated-unknown-source', `${f}: source ${s.sourceId} not registered`, it.id);
+      if (!it.confidence) add('error', sid, 'curated-no-confidence', `${f}: item without confidence`, it.id);
+      if (!it.sources || !(it.sources as unknown[]).length) add('error', sid, 'curated-no-source', `${f}: item without sources`, it.id);
+    }
+  }
+}
+
+const count = (l: Level) => findings.filter((f) => f.level === l).length;
+const outDir = path.join(ROOT, 'reports', 'validation');
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify({ generatedAt: new Date().toISOString(), summary, counts: { error: count('error'), warn: count('warn'), info: count('info') }, findings }, null, 1));
+const byCheck = new Map<string, Finding[]>();
+for (const f of findings) { const k = `${f.level} · ${f.season} · ${f.check}`; byCheck.set(k, [...(byCheck.get(k) ?? []), f]); }
+let md = `# 数据质量检查报告\n\n生成时间：${new Date().toISOString()}\n\n| 赛季 | 盟约 | 干员 | 策略 | 装备 | 机变 | 模式 |\n|---|---|---|---|---|---|---|\n`;
+for (const [s, c] of Object.entries(summary)) md += `| ${s} | ${c.bonds} | ${c.operators} | ${c.strategies} | ${c.equipment} | ${c.events} | ${c.modes} |\n`;
+md += `\n**错误 ${count('error')} · 警告 ${count('warn')} · 提示 ${count('info')}**\n\n`;
+for (const [k, fs_] of byCheck) {
+  md += `## ${k}（${fs_.length}）\n\n`;
+  for (const f of fs_.slice(0, 40)) md += `- ${f.id ? '\`' + f.id + '\` ' : ''}${f.message}\n`;
+  if (fs_.length > 40) md += `- …另有 ${fs_.length - 40} 条，见 report.json\n`;
+  md += '\n';
+}
+fs.writeFileSync(path.join(outDir, 'report.md'), md);
+console.log(`validate:data — errors ${count('error')}, warnings ${count('warn')}, info ${count('info')} → reports/validation/report.md`);
+for (const [k, fs_] of byCheck) if (!k.startsWith('info')) console.log(`  ${k}: ${fs_.length}`);
+process.exit(count('error') > 0 ? 1 : 0);

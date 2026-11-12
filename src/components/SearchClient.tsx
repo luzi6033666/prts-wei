@@ -1,0 +1,113 @@
+'use client';
+import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
+import { DOC_TYPE_LABEL, DOC_TYPE_ORDER, runSearch, type SearchDoc, type DocType } from '@/lib/search';
+
+export interface TagInfo { tag: string; desc: string }
+
+const EXAMPLES = ['叠层', '层数', '法术伤害', '资金', '技力', '冻结'];
+
+function Highlight({ text, q }: { text: string; q: string }) {
+  const terms = q.trim().split(/\s+/).filter(Boolean);
+  if (!terms.length) return <>{text}</>;
+  const lower = text.toLowerCase();
+  let idx = -1, len = 0;
+  for (const t of terms) { const i = lower.indexOf(t.toLowerCase()); if (i >= 0 && (idx < 0 || i < idx)) { idx = i; len = t.length; } }
+  if (idx < 0) return <>{text.length > 90 ? text.slice(0, 90) + '…' : text}</>;
+  const start = Math.max(0, idx - 30);
+  return <>{start > 0 ? '…' : ''}{text.slice(start, idx)}<mark className="bg-accent/25 text-ink">{text.slice(idx, idx + len)}</mark>{text.slice(idx + len, idx + len + 60)}{idx + len + 60 < text.length ? '…' : ''}</>;
+}
+
+export default function SearchClient({ seasons, current, tags }: { seasons: { id: string; name: string; isCurrent: boolean }[]; current: string; tags: TagInfo[] }) {
+  const [season, setSeason] = useState(current);
+  const [docs, setDocs] = useState<SearchDoc[] | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [q, setQ] = useState('');
+  const [sel, setSel] = useState<string[]>([]);
+  const [type, setType] = useState<DocType | ''>('');
+
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const qq = p.get('q'); if (qq) setQ(qq);
+    const tg = p.get('tag'); if (tg) setSel(tg.split(',').filter((t) => tags.some((x) => x.tag === t)));
+    const s = p.get('season'); if (s && seasons.some((x) => x.id === s)) setSeason(s);
+  }, [seasons, tags]);
+
+  useEffect(() => {
+    let alive = true;
+    setDocs(null); setErr(null);
+    fetch('/search-index/' + season + '.json')
+      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json() as Promise<SearchDoc[]>; })
+      .then((d) => { if (alive) setDocs(d); })
+      .catch((e: unknown) => { if (alive) setErr(String(e)); });
+    return () => { alive = false; };
+  }, [season]);
+
+  const hits = useMemo(() => (docs ? runSearch(docs, q, sel) : []), [docs, q, sel]);
+  const grouped = useMemo(() => {
+    const m = new Map<DocType, typeof hits>();
+    for (const h of hits) { if (type && h.doc.t !== type) continue; m.set(h.doc.t, [...(m.get(h.doc.t) ?? []), h]); }
+    return DOC_TYPE_ORDER.filter((t) => m.has(t)).map((t) => [t, m.get(t) ?? []] as const);
+  }, [hits, type]);
+  const counts = useMemo(() => { const c: Partial<Record<DocType, number>> = {}; for (const h of hits) c[h.doc.t] = (c[h.doc.t] ?? 0) + 1; return c; }, [hits]);
+  const toggle = (t: string) => setSel((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]));
+  const active = q.trim() || sel.length;
+
+  return (
+    <div>
+      <div className="flex flex-col gap-3 border border-line bg-panel p-3">
+        <div className="flex flex-col gap-2 md:flex-row md:items-center">
+          <input autoFocus type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="输入名称、效果或机制关键词（空格分隔多个词）" className="w-full flex-1 border border-line2 bg-bg px-3 py-2 text-base outline-none placeholder:text-dim focus:border-accent" />
+          <select value={season} onChange={(e) => setSeason(e.target.value)} className="border border-line2 bg-bg px-2 py-2 text-sm outline-none focus:border-accent">
+            {seasons.map((s) => <option key={s.id} value={s.id}>{s.name}{s.isCurrent ? '（当前）' : '（历史）'}</option>)}
+          </select>
+        </div>
+        <div className="flex flex-wrap items-center gap-1">
+          <span className="mr-1 text-[11px] text-muted">机制标签</span>
+          {tags.map((t) => (
+            <button key={t.tag} type="button" title={t.desc} onClick={() => toggle(t.tag)} className={'border px-2 py-0.5 text-xs ' + (sel.includes(t.tag) ? 'border-accent bg-accent/10 text-accent' : 'border-line2 text-muted hover:text-ink')}>{t.tag}</button>
+          ))}
+          {sel.length > 0 && <button type="button" onClick={() => setSel([])} className="ml-2 text-[11px] text-warn">清除标签</button>}
+        </div>
+        <div className="flex flex-wrap items-center gap-1">
+          <span className="mr-1 text-[11px] text-muted">类型</span>
+          <button type="button" onClick={() => setType('')} className={'border px-2 py-0.5 text-xs ' + (!type ? 'border-accent text-accent' : 'border-line2 text-muted')}>全部 {hits.length}</button>
+          {DOC_TYPE_ORDER.map((t) => <button key={t} type="button" onClick={() => setType(t)} className={'border px-2 py-0.5 text-xs ' + (type === t ? 'border-accent text-accent' : 'border-line2 text-muted')}>{DOC_TYPE_LABEL[t]} {counts[t] ?? 0}</button>)}
+        </div>
+      </div>
+
+      <div className="mt-4">
+        {err && <p className="text-sm text-warn">索引加载失败：{err}</p>}
+        {!docs && !err && <p className="text-sm text-muted">正在加载索引…</p>}
+        {docs && !active && (
+          <div className="text-sm text-muted">
+            已载入 <span className="num text-ink">{docs.length}</span> 条记录。试试：
+            {EXAMPLES.map((e) => <button key={e} type="button" onClick={() => setQ(e)} className="ml-2 border border-line2 px-2 text-xs hover:border-accent hover:text-accent">{e}</button>)}
+            <p className="mt-2 text-xs text-dim">排序：名称命中 &gt; 标签命中 &gt; 效果文本命中。机制标签对干员按特质解析组件打标，对盟约/策略/装备/机变按效果文本规则打标（规则见标签悬停说明）。</p>
+          </div>
+        )}
+        {docs && active && !hits.length && <p className="text-sm text-muted">没有匹配结果。</p>}
+        {grouped.map(([t, list]) => (
+          <section key={t} className="mb-6">
+            <h2 className="mb-2 border-b border-line pb-1 text-sm font-semibold">{DOC_TYPE_LABEL[t]} <span className="num text-xs text-muted">{list.length}</span></h2>
+            <ul className="divide-y divide-line border border-line bg-panel">
+              {list.slice(0, 200).map((h) => (
+                <li key={h.doc.id}>
+                  <Link href={h.doc.h} className="block px-3 py-2 hover:bg-accent/5">
+                    <div className="flex flex-wrap items-baseline gap-2">
+                      <span className="font-medium text-ink">{h.doc.n}</span>
+                      <span className="text-[11px] text-muted">{h.doc.s}</span>
+                      {h.doc.g.map((g) => <span key={g} className={'border px-1 text-[10px] ' + (sel.includes(g) ? 'border-accent text-accent' : 'border-line2 text-dim')}>{g}</span>)}
+                    </div>
+                    {h.doc.x && <div className="mt-0.5 text-xs text-muted"><Highlight text={h.doc.x.replace(/\n/g, ' ')} q={q} /></div>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {list.length > 200 && <p className="mt-1 text-[11px] text-dim">仅显示前 200 条</p>}
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}

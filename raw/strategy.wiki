@@ -1,0 +1,32 @@
+<includeonly>{| class="wikitable" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:8em;"|[[文件:{{{icon|卫戍协议{{{season|：盟约}}} 策略发起人 {{{发起人|}}}.png}}}|60px|link=]]<br>{{color|white|{{{发起人override|{{{发起人|}}}}}}}}
+|style="background:#115959;width:7em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''{{{血量|???}}}'''</span><hr>{{{效果|？？？}}}<br>{{mdi|lock-open-variant}} ''{{#if:{{{解锁条件|}}}|{{{解锁条件|}}}|初始解锁}}''{{#if:{{{备注|}}}|<hr>{{{备注|}}}}}
+|-
+|style="background:#000;"|'''{{{策略|}}}'''
+|}</includeonly><noinclude>
+策略发起人头像文件名：卫戍协议<season> 策略发起人 <发起人名字>.png
+<pre>
+{{:卫戍协议/策略
+|season=<填入当期卫戍协议名称，与文件名保持一致，默认值为“：盟约”>
+|发起人=<填入图标名>
+|icon=<填入完整文件名，文件名不与前述文件名一致时使用>
+|发起人override=<图标与发起人名字不一样时填写>
+|策略=<策略名>
+|血量=<初始生命值>
+|效果=<策略效果，默认值为初始解锁>
+|解锁条件=<策略解锁条件>
+|备注=
+}}
+</pre>
+{{:卫戍协议/策略
+|发起人=阿米娅
+|发起人override=阿米娅·魔王兔
+|策略=不应存在之人
+|血量=114514
+|效果=每回合自动部署昔日道标至所有可部署地块，敌人碰到{{color|cyan|昔日道标}}后释放其中的拆解机
+|解锁条件=在萨卡兹肉鸽N18中完成245连打10次，且在不容拒绝中不损失生命值
+|备注=※据野史记载，阿米娅变成魔王兔的那天，魂灵熔炉上方生成了3级异界风暴
+}}
+</noinclude>

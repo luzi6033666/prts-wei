@@ -1,0 +1,1482 @@
+[
+ {
+  "id": "bond.egirShip",
+  "seasonId": "alliance-2",
+  "name": "阿戈尔",
+  "kind": "core",
+  "iconId": "icon_egirShip",
+  "powerIds": [
+   "egir",
+   "abyssal"
+  ],
+  "activation": {
+   "count": 3,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "【阿戈尔】干员生命值+(35+1×层数)%\n战斗开始时【阿戈尔】干员依次吞噬身前一格干员{{修正|以及被自身吞噬的【阿戈尔】干员身前一格干员|原因=7|group=阿戈尔|bc=#41CF88}}造成5000点{{修正|物理流失|原文=物理伤害|原因=6|group=阿戈尔|bc=#41CF88}}并获得其基础攻击力和阻挡数，并叠加等于被吞噬者等阶的盟约层数（【阿戈尔】之间优先更靠左和靠上的干员发起吞噬）\n<在场5名不同【阿戈尔】干员>前3名【阿戈尔】干员首次被击倒时立刻复活<hr>※从最先部署（更靠左和靠上的）的【阿戈尔】干员开始，其对其“身前一格干员”与“有自身标记的【阿戈尔】干员的身前一格干员”付与自身标记（不会向“自身”/“自身已付与过标记的单位”/“已将标记付与自身的单位”付与自身标记）；该付与来源获得所有标记单位的基础攻击力（最终加算）和阻挡数。所有【阿戈尔】干员完成标记后，每个标记令目标受到一次5000点物理流失的【吞噬】效果；每个被【吞噬】的目标仅1次叠加等同于自身等阶的【阿戈尔】盟约层数（下回合刷新次数）\n※标记按付与顺序触发【吞噬】效果，目标首次被击倒后解除自身被付与但还未触发的【吞噬】效果\n※【吞噬】的物理流失来源为被付与目标自身；单位被【吞噬】击杀时，击杀来源始终为对应标记的付与来源\n※“复活”的实现方式为：受益者因移动之外的原因退场时下次部署的再部署时间和费用归零",
+   "textGame": "【阿戈尔】干员生命值提升（受层数影响）\n战斗开始时，【阿戈尔】干员会吞噬身前一格干员对其造成5000点物理伤害并获得其基础攻击力和阻挡数，使【阿戈尔】叠加等于被吞噬者等阶的盟约层数（【阿戈尔】之间优先更靠左和靠上的干员发起吞噬）\n<在场5名不同【阿戈尔】干员>前3名【阿戈尔】干员首次被击倒时立刻复活",
+   "effectId": "bondeffect_egir",
+   "params": [],
+   "blackboard": {
+    "key": "act1autochess_bond_eff_egir",
+    "base_max_hp": 0.35,
+    "max_hp_per_stack": 0.01,
+    "bond_type": "bond_by_id",
+    "bond_id": "egirShip",
+    "bond_add_type": "by_charlevel",
+    "damage_value": 5000.0,
+    "power_bond_char_cnt": 5.0,
+    "max_free_respawn_cnt": 3.0
+   },
+   "milestones": [
+    {
+     "type": "people",
+     "value": 5,
+     "label": "在场5名不同【阿戈尔】干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1012_skadi2",
+   "op.char_1023_ghost2",
+   "op.char_143_ghost",
+   "op.char_263_skadi",
+   "op.char_4079_haini",
+   "op.char_4137_udflow",
+   "op.char_4145_ulpia",
+   "op.char_437_mizuki",
+   "op.char_474_glady"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.egirShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.kazimierzShip",
+  "seasonId": "alliance-2",
+  "name": "卡西米尔",
+  "kind": "core",
+  "iconId": "icon_kazimierzShip",
+  "powerIds": [
+   "kazimierz",
+   "pinus"
+  ],
+  "activation": {
+   "count": 3,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "每次有干员部署时【卡西米尔】干员攻击力+20%（至多+(50+1×层数)%）\n<在场6名不同【卡西米尔】干员>【卡西米尔】干员阻挡敌人时每2秒对周围（半径0.8）敌人造成120%攻击力真实伤害和0.1秒晕眩，未阻挡敌人时{{修正|每次造成伤害附带|原文=攻击附带|原因=6|group=卡西米尔|bc=#41CF88}}30%攻击力的真实伤害<hr>※阻挡敌人时造成来源为干员自身的真实普通伤害，未阻挡敌人时造成无来源真实附加伤害（仅在造成普通伤害时附带此真实伤害）",
+   "textGame": "每次有干员部署时，【卡西米尔】干员攻击力+20%持续至战斗结束（上限受层数影响）\n<在场6名不同【卡西米尔】干员>【卡西米尔】干员阻挡敌人时每2秒对周围敌人造成120%攻击力真实伤害和0.1秒晕眩，未阻挡敌人时攻击附带30%攻击力的真实伤害",
+   "effectId": "bondeffect_kazimierz",
+   "params": [],
+   "blackboard": {
+    "key": "act2autochess_bond_eff_kazimierz",
+    "atk_when_born": 0.2,
+    "base_max_atk_when_born": 0.5,
+    "max_atk_when_born_per_stack": 0.01,
+    "damage_interval": 2.0,
+    "damage_atk_scale": 1.2,
+    "stun": 0.1,
+    "range_radius": 0.8,
+    "power_bond_char_cnt": 6.0,
+    "pure_atk_scale": 0.3
+   },
+   "milestones": [
+    {
+     "type": "people",
+     "value": 6,
+     "label": "在场6名不同【卡西米尔】干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1014_nearl2",
+   "op.char_126_shotst",
+   "op.char_237_gravel",
+   "op.char_4064_mlynar",
+   "op.char_4116_blkkgt",
+   "op.char_420_flamtl",
+   "op.char_423_blemsh",
+   "op.char_430_fartth",
+   "op.char_431_ashlok",
+   "op.char_496_wildmn"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.kazimierzShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.kjeragShip",
+  "seasonId": "alliance-2",
+  "name": "谢拉格",
+  "kind": "core",
+  "iconId": "icon_kjeragShip",
+  "powerIds": [
+   "kjerag",
+   "karlan"
+  ],
+  "activation": {
+   "count": 3,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "【谢拉格】干员伤害提升至125%，对寒冷和冻结敌人额外提升至(135+1×层数)%\n<在场6名不同【谢拉格】干员>战场上每25秒吹过一阵寒风使敌人寒冷(20+0.1×层数)秒",
+   "textGame": "【谢拉格】干员造成的伤害提升，对寒冷、冻结敌人获得额外提升（受层数影响）\n<在场6名不同【谢拉格】干员>战场上每25秒过一阵寒风使场上的敌人寒冷一定时间（受层数影响）",
+   "effectId": "bondeffect_kjerag",
+   "params": [],
+   "blackboard": {
+    "key": "act1autochess_bond_eff_kjerag",
+    "base_damage_scale": 1.25,
+    "base_ex_damage_scale": 1.35,
+    "ex_damage_scale_per_stack": 0.01,
+    "power_bond_char_cnt": 6.0,
+    "bond_eff_kjerag[storm].interval": 25.0,
+    "bond_eff_kjerag[storm].base_time": 20.0,
+    "bond_eff_kjerag[storm].time_per_stack": 0.1
+   },
+   "milestones": [
+    {
+     "type": "people",
+     "value": 6,
+     "label": "在场6名不同【谢拉格】干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1045_svash2",
+   "op.char_1046_sbell2",
+   "op.char_172_svrash",
+   "op.char_173_slchan",
+   "op.char_174_slbell",
+   "op.char_199_yak",
+   "op.char_206_gnosis",
+   "op.char_4013_kjera",
+   "op.char_4114_harold",
+   "op.char_4116_blkkgt",
+   "op.char_4211_snhunt"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.kjeragShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.lateranoShip",
+  "seasonId": "alliance-2",
+  "name": "拉特兰",
+  "kind": "core",
+  "iconId": "icon_lateranoShip",
+  "powerIds": [
+   "laterano"
+  ],
+  "activation": {
+   "count": 3,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "【拉特兰】干员开启技能时获得的弹药量+(5+1.5×层数)%（会取整）\n<在场6名不同【拉特兰】干员>任意【拉特兰】干员每消耗1发弹药，全体【拉特兰】干员攻击力+4%，至多+200%",
+   "textGame": "【拉特兰】干员开启技能获得的弹药量提升（受层数影响）\n<在场6名不同【拉特兰】干员>【拉特兰】干员每消耗1发弹药，所有【拉特兰】干员攻击力提升（有上限）",
+   "effectId": "bondeffect_laterano",
+   "params": [],
+   "blackboard": {
+    "key": "act1autochess_bond_eff_laterano",
+    "base_ammo_percent": 0.05,
+    "ammo_percent_per_stack": 0.015,
+    "power_bond_char_cnt": 6.0,
+    "atk_per_consume": 0.04,
+    "max_atk_for_consume": 2.0
+   },
+   "milestones": [
+    {
+     "type": "people",
+     "value": 6,
+     "label": "在场6名不同【拉特兰】干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1032_excu2",
+   "op.char_103_angel",
+   "op.char_1041_angel2",
+   "op.char_213_mostma",
+   "op.char_245_cello",
+   "op.char_279_excu",
+   "op.char_332_archet",
+   "op.char_4036_forcer",
+   "op.char_4193_lemuen",
+   "op.char_4194_rmixer",
+   "op.char_498_inside"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.lateranoShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.sargonShip",
+  "seasonId": "alliance-2",
+  "name": "萨尔贡",
+  "kind": "core",
+  "iconId": "icon_sargonShip",
+  "powerIds": [
+   "sargon"
+  ],
+  "activation": {
+   "count": 3,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "【萨尔贡】干员开启技能时，所有【萨尔贡】干员攻击速度+12（至多+300），持续(5+0.22×层数)秒（每层持续时间独立计算）\n<在场6名不同【萨尔贡】干员>开启技能还会使所有【萨尔贡】干员攻击力+12%（至多+300%）\n选择策略【娜仁图亚】时，<在场6名不同【萨尔贡】干员>的效果会有所改变<hr>※关卡内盟约详情界面中显示的持续时间为实际持续时间的两倍，为显示错误，本表格以实际持续时间为准",
+   "textGame": "【萨尔贡】干员开启技能时，所有【萨尔贡】干员攻击速度提升（有上限），持续一定时间（受层数影响，每层持续时间独立计算）\n<在场6名不同【萨尔贡】干员>开启技能还会为所有【萨尔贡】干员提供等持续时间的攻击力（有上限）\n选择策略【娜仁图亚】时，<在场6名不同【萨尔贡】干员>的效果会有所改变",
+   "effectId": "bondeffect_sargon",
+   "params": [],
+   "blackboard": {
+    "key": "act2autochess_bond_eff_sargon[share]",
+    "base_time": 5.0,
+    "time_per_stack": 0.22,
+    "max_buff_stack_cnt": 25.0,
+    "base_attack_speed": 12.0,
+    "power_bond_char_cnt": 6.0,
+    "base_atk": 0.12,
+    "invalid_in_band": "band_narant",
+    "valid_in_band": "band_narant",
+    "base_power_time": 60.0,
+    "power_time_per_stack": 0.0,
+    "filter_item_level": 5.0
+   },
+   "milestones": [
+    {
+     "type": "people",
+     "value": 6,
+     "label": "在场6名不同【萨尔贡】干员"
+    },
+    {
+     "type": "people",
+     "value": 6,
+     "label": "在场6名不同【萨尔贡】干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1026_gvial2",
+   "op.char_127_estell",
+   "op.char_344_beewax",
+   "op.char_381_bubble",
+   "op.char_4054_malist",
+   "op.char_4056_titi",
+   "op.char_4058_pepe",
+   "op.char_4139_papyrs",
+   "op.char_4148_philae",
+   "op.char_426_billro",
+   "op.char_472_pasngr"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.sargonShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.siracusaShip",
+  "seasonId": "alliance-2",
+  "name": "叙拉古",
+  "kind": "core",
+  "iconId": "icon_siracusaShip",
+  "powerIds": [
+   "siracusa",
+   "chiave"
+  ],
+  "activation": {
+   "count": 3,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "【叙拉古】干员部署后攻击速度+(25+0.8×层数)，持续(32+0.4×层数)秒\n<在场6名不同【叙拉古】干员>【叙拉古】干员部署后还会进入等时长的隐匿状态，【叙拉古】干员在隐匿状态和脱离隐匿10秒内对敌人攻击时有3%概率造成(5000+50×层数)点真实伤害并恐惧目标3秒<hr>※脱离隐匿10秒内若自身的异常效果/异常效果免疫发生变动将刷新加成倒计时\n※仅在造成普通伤害时尝试造成来源为干员自身的真实附加伤害和恐惧\n※在场【叙拉古】干员共享同一累计计数器，按伪随机分布保底机制判定。每次造成普通伤害时尝试触发，基础概率0.139%。未触发时累加共享计数器，判定概率递增0.139%，直至必然触发（至多720次）;触发后计数器清零",
+   "textGame": "【叙拉古】干员部署后攻击速度提升，持续一定时间（受层数影响）\n<在场6名不同【叙拉古】干员>【叙拉古】干员部署后进入等时长的隐匿状态，【叙拉古】干员隐匿状态下和脱离隐匿10秒内对敌人攻击时有3%的概率造成一定真实伤害（受层数影响）并恐惧3秒",
+   "effectId": "bondeffect_siracusa",
+   "params": [],
+   "blackboard": {
+    "key": "act2autochess_bond_eff_siracusa",
+    "base_duration": 32.0,
+    "duration_per_stack": 0.4,
+    "base_attack_speed": 25.0,
+    "attack_speed_per_stack": 0.8,
+    "power_bond_char_cnt": 6.0,
+    "ex_bond_char_cnt": 6.0,
+    "end_duration": 10.0,
+    "prob": 0.03,
+    "base_damage": 5000.0,
+    "damage_per_stack": 50.0,
+    "fear": 3.0
+   },
+   "milestones": [
+    {
+     "type": "people",
+     "value": 6,
+     "label": "在场6名不同【叙拉古】干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1028_texas2",
+   "op.char_102_texas",
+   "op.char_1038_whitw2",
+   "op.char_140_whitew",
+   "op.char_145_prove",
+   "op.char_254_vodfox",
+   "op.char_291_aglina",
+   "op.char_358_lisa",
+   "op.char_4026_vulpis",
+   "op.char_427_vigil",
+   "op.char_446_aroma"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.siracusaShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.victoriaShip",
+  "seasonId": "alliance-2",
+  "name": "维多利亚",
+  "kind": "core",
+  "iconId": "icon_victoriaShip",
+  "powerIds": [
+   "victoria",
+   "glasgow"
+  ],
+  "activation": {
+   "count": 3,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "携带装备的【维多利亚】干员伤害提升至(125+0.8×层数)%\n<每叠加25层>获得一件带有随机特殊效果的维式重锤\n<在场6名不同【维多利亚】干员>【维多利亚】干员每携带1件装备攻击力+50%，携带进阶装备改为+80%",
+   "textGame": "携带装备的【维多利亚】干员造成的伤害提升（受层数影响）\n<每叠加25层>获得1件带有随机效果的维式重锤\n<在场6名不同【维多利亚】干员>携带装备的【维多利亚】干员攻击力提升，携带进阶装备时额外提升",
+   "effectId": "bondeffect_victoria",
+   "params": [],
+   "blackboard": {
+    "key": "act1autochess_bond_eff_victoria",
+    "damage_scale_per_stack": 0.008,
+    "base_damage_scale": 1.25,
+    "power_bond_char_cnt": 6.0,
+    "atk_normal_equip": 0.5,
+    "atk_golden_equip": 0.3,
+    "layer": 25.0,
+    "count": 1.0,
+    "pool": "pool_equip_vict"
+   },
+   "milestones": [
+    {
+     "type": "every_layers",
+     "value": 25,
+     "label": "每叠加25层"
+    },
+    {
+     "type": "people",
+     "value": 6,
+     "label": "在场6名不同【维多利亚】干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1019_siege2",
+   "op.char_1020_reed2",
+   "op.char_1040_blaze2",
+   "op.char_222_bpipe",
+   "op.char_388_mint",
+   "op.char_4039_horn",
+   "op.char_4040_rockr",
+   "op.char_4114_harold",
+   "op.char_4162_cathy",
+   "op.char_494_vendla"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.victoriaShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": [
+   "equip.trap_1041_acarm041"
+  ]
+ },
+ {
+  "id": "bond.yanShip",
+  "seasonId": "alliance-2",
+  "name": "炎",
+  "kind": "core",
+  "iconId": "icon_yanShip",
+  "powerIds": [
+   "yan",
+   "sui",
+   "lungmen",
+   "lee",
+   "lgd"
+  ],
+  "activation": {
+   "count": 3,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "【炎】干员攻击力+(23+0.9×层数)%\n<在场6名不同【炎】干员>战斗开始时收集【炎】干员部分属性召唤“炎佑”（其攻击力和生命值为【炎】干员攻击力和生命值总和的30%）；“炎佑”同时攻击3个目标，攻击附带20%攻击力的灼燃损伤，周围敌人受到20%的元素脆弱，周期性使用“祛恶之焰”\n<在场9名不同【炎】干员>改为召唤2只“炎佑”；“炎佑”攻击力提升至1.5倍，受到的伤害-90%<hr>※“炎佑”不会计算场上【调和】干员的属性（除非该干员同时为【炎】干员）",
+   "textGame": "【炎】干员攻击力提升（受层数影响）\n<在场6名不同【炎】干员>战斗开始时召唤可自主行动的“炎佑”，其攻击力生命值分别为开战时【炎】干员攻击力生命值总和的30%，“炎佑”同时攻击3个目标，可使用“祛恶之焰”，攻击时附带攻击力一定比例的灼燃损伤且周围敌人受到一定比例的元素脆弱\n<在场9名不同【炎】干员>改为召唤2只“炎佑”，攻击力提升至1.5倍，受到的伤害-90%",
+   "effectId": "bondeffect_yan",
+   "params": [],
+   "blackboard": {
+    "key": "act1autochess_bond_eff_yan",
+    "base_atk": 0.23,
+    "atk_per_stack": 0.009,
+    "power_bond_char_cnt": 6.0,
+    "ex_bond_char_cnt": 9.0,
+    "damage_resistance": 0.9,
+    "atk": 1.5
+   },
+   "milestones": [
+    {
+     "type": "people",
+     "value": 6,
+     "label": "在场6名不同【炎】干员"
+    },
+    {
+     "type": "people",
+     "value": 9,
+     "label": "在场9名不同【炎】干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1033_swire2",
+   "op.char_1040_blaze2",
+   "op.char_136_hsguma",
+   "op.char_2015_dusk",
+   "op.char_2026_yu",
+   "op.char_306_leizi",
+   "op.char_308_swire",
+   "op.char_4082_qiubai",
+   "op.char_4122_grabds",
+   "op.char_4196_reckpr"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.yanShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.arcaneShip",
+  "seasonId": "alliance-2",
+  "name": "奥术",
+  "kind": "additional",
+  "iconId": "icon_arcaneShip",
+  "powerIds": [],
+  "activation": {
+   "count": 2,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "【奥术】干员造成法术伤害时使目标受到的法术伤害提升(20+1×层数)%，持续3秒\n<在场3名不同【奥术】干员>【奥术】干员对生命值低于50%的敌人施加的伤害提升比例为(68+1.4×层数)%<hr>※同一单位仅可对同一目标同时施加1个该盟约法术伤害提升效果",
+   "textGame": "【奥术】干员造成法术伤害时使目标受到的法术伤害提升（受层数影响），持续3秒\n<在场3名不同【奥术】干员>【奥术】干员对生命值低于50%的敌人施加的伤害提升比例提升（受层数影响）",
+   "effectId": "bondeffect_arcane",
+   "params": [],
+   "blackboard": {
+    "key": "act2autochess_bond_eff_arcane",
+    "weak_duration": 3.0,
+    "base_damage_scale": 1.2,
+    "damage_scale_per_stack": 0.01,
+    "power_bond_char_cnt": 3.0,
+    "power_weak_scale": 1.4,
+    "hp_ratio": 0.5,
+    "base_damage_scale_show": 0.2,
+    "base_damage_scale_show_ex": 0.68,
+    "damage_scale_per_stack_show_ex": 0.014
+   },
+   "milestones": [
+    {
+     "type": "people",
+     "value": 3,
+     "label": "在场3名不同【奥术】干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1046_sbell2",
+   "op.char_1047_halo2",
+   "op.char_2015_dusk",
+   "op.char_213_mostma",
+   "op.char_350_surtr",
+   "op.char_4040_rockr",
+   "op.char_4051_akkord",
+   "op.char_4079_haini",
+   "op.char_446_aroma",
+   "op.char_469_indigo"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.arcaneShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.deputShip",
+  "seasonId": "alliance-2",
+  "name": "助力",
+  "kind": "additional",
+  "iconId": "icon_deputShip",
+  "powerIds": [],
+  "activation": {
+   "count": 2,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "所有干员防御力+(15+1.2×层数)%，再部署时间-30%\n休整期结束时，使当前所有已激活的盟约层数+2\n<在场3名{{修正|不同名或不同精锐状态的|原文=不同|原因=6|group=助力|bc=#41CF88}}【助力】干员>改为层数+4<hr>※助力的3人效果仅需要满足所述条件，无需生效人数达3人",
+   "textGame": "所有干员防御力提升（受层数影响），再部署时间减少\n休整期结束时，使当前所有已激活盟约层数+2\n<在场3名不同【助力】干员>改为层数+4",
+   "effectId": "bondeffect_deput",
+   "params": [],
+   "blackboard": {
+    "key": "act1autochess_bond_eff_deput",
+    "base_def": 0.15,
+    "def_per_stack": 0.012,
+    "respawn_time": -0.3,
+    "layer": 2.0,
+    "count": 3.0,
+    "bond": "deputShip",
+    "more_layer": 4.0
+   },
+   "milestones": [
+    {
+     "type": "people",
+     "value": 3,
+     "label": "在场3名{{修正|不同名或不同精锐状态的|原文=不同|原因=6|group=助力|bc=#41CF88}}【助力】干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1016_agoat2",
+   "op.char_128_plosis",
+   "op.char_181_flower",
+   "op.char_254_vodfox",
+   "op.char_258_podego",
+   "op.char_344_beewax",
+   "op.char_4013_kjera",
+   "op.char_4042_lumen",
+   "op.char_4051_akkord",
+   "op.char_426_billro",
+   "op.char_494_vendla"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.deputShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.emptyShip",
+  "seasonId": "alliance-2",
+  "name": "协防干员",
+  "kind": "additional",
+  "iconId": "icon_emptyShip",
+  "powerIds": [],
+  "activation": {
+   "count": 2,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": true
+  },
+  "effect": {
+   "text": "所有干员受到的物理和法术伤害-20%；【协防干员】伤害提升至120%，精锐【协防干员】造成伤害提升至140%",
+   "textGame": "所有干员受到的物理和法术伤害-20%，【协防干员】伤害提升至120%，精锐【协防】干员造成伤害提升至140%",
+   "effectId": "bondeffect_empty",
+   "params": [],
+   "blackboard": {
+    "key": "act1autochess_bond_eff_assis",
+    "damage_resistance": 0.2,
+    "damage_scale_normal": 1.2,
+    "damage_scale_extra": 1.4
+   },
+   "milestones": [],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_181_flower",
+   "op.char_358_lisa",
+   "op.char_391_rosmon",
+   "op.char_4134_cetsyr",
+   "op.char_4163_rosesa",
+   "op.char_440_pinecn",
+   "op.char_616_pithst"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.emptyShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.indomShip",
+  "seasonId": "alliance-2",
+  "name": "不屈",
+  "kind": "additional",
+  "iconId": "icon_indomShip",
+  "powerIds": [],
+  "activation": {
+   "count": 2,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "地面干员{{修正|被击倒、撤退、切换<替身>与<本体>|原文=被击倒|原因=6|group=不屈|name=不屈|bc=#41CF88}}时，有(18+0.4×层数)%概率立刻重新部署\n<在场3名不同【不屈】干员>地面干员被击倒时使场上所有干员技力+5<hr>※“立刻重新部署”的实现方式为：令受益者下次部署的再部署时间和费用归零\n※持有“复活”效果时，即使触发了不屈的“重新部署”效果，也还是会消耗一次“复活”次数",
+   "textGame": "地面干员被击倒时，有概率立即重新部署（受层数影响）\n<在场3名不同【不屈】干员>地面干员被击倒时使场上所有干员技力+5",
+   "effectId": "bondeffect_indom",
+   "params": [],
+   "blackboard": {
+    "key": "act1autochess_bond_eff_indom",
+    "base_prob": 0.18,
+    "prob_per_stack": 0.004,
+    "power_bond_stack_cnt": 0.0,
+    "sp": 5.0,
+    "power_bond_char_cnt": 3.0
+   },
+   "milestones": [
+    {
+     "type": "people",
+     "value": 3,
+     "label": "在场3名不同【不屈】干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1023_ghost2",
+   "op.char_107_liskam",
+   "op.char_150_snakek",
+   "op.char_173_slchan",
+   "op.char_222_bpipe",
+   "op.char_237_gravel",
+   "op.char_290_vigna",
+   "op.char_4010_etlchi",
+   "op.char_4058_pepe"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.indomShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.investShip",
+  "seasonId": "alliance-2",
+  "name": "投资人",
+  "kind": "additional",
+  "iconId": "icon_investShip",
+  "powerIds": [],
+  "activation": {
+   "count": 3,
+   "condition": "BOARD_AND_DECK",
+   "phaseCounts": [],
+   "activeType": "ALL",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "干员的“获得时”类特质每次触发2次\n<达到100层>“获得时”类特质每次触发3次\n整备区的【投资人】干员也可用于激活盟约",
+   "textGame": "干员的“获得时”类特质每次触发2次\n<达到100层>“获得时”类特质每次触发3次（整备区的【投资人】干员也可用于激活盟约）",
+   "effectId": "bondeffect_invest",
+   "params": [],
+   "blackboard": {
+    "layer": 100.0,
+    "event": "SERVER_GAIN",
+    "count": 3.0
+   },
+   "milestones": [
+    {
+     "type": "reach_layers",
+     "value": 100,
+     "label": "达到100层"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1033_swire2",
+   "op.char_1045_svash2",
+   "op.char_264_f12yin",
+   "op.char_4151_tinman"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.investShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.maniShip",
+  "seasonId": "alliance-2",
+  "name": "调和",
+  "kind": "additional",
+  "iconId": "icon_maniShip",
+  "powerIds": [],
+  "activation": {
+   "count": 1,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "MANI",
+   "activeInDeck": false,
+   "noStack": true
+  },
+  "effect": {
+   "text": "激活时可以使场上核心盟约的激活人数+1，【调和】干员享受已激活的核心盟约的效果",
+   "textGame": "激活时使场上核心盟约的激活人数+1，【调和】干员享受已激活的核心盟约的效果",
+   "effectId": "bondeffect_mani",
+   "params": [],
+   "blackboard": {
+    "count": 1.0
+   },
+   "milestones": [],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_249_mlyss",
+   "op.char_616_pithst"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.maniShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.miraShip",
+  "seasonId": "alliance-2",
+  "name": "奇迹",
+  "kind": "additional",
+  "iconId": "icon_miraShip",
+  "powerIds": [],
+  "activation": {
+   "count": 2,
+   "condition": "BOARD_AND_DECK",
+   "phaseCounts": [],
+   "activeType": "ALL",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "刷新调度中心时，有(18+0.3×层数)%概率使下次刷新不消耗资金\n<每叠加100层>获得20资金\n整备区的【奇迹】干员也可用于激活盟约<hr>※免费刷新效果仅在刷新后，免费刷新次数为0的情况下才有概率生效；效果为增加一次免费刷新次数",
+   "textGame": "刷新调度中心时，有概率使下次刷新不消耗资金（受层数影响）\n<每叠加100层>获得20资金（整备区的【奇迹】干员也可用于激活盟约）",
+   "effectId": "bondeffect_mira",
+   "params": [],
+   "blackboard": {
+    "probk": 0.3,
+    "prob": 0.003,
+    "baseprob": 0.18,
+    "layer": 100.0,
+    "count": 20.0
+   },
+   "milestones": [
+    {
+     "type": "every_layers",
+     "value": 100,
+     "label": "每叠加100层"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1019_siege2",
+   "op.char_1039_thorn2",
+   "op.char_103_angel",
+   "op.char_171_bldsk",
+   "op.char_183_skgoat",
+   "op.char_291_aglina",
+   "op.char_4016_kazema",
+   "op.char_4196_reckpr",
+   "op.char_427_vigil"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.miraShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.preciShip",
+  "seasonId": "alliance-2",
+  "name": "精准",
+  "kind": "additional",
+  "iconId": "icon_preciShip",
+  "powerIds": [],
+  "activation": {
+   "count": 2,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "【精准】攻击力+(10+1.2×层数)%\n<在场3名不同【精准】干员>生效范围变为所有【精准】干员和远程干员，且攻击无视30%防御力和法术抗性",
+   "textGame": "【精准】干员攻击力提升（受层数影响）\n<在场3名不同【精准】干员>生效范围变为【精准】干员和所有远程干员，且攻击无视一定的防御力和法术抗性",
+   "effectId": "bondeffect_preci",
+   "params": [],
+   "blackboard": {
+    "key": "act1autochess_bond_eff_preci",
+    "base_atk": 0.1,
+    "atk_per_stack": 0.012,
+    "power_def_penetrate": 0.3,
+    "power_magic_resist_penetrate": 0.3,
+    "power_bond_char_cnt": 3.0
+   },
+   "milestones": [
+    {
+     "type": "people",
+     "value": 3,
+     "label": "在场3名不同【精准】干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1020_reed2",
+   "op.char_1021_kroos2",
+   "op.char_279_excu",
+   "op.char_373_lionhd",
+   "op.char_391_rosmon",
+   "op.char_4056_titi",
+   "op.char_4100_caper",
+   "op.char_4193_lemuen",
+   "op.char_4211_snhunt",
+   "op.char_430_fartth",
+   "op.char_469_indigo",
+   "op.char_472_pasngr"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.preciShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.raidShip",
+  "seasonId": "alliance-2",
+  "name": "突袭",
+  "kind": "additional",
+  "iconId": "icon_raidShip",
+  "powerIds": [],
+  "activation": {
+   "count": 2,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "【突袭】干员10秒内未进行攻击或技能就绪时，若范围内没有敌人，则保留技力立即再部署至一名地面敌人周围，期间攻击力和生命值+(25+1×层数)%\n <达到50层>所有干员攻击速度+50",
+   "textGame": "【突袭】干员10秒内未进行攻击或技能就绪时，若范围内没有敌人，则保留技力立即再部署至一名地面敌人周围，期间攻击力和生命值提升（受层数影响）\n<达到50层>所有干员攻击速度+50",
+   "effectId": "bondeffect_raid",
+   "params": [],
+   "blackboard": {
+    "key": "act1autochess_bond_eff_raid",
+    "base_attack_speed": 0.0,
+    "attack_speed_per_stack": 0.0,
+    "base_atk": 0.25,
+    "atk_per_stack": 0.01,
+    "base_max_hp": 0.25,
+    "max_hp_per_stack": 0.01,
+    "power_bond_stack_cnt": 50.0,
+    "power_attack_speed": 50.0,
+    "no_attack_duration": 10.0
+   },
+   "milestones": [
+    {
+     "type": "reach_layers",
+     "value": 50,
+     "label": "达到50层"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1014_nearl2",
+   "op.char_1028_texas2",
+   "op.char_263_skadi",
+   "op.char_337_utage",
+   "op.char_350_surtr",
+   "op.char_4082_qiubai",
+   "op.char_4087_ines",
+   "op.char_423_blemsh",
+   "op.char_491_humus"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.raidShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.skillfulShip",
+  "seasonId": "alliance-2",
+  "name": "灵巧",
+  "kind": "additional",
+  "iconId": "icon_skillfulShip",
+  "powerIds": [],
+  "activation": {
+   "count": 2,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "【灵巧】干员及周围4格的干员攻击速度+(10+1×层数)\n <达到40层>生效范围变为【灵巧】干员周围8格",
+   "textGame": "【灵巧】干员及周围4格干员攻击速度提升（受层数影响）\n<达到40层>生效范围变为【灵巧】干员周围8格",
+   "effectId": "bondeffect_skillful",
+   "params": [],
+   "blackboard": {
+    "key": "act1autochess_bond_eff_skillful",
+    "base_attack_speed": 10.0,
+    "attack_speed_per_stack": 1.0,
+    "power_bond_stack_cnt": 40.0
+   },
+   "milestones": [
+    {
+     "type": "reach_layers",
+     "value": 40,
+     "label": "达到40层"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1047_halo2",
+   "op.char_128_plosis",
+   "op.char_206_gnosis",
+   "op.char_253_greyy",
+   "op.char_294_ayer",
+   "op.char_332_archet",
+   "op.char_4010_etlchi",
+   "op.char_4054_malist",
+   "op.char_4122_grabds",
+   "op.char_4162_cathy",
+   "op.char_4191_tippi"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.skillfulShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.soloShip",
+  "seasonId": "alliance-2",
+  "name": "独行",
+  "kind": "additional",
+  "iconId": "icon_soloShip",
+  "powerIds": [],
+  "activation": {
+   "count": 1,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": true
+  },
+  "effect": {
+   "text": "<在场1名【独行】干员>【独行】干员攻击力和生命值+60%，{{修正|部署后技力|原文=初始技力|原因=6|group=独行|bc=#41CF88}}+15{{color|#727272|（在场2名及以上{{修正|不同|原因=7|group=独行|bc=#41CF88}}【独行】干员时失效）}}",
+   "textGame": "<在场1名【独行】干员>【独行】干员攻击力和生命值+60%，初始技力+15（在场2名及以上【独行】干员时失效）",
+   "effectId": "bondeffect_solo",
+   "params": [],
+   "blackboard": {
+    "key": "act2autochess_bond_eff_solo",
+    "atk": 0.6,
+    "max_hp": 0.6,
+    "sp": 15.0
+   },
+   "milestones": [
+    {
+     "type": "people",
+     "value": 1,
+     "label": "在场1名【独行】干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_102_texas",
+   "op.char_126_shotst",
+   "op.char_202_demkni",
+   "op.char_311_mudrok",
+   "op.char_4207_branch",
+   "op.char_437_mizuki"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.soloShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.steadShip",
+  "seasonId": "alliance-2",
+  "name": "坚守",
+  "kind": "additional",
+  "iconId": "icon_steadShip",
+  "powerIds": [],
+  "activation": {
+   "count": 2,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "所有干员生命值+(25+1.2×层数)%\n<在场3名不同【坚守】干员>场上非【坚守】干员受到伤害时，所受伤害的40%由【坚守】干员平均承担；【坚守】干员受到伤害时，伤害来源受到(850+10×层数)点法术伤害（每0.2秒至多触发1次）和持续5秒的40%的脆弱效果<hr>※法术反伤效果每个干员独立计时；反伤不筛选伤害来源，直接选中伤害来源造成伤害，可被无来源伤害消耗反伤机会，造成无来源法术普通伤害",
+   "textGame": "所有干员生命值提升（受层数影响）\n<在场3名不同【坚守】干员>场上非【坚守】干员受到伤害时，所受伤害的40%由所有【坚守】干员平均承担。【坚守】干员受到伤害时，伤害来源将受到一定法术伤害（受层数影响，每0.2秒至多触发1次）和持续5秒的40%脆弱效果",
+   "effectId": "bondeffect_stead",
+   "params": [],
+   "blackboard": {
+    "key": "act1autochess_bond_eff_stead",
+    "base_max_hp": 0.25,
+    "max_hp_per_stack": 0.012,
+    "damage_resistance": 0.4,
+    "power_bond_char_cnt": 3.0,
+    "cd_duration": 0.2,
+    "weak[limit]": 5.0,
+    "damage_scale": 1.4,
+    "base_damage_value": 850.0,
+    "damage_value_per_stack": 10.0
+   },
+   "milestones": [
+    {
+     "type": "people",
+     "value": 3,
+     "label": "在场3名不同【坚守】干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_150_snakek",
+   "op.char_196_sunbr",
+   "op.char_199_yak",
+   "op.char_2026_yu",
+   "op.char_202_demkni",
+   "op.char_263_skadi",
+   "op.char_381_bubble",
+   "op.char_4194_rmixer",
+   "op.char_4207_branch",
+   "op.char_431_ashlok"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.steadShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.suntShip",
+  "seasonId": "alliance-2",
+  "name": "绝技",
+  "kind": "additional",
+  "iconId": "icon_suntShip",
+  "powerIds": [],
+  "activation": {
+   "count": 2,
+   "condition": "BOARD_ALL_CHESS",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": true
+  },
+  "effect": {
+   "text": "<在场2名精锐状态的干员>精锐状态的干员攻击力+30%\n<在场5名精锐状态的干员>精锐状态的干员技力消耗-30%\n（所有干员的精锐状态均可激活本盟约）<hr>※绝技的生效人数仅为场上精锐干员的数量，精锐干员不属于绝技盟约干员，且同名精锐干员亦能计数\n※技力消耗降低效果为在战斗开始时，令所有精锐干员与其召唤物的技能所需SP降低为其原本的70%（向下取整；可以为0）",
+   "textGame": "<在场2名精锐状态的干员>精锐状态的干员攻击力+30%\n<在场5名精锐状态的干员>精锐状态的干员技力消耗-30%\n（所有干员的精锐状态均可激活本盟约）",
+   "effectId": "bondeffect_sunt",
+   "params": [],
+   "blackboard": {
+    "key": "act2autochess_bond_eff_sunt",
+    "power_char_cnt": 2.0,
+    "ex_char_cnt": 5.0,
+    "power_atk": 0.3,
+    "sp_ratio": 0.7
+   },
+   "milestones": [
+    {
+     "type": "people",
+     "value": 2,
+     "label": "在场2名精锐状态的干员"
+    },
+    {
+     "type": "people",
+     "value": 5,
+     "label": "在场5名精锐状态的干员"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.suntShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.swiftShip",
+  "seasonId": "alliance-2",
+  "name": "迅捷",
+  "kind": "additional",
+  "iconId": "icon_swiftShip",
+  "powerIds": [],
+  "activation": {
+   "count": 2,
+   "condition": "BOARD",
+   "phaseCounts": [],
+   "activeType": "BATTLE",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "【迅捷】干员技能结束时有(20+0.35×层数)%概率立刻回复12点技力\n<达到40层>所有干员技能结束时有等概率额外回复15点技力",
+   "textGame": "【迅捷】干员技能结束时有概率（受层数影响）立刻回复12点技力\n<达到40层>所有干员技能结束时有等概率额外回复15点技力",
+   "effectId": "bondeffect_swift",
+   "params": [],
+   "blackboard": {
+    "key": "act1autochess_bond_eff_swift",
+    "base_prob": 0.2,
+    "prob_per_stack": 0.0035,
+    "power_bond_stack_cnt": 40.0,
+    "normal_sp": 12.0,
+    "power_sp": 15.0
+   },
+   "milestones": [
+    {
+     "type": "reach_layers",
+     "value": 40,
+     "label": "达到40层"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1039_thorn2",
+   "op.char_1045_svash2",
+   "op.char_373_lionhd",
+   "op.char_4026_vulpis",
+   "op.char_4116_blkkgt",
+   "op.char_4146_nymph",
+   "op.char_4151_tinman",
+   "op.char_4191_tippi",
+   "op.char_440_pinecn",
+   "op.char_472_pasngr",
+   "op.char_496_wildmn",
+   "op.char_498_inside"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.swiftShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ },
+ {
+  "id": "bond.visiShip",
+  "seasonId": "alliance-2",
+  "name": "远见",
+  "kind": "additional",
+  "iconId": "icon_visiShip",
+  "powerIds": [],
+  "activation": {
+   "count": 2,
+   "condition": "BOARD_AND_DECK",
+   "phaseCounts": [],
+   "activeType": "ALL",
+   "activeInDeck": false,
+   "noStack": false
+  },
+  "effect": {
+   "text": "<每叠加10层>获得一次2资金\n<首次到达80层>所有【远见】干员购买价格永久-1资金\n<首次到达150层>以上效果改为调度中心内所有干员的购买价格永久-1资金\n整备区的【远见】干员也可用于激活盟约",
+   "textGame": "<每叠加10层>获得一次2资金\n<首次达到80层>所有【远见】干员购买价格永久-1资金\n<首次达到150层>以上效果改为调度中心内所有干员的购买价格永久-1资金（整备区的【远见】干员也可用于激活盟约）",
+   "effectId": "bondeffect_visi",
+   "params": [],
+   "blackboard": {
+    "layer": 10.0,
+    "count": 2.0,
+    "layer1": 80.0,
+    "bond": "visiShip",
+    "discount": 1.0,
+    "layer2": 150.0
+   },
+   "milestones": [
+    {
+     "type": "every_layers",
+     "value": 10,
+     "label": "每叠加10层"
+    }
+   ],
+   "formulaCheck": null
+  },
+  "memberIds": [
+   "op.char_1032_excu2",
+   "op.char_108_silent",
+   "op.char_174_slbell",
+   "op.char_183_skgoat",
+   "op.char_222_bpipe",
+   "op.char_308_swire",
+   "op.char_341_sntlla",
+   "op.char_391_rosmon",
+   "op.char_4087_ines"
+  ],
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "bondInfoDict.visiShip"
+   },
+   {
+    "sourceId": "src-prts-mengyue2"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12",
+  "equipmentRefIds": []
+ }
+]

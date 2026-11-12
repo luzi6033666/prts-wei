@@ -1,0 +1,40 @@
+# 部署说明
+
+站点是纯静态导出（`next.config.mjs`：output 为 export，trailingSlash 为 true），部署到 Cloudflare Workers 静态资源。
+
+## 构建
+
+```bash
+npm ci
+npm run build        # prebuild 会先运行 validate:data（有错误即中止）和 build:analysis（约 1 分钟）
+```
+
+产物在 `out/` 目录。
+
+## 部署到 Cloudflare（prts.luzi66.de）
+
+token 需要账户级 Workers Scripts:Edit 权限。2026-11-12 实测：这一项权限就足以完成部署并绑定自定义域名，无需 DNS 或 Pages 权限。
+
+```bash
+export CLOUDFLARE_API_TOKEN=<token>
+export CLOUDFLARE_ACCOUNT_ID=<account id>
+npx wrangler deploy   # wrangler.jsonc：assets=./out，自定义域名 prts.luzi66.de
+```
+
+说明：
+
+- 本机为 Node 20，所以 devDependencies 使用 wrangler 3。若升级到 Node 22 以上，可以改用 wrangler 4。
+- 404 由 `not_found_handling: 404-page` 处理。
+
+## 数据更新流程（新序列或游戏更新）
+
+1. 运行 `scripts/extract_autochess.py`：把其中固定的提交哈希改为新的解包提交，然后重新抽取。
+2. 重新抓取 PRTS 页面到 `raw/*.wiki`（m.prts.wiki API），运行 `scripts/research/parse_prts.py`。
+3. 在 `scripts/build/build_data.py` 的 SEASONS 中新增一个赛季条目。旧赛季保留，用于历史对比。
+4. 依次运行 `npm run build:data`、`npm run validate:data`、`npm test`、`npm run build`，最后部署。
+
+## 本地预览
+
+```bash
+npx serve out   # 或：cd out && python3 -m http.server 8080
+```

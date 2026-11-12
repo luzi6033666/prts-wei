@@ -1,0 +1,204 @@
+{
+ "id": "alliance-1",
+ "name": "卫戍协议：盟约（上半）",
+ "subtitle": "STRONGHOLD PROTOCOL: ALLIANCE",
+ "sequence": null,
+ "phase": "ended",
+ "isCurrent": false,
+ "server": "CN",
+ "actId": "act1autochess",
+ "versionId": null,
+ "dataVersion": "26-10-22-14-02-11",
+ "clientVersion": "2.7.81",
+ "dates": {
+  "plannedOpen": {
+   "value": "2025-11-14T16:00:00+08:00",
+   "confidence": "B",
+   "sources": [
+    "src-gd-kengxxiao-prev"
+   ]
+  },
+  "seasonEnd": {
+   "value": "2025-12-12T03:59:00+08:00",
+   "confidence": "B",
+   "sources": [
+    "src-gd-kengxxiao-prev"
+   ]
+  }
+ },
+ "note": "历史版本：仅供对比",
+ "constants": {
+  "maxBoard": 8,
+  "maxDeck": 10,
+  "maxDeckEquipment": null,
+  "refreshPrice": 1,
+  "borrowCount": 20,
+  "diyLimitPerTier": null,
+  "bondVoiceLayers": null
+ },
+ "tierPricing": [
+  {
+   "tier": 1,
+   "golden": false,
+   "buy": 2,
+   "sell": 1,
+   "elite": 1,
+   "level": 55,
+   "skillLevel": 4,
+   "moduleLevel": 0
+  },
+  {
+   "tier": 1,
+   "golden": true,
+   "buy": 2,
+   "sell": 1,
+   "elite": 2,
+   "level": 50,
+   "skillLevel": 7,
+   "moduleLevel": 1
+  },
+  {
+   "tier": 2,
+   "golden": false,
+   "buy": 3,
+   "sell": 1,
+   "elite": 1,
+   "level": 60,
+   "skillLevel": 4,
+   "moduleLevel": 0
+  },
+  {
+   "tier": 2,
+   "golden": true,
+   "buy": 3,
+   "sell": 1,
+   "elite": 2,
+   "level": 55,
+   "skillLevel": 7,
+   "moduleLevel": 1
+  },
+  {
+   "tier": 3,
+   "golden": false,
+   "buy": 3,
+   "sell": 1,
+   "elite": 2,
+   "level": 1,
+   "skillLevel": 4,
+   "moduleLevel": 0
+  },
+  {
+   "tier": 3,
+   "golden": true,
+   "buy": 3,
+   "sell": 1,
+   "elite": 2,
+   "level": 60,
+   "skillLevel": 7,
+   "moduleLevel": 1
+  },
+  {
+   "tier": 4,
+   "golden": false,
+   "buy": 3,
+   "sell": 1,
+   "elite": 2,
+   "level": 1,
+   "skillLevel": 4,
+   "moduleLevel": 0
+  },
+  {
+   "tier": 4,
+   "golden": true,
+   "buy": 3,
+   "sell": 1,
+   "elite": 2,
+   "level": 60,
+   "skillLevel": 7,
+   "moduleLevel": 1
+  },
+  {
+   "tier": 5,
+   "golden": false,
+   "buy": 4,
+   "sell": 1,
+   "elite": 2,
+   "level": 1,
+   "skillLevel": 4,
+   "moduleLevel": 0
+  },
+  {
+   "tier": 5,
+   "golden": true,
+   "buy": 4,
+   "sell": 1,
+   "elite": 2,
+   "level": 60,
+   "skillLevel": 7,
+   "moduleLevel": 1
+  },
+  {
+   "tier": 6,
+   "golden": false,
+   "buy": 4,
+   "sell": 1,
+   "elite": 2,
+   "level": 1,
+   "skillLevel": 4,
+   "moduleLevel": 0
+  },
+  {
+   "tier": 6,
+   "golden": true,
+   "buy": 4,
+   "sell": 1,
+   "elite": 2,
+   "level": 60,
+   "skillLevel": 7,
+   "moduleLevel": 2
+  }
+ ],
+ "diySlots": 4,
+ "sources": [
+  "src-gd-kengxxiao-prev",
+  "src-prts-mengyue"
+ ],
+ "counts": {
+  "coreBonds": 6,
+  "additionalBonds": 12,
+  "operators": 96,
+  "recruitableOperators": 95,
+  "strategies": 30,
+  "equipment": 46,
+  "events": 93,
+  "modes": 7
+ },
+ "buildIssues": [
+  "trait text differs PRTS vs gamedata: 隐现",
+  "trait text differs PRTS vs gamedata: 暴雨",
+  "trait text differs PRTS vs gamedata: 海蒂",
+  "trait text differs PRTS vs gamedata: 信仰搅拌机",
+  "trait text differs PRTS vs gamedata: 水月",
+  "trait text differs PRTS vs gamedata: 圣约送葬人",
+  "trait text differs PRTS vs gamedata: 左乐",
+  "trait text differs PRTS vs gamedata: 乌尔比安",
+  "trait text differs PRTS vs gamedata: 塞雷娅",
+  "trait text differs PRTS vs gamedata: 瑰盐",
+  "trait text differs PRTS vs gamedata: 提丰",
+  "trait text differs PRTS vs gamedata: 锏",
+  "trait text differs PRTS vs gamedata: 浊心斯卡蒂",
+  "trait text differs PRTS vs gamedata: 维娜·维多利亚",
+  "trait text differs PRTS vs gamedata: 澄闪",
+  "trait text differs PRTS vs gamedata: 泥岩",
+  "event 圆仔·悬赏: PRTS text differs from gamedata",
+  "event 悬赏·飞行II: PRTS text differs from gamedata",
+  "event 悬赏·频次I: PRTS text differs from gamedata",
+  "event 悬赏·折射I: PRTS text differs from gamedata",
+  "event 悬赏·特异III: PRTS text differs from gamedata",
+  "event 悬赏·特异III: PRTS text differs from gamedata",
+  "event 悬赏·特异III: PRTS text differs from gamedata",
+  "event 悬赏·特异III: PRTS text differs from gamedata",
+  "event 悬赏·特异III: PRTS text differs from gamedata",
+  "event 悬赏·特异III: PRTS text differs from gamedata"
+ ]
+}

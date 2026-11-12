@@ -1,0 +1,1987 @@
+[
+ {
+  "id": "mode.mode_training_2",
+  "name": "入门协议",
+  "code": "AC-TR-1",
+  "type": "LOCAL",
+  "difficulty": "TRAINING",
+  "unlockText": null,
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.visiShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.arcaneShip",
+   "bond.deputShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip"
+  ],
+  "shopLevels": null
+ },
+ {
+  "id": "mode.mode_multi_funny",
+  "name": "标准模拟",
+  "code": "AC-MP-1",
+  "type": "MULTI",
+  "difficulty": "FUNNY",
+  "unlockText": "通关【入门协议】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.siracusaShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 10,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_multi_normal",
+  "name": "险境模拟",
+  "code": "AC-MP-2",
+  "type": "MULTI",
+  "difficulty": "NORMAL",
+  "unlockText": "通关【标准模拟】或解锁【规程等级9】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_multi_hard",
+  "name": "绝境模拟",
+  "code": "AC-MP-3",
+  "type": "MULTI",
+  "difficulty": "HARD",
+  "unlockText": "通关【险境模拟】或解锁【规程等级15】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_multi_abyss",
+  "name": "终极模拟",
+  "code": "AC-MP-4",
+  "type": "MULTI",
+  "difficulty": "ABYSS",
+  "unlockText": "通关3次【绝境模拟】后解锁",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_funny",
+  "name": "极速模拟",
+  "code": "AC-TB-1",
+  "type": "SINGLE",
+  "difficulty": "FAST",
+  "unlockText": null,
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.siracusaShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 1,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 1,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 5,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 10,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 11,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_1",
+  "name": "规程等级1",
+  "code": "AC-SP-1",
+  "type": "SINGLE",
+  "difficulty": "FUNNY",
+  "unlockText": null,
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.siracusaShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_2",
+  "name": "规程等级2",
+  "code": "AC-SP-2",
+  "type": "SINGLE",
+  "difficulty": "FUNNY",
+  "unlockText": "通关【规程等级1】或解锁【险境模拟】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.siracusaShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_3",
+  "name": "规程等级3",
+  "code": "AC-SP-3",
+  "type": "SINGLE",
+  "difficulty": "FUNNY",
+  "unlockText": "通关【规程等级2】或解锁【险境模拟】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.siracusaShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_4",
+  "name": "规程等级4",
+  "code": "AC-SP-4",
+  "type": "SINGLE",
+  "difficulty": "FUNNY",
+  "unlockText": "通关【规程等级3】或解锁【绝境模拟】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.siracusaShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_5",
+  "name": "规程等级5",
+  "code": "AC-SP-5",
+  "type": "SINGLE",
+  "difficulty": "NORMAL",
+  "unlockText": "通关【规程等级4】或解锁【绝境模拟】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_6",
+  "name": "规程等级6",
+  "code": "AC-SP-6",
+  "type": "SINGLE",
+  "difficulty": "NORMAL",
+  "unlockText": "通关【规程等级5】或解锁【绝境模拟】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_7",
+  "name": "规程等级7",
+  "code": "AC-SP-7",
+  "type": "SINGLE",
+  "difficulty": "NORMAL",
+  "unlockText": "通关【规程等级6】或解锁【绝境模拟】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_8",
+  "name": "规程等级8",
+  "code": "AC-SP-8",
+  "type": "SINGLE",
+  "difficulty": "NORMAL",
+  "unlockText": "通关【规程等级7】或解锁【终极模拟】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_9",
+  "name": "规程等级9",
+  "code": "AC-SP-9",
+  "type": "SINGLE",
+  "difficulty": "HARD",
+  "unlockText": "通关【规程等级8】或解锁【终极模拟】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_10",
+  "name": "规程等级10",
+  "code": "AC-SP-10",
+  "type": "SINGLE",
+  "difficulty": "HARD",
+  "unlockText": "通关【规程等级9】或解锁【终极模拟】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_11",
+  "name": "规程等级11",
+  "code": "AC-SP-11",
+  "type": "SINGLE",
+  "difficulty": "HARD",
+  "unlockText": "通关【规程等级10】或解锁【终极模拟】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_12",
+  "name": "规程等级12",
+  "code": "AC-SP-12",
+  "type": "SINGLE",
+  "difficulty": "HARD",
+  "unlockText": "通关【规程等级11】或解锁【终极模拟】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_13",
+  "name": "规程等级13",
+  "code": "AC-SP-13",
+  "type": "SINGLE",
+  "difficulty": "HARD",
+  "unlockText": "通关【规程等级12】或解锁【终极模拟】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_14",
+  "name": "规程等级14",
+  "code": "AC-SP-14",
+  "type": "SINGLE",
+  "difficulty": "HARD",
+  "unlockText": "通关【规程等级13】后开放",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_15",
+  "name": "规程等级15",
+  "code": "AC-SP-15",
+  "type": "SINGLE",
+  "difficulty": "ABYSS",
+  "unlockText": "通关【规程等级14】后解锁",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_16",
+  "name": "规程等级16",
+  "code": "AC-SP-16",
+  "type": "SINGLE",
+  "difficulty": "ABYSS",
+  "unlockText": "通关【规程等级15】后解锁",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_17",
+  "name": "规程等级17",
+  "code": "AC-SP-17",
+  "type": "SINGLE",
+  "difficulty": "ABYSS",
+  "unlockText": "通关【规程等级16】后解锁",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_18",
+  "name": "规程等级18",
+  "code": "AC-SP-18",
+  "type": "SINGLE",
+  "difficulty": "ABYSS",
+  "unlockText": "通关【规程等级17】后解锁",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_19",
+  "name": "规程等级19",
+  "code": "AC-SP-19",
+  "type": "SINGLE",
+  "difficulty": "ABYSS",
+  "unlockText": "通关【规程等级18】后解锁",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ },
+ {
+  "id": "mode.mode_single_20",
+  "name": "规程等级20",
+  "code": "AC-SP-20",
+  "type": "SINGLE",
+  "difficulty": "ABYSS",
+  "unlockText": "通关【规程等级19】后解锁",
+  "activeBondIds": [
+   "bond.yanShip",
+   "bond.sargonShip",
+   "bond.victoriaShip",
+   "bond.kjeragShip",
+   "bond.egirShip",
+   "bond.siracusaShip",
+   "bond.kazimierzShip",
+   "bond.ursusShip",
+   "bond.iberiaShip",
+   "bond.lethaniaShip",
+   "bond.preciShip",
+   "bond.swiftShip",
+   "bond.skillfulShip",
+   "bond.steadShip",
+   "bond.deputShip",
+   "bond.visiShip",
+   "bond.miraShip",
+   "bond.investShip",
+   "bond.raidShip",
+   "bond.indomShip",
+   "bond.maniShip",
+   "bond.emptyShip",
+   "bond.soloShip",
+   "bond.suntShip",
+   "bond.docShip",
+   "bond.arcaneShip"
+  ],
+  "shopLevels": {
+   "1": {
+    "shopLevel": 1,
+    "initialUpgradePrice": 5,
+    "charChessCount": 3,
+    "itemCount": 1,
+    "levelTagBgColor": "#434343"
+   },
+   "2": {
+    "shopLevel": 2,
+    "initialUpgradePrice": 8,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#626654"
+   },
+   "3": {
+    "shopLevel": 3,
+    "initialUpgradePrice": 11,
+    "charChessCount": 4,
+    "itemCount": 1,
+    "levelTagBgColor": "#445760"
+   },
+   "4": {
+    "shopLevel": 4,
+    "initialUpgradePrice": 12,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#615B74"
+   },
+   "5": {
+    "shopLevel": 5,
+    "initialUpgradePrice": 13,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#6C5E41"
+   },
+   "6": {
+    "shopLevel": 6,
+    "initialUpgradePrice": 99,
+    "charChessCount": 5,
+    "itemCount": 1,
+    "levelTagBgColor": "#5d341e"
+   }
+  }
+ }
+]

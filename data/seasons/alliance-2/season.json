@@ -1,0 +1,238 @@
+{
+ "id": "alliance-2",
+ "name": "卫戍协议：盟约（下半）",
+ "subtitle": "STRONGHOLD PROTOCOL: ALLIANCE",
+ "sequence": null,
+ "phase": "ended",
+ "isCurrent": false,
+ "server": "CN",
+ "actId": "act2autochess",
+ "versionId": null,
+ "dataVersion": "26-10-22-14-02-11",
+ "clientVersion": "2.7.81",
+ "dates": {
+  "plannedOpen": {
+   "value": "2026-03-14T16:00:00+08:00",
+   "confidence": "B",
+   "sources": [
+    "src-gd-kengxxiao-prev"
+   ]
+  },
+  "seasonEnd": {
+   "value": "2026-04-25T03:59:00+08:00",
+   "confidence": "B",
+   "sources": [
+    "src-gd-kengxxiao-prev"
+   ]
+  }
+ },
+ "note": "历史版本：仅供对比，数据为 2026-10-24 解包最终快照（赛季中途有棋子增补，不反映逐版本变化）",
+ "constants": {
+  "maxBoard": 8,
+  "maxDeck": 10,
+  "maxDeckEquipment": null,
+  "refreshPrice": 1,
+  "borrowCount": 20,
+  "diyLimitPerTier": null,
+  "bondVoiceLayers": null
+ },
+ "tierPricing": [
+  {
+   "tier": 1,
+   "golden": false,
+   "buy": 2,
+   "sell": 1,
+   "elite": 1,
+   "level": 55,
+   "skillLevel": 4,
+   "moduleLevel": 0
+  },
+  {
+   "tier": 1,
+   "golden": true,
+   "buy": 2,
+   "sell": 1,
+   "elite": 2,
+   "level": 50,
+   "skillLevel": 7,
+   "moduleLevel": 1
+  },
+  {
+   "tier": 2,
+   "golden": false,
+   "buy": 3,
+   "sell": 1,
+   "elite": 1,
+   "level": 60,
+   "skillLevel": 4,
+   "moduleLevel": 0
+  },
+  {
+   "tier": 2,
+   "golden": true,
+   "buy": 3,
+   "sell": 1,
+   "elite": 2,
+   "level": 55,
+   "skillLevel": 7,
+   "moduleLevel": 1
+  },
+  {
+   "tier": 3,
+   "golden": false,
+   "buy": 3,
+   "sell": 1,
+   "elite": 2,
+   "level": 1,
+   "skillLevel": 4,
+   "moduleLevel": 0
+  },
+  {
+   "tier": 3,
+   "golden": true,
+   "buy": 3,
+   "sell": 1,
+   "elite": 2,
+   "level": 60,
+   "skillLevel": 7,
+   "moduleLevel": 1
+  },
+  {
+   "tier": 4,
+   "golden": false,
+   "buy": 3,
+   "sell": 1,
+   "elite": 2,
+   "level": 1,
+   "skillLevel": 4,
+   "moduleLevel": 0
+  },
+  {
+   "tier": 4,
+   "golden": true,
+   "buy": 3,
+   "sell": 1,
+   "elite": 2,
+   "level": 60,
+   "skillLevel": 7,
+   "moduleLevel": 1
+  },
+  {
+   "tier": 5,
+   "golden": false,
+   "buy": 4,
+   "sell": 1,
+   "elite": 2,
+   "level": 1,
+   "skillLevel": 4,
+   "moduleLevel": 0
+  },
+  {
+   "tier": 5,
+   "golden": true,
+   "buy": 4,
+   "sell": 1,
+   "elite": 2,
+   "level": 60,
+   "skillLevel": 7,
+   "moduleLevel": 1
+  },
+  {
+   "tier": 6,
+   "golden": false,
+   "buy": 4,
+   "sell": 1,
+   "elite": 2,
+   "level": 1,
+   "skillLevel": 4,
+   "moduleLevel": 0
+  },
+  {
+   "tier": 6,
+   "golden": true,
+   "buy": 4,
+   "sell": 1,
+   "elite": 2,
+   "level": 60,
+   "skillLevel": 7,
+   "moduleLevel": 3
+  }
+ ],
+ "diySlots": 4,
+ "sources": [
+  "src-gd-kengxxiao-prev",
+  "src-prts-mengyue2"
+ ],
+ "counts": {
+  "coreBonds": 8,
+  "additionalBonds": 15,
+  "operators": 121,
+  "recruitableOperators": 110,
+  "strategies": 40,
+  "equipment": 59,
+  "events": 173,
+  "modes": 9
+ },
+ "buildIssues": [
+  "trait text differs PRTS vs gamedata: 隐现",
+  "operator 红豆 not in PRTS",
+  "operator 地灵 not in PRTS",
+  "trait text differs PRTS vs gamedata: 锡人",
+  "operator 崖心 not in PRTS",
+  "trait text differs PRTS vs gamedata: 哈洛德",
+  "trait text differs PRTS vs gamedata: 泡泡",
+  "trait text differs PRTS vs gamedata: 砾",
+  "operator 协律 not in PRTS",
+  "operator 见行者 not in PRTS",
+  "operator 巫恋 not in PRTS",
+  "trait text differs PRTS vs gamedata: 流星",
+  "trait text differs PRTS vs gamedata: 伺夜",
+  "trait text differs PRTS vs gamedata: 信仰搅拌机",
+  "trait text differs PRTS vs gamedata: 莫斯提马",
+  "trait text differs PRTS vs gamedata: 水月",
+  "trait text differs PRTS vs gamedata: 录武官",
+  "trait text differs PRTS vs gamedata: 圣约送葬人",
+  "trait text differs PRTS vs gamedata: 缇缇",
+  "trait text differs PRTS vs gamedata: 乌尔比安",
+  "trait text differs PRTS vs gamedata: 隐德来希",
+  "trait text differs PRTS vs gamedata: 寒檀",
+  "trait text differs PRTS vs gamedata: 圣聆初雪",
+  "trait text differs PRTS vs gamedata: 浊心斯卡蒂",
+  "trait text differs PRTS vs gamedata: 异客",
+  "trait text differs PRTS vs gamedata: 维娜·维多利亚",
+  "trait text differs PRTS vs gamedata: 焰影苇草",
+  "trait text differs PRTS vs gamedata: 迷迭香",
+  "trait text differs PRTS vs gamedata: 耀骑士临光",
+  "trait text differs PRTS vs gamedata: 荒芜拉普兰德",
+  "trait text differs PRTS vs gamedata: 锏",
+  "伺夜: component references unknown bond 152",
+  "伺夜: component references unknown bond 152",
+  "耀骑士临光: component references unknown bond 145",
+  "耀骑士临光: component references unknown bond 145",
+  "耀骑士临光: component references unknown bond 145",
+  "耀骑士临光: component references unknown bond 145",
+  "耀骑士临光: component references unknown bond 145",
+  "墨色真颜: component references unknown bond 幻画为真",
+  "event 圆仔·悬赏: PRTS text differs from gamedata",
+  "event “鼠王”·悬赏: PRTS text differs from gamedata",
+  "event 悬赏·飞行II: PRTS text differs from gamedata",
+  "event 悬赏·频次I: PRTS text differs from gamedata",
+  "event 悬赏·频次I: PRTS text differs from gamedata",
+  "event 悬赏·频次III: PRTS text differs from gamedata",
+  "event 悬赏·损伤I: PRTS text differs from gamedata",
+  "event 悬赏·损伤II: PRTS text differs from gamedata",
+  "event 悬赏·持续I: PRTS text differs from gamedata",
+  "event 悬赏·折射I: PRTS text differs from gamedata",
+  "event 悬赏·特异II: PRTS text differs from gamedata",
+  "event 悬赏·特异II: PRTS text differs from gamedata",
+  "event 悬赏·特异III: PRTS text differs from gamedata",
+  "event 悬赏·特异III: PRTS text differs from gamedata",
+  "event 悬赏·特异III: PRTS text differs from gamedata",
+  "event 悬赏·特异III: PRTS text differs from gamedata",
+  "event 悬赏·特异III: PRTS text differs from gamedata",
+  "event 悬赏·特异III: PRTS text differs from gamedata",
+  "event 悬赏·特异III: PRTS text differs from gamedata",
+  "event 悬赏·特异III: PRTS text differs from gamedata",
+  "event 整备: PRTS text differs from gamedata"
+ ]
+}

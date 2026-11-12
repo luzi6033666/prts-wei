@@ -1,0 +1,28 @@
+import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
+import './globals.css';
+import SiteNav from '@/components/SiteNav';
+import { getIndex } from '@/lib/data';
+
+export const metadata: Metadata = {
+  title: { default: '卫戍协议研究所', template: '%s · 卫戍协议研究所' },
+  description: '明日方舟「卫戍协议·规程」数据图鉴与攻略决策平台。数据取自客户端解包与 PRTS，标注来源与可信度。',
+};
+export const viewport: Viewport = { themeColor: '#0b0e10', width: 'device-width', initialScale: 1 };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  const idx = getIndex();
+  const seasons = idx.seasons.map((s) => ({ id: s.id, name: s.name, sequence: s.sequence, isCurrent: s.isCurrent, phase: s.phase }));
+  return (
+    <html lang="zh-CN">
+      <body className="antialiased">
+        <SiteNav seasons={seasons} current={idx.current} />
+        <main className="mx-auto max-w-7xl px-3 pb-16 md:px-6">{children}</main>
+        <footer className="border-t border-line py-6 text-center text-[11px] leading-relaxed text-dim">
+          <p>卫戍协议研究所 · 非官方玩家资料站 · 数据生成于 <span className="num">{idx.generatedAt}</span></p>
+          <p>游戏内容版权归鹰角网络所有；本站不使用官方图片、立绘与图标。数据未经实测的部分均按来源等级标注。</p>
+        </footer>
+      </body>
+    </html>
+  );
+}

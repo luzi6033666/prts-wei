@@ -1,0 +1,1142 @@
+{
+ "generatedAt": "2026-11-12T10:06:31.882Z",
+ "summary": {
+  "regulation-s1": {
+   "bonds": 26,
+   "operators": 143,
+   "strategies": 61,
+   "equipment": 70,
+   "events": 146,
+   "modes": 26
+  },
+  "alliance-2": {
+   "bonds": 23,
+   "operators": 121,
+   "strategies": 40,
+   "equipment": 59,
+   "events": 173,
+   "modes": 9
+  },
+  "alliance-1": {
+   "bonds": 18,
+   "operators": 96,
+   "strategies": 30,
+   "equipment": 46,
+   "events": 93,
+   "modes": 7
+  }
+ },
+ "counts": {
+  "error": 0,
+  "warn": 19,
+  "info": 139
+ },
+ "findings": [
+  {
+   "level": "warn",
+   "season": "regulation-s1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.115"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "bond.kjeragShip"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "bond.lateranoShip"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "bond.sargonShip"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "bond.siracusaShip"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "bond.arcaneShip"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "bond.deputShip"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "bond.emptyShip"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "bond.indomShip"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "bond.miraShip"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "bond.soloShip"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "bond.visiShip"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "op.char_183_skgoat"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "op.char_290_vigna"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "op.char_4151_tinman"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "op.char_173_slchan"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "op.char_4051_akkord"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "op.char_254_vodfox"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "op.char_4036_forcer"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "op.char_4196_reckpr"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_dusk"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_narant"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1040_acarm040"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1046_acarm046"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1048_acarm048"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1055_acarm055"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1073_acarm073"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1108_acdisney"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1110_accopy"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1111_acchal"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1117_acarm117"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.012"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.023"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.032"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.047"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.049"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.051"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.054"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.056"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.057"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.058"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.061"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.068"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.078"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.083"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.084"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.085"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.086"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.087"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.088"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.089"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.090"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.091"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.092"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.093"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.100"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.101"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.102"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.103"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.104"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.105"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.106"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.107"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.155"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.165"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.166"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.167"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.168"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.169"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.170"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.171"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.172"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.173"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_258_podego"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_306_leizi"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_181_flower"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_431_ashlok"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_294_ayer"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_332_archet"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_4036_forcer"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_1039_thorn2"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_4039_horn"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_4042_lumen"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "unlisted-item",
+   "message": "trait mentions item “开启技能时使已激活【精准】层数+1” not in shop equipment table (generated-only item)",
+   "id": "op.char_1021_kroos2"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "unlisted-item",
+   "message": "trait mentions item “开启技能时使已激活【精准】层数+2” not in shop equipment table (generated-only item)",
+   "id": "op.char_1021_kroos2"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "unlisted-item",
+   "message": "trait mentions item “开启技能时使自身所属已激活盟约层数+1” not in shop equipment table (generated-only item)",
+   "id": "op.char_171_bldsk"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "unlisted-item",
+   "message": "trait mentions item “开启技能时使自身所属已激活盟约层数+2” not in shop equipment table (generated-only item)",
+   "id": "op.char_171_bldsk"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "unlisted-item",
+   "message": "trait mentions item “范围内1名敌人进入冻结时，有60%概率使已激活的【谢拉格】层数+1” not in shop equipment table (generated-only item)",
+   "id": "op.char_1045_svash2"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "unlisted-item",
+   "message": "trait mentions item “范围内1名敌人进入冻结时，有60%概率使已激活的【谢拉格】层数+2” not in shop equipment table (generated-only item)",
+   "id": "op.char_1045_svash2"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "unlisted-item",
+   "message": "trait mentions item “【卡西米尔】每叠加3层，本干员再部署时间-1.5%，攻击速度+0.5” not in shop equipment table (generated-only item)",
+   "id": "op.char_1014_nearl2"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "unlisted-item",
+   "message": "trait mentions item “【卡西米尔】每叠加3层，攻击速度+0.5” not in shop equipment table (generated-only item)",
+   "id": "op.char_1014_nearl2"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "unlisted-item",
+   "message": "trait mentions item “【卡西米尔】每叠加3层，本干员再部署时间-3%，攻击速度+1” not in shop equipment table (generated-only item)",
+   "id": "op.char_1014_nearl2"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "unlisted-item",
+   "message": "trait mentions item “【卡西米尔】每叠加3层，攻击速度+1” not in shop equipment table (generated-only item)",
+   "id": "op.char_1014_nearl2"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "unlisted-item",
+   "message": "trait mentions item “击倒敌人时，使已激活的【叙拉古】层数+2” not in shop equipment table (generated-only item)",
+   "id": "op.char_1038_whitw2"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "bond.emptyShip"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "bond.maniShip"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_bldsk"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_amiya"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_duyaoy"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_sarkazb"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_orchid"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_justin"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_ermengard"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_lmlee"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_kirara"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_pepe"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_harold"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_sciurus"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_paganini"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_clementia"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_emperor"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_mberry"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_humus"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_quintus"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_zumama"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_yu"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_doberm"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_cathy"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_malkie"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_qalaisa"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_chen"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_damaztic"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_pith"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_dusk"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_cannot"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "strat.band_ducklord"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1048_acarm048"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1042_acarm042"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1052_acarm052"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1066_acarm066"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1070_acarm070"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1108_acdisney"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1110_accopy"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "equip.trap_1111_acchal"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.012"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.040"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.042"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.063"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.067"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.068"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.069"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.070"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.071"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.072"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_306_leizi"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_348_ceylon"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_4036_forcer"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_422_aurora"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_449_glider"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_1039_thorn2"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_134_ifrit"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "stacking trait without parsed stacking component",
+   "id": "op.char_4042_lumen"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "unlisted-item",
+   "message": "trait mentions item “当前调度中心等级” not in shop equipment table (generated-only item)",
+   "id": "op.char_306_leizi"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "unlisted-item",
+   "message": "trait mentions item “当前调度中心等级” not in shop equipment table (generated-only item)",
+   "id": "op.char_306_leizi"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "unlisted-item",
+   "message": "trait mentions item “开启技能时使已激活【精准】层数+1” not in shop equipment table (generated-only item)",
+   "id": "op.char_1021_kroos2"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "unlisted-item",
+   "message": "trait mentions item “开启技能时使已激活【精准】层数+2” not in shop equipment table (generated-only item)",
+   "id": "op.char_1021_kroos2"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "unlisted-item",
+   "message": "trait mentions item “开启技能时使自身所属已激活盟约层数+1” not in shop equipment table (generated-only item)",
+   "id": "op.char_171_bldsk"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "unlisted-item",
+   "message": "trait mentions item “开启技能时使自身所属已激活盟约层数+2” not in shop equipment table (generated-only item)",
+   "id": "op.char_171_bldsk"
+  }
+ ]
+}

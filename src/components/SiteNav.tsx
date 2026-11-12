@@ -1,0 +1,73 @@
+'use client';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { useState } from 'react';
+
+export interface NavSeason { id: string; name: string; sequence: string | null; isCurrent: boolean; phase: string }
+
+const SEASON_LINKS: [string, string][] = [
+  ['', '概览'], ['bonds', '盟约'], ['operators', '干员'], ['strategies', '策略'], ['equipment', '装备'],
+  ['events', '机变'], ['modes', '模式'], ['graph', '关系图'], ['guides', '攻略'], ['calculator', '计算器'],
+];
+const GLOBAL_LINKS: [string, string][] = [['/search/', '搜索'], ['/sources/', '来源'], ['/data-status/', '数据状态'], ['/methodology/', '方法']];
+
+export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; current: string }) {
+  const path = usePathname() ?? '/';
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const segs = path.split('/').filter(Boolean);
+  const inSeason = seasons.some((s) => s.id === segs[0]);
+  const season = inSeason ? segs[0] : current;
+  const section = inSeason ? segs[1] ?? '' : path === '/' ? '' : null;
+  const sObj = seasons.find((s) => s.id === season);
+
+  const switchTo = (id: string) => {
+    const sec = section && SEASON_LINKS.some(([k]) => k === section) ? section + '/' : '';
+    setOpen(false);
+    router.push('/' + id + '/' + sec);
+  };
+
+  const linkCls = (active: boolean) =>
+    'block whitespace-nowrap px-2.5 py-1.5 text-[13px] transition-colors ' + (active ? 'text-accent bg-accent/10 border-b border-accent lg:border-b-2' : 'text-muted hover:text-ink');
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-3 py-2 md:px-6">
+        <Link href="/" className="flex shrink-0 items-center gap-2" onClick={() => setOpen(false)}>
+          <span className="cut-sm grid h-7 w-7 place-items-center bg-accent text-[13px] font-black text-bg">卫</span>
+          <span className="leading-tight">
+            <span className="block text-sm font-semibold tracking-wider">卫戍协议研究所</span>
+            <span className="num block text-[10px] tracking-[0.18em] text-dim">PROTOCOL LAB</span>
+          </span>
+        </Link>
+        <label className="ml-auto flex items-center gap-1 text-xs text-muted lg:ml-4">
+          <span className="hidden sm:inline">赛季</span>
+          <select
+            aria-label="切换赛季"
+            value={season}
+            onChange={(e) => switchTo(e.target.value)}
+            className={'max-w-[9.5rem] border bg-panel sm:max-w-[14rem] px-1.5 py-1 text-xs text-ink outline-none focus:border-accent ' + (sObj && !sObj.isCurrent ? 'border-warn text-warn' : 'border-line2')}
+          >
+            {seasons.map((s) => (
+              <option key={s.id} value={s.id}>{s.name}{s.sequence ? ' 序列' + s.sequence : ''}{s.isCurrent ? '（当前）' : '（历史）'}</option>
+            ))}
+          </select>
+        </label>
+        <button type="button" className="shrink-0 whitespace-nowrap border border-line2 px-2 py-1 text-xs text-ink lg:hidden" aria-expanded={open} aria-label="展开导航" onClick={() => setOpen((v) => !v)}>
+          {open ? '收起' : '菜单'}
+        </button>
+      </div>
+      <nav className={(open ? 'block' : 'hidden') + ' border-t border-line lg:block'}>
+        <div className="mx-auto flex max-w-7xl flex-col px-3 py-1 md:px-6 lg:flex-row lg:items-center lg:gap-0.5 lg:overflow-x-auto lg:py-0">
+          {SEASON_LINKS.map(([k, label]) => (
+            <Link key={k} href={'/' + season + '/' + (k ? k + '/' : '')} className={linkCls(section === k)} onClick={() => setOpen(false)}>{label}</Link>
+          ))}
+          <span className="mx-2 hidden h-4 w-px bg-line2 lg:block" />
+          {GLOBAL_LINKS.map(([to, label]) => (
+            <Link key={to} href={to} className={linkCls(path === to || path + '/' === to)} onClick={() => setOpen(false)}>{label}</Link>
+          ))}
+        </div>
+      </nav>
+    </header>
+  );
+}

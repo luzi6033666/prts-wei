@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers static-assets deployment (no server code). Build first: npm run build → out/
+  "name": "protocol-lab",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "prts.luzi66.de", "custom_domain": true }],
+  "observability": { "enabled": false }
+}

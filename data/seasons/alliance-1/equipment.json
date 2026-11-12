@@ -1,0 +1,2164 @@
+[
+ {
+  "id": "equip.trap_1041_acarm041",
+  "seasonId": "alliance-1",
+  "name": "维式重锤",
+  "trapId": "trap_1041_acarm041",
+  "type": "EQUIP",
+  "tier": 1,
+  "price": 1,
+  "hideInShop": false,
+  "effect": {
+   "base": "攻击力+10%",
+   "advanced": "攻击力+20%",
+   "textPrts": "【基础】攻击力+10%\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+20%|1|文本颜色=white}}}}"
+  },
+  "params": {
+   "key": "attr_common_global_buff",
+   "atk": 0.1
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.victoriaShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "一柄曾在维多利亚的工厂内铸造和平的重锤。\n“用同样的铁与火，去终结那场战争。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_1_01_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1046_acarm046",
+  "seasonId": "alliance-1",
+  "name": "阿戈尔重刃",
+  "trapId": "trap_1046_acarm046",
+  "type": "EQUIP",
+  "tier": 1,
+  "price": 1,
+  "hideInShop": false,
+  "effect": {
+   "base": "攻击力+35%，攻击速度-10",
+   "advanced": "攻击力+60%，攻击速度-10",
+   "textPrts": "【基础】攻击力+35%，攻击速度-10\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+60%|1|文本颜色=white}}，攻击速度-10}}"
+  },
+  "params": {
+   "key": "attr_common_global_buff",
+   "atk": 0.35,
+   "attack_speed": -10.0
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.egirShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "一把曾在阿戈尔的漩涡里击碎浪涛的重刃。\n“直面那些你必将战胜的目标，证明你比它们更强大。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_1_02_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1047_acarm047",
+  "seasonId": "alliance-1",
+  "name": "坚守盾牌",
+  "trapId": "trap_1047_acarm047",
+  "type": "EQUIP",
+  "tier": 1,
+  "price": 1,
+  "hideInShop": false,
+  "effect": {
+   "base": "防御力+35%",
+   "advanced": "防御力+60%",
+   "textPrts": "【基础】防御力+35%\n{{color|#b78000|【进阶】防御力{{发光|#b78000|+60%|1|文本颜色=white}}}}"
+  },
+  "params": {
+   "key": "attr_common_global_buff",
+   "def": 0.35
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.steadShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "一面属于坚守之人的盾牌。\n“推击、拨挡、压制，主动防御的基础在于对盾的运用。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_1_03_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1048_acarm048",
+  "seasonId": "alliance-1",
+  "name": "奥术法阵",
+  "trapId": "trap_1048_acarm048",
+  "type": "EQUIP",
+  "tier": 1,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "法术抗性+20",
+   "advanced": "法术抗性+35",
+   "textPrts": null
+  },
+  "params": {
+   "key": "attr_common_global_buff",
+   "magic_resistance": 20.0
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": null,
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_1_04_e_a"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1056_acarm056",
+  "seasonId": "alliance-1",
+  "name": "不屈弹射器",
+  "trapId": "trap_1056_acarm056",
+  "type": "EQUIP",
+  "tier": 1,
+  "price": 1,
+  "hideInShop": false,
+  "effect": {
+   "base": "再部署时间-30%，生命值-30%",
+   "advanced": "再部署时间-50%，生命值-30%",
+   "textPrts": "【基础】再部署时间-30%，生命值-30%\n{{color|#b78000|【进阶】再部署时间{{发光|#b78000|-50%|1|文本颜色=white}}，生命值-30%}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm056_global_buff",
+   "respawn_time": -0.3,
+   "max_hp": -0.3
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.indomShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [
+    {
+     "kind": "redeploy",
+     "triggers": [
+      "in_battle"
+     ],
+     "event": "deploy",
+     "raw": "再部署时间-30%，生命值-30%"
+    }
+   ],
+   "advanced": [
+    {
+     "kind": "redeploy",
+     "triggers": [
+      "in_battle"
+     ],
+     "event": "deploy",
+     "raw": "再部署时间-50%，生命值-30%"
+    }
+   ]
+  },
+  "description": "一台属于不屈之人的弹射器。\n“它能让你在各个平台间快速移动，前提是你学会使用它，而不是摔个佩洛啃泥。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_1_05_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1040_acarm040",
+  "seasonId": "alliance-1",
+  "name": "炎国短刀",
+  "trapId": "trap_1040_acarm040",
+  "type": "EQUIP",
+  "tier": 2,
+  "price": 1,
+  "hideInShop": false,
+  "effect": {
+   "base": "每开启一次技能，获得5%的攻击力加成（最多叠加10次）",
+   "advanced": "每开启一次技能，获得8%的攻击力加成（最多叠加10次）",
+   "textPrts": "【基础】每开启一次技能，获得5%的攻击力加成（最多叠加10次)\n{{color|#b78000|【进阶】每开启一次技能，获得{{发光|#b78000|8%|1|文本颜色=white}}的攻击力加成（最多叠加10次)}}"
+  },
+  "params": {
+   "key": "act1vautochess_equip_acarm024_global_buff",
+   "prob": 1.0,
+   "atk": 0.05,
+   "atk_buff_cnt": 10.0
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.yanShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "一把曾在炎国的江湖上铲除不义的短刀。\n“拔刀之前，先想清楚是否值得。拔出刀后，就不可再犹豫。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_2_02_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1042_acarm042",
+  "seasonId": "alliance-1",
+  "name": "灼燃维式重锤",
+  "trapId": "trap_1042_acarm042",
+  "type": "EQUIP",
+  "tier": 2,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "攻击力+25%；造成法术伤害附带相当于10%伤害的灼燃损伤",
+   "advanced": "攻击力+40%；造成法术伤害附带相当于10%伤害的灼燃损伤",
+   "textPrts": "【基础】攻击力+25%；造成法术伤害附带相当于10%伤害的灼燃损伤\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+40%|1|文本颜色=white}}；造成法术伤害附带相当于10%伤害的灼燃损伤}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm042_global_buff",
+   "atk": 0.25,
+   "damage_scale": 0.1,
+   "big_hammer": "chess_item_6_04_e"
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.victoriaShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的火焰更旺。\n“用同样的铁与火，去终结那场战争。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_2_03_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1043_acarm043",
+  "seasonId": "alliance-1",
+  "name": "坚固维式重锤",
+  "trapId": "trap_1043_acarm043",
+  "type": "EQUIP",
+  "tier": 2,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "攻击力+25%；首次受到致命伤害时生命值不低于1，持续15秒",
+   "advanced": "攻击力+40%；首次受到致命伤害时生命值不低于1，持续15秒",
+   "textPrts": "【基础】攻击力+25%；首次受到致命伤害时生命值不低于1，持续15秒\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+40%|1|文本颜色=white}}；首次受到致命伤害时生命值不低于1，持续15秒}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm043_global_buff",
+   "atk": 0.25,
+   "undeadable_duration": 15.0,
+   "big_hammer": "chess_item_6_04_e"
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.victoriaShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的质地更硬。\n“用同样的铁与火，去终结那场战争。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_2_04_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1044_acarm044",
+  "seasonId": "alliance-1",
+  "name": "加速维式重锤",
+  "trapId": "trap_1044_acarm044",
+  "type": "EQUIP",
+  "tier": 2,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "攻击力+25%；攻击速度+30",
+   "advanced": "攻击力+40%；攻击速度+30",
+   "textPrts": "【基础】攻击力+25%；攻击速度+30\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+40%|1|文本颜色=white}}；攻击速度+30}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm044_global_buff",
+   "atk": 0.25,
+   "attack_speed": 30.0,
+   "big_hammer": "chess_item_6_04_e"
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.victoriaShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的势头更猛。\n“用同样的铁与火，去终结那场战争。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_2_05_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1045_acarm045",
+  "seasonId": "alliance-1",
+  "name": "战栗维式重锤",
+  "trapId": "trap_1045_acarm045",
+  "type": "EQUIP",
+  "tier": 2,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "攻击力+25%；若携带者是地面干员则攻击时有8%概率使目标战栗2秒",
+   "advanced": "攻击力+40%；若携带者是地面干员则攻击时有8%概率使目标战栗2秒",
+   "textPrts": "【基础】攻击力+25%；若携带者是地面干员则{{修正|造成伤害时|原文=攻击时|原因=6|group=战栗维式重锤|name=并非攻击}}有8%概率使目标战栗2秒\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+40%|1|文本颜色=white}}；若携带者是地面干员则{{修正|造成伤害时|原文=攻击时|原因=6|group=战栗维式重锤|name=并非攻击}}有8%概率使目标战栗2秒}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm045_global_buff",
+   "atk": 0.25,
+   "prob": 0.08,
+   "disarmed_duration": 2.0,
+   "big_hammer": "chess_item_6_04_e"
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.victoriaShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的威名更盛。\n“用同样的铁与火，去终结那场战争。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_2_06_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1049_acarm049",
+  "seasonId": "alliance-1",
+  "name": "歌利亚头盔",
+  "trapId": "trap_1049_acarm049",
+  "type": "EQUIP",
+  "tier": 2,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "生命值+35%；部署时若身前一格没有其他干员，生命值额外+25%",
+   "advanced": "生命值+60%；部署时若身前一格没有其他干员，生命值额外+40%",
+   "textPrts": "【基础】生命值+35%；部署时若身前一格没有其他干员，生命值额外+25%\n{{color|#b78000|【进阶】生命值{{发光|#b78000|+60%|1|文本颜色=white}}；部署时若身前一格没有其他干员，生命值额外{{发光|#b78000|+40%|1|文本颜色=white}}}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm049_global_buff",
+   "init_max_hp": 0.35,
+   "ex_max_hp": 0.25
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“锅炉工先生经常看着这个头盔发呆，他在想什么呢？”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_2_01_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1051_acarm051",
+  "seasonId": "alliance-1",
+  "name": "迅捷作战粮",
+  "trapId": "trap_1051_acarm051",
+  "type": "EQUIP",
+  "tier": 2,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "部署时，获得3点技力；每有一个同盟约的其他干员，额外获得3点技力",
+   "advanced": "部署时，获得6点技力；每有一个同盟约的其他干员，额外获得6点技力",
+   "textPrts": "【基础】部署时，获得3点技力；每有一个同盟约的其他干员，额外获得3点技力\n{{color|#b78000|【进阶】部署时，获得{{发光|#b78000|6点|1|文本颜色=white}}技力；每有一个同盟约的其他干员，额外获得{{发光|#b78000|6点|1|文本颜色=white}}技力}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm051_global_buff",
+   "sp_each_person": 3.0
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.swiftShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [
+    {
+     "kind": "sp_support",
+     "triggers": [
+      "in_battle"
+     ],
+     "event": "deploy",
+     "raw": "部署时，获得3点技力；每有一个同盟约的其他干员，额外获得3点技力"
+    }
+   ],
+   "advanced": [
+    {
+     "kind": "sp_support",
+     "triggers": [
+      "in_battle"
+     ],
+     "event": "deploy",
+     "raw": "部署时，获得6点技力；每有一个同盟约的其他干员，额外获得6点技力"
+    }
+   ]
+  },
+  "description": "一份属于迅捷之人的作战粮。\n“它的作用是提供能量，不是满足口腹之欲。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_2_07_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1052_acarm052",
+  "seasonId": "alliance-1",
+  "name": "有限加速器",
+  "trapId": "trap_1052_acarm052",
+  "type": "EQUIP",
+  "tier": 2,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "每次攻击或治疗后，本场战斗中攻击速度+1，最高60层",
+   "advanced": "每次攻击或治疗后，本场战斗中攻击速度+2，最高60层",
+   "textPrts": "【基础】{{修正|每对一个单位造成伤害或治疗，就令自身在|原文=每次攻击或治疗后，|原因=6|group=有限加速器|name=并非攻击或治疗}}本场战斗中攻击速度+1，最高60层\n{{color|#b78000|【进阶】{{修正|每对一个单位造成伤害或治疗，就令自身在|原文=每次攻击或治疗后，|原因=6|group=有限加速器|name=并非攻击或治疗}}本场战斗中攻击速度{{发光|#b78000|+2|1|文本颜色=white}}，最高60层}}"
+  },
+  "params": {
+   "key": "act1vautochess_equip_acarm037_global_buff",
+   "attack_speed": 1.0,
+   "max_buff_cnt": 60.0,
+   "atk": 0.0
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“通过触摸有限的极致，我们得以观察无限的边缘。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_2_08_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1053_acarm053",
+  "seasonId": "alliance-1",
+  "name": "激光发射器",
+  "trapId": "trap_1053_acarm053",
+  "type": "EQUIP",
+  "tier": 2,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "攻击无视目标25%法术抗性",
+   "advanced": "攻击无视目标40%法术抗性",
+   "textPrts": "【基础】攻击无视目标25%法术抗性\n{{color|#b78000|【进阶】攻击无视目标{{发光|#b78000|40%|1|文本颜色=white}}法术抗性}}"
+  },
+  "params": {
+   "key": "magic_penetrate_global_buff",
+   "magic_resist_penetrate": 0.25
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“除了有定位与穿透效用，也可作为诱饵使用。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_2_09_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1054_acarm054",
+  "seasonId": "alliance-1",
+  "name": "蜂鸣器",
+  "trapId": "trap_1054_acarm054",
+  "type": "EQUIP",
+  "tier": 2,
+  "price": 1,
+  "hideInShop": false,
+  "effect": {
+   "base": "更容易受到攻击",
+   "advanced": "更容易受到攻击，生命值+30%",
+   "textPrts": "【基础】更容易受到攻击\n{{color|#b78000|【进阶】更容易受到攻击，{{发光|#b78000|生命值+30%|1|文本颜色=white}}}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm054_global_buff",
+   "taunt_level": 1.0
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“你们去救伤员，我来对付这些混蛋！”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_2_10_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1050_acarm050",
+  "seasonId": "alliance-1",
+  "name": "萨尔贡浓茶",
+  "trapId": "trap_1050_acarm050",
+  "type": "EQUIP",
+  "tier": 3,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "技力自然回复速度+0.15/秒",
+   "advanced": "技力自然回复速度+0.25/秒",
+   "textPrts": "【基础】技力自然回复速度+0.15/秒\n{{color|#b78000|【进阶】技力自然回复速度{{发光|#b78000|+0.25/秒|1|文本颜色=white}}}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm050_global_buff",
+   "sp_recovery_per_sec": 0.15
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.sargonShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [
+    {
+     "kind": "sp_support",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "技力自然回复速度+0.15/秒"
+    }
+   ],
+   "advanced": [
+    {
+     "kind": "sp_support",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "技力自然回复速度+0.25/秒"
+    }
+   ]
+  },
+  "description": "一种曾在萨尔贡的荒漠中救人性命的浓茶。\n“别畏惧苦涩，它能让你保持清醒，清醒地活下去。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_3_04_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1055_acarm055",
+  "seasonId": "alliance-1",
+  "name": "伪装服",
+  "trapId": "trap_1055_acarm055",
+  "type": "EQUIP",
+  "tier": 3,
+  "price": 1,
+  "hideInShop": false,
+  "effect": {
+   "base": "部署后25秒内获得迷彩",
+   "advanced": "部署后50秒内获得迷彩",
+   "textPrts": "【基础】部署后25秒内获得迷彩\n{{color|#b78000|【进阶】部署后{{发光|#b78000|50秒|1|文本颜色=white}}内获得迷彩}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm055_global_buff",
+   "camouflage_duration": 25.0
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“我会让你们记住这份教训，我将让你们永远对暗处怀有恐惧。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_3_05_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1057_acarm057",
+  "seasonId": "alliance-1",
+  "name": "拉特兰桥夹",
+  "trapId": "trap_1057_acarm057",
+  "type": "EQUIP",
+  "tier": 3,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "子弹类技能首次剩余一发子弹时有40%概率恢复40%的子弹",
+   "advanced": "子弹类技能首次剩余一发子弹时有70%概率恢复40%的子弹",
+   "textPrts": "【基础】子弹类技能首次剩余一发子弹时有40%概率恢复40%的子弹\n{{color|#b78000|【进阶】子弹类技能首次剩余一发子弹时有40%概率恢复{{发光|#b78000|70%|1|文本颜色=white}}的子弹}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm057_global_buff",
+   "prob": 0.4,
+   "ammo_percent": 0.4
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.lateranoShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "一个曾在拉特兰的夜空里引发大爆炸的桥夹。\n“开火，别停下！克里夫，我们三个一定能闯出比这更辉煌的事业！”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_3_01_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1060_acarm060",
+  "seasonId": "alliance-1",
+  "name": "防暴盾",
+  "trapId": "trap_1060_acarm060",
+  "type": "EQUIP",
+  "tier": 3,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "阻挡敌人时，受到来自非自身阻挡单位的伤害降低40%",
+   "advanced": "阻挡敌人时，受到来自非自身阻挡单位的伤害降低70%",
+   "textPrts": "【基础】阻挡敌人时，受到来自非自身阻挡单位的伤害降低40%\n{{color|#b78000|【进阶】阻挡敌人时，受到来自非自身阻挡单位的伤害降低{{发光|#b78000|70%|1|文本颜色=white}}}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm060_global_buff",
+   "damage_scale": 0.6
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“我会保护好我的队友，我会保护好我自己。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_3_06_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1063_acarm063",
+  "seasonId": "alliance-1",
+  "name": "精准狙击镜",
+  "trapId": "trap_1063_acarm063",
+  "type": "EQUIP",
+  "tier": 3,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "攻击距离自身3格及以上的目标时，伤害提高25%",
+   "advanced": "攻击距离自身3格及以上的目标时，伤害提高40%",
+   "textPrts": "【基础】{{修正|对距离自身3格及以上的目标造成的伤害|原文=攻击距离自身3格及以上的目标时，伤害|原因=6|group=精准狙击镜|name=并非攻击}}提高25%\n{{color|#b78000|【进阶】{{修正|对距离自身3格及以上的目标造成的伤害|原文=攻击距离自身3格及以上的目标时，伤害|原因=6|group=精准狙击镜|name=并非攻击}}提高{{发光|#b78000|40%|1|文本颜色=white}}}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm063_global_buff",
+   "radius": 3.0,
+   "damage_scale": 1.25
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.preciShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "一个属于精准之人的狙击镜。\n“定住身形，盯紧目标，钉死敌人。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_3_02_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1064_acarm064",
+  "seasonId": "alliance-1",
+  "name": "突袭手雷",
+  "trapId": "trap_1064_acarm064",
+  "type": "EQUIP",
+  "tier": 3,
+  "price": 1,
+  "hideInShop": false,
+  "effect": {
+   "base": "每次部署后的8秒内，攻击时使目标晕眩2秒",
+   "advanced": "每次部署后的12秒内，攻击时使目标晕眩2秒",
+   "textPrts": "【基础】每次部署后的8秒内，{{修正|造成伤害时|原文=攻击时|原因=6|group=突袭手雷|name=并非攻击}}使目标晕眩2秒\n{{color|#b78000|【进阶】每次部署后的{{发光|#b78000|12秒|1|文本颜色=white}}内，{{修正|造成伤害时|原文=攻击时|原因=6|group=突袭手雷|name=并非攻击}}使目标晕眩2秒}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm064_global_buff",
+   "stun": 2.0,
+   "duration": 8.0
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.raidShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "一枚属于突袭之人的手雷。\n“就是现在！！！”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_3_03_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1058_acarm058",
+  "seasonId": "alliance-1",
+  "name": "催泪瓦斯",
+  "trapId": "trap_1058_acarm058",
+  "type": "EQUIP",
+  "tier": 4,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "攻击时有3%概率使目标获得一层麻痹",
+   "advanced": "攻击时有5%概率使目标获得一层麻痹",
+   "textPrts": "【基础】{{修正|造成伤害时|原文=攻击时|原因=6|group=催泪瓦斯|name=并非攻击}}有3%概率使目标获得一层麻痹\n{{color|#b78000|【进阶】{{修正|造成伤害时|原文=攻击时|原因=6|group=催泪瓦斯|name=并非攻击}}有{{发光|#b78000|5%|1|文本颜色=white}}概率使目标获得一层麻痹}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm058_global_buff",
+   "prob": 0.03
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“它能让目标痛到打滚，使用前一定要确认好风向。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_4_01_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1059_acarm059",
+  "seasonId": "alliance-1",
+  "name": "浓缩嗅盐",
+  "trapId": "trap_1059_acarm059",
+  "type": "EQUIP",
+  "tier": 4,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "生命值大于80%时，免疫晕眩、冻结等特殊状态",
+   "advanced": "生命值大于50%时，免疫晕眩、冻结等特殊状态",
+   "textPrts": "【基础】生命值大于80%时，免疫晕眩、冻结等特殊状态\n{{color|#b78000|【进阶】生命值大于{{发光|#b78000|50%|1|文本颜色=white}}时，免疫晕眩、冻结等特殊状态}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm059_global_buff",
+   "hp_ratio": 0.8
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“增强了烈性的配方，能让你保持清醒，前提是你能忍受那种奇特的味道。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_4_05_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1061_acarm061",
+  "seasonId": "alliance-1",
+  "name": "护盾无人机",
+  "trapId": "trap_1061_acarm061",
+  "type": "EQUIP",
+  "tier": 4,
+  "price": 3,
+  "hideInShop": false,
+  "effect": {
+   "base": "治疗时有10%概率使目标获得1层护盾（最多1层）",
+   "advanced": "治疗时有15%概率使目标获得1层护盾（最多1层）",
+   "textPrts": "【基础】治疗时有10%概率使目标获得1层护盾(最多1层)\n{{color|#b78000|【进阶】治疗时有{{发光|#b78000|15%|1|文本颜色=white}}概率使目标获得1层护盾(最多1层)}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm061_global_buff",
+   "prob": 0.1,
+   "max_stack_cnt": 1.0
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“你可以用它来挡住一些攻击，它并不介意。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_4_06_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1062_acarm062",
+  "seasonId": "alliance-1",
+  "name": "谢拉格不融冰",
+  "trapId": "trap_1062_acarm062",
+  "type": "EQUIP",
+  "tier": 4,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "攻击时有18%概率对目标施加1秒的寒冷",
+   "advanced": "攻击时有30%概率对目标施加1秒的寒冷",
+   "textPrts": "【基础】{{修正|造成伤害时|原文=攻击时|原因=6|group=谢拉格不融冰|name=并非攻击}}有18%概率对目标施加1秒的寒冷\n{{color|#b78000|【进阶】{{修正|造成伤害时|原文=攻击时|原因=6|group=谢拉格不融冰|name=并非攻击}}有{{发光|#b78000|30%|1|文本颜色=white}}概率对目标施加1秒的寒冷}}"
+  },
+  "params": {
+   "key": "act1vautochess_equip_acarm003_global_buff",
+   "prob": 0.18,
+   "cold": 1.0
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.kjeragShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [
+    {
+     "kind": "debuff",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "攻击时有18%概率对目标施加1秒的寒冷"
+    }
+   ],
+   "advanced": [
+    {
+     "kind": "debuff",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "攻击时有30%概率对目标施加1秒的寒冷"
+    }
+   ]
+  },
+  "description": "一块曾在谢拉格的山峰上见证日月升落的不融冰。\n“让自己冷静下来，如同冰川，不可被撼动，却能摧毁一切。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_4_02_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1065_acarm065",
+  "seasonId": "alliance-1",
+  "name": "休眠子裔",
+  "trapId": "trap_1065_acarm065",
+  "type": "EQUIP",
+  "tier": 4,
+  "price": 1,
+  "hideInShop": false,
+  "effect": {
+   "base": "每攻击1个目标，回复自身2%最大生命值",
+   "advanced": "每攻击1个目标，回复自身4%最大生命值",
+   "textPrts": "【基础】{{修正|每对一个目标造成伤害就|原文=每攻击1个目标，|原因=6|group=休眠子裔|name=并非攻击}}回复自身2%最大生命值\n{{color|#b78000|【进阶】{{修正|每对一个目标造成伤害就|原文=每攻击1个目标，|原因=6|group=休眠子裔|name=并非攻击}}回复自身{{发光|#b78000|4%|1|文本颜色=white}}最大生命值}}"
+  },
+  "params": {
+   "key": "act1vautochess_equip_acarm025_global_buff",
+   "hp_ratio": 0.02
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“别把袋子戳破了，你不会想和这些小家伙亲密接触的。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_4_03_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1066_acarm066",
+  "seasonId": "alliance-1",
+  "name": "盟约之币",
+  "trapId": "trap_1066_acarm066",
+  "type": "EQUIP",
+  "tier": 4,
+  "price": 3,
+  "hideInShop": false,
+  "effect": {
+   "base": "装备时销毁，并随机获得1~6资金",
+   "advanced": "装备时销毁，并随机获得2~12资金",
+   "textPrts": null
+  },
+  "params": {
+   "min": 1.0,
+   "max": 6.0
+  },
+  "giveBondId": null,
+  "themeBondId": "bond.investShip",
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [
+    {
+     "kind": "economy_gold",
+     "triggers": [
+      "on_equip"
+     ],
+     "event": null,
+     "raw": "装备时销毁，并随机获得1~6资金"
+    }
+   ],
+   "advanced": [
+    {
+     "kind": "economy_gold",
+     "triggers": [
+      "on_equip"
+     ],
+     "event": null,
+     "raw": "装备时销毁，并随机获得2~12资金"
+    }
+   ]
+  },
+  "description": null,
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_4_04_e_a"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1067_acarm067",
+  "seasonId": "alliance-1",
+  "name": "双模机械臂",
+  "trapId": "trap_1067_acarm067",
+  "type": "EQUIP",
+  "tier": 4,
+  "price": 4,
+  "hideInShop": false,
+  "effect": {
+   "base": "攻击力+10%，自身造成物理和法术伤害时，伤害类型转化为弱点伤害",
+   "advanced": "攻击力+20%，自身造成物理和法术伤害时，伤害类型转化为弱点伤害",
+   "textPrts": "【基础】攻击力+10%，自身造成物理和法术伤害时，伤害类型转化为弱点伤害\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+20%|1|文本颜色=white}}，自身造成物理和法术伤害时，伤害类型转化为弱点伤害}}"
+  },
+  "params": {
+   "key": "attr_common_global_buff",
+   "atk": 0.1
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [
+    {
+     "kind": "damage_type",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "攻击力+10%，自身造成物理和法术伤害时，伤害类型转化为弱点伤害"
+    }
+   ],
+   "advanced": [
+    {
+     "kind": "damage_type",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "攻击力+20%，自身造成物理和法术伤害时，伤害类型转化为弱点伤害"
+    }
+   ]
+  },
+  "description": "“是的，这台设备能帮上你不小的忙，但要获得胜利，还是得靠你自己。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_4_07_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1068_acarm068",
+  "seasonId": "alliance-1",
+  "name": "M3茧甲",
+  "trapId": "trap_1068_acarm068",
+  "type": "EQUIP",
+  "tier": 4,
+  "price": 3,
+  "hideInShop": false,
+  "effect": {
+   "base": "战斗阶段被击倒时立刻复活（一场战斗仅1次）",
+   "advanced": "战斗阶段被击倒时立刻复活（一场战斗仅2次）",
+   "textPrts": "【基础】战斗阶段被击倒时立刻复活（一场战斗仅1次）\n{{color|#b78000|【进阶】战斗阶段被击倒时立刻复活（一场战斗仅{{发光|#b78000|2次|1|文本颜色=white}}）}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm068_global_buff",
+   "max_respawn_cnt": 1.0
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“她听懂了你说的那句谢谢，她很高兴能救下你。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_4_08_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1069_acarm069",
+  "seasonId": "alliance-1",
+  "name": "拟态物质",
+  "trapId": "trap_1069_acarm069",
+  "type": "EQUIP",
+  "tier": 5,
+  "price": 4,
+  "hideInShop": false,
+  "effect": {
+   "base": "装备时销毁，若已拥有至少2名该初始干员，则再获得1名该初始干员；否则随机获得1名同盟约初始干员",
+   "advanced": "装备时销毁，若已拥有至少2名该初始干员，则再获得1名该初始干员；否则随机获得1名同盟约初始干员",
+   "textPrts": "【基础&进阶】装备时销毁，若已拥有至少2名该初始干员，则再获得1名该初始干员；否则随机获得1名同盟约初始干员"
+  },
+  "params": {},
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 100,
+  "fuse": null,
+  "components": {
+   "base": [
+    {
+     "kind": "unit_gain",
+     "triggers": [
+      "on_equip"
+     ],
+     "event": null,
+     "raw": "装备时销毁，若已拥有至少2名该初始干员，则再获得1名该初始干员；否则随机获得1名同盟约初始干员"
+    }
+   ],
+   "advanced": [
+    {
+     "kind": "unit_gain",
+     "triggers": [
+      "on_equip"
+     ],
+     "event": null,
+     "raw": "装备时销毁，若已拥有至少2名该初始干员，则再获得1名该初始干员；否则随机获得1名同盟约初始干员"
+    }
+   ]
+  },
+  "description": "“这是一份礼物，你可以让它变成任何你想要的样子。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_5_01_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1071_acarm071",
+  "seasonId": "alliance-1",
+  "name": "博士投影",
+  "trapId": "trap_1071_acarm071",
+  "type": "EQUIP",
+  "tier": 5,
+  "price": 5,
+  "hideInShop": false,
+  "effect": {
+   "base": "任意干员可装备，下个回合开始时销毁，并使该干员晋升为精锐干员",
+   "advanced": "任意干员可装备，立即使该干员晋升为精锐干员",
+   "textPrts": "【基础】任意干员可装备，下个回合开始时销毁，并使该干员晋升为精锐干员\n{{color|#b78000|【进阶】任意干员可装备，{{修正|装备时销毁，|原因=7|group=注|bc=#e3e3e3}}{{发光|#b78000|立即使该干员晋升为精锐干员|1|文本颜色=white}}}}"
+  },
+  "params": {},
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“仔细听，博士正在布置任务。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_5_02_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1075_acarm075",
+  "seasonId": "alliance-1",
+  "name": "寻呼模块",
+  "trapId": "trap_1075_acarm075",
+  "type": "EQUIP",
+  "tier": 5,
+  "price": 4,
+  "hideInShop": false,
+  "effect": {
+   "base": "装备时销毁，立即特殊刷新一次商店，仅出现与该干员有相同盟约的干员",
+   "advanced": "装备时销毁，立即特殊刷新一次商店，仅出现与该干员有相同盟约的干员",
+   "textPrts": "【基础&进阶】装备时销毁，立即特殊刷新一次商店，仅出现与该干员有相同盟约的干员"
+  },
+  "params": {},
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 100,
+  "fuse": null,
+  "components": {
+   "base": [
+    {
+     "kind": "economy_refresh",
+     "triggers": [
+      "on_equip"
+     ],
+     "event": null,
+     "raw": "装备时销毁，立即特殊刷新一次商店，仅出现与该干员有相同盟约的干员"
+    }
+   ],
+   "advanced": [
+    {
+     "kind": "economy_refresh",
+     "triggers": [
+      "on_equip"
+     ],
+     "event": null,
+     "raw": "装备时销毁，立即特殊刷新一次商店，仅出现与该干员有相同盟约的干员"
+    }
+   ]
+  },
+  "description": "“呼叫调度中心，呼叫调度中心，我们已准备好接收指令。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_5_03_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1109_acarm109",
+  "seasonId": "alliance-1",
+  "name": "信标",
+  "trapId": "trap_1109_acarm109",
+  "type": "EQUIP",
+  "tier": 5,
+  "price": 1,
+  "hideInShop": false,
+  "effect": {
+   "base": "装备时，目标干员和本装备销毁并自动选取1位在场相应盟约人数最多的队友，下个休整期向其发送1个同品质的同名干员\n若无符合条件者则返还该干员\n无法装备给自选干员",
+   "advanced": "装备时，目标干员和本装备销毁并自动选取1位在场相应盟约人数最多的队友，下个休整期向其发送1个同品质的同名干员\n若无符合条件者则返还该干员\n无法装备给自选干员",
+   "textPrts": "【基础&进阶】装备时，目标干员和本装备销毁并自动选取1位在场相应盟约人数最多的队友，下个休整期向其发送1个同品质的同名干员\n若无符合条件者则返还该干员\n无法装备给自选干员"
+  },
+  "params": {},
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 100,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": null,
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_5_04_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1070_acarm070",
+  "seasonId": "alliance-1",
+  "name": "人事部文档",
+  "trapId": "trap_1070_acarm070",
+  "type": "EQUIP",
+  "tier": 6,
+  "price": 5,
+  "hideInShop": false,
+  "effect": {
+   "base": "装备时销毁，最大可部署人数变为9",
+   "advanced": "装备时销毁，最大可部署人数变为9",
+   "textPrts": "【基础&进阶】装备时销毁，最大可部署人数变为9"
+  },
+  "params": {
+   "count": 9.0
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 100,
+  "fuse": null,
+  "components": {
+   "base": [
+    {
+     "kind": "board_size",
+     "triggers": [
+      "on_equip"
+     ],
+     "event": null,
+     "raw": "装备时销毁，最大可部署人数变为9"
+    }
+   ],
+   "advanced": [
+    {
+     "kind": "board_size",
+     "triggers": [
+      "on_equip"
+     ],
+     "event": null,
+     "raw": "装备时销毁，最大可部署人数变为9"
+    }
+   ]
+  },
+  "description": "“新来的这家伙肯定能帮上忙，不是吗？”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_6_07_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1072_acarm072",
+  "seasonId": "alliance-1",
+  "name": "突变细胞",
+  "trapId": "trap_1072_acarm072",
+  "type": "EQUIP",
+  "tier": 6,
+  "price": 2,
+  "hideInShop": false,
+  "effect": {
+   "base": "战斗结束后，装备者替换为高一阶的随机干员",
+   "advanced": "战斗结束后，装备者替换为高一阶的随机干员",
+   "textPrts": "【基础&进阶】战斗结束后，装备者替换为高一阶的随机干员"
+  },
+  "params": {},
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 100,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“代价……”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_6_08_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1073_acarm073",
+  "seasonId": "alliance-1",
+  "name": "变形同构体",
+  "trapId": "trap_1073_acarm073",
+  "type": "EQUIP",
+  "tier": 6,
+  "price": 4,
+  "hideInShop": false,
+  "effect": {
+   "base": "携带者获得额外盟约（由另一件携带装备而定）\n具体对应关系可在模拟中查看本装备天赋栏",
+   "advanced": "携带者获得额外盟约（由另一件携带装备而定）\n具体对应关系可在模拟中查看本装备天赋栏",
+   "textPrts": "【基础&进阶】携带者获得额外盟约（由另一件携带装备而定）\n炎国短刀→【炎】盟约\n“维式重锤”系列装备→【维多利亚】盟约\n阿戈尔重刃→【阿戈尔】盟约\n坚守盾牌→【坚守】盟约\n萨尔贡浓茶→【萨尔贡】盟约\n不屈弹射器→【不屈】盟约\n拉特兰桥夹→【拉特兰】盟约\n谢拉格不融冰→【谢拉格】盟约\n精准狙击镜→【精准】盟约\n突袭手雷→【突袭】盟约\n迅捷作战粮→【迅捷】盟约"
+  },
+  "params": {},
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 100,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“变形者集群，我们早已见识到了你都能做到些什么……”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_6_09_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1074_acarm074",
+  "seasonId": "alliance-1",
+  "name": "商业包装方案",
+  "trapId": "trap_1074_acarm074",
+  "type": "EQUIP",
+  "tier": 6,
+  "price": 3,
+  "hideInShop": false,
+  "effect": {
+   "base": "每出售8名干员，额外获得一个此装备携带者的初始同名干员",
+   "advanced": "每出售6名干员，额外获得一个此装备携带者的初始同名干员",
+   "textPrts": "【基础】每出售8名干员，额外获得一个此装备携带者的初始同名干员\n{{color|#b78000|【进阶】每出售{{发光|#b78000|6名|1|文本颜色=white}}干员，额外获得一个此装备携带者的初始同名干员}}"
+  },
+  "params": {
+   "count": 8.0
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [
+    {
+     "kind": "unit_gain",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "每出售8名干员，额外获得一个此装备携带者的初始同名干员"
+    }
+   ],
+   "advanced": [
+    {
+     "kind": "unit_gain",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "每出售6名干员，额外获得一个此装备携带者的初始同名干员"
+    }
+   ]
+  },
+  "description": "“端起酒杯，注意微笑的弧度，我保证你会火得一塌糊涂！不，现在还不够打动人，再去换一套衣服看看。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_6_10_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1076_acarm076",
+  "seasonId": "alliance-1",
+  "name": "铳骑之威",
+  "trapId": "trap_1076_acarm076",
+  "type": "EQUIP",
+  "tier": 6,
+  "price": 4,
+  "hideInShop": false,
+  "effect": {
+   "base": "攻击力+35%；若携带者为【拉特兰】盟约干员，该干员每次攻击时，有35%概率额外对攻击范围内一名敌人发射子弹造成150%攻击力的物理伤害\n若该【拉特兰】盟约干员同时携带“拉特兰桥夹”，子弹伤害改为300%攻击力",
+   "advanced": "攻击力+60%；若携带者为【拉特兰】盟约干员，该干员每次攻击时，有35%概率额外对攻击范围内一名敌人发射子弹造成150%攻击力的物理伤害\n若该【拉特兰】盟约干员同时携带“拉特兰桥夹”，子弹伤害改为300%攻击力",
+   "textPrts": "【基础】攻击力+35%；若携带者为【拉特兰】盟约干员，该干员每次攻击时，有35%概率对攻击范围内一名敌人发射子弹造成150%攻击力的物理伤害\n{{color|#b78000|【进阶】攻击力{{发光|#b78000|+60%|1|文本颜色=white}}；若携带者为【拉特兰】盟约干员，该干员每次攻击时，有35%概率对攻击范围内一名敌人发射子弹造成150%攻击力的物理伤害}}\n若该【拉特兰】盟约干员同时携带“拉特兰桥夹”，子弹伤害改为300%攻击力"
+  },
+  "params": {
+   "key": "attr_common_global_buff",
+   "equip_chess_id": "chess_item_3_01_e",
+   "prob": 0.35,
+   "atk_scale_1": 1.5,
+   "atk_scale_2": 3.0,
+   "atk": 0.35
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“拉特兰人从不曾怀疑过铳骑的威严。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_6_01_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1077_acarm077",
+  "seasonId": "alliance-1",
+  "name": "天师古鼎",
+  "trapId": "trap_1077_acarm077",
+  "type": "EQUIP",
+  "tier": 6,
+  "price": 4,
+  "hideInShop": false,
+  "effect": {
+   "base": "生命值+45%；若携带者为【炎】盟约干员，本回合每获得过1名干员战斗开始后攻击速度+25（最多3层）\n若该【炎】盟约干员同时携带“炎国短刀”，每次获得干员时获得2资金（每回合最多3次）",
+   "advanced": "生命值+70%；若携带者为【炎】盟约干员，本回合每获得过1名干员战斗开始后攻击速度+25（最多3层）\n若该【炎】盟约干员同时携带“炎国短刀”，每次获得干员时获得2资金（每回合最多3次）",
+   "textPrts": "【基础】生命值+45%；若携带者为【炎】盟约干员，本回合每获得过1名干员战斗开始后攻击速度+25（最多3层）\n{{color|#b78000|【进阶】生命值{{发光|#b78000|+70%|1|文本颜色=white}}；若携带者为【炎】盟约干员，本回合每获得过1名干员战斗开始后攻击速度+25（最多3层）}}\n若该【炎】盟约干员同时携带“炎国短刀”，每次获得干员时获得2资金（每回合最多3次）"
+  },
+  "params": {
+   "key": "attr_common_global_buff",
+   "equip_chess_id": "chess_item_2_02_e",
+   "attack_speed": 25.0,
+   "max_cnt": 3.0,
+   "max_hp": 0.45,
+   "other_equip": "chess_item_2_02_e_a,chess_item_2_02_e_b",
+   "count": 2.0,
+   "max": 3.0,
+   "bond": "yanShip"
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [
+    {
+     "kind": "economy_gold",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "若该【炎】盟约干员同时携带“炎国短刀”，每次获得干员时获得2资金（每回合最多3次）",
+     "bondIds": [
+      "bond.yanShip"
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "kind": "economy_gold",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "若该【炎】盟约干员同时携带“炎国短刀”，每次获得干员时获得2资金（每回合最多3次）",
+     "bondIds": [
+      "bond.yanShip"
+     ]
+    }
+   ]
+  },
+  "description": "“炎国人相信那些关于天师的上古传说绝非完全出自虚构。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_6_02_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1078_acarm078",
+  "seasonId": "alliance-1",
+  "name": "海沟实验体",
+  "trapId": "trap_1078_acarm078",
+  "type": "EQUIP",
+  "tier": 6,
+  "price": 4,
+  "hideInShop": false,
+  "effect": {
+   "base": "受到的伤害-180点；若携带者为【阿戈尔】盟约干员，该干员触发【阿戈尔】盟约吞噬效果的范围改为周围四格，并让【阿戈尔】盟约获得对应层数\n若该【阿戈尔】盟约干员同时携带“阿戈尔重刃”，吞噬周围四格干员时额外获得其等量生命值",
+   "advanced": "受到的伤害-300点；若携带者为【阿戈尔】盟约干员，该干员触发【阿戈尔】盟约吞噬效果的范围改为周围四格，并让【阿戈尔】盟约获得对应层数\n若该【阿戈尔】盟约干员同时携带“阿戈尔重刃”，吞噬周围四格干员时额外获得其等量生命值",
+   "textPrts": "【基础】受到的伤害-180点；若携带者为【阿戈尔】盟约干员，该干员触发【阿戈尔】盟约吞噬效果的范围改为周围四格，并让【阿戈尔】盟约获得对应层数\n{{color|#b78000|【进阶】受到的伤害{{发光|#b78000|-300点|1|文本颜色=white}}；若携带者为【阿戈尔】盟约干员，该干员触发【阿戈尔】盟约吞噬效果的范围改为周围四格，并让【阿戈尔】盟约获得对应层数}}\n若该【阿戈尔】盟约干员同时携“阿戈尔重刃”，吞噬周围四格干员时额外获得其等量生命值"
+  },
+  "params": {
+   "key": "halfidle_block_fixed_damage",
+   "equip_chess_id": "chess_item_1_02_e",
+   "value": 180.0
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“属于阿戈尔人的秘密被埋葬在最深的海沟中，但它从未真正死去。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_6_03_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1079_acarm079",
+  "seasonId": "alliance-1",
+  "name": "蒸汽之心",
+  "trapId": "trap_1079_acarm079",
+  "type": "EQUIP",
+  "tier": 6,
+  "price": 4,
+  "hideInShop": false,
+  "effect": {
+   "base": "攻击速度+35；若携带者为【维多利亚】盟约干员，该干员获得当前场上所有维式重锤特殊效果\n若该【维多利亚】盟约干员同时携带“维式重锤”系列装备，该“维式重锤”装备特殊效果获得强化（效果变为2倍）",
+   "advanced": "攻击速度+60；若携带者为【维多利亚】盟约干员，该干员获得当前场上所有维式重锤特殊效果\n若该【维多利亚】盟约干员同时携带“维式重锤”系列装备，该“维式重锤”装备特殊效果获得强化（效果变为2倍）",
+   "textPrts": "【基础】攻击速度+35；若携带者为【维多利亚】盟约干员，该干员获得当前场上所有维式重锤特殊效果{{修正|（不包含攻击力增益）|原因=8|group=蒸汽之心|name=歧义}}\n{{color|#b78000|【进阶】攻击速度{{发光|#b78000|+60|1|文本颜色=white}}；若携带者为【维多利亚】盟约干员，该干员获得当前场上所有维式重锤特殊效果{{修正|（不包含攻击力增益）|原因=8|group=蒸汽之心|name=歧义}}}}\n若该【维多利亚】盟约干员同时携带“维式重锤”系列装备，该“维式重锤”装备特殊效果获得强化（效果变为2倍)"
+  },
+  "params": {
+   "key": "attr_common_global_buff",
+   "hammer_1": "chess_item_2_03_e",
+   "hammer_2": "chess_item_2_04_e",
+   "hammer_3": "chess_item_2_05_e",
+   "hammer_4": "chess_item_2_06_e",
+   "damage_scale": 0.1,
+   "undeadable_duration": 15.0,
+   "attack_speed": 35.0,
+   "prob": 0.08,
+   "disarmed_duration": 2.0,
+   "big_hammer": "none"
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": "“维多利亚人用数个时代证明了蒸汽与齿轮中蕴藏着真理。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_6_04_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1102_acarm102",
+  "seasonId": "alliance-1",
+  "name": "耶拉冈德之泪",
+  "trapId": "trap_1102_acarm102",
+  "type": "EQUIP",
+  "tier": 6,
+  "price": 4,
+  "hideInShop": false,
+  "effect": {
+   "base": "法术抗性+30；若携带者为【谢拉格】盟约干员，该干员击倒敌人时使周围一定范围内的其它敌人受到2秒寒冷\n若该【谢拉格】盟约干员同时携带“谢拉格不融冰”，击倒敌人时使周围一定范围内的其它敌人额外受到一次2秒寒冷",
+   "advanced": "法术抗性+50；若携带者为【谢拉格】盟约干员，该干员击倒敌人时使周围一定范围内的其它敌人受到2秒寒冷\n若该【谢拉格】盟约干员同时携带“谢拉格不融冰”，击倒敌人时使周围一定范围内的其它敌人额外受到一次2秒寒冷",
+   "textPrts": "【基础】法术抗性+30；若携带者为【谢拉格】盟约干员，该干员击倒敌人时使{{修正|该敌人|原因=7|group=耶拉冈德之泪|name=对象}}周围一定范围内的其它敌人受到2秒寒冷\n{{color|#b78000|【进阶】法术抗性{{发光|#b78000|+50|1|文本颜色=white}}；若携带者为【谢拉格】盟约干员，该干员击倒敌人时使{{修正|该敌人|原因=7|group=耶拉冈德之泪|name=对象}}周围一定范围内的其它敌人受到2秒寒冷}}\n{{color|#727272|若该【谢拉格】盟约干员同时携带“谢拉格不融冰”，击倒敌人时使{{修正|该敌人|原因=7|group=耶拉冈德之泪|name=对象}}周围一定范围内的其它敌人额外受到一次2秒寒冷}}"
+  },
+  "params": {
+   "key": "attr_common_global_buff",
+   "equip_chess_id": "chess_item_4_02_e",
+   "range_radius": 1.2,
+   "duration": 2.0,
+   "magic_resistance": 30.0
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [
+    {
+     "kind": "debuff",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "法术抗性+30；若携带者为【谢拉格】盟约干员，该干员击倒敌人时使周围一定范围内的其它敌人受到2秒寒冷",
+     "bondIds": [
+      "bond.kjeragShip"
+     ]
+    },
+    {
+     "kind": "debuff",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "若该【谢拉格】盟约干员同时携带“谢拉格不融冰”，击倒敌人时使周围一定范围内的其它敌人额外受到一次2秒寒冷",
+     "bondIds": [
+      "bond.kjeragShip"
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "kind": "debuff",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "法术抗性+50；若携带者为【谢拉格】盟约干员，该干员击倒敌人时使周围一定范围内的其它敌人受到2秒寒冷",
+     "bondIds": [
+      "bond.kjeragShip"
+     ]
+    },
+    {
+     "kind": "debuff",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "若该【谢拉格】盟约干员同时携带“谢拉格不融冰”，击倒敌人时使周围一定范围内的其它敌人额外受到一次2秒寒冷",
+     "bondIds": [
+      "bond.kjeragShip"
+     ]
+    }
+   ]
+  },
+  "description": "“谢拉格人相信冰川最深处的宝石是耶拉冈德的眼泪。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_6_05_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1103_acarm103",
+  "seasonId": "alliance-1",
+  "name": "黄沙罗盘",
+  "trapId": "trap_1103_acarm103",
+  "type": "EQUIP",
+  "tier": 6,
+  "price": 4,
+  "hideInShop": false,
+  "effect": {
+   "base": "初始技力+25；若携带者为【萨尔贡】盟约干员，该干员首次技能结束时立刻回复30点技力\n若该【萨尔贡】盟约干员同时携带“萨尔贡浓茶”， 每次开启技能时为全部【萨尔贡】干员回复3点技力",
+   "advanced": "初始技力+40；若携带者为【萨尔贡】盟约干员，该干员首次技能结束时立刻回复30点技力\n若该【萨尔贡】盟约干员同时携带“萨尔贡浓茶”， 每次开启技能时为全部【萨尔贡】干员回复5点技力",
+   "textPrts": "【基础】{{修正|战斗开始时|原文=初始|原因=6|group=黄沙罗盘|name=SP}}技力+25；若携带者为【萨尔贡】盟约干员，该干员首次技能结束时立刻回复30点技力\n若该【萨尔贡】盟约干员同时携带“萨尔贡浓茶”每次开启技能时为全部【萨尔贡】干员回复3点技力\n{{color|#b78000|【进阶】{{修正|战斗开始时|原文=初始|原因=6|group=黄沙罗盘|name=SP}}技力{{发光|#b78000|+40|1|文本颜色=white}}；若携带者为【萨尔贡】盟约干员，该干员首次技能结束时立刻回复30点技力}}\n{{color|#727272|若该【萨尔贡】盟约干员同时携带“萨尔贡浓茶”每次开启技能时为全部【萨尔贡】干员回复{{发光|#727272|5点|1|文本颜色=white}}技力}}"
+  },
+  "params": {
+   "key": "act1autochess_equip_acarm103_global_buff",
+   "equip_chess_id": "chess_item_3_04_e",
+   "sp": 30.0,
+   "addition_sp": 3.0,
+   "init_sp": 25.0
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 2,
+  "fuse": null,
+  "components": {
+   "base": [
+    {
+     "kind": "sp_support",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "初始技力+25；若携带者为【萨尔贡】盟约干员，该干员首次技能结束时立刻回复30点技力",
+     "bondIds": [
+      "bond.sargonShip"
+     ]
+    },
+    {
+     "kind": "sp_support",
+     "triggers": [
+      "passive"
+     ],
+     "event": "skill_start",
+     "raw": "若该【萨尔贡】盟约干员同时携带“萨尔贡浓茶”， 每次开启技能时为全部【萨尔贡】干员回复3点技力",
+     "bondIds": [
+      "bond.sargonShip",
+      "bond.sargonShip"
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "kind": "sp_support",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "初始技力+40；若携带者为【萨尔贡】盟约干员，该干员首次技能结束时立刻回复30点技力",
+     "bondIds": [
+      "bond.sargonShip"
+     ]
+    },
+    {
+     "kind": "sp_support",
+     "triggers": [
+      "passive"
+     ],
+     "event": "skill_start",
+     "raw": "若该【萨尔贡】盟约干员同时携带“萨尔贡浓茶”， 每次开启技能时为全部【萨尔贡】干员回复5点技力",
+     "bondIds": [
+      "bond.sargonShip",
+      "bond.sargonShip"
+     ]
+    }
+   ]
+  },
+  "description": "“传说萨尔贡人将会在黄沙尽头找到时间回流的刻印。”",
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_6_06_e_a"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1108_acdisney",
+  "seasonId": "alliance-1",
+  "name": "“神秘顾客”",
+  "trapId": "trap_1108_acdisney",
+  "type": "MAGIC",
+  "tier": 6,
+  "price": 2,
+  "hideInShop": true,
+  "effect": {
+   "base": "拖拽至场上使用后，选择一项特殊悬赏任务进行挑战；主动销毁时获得1份资金，并将“神秘顾客”传递给下一名玩家",
+   "advanced": null,
+   "textPrts": null
+  },
+  "params": {
+   "choice_event": "hunter_band_1",
+   "count": 1.0
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 0,
+  "fuse": null,
+  "components": {
+   "base": [
+    {
+     "kind": "economy_gold",
+     "triggers": [
+      "passive"
+     ],
+     "event": null,
+     "raw": "拖拽至场上使用后，选择一项特殊悬赏任务进行挑战；主动销毁时获得1份资金，并将“神秘顾客”传递给下一名玩家"
+    }
+   ],
+   "advanced": []
+  },
+  "description": null,
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_6_01_m"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1110_accopy",
+  "seasonId": "alliance-1",
+  "name": "画卷",
+  "trapId": "trap_1110_accopy",
+  "type": "MAGIC",
+  "tier": 6,
+  "price": 2,
+  "hideInShop": true,
+  "effect": {
+   "base": "拖拽至场上使用后，获得范围内的干员（包括精锐状态和装备！）",
+   "advanced": null,
+   "textPrts": "拖拽至场上使用后，获得范围{{popup/range|1-1}}内的干员（包括精锐状态和装备！）"
+  },
+  "params": {},
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 0,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": null,
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_6_02_m"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "equip.trap_1111_acchal",
+  "seasonId": "alliance-1",
+  "name": "教鞭",
+  "trapId": "trap_1111_acchal",
+  "type": "MAGIC",
+  "tier": 6,
+  "price": 2,
+  "hideInShop": true,
+  "effect": {
+   "base": "拖拽至场上使用后，选择一项悬赏任务进行挑战",
+   "advanced": null,
+   "textPrts": "拖拽至场上使用后，选择一项悬赏任务进行挑战"
+  },
+  "params": {
+   "choice_event": "hunter_band_1"
+  },
+  "giveBondId": null,
+  "themeBondId": null,
+  "upgradeNum": 0,
+  "fuse": null,
+  "components": {
+   "base": [],
+   "advanced": []
+  },
+  "description": null,
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao-prev",
+    "ref": "trapShopChessDatas.chess_item_6_03_m"
+   },
+   {
+    "sourceId": "src-prts-mengyue"
+   }
+  ],
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-11-12"
+ }
+]

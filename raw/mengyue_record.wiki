@@ -1,0 +1,1721 @@
+==S.W.E.E.P.盟约报告==
+盟约是卫成协议中的核心系统，激活后会给战斗提供各种强力作战效果
+* 下述盟约中【调和】与【协防干员】不会显示叠加层数，但是叠加层数的特质仍然对其生效。
+* 部分干员未持有时会自动替换为对应的原型干员，游戏内图鉴以{{mdi|swap-horizontal}}标记于干员头像右上角。此处不做记录
+* 盟约效果，策略效果，装备效果提供的属性加成均为'''直接乘算'''，与自持有干员的属性加成独立
+{{cbox2|mdi=true|lv=0|icon=arrow-top-right-thick|text=如需'''交叉查询参战干员的盟约与特质'''，您也可以查阅访问[https://static.prts.wiki/app/spdatabase/index.html 盟约·特质查询]页面。}}
+=== 核心盟约 ===
+{{卫戍协议/盟约|盟约=炎|人数=3|效果=【炎】干员攻击力{{color|#0098DC|+(23+0.9×层数)%}}<br><在场{{color|#40B196|6}}名不同【炎】干员>战斗开始时召唤可自主行动的[[“炎佑”|{{color|orange|“炎佑”}}]]（其攻击力和生命值为【炎】干员攻击力和生命值总和的30%）；“炎佑”攻击附带伤害20%的{{术语|ba.dt.burning2|灼燃损伤}}，周围敌人受到20%的{{术语|ba.elementfragile|元素脆弱}}，周期性使用“祛恶之焰”|干员={{干员头像|惊蛰|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|万顷|60px|noinfo=1|extext=Ⅱ}}{{干员头像|槐琥|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|琳琅诗怀雅|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|桑葚|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|煌|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|烛煌|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|左乐|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|林|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|余|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--
+-->
+{{卫戍协议/盟约|盟约=萨尔贡|人数=3|效果=【萨尔贡】干员开启技能时，所有【萨尔贡】干员攻击速度+12（至多{{color|#0098DC|+300}}），持续{{color|#0098DC|(5+0.22×层数)秒}}（每层持续时间独立计算）<br><在场{{color|#40B196|6}}不同【萨尔贡】干员>开启技能还会使所有【萨尔贡】干员攻击力+12%（至多{{color|#0098DC|+300%}}）|干员={{干员头像|狮蝎|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|莎草|60px|noinfo=1|extext=Ⅱ}}{{干员头像|暴雨|60px|noinfo=1|extext=Ⅱ}}{{干员头像|菲莱|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|至简|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|森蚺|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|异客|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|娜仁图亚|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|佩佩|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--
+-->
+{{卫戍协议/盟约|盟约=维多利亚|人数=3|效果=携带装备的【维多利亚】干员造成的伤害提升至{{color|#0098DC|(120+0.8×层数)%}}<br><每叠加{{color|#40B196|25}}层>获得1件随机效果的{{color|#0098DC|维式重锤}}<br><在场{{color|#40B196|6}}名不同【维多利亚】干员>所有携带装备的【维多利亚】干员攻击力{{color|#0098DC|+80%}}|干员={{干员头像|梅|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|哈洛德|60px|noinfo=1|extext=Ⅱ}}{{干员头像|洛洛|60px|noinfo=1|extext=Ⅱ}}{{干员头像|海蒂|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|风笛|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|煌|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|烛煌|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|涤火杰西卡|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|维娜·维多利亚|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|澄闪|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--
+-->
+{{卫戍协议/盟约|盟约=谢拉格|人数=3|效果=【谢拉格】干员造成的伤害提升至{{color|#0098DC|130%}}，对{{color|#0098DC|寒冷、冻结}}敌人额外提升至{{color|#0098DC|(135+1×层数)%}}<br><在场{{color|#40B196|6}}名不同【谢拉格】干员>战场上每25秒过一阵寒风使场上的敌人寒冷{{color|#0098DC|(20+0.1×层数)秒}}|干员={{干员头像|讯使|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|角峰|60px|noinfo=1|extext=Ⅱ}}{{干员头像|哈洛德|60px|noinfo=1|extext=Ⅱ}}{{干员头像|极光|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|雪猎|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|耶拉|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|初雪|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|灵知|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|银灰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|锏|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--
+-->
+{{卫戍协议/盟约|盟约=拉特兰|人数=3|效果=【拉特兰】干员开启技能获得的弹药量{{color|#0098DC|+(5+1.5×层数)%（会取整）}}<br><在场{{color|#40B196|6}}名不同【拉特兰】干员>【拉特兰】干员每消耗1发弹药，所有【拉特兰】干员攻击力+4%，至多{{color|#0098DC|+180%}}|干员={{干员头像|隐现|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|送葬人|60px|noinfo=1|extext=Ⅱ}}{{干员头像|芳汀|60px|noinfo=1|extext=Ⅱ}}{{干员头像|能天使|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|见行者|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|信仰搅拌机|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|菲亚梅塔|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|圣约送葬人|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|蕾缪安|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|新约能天使|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--
+-->
+{{卫戍协议/盟约|盟约=阿戈尔|人数=3|效果=【阿戈尔】干员生命值{{color|#0098DC|+(35+1×层数)%}}<br>战斗开始时，【阿戈尔】干员会{{color|#0098DC|吞噬}}身前一格干员{{修正|以及被自身吞噬的【阿戈尔】干员身前一格干员|原因=7|group=阿戈尔|bc=#41CF88}}对其造成{{color|#FF6237|6000}}点{{修正|物理流失|原文=物理伤害|原因=6|group=阿戈尔|bc=#41CF88}}并获得其{{color|#0098DC|基础攻击力}}和{{color|#0098DC|阻挡数}}，使【阿戈尔】叠加等于被吞噬者等阶的{{color|#0098DC|盟约层数}}{{color|#777777|（【阿戈尔】之间优先更靠下和靠左的干员发起吞噬）}}<br><在场{{color|#40B196|5}}名不同【阿戈尔】干员>前2名【阿戈尔】干员首次被击倒时立刻复活<hr>※从最先部署（更靠下和靠左的）的【阿戈尔】干员开始，其对其“身前一格干员（自身携带【海沟实验体】的场合，改为周围四格的干员）”与“有自身标记的【阿戈尔】干员的身前一格干员（该【阿戈尔】干员携带【海沟实验体】的场合，改为周围四格的干员）”付与自身标记（不会向“自身”/“自身已付与过标记的单位”/“已将标记付与自身的单位”付与自身标记<!--原理未知-->）；该付与来源获得所有标记单位的基础攻击力（最终加算）和阻挡数。所有【阿戈尔】干员完成标记后，每个标记令被付与目标受到一次6000点物理流失的【吞噬】效果；每个被【吞噬】的目标仅叠加1次等同于自身等阶的【阿戈尔】盟约层数（下回合刷新次数）<br>※标记按付与顺序触发【吞噬】效果，目标首次被击倒后解除自身被付与但还未触发的【吞噬】效果<br>※【吞噬】的物理流失来源为被付与目标自身；单位被【吞噬】击杀时，击杀来源始终为对应标记的付与来源<br>※“复活”的实现方式为：受益者因{{术语|ba.addash|移动}}之外的原因退场时下次部署的再部署时间和费用归零|干员={{干员头像|幽灵鲨|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|深巡|60px|noinfo=1|extext=Ⅱ}}{{干员头像|斯卡蒂|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|安哲拉|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|水月|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|乌尔比安|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|歌蕾蒂娅|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|归溟幽灵鲨|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|浊心斯卡蒂|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}
+<references group=阿戈尔/>
+
+=== 附加盟约 ===
+{{卫戍协议/盟约|盟约=投资人|人数=3|效果=干员的“获得时”类特质每次{{color|#0098DC|触发2次}}<br><达到{{color|#40B196|70}}层>“获得时”类特质每次{{color|#0098DC|触发3次}}（整备区的【投资人】干员也可用于激活盟约）|干员={{干员头像|琳琅诗怀雅|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|山|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|涤火杰西卡|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|银灰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}}}<!--
+-->
+{{卫戍协议/盟约|盟约=调和|人数=1|效果=【调和】可以使场上核心盟约（【炎】【萨尔贡】【维多利亚】【谢拉格】【拉特兰】【阿戈尔】）的{{color|#0098DC|激活人数+1}}，【调和】干员享受以上激活盟约的效果|干员={{干员头像|盟约·辅助干员|60px|noinfo=1|extext=巫役}}{{干员头像|缪尔赛思|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--
+-->
+{{卫戍协议/盟约|盟约=远见|人数=2|效果=<每叠加{{color|#40B196|10}}层>获得{{color|#0098DC|2}}资金<br><首次达到{{color|#40B196|100}}层>调度中心内所有干员的购买价格{{color|#0098DC|永久减少1}}资金（整备区的【远见】干员也可用于激活盟约）|干员={{干员头像|远山|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|赫默|60px|noinfo=1|extext=Ⅱ}}{{干员头像|耶拉|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|伊内丝|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|风笛|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|圣约送葬人|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}}}<!--
+-->
+{{卫戍协议/盟约|盟约=精准|人数=2|效果=高台干员攻击力{{color|#0098DC|+(10+1.2×层数)%}}<br><在场{{color|#40B196|3}}名不同【精准】干员>高台干员攻击无视{{color|#0098DC|30%}}防御力和法术抗性，且攻击使目标失去特殊能力2秒|干员={{干员头像|梅|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|跃跃|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|送葬人|60px|noinfo=1|extext=Ⅱ}}{{干员头像|安哲拉|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|雪猎|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|寒芒克洛丝|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|莱恩哈特|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|异客|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|提丰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|蕾缪安|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|伊芙利特|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--
+-->
+{{卫戍协议/盟约|盟约=坚守|人数=2|效果=所有干员生命值{{color|#0098DC|+(30+1.25×层数)%}}<br><在场{{color|#40B196|3}}名不同【坚守】干员>场上非【坚守】干员受到伤害时，所受伤害的{{color|#0098DC|40%}}由所有【坚守】干员{{color|#0098DC|平均承担}}|干员={{干员头像|蛇屠箱|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|角峰|60px|noinfo=1|extext=Ⅱ}}{{干员头像|暴雨|60px|noinfo=1|extext=Ⅱ}}{{干员头像|斯卡蒂|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|信仰搅拌机|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|塞雷娅|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|余|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|泥岩|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--
+-->
+{{卫戍协议/盟约|盟约=突袭|人数=2|效果=【突袭】干员技能就绪时，若范围内没有敌人，则立即{{color|#0098DC|再部署至一名地面敌人周围}}并释放技能，技能期间攻击力和生命值{{color|#0098DC|+(10+1×层数)%}}<br><{{修正|激活时|原文=达到30层|原因=6|group=突袭|bc=#41CF88}}>所有干员的部署费用{{color|#0098DC|-50%}}|干员={{干员头像|狮蝎|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|宴|60px|noinfo=1|extext=Ⅱ}}{{干员头像|砾|60px|noinfo=1|extext=Ⅱ}}{{干员头像|斯卡蒂|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|伊内丝|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|忍冬|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|缄默德克萨斯|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|史尔特尔|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}}}<!--
+--><references group=突袭/>
+{{卫戍协议/盟约|盟约=奇迹|人数=2|效果=刷新调度中心时，有{{color|#0098DC|(25+0.3×层数)%}}概率使下次刷新{{color|#0098DC|不消耗资金}}<br><每叠加{{color|#40B196|50}}层>获得{{color|#0098DC|10}}资金（整备区的【奇迹】干员也可用于激活盟约）|干员={{干员头像|远山|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|风丸|60px|noinfo=1|extext=Ⅱ}}{{干员头像|能天使|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|华法琳|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|星源|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|魔王|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|银灰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|引星棘刺|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|维娜·维多利亚|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--
+-->
+{{卫戍协议/盟约|盟约=不屈|人数=2|效果=地面干员{{修正|被击倒、撤退、切换<替身>与<本体>|原文=被击倒|原因=6|group=不屈|name=不屈|bc=#41CF88}}时，有{{color|#0098DC|(18+0.4×层数)%}}概率立即{{color|#0098DC|重新部署}}<br><在场{{color|#40B196|3}}名不同【不屈】干员>地面干员被击倒时使场上所有干员{{color|#0098DC|技力+5}}<hr>※“立刻重新部署”的实现方式为：受益者退场时下次部署的再部署时间和费用归零<br>※持有“复活”效果时，即使触发了不屈的“重新部署”效果，也还是会消耗一次“复活”次数|干员={{干员头像|讯使|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|红豆|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|风丸|60px|noinfo=1|extext=Ⅱ}}{{干员头像|砾|60px|noinfo=1|extext=Ⅱ}}{{干员头像|槐琥|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|风笛|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|归溟幽灵鲨|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|佩佩|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|泥岩|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--
+--><references group=不屈/>
+{{卫戍协议/盟约|盟约=迅捷|人数=2|效果=【迅捷】干员技能结束时有{{color|#0098DC|(20+0.35×层数)%}}概率立刻回复{{color|#0098DC|10点}}技力<br><达到{{color|#40B196|40}}层>所有干员技能结束时有等概率额外回复{{color|#0098DC|15点}}技力|干员={{干员头像|德克萨斯|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|锡人|60px|noinfo=1|extext=Ⅱ}}{{干员头像|水月|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|忍冬|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|莱恩哈特|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|引星棘刺|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|瑰盐|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|锏|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|死芒|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--
+-->
+{{卫戍协议/盟约|盟约=助力|人数=2|效果=所有干员防御力{{color|#0098DC|+(15+1.2×层数)%}}，再部署时间{{color|#0098DC|-30%}}<br>休整期结束时，使当前所有已激活盟约层数{{color|#0098DC|+2}}<br><在场{{color|#40B196|3}}名不同【助力】干员>改为层数{{color|#0098DC|+4}}|干员={{干员头像|暴行|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|宴|60px|noinfo=1|extext=Ⅱ}}{{干员头像|锡兰|60px|noinfo=1|extext=Ⅱ}}{{干员头像|海蒂|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|初雪|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|桑葚|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|亚叶|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|白面鸮|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|流明|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--
+-->
+{{卫戍协议/盟约|盟约=灵巧|人数=2|效果=【灵巧】干员及周围8格干员攻击速度{{color|#0098DC|+(10+1×层数)}}<br><达到{{color|#40B196|20}}层>每个休整期首次主动刷新的装备购买价格{{color|#0098DC|降低为1}}|干员={{干员头像|布丁|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|洛洛|60px|noinfo=1|extext=Ⅱ}}{{干员头像|锡人|60px|noinfo=1|extext=Ⅱ}}{{干员头像|至简|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|灵知|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|缄默德克萨斯|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|林|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|白面鸮|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|提丰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|淬羽赫默|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--
+-->
+{{卫戍协议/盟约|盟约=协防干员|人数=3|效果=所有干员受到的物理和法术伤害{{color|#0098DC|-20%}}，造成伤害提升至{{color|#0098DC|120%}}，若为精锐状态则改为造成伤害提升至{{color|#0098DC|140%}}<hr>※11月25日更新后新增伤害提升效果|干员={{干员头像|拉普兰德|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|盟约·辅助干员|60px|noinfo=1|extext=巫役}}{{干员头像|蜜莓|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|伊桑|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|亚叶|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|魔王|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|铃兰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|纯烬艾雅法拉|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|流明|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|淬羽赫默|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}
+
+==S.W.E.E.P.策略报告==
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 华法琳.png|50px|link=]]<br>{{color|white|华法琳}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''27'''</span><hr>开始作战时，使场上每个不同等阶的1个随机我方干员的所属盟约层数+2<br/>在<标准模拟>中所有干员攻击力、防御力、生命值+30%<br>{{mdi|lock-open-variant}} ''初始解锁''
+|-
+|style="background:#000;"|'''重点监护'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 阿米娅.png|50px|link=]]<br>{{color|white|阿米娅}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''30'''</span><hr>场上存在2、3或4种以上激活盟约时，所有干员攻击力、生命值分别+15/30/50%<br/>在<标准模拟>中所有干员攻击力、防御力、生命值+30%<br>{{mdi|lock-open-variant}} ''初始解锁''
+|-
+|style="background:#000;"|'''众志合一'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 杜遥夜.png|50px|link=]]<br>{{color|white|杜遥夜}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''26'''</span><hr>每回合{{color|darkgrey|<del>首次</del>}}前2次主动刷新为特殊刷新：优先刷新出1名<炎>干员<br/>在<标准模拟>中所有干员攻击力、防御力、生命值+30%<br/>{{color|#ff6237|在<炎>部分干员缺席时体验可能不完整}}<br>※11/25更新后上调次数<br>{{mdi|lock-open-variant}} ''初始解锁''
+|-
+|style="background:#000;"|'''广交豪杰'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 歌利亚.png|50px|link=]]<br>{{color|white|歌利亚}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''45'''</span><hr>初始目标生命值为45点<br/>在<标准模拟>中所有干员攻击力、防御力、生命值+30%<br>{{mdi|lock-open-variant}} ''初始解锁''
+|-
+|style="background:#000;"|'''坚不可摧'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 梓兰.png|50px|link=]]<br>{{color|white|梓兰}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''27'''</span><hr>每次主动刷新均变为特殊刷新：必定刷新2名同名干员，并冻结其中一名；第10回合获得1个<寻呼模块>：装备时刷新与目标干员相同盟约的干员<br>{{mdi|lock-open-variant}} 在【标准模拟】中通过第9回合后解锁
+|-
+|style="background:#000;"|'''猎头顾问'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 小贾斯汀.png|50px|link=]]<br>{{color|white|小贾斯汀}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''23'''</span><hr>在第1、4、7、10回合进入休整期时获得1个<幸运硬币>：装备时随机获得1~6资金并销毁<br>{{mdi|lock-open-variant}} 通关【标准模拟】后解锁
+|-
+|style="background:#000;"|'''私募基金'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 埃芒加德.png|50px|link=]]<br>{{color|white|埃芒加德}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''27'''</span><hr>战斗中前2个被击倒的干员立刻复活！<br>{{mdi|lock-open-variant}} 在【险境模拟】中通过第9回合后解锁<hr>※“复活”的实现方式为：受益者因{{术语|ba.addash|移动}}之外的原因退场时下次部署的再部署时间和费用归零
+|-
+|style="background:#000;"|'''命结之秘'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 老鲤.png|50px|link=]]<br>{{color|white|老鲤}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''27'''</span><hr>第1、2回合的资金暂存至第3回合发放；第3回合进入休整期时，获得2、4阶随机干员各1名<br>{{mdi|lock-open-variant}} 通关任意模拟2次解锁
+|-
+|style="background:#000;"|'''得闲饮茶'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 绮良.png|50px|link=]]<br>{{color|white|绮良}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''26'''</span><hr>每使用20资金，获得一名不高于“当前调度中心等级”的随机干员<br>{{mdi|lock-open-variant}} 在【险境模拟】中通过第13回合后解锁
+|-
+|style="background:#000;"|'''通关奖励'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 佩佩.png|50px|link=]]<br>{{color|white|佩佩}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''23'''</span><hr>升级调度中心至2、4和6级后，获得1次特殊刷新：此次刷新出现的干员优先为<萨尔贡>干员<br/>{{color|#ff6237|在<萨尔贡>部分干员缺席时体验可能不完整}}<br>{{mdi|lock-open-variant}} 通关时的结算阵容中，包含6名【萨尔贡】干员解锁
+|-
+|style="background:#000;"|'''博学多通'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 哈洛德.png|50px|link=]]<br>{{color|white|哈洛德}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''23'''</span><hr>从第4回合开始每2回合获得1名<维多利亚>干员<br/>{{color|#ff6237|在<维多利亚>部分干员缺席时体验可能不完整}}<br>{{mdi|lock-open-variant}} 通关时的结算阵容中，包含6名【维多利亚】干员解锁
+|-
+|style="background:#000;"|'''人才盲盒'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 休露丝.png|50px|link=]]<br>{{color|white|休露丝}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''24'''</span><hr>每回合购买的首名<谢拉格>干员消耗资金为1<br/>{{color|#ff6237|在<谢拉格>部分干员缺席时体验可能不完整}}<br>{{mdi|lock-open-variant}} 通关时的结算阵容中，包含6名【谢拉格】干员解锁
+|-
+|style="background:#000;"|'''雪域礼赠'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 潘格尼尼.png|50px|link=]]<br>{{color|white|潘格尼尼}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''24'''</span><hr>累计花费55资金后，获得1名4阶及以上随机的精锐拉特兰干员<br/>{{color|#ff6237|在<拉特兰>部分干员缺席时体验可能不完整}}<br>{{mdi|lock-open-variant}} 多场模拟中【拉特兰】盟约累计200层解锁
+|-
+|style="background:#000;"|'''定制铳械'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 克莱门莎.png|50px|link=]]<br>{{color|white|克莱门莎}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''26'''</span><hr><阿戈尔>干员被击倒时，提供等同于该干员等阶的<阿戈尔>盟约层数<br/>{{color|#ff6237|在<阿戈尔>部分干员缺席时体验可能不完整}}<br>※需要<阿戈尔>盟约激活时该策略才可生效<br>{{mdi|lock-open-variant}} 多场模拟中【阿戈尔】盟约累计200层解锁
+|-
+|style="background:#000;"|'''崇高牺牲'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 大帝.png|50px|link=]]<br>{{color|white|大帝}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''26'''</span><hr>我方干员再部署时间减少50%<br>※该策略效果可无限叠加<br>{{mdi|lock-open-variant}} 通关时本局内，累计获取过6名特种干员解锁
+|-
+|style="background:#000;"|'''加急调派'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 桑葚.png|50px|link=]]<br>{{color|white|桑葚}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''22'''</span><hr>战斗开始时，使最右边的所有我方单位获得效果：每次攻击时有20%的概率获得1层护盾（最多1层）<br>{{mdi|lock-open-variant}} 通关任意模拟4次解锁
+|-
+|style="background:#000;"|'''药枚实验'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 休谟斯.png|50px|link=]]<br>{{color|white|休谟斯}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''24'''</span><hr>地面干员技能结束时使周围四格随机1名干员获得3点技力<br>{{mdi|lock-open-variant}} 通关任意模拟3次解锁
+|-
+|style="background:#000;"|'''回收利用'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 昆图斯.png|50px|link=]]<br>{{color|white|昆图斯}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''31'''</span><hr>第3回合获得1件特殊装备<突变细胞>：战斗结束后使装备者变为高一阶的随机干员（最高6阶）<br>{{mdi|lock-open-variant}} 通关任意模拟3次解锁
+|-
+|style="background:#000;"|'''不稳定要素'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 森蚺.png|50px|link=]]<br>{{color|white|森蚺}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 {{color|darkgrey|<del>30</del>}}<span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''38'''</span><hr>所有场地中出现1个<[[“双眼皮”|{{color|orange|“双眼皮”}}]]>：可进行远程法术攻击，并使目标敌人受到脆弱效果（可升级！）<br>※11/25更新后上调我方生命值<br>{{mdi|lock-open-variant}} 通关【同盟模拟】3次解锁
+|-
+|style="background:#000;"|'''机械援助'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 余.png|50px|link=]]<br>{{color|white|余}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''32'''</span><hr>第8回合开始时，若仅激活了1个盟约，使其增加{{color|darkgrey|<del>36</del>}}40层；否则使所有已激活盟约增加{{color|darkgrey|<del>6</del>}}12层<br>※11/25更新后上调层数<br>{{mdi|lock-open-variant}} 在【标准模拟】中通过第9回合后解锁
+|-
+|style="background:#000;"|'''文火慢炖'''
+|}
+
+11/25更新后开放以下策略：
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 杜宾.png|50px|link=]]<br>{{color|white|杜宾}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''30'''</span><hr>每2个回合获得1个特殊法术<教鞭>：使用后为下场战斗添加额外敌人，若自身战斗完美作战可获得资金<br>{{mdi|lock-open-variant}} 通关任意模拟1次解锁
+|-
+|style="background:#000;"|'''加练！'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 凯瑟琳.png|50px|link=]]<br>{{color|white|凯瑟琳}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''26'''</span><hr>每次升级调度中心时，在调度中心刷新3件装备，可以选择并获得其中1件<br>{{mdi|lock-open-variant}} ''初始解锁''
+|-
+|style="background:#000;"|'''定向投放'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 马克维茨.png|50px|link=]]<br>{{color|white|马克维茨}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''30'''</span><hr>初始获得1个<商业包装方案>：每出售8名任意干员后，获得1名装备者的同名干员<br>{{mdi|lock-open-variant}} 通关任意模拟1次解锁
+|-
+|style="background:#000;"|'''商业包装'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 卡莱莎.png|50px|link=]]<br>{{color|white|卡莱莎}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''26'''</span><hr>我方干员被击倒时，场上剩余我方单位攻击力+20%（最大200%，持续至该干员被击倒或战斗结束）<br>{{mdi|lock-open-variant}} 通关任意模拟1次解锁
+|-
+|style="background:#000;"|'''食腐之蝶'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 陈.png|50px|link=]]<br>{{color|white|陈}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''22'''</span><hr>高台干员造成的物理和法术伤害变为弱点伤害（根据敌人的防御力和法术抗性变更伤害类型）<br>{{mdi|lock-open-variant}} ''初始解锁''
+|-
+|style="background:#000;"|'''以己之长'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 “变形者集群”.png|50px|link=]]<br>{{color|white|“变形者集群”}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''29'''</span><hr>第5回合获得1件特殊装备<变形同构体>：与特定装备一同装备时装备者将视为特定盟约成员<br>{{mdi|lock-open-variant}} 通关任意模拟1次解锁
+|-
+|style="background:#000;"|'''变形同构'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 Pith.png|50px|link=]]<br>{{color|white|Pith}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''24'''</span><hr>第1回合获得1名可以造成神经、灼燃、凋亡损伤的[[盟约·辅助干员|{{color|orange|特殊干员}}]]，其属于调和盟约：可以使部分盟约人数计数+1<br>{{mdi|lock-open-variant}} ''初始解锁''
+|-
+|style="background:#000;"|'''优等生'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 夕.png|50px|link=]]<br>{{color|white|夕}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''28'''</span><hr>第1回合获得1个特殊法术<画卷>：使用后可以复制该法术范围内的1名干员（包括精锐状态和携带的装备）<br>{{mdi|lock-open-variant}} 通关任意模拟1次解锁
+|-
+|style="background:#000;"|'''幻画为真'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 坎诺特.png|50px|link=]]<br>{{color|white|坎诺特}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''27'''</span><hr>每回合剩余的资金可以继承，剩余至少5资金时，每回合额外获得1资金<br>{{mdi|lock-open-variant}} ''初始解锁''
+|-
+|style="background:#000;"|'''利滚利'''
+|}
+
+{| class="wikitable prts-table-dark" style="display:table;white-space:normal;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px"
+|-
+|rowspan=2 style="width:5em;"|[[文件:卫戍协议：盟约 策略发起人 鸭爵.png|50px|link=]]<br>{{color|white|鸭爵}}
+|style="background:#115959;width:5em;"|'''发起'''
+|rowspan=2 style="text-align:left;"|初始生命值 <span style="background:#07bb95;color:#0c1d1d;border-radius:3px;padding-inline:0.5em;">'''29'''</span><hr>从第5回合起，你和队友遭遇的部分敌人可能会替换为<鸭爵><高普尼克><流泪小子><圆仔>，击倒这些敌人者获得1资金奖励（包括联防阶段）<br>{{mdi|lock-open-variant}} 通关任意模拟1次解锁<hr>※每回合将有0~2名敌人被替换为上述敌人之一，且上述敌人为特殊版本，相较于原版更弱{{popup|内容=[[鸭爵]]的基础生命值为6000，受伤后移动速度+300%；<br>[[高普尼克]]的基础生命值为11000，基础攻击力为1600；<br>[[流泪小子]]的基础生命值为4500，攻击附加3.5秒{{术语|ba.stun|晕眩}}；<br>[[圆仔]]的基础生命值为13000。}}，但进入保护目标点将减少1点目标生命值，boss关仍然生效
+|-
+|style="background:#000;"|'''“神秘顾客”'''
+|}
+
+==敌方资料==
+*'''最终攻势'''与'''{{color|red|隐秘核心}}'''中的部分敌人存在数值变动：
+** [[假想敌：铳]]的'''最终攻势'''中，[[愧悔魂灵圣杯]]的基础生命值变为{{变动数值|60000|-}}。
+** [[盐风主教昆图斯]]在'''同盟模拟'''中的基础攻击力变为{{变动数值|480|+}}，法术抗性变为{{变动数值|40|-}}，技能【物种爆发】的初始冷却和周期冷却均变为{{变动数值|999秒|+}}。
+** [[阿利斯泰尔，帝国余晖]]在'''独立模拟'''与'''同盟模拟'''中的技能【王权号令】的技力消耗变为{{变动数值|10SP|-}}。
+** [[“萨米的意志”]]在'''独立模拟'''与'''同盟模拟'''中的技能【叹息】的初始冷却和周期冷却均变为{{变动数值|999秒|+}}，在'''同盟模拟'''中的基础攻击力变为{{变动数值|650|-}}。
+*:※卫戍协议中的[[阿利斯泰尔，帝国余晖]]和[[“萨米的意志”]]为特殊版本，拥有与普通版本不同的受击判定区域（为长4.95宽2.95的长方形，向上偏移1），[[阿利斯泰尔，帝国余晖]]额外拥有{{异常效果|沉睡|抗性}}，且技能【斥退】的初始冷却和周期冷却均为999秒。
+** 领袖敌人的生命值变动可参阅下方[[#领袖]]章节的表格。
+=== 领袖 ===
+*11月18日闪断更新后，领袖属性发生了变化。
+{| class="wikitable mw-collapsible mw-collapsed prts-table-dark" style="display:table;text-align:center;background:#454b50;width:min(850px, 100%);color:white;white-space:normal;margin:0;"
+|-
+! colspan=4 style="background:#454b50;color:white;" | 领袖属性
+|-
+! 敌人
+! style="width:25%" | 常规
+! style="width:25%" | 险境
+! style="width:25%" | 绝境
+|-
+| colspan=4 style="font-size:90%;color:#c9c9c9;padding:3px 0;" | {{color|grey|<del>灰色删除线</del>}}为更新前数值；{{color|#ff9a9a|'''红色数值'''}}为隐秘核心的数值
+|-
+| {{敌人头像|假想敌：胄|px=60}}<br>假想敌：胄
+| {{color|grey|<del>330,000</del>}} 247,500
+| {{color|grey|<del>900,000</del>}} 675,000<br>{{color|grey|<del>1,250,000</del>}} {{color|#ff9a9a|'''937,500'''}}
+| {{color|grey|<del>2,000,000</del>}} 1,600,000<br>{{color|grey|<del>4,000,000</del>}} {{color|#ff9a9a|'''3,600,000'''}}
+|-
+| {{敌人头像|假想敌：铳|px=60}}<br>假想敌：铳
+| {{color|grey|<del>300,000</del>}} 225,000
+| {{color|grey|<del>600,000</del>}} 450,000<br>{{color|grey|<del>1,200,000</del>}} {{color|#ff9a9a|'''900,000'''}}
+| {{color|grey|<del>960,000</del>}} 870,000<br>{{color|grey|<del>3,100,000</del>}} {{color|#ff9a9a|'''2,800,000'''}}
+|-
+| {{敌人头像|假想敌：管|px=60}}<br>假想敌：管
+| {{color|grey|<del>380,000</del>}} 285,000
+| {{color|grey|<del>945,000</del>}} 708,750<br>{{color|grey|<del>1,350,000</del>}} {{color|#ff9a9a|'''1,012,500'''}}
+| {{color|grey|<del>2,200,000</del>}} 2,000,000<br>{{color|grey|<del>4,200,000</del>}} {{color|#ff9a9a|'''3,800,000'''}}
+|-
+| {{敌人头像|盐风主教昆图斯|px=60}}<br>盐风主教昆图斯
+| {{color|grey|<del>410,000</del>}} 307,500
+| {{color|grey|<del>945,000</del>}} 708,750
+| {{color|grey|<del>2,400,000</del>}} 2,100,000
+|-
+| {{敌人头像|阿利斯泰尔，帝国余晖|px=60}}<br>阿利斯泰尔，帝国余晖
+| {{color|grey|<del>380,000</del>}} 285,000
+| {{color|grey|<del>940,000</del>}} 705,000
+| {{color|grey|<del>2,100,000</del>}} 1,990,000
+|-
+| {{敌人头像|“萨米的意志”|px=60}}<br>“萨米的意志”
+| {{color|grey|<del>370,000</del>}} 277,500
+| {{color|grey|<del>1,050,000</del>}} 787,500
+| {{color|grey|<del>2,000,000</del>}} 1,800,000
+|}
+
+=== 战术特训敌人 ===
+{| class="wikitable mw-collapsible mw-collapsed" style="display:table;text-align:center;background:#454b50;width:min(850px, 100%);white-space:normal;margin:0;"
+|-
+| colspan=2 style="color:white"| 特训敌人
+|-
+! 分组 || 敌人列表
+|-
+|style="color:white"|{{popup|图标=[[文件:特训敌人_特异.png|60px|link=]]|内容=此类敌人拥有优秀的造成伤害和承受伤害能力}}<br>特异
+|{{敌人头像|重装五十夫长|px=60}}{{敌人头像|萨卡兹大剑手|px=60}}{{敌人头像|萨卡兹大剑组长|px=60}}{{敌人头像|宿主士兵|px=60}}{{敌人头像|粉碎攻坚手|px=60}}{{敌人头像|粉碎攻坚组长|px=60}}{{敌人头像|步兵|px=60}}{{敌人头像|宿主重装士兵|px=60}}{{敌人头像|萨卡兹刀兵|px=60}}{{敌人头像|普通囚犯|px=60}}{{敌人头像|老练囚犯|px=60}}{{敌人头像|拳师囚犯|px=60}}{{敌人头像|强壮囚犯|px=60}}{{敌人头像|重犯|px=60}}{{敌人头像|传奇重犯|px=60}}{{敌人头像|莱茵生命防卫科成员|px=60}}{{敌人头像|莱茵生命防卫科高级成员|px=60}}{{敌人头像|Dor-1号失败品|px=60}}{{敌人头像|Dor-α号失败品|px=60}}{{敌人头像|Dor-3号改造体|px=60}}{{敌人头像|Dor-β号复制体|px=60}}{{敌人头像|实验用动力装甲|px=60}}{{敌人头像|测试用动力装甲|px=60}}{{敌人头像|弧光镜卫|px=60}}{{敌人头像|弧光镜卫长|px=60}}{{敌人头像|重装侦察兵|px=60}}{{敌人头像|萨卡兹枯朽辟路前锋|px=60}}{{敌人头像|孽罪奇美拉|px=60}}{{敌人头像|渎罪奇美拉|px=60}}
+|-
+|style="color:white"|{{popup|图标=[[文件:特训敌人_飞行.png|60px|link=]]|内容=此类敌人包含大量空中单位}}<br>飞行
+|{{敌人头像|妖怪|px=60}}{{敌人头像|妖怪MKII|px=60}}{{敌人头像|威龙|px=60}}{{敌人头像|御4|px=60}}{{敌人头像|法术大师A1|px=60}}{{敌人头像|法术大师A2|px=60}}{{敌人头像|寒霜|px=60}}{{敌人头像|帝国炮火先兆者|px=60}}{{敌人头像|枯朽萃聚使徒|px=60}}{{敌人头像|护障|px=60}}{{敌人头像|护障·P|px=60}}{{敌人头像|“萨科塔之翼”|px=60}}{{敌人头像|“萨科塔之眼”|px=60}}{{敌人头像|假想敌：黑云|px=60}}
+|-
+|style="color:white"|{{popup|图标=[[文件:特训敌人_频次.png|60px|link=]]|内容=此类敌人需要一定攻击次数击破}}<br>频次
+|{{敌人头像|磨砻|px=60}}{{敌人头像|明鉴|px=60}}{{敌人头像|俗心|px=60}}{{敌人头像|雅气|px=60}}{{敌人头像|身观|px=60}}{{敌人头像|墨浪|px=60}}{{敌人头像|沉沙|px=60}}{{敌人头像|假想敌：再生|px=60}}
+|-
+|style="color:white"|{{popup|图标=[[文件:特训敌人_元素.png|60px|link=]]|内容=此类敌人拥有造成元素损伤的能力}}<br>元素
+|{{敌人头像|底海滑动者|px=60}}{{敌人头像|富营养的滑动者|px=60}}{{敌人头像|潜水员|px=60}}{{敌人头像|码头水手|px=60}}{{敌人头像|码头水手长|px=60}}{{敌人头像|控潮术师|px=60}}{{敌人头像|领潮员|px=60}}{{敌人头像|萨卡兹王庭军战士|px=60}}{{敌人头像|萨卡兹王庭军精锐战士|px=60}}{{敌人头像|萨卡兹王庭军术师|px=60}}{{敌人头像|萨卡兹王庭军精锐术师|px=60}}{{敌人头像|灼热源石虫|px=60}}{{敌人头像|炽焰源石虫|px=60}}{{敌人头像|元核孽生者|px=60}}{{敌人头像|卷心籽|px=60}}{{敌人头像|灼藤|px=60}}{{敌人头像|假想敌：淤困|px=60}}
+|-
+|style="color:white"|{{popup|图标=[[文件:特训敌人_持续.png|60px|link=]]|内容=此类敌人擅长造成持续性伤害}}<br>持续
+|{{敌人头像|深溟巢涌者|px=60}}{{敌人头像|富营养的巢涌者|px=60}}{{敌人头像|萨卡兹枯朽战士|px=60}}{{敌人头像|萨卡兹枯朽战士组长|px=60}}{{敌人头像|逐腐兽|px=60}}{{敌人头像|疯狂的逐腐兽|px=60}}{{敌人头像|萨卡兹枯朽战车|px=60}}{{敌人头像|尖端萨卡兹枯朽战车|px=60}}{{敌人头像|巫王乐团圆号手|px=60}}{{敌人头像|残党乐团鼓手|px=60}}{{敌人头像|单核掠食者|px=60}}{{敌人头像|异光体掠食者|px=60}}{{敌人头像|假想敌：蚀裂|px=60}}
+|-
+|style="color:white"|{{popup|图标=[[文件:特训敌人_隐匿.png|60px|link=]]|内容=此类敌人拥有隐匿}}<br>隐匿
+|{{敌人头像|潜伏者|px=60}}{{敌人头像|隐形弩手|px=60}}{{敌人头像|隐形弩手组长|px=60}}{{敌人头像|宿主士兵|px=60}}{{敌人头像|家族灭迹人|px=60}}{{敌人头像|山海众头目|px=60}}{{敌人头像|山海众秘使|px=60}}{{敌人头像|重弩突袭者|px=60}}{{敌人头像|萨卡兹枯朽辟路前锋|px=60}}{{敌人头像|业余竞演者|px=60}}{{敌人头像|节日爵士乐手|px=60}}{{敌人头像|架桥船工|px=60}}{{敌人头像|扶桥老手|px=60}}{{敌人头像|寻险水手|px=60}}{{敌人头像|假想敌：骨刺|px=60}}
+|-
+|style="color:white"|{{popup|图标=[[文件:特训敌人_折射.png|60px|link=]]|内容=此类敌人拥有折射}}<br>折射
+|{{敌人头像|深池侦察犬|px=60}}{{敌人头像|深池侦察兵|px=60}}{{敌人头像|深池侦察队长|px=60}}{{敌人头像|深池暗影术师|px=60}}{{敌人头像|深池方阵战士|px=60}}{{敌人头像|深池方阵指挥官|px=60}}{{敌人头像|深池重甲卫士|px=60}}{{敌人头像|深池重甲卫士队长|px=60}}{{敌人头像|深池伙友卫队|px=60}}{{敌人头像|深池伙友卫队精英|px=60}}{{敌人头像|深池伙友影刃精英|px=60}}{{敌人头像|假想敌：镜膜|px=60}}
+|-
+|}
+
+==干员数据库==
+* 对未持有的预设干员，将编入原型干员进行代替；也可使用好友的同名助战干员代替
+::原型干员与对应的预设干员的盟约与特质完全相同
+::2025年11月18号热更新后，选配助战上限提升，可以借用非好友干员进行选配助战
+* 本次卫成协议中设置了一批特许干员，即使未持有指定干员也可在模拟中直接使用
+* 特定等阶中设置了若干自由位置，可自选并编入干员加入作战
+::第5、6阶分别可以自选各2名6星干员编入，其不拥有特质，拥有'''一个或数个'''核心盟约或拥有“协防干员”盟约，依据其“所属势力”“隐藏势力”等属性决定其盟约（游戏过程中的实际盟约可能与别处显示的盟约有冲突，此处以实际盟约为准）
+::可选干员范围为除所有预设干员以外的玩家拥有的六星干员、所有六星原型干员，第5阶可额外从6名四星原型干员（先锋、特种职业除外）中选取。
+::原型干员可于5、6阶之间重复选取，玩家已拥有干员不可重复选取。
+{| class="wikitable mw-collapsible mw-collapsed prts-table-dark" style="display:table;text-align:center;background:#0c1d1d;color:white;width:100%;max-width:850px;white-space:normal;"
+|-
+! colspan=4 style="background:#115959;color:white;" |参战干员一览
+|-
+| colspan=4 style="padding:0" |
+{| class="wikitable mw-collapsible mw-collapsed prts-table-dark" style="width:100%;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
+! colspan=4 style="background:#000;text-align:left;color:white;"| {{color|#c5c5c5|Ⅰ}}阶干员
+|- style="background:#115959;"
+| width=20% | '''预设/原型干员'''
+| width=18% | '''盟约'''
+| width=62% | '''特质'''
+{{卫戍协议/参战干员|干员=隐现|盟约1=拉特兰|特质类型=作战能力|特质1=【拉特兰】每叠加5层，本干员攻击速度{{color|#0098DC|+1}}<br>{{color|#777777|（※至多+200，且仅在每次部署时判定盟约层数）}}|特质2=【拉特兰】每叠加5层，本干员攻击速度{{color|#0098DC|+2}}<br>{{color|#777777|（※至多+200，且仅在每次部署时判定盟约层数）}}}}
+{{卫戍协议/参战干员|干员=讯使|盟约1=谢拉格|盟约2=不屈|特质类型=单次叠加|特质1=<获得时>自身所属盟约层数{{color|#0098DC|+2}}（无需激活盟约）|特质2=<获得时>自身所属盟约层数{{color|#0098DC|+4}}（无需激活盟约）}}
+{{卫戍协议/参战干员|干员=惊蛰|原型=预备干员-术师(卫戍协议)|盟约1=炎|特质类型=单次叠加|特质1=<获得时>获得等于“当前调度中心等级”的【炎】层数（无需激活盟约）|特质2=<获得时>获得等于两倍的“当前调度中心等级”的【炎】层数（无需激活盟约）}}
+{{卫戍协议/参战干员|干员=幽灵鲨|原型=预备干员-近卫(卫戍协议)|盟约1=阿戈尔|特质类型=持续叠加|特质1=<战斗中>自身被击倒时，使已激活的【阿戈尔】层数{{color|#0098DC|+2}}|特质2=<战斗中>自身被击倒时，使已激活的【阿戈尔】层数{{color|#0098DC|+4}}}}
+{{卫戍协议/参战干员|干员=红豆|原型=预备干员-先锋(卫戍协议)|盟约1=不屈|特质类型=整备能力|特质1=购买价格为{{color|#0098DC|1}}}}
+{{卫戍协议/参战干员|干员=梅|原型=预备干员-辅助(卫戍协议)|盟约1=维多利亚|盟约2=精准|特质类型=单次叠加|特质1=<获得时>自身所属盟约层数{{color|#0098DC|+2}}（无需激活盟约）|特质2=<获得时>自身所属盟约层数{{color|#0098DC|+4}}（无需激活盟约）}}
+{{卫戍协议/参战干员|干员=拉普兰德|原型=预备干员-狙击(卫戍协议)|盟约1=协防干员|特质类型=作战能力|特质1=<战斗中>造成的伤害变为弱点伤害（基于敌人的防御力和法术抗性变换物理和法术伤害）}}
+{{卫戍协议/参战干员|干员=德克萨斯|盟约1=迅捷|特质类型=作战能力|特质1=<战斗中>造成的伤害变为弱点伤害（基于敌人的防御力和法术抗性变换物理和法术伤害）}}
+{{卫戍协议/参战干员|干员=跃跃|盟约1=精准|特质类型=作战能力|特质1=攻击无人机敌人时攻击力提升至{{color|#0098DC|150%}}|特质2=攻击无人机敌人时攻击力提升至{{color|#0098DC|200%}}}}
+{{卫戍协议/参战干员|干员=蛇屠箱|原型=预备干员-重装(卫戍协议)|盟约1=坚守|特质类型=持续叠加|特质1=<休整期结束时>若同一行有至少3名干员，使已激活的【坚守】层数{{color|#0098DC|+3}}|特质2=<休整期结束时>若同一行有至少3名干员，使已激活的【坚守】层数{{color|#0098DC|+6}}}}
+{{卫戍协议/参战干员|干员=远山|原型=预备干员-医疗(卫戍协议)|盟约1=远见|盟约2=奇迹|特质类型=单次叠加|特质1=<获得时>自身所属盟约层数{{color|#0098DC|+2}}（无需激活盟约）|特质2=<获得时>自身所属盟约层数{{color|#0098DC|+4}}（无需激活盟约）}}
+{{卫戍协议/参战干员|干员=狮蝎|原型=预备干员-特种(卫戍协议)|盟约1=萨尔贡|盟约2=突袭|特质类型=作战能力|特质1=技力自然恢复速度{{color|#0098DC|+0.15/秒}}|特质2=技力自然恢复速度{{color|#0098DC|+0.3/秒}}}}
+{{卫戍协议/参战干员|干员=暴行|盟约1=助力|特质类型=整备能力|特质1=<售出时>进入下个休整期额外获得1资金|特质2=<售出时>进入下个休整期额外获得2资金}}
+{{卫戍协议/参战干员|干员=布丁|盟约1=灵巧|特质类型=单次叠加|特质1=<获得时>自身所属盟约层数{{color|#0098DC|+3}}（无需激活盟约）|特质2=<获得时>自身所属盟约层数{{color|#0098DC|+6}}（无需激活盟约）}}
+{{卫戍协议/参战干员|干员=盟约·辅助干员|盟约1=调和|盟约2=协防干员|特质类型=作战能力|特质1=攻击力和生命值+{{color|#0098DC|20%}}|特质2=攻击力和生命值+{{color|#0098DC|40%}}}}
+|}
+|-
+| colspan=4 style="padding:0" |
+{| class="wikitable mw-collapsible mw-collapsed prts-table-dark" style="width:100%;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
+! colspan=4 style="background:#000;text-align:left;color:white;"| {{color|#FFF|Ⅱ}}阶干员
+|- style="background:#115959;"
+| width=20% | '''预设/原型干员'''
+| width=18% | '''盟约'''
+| width=62% | '''特质'''
+{{卫戍协议/参战干员|干员=送葬人|原型=预备干员-狙击(卫戍协议)|盟约1=拉特兰|盟约2=精准|特质类型=持续叠加|特质1=<战斗中>身前一格的干员每消耗7发弹药，使已激活的【拉特兰】层数{{color|#0098DC|+1}}|特质2=<战斗中>身前一格的干员每消耗7发弹药，使已激活的【拉特兰】层数{{color|#0098DC|+2}}}}
+{{卫戍协议/参战干员|干员=赫默|原型=预备干员-医疗(卫戍协议)|盟约1=远见|特质类型=持续叠加|特质1=<进入休整期时>使自身已激活的盟约层数{{color|#0098DC|+2}}|特质2=<进入休整期时>使自身已激活的盟约层数{{color|#0098DC|+4}}}}
+{{卫戍协议/参战干员|干员=角峰|原型=预备干员-重装(卫戍协议)|盟约1=谢拉格|盟约2=坚守|特质类型=单次叠加|特质1=<获得时>自身所属盟约层数{{color|#0098DC|+3}}（无需激活盟约）|特质2=<获得时>自身所属盟约层数{{color|#0098DC|+6}}（无需激活盟约）}}
+{{卫戍协议/参战干员|干员=万顷|盟约1=炎|特质类型=持续叠加|特质1=<休整期结束时>本回合每获得过1名干员，使已激活的【炎】层数{{color|#0098DC|+1}}|特质2=<休整期结束时>本回合每获得过1名干员，使已激活的【炎】层数{{color|#0098DC|+2}}}}
+{{卫戍协议/参战干员|干员=哈洛德|盟约1=维多利亚|盟约2=谢拉格|特质类型=整备能力|特质1=<获得时>使下个休整期额外获得{{color|#0098DC|1}}资金|特质2=<获得时>使下个休整期额外获得{{color|#0098DC|2}}资金}}
+{{卫戍协议/参战干员|干员=莎草|盟约1=萨尔贡|特质类型=持续叠加|特质1=<战斗中>首次开启技能时，使已激活的【萨尔贡】层数{{color|#0098DC|+4}}|特质2=<战斗中>首次开启技能时，使已激活的【萨尔贡】层数{{color|#0098DC|+8}}}}
+{{卫戍协议/参战干员|干员=深巡|盟约1=阿戈尔|特质类型=作战能力|特质1=攻击海怪敌人时攻击力提升至{{color|#0098DC|150%}}|特质2=攻击海怪敌人时攻击力提升至{{color|#0098DC|200%}}}}
+{{卫戍协议/参战干员|干员=暴雨|盟约1=萨尔贡|盟约2=坚守|特质类型=作战能力|特质1=【萨尔贡】和【坚守】每叠加3层，本干员防御力{{color|#0098DC|+1%}}<br>{{color|#777777|（※<!--至多+20000%，且-->仅在每次部署时判定盟约层数）}}|特质2=【萨尔贡】和【坚守】每叠加3层，本干员防御力{{color|#0098DC|+2%}}<br>{{color|#777777|（※<!--至多+20000%，且-->仅在每次部署时判定盟约层数）}}}}
+{{卫戍协议/参战干员|干员=宴|原型=预备干员-先锋(卫戍协议)|盟约1=突袭|盟约2=助力|特质类型=持续叠加|特质1=<战斗中>每击倒1名敌人时，使已激活的【突袭】层数{{color|#0098DC|+1}}|特质2=<战斗中>每击倒1名敌人时，使已激活的【突袭】层数{{color|#0098DC|+2}}}}
+{{卫戍协议/参战干员|干员=洛洛|原型=预备干员-术师(卫戍协议)|盟约1=维多利亚|盟约2=灵巧|特质类型=整备能力|特质1=<获得时>随机制造1件洛洛的定制品|特质2=<获得时>随机制造2件洛洛的定制品}}
+{{卫戍协议/参战干员|干员=风丸|原型=预备干员-近卫(卫戍协议)|盟约1=奇迹|盟约2=不屈|特质类型=作战能力|特质1=只需2个相同的本干员即可合成精锐}}
+{{卫戍协议/参战干员|干员=砾|原型=预备干员-特种(卫戍协议)|盟约1=突袭|盟约2=不屈|特质类型=持续叠加|特质1=<战斗中>自身被击倒时，使已激活的【不屈】层数{{color|#0098DC|+3}}|特质2=<战斗中>自身被击倒时，使已激活的【不屈】层数{{color|#0098DC|+6}}}}
+{{卫戍协议/参战干员|干员=锡人|盟约1=迅捷|盟约2=灵巧|特质类型=持续叠加|特质1=<进入休整期时>使自身已激活的盟约层数{{color|#0098DC|+2}}|特质2=<进入休整期时>使自身已激活的盟约层数{{color|#0098DC|+4}}}}
+{{卫戍协议/参战干员|干员=锡兰|盟约1=助力|特质类型=持续叠加|特质1=<休整期结束时>当前激活且层数最多的盟约层数{{color|#0098DC|+2}}，此干员在整备区时也有效|特质2=<休整期结束时>当前激活且层数最多的盟约层数{{color|#0098DC|+4}}，此干员在整备区时也有效}}
+{{卫戍协议/参战干员|干员=芳汀|原型=预备干员-辅助(卫戍协议)|盟约1=拉特兰|特质类型=作战能力|特质1=攻击无人机敌人时攻击力提升至{{color|#0098DC|150%}}|特质2=攻击无人机敌人时攻击力提升至{{color|#0098DC|200%}}}}
+|}
+|-
+| colspan=4 style="padding:0" |
+{| class="wikitable mw-collapsible mw-collapsed prts-table-dark" style="width:100%;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
+! colspan=4 style="background:#000;text-align:left;color:white;"| {{color|#46efbc|Ⅲ}}阶干员
+|- style="background:#115959;"
+| width=20% | '''预设/原型干员'''
+| width=18% | '''盟约'''
+| witdh=62% | '''特质'''
+{{卫戍协议/参战干员|干员=能天使|原型=预备干员-狙击(卫戍协议)|盟约1=拉特兰|盟约2=奇迹|特质类型=整备能力|特质1=<获得时>使下个休整期额外获得{{color|#0098DC|1}}资金|特质2=<获得时>使下个休整期额外获得{{color|#0098DC|2}}资金}}
+{{卫戍协议/参战干员|干员=极光|原型=预备干员-重装(卫戍协议)|盟约1=谢拉格|特质类型=持续叠加|特质1=<战斗中>每当范围内1名敌人进入冻结时，回复数次{{color|#0098DC|1.5%}}最大生命值|特质2=<战斗中>每当范围内1名敌人进入冻结时，回复数次{{color|#0098DC|2.5%}}最大生命值}}
+{{卫戍协议/参战干员|干员=槐琥|原型=预备干员-特种(卫戍协议)|盟约1=炎|盟约2=不屈|特质类型=单次叠加|特质1=<获得时>当前已激活且层数最多的盟约层数{{color|#0098DC|+3}}|特质2=<获得时>当前已激活且层数最多的盟约层数{{color|#0098DC|+6}}}}
+{{卫戍协议/参战干员|干员=琳琅诗怀雅|原型=预备干员-医疗(卫戍协议)|盟约1=炎|盟约2=投资人|特质类型=整备能力|特质1=<休整期结束时>使下个休整期额外获得{{color|#0098DC|1}}资金{{color|#FF6237|（若已激活【炎】/【投资人】此特质在整备区也有效）}}|特质2=<休整期结束时>使下个休整期额外获得{{color|#0098DC|2}}资金{{color|#FF6237|（若已激活【炎】/【投资人】此特质在整备区也有效）}}}}
+{{卫戍协议/参战干员|干员=斯卡蒂|原型=预备干员-近卫(卫戍协议)|盟约1=阿戈尔|盟约2=坚守|盟约3=突袭|特质类型=持续叠加|特质1=<战斗中>每击倒3名单位时，使已激活的【阿戈尔】【坚守】【突袭】层数{{color|#0098DC|+1}}|特质2=<战斗中>每击倒3名敌人时，使已激活的【阿戈尔】【坚守】【突袭】层数{{color|#0098DC|+2}}}}
+{{卫戍协议/参战干员|干员=菲莱|盟约1=萨尔贡|特质类型=持续叠加|特质1=<战斗中>开启技能时，使已激活的【萨尔贡】层数{{color|#0098DC|+4}}|特质2=<战斗中>开启技能时，使已激活的【萨尔贡】层数{{color|#0098DC|+8}}}}
+{{卫戍协议/参战干员|干员=见行者|盟约1=拉特兰|特质类型=持续叠加|特质1=<休整期结束时>使自身及身后一格干员的已激活盟约分别各层数{{color|#0098DC|+3}}|特质2=<休整期结束时>使自身及身后一格干员的已激活盟约分别各层数{{color|#0098DC|+6}}}}
+{{卫戍协议/参战干员|干员=海蒂|盟约1=维多利亚|盟约2=助力|特质类型=持续叠加|特质1=<休整期结束时>场上每有1名不同阶的【维多利亚】干员，使已激活的【维多利亚】层数{{color|darkgrey|<del>+1</del>}}{{color|#0098DC|+2}}|特质2=<休整期结束时>场上每有1名不同阶的【维多利亚】干员，使已激活的【维多利亚】层数{{color|darkgrey|<del>+2</del>}}{{color|#0098DC|+4}}}}
+{{卫戍协议/参战干员|干员=蜜莓|盟约1=协防干员|特质类型=单次叠加|特质1=<获得时>使随机一个已激活的盟约层数{{color|#0098DC|+2}}，重复2次|特质2=<获得时>使随机一个已激活的盟约层数{{color|#0098DC|+4}}，重复2次}}
+{{卫戍协议/参战干员|干员=安哲拉|原型=预备干员-辅助(卫戍协议)|盟约1=阿戈尔|盟约2=精准|特质类型=作战能力|特质1=攻击海怪敌人时攻击力提升至{{color|#0098DC|150%}}|特质2=攻击海怪敌人时攻击力提升至{{color|#0098DC|200%}}}}
+{{卫戍协议/参战干员|干员=雪猎|原型=预备干员-术师(卫戍协议)|盟约1=谢拉格|盟约2=精准|特质类型=单次叠加|特质1=<获得时>自身所属盟约层数{{color|#0098DC|+6}}（无需激活盟约）|特质2=<获得时>自身所属盟约层数{{color|#0098DC|+12}}（无需激活盟约）}}
+{{卫戍协议/参战干员|干员=伊桑|盟约1=协防干员|特质类型=整备能力|特质1=<获得时>获得1名当前人数最多盟约的干员（自身除外）}}
+{{卫戍协议/参战干员|干员=至简|盟约1=萨尔贡|盟约2=灵巧|特质类型=整备能力|特质1=购买价格为{{color|#0098DC|1}}}}
+{{卫戍协议/参战干员|干员=耶拉|盟约1=谢拉格|盟约2=远见|特质类型=整备能力|特质1=<获得时>获得1件“谢拉格不融冰”|特质2=<获得时>获得2件“谢拉格不融冰”}}
+|}
+|-
+| colspan=4 style="padding:0" |
+{| class="wikitable mw-collapsible mw-collapsed prts-table-dark" style="width:100%;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
+! colspan=4 style="background:#000;text-align:left;color:white;"| {{color|#33c9da|Ⅳ}}阶干员
+|- style="background:#115959;"
+| width=20% | '''预设/原型干员'''
+| width=18% | '''盟约'''
+| width=62% | '''特质'''
+{{卫戍协议/参战干员|干员=信仰搅拌机|盟约1=拉特兰|盟约2=坚守|特质类型=作战能力|特质1=【拉特兰】和【坚守】每叠加3层，本干员防御力{{color|#0098DC|+1%}}<br>{{color|#777777|（※<!--至多+20000%，且-->仅在每次部署时判定盟约层数）}}|特质2=【拉特兰】和【坚守】每叠加3层，本干员防御力{{color|#0098DC|+2%}}<br>{{color|#777777|（※<!--至多+20000%，且-->仅在每次部署时判定盟约层数）}}}}
+{{卫戍协议/参战干员|干员=菲亚梅塔|原型=Stormeye(卫戍协议)|盟约1=拉特兰|特质类型=持续叠加|特质1=<战斗中>{{color|#0098DC|自身正前方三格}}的干员每消耗10发弹药，使已激活的【拉特兰】层数{{color|#0098DC|+2}}|特质2=<战斗中>{{color|#0098DC|身前六格}}的干员每消耗10发弹药，使已激活的【拉特兰】层数{{color|#0098DC|+2}}}}
+{{卫戍协议/参战干员|干员=初雪|原型=预备干员-辅助(卫戍协议)|盟约1=谢拉格|盟约2=助力|特质类型=持续叠加|特质1=<战斗中>每当范围内1名敌人进入冻结时，有20%概率使已激活的【谢拉格】层数{{color|#0098DC|+1}}|特质2=<战斗中>每当范围内1名敌人进入冻结时，有40%概率使已激活的【谢拉格】层数{{color|#0098DC|+1}}}}
+{{卫戍协议/参战干员|干员=伊内丝|原型=预备干员-特种(卫戍协议)|盟约1=远见|盟约2=突袭|特质类型=持续叠加|特质1=<休整期结束时>使自身已激活的盟约层数{{color|#0098DC|+4}}|特质2=<休整期结束时>使自身已激活的盟约层数{{color|#0098DC|+8}}}}
+{{卫戍协议/参战干员|干员=森蚺|原型=Mechanist(卫戍协议)|盟约1=萨尔贡|特质类型=整备能力|特质1=<获得时>获得1件“迅捷作战粮”|特质2=<获得时>获得2件“迅捷作战粮”}}
+{{卫戍协议/参战干员|干员=寒芒克洛丝|盟约1=精准|特质类型=持续叠加|特质1=<战斗中>身前一格干员获得特质“开启技能时使已激活【精准】层数{{color|#0098DC|+1}}”（每场战斗至多10层）|特质2=<战斗中>身前一格干员获得特质“开启技能时使已激活【精准】层数{{color|#0098DC|+2}}”（每场战斗至多20层）}}
+{{卫戍协议/参战干员|干员=风笛|原型=预备干员-近卫(卫戍协议)|盟约1=维多利亚|盟约2=远见|盟约3=不屈|特质类型=持续叠加|特质1=<战斗中>每击倒2名敌人，使已激活的【维多利亚】【远见】【不屈】层数{{color|#0098DC|+1}}|特质2=<战斗中>每击倒2名敌人，使已激活的【维多利亚】【远见】【不屈】层数{{color|#0098DC|+2}}}}
+{{卫戍协议/参战干员|干员=山|原型=Sharp(卫戍协议)|盟约1=投资人|特质类型=持续叠加|特质1=<休整期结束时>本回合每获得过1名干员，使已激活的【投资人】层数{{color|#0098DC|+1}}|特质2=<休整期结束时>本回合每获得过1名干员，使已激活的【投资人】层数{{color|#0098DC|+2}}}}
+{{卫戍协议/参战干员|干员=水月|原型=领主·Sharp|盟约1=阿戈尔|盟约2=迅捷|特质类型=作战能力|特质1=【阿戈尔】和【迅捷】每叠加3层，本干员攻击力{{color|#0098DC|+1%}}<br>{{color|#777777|（※<!--至多+20000%，且-->仅在每次部署时判定盟约层数）}}|特质2=【阿戈尔】和【迅捷】每叠加3层，本干员攻击力{{color|#0098DC|+2%}}<br>{{color|#777777|（※<!--至多+20000%，且-->仅在每次部署时判定盟约层数）}}}}
+{{卫戍协议/参战干员|干员=忍冬|原型=郁金香(卫戍协议)|盟约1=突袭|盟约2=迅捷|特质类型=单次叠加|特质1=<获得时>自身所属盟约层数{{color|#0098DC|+8}}（无需激活盟约）|特质2=<获得时>自身所属盟约层数{{color|#0098DC|+16}}（无需激活盟约）}}
+{{卫戍协议/参战干员|干员=华法琳|原型=预备干员-医疗(卫戍协议)|盟约1=奇迹|特质类型=持续叠加|特质1=<战斗中>身前一格干员获得特质“开启技能时使自身所属已激活盟约层数{{color|#0098DC|+1}}”（每场战斗至多10层）|特质2=<战斗中>身前一格干员获得特质“开启技能时使自身所属已激活盟约层数{{color|#0098DC|+2}}”（每场战斗至多20层）}}
+{{卫戍协议/参战干员|干员=星源|盟约1=奇迹|特质类型=整备能力|特质1=<休整期结束时>使下个休整期额外获得{{color|#0098DC|1}}资金|特质2=<休整期结束时>使下个休整期额外获得{{color|#0098DC|2}}资金}}
+{{卫戍协议/参战干员|干员=灵知|原型=Raidian(卫戍协议)|盟约1=谢拉格|盟约2=灵巧|特质类型=作战能力|特质1=技力自然恢复速度{{color|#0098DC|+0.15/秒}}|特质2=技力自然恢复速度{{color|#0098DC|+0.3/秒}}}}
+{{卫戍协议/参战干员|干员=莱恩哈特|原型=Pith(卫戍协议)|盟约1=精准|盟约2=迅捷|特质类型=持续叠加|特质1=<休整期结束时>使自身已激活的盟约层数{{color|#0098DC|+4}}|特质2=<休整期结束时>使自身已激活的盟约层数{{color|#0098DC|+8}}}}
+{{卫戍协议/参战干员|干员=桑葚|原型=Touch(卫戍协议)|盟约1=炎|盟约2=助力|特质类型=单次叠加|特质1=<获得时>自身所属盟约层数{{color|#0098DC|+3}}（无需激活盟约）|特质2=<获得时>自身所属盟约层数{{color|#0098DC|+6}}（无需激活盟约）}}
+{{卫戍协议/参战干员|干员=缄默德克萨斯|原型=Misery(卫戍协议)|盟约1=突袭|盟约2=灵巧|特质类型=作战能力|特质1=【突袭】每叠加3层，本干员再部署时间{{color|#0098DC|-1.5%}}|特质2=【突袭】每叠加3层，本干员再部署时间{{color|#0098DC|-3%}}}}
+{{卫戍协议/参战干员|干员=煌|原型=预备干员-重装(卫戍协议)|盟约1=炎|盟约2=维多利亚|特质类型=整备能力|特质1=<售出时>变为烛煌（或对应的原型干员）<br>{{color|#F49800|烛煌同时为【炎】【维多利亚】盟约形态}}|特质2=<售出时>变为2个烛煌（或对应的原型干员）<br>{{color|#F49800|烛煌同时为【炎】【维多利亚】盟约形态}}}}
+{{卫戍协议/参战干员|干员=亚叶|盟约1=助力|盟约2=协防干员|特质类型=整备能力|特质1=<售出时>进入下个休整期额外获得2资金|特质2=<售出时>进入下个休整期额外获得4资金}}
+|}
+|-
+| colspan=4 style="padding:0" |
+{| class="wikitable mw-collapsible mw-collapsed prts-table-dark" style="width:100%;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
+! colspan=4 style="background:#000;text-align:left;color:white;"| {{color|#f6c60f|Ⅴ}}阶干员
+|- style="background:#115959;"
+| width=20% | '''预设/原型干员'''
+| width=18% | '''盟约'''
+| width=62% | '''特质'''
+{{卫戍协议/参战干员|干员=圣约送葬人|原型=郁金香(卫戍协议)|盟约1=拉特兰|盟约2=远见|特质类型=持续叠加|特质1=<战斗中>自身每消耗7发子弹，使已激活的【拉特兰】层数{{color|#0098DC|+6}}、【远见】层数{{color|#0098DC|+3}}|特质2=<战斗中>自身每消耗7发子弹，使已激活的【拉特兰】层数{{color|#0098DC|+12}}、【远见】层数{{color|#0098DC|+6}}}}
+{{卫戍协议/参战干员|干员=异客|原型=预备干员-术师(卫戍协议)|盟约1=萨尔贡|盟约2=精准|特质类型=持续叠加|特质1=<战斗中>开启技能时，若同一行有3名干员，使已激活的【萨尔贡】【精准】层数{{color|#0098DC|+2}}|特质2=<战斗中>开启技能时，若同一行有3名干员，使已激活的【萨尔贡】【精准】层数{{color|#0098DC|+4}}}}
+{{卫戍协议/参战干员|干员=烛煌|原型=Pith(卫戍协议)|盟约1=炎|盟约2=维多利亚|特质类型=单次叠加|特质1=<获得时>【炎】【维多利亚】层数+3（无需激活盟约）|特质2=<获得时>【炎】【维多利亚】层数+6（无需激活盟约）}}
+{{卫戍协议/参战干员|干员=左乐|原型=Sharp(卫戍协议)|盟约1=炎|特质类型={{color|darkgrey|<del>单次叠加</del>}}持续叠加|icon=bond|特质1={{color|darkgrey|<del><获得时>获得等于“当前调度中心等级”的【炎】层数（无需激活盟约）</del>}}<br><战斗中>开启技能时，使自身已激活的盟约层数{{color|#0098DC|+2}}(每场作战至多10层）|特质2={{color|darkgrey|<del><获得时>获得等于两倍的“当前调度中心等级”的【炎】层数（无需激活盟约）</del>}}<br><战斗中>开启技能时，使自身已激活的盟约层数{{color|#0098DC|+4}}(每场作战至多20层）}}
+{{卫戍协议/参战干员|干员=乌尔比安|原型=预备干员-重装(卫戍协议)|盟约1=阿戈尔|特质类型=作战能力|特质1=【阿戈尔】每叠加2层，本干员攻击力{{color|#0098DC|+1%}}<br>{{color|#777777|（※<!--至多+20000%，且-->仅在每次部署时判定盟约层数）}}|特质2=【阿戈尔】每叠加2层，本干员攻击力{{color|#0098DC|+2%}}<br>{{color|#777777|（※<!--至多+20000%，且-->仅在每次部署时判定盟约层数）}}}}
+{{卫戍协议/参战干员|干员=歌蕾蒂娅|盟约1=阿戈尔|特质类型=整备能力|特质1=<进入休整期时>若同一行有3名干员，随机获得1个斯卡蒂、幽灵鲨或安哲拉|特质2=<进入休整期时>若同一行有3名干员，随机获得1个斯卡蒂、幽灵鲨或安哲拉，重复2次}}
+{{卫戍协议/参战干员|干员=史尔特尔|原型=预备干员-近卫(卫戍协议)|盟约1=突袭|特质类型=持续叠加|特质1=<战斗中>每击倒1名敌人时，使已激活的【突袭】层数{{color|#0098DC|+1}}|特质2=<战斗中>每击倒1名敌人时，使已激活的【突袭】层数{{color|#0098DC|+2}}}}
+{{卫戍协议/参战干员|干员=涤火杰西卡|原型=Mechanist(卫戍协议)|盟约1=维多利亚|盟约2=投资人|特质类型=整备能力|特质1=<进入休整期时>获得1件随机装备|特质2=<进入休整期时>获得2件随机装备}}
+{{卫戍协议/参战干员|干员=魔王|盟约1=奇迹|盟约2=协防干员|特质类型=作战能力|特质1=<战斗中>战斗中当本干员身前一格的干员因特质使层数提升时，使其额外层数{{color|#0098DC|+1}}|特质2=<战斗中>战斗中当本干员身前一格的干员因特质使层数提升时，使其额外层数{{color|#0098DC|+2}}}}
+{{卫戍协议/参战干员|干员=铃兰|原型=预备干员-辅助(卫戍协议)|盟约1=协防干员|特质类型=特异化|特质1=<进入休整期时>触发身前一格的其他干员的“获得时”类效果|特质2=<进入休整期时>触发身前两格的其他干员的“获得时”类效果}}
+{{卫戍协议/参战干员|干员=塞雷娅|原型=Touch(卫戍协议)|盟约1=坚守|特质类型=特异化|特质1={{color|darkgrey|<del><进入休整期时>触发身前一格的其他干员的“休整期结束时”类效果{{mdi|arrow-right}}<br><进入休整期时>触发身前两格的其他干员的“休整期结束时”类效果</del>}}<br>身前一格干员若为“休整期结束时”特质，本干员的特质与其相同}}
+{{卫戍协议/参战干员|干员=林|原型=Raidian(卫戍协议)|盟约1=炎|盟约2=灵巧|特质类型=持续叠加|特质1=<休整期结束时>当前休整期每获得过一名干员，使已激活的【炎】【灵巧】层数{{color|#0098DC|+1}}|特质2=<休整期结束时>当前休整期每获得过一名干员，使已激活的【炎】【灵巧】层数{{color|#0098DC|+2}}}}
+{{卫戍协议/参战干员|干员=归溟幽灵鲨|原型=Misery(卫戍协议)|盟约1=阿戈尔|盟约2=不屈|特质类型=持续叠加|特质1=<战斗中>自身被击倒或替身与本体进行切换时，使已激活的【阿戈尔】层数{{color|#0098DC|+4}}、【不屈】层数{{color|#0098DC|+4}}|特质2=<战斗中>自身被击倒或替身与本体进行切换时，使已激活的【阿戈尔】层数{{color|#0098DC|+8}}、【不屈】层数{{color|#0098DC|+8}}}}
+{{卫戍协议/参战干员|干员=银灰|原型=领主·Sharp|盟约1=谢拉格|盟约2=投资人|盟约3=奇迹|特质类型=持续叠加|特质1=<战斗中>每当范围内1名敌人进入冻结时，有25%概率使已激活的【谢拉格】层数{{color|#0098DC|+1}}|特质2=<战斗中>每当范围内1名敌人进入冻结时，有50%概率使已激活的【谢拉格】层数{{color|#0098DC|+1}}}}
+{{卫戍协议/参战干员|干员=引星棘刺|原型=预备干员-狙击(卫戍协议)|盟约1=奇迹|盟约2=迅捷|特质类型=持续叠加|特质1=<休整期结束时>使自身及身前一格干员的已激活盟约分别各层数{{color|#0098DC|+4}}|特质2=<休整期结束时>使自身及身前一格干员的已激活盟约分别各层数{{color|#0098DC|+8}}}}
+{{卫戍协议/参战干员|干员=白面鸮|原型=预备干员-医疗(卫戍协议)|盟约1=助力|盟约2=灵巧|特质类型=特异化|特质1=身前一格干员若为“进入休整期时”特质，本干员的特质与其相同}}
+{{卫戍协议/参战干员|干员=瑰盐|盟约1=迅捷|特质类型=特异化|特质1=<售出时>触发场上一名拥有“休整期结束时”的干员的特质（优先触发部署位置更靠上的和更靠右的）<br>※在boss战前，如玩家在右侧战场，改为“优先触发部署位置更靠上的和更靠左的”}}
+{{卫戍协议/参战干员|干员=提丰|原型=Stormeye(卫戍协议)|盟约1=精准|盟约2=灵巧|特质类型=作战能力|特质1=攻击力和生命值+{{color|#0098DC|20%}}；核心盟约每叠加3层，本干员攻击力和生命值{{color|#0098DC|+1%}}<br>{{color|#777777|（核心盟约包含【炎】【萨尔贡】【维多利亚】【谢拉格】【拉特兰】【阿戈尔】）}}<br>{{color|#777777|（※<!--依据核心盟层数约提供的增益至多+20000%，且-->仅在每次部署时判定盟约层数）}}|特质2=攻击力和生命值+{{color|#0098DC|40%}}；核心盟约每叠加3层，本干员攻击力和生命值{{color|#0098DC|+2%}}<br>{{color|#777777|（核心盟约包含【炎】【萨尔贡】【维多利亚】【谢拉格】【拉特兰】【阿戈尔】）}}<br>{{color|#777777|（※<!--依据核心盟层数约提供的增益至多+20000%，且-->仅在每次部署时判定盟约层数）}}}}
+|}
+|-
+| colspan=4 style="padding:0" |
+{| class="wikitable mw-collapsible mw-collapsed prts-table-dark" style="width:100%;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
+! colspan=4 style="background:#000;text-align:left;color:white;"| {{color|#e88c1a|Ⅵ}}阶干员
+|- style="background:#115959;"
+| width=20% | '''预设/原型干员'''
+| width=18% | '''盟约'''
+| width=62% | '''特质'''
+{{卫戍协议/参战干员|干员=蕾缪安|原型=Stormeye(卫戍协议)|盟约1=拉特兰|盟约2=精准|特质类型=持续叠加|特质1=<战斗中>自身每消耗10发子弹，若同一行有3名干员，使已激活的【拉特兰】【精准】层数{{color|#0098DC|+2}}|特质2=<战斗中>自身每消耗10发子弹，若同一行有3名干员，使已激活的【拉特兰】【精准】层数{{color|#0098DC|+4}}}}
+{{卫戍协议/参战干员|干员=锏|原型=郁金香(卫戍协议)|盟约1=谢拉格|盟约2=迅捷|特质类型=作战能力|特质1=【谢拉格】和【迅捷】每叠加3层，本干员攻击力{{color|#0098DC|+1%}}<br>{{color|#777777|（※<!--至多+20000%，且-->仅在每次部署时判定盟约层数）}}|特质2=【谢拉格】和【迅捷】每叠加3层，本干员攻击力{{color|#0098DC|+2%}}<br>{{color|#777777|（※<!--至多+20000%，且-->仅在每次部署时判定盟约层数）}}}}
+{{卫戍协议/参战干员|干员=余|原型=Mechanist(卫戍协议)|盟约1=炎|盟约2=坚守|特质类型=整备能力|特质1=<进入休整期时>若同一行有3名干员，随机获得1名当前人数最多盟约的干员|特质2=<进入休整期时>随机获得1名当前人数最多盟约的干员}}
+{{卫戍协议/参战干员|干员=浊心斯卡蒂|原型=Raidian(卫戍协议)|盟约1=阿戈尔|特质类型=作战能力|特质1=【阿戈尔】每叠加10层，本干员每秒回复50生命，自然技力回复速度+0.15/秒<br>{{color|#777777|（※生命回复的实现方式为增加生命回复速度，<!--生命回复速度和自然技力回复速度-->至多+200/s，且仅在每次部署时判定盟约层数）}}|特质2=【阿戈尔】每叠加10层，本干员每秒回复100生命，自然技力回复速度+0.3/秒<br>{{color|#777777|（※生命回复的实现方式为增加生命回复速度，<!--生命回复速度和自然技力回复速度-->至多+200/s，且仅在每次部署时判定盟约层数）}}}}
+{{卫戍协议/参战干员|干员=娜仁图亚|原型=Stormeye(卫戍协议)|盟约1=萨尔贡|特质类型=作战能力|特质1=【萨尔贡】每叠加8层，本干员攻击力{{color|#0098DC|+1%}}<!--<br>{{color|#777777|（※至多+20000%，且仅在每次部署时判定盟约层数）}}-->|特质2=【萨尔贡】每叠加8层，本干员攻击力{{color|#0098DC|+2%}}<br>{{color|#777777|（※<!--至多+20000%，且-->仅在每次部署时判定盟约层数）}}}}
+{{卫戍协议/参战干员|干员=佩佩|原型=Sharp(卫戍协议)|盟约1=萨尔贡|盟约2=不屈|特质类型=整备能力|特质1=<进入休整期时>获得1件幸运硬币或萨尔贡浓茶，有小概率发现黄沙罗盘|特质2=<进入休整期时>获得1件幸运硬币或萨尔贡浓茶，重复2次，有概率发现黄沙罗盘}}
+{{卫戍协议/参战干员|干员=维娜·维多利亚|原型=领主·Sharp|盟约1=维多利亚|盟约2=奇迹|特质类型=持续叠加|特质1=<休整期结束时>场上每有1名不同阶的【维多利亚】/【奇迹】干员使已激活的【维多利亚】/【奇迹】层数{{color|#0098DC|+2}}|特质2=<休整期结束时>场上每有1名不同阶的【维多利亚】/【奇迹】干员使已激活的【维多利亚】/【奇迹】层数{{color|#0098DC|+4}}}}
+{{卫戍协议/参战干员|干员=澄闪|原型=Pith(卫戍协议)|盟约1=维多利亚|特质类型=作战能力|特质1=【维多利亚】每叠加3层，本干员攻击速度{{color|#0098DC|+1}}<br>{{color|#777777|（※至多+200，且仅在每次部署时判定盟约层数）}}|特质2=【维多利亚】每叠加3层，本干员攻击速度{{color|#0098DC|+2}}<br>{{color|#777777|（※至多+200，且仅在每次部署时判定盟约层数）}}}}
+{{卫戍协议/参战干员|干员=纯烬艾雅法拉|原型=Touch(卫戍协议)|盟约1=协防干员|特质类型=持续叠加|特质1=<战斗中>开启技能时，同一行每有1名干员，当前已激活且层数最多的盟约层数{{color|#0098DC|+1}}|特质2=<战斗中>开启技能时，同一行每有1名干员，当前已激活且层数最多的盟约层数{{color|#0098DC|+2}}}}
+{{卫戍协议/参战干员|干员=死芒|原型=领主·Sharp|盟约1=迅捷|特质类型=持续叠加|特质1=<休整期结束时>整备区每有1个干员，使已激活的【迅捷】层数{{color|#0098DC|+1}}|特质2=<休整期结束时>整备区每有1个干员，使已激活的【迅捷】层数{{color|#0098DC|+2}}}}
+{{卫戍协议/参战干员|干员=缪尔赛思|原型=郁金香(卫戍协议)|盟约1=调和|特质类型=整备能力|特质1=<获得时>获得1个“变形同构体”|特质2=<获得时>获得2个“变形同构体”}}
+{{卫戍协议/参战干员|干员=伊芙利特|原型=Pith(卫戍协议)|盟约1=精准|特质类型=持续叠加|特质1=<休整期结束时>自身正前方的所有干员所属已激活盟约分别各层数{{color|#0098DC|+2}}|特质2=<休整期结束时>自身正前方的所有干员所属已激活盟约分别各层数{{color|#0098DC|+4}}}}
+{{卫戍协议/参战干员|干员=新约能天使|原型=Misery(卫戍协议)|盟约1=拉特兰|特质类型=整备能力|特质1=<获得时>使下个休整期额外获得{{color|#0098DC|2}}资金|特质2=<获得时>使下个休整期额外获得{{color|#0098DC|4}}资金}}
+{{卫戍协议/参战干员|干员=流明|盟约1=助力|盟约2=协防干员|特质类型=持续叠加|特质1=<休整期结束时>整备区中每名干员所在的已激活盟约分别层数{{color|#0098DC|+2}}|特质2=<休整期结束时>整备区中每名干员所在的已激活盟约分别层数{{color|#0098DC|+4}}}}
+{{卫戍协议/参战干员|干员=淬羽赫默|盟约1=灵巧|盟约2=协防干员|特质类型=持续叠加|特质1=<休整期结束时>本回合每花费{{color|#0098DC|1}}资金，使已激活的【灵巧】层数{{color|#0098DC|+1}}|特质2=<休整期结束时>本回合每花费{{color|#0098DC|1}}资金，使已激活的【灵巧】层数{{color|#0098DC|+2}}}}
+{{卫戍协议/参战干员|干员=泥岩|原型=Mechanist(卫戍协议)|盟约1=坚守|盟约2=不屈|特质类型=作战能力|特质1=攻击力和生命值+{{color|#0098DC|20%}}；核心盟约每叠加3层，本干员攻击力和生命值{{color|#0098DC|+1%}}<br>{{color|#777777|（核心盟约包含【炎】【萨尔贡】【维多利亚】【谢拉格】【拉特兰】【阿戈尔】）}}<br>{{color|#777777|（※<!--依据核心盟层数约提供的增益至多+20000%，且-->仅在每次部署时判定盟约层数）}}|特质2=攻击力和生命值+{{color|#0098DC|40%}}；核心盟约每叠加3层，本干员攻击力和生命值{{color|#0098DC|+2%}}<br>{{color|#777777|（核心盟约包含【炎】【萨尔贡】【维多利亚】【谢拉格】【拉特兰】【阿戈尔】）}}<br>{{color|#777777|（※<!--依据核心盟层数约提供的增益至多+20000%，且-->仅在每次部署时判定盟约层数）}}}}
+|}
+|}
+
+{| class="wikitable mw-collapsible mw-collapsed prts-table-dark" style="display:table;text-align:center;background:#0c1d1d;color:white;width:100%; max-width:850px;white-space:normal;"
+|- 
+! colspan=2 style="background:#115959;color:white;" |自选干员盟约
+|- style="background:#115959;"
+| width=12% | '''盟约'''
+|'''对应干员'''
+|- style="background:#0c1d1d;"
+| [[文件:卫戍协议：盟约_icon_yanShip.png|x30px|link=]]炎
+| {{干员头像|陈|60px}}{{干员头像|重岳|60px}}{{干员头像|仇白|60px}}{{干员头像|司霆惊蛰|60px}}{{干员头像|年|60px}}{{干员头像|黍|60px}}{{干员头像|星熊|60px}}{{干员头像|斩业星熊|60px}}{{干员头像|假日威龙陈|60px}}{{干员头像|莫斯提马|60px}}{{干员头像|夕|60px}}{{干员头像|令|60px}}{{干员头像|阿|60px}}{{干员头像|老鲤|60px}}
+|- style="background:#0c1d1d;"
+| [[文件:卫戍协议：盟约_icon_sargonShip.png|x30px|link=]]萨尔贡
+| {{干员头像|百炼嘉维尔|60px}}{{干员头像|卡涅利安|60px}}
+|- style="background:#0c1d1d;"
+| [[文件:卫戍协议：盟约_icon_victoriaShip.png|x30px|link=]]维多利亚
+| {{干员头像|琴柳|60px}}{{干员头像|推进之王|60px}}{{干员头像|号角|60px}}{{干员头像|焰影苇草|60px}}{{干员头像|白铁|60px}}{{干员头像|酒神|60px}}{{干员头像|傀影|60px}}
+|- style="background:#0c1d1d;"
+| [[文件:卫戍协议：盟约_icon_kjeragShip.png|x30px|link=]]谢拉格
+| {{干员头像|凛御银灰|60px}}{{干员头像|圣聆初雪|60px}}
+|- style="background:#0c1d1d;"
+| [[文件:卫戍协议：盟约_icon_lateranoShip.png|x30px|link=]]拉特兰
+| {{干员头像|空弦|60px}}{{干员头像|莫斯提马|60px}}{{干员头像|塑心|60px}}
+|- style="background:#0c1d1d;"
+| [[文件:卫戍协议：盟约_icon_egirShip.png|x30px|link=]]阿戈尔
+| -
+|- style="background:#0c1d1d;"
+| [[文件:卫戍协议：盟约_icon_emptyShip.png|x30px|link=]]协防干员
+| 上未列出的所有可选干员
+|}
+
+==机变阶段==
+*特定回合的休整期会出现特殊阶段，可提供轮流获取或购买装备、挑选悬赏挑战，以及调整战斗加成的机会。
+{| class="wikitable mw-collapsible mw-collapsed prts-table-dark" style="display:table;white-space:normal;background-color:#454b50;text-align:center;width:100%;max-width:850px;"
+|-
+| colspan=2 style="color:white"| 机变阶段决策
+|-
+| colspan=2 style="padding:0" |
+{| class="wikitable mw-collapsible mw-collapsed" style="width:100%;background-color:#454b50;margin:0;display:table;color:white;white-space:normal;"
+|-
+!colspan=2 | 机变阶段·敌人轮选
+|-
+| rowspan=2 style=width:2%;vertical-align:middle | {{敌人头像|法术大师A2|px=80}}
+| style=width:58% | '''法术大师A2·悬赏'''
+|-
+| style=width:58%;padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只法术大师A2，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|元核孽生者|px=80}}
+| '''元核孽生者·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只元核孽生者，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|山海众头目|px=80}}
+| '''山海众头目·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只山海众头目，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|“萨科塔之眼”|px=80}}
+| '''“萨科塔之眼”·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只“萨科塔之眼”，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|幽灵组长|px=80}}
+| '''幽灵组长·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只幽灵组长，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|重装防御者|px=80}}
+| '''重装防御者·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只重装防御者，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|重弩突袭者|px=80}}
+| '''重弩突袭者·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只重弩突袭者，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|山海众头目|px=80}}
+| '''山海众头目·多轮悬赏'''
+|-
+| style=padding:15px | 之后的{{color|#FF6237|每场}}作战添加1只山海众头目，将其击倒者获得{{color|orange|1}}资金
+<!--|-
+| rowspan=2 | {{敌人头像|鸭爵|px=80}}
+| '''鸭爵·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只鸭爵，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|高普尼克|px=80}}
+| '''高普尼克·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只高普尼克，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|流泪小子|px=80}}
+| '''流泪小子·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只流泪小子，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|圆仔|px=80}}
+| '''圆仔·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只圆仔，将其击倒者获得{{color|orange|3}}资金-->
+|-
+| rowspan=2 | {{敌人头像|碎骨|px=80}}
+| '''碎骨·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个碎骨，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|萨卡兹百夫长|px=80}}
+| '''萨卡兹百夫长·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个萨卡兹百夫长，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|弑君者(敌方)|px=80}}
+| '''弑君者·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个弑君者，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|泥岩(敌方)|px=80}}
+| '''泥岩·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个泥岩，将其击倒者获得{{color|orange|4}}资金
+|-
+| rowspan=2 | {{敌人头像|腐败骑士|px=80}}
+| '''腐败骑士·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个腐败骑士，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|凋零骑士|px=80}}
+| '''凋零骑士·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个凋零骑士，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|“遗弃者”|px=80}}
+| '''“遗弃者”·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个“遗弃者”，将其击倒者获得{{color|orange|4}}资金
+|-
+| rowspan=2 | {{敌人头像|喷气人|px=80}}
+| '''喷气人·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个喷气人，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|杰斯顿·威廉姆斯|px=80}}
+| '''杰斯顿·威廉姆斯·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个杰斯顿·威廉姆斯，将其击倒者获得{{color|orange|4}}资金
+|-
+| rowspan=2 | {{敌人头像|W(敌方)|px=80}}
+| '''W·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个W，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|“鼠王”|px=80}}
+| '''“鼠王”·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个“鼠王”，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|“庞贝”|px=80}}
+| '''“庞贝”·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个“庞贝”，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|大鲍勃|px=80}}
+| '''大鲍勃·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个大鲍勃，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|“自在”|px=80}}
+| '''“自在”·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个“自在”，将其击倒者获得{{color|orange|4}}资金
+|-
+| rowspan=2 | {{敌人头像|锏(敌方)|px=80}}
+| '''锏·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个锏，将其击倒者获得{{color|orange|5}}资金
+|-
+| rowspan=2 | {{敌人头像|扎罗，“狼之主”|px=80}}
+| '''扎罗，“狼之主”·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个扎罗，“狼之主”，将其击倒者获得{{color|orange|5}}资金
+|-
+| rowspan=2 | {{敌人头像|“墓碑”|px=80}}
+| '''“墓碑”·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个“墓碑”，将其击倒者获得{{color|orange|4}}资金
+|-
+| rowspan=2 | {{敌人头像|迷路的巨像|px=80}}
+| '''迷路的巨像·悬赏'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1个迷路的巨像，将其击倒者获得{{color|orange|5}}资金
+|-
+| rowspan=2 | {{敌人头像|假想敌：蚀裂|px=80}}
+| '''多轮悬赏 · 假想敌：蚀裂'''
+|-
+| style=padding:15px | 后续{{color|#FF6237|每场}}作战添加1只假想敌：蚀裂（被击倒时造成持续伤害），击倒它的你或队友获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|假想敌：淤困|px=80}}
+| '''多轮悬赏 · 假想敌：淤困'''
+|-
+| style=padding:15px | 后续{{color|#FF6237|每场}}作战添加1只假想敌：淤困（可造成元素损伤），击倒它的你或队友获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|假想敌：骨刺|px=80}}
+| '''多轮悬赏 · 假想敌：骨刺'''
+|-
+| style=padding:15px | 后续{{color|#FF6237|每场}}作战添加1只假想敌：骨刺（拥有隐匿），击倒它的你或队友获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|假想敌：黑云|px=80}}
+| '''多轮悬赏 · 假想敌：黑云'''
+|-
+| style=padding:15px | 后续{{color|#FF6237|每场}}作战添加1只假想敌：黑云（空中敌人），击倒它的你或队友获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|假想敌：再生|px=80}}
+| '''多轮悬赏 · 假想敌：再生'''
+|-
+| style=padding:15px | 后续{{color|#FF6237|每场}}作战添加1只假想敌：再生（需要一定攻击次数击破），击倒它的你或队友获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|假想敌：镜膜|px=80}}
+| '''多轮悬赏 · 假想敌：镜膜'''
+|-
+| style=padding:15px | 后续{{color|#FF6237|每场}}作战添加1只假想敌：镜膜（拥有折射），击倒它的你或队友获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|妖怪|px=80}}
+| '''悬赏·飞行I'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只妖怪，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|法术大师A2|px=80}}
+| '''悬赏·飞行I'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只法术大师A2，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|暴鸰|px=80}}
+| '''悬赏·飞行II'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只暴鸰，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|枯朽萃聚使徒|px=80}}
+| '''悬赏·飞行II'''
+|-
+| 为自身{{color|#7493F9|下场}}战斗添加1只枯朽萃聚使徒，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|法术大师A1|px=80}}
+| '''悬赏·飞行III'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只法术大师A1，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|磨砻|px=80}}
+| '''悬赏·频次I'''
+|-
+| style=padding:15px |为自身接下来{{color|#7493F9|两场}}作战添加1只磨砻，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|沏虹|px=80}}
+| '''悬赏·频次I'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只沏虹，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|烹泉|px=80}}
+| '''悬赏·频次II'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只烹泉，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|新硎|px=80}}
+| '''悬赏·频次II'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只新硎，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|沉沙|px=80}}
+| '''悬赏·频次III'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只沉沙，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|底海滑动者|px=80}}
+| '''悬赏·损伤I'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只底海滑动者，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|灼藤|px=80}}
+| '''悬赏·损伤I'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只灼藤，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|控潮术师|px=80}}
+| '''悬赏·损伤II'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只控潮术师，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|异光体孽生者|px=80}}
+| '''悬赏·损伤II'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只异光体孽生者，将其击倒者获得{{color|orange|2}}资金
+|-
+
+| rowspan=2 | {{敌人头像|术师快艇|px=80}}
+| '''悬赏·损伤III'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只术师快艇，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|萨卡兹枯朽战士组长|px=80}}
+| '''悬赏·持续I'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只萨卡兹枯朽战士组长，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|假想敌：蚀裂|px=80}}
+| '''悬赏·持续I'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只假想敌：蚀裂，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|逐腐兽|px=80}}
+| '''悬赏·持续II'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只逐腐兽，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|尖端萨卡兹枯朽战车|px=80}}
+| '''悬赏·持续II'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只尖端萨卡兹枯朽战车，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|萨卡兹枯朽战车|px=80}}
+| '''悬赏·持续III'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只萨卡兹枯朽战车，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|隐形弩手|px=80}}
+| '''悬赏·隐匿I'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只隐形弩手，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|重弩突袭者|px=80}}
+| '''悬赏·隐匿I'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只重弩突袭者，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|隐形术师|px=80}}
+| '''悬赏·隐匿II'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只隐形术师，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|家族暗影灭迹人|px=80}}
+| '''悬赏·隐匿II'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只家族暗影灭迹人，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|山海众头目|px=80}}
+| '''悬赏·隐匿III'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只山海众头目，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|深池方阵战士|px=80}}
+| '''悬赏·折射I'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只深池方阵战士，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|深池重甲卫士队长|px=80}}
+| '''悬赏·折射I'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只{{修正|深池重甲卫士队长|原文=深池重甲卫队队长|原因=1}}，将其击倒者获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|深池暗影术师|px=80}}
+| '''悬赏·折射II'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只深池暗影术师，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|愤怒的守墓石像|px=80}}
+| '''悬赏·折射II'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只愤怒的守墓石像，将其击倒者获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|深池伙友卫队|px=80}}
+| '''悬赏·折射III'''
+|-
+| style=padding:15px | 为自身接下来{{color|#7493F9|两场}}作战添加1只深池伙友卫队，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|泥岩巨像|px=80}}
+| '''悬赏·特异III'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只泥岩巨像，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|“越长尘”|px=80}}
+| '''悬赏·特异III'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|两场}}作战添加1只“越长尘”，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|狂暴宿主组长|px=80}}
+| '''悬赏·特异III'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只狂暴宿主组长，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|温顺的武装大驮兽|px=80}}
+| '''悬赏·特异III'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只温顺的武装大驮兽，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|萨卡兹骸骨拷打者|px=80}}
+| '''悬赏·特异III'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只萨卡兹骸骨拷打者，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|高准度伦蒂尼姆城防自行炮|px=80}}
+| '''悬赏·特异III'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只高准度伦蒂尼姆城防自行炮，将其击倒者获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|源石虫|px=80}}
+| '''源石虫·特训'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加1只源石虫，{{color|orange|但不获得资金}}
+|-
+!colspan=2 | ※以下悬赏任务仅由法术教鞭生成
+|-
+| rowspan=2 | {{敌人头像|护障·P|px=80}}
+| '''无人机护障·P·战术特训'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}作战添加{{color|#FF5B3A|3}}只无人机护障·P，若各自行动阶段就达成完美作战，获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|法术大师A2|px=80}}
+| '''法术大师A2·多轮战术特训'''
+|-
+| style=padding:15px | 之后的{{color|#FF6237|每场}}作战添加{{color|#FF5B3A|2}}只法术大师A2，若各自行动阶段就达成完美作战，获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|妖怪|px=80}}
+| '''战术特训·飞行I'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只妖怪，若各自行动阶段就达成完美作战，获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|暴鸰|px=80}}
+| '''战术特训·飞行II'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只暴鸰，若各自行动阶段就达成完美作战，获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|帝国炮火中枢先兆者|px=80}}
+| '''战术特训·飞行III'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只帝国炮火中枢先兆者，若各自行动阶段就达成完美作战，获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|磨砻|px=80}}
+| '''战术特训·频次I'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只磨砻，若各自行动阶段就达成完美作战，获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|烹泉|px=80}}
+| '''战术特训·频次II'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只烹泉，若各自行动阶段就达成完美作战，获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|新硎|px=80}}
+| '''战术特训·频次III'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只新硎，若各自行动阶段就达成完美作战，获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|底海滑动者|px=80}}
+| '''战术特训·损伤I'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只底海滑动者，若各自行动阶段就达成完美作战，获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|炽焰源石虫|px=80}}
+| '''战术特训·损伤II'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只炽焰源石虫，若各自行动阶段就达成完美作战，获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|灼藤|px=80}}
+| '''战术特训·损伤III'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只灼藤，若各自行动阶段就达成完美作战，获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|逐腐兽|px=80}}
+| '''战术特训·持续I'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只逐腐兽，若各自行动阶段就达成完美作战，获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|萨卡兹枯朽战士组长|px=80}}
+| '''战术特训·持续II'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只萨卡兹枯朽战士组长，若各自行动阶段就达成完美作战，获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|尖端萨卡兹枯朽战车|px=80}}
+| '''战术特训·持续III'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只尖端萨卡兹枯朽战车，若各自行动阶段就达成完美作战，获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|隐形弩手|px=80}}
+| '''战术特训·隐匿I'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只隐形弩手，若各自行动阶段就达成完美作战，获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|节日爵士乐手|px=80}}
+| '''战术特训·隐匿II'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只节日爵士乐手，若各自行动阶段就达成完美作战，获得{{color|orange|2}}资金
+|-
+| rowspan=2 | {{敌人头像|家族灭迹人|px=80}}
+| '''战术特训·隐匿III'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只家族灭迹人，若各自行动阶段就达成完美作战，获得{{color|orange|3}}资金
+|-
+| rowspan=2 | {{敌人头像|深池方阵战士|px=80}}
+| '''战术特训·折射I'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只深池方阵战士，若各自行动阶段就达成完美作战，获得{{color|orange|1}}资金
+|-
+| rowspan=2 | {{敌人头像|深池暗影术师队长|px=80}}
+| '''战术特训·折射II'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只深池暗影术师队长，若各自行动阶段就达成完美作战，获得{{color|orange|2}}资金
+|-
+| rowspan=2 style=width:2%;vertical-align:middle | {{敌人头像|深池伙友卫队精英|px=80}}
+| '''战术特训·折射III'''
+|-
+| style=padding:15px | 为自身{{color|#7493F9|下场}}战斗添加1只深池伙友卫队精英，若各自行动阶段就达成完美作战，获得{{color|orange|3}}资金
+|-
+|}
+|-
+| colspan=2 style="padding:0" |
+{| class="wikitable mw-collapsible mw-collapsed" style="width:100%;background-color:#454b50;margin:0;display:table;color:white;white-space:normal;"
+!colspan=2 | 机变阶段·联合增益/减益
+|-
+| width=10% | 斯卡蒂的盟誓
+| width=50% | 你的阿戈尔、突袭和坚守盟约层数{{color|#7493F9|+8}}，若存在{{color|#7493F9|其他队友}}则他们也获得
+|-
+| 琳琅诗怀雅的盟誓
+| 你的炎和投资人盟约层数{{color|#7493F9|+10}}，若存在{{color|#7493F9|其他队友}}则他们也获得
+|-
+| 风笛的盟誓
+| 你的维多利亚、远见和不屈盟约层数{{color|#7493F9|+8}}，若存在{{color|#7493F9|其他队友}}则他们也获得
+|-
+| 银灰的盟誓
+| 你的谢拉格、投资人、奇迹盟约层数{{color|#7493F9|+8}}，若存在{{color|#7493F9|其他队友}}则他们也获得
+|-
+| 送葬人的盟誓
+| 你的拉特兰、精准盟约层数{{color|#7493F9|+10}}，若存在{{color|#7493F9|其他队友}}则他们也获得
+|-
+| 森蚺的盟誓
+| 你的萨尔贡、灵巧盟约层数{{color|#7493F9|+10}}，若存在{{color|#7493F9|其他队友}}则他们也获得
+|-
+| 伊内丝的盟誓
+| 你的突袭、远见盟约层数{{color|#7493F9|+10}}，若存在{{color|#7493F9|其他队友}}则他们也获得
+|-
+| 补给
+| 你接下来的{{color|#7493F9|2}}次刷新变为免费（可叠加），若存在{{color|#7493F9|其他队友}}则他们也获得
+|-
+| 自愈
+| 你获得：我方单位每次受到伤害时回复50点生命值；若存在{{color|#7493F9|其他队友}}则他们也获得此效果
+|-
+| 火力
+| 你获得：休整期结束时若手牌区至少有3个单位，我方所有干员无视敌人20法术抗性；若存在{{color|#7493F9|其他队友}}则他们也获得此效果
+|-
+| 征召
+| 你获得：开始作战时若场上至少有一行存在3名干员，所有干员的再部署时间-50%；若存在{{color|#7493F9|其他队友}}则他们也获得此效果
+|-
+| 无瑕
+| 你获得：干员在生命值为满时，攻击力、防御力+30%；若存在{{color|#7493F9|其他队友}}则他们也获得此效果
+|-
+| 锐利
+| 你获得：休整期结束时若手牌区为空，我方所有干员无视敌人30%的防御力；若存在{{color|#7493F9|其他队友}}则他们也获得此效果
+|-
+| 排斥：乏力
+| 全部敌人获得减益效果：攻击力-5%
+|-
+| 排斥：脆弱
+| 全部敌人获得减益效果：防御力-100
+|-
+| 排斥：致幻
+| 全部敌人获得减益效果：法术抗性-3
+|-
+| 责罚：乏力
+| 精英敌人获得减益效果：攻击力-6%
+|-
+| 责罚：脆弱
+| 精英敌人获得减益效果：防御力-150
+|-
+| 责罚：致幻
+| 精英敌人获得减益效果：法术抗性-5
+|-
+| 裁决：乏力
+| 领袖敌人获得减益效果：攻击力-7%
+|-
+| 裁决：脆弱
+| 领袖敌人获得减益效果：防御力-200
+|-
+| 裁决：致幻
+| 领袖敌人获得减益效果：法术抗性-7
+|-
+<!--补给线、攻坚装备等为敌方整体效果，不是机变选项，见“卫戍协议：盟约 下半/PRTS盟约记录”的“敌方资料”-->
+<!--
+| 突击战术
+| 所有敌人攻击力+5%
+|-
+| 补给线
+| 所有敌人最大生命值+8%
+|-
+| 补给线II
+| 所有敌人最大生命值+20%
+|-
+| 攻坚装备
+| 所有敌人攻击力+10%，最大生命值+20%
+|-
+| 攻坚装备II
+| 所有敌人攻击力-20%，最大生命值-20%
+|-
+| 攻坚装备III
+|  所有敌人攻击力-30%，最大生命值-25%
+-->
+|-
+| 整备
+| {{color|#7493F9|你}}接下来购买的1件装备变为进阶品质<br>※无视部分装备的不可进阶限制
+|-
+| 升华
+| {{color|#7493F9|你}}接下来购买的1名干员变为精锐状态
+|-
+| 炎盟约驰援
+| {{color|#7493F9|你}}获得1名炎盟约的随机干员棋子
+|-
+| 谢拉格驰援
+| {{color|#7493F9|你}}获得1名谢拉格盟约的随机干员棋子
+|-
+| 萨尔贡驰援
+| {{color|#7493F9|你}}获得1名萨尔贡盟约的随机干员棋子
+|-
+| 投资人驰援
+| {{color|#7493F9|你}}获得1名投资人盟约的随机干员棋子
+|-
+| 远见驰援
+| {{color|#7493F9|你}}获得1名远见盟约的随机干员棋子
+|-
+| 协防驰援
+| {{color|#7493F9|你}}获得1名协防盟约的随机干员棋子
+|-
+| 维多利亚驰援
+| {{color|#7493F9|你}}获得1名维多利亚盟约的随机干员棋子
+|-
+|}
+|-
+| colspan=2 style="padding:0" |
+{| class="wikitable mw-collapsible mw-collapsed" style="width:100%;background-color:#454b50;margin:0;display:table;color:white;white-space:normal;"
+!colspan=2 | 战场演变
+|-
+| width=15% | 模拟战场演变·模式一
+| width=45% | 移除场地上{{color|#FF6237|全部}}阻隔工事
+|-
+| 模拟战场演变·模式二
+| 场地上{{color|#FF6237|全部}}阻隔工事变为射击台
+|-
+| 模拟战场演变·模式三
+| 移除场地上{{color|#FF6237|全部}}阻隔工事
+|-
+| 模拟战场演变·模式四
+| 移除场地{{color|#FF6237|左侧}}的阻隔工事
+|-
+| 模拟战场演变·模式五
+| 场地{{color|#FF6237|右侧}}的射击台变为可以部署高台干员和地面干员的地面
+|-
+| 模拟战场演变·模式六
+| 移除场地上{{color|#FF6237|全部}}阻隔工事
+|-
+| 模拟战场演变·模式八
+| 场地中的沙尘暴{{color|#FF6237|停止}}
+|-
+| 模拟战场演变·模式九
+| 场上的树丛{{color|#FF6237|全部}}消失
+|-
+| colspan=2 | ※战场演变效果对所有玩家生效
+|}
+|}
+<references/>
+
+{{#vardefine: nomerge|<span class="mc-tooltips"><span style="cursor:help;background:#cd0000;color:white;padding:0px 5px;border: 1px solid #ffffff85;border-radius:2px;box-shadow: 0 0 5px 1px #cd0000a1;">{{mdi|merge}}</span><span style="display:none" data-size="350" data-trigger="mouseenter focus">不会合并为进阶品质</span></span>}}
+
+== 装备数据库 ==
+{{Cbox2|mdi=true|icon=information-variant-circle|text=<nowiki/>
+* 装备效果可对整备区的干员生效，但属性加成仅在战斗中生效。
+* 装备效果可于装备的技能栏查看（装备后可于干员的特质栏查看），其附加描述可于天赋栏查看（装备后不可查看）。
+* 如无特殊说明，同名装备的效果均可叠加且独立判定。
+}}
+{{Cbox2|mdi=true|icon=information-variant-circle|text='''你可以点击下列标志以快速筛选对应种类的装备：'''<br>
+'''{{#var:nomerge}}''' 标志表示装备不会通过合并变为进阶品质（仍可通过其他途径变为进阶品质），且通常情况下，其进阶品质无效果提升。
+}}
+{{#widget:MarkerFilter}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=1
+|名称=维式重锤
+|售价=1
+|效果=【基础】攻击力+10%<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+20%|1|文本颜色=white}}}}
+|描述=一柄曾在维多利亚的工厂内铸造和平的重锤。<br>“用同样的铁与火，去终结那场战争。”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=1
+|名称=阿戈尔重刃
+|售价=1
+|效果=【基础】攻击力+35%，攻击速度-10<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+60%|1|文本颜色=white}}，攻击速度-10}}
+|描述=一把曾在阿戈尔的漩涡里击碎浪涛的重刃。<br>“直面那些你必将战胜的目标，证明你比它们更强大。”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=1
+|名称=坚守盾牌
+|售价=1
+|效果=【基础】防御力+35%<br>{{color|#b78000|【进阶】防御力{{发光|#b78000|+60%|1|文本颜色=white}}}}
+|描述=一面属于坚守之人的盾牌。<br>“推击、拨挡、压制，主动防御的基础在于对盾的运用。”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=1
+|名称=口袋法阵
+|售价=2
+|效果=【基础】法术抗性+20<br>{{color|#b78000|【进阶】法术抗性{{发光|#b78000|+35|1|文本颜色=white}}}}
+|描述=“把口袋塞满，然后赶紧送到术师阵地上去。”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=1
+|名称=不屈弹射器
+|售价=1
+|效果=【基础】再部署时间-30%，生命值-30%<br>{{color|#b78000|【进阶】再部署时间{{发光|#b78000|-50%|1|文本颜色=white}}，生命值-30%}}
+|描述=一台属于不屈之人的弹射器。<br>“它能让你在各个平台间快速移动，前提是你学会使用它，而不是摔个佩洛啃泥。”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=2
+|名称=歌利亚头盔
+|售价=2
+|效果=【基础】生命值+35%；部署时若身前一格没有其他干员，生命值额外+25%<br>{{color|#b78000|【进阶】生命值{{发光|#b78000|+60%|1|文本颜色=white}}；部署时若身前一格没有其他干员，生命值额外{{发光|#b78000|+40%|1|文本颜色=white}}}}
+|描述=“锅炉工先生经常看着这个头盔发呆，他在想什么呢？”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=2
+|名称=炎国短刀
+|售价=1
+|效果=【基础】每开启一次技能，获得5%的攻击力加成（最多叠加10次)<br>{{color|#b78000|【进阶】每开启一次技能，获得{{发光|#b78000|8%|1|文本颜色=white}}的攻击力加成（最多叠加10次)}}
+|描述=一把曾在炎国的江湖上铲除不义的短刀。<br>“拔刀之前，先想清楚是否值得。拔出刀后，就不可再犹豫。”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=2
+|名称=灼燃维式重锤
+|售价=1
+|效果=【基础】攻击力+25%；造成法术伤害附带相当于10%伤害的灼燃损伤<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+40%|1|文本颜色=white}}；造成法术伤害附带相当于10%伤害的灼燃损伤}}
+|描述=一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的火焰更旺。<br>“用同样的铁与火，去终结那场战争。”
+|备注=受蒸汽之心强化后：10%伤害的灼燃损伤 → 20%伤害的灼燃损伤
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=2
+|名称=坚固维式重锤
+|售价=2
+|效果=【基础】攻击力+25%；首次受到致命伤害时生命值不低于1，持续15秒<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+40%|1|文本颜色=white}}；首次受到致命伤害时生命值不低于1，持续15秒}}
+|描述=一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的质地更硬。<br>“用同样的铁与火，去终结那场战争。”
+|备注=15秒内持有{{异常效果|不死|color=cyan}}<br>受蒸汽之心强化后：持续15秒 → 持续30秒
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=2
+|名称=加速维式重锤
+|售价=2
+|效果=【基础】攻击力+25%；攻击速度+30<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+40%|1|文本颜色=white}}；攻击速度+30}}
+|描述=一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的势头更猛。<br>“用同样的铁与火，去终结那场战争。”
+|备注=受蒸汽之心强化后：攻击速度+30 → 攻击速度+60
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=2
+|名称=战栗维式重锤
+|售价=2
+|效果=【基础】攻击力+25%；若携带者是地面干员则{{修正|造成伤害时|原文=攻击时|原因=6|group=战栗维式重锤|name=并非攻击}}有8%概率使目标战栗2秒<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+40%|1|文本颜色=white}}；若携带者是地面干员则{{修正|造成伤害时|原文=攻击时|原因=6|group=战栗维式重锤|name=并非攻击}}有8%概率使目标战栗2秒}}
+|描述=一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的威名更盛。<br>“用同样的铁与火，去终结那场战争。”
+|备注=受蒸汽之心强化后：8%概率使目标战栗2秒 → 8%概率使目标战栗4秒
+}}
+<references group=战栗维式重锤/>
+{{:卫戍协议/道具
+|类型=装备
+|等阶=2
+|名称=迅捷作战粮
+|售价=2
+|效果=【基础】部署时，获得3点技力；每有一个同盟约的其他干员，额外获得3点技力<br>{{color|#b78000|【进阶】部署时，获得{{发光|#b78000|6点|1|文本颜色=white}}技力；每有一个同盟约的其他干员，额外获得{{发光|#b78000|6点|1|文本颜色=white}}技力}}
+|描述=一份属于迅捷之人的作战粮。<br>“它的作用是提供能量，不是满足口腹之欲。”
+|备注=无视阻回
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=2
+|名称=有限加速器
+|售价=1
+|效果=【基础】{{修正|每对一个单位造成伤害或治疗，就令自身在|原文=每次攻击或治疗后，|原因=6|group=有限加速器|name=并非攻击或治疗}}本场战斗中攻击速度+1，最高60层<br>{{color|#b78000|【进阶】{{修正|每对一个单位造成伤害或治疗，就令自身在|原文=每次攻击或治疗后，|原因=6|group=有限加速器|name=并非攻击或治疗}}本场战斗中攻击速度{{发光|#b78000|+2|1|文本颜色=white}}，最高60层}}
+|描述=“通过触摸有限的极致，我们得以观察无限的边缘。”
+}}
+<references group=有限加速器/>
+{{:卫戍协议/道具
+|类型=装备
+|等阶=2
+|名称=激光发射器
+|售价=2
+|效果=【基础】攻击无视目标25%法术抗性<br>{{color|#b78000|【进阶】攻击无视目标{{发光|#b78000|40%|1|文本颜色=white}}法术抗性}}
+|描述=“除了有定位与穿透效用，也可作为诱饵使用。”
+|备注=实现方式为增加受益者的[[数值范围|{{color|cyan|“法术穿透（百分比）”}}]]属性
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=2
+|名称=蜂鸣器
+|售价=1
+|效果=【基础】更容易受到攻击<br>{{color|#b78000|【进阶】更容易受到攻击，{{发光|#b78000|生命值+30%|1|文本颜色=white}}}}
+|描述=“你们去救伤员，我来对付这些混蛋！”
+|备注=“更容易受到攻击”为嘲讽等级+1
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=3
+|名称=拉特兰桥夹
+|售价=2
+|效果=【基础】子弹类技能首次剩余一发子弹时有40%概率恢复40%的子弹<br>{{color|#b78000|【进阶】子弹类技能首次剩余一发子弹时有40%概率恢复{{发光|#b78000|70%|1|文本颜色=white}}的子弹}}
+|描述=一个曾在拉特兰的夜空里引发大爆炸的桥夹。<br>“开火，别停下！克里夫，我们三个一定能闯出比这更辉煌的事业！”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=3
+|名称=精准狙击镜
+|售价=2
+|效果=【基础】{{修正|对距离自身3格及以上的目标造成的伤害|原文=攻击距离自身3格及以上的目标时，伤害|原因=6|group=精准狙击镜|name=并非攻击}}提高25%<br>{{color|#b78000|【进阶】{{修正|对距离自身3格及以上的目标造成的伤害|原文=攻击距离自身3格及以上的目标时，伤害|原因=6|group=精准狙击镜|name=并非攻击}}提高{{发光|#b78000|40%|1|文本颜色=white}}}}
+|描述=一个属于精准之人的狙击镜。<br>“定住身形，盯紧目标，钉死敌人。”
+}}
+<references group=精准狙击镜/>
+{{:卫戍协议/道具
+|类型=装备
+|等阶=3
+|名称=突袭手雷
+|售价=1
+|效果=【基础】每次部署后的8秒内，{{修正|造成伤害时|原文=攻击时|原因=6|group=突袭手雷|name=并非攻击}}使目标晕眩2秒<br>{{color|#b78000|【进阶】每次部署后的{{发光|#b78000|12秒|1|文本颜色=white}}内，{{修正|造成伤害时|原文=攻击时|原因=6|group=突袭手雷|name=并非攻击}}使目标晕眩2秒}}
+|描述=一枚属于突袭之人的手雷。<br>“就是现在！！！”
+}}
+<references group=突袭手雷/>
+{{:卫戍协议/道具
+|类型=装备
+|等阶=3
+|名称=萨尔贡浓茶
+|售价=2
+|效果=【基础】技力自然回复速度+0.15/秒<br>{{color|#b78000|【进阶】技力自然回复速度{{发光|#b78000|+0.25/秒|1|文本颜色=white}}}}
+|描述=一种曾在萨尔贡的荒漠中救人性命的浓茶。<br>“别畏惧苦涩，它能让你保持清醒，清醒地活下去。”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=3
+|名称=伪装服
+|售价=1
+|效果=【基础】部署后25秒内获得迷彩<br>{{color|#b78000|【进阶】部署后{{发光|#b78000|50秒|1|文本颜色=white}}内获得迷彩}}
+|描述=“我会让你们记住这份教训，我将让你们永远对暗处怀有恐惧。”
+|备注=获得{{异常效果|迷彩|color=cyan}}（被阻挡时不会解除）
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=3
+|名称=防暴盾
+|售价=2
+|效果=【基础】阻挡敌人时，受到来自非自身阻挡单位的伤害降低40%<br>{{color|#b78000|【进阶】阻挡敌人时，受到来自非自身阻挡单位的伤害降低{{发光|#b78000|70%|1|文本颜色=white}}}}
+|描述=“我会保护好我的队友，我会保护好我自己。”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=4
+|名称=催泪瓦斯
+|售价=2
+|效果=【基础】{{修正|造成伤害时|原文=攻击时|原因=6|group=催泪瓦斯|name=并非攻击}}有3%概率使目标获得一层麻痹<br>{{color|#b78000|【进阶】{{修正|造成伤害时|原文=攻击时|原因=6|group=催泪瓦斯|name=并非攻击}}有{{发光|#b78000|5%|1|文本颜色=white}}概率使目标获得一层麻痹}}
+|描述=“它能让目标痛到打滚，使用前一定要确认好风向。”
+}}
+<references group=催泪瓦斯/>
+{{:卫戍协议/道具
+|类型=装备
+|等阶=4
+|名称=谢拉格不融冰
+|售价=2
+|效果=【基础】{{修正|造成伤害时|原文=攻击时|原因=6|group=谢拉格不融冰|name=并非攻击}}有18%概率对目标施加1秒的寒冷<br>{{color|#b78000|【进阶】{{修正|造成伤害时|原文=攻击时|原因=6|group=谢拉格不融冰|name=并非攻击}}有{{发光|#b78000|30%|1|文本颜色=white}}概率对目标施加1秒的寒冷}}
+|描述=一块曾在谢拉格的山峰上见证日月升落的不融冰。<br>“让自己冷静下来，如同冰川，不可被撼动，却能摧毁一切。”
+}}
+<references group=谢拉格不融冰/>
+{{:卫戍协议/道具
+|类型=装备
+|等阶=4
+|名称=休眠子裔
+|售价=1
+|效果=【基础】{{修正|每对一个目标造成伤害就|原文=每攻击1个目标，|原因=6|group=休眠子裔|name=并非攻击}}回复自身2%最大生命值<br>{{color|#b78000|【进阶】{{修正|每对一个目标造成伤害就|原文=每攻击1个目标，|原因=6|group=休眠子裔|name=并非攻击}}回复自身{{发光|#b78000|4%|1|文本颜色=white}}最大生命值}}
+|描述=“别把袋子戳破了，你不会想和这些小家伙亲密接触的。”
+}}
+<references group=休眠子裔/>
+{{:卫戍协议/道具
+|类型=装备
+|等阶=4
+|名称=幸运硬币
+|售价=3
+|效果=【基础】装备时销毁，并随机获得1~6资金<br>{{color|#b78000|【进阶】装备时销毁，并随机获得{{发光|#b78000|2~12|1|文本颜色=white}}资金}}
+|描述=一枚在投资人的传闻中能够带来好运的硬币。<br>“安慰剂是行之有效的，它赋予了人们虚幻又真实的安全感。”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=4
+|名称=浓缩嗅盐
+|售价=2
+|效果=【基础】生命值大于80%时，免疫晕眩、冻结等特殊状态<br>{{color|#b78000|【进阶】生命值大于{{发光|#b78000|50%|1|文本颜色=white}}时，免疫晕眩、冻结等特殊状态}}
+|描述=“增强了烈性的配方，能让你保持清醒，前提是你能忍受那种奇特的味道。”
+|备注=效果包含{{异常效果|晕眩|免疫|color=cyan}}、{{异常效果|冻结|免疫|color=cyan}}、{{异常效果|浮空|免疫|color=cyan}}、{{异常效果|沉默|免疫|color=cyan}}、{{异常效果|沉睡|免疫|color=cyan}}
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=4
+|名称=护盾无人机
+|售价=3
+|效果=【基础】治疗时有10%概率使目标获得1层护盾(最多1层)<br>{{color|#b78000|【进阶】治疗时有{{发光|#b78000|15%|1|文本颜色=white}}概率使目标获得1层护盾(最多1层)}}
+|描述=“你可以用它来挡住一些攻击，它并不介意。”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=4
+|名称=双模机械臂
+|售价=4
+|效果=【基础】攻击力+10%，自身造成物理和法术伤害时，伤害类型转化为弱点伤害<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+20%|1|文本颜色=white}}，自身造成物理和法术伤害时，伤害类型转化为弱点伤害}}
+|描述=“是的，这台设备能帮上你不小的忙，但要获得胜利，还是得靠你自己。”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=4
+|名称=M3茧甲
+|售价=3
+|效果=【基础】战斗阶段被击倒时立刻复活（一场战斗仅1次）<br>{{color|#b78000|【进阶】战斗阶段被击倒时立刻复活（一场战斗仅{{发光|#b78000|2次|1|文本颜色=white}}）}}
+|描述=“她听懂了你说的那句谢谢，她很高兴能救下你。”
+|备注=“复活”的实现方式为：受益者因{{术语|ba.addash|移动}}之外的原因退场时下次部署的再部署时间和费用归零<br>同名装备的效果不可叠加
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=5
+|名称=拟态物质
+|售价=4
+|角标={{#var:nomerge}}
+|效果=【基础&进阶】装备时销毁，若已拥有至少2名该初始干员，则再获得1名该初始干员；否则随机获得1名同盟约初始干员
+|描述=“这是一份礼物，你可以让它变成任何你想要的样子。”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=5
+|名称=博士投影
+|售价=5
+|效果=【基础】任意干员可装备，下个回合开始时销毁，并使该干员晋升为精锐干员<br>{{color|#b78000|【进阶】任意干员可装备，{{修正|{{color|#BF8600|装备时销毁，}}|原因=7|group=注|bc=#e3e3e3}}{{发光|#b78000|立即使该干员晋升为精锐干员|1|文本颜色=white}}}}
+|描述=“仔细听，博士正在布置任务。”
+|备注=天赋栏中的“本装备不会合并为进阶品质”为错误描述
+}}
+<references group=注/>
+{{:卫戍协议/道具
+|类型=装备
+|等阶=5
+|名称=寻呼模块
+|售价=4
+|角标={{#var:nomerge}}
+|效果=【基础&进阶】装备时销毁，立即特殊刷新一次商店，仅出现与该干员有相同盟约的干员
+|描述=“呼叫调度中心，呼叫调度中心，我们已准备好接收指令。”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=5
+|名称=信标
+|售价=1
+|角标={{#var:nomerge}}
+|效果=【基础&进阶】装备时，目标干员和本装备销毁并自动选取1位在场相应盟约人数最多的队友，下个休整期向其发送1个同品质的同名干员<br>{{color|#727272|若无符合条件者则返还该干员<br>无法装备给自选干员}}
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=6
+|名称=铳骑之威
+|售价=4
+|效果=【基础】攻击力+35%；若携带者为【拉特兰】盟约干员，该干员每次攻击时，有35%概率对攻击范围内一名敌人发射子弹造成150%攻击力的物理伤害<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+60%|1|文本颜色=white}}；若携带者为【拉特兰】盟约干员，该干员每次攻击时，有35%概率对攻击范围内一名敌人发射子弹造成150%攻击力的物理伤害}}<br>{{color|#727272|若该【拉特兰】盟约干员同时携带“拉特兰桥夹”，子弹伤害改为300%攻击力}}
+|描述=“拉特兰人从不曾怀疑过铳骑的威严。”
+|备注=子弹无视目标可选性，可对空，造成物理普通伤害，来源为干员自身
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=6
+|名称=天师古鼎
+|售价=4
+|效果=【基础】生命值+45%；若携带者为【炎】盟约干员，本回合每获得过1名干员战斗开始后攻击速度+25（最多3层）<br>{{color|#b78000|【进阶】生命值{{发光|#b78000|+70%|1|文本颜色=white}}；若携带者为【炎】盟约干员，本回合每获得过1名干员战斗开始后攻击速度+25（最多3层）}}<br>{{color|#727272|若该【炎】盟约干员同时携带“炎国短刀”，每次获得干员时获得2资金（每回合最多3次）}}
+|描述=“炎国人相信那些关于天师的上古传说绝非完全出自虚构。”
+|备注=攻击速度增益同名装备不可叠加
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=6
+|名称=海沟实验体
+|售价=4
+|效果=【基础】受到的伤害-180点；若携带者为【阿戈尔】盟约干员，该干员触发【阿戈尔】盟约吞噬效果的范围改为周围四格，并让【阿戈尔】盟约获得对应层数<br>{{color|#b78000|【进阶】受到的伤害{{发光|#b78000|-300点|1|文本颜色=white}}；若携带者为【阿戈尔】盟约干员，该干员触发【阿戈尔】盟约吞噬效果的范围改为周围四格，并让【阿戈尔】盟约获得对应层数}}<br>{{color|#727272|若该【阿戈尔】盟约干员同时携“阿戈尔重刃”，吞噬周围四格干员时额外获得其等量生命值}}
+|描述=“属于阿戈尔人的秘密被埋葬在最深的海沟中，但它从未真正死去。”
+|备注=吞噬范围扩大的效果仅作用于以自身为节点<br>同名装备的效果不可叠加
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=6
+|名称=蒸汽之心
+|售价=4
+|效果=【基础】攻击速度+35；若携带者为【维多利亚】盟约干员，该干员获得当前场上所有维式重锤特殊效果{{修正|（不包含攻击力增益）|原因=8|group=蒸汽之心|name=歧义}}<br>{{color|#b78000|【进阶】攻击速度{{发光|#b78000|+60|1|文本颜色=white}}；若携带者为【维多利亚】盟约干员，该干员获得当前场上所有维式重锤特殊效果{{修正|（不包含攻击力增益）|原因=8|group=蒸汽之心|name=歧义}}}}<br>{{color|#727272|若该【维多利亚】盟约干员同时携带“维式重锤”系列装备，该“维式重锤”装备特殊效果获得强化（效果变为2倍)}}
+|描述=“维多利亚人用数个时代证明了蒸汽与齿轮中蕴藏着真理。”
+|备注=在此装备“获得当前场上所有维式重锤特殊效果”的四种可获得效果中，仅<加速维式重锤>的效果（攻速+30）可叠加，其余三种不可叠加，单个此装备每种“维式重锤特殊效果”仅能各获得1个，可与“维式重锤”系列装备本体的效果同时生效
+}}
+<references group=蒸汽之心/>
+{{:卫戍协议/道具
+|类型=装备
+|等阶=6
+|名称=耶拉冈德之泪
+|售价=4
+|效果=【基础】法术抗性+30；若携带者为【谢拉格】盟约干员，该干员击倒敌人时使{{修正|该敌人|原因=7|group=耶拉冈德之泪|name=对象}}周围一定范围内的其它敌人受到2秒寒冷<br>{{color|#b78000|【进阶】法术抗性{{发光|#b78000|+50|1|文本颜色=white}}；若携带者为【谢拉格】盟约干员，该干员击倒敌人时使{{修正|该敌人|原因=7|group=耶拉冈德之泪|name=对象}}周围一定范围内的其它敌人受到2秒寒冷}}<br>{{color|#727272|若该【谢拉格】盟约干员同时携带“谢拉格不融冰”，击倒敌人时使{{修正|该敌人|原因=7|group=耶拉冈德之泪|name=对象}}周围一定范围内的其它敌人额外受到一次2秒寒冷}}
+|描述=“谢拉格人相信冰川最深处的宝石是耶拉冈德的眼泪。”
+|备注=半径1.2，无视目标可选性，可对空
+}}
+<references group=耶拉冈德之泪/>
+{{:卫戍协议/道具
+|类型=装备
+|等阶=6
+|名称=黄沙罗盘
+|售价=4
+|效果=【基础】{{修正|战斗开始时|原文=初始|原因=6|group=黄沙罗盘|name=SP}}技力+25；若携带者为【萨尔贡】盟约干员，该干员首次技能结束时立刻回复30点技力<br>{{color|#727272|若该【萨尔贡】盟约干员同时携带“萨尔贡浓茶”每次开启技能时为全部【萨尔贡】干员回复3点技力}}<br>{{color|#b78000|【进阶】{{修正|战斗开始时|原文=初始|原因=6|group=黄沙罗盘|name=SP}}技力{{发光|#b78000|+40|1|文本颜色=white}}；若携带者为【萨尔贡】盟约干员，该干员首次技能结束时立刻回复30点技力}}<br>{{color|#727272|若该【萨尔贡】盟约干员同时携带“萨尔贡浓茶”每次开启技能时为全部【萨尔贡】干员回复{{发光|#727272|5点|1|文本颜色=white}}技力}}
+|描述=“传说萨尔贡人将会在黄沙尽头找到时间回流的刻印。”
+|备注=提供技力均无视阻回
+}}
+<references group=黄沙罗盘/>
+{{:卫戍协议/道具
+|类型=装备
+|等阶=6
+|名称=人事部文档
+|售价=4
+|角标={{#var:nomerge}}
+|效果=【基础&进阶】装备时销毁，最大可部署人数变为9
+|描述=“新来的这家伙肯定能帮上忙，不是吗？”
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=6
+|名称=突变细胞
+|售价=2
+|角标={{#var:nomerge}}
+|效果=【基础&进阶】战斗结束后，装备者替换为高一阶的随机干员
+|描述=“代价……”
+|备注=生效时，原干员销毁，获得一名高一阶的随机初始干员（最高六阶）<br>基于结算顺序，原干员不参与任何干员（包括自身）的<进入休整期时>效果的判定
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=6
+|名称=变形同构体
+|售价=4
+|角标={{#var:nomerge}}
+|效果=【基础&进阶】携带者获得额外盟约（由另一件携带装备而定）<br>{{color|#727272|炎国短刀→【炎】盟约<br>“维式重锤”系列装备→【维多利亚】盟约<br>阿戈尔重刃→【阿戈尔】盟约<br>坚守盾牌→【坚守】盟约<br>萨尔贡浓茶→【萨尔贡】盟约<br>不屈弹射器→【不屈】盟约<br>拉特兰桥夹→【拉特兰】盟约<br>谢拉格不融冰→【谢拉格】盟约<br>精准狙击镜→【精准】盟约<br>突袭手雷→【突袭】盟约<br>迅捷作战粮→【迅捷】盟约}}
+|描述=“变形者集群，我们早已见识到了你都能做到些什么……”
+|备注=该装备提供的盟约与装备干员重复时会显示多个同种盟约，但不会额外增加盟约激活计数
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=6
+|名称=商业包装方案
+|售价=3
+|效果=【基础】每出售8名干员，额外获得一个此装备携带者的初始同名干员<br>{{color|#b78000|【进阶】每出售{{发光|#b78000|6名|1|文本颜色=white}}干员，额外获得一个此装备携带者的初始同名干员}}
+|描述=“端起酒杯，注意微笑的弧度，我保证你会火得一塌糊涂！不，现在还不够打动人，再去换一套衣服看看。”
+|备注=该装备被返还时重置计数
+}}
+
+==法术编纂集==
+* 本次活动无常规法术，所有法术仅可通过特定策略获得，且无法在游戏中的物资调配处查看。
+{{:卫戍协议/道具
+|类型=法术
+|等阶=6
+|名称=画卷
+|售价=0
+|效果=拖拽至场上使用后，获得范围{{popup/range|1-1}}内的干员（包括精锐状态和装备！）
+|备注=选择策略<夕>时可获得<br>使用后销毁，获得的装备为未装备状态
+}}
+{{:卫戍协议/道具
+|类型=法术
+|等阶=6
+|名称=教鞭
+|售价=0
+|效果=拖拽至场上使用后，选择一项悬赏任务进行挑战
+|备注=选择策略<杜宾>时可获得<br>使用后销毁，于3个'''战术特训'''的悬赏任务中选择一项
+}}
+
+== 战地广播 ==
+记载了在模拟中出现的所有广播文本。
+{| class="wikitable fullline" style="width:80%; text-align:center; white-space:normal; display:table;"
+|-
+|{{color|#2da186|''×××#0000''博士}}对敌方领袖造成的伤害超过20%!
+|-
+|{{color|#2da186|''×××#0000''博士}}对敌方领袖造成的伤害超过50%!
+|-
+|{{color|#2da186|''×××#0000''博士}}对敌方领袖造成的伤害超过80%!
+|-
+|{{color|#2da186|''×××#0000''博士}}将商店等级提升为2级
+|-
+|{{color|#2da186|''×××#0000''博士}}将商店等级提升为3级
+|-
+|{{color|#2da186|''×××#0000''博士}}将商店等级提升为4级
+|-
+|{{color|#2da186|''×××#0000''博士}}将商店等级提升为5级
+|-
+|{{color|#2da186|''×××#0000''博士}}将商店等级提升为6级
+|-
+|{{color|#2da186|''×××#0000''博士}}的''××''干员晋升为精锐
+<!-- 不知道是不是真的会出现，暂且不展示吧
+|-
+|{{color|#2da186|''×××#0000''博士}}的''××''干员造成的伤害量达到200000
+|-
+|{{color|#2da186|''×××#0000''博士}}的''××''干员造成的伤害量达到500000
+|-
+|{{color|#2da186|''×××#0000''博士}}的''××''干员造成的伤害量达到1000000
+|-
+|{{color|#2da186|''×××#0000''博士}}给你赠送了''××××''
+-->
+|}
+
+== 专属贴士 ==
+记载了在本次活动过场界面中出现的所有特殊提示文本。
+{| class="wikitable fullline" style="width:80%; text-align:center; white-space:normal; display:table;"
+|只有在联合模拟中才能获得奖杯
+|-
+|联合模拟在选择策略时可以进行一次跳过
+|-
+|归属于特定盟约的干员只有部分会出现在调度中心内
+|-
+|调度中心即使冻结，依然可以主动刷新
+|-
+|晋级的特殊奖励无法被刷新、冻结，也不会保留至下一回合
+|-
+|处于临时整备区的调度资源，在进入下一回合后会自动销毁
+|-
+|一些特殊的盟约不需要部署干员也能激活生效
+|-
+|调度中心会在升至5级后开始售卖装备
+|-
+|干员晋级后已配发装备会回收至整备区，需要重新配置
+|-
+|两件同名装备可以合成一件更强力的装备
+|-
+|特定的装备组合可以为干员赋予额外的盟约效果
+|-
+|叠加的盟约会在单次模拟中始终保留，但只有在盟约被激活时才会发挥作用
+|-
+|多数情况下只有已经激活的盟约才可进行叠加
+|-
+|休整期可以查看队友的战场情况
+|-
+|休整期可以查看当前回合即将迎击的敌方单位
+|-
+|拖拽干员至整备区可以直接撤退干员
+|-
+|全体参与者就绪之前可随时取消准备，准备战斗后将无法进行操作
+|-
+|只有达成完美作战的队友可以进行联防
+|-
+|进行联防时，盟约不会继续叠加
+|-
+|最终攻势中，两名参与者会处于同一个战场，但无法查看另一组队友的战场情况
+|-
+|最终攻势中，所有人将一起对敌方领袖造成伤害
+|-
+|最终攻势中，敌方领袖不会受到侵蚀损伤
+|-
+|达成特定的条件，可在最终攻势后解锁隐秘核心
+|}

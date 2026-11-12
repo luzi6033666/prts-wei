@@ -1,0 +1,29 @@
+import type { Metadata } from 'next';
+import BondsBrowser, { type BondRow } from '@/components/BondsBrowser';
+import { PageHead } from '@/components/ui';
+import { getView, seasonParams } from '@/lib/view';
+
+export const dynamicParams = false;
+export function generateStaticParams() { return seasonParams(); }
+export const metadata: Metadata = { title: '盟约图鉴' };
+
+const MS_LABEL: Record<string, string> = { people: '人数', every_layers: '每', reach_layers: '达到' };
+
+export default async function Page({ params }: { params: Promise<{ season: string }> }) {
+  const { season } = await params;
+  const { d, r } = getView(season);
+  const rows: BondRow[] = d.bonds.map((b) => ({
+    id: b.id, name: b.name, kind: b.kind, count: b.activation.count, phaseCounts: b.activation.phaseCounts, condition: b.activation.condition ?? null,
+    members: b.memberIds.length, stackers: r.bondStackers.get(b.id)?.length ?? 0, strategies: r.bondStrategies.get(b.id)?.length ?? 0,
+    milestones: b.effect.milestones.map((m) => m.type === 'people' ? m.value + '人' : (MS_LABEL[m.type] ?? '') + m.value + '层'),
+    hasLayerMs: b.effect.milestones.some((m) => m.type !== 'people'),
+    text: b.effect.text ?? b.effect.textGame ?? '',
+  }));
+  rows.sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'core' ? -1 : 1));
+  return (
+    <div>
+      <PageHead kicker="BOND INDEX" title="盟约图鉴" sub={'核心 ' + d.bonds.filter((b) => b.kind === 'core').length + ' · 附加 ' + d.bonds.filter((b) => b.kind === 'additional').length + ' · 叠层数 = 特质中明确点名为该盟约叠层的干员数'} />
+      <BondsBrowser season={season} rows={rows} />
+    </div>
+  );
+}

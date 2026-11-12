@@ -1,0 +1,62 @@
+[
+ {
+  "id": "src-prts-youxishuju",
+  "name": "PRTS · 游戏数据基础（属性修饰器与属性基本公式）",
+  "url": "https://prts.wiki/w/%E6%B8%B8%E6%88%8F%E6%95%B0%E6%8D%AE%E5%9F%BA%E7%A1%80",
+  "type": "wiki",
+  "version": "rev 447894 · 2026-11-03",
+  "grade": "C",
+  "accessedAt": "2026-11-12",
+  "note": "明日方舟通用规则，非卫戍协议专页；原文存 raw/youxishuju.wiki"
+ },
+ {
+  "id": "src-prts-zuozhanjizhi",
+  "name": "PRTS · 作战机制（伤害倍率案例）",
+  "url": "https://prts.wiki/w/%E4%BD%9C%E6%88%98%E6%9C%BA%E5%88%B6",
+  "type": "wiki",
+  "version": "rev 441625 · 2026-10-17",
+  "grade": "C",
+  "accessedAt": "2026-11-12",
+  "note": "通用规则；原文存 raw/zuozhanjizhi.wiki"
+ },
+ {
+  "id": "src-prts-shuzhi",
+  "name": "PRTS · 数值范围（属性上下限）",
+  "url": "https://prts.wiki/w/%E6%95%B0%E5%80%BC%E8%8C%83%E5%9B%B4",
+  "type": "wiki",
+  "version": "rev 444062 · 2026-10-28",
+  "grade": "C",
+  "accessedAt": "2026-11-12",
+  "note": "通用规则；原文存 raw/shuzhi.wiki"
+ },
+ {
+  "id": "src-player-nga-45591289",
+  "name": "NGA 帖 tid=45591289《[卫戍协议]盟约层数上限999》",
+  "url": "https://ngabbs.com/read.php?tid=45591289",
+  "type": "player",
+  "version": "2025-11-15（上赛季·盟约）",
+  "grade": "D",
+  "accessedAt": "2026-11-12",
+  "note": "上赛季玩家截图，只能说明“上赛季曾如此”"
+ },
+ {
+  "id": "src-player-bahamut-12524",
+  "name": "巴哈姆特《衛戍協議 電表倒轉詳細介紹》",
+  "url": "https://forum.gamer.com.tw/C.php?bsn=33651&snA=12524",
+  "type": "player",
+  "version": "2026-06-28（上赛季）",
+  "grade": "D",
+  "accessedAt": "2026-11-12",
+  "note": "上赛季投资人/铃兰组合玩法，未说明是否乘倍"
+ },
+ {
+  "id": "src-player-jiyx-144510",
+  "name": "极游网《卫戍协议配队指南 阿戈尔队》",
+  "url": "https://m.jiyx.com/gonglve/144510.html",
+  "type": "player",
+  "version": "上赛季（盟约）",
+  "grade": "D",
+  "accessedAt": "2026-11-12",
+  "note": "称阿戈尔之间先吞靠左靠下；当时部署顺序为从左到右>从下到上"
+ }
+]

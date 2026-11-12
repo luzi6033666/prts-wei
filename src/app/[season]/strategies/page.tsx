@@ -1,0 +1,26 @@
+import type { Metadata } from 'next';
+import StrategiesBrowser, { type StratRow } from '@/components/StrategiesBrowser';
+import { PageHead } from '@/components/ui';
+import { availText } from '@/lib/format';
+import { getView, seasonParams } from '@/lib/view';
+
+export const dynamicParams = false;
+export function generateStaticParams() { return seasonParams(); }
+export const metadata: Metadata = { title: '策略图鉴' };
+
+export default async function Page({ params }: { params: Promise<{ season: string }> }) {
+  const { season } = await params;
+  const { d } = getView(season);
+  const rows: StratRow[] = d.strategies.map((x) => ({
+    id: x.id, name: x.name, initiator: x.initiator, hp: x.initialHp, bandType: x.bandType, skillType: x.skill?.type ?? null,
+    cost: x.skill ? x.skill.cost : null, avail: x.skill && x.skill.availType === 'ROUND_RESET' ? availText(x.skill.availType, x.skill.availCount).text : null,
+    effect: x.effect, bonds: [...new Set(x.relatedBondIds)], inactive: x.inactiveModeIds.length, unlock: x.unlock,
+  }));
+  const bonds = d.bonds.map((b) => ({ id: b.id, name: b.name, kind: b.kind }));
+  return (
+    <div>
+      <PageHead kicker="STRATEGY INDEX" title="策略图鉴" sub={'共 ' + d.strategies.length + ' 个。“限”表示在部分模式中禁用（解包 inactiveModeIdList）。修订期禁用名单官方尚未公布。'} />
+      <StrategiesBrowser season={season} rows={rows} bonds={bonds} />
+    </div>
+  );
+}

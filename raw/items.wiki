@@ -1,0 +1,64 @@
+<includeonly><templatestyles src="卫戍协议/道具/styles.css" />{{锚点|{{{名称}}}}}
+{| class="wikitable logo sweep-item-card sweep-item-type-{{{类型|unknown}}} sweep-item-tier-{{{等阶|0}}}"
+|-
+|class="sweep-item-rank-cell" style="background:{{#switch:{{{等阶|0}}}|any=conic-gradient(#c5c5c5, #fff 0.16turn, #46efbc 0.32turn, #33c9da 0.48turn, #f6c60f 0.64turn, #e88c1a 0.8turn, #c5c5c5)|black}};color:#{{#switch:{{{等阶|0}}}|1=c5c5c5|2=fff|3=46efbc|4=33c9da|5=f6c60f|6=e88c1a|any=fff;text-shadow: 0 0 3px #000|f00}};"|<span class="mc-tooltips" style="cursor:help;"><span>'''{{#switch:{{{等阶|0}}}|1=Ⅰ|2=Ⅱ|3=Ⅲ|4=Ⅳ|5=Ⅴ|6=Ⅵ|any={{mdi|help-rhombus-outline}}|Hey buddy you forget to fill RANK param!}}阶'''</span><span style="display:none" data-size="350" data-trigger="mouseenter focus">等阶</span></span>
+|class="sweep-item-title-cell" style="position:relative;{{#switch:{{{类型|?}}}|装备=background:#{{#switch:{{{等阶|0}}}|1=c5c5c5|2=fff|3=46efbc|4=33c9da|5=f6c60f|6=e88c1a|f00}}|法术=background:linear-gradient(90deg, #{{#switch:{{{等阶|0}}}|1=c5c5c5|2=fff|3=46efbc|4=33c9da|5=f6c60f|6=e88c1a|any=b18ad7|f00}} 10%, #b18ad7 20%);color:white;|????}}" colspan=2|'''{{{名称}}}'''{{#if:{{{角标|}}}|<div style="position: absolute; top: 0.2em; right: 0.5em;">{{{角标|}}}</div>}}
+|-
+|rowspan={{#if:<!--
+-->{{{条件|}}}|{{#if:<!--
+-->{{{获取|}}}|{{#if:<!--
+-->{{{备注|}}}|5|4}}|{{#if:<!--
+-->{{{备注|}}}|4|3}}}}|{{#if:<!--
+-->{{{获取|}}}|{{#if:<!--
+-->{{{备注|}}}|4|3}}|{{#if:<!--
+-->{{{备注|}}}|3|2}}}}}} class="sweep-item-icon-cell" style="width:15%;height:100px;background:#{{#switch:{{{类型|?}}}|装备=d2d1d2|法术=373737|????}};"|[[文件:卫戍协议 道具 {{{名称}}}.png|80x80px]]
+{{#if:{{{售价|}}}|{{!}}class="sweep-item-price-head" style="width:100px;height:16px;background:#686868;color:#fff"{{!}}'''售价'''}}
+!class="sweep-item-effect-head" colspan=2 style="height:16px;background:linear-gradient(90deg, #dfdfdf, #{{#switch:{{{类型|?}}}|装备=fff7d4|法术=dfdfdf|????}});color:#212121;"|效果
+|-
+{{#if:{{{售价|}}}|{{!}}class="sweep-item-price-cell" style="width:100px"{{!}}{{数量|icon=图标 卫戍协议资金.png|num={{{售价|}}}}}}}
+|class="sweep-item-effect-cell" colspan={{#if:{{{售价|}}}|1|2}}|'''{{{效果}}}'''{{#if:{{{描述|}}}|<br>''{{{描述}}}''}}
+{{#if:{{{备注|}}}|{{!}}-
+!class="sweep-item-note-head" style="width:100px;color:orange;background:#313131;height:16px"{{!}}备注
+{{!}}class="sweep-item-note-cell" style="background:#464646;color:white;"{{!}}{{{备注}}}|}}
+|}</includeonly><noinclude>
+{{:卫戍协议/道具
+|类型=装备
+|等阶=1
+|名称=小盾
+|售价=1
+|效果=123
+|描述=ABC}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=2
+|名称=小盾
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=3
+|名称=小盾
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=4
+|名称=小盾
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=5
+|名称=小盾
+}}
+{{:卫戍协议/道具
+|类型=装备
+|等阶=6
+|售价=But why?
+|名称=小盾
+}}
+{{:卫戍协议/道具
+|类型=法术
+|等阶=any
+|名称=法术：血税
+|效果=114
+|描述=DEF
+|备注=OKOKOK}}
+</noinclude>

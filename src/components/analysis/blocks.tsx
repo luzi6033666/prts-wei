@@ -1,0 +1,196 @@
+import Link from 'next/link';
+import { loadDerived } from '@/lib/derived';
+import { href, tierLabel } from '@/lib/format';
+import { Missing, Tag, TableWrap } from '@/components/ui';
+import { RELIABILITY_LABEL, type Reliability } from '@/engine/stacking';
+import { ROLE_LABEL } from '@/engine/roles';
+import { names, EngineNote, OpLink, BondLink, GradeTag, Routes, Phases } from './common';
+
+const fmt = (n: number | null | undefined) => (n == null ? '无上限' : Number.isInteger(n) ? String(n) : n.toFixed(1));
+
+function Sub({ title, children, note }: { title: string; children: React.ReactNode; note?: string }) {
+  return (
+    <div className="mt-5">
+      <h3 className="mb-2 text-sm font-medium text-ink">{title}{note && <span className="ml-2 text-[11px] font-normal text-muted">{note}</span>}</h3>
+      {children}
+    </div>
+  );
+}
+
+function NoDerived() {
+  return <div className="border border-dashed border-line2 p-4 text-sm text-muted">该赛季为历史版本，不提供攻略引擎分析（仅供数据对比）。</div>;
+}
+
+export function StackerTable({ season, rows }: { season: string; rows: { opId: string; typical: number; floor: number; oneShot: number; ceiling: number | null; reliability: string; isMember: boolean; tier: number }[] }) {
+  if (!rows.length) return <Missing reason="没有干员为该盟约叠层" />;
+  return (
+    <TableWrap>
+      <table className="tbl min-w-[640px]">
+        <thead><tr><th>干员</th><th>阶</th><th>成员</th><th className="text-right">典型/回合</th><th className="text-right">保底/回合</th><th className="text-right">上限/回合</th><th className="text-right">一次性</th><th>触发可靠性</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.opId}>
+              <td><OpLink season={season} id={r.opId} /></td>
+              <td className="num">{tierLabel(r.tier)}</td>
+              <td className="text-xs">{r.isMember ? '是' : <span className="text-muted">否（外部叠层）</span>}</td>
+              <td className="num text-right text-accent">{fmt(r.typical)}</td>
+              <td className="num text-right">{fmt(r.floor)}</td>
+              <td className="num text-right">{r.oneShot && !r.typical ? '—' : fmt(r.ceiling)}</td>
+              <td className="num text-right">{r.oneShot || '—'}</td>
+              <td className="text-xs text-muted">{RELIABILITY_LABEL[r.reliability as Reliability] ?? r.reliability}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableWrap>
+  );
+}
+
+export function BondAnalysis({ season, id }: { season: string; id: string }) {
+  const der = loadDerived(season);
+  if (!der) return <NoDerived />;
+  const g = der.bonds[id];
+  const { op, strat, equip } = names(season);
+  if (!g) return <Missing reason="无分析" />;
+  const comboList = (list: typeof g.bestAdditional) => list.length ? (
+    <div className="space-y-2">{list.map((c) => (
+      <div key={c.bondId} className="border border-line bg-panel p-2">
+        <div className="flex flex-wrap items-center gap-2"><BondLink season={season} id={c.bondId} /><GradeTag g={c.grade} /><span className="num text-[11px] text-muted">评分 {c.score}</span></div>
+        <ul className="mt-1 list-disc pl-4 text-xs text-muted">{c.reasons.map((r, i) => <li key={i}>{r}</li>)}{c.cautions.map((r, i) => <li key={'w' + i} className="text-warn">{r}</li>)}</ul>
+      </div>))}</div>
+  ) : <Missing reason="无机制联动的搭配" />;
+  return (
+    <div>
+      <EngineNote />
+      <Sub title="成型条件"><ul className="list-disc pl-4 text-sm text-muted">{g.formation.map((f, i) => <li key={i}>{f}</li>)}</ul></Sub>
+      <Sub title="最佳附加盟约" note="只列出存在干员重合、交叉叠层或事件联动的组合">{comboList(g.bestAdditional)}</Sub>
+      <Sub title="最佳辅助核心盟约">{comboList(g.bestCore)}</Sub>
+      <Sub title="叠层干员排行" note="按典型每回合层数（一次性层数折算 1/4）排序；典型值依赖可调假设">
+        <StackerTable season={season} rows={g.stackers} />
+        {g.genericStackers.length > 0 && <div className="mt-2 flex flex-wrap items-center gap-1 text-xs text-muted">泛用叠层（不限盟约，见特质）：{g.genericStackers.map((x) => <OpLink key={x} season={season} id={x} />)}</div>}
+      </Sub>
+      {Object.keys(g.lineup.routes).length > 0 && (
+        <Sub title="推荐阵容" note={g.lineup.partnerId ? `目标：本盟约 + 【${names(season).bond.get(g.lineup.partnerId)?.name}】` : undefined}>
+          <Routes season={season} routes={g.lineup.routes} />
+          <div className="mt-3 grid gap-3 text-xs md:grid-cols-3">
+            <div><div className="mb-1 text-muted">必选（无可行替代）</div><div className="flex flex-wrap gap-1">{g.required.length ? g.required.map((x) => <OpLink key={x} season={season} id={x} />) : <span className="text-dim">无</span>}</div></div>
+            <div><div className="mb-1 text-muted">优先（按边际贡献）</div><div className="flex flex-wrap gap-1">{g.priority.slice(0, 6).map((x) => <OpLink key={x} season={season} id={x} />)}</div></div>
+            <div><div className="mb-1 text-muted">可替代</div><ul>{Object.entries(g.alternatives).slice(0, 6).map(([a, b]) => <li key={a}>{op.get(a)?.name} → {b.map((x) => op.get(x)?.name).join('、')}</li>)}</ul></div>
+          </div>
+        </Sub>
+      )}
+      <Sub title="叠层路线（运营）"><Phases season={season} phases={g.phases} /></Sub>
+      <Sub title="联动策略">
+        {g.strategies.length ? <ul className="space-y-1 text-xs">{g.strategies.map((s) => (
+          <li key={s.strategyId}><Link href={href.strat(season, s.strategyId)} className="text-accent hover:underline">{strat.get(s.strategyId)?.name}</Link><span className="text-muted">（{strat.get(s.strategyId)?.initiator}）：{s.evidence.join('；')}</span></li>
+        ))}</ul> : <Missing reason="没有与该盟约存在机制联动的策略" />}
+      </Sub>
+      <Sub title="推荐装备">
+        {g.equipment.length ? <ul className="space-y-1 text-xs">{g.equipment.map((e) => (
+          <li key={e.equipId}><Link href={href.equip(season, e.equipId)} className="text-accent hover:underline">{equip.get(e.equipId)?.name}</Link><span className="text-muted">：{e.why.join('；')}</span></li>
+        ))}</ul> : <Missing reason="无" />}
+      </Sub>
+    </div>
+  );
+}
+
+export function StrategyAnalysis({ season, id }: { season: string; id: string }) {
+  const der = loadDerived(season);
+  if (!der) return <NoDerived />;
+  const g = der.strategies[id];
+  const { bond, equip } = names(season);
+  if (!g) return <Missing reason="无分析" />;
+  return (
+    <div>
+      <EngineNote />
+      <p className="text-sm text-ink">{g.summary}</p>
+      {g.families.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{g.families.map((f) => <Tag key={f} tone="yellow">作用对象：{f}</Tag>)}</div>}
+      {(names(season).strat.get(id)?.bondEffectReplacements ?? []).map((r) => (
+        <div key={r.fromEffectId} className="mt-2 border-l-2 border-accent2 bg-accent2/5 px-3 py-1.5 text-xs text-muted">
+          <span className="text-accent2">效果替换（解包 auto_chess_effect_replace，B）：</span>
+          选择本策略后，{r.bondId ? <BondLink season={season} id={r.bondId} /> : '盟约'} 的效果由 <span className="num">{r.fromEffectId}</span> 换为 <span className="num">{r.toEffectId}</span>。
+          替换版数值参数：<span className="num text-ink">{Object.entries(r.params).filter(([k]) => k !== 'key').slice(0, 8).map(([k, v]) => k + '=' + v).join('，') || '暂缺'}</span>。
+          阵容计算器只处理激活与层数，不受替换影响；替换后的阶段效果文本见策略效果原文。
+        </div>
+      ))}
+      {g.routes.map((r, i) => (
+        <div key={r.coreId} className="mt-5 border-t border-line pt-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="num text-xs text-accent">{i === 0 ? '首选' : '次选'}</span>
+            <BondLink season={season} id={r.coreId} />
+            {r.partnerId && <>+<BondLink season={season} id={r.partnerId} /></>}
+          </div>
+          <ul className="mt-2 list-disc pl-4 text-xs text-muted">{r.evidence.map((e, j) => <li key={j}>{e}</li>)}</ul>
+          <div className="mt-3"><Routes season={season} routes={r.routes} /></div>
+          <Sub title="运营方向"><Phases season={season} phases={r.phases} /></Sub>
+          {r.equipment.length > 0 && <Sub title="装备推荐"><ul className="space-y-1 text-xs">{r.equipment.slice(0, 6).map((e) => (
+            <li key={e.equipId}><Link href={href.equip(season, e.equipId)} className="text-accent hover:underline">{equip.get(e.equipId)?.name}</Link><span className="text-muted">：{e.why.join('；')}</span></li>))}</ul></Sub>}
+        </div>
+      ))}
+      {g.notRecommended.length > 0 && (
+        <Sub title="不推荐组合" note="与首选核心盟约之间没有任何联动">
+          <ul className="text-xs text-muted">{g.notRecommended.map((n) => <li key={n.bondId}>【{bond.get(g.routes[0]?.coreId)?.name}】+【{bond.get(n.bondId)?.name}】：{n.why}</li>)}</ul>
+        </Sub>
+      )}
+      <div className="mt-4 text-xs"><Link className="text-accent hover:underline" href={`/${season}/calculator/?strategy=${encodeURIComponent(id)}${g.routes[0] ? '&bonds=' + encodeURIComponent([g.routes[0].coreId, g.routes[0].partnerId].filter(Boolean).join(',')) : ''}`}>在阵容计算器中用自己的干员计算 →</Link></div>
+    </div>
+  );
+}
+
+export function OperatorAnalysis({ season, id }: { season: string; id: string }) {
+  const der = loadDerived(season);
+  if (!der) return <NoDerived />;
+  const a = der.operators[id];
+  const { strat } = names(season);
+  if (!a) return <Missing reason="无分析" />;
+  return (
+    <div>
+      <EngineNote />
+      <div className="flex flex-wrap gap-1">{a.roles.map((r) => <Tag key={r} tone="accent">{ROLE_LABEL[r]}</Tag>)}</div>
+      <Sub title="能推进的叠层体系" note="普通状态；精锐数值见右列">
+        {a.stacks.length ? (
+          <TableWrap><table className="tbl"><thead><tr><th>盟约</th><th className="text-right">典型/回合</th><th className="text-right">保底</th><th className="text-right">上限</th><th className="text-right">一次性</th><th className="text-right">精锐 典型/一次性</th><th>可靠性</th></tr></thead>
+            <tbody>{a.stacks.map((s) => { const e = a.stacksElite.find((x) => x.bondId === s.bondId); return (
+              <tr key={s.bondId}><td><BondLink season={season} id={s.bondId} /></td><td className="num text-right text-accent">{fmt(s.typical)}</td><td className="num text-right">{fmt(s.floor)}</td><td className="num text-right">{s.oneShot && !s.typical ? '—' : fmt(s.ceiling)}</td><td className="num text-right">{s.oneShot || '—'}</td><td className="num text-right">{e ? `${fmt(e.typical)} / ${e.oneShot || '—'}` : '—'}</td><td className="text-xs text-muted">{RELIABILITY_LABEL[s.reliability as Reliability]}</td></tr>); })}</tbody></table></TableWrap>
+        ) : <Missing reason="该干员特质不直接增加盟约层数（或目标随位置/阵容决定）" />}
+      </Sub>
+      <Sub title="适合的盟约组合">
+        {a.combos.length ? <ul className="space-y-1 text-xs">{a.combos.map((c) => (
+          <li key={c.a + c.b} className="flex flex-wrap items-center gap-1"><BondLink season={season} id={c.a} />+<BondLink season={season} id={c.b} /><GradeTag g={c.grade} /><span className="text-muted">{c.how}</span></li>))}</ul> : <Missing reason="未参与任何有联动的组合" />}
+      </Sub>
+      <Sub title="联动策略">
+        {a.strategies.length ? <ul className="space-y-1 text-xs">{a.strategies.map((s) => (
+          <li key={s.strategyId}><Link href={href.strat(season, s.strategyId)} className="text-accent hover:underline">{strat.get(s.strategyId)?.name}</Link><span className="text-muted">：{s.why}</span></li>))}</ul> : <Missing reason="无" />}
+      </Sub>
+      <Sub title="不可替代性与替代干员">
+        <p className="text-xs"><Tag tone={a.irreplaceable.value ? 'warn' : 'muted'}>{a.irreplaceable.value ? '不可替代' : '可替代'}</Tag> <span className="text-muted">{a.irreplaceable.why}</span></p>
+        {a.alternatives.length > 0 && <ul className="mt-1 space-y-0.5 text-xs">{a.alternatives.map((x) => <li key={x.opId} className="flex items-center gap-1"><OpLink season={season} id={x.opId} /><span className="text-muted">{x.why}</span></li>)}</ul>}
+      </Sub>
+      <div className="mt-4 text-xs"><Link className="text-accent hover:underline" href={`/${season}/calculator/?lock=${encodeURIComponent(id)}`}>以该干员为核心计算阵容 →</Link></div>
+    </div>
+  );
+}
+
+export function EquipmentAnalysis({ season, id }: { season: string; id: string }) {
+  const der = loadDerived(season);
+  if (!der) return <NoDerived />;
+  const a = der.equipment[id];
+  const { strat } = names(season);
+  if (!a) return <Missing reason="无分析" />;
+  const routes = Object.values(der.bonds).filter((g) => a.bonds.some((b) => b.bondId === g.bondId) && g.lineup.routes.theory);
+  return (
+    <div>
+      <EngineNote />
+      <Sub title="适用盟约">{a.bonds.length ? <ul className="space-y-1 text-xs">{a.bonds.map((b) => <li key={b.bondId} className="flex flex-wrap items-center gap-1"><BondLink season={season} id={b.bondId} /><span className="text-muted">{b.why}</span></li>)}</ul> : <Missing reason="无明确的盟约联动（通用装备）" />}</Sub>
+      <Sub title="推荐携带者" note="适用盟约中的输出组件，按阶级排序">{a.carriers.length ? <div className="flex flex-wrap gap-1">{a.carriers.map((x) => <OpLink key={x} season={season} id={x} />)}</div> : <Missing reason="无" />}</Sub>
+      <Sub title="适用阵容">{routes.length ? <ul className="space-y-1 text-xs">{routes.map((g) => <li key={g.bondId}><Link href={`/${season}/guides/bonds/${encodeURIComponent(g.bondId.slice(5))}/`} className="text-accent hover:underline">【{names(season).bond.get(g.bondId)?.name}】推荐阵容</Link></li>)}</ul> : <Missing reason="无" />}</Sub>
+      <Sub title="获取途径（数据关联）">
+        <div className="space-y-1 text-xs">
+          <div>商店：按等阶出现在调度中心（售价见上）</div>
+          {a.producers.length > 0 && <div className="flex flex-wrap items-center gap-1">干员特质产出：{a.producers.map((x) => <OpLink key={x} season={season} id={x} />)}</div>}
+          {a.strategies.length > 0 && <div>相关策略：{a.strategies.map((s) => <Link key={s} href={href.strat(season, s)} className="mr-2 text-accent hover:underline">{strat.get(s)?.name}</Link>)}</div>}
+        </div>
+      </Sub>
+    </div>
+  );
+}
