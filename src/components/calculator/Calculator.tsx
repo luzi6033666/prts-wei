@@ -8,6 +8,9 @@ import { useSearchParams } from 'next/navigation';
 import type { SeasonData, Operator } from '@/lib/schema';
 import { OBJECTIVES, LIMITATIONS, type CalcResult, type CalcInput, type Objective, type Lineup } from '@/engine/lineup';
 import { layerTimeline, shopTable } from '@/engine/timeline';
+import OperationPlanner from './OperationPlanner';
+import { suggestPlacement, type FieldLite } from '@/engine/placement';
+import { PlacementBoard } from '@/components/PlacementBoard';
 import { DEFAULT_ASSUMPTIONS, ASSUMPTION_LABELS, type Assumptions } from '@/engine/assumptions';
 import { ROLE_LABEL } from '@/engine/roles';
 import { href, tierLabel, bondColor } from '@/lib/format';
@@ -223,7 +226,8 @@ export default function Calculator({ season }: { season: string }) {
               <div className="overflow-x-auto"><table className="tbl min-w-[720px]"><thead><tr><th>共同核心</th><th>可替换位</th><th className="text-right">典型叠层</th><th className="text-right">资金</th><th className="text-right">≥Ⅴ阶</th><th className="text-right">激活</th><th className="text-right">阶段</th></tr></thead>
                 <tbody>{clusterLineups(res.pareto).map((g) => (<tr key={g.rep.key}><td className="text-xs">{g.core.map((id) => opName.get(id)?.name).join('、')}</td><td className="text-xs text-accent2">{g.swaps.length ? g.swaps.map((id) => opName.get(id)?.name).join(' / ') : '—'}</td><td className="num text-right">{g.range('stackTypical')}</td><td className="num text-right">{g.range('cost')}</td><td className="num text-right">{g.range('highTierCount')}</td><td className="num text-right">{g.range('activeCount')}</td><td className="num text-right">{g.rep.metrics.milestones.length}</td></tr>))}</tbody></table></div>
             </Box>
-            {best && <TimelineBox l={best} d={d} targets={targets} formRound={formRound} setFormRound={setFormRound} modeId={modeId} setModeId={setModeId} bondMap={bondMap} />}
+            {best && <PlacementBox l={best} d={d} />}
+            {best && <TimelineBox l={best} d={d} targets={targets} formRound={formRound} setFormRound={setFormRound} modeId={modeId} setModeId={setModeId} bondMap={bondMap} duet={strategy === 'strat.band_bonus'} />}
             {res.extraSources.length > 0 && <Box title="策略/装备的额外叠层来源"><ul className="text-xs text-muted">{res.extraSources.map((x, i) => <li key={i}>{x.kind === 'strategy' ? '策略' : '装备'}「{x.name}」：{x.note}</li>)}</ul></Box>}
             <Box title="计算限制"><ul className="list-disc pl-4 text-xs text-muted">{LIMITATIONS.map((x, i) => <li key={i}>{x}</li>)}</ul></Box>
           </>
@@ -297,7 +301,7 @@ function clusterLineups(list: Lineup[]) {
 }
 
 const MODE_ROUNDS: Record<string, number> = { mode_single_funny: 9 };
-function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId, bondMap }: { l: Lineup; d: SeasonData; targets: string[]; formRound: number; setFormRound: (n: number) => void; modeId: string; setModeId: (s: string) => void; bondMap: Map<string, SeasonData['bonds'][number]> }) {
+function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId, bondMap, duet }: { l: Lineup; d: SeasonData; targets: string[]; formRound: number; setFormRound: (n: number) => void; modeId: string; setModeId: (s: string) => void; bondMap: Map<string, SeasonData['bonds'][number]>; duet: boolean }) {
   const rounds = MODE_ROUNDS[modeId] ?? 14;
   const { rows, hits } = layerTimeline(l.metrics, d.bonds, targets, formRound, rounds);
   const mode = d.modes.find((m) => m.id === 'mode.' + modeId);
@@ -320,7 +324,42 @@ function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId
           <div className="overflow-x-auto"><table className="tbl min-w-[480px]"><thead><tr><th>等级</th><th className="text-right">升到下一级所需资金（初始）</th><th className="text-right">刷新栏位</th><th className="text-right">装备栏位</th></tr></thead>
             <tbody>{shop.map((s) => <tr key={s.level}><td className="num">{s.level}</td><td className="num text-right">{s.upgradePrice >= 99 ? '—（满级）' : s.upgradePrice}</td><td className="num text-right">{s.slots}</td><td className="num text-right">{s.items}</td></tr>)}</tbody></table></div>
           <p className="mt-1 text-[11px] text-dim">每回合基础资金收入未包含在客户端数据中，本站暂不推演资金曲线。</p>
+          <div className="mt-3 border-t border-line pt-3">
+            <div className="mb-1 text-sm text-ink">运营规划：升本时机与晋升奖励</div>
+            <OperationPlanner levels={shop.map((s) => ({ level: s.level, upgradePrice: s.upgradePrice }))} rounds={rounds} defaultDuet={duet} />
+          </div>
         </div>
+      )}
+    </Box>
+  );
+}
+function PlacementBox({ l, d }: { l: Lineup; d: SeasonData }) {
+  const maps = (d as unknown as { maps?: { id: string; code: string; name: string; fields: (FieldLite & { index: number })[] }[] }).maps ?? [];
+  const [mapId, setMapId] = useState(maps[0]?.id ?? '');
+  const [fi, setFi] = useState(0);
+  const m = maps.find((x) => x.id === mapId);
+  const field = m?.fields[fi];
+  const res = useMemo(() => {
+    if (!field) return null;
+    const units = l.opIds.map((id) => { const o = d.operators.find((x) => x.id === id)!; return { id, name: o.name, position: o.position ?? null, profession: o.profession, isEgir: o.bondIds.includes('bond.egirShip') }; });
+    return suggestPlacement(field, units, (l.pairs ?? []).map((p) => ({ back: p.back, front: p.front })));
+  }, [field, l, d]);
+  if (!maps.length) return null;
+  const names = Object.fromEntries(d.operators.map((o) => [o.id, o.name]));
+  return (
+    <Box title="站位推荐（示意）" right={<span className="text-[11px] text-muted">满足“身前一格”配对 + 阻挡/远程位置启发式</span>}>
+      <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted">
+        <label>战场 <select value={mapId} onChange={(e) => { setMapId(e.target.value); setFi(0); }} className="border border-line2 bg-panel2 px-1 text-ink">{maps.map((x) => <option key={x.id} value={x.id}>{x.code} {x.name}</option>)}</select></label>
+        <label>场地 <select value={fi} onChange={(e) => setFi(Number(e.target.value))} className="border border-line2 bg-panel2 px-1 text-ink">{m?.fields.map((f, i) => <option key={i} value={i}>场地 {f.index}</option>)}</select></label>
+      </div>
+      {field && res && <PlacementBoard field={field} placements={res.placements} names={names} />}
+      {res && (
+        <ul className="mt-2 list-disc pl-4 text-[11px] text-muted">
+          {res.satisfied.map((p, i) => <li key={'s' + i}>{names[p.front]} 在 {names[p.back]} 身前 ✓</li>)}
+          {res.unsatisfied.map((p, i) => <li key={'u' + i} className="text-warn">{names[p.front]} 在 {names[p.back]} 身前：{p.why}</li>)}
+          {res.unplaced.length > 0 && <li className="text-warn">未能放下：{res.unplaced.map((x) => names[x]).join('、')}</li>}
+          {res.notes.map((n, i) => <li key={'n' + i}>{n}</li>)}
+        </ul>
       )}
     </Box>
   );

@@ -213,6 +213,97 @@ export const SourceEntry = z.object({
 });
 export type SourceEntry = z.infer<typeof SourceEntry>;
 
+
+/* ---------------------------------------------------------------- enemies & maps (scripts/build/build_enemies.py) */
+const Ability = z.object({ text: z.string(), title: z.boolean() });
+const EnemyStats = z.object({
+  level: z.number(),
+  /** enemy_database attributes at this level (only fields the database defines) */
+  attrs: z.record(z.number()),
+  immune: z.array(z.string()),
+  applyWay: z.string().nullable().optional(), motion: z.string().nullable().optional(), rangeRadius: z.number().nullable().optional(),
+  lifePointReduce: z.number().nullable().optional(), enemyTags: z.array(z.string()).nullable().optional(),
+});
+const RC = z.object({ r: z.number().int(), c: z.number().int() });
+
+export const Boss = z.object({
+  id: z.string().startsWith('boss.'), seasonId: z.string(), bossId: z.string(), sortId: z.number(), name: z.string().min(1),
+  enemyId: z.string(), handbookEnemyId: z.string(), enemyIndex: z.string().nullable(),
+  weight: z.number(), isHidingBoss: z.boolean(), hiddenCoreOf: z.string().nullable(), hiddenCoreId: z.string().nullable(),
+  description: z.string().nullable(), abilities: z.array(Ability), damageType: z.array(z.string()),
+  /** HP per mode id (bloodDataDict) */
+  hp: z.record(z.number()),
+  hpUnusedModeIds: z.array(z.string()),
+  appearances: z.array(z.object({ modeId: z.string(), round: z.number().int(), levelId: z.string(), isSpPrepare: z.boolean(), candidates: z.number().int() })),
+  hpCheck: z.object({ compared: z.number(), matched: z.number(), mismatches: z.array(z.object({ modeId: z.string(), unpacked: z.number(), prts: z.number() })) }),
+  stats: EnemyStats.extend({ levelOverrides: z.array(z.object({ levelId: z.string(), attrs: z.record(z.union([z.number(), z.boolean()])) })) }).nullable(),
+  ...Provenance,
+});
+export type Boss = z.infer<typeof Boss>;
+
+export const EnemyTypeGroup = z.object({
+  type: z.string(), name: z.string(), description: z.string(), sortId: z.number(), involveRandom: z.boolean(),
+  random: z.object({ count: z.number(), countSingle: z.number(), weight: z.number(), showEnemyId: z.string().nullable() }).nullable().optional(),
+});
+export type EnemyTypeGroup = z.infer<typeof EnemyTypeGroup>;
+
+export const Enemy = z.object({
+  id: z.string().startsWith('enemy.'), seasonId: z.string(), enemyId: z.string(), name: z.string().min(1),
+  enemyIndex: z.string().nullable(), enemyLevel: z.string().nullable(), description: z.string().nullable(),
+  abilities: z.array(Ability), damageType: z.array(z.string()),
+  categories: z.array(z.enum(['special', 'bounty'])).min(1),
+  special: z.array(z.object({
+    type: z.string(), typeName: z.string(), role: z.enum(['main', 'attached']),
+    randomWeight: z.number().optional(), isInFirstHalf: z.boolean().optional(),
+    attachedNormal: z.array(z.string()).optional(), attachedElite: z.array(z.string()).optional(),
+    attachedTo: z.array(z.object({ enemyId: z.string(), as: z.enum(['normal', 'elite']) })), note: z.string().optional(),
+  })),
+  bounty: z.array(z.object({ eventId: z.string(), effectId: z.string(), variant: z.string().nullable(), coin: z.number().nullable().optional(), buffKey: z.string() })),
+  rewardType: z.string().nullable().optional(),
+  randomAttr: z.object({ level: z.number(), isFlyEnemy: z.boolean(), enemyBattleEffectivenessFactor: z.number(), extraEnemyKeyList: z.array(z.string()).nullable(), extraEnemyIdentifier: z.number() }).nullable(),
+  stats: EnemyStats.extend({ autochessOverride: z.record(z.union([z.number(), z.boolean()])).nullable() }).nullable(),
+  prtsListedIn: z.array(z.string()),
+  ...Provenance,
+});
+export type Enemy = z.infer<typeof Enemy>;
+
+export const TileKind = z.enum(['bench', 'equip', 'spawn', 'goal', 'tele_in', 'tele_out', 'blocked', 'void', 'floor', 'road', 'fence', 'wall', 'terrain', 'other']);
+export type TileKind = z.infer<typeof TileKind>;
+export const MapField = z.object({
+  index: z.number().int(), levelId: z.string(), width: z.number().int(), height: z.number().int(),
+  /** one entry per distinct tile signature; grid characters index into it by `ch` */
+  palette: z.array(z.object({
+    ch: z.string().length(1), tileKey: z.string(), kind: TileKind, deploy: z.enum(['any', 'melee', 'ranged', 'none']),
+    buildableType: z.string(), heightType: z.string(), passableMask: z.string(),
+    blackboard: z.record(z.union([z.number(), z.string()])).nullable(), terrainName: z.string().nullable(),
+  })),
+  /** rows top→bottom as shown in game; grid[r][c]. Level files count rows bottom-up: position.row = height-1-r */
+  grid: z.array(z.string()),
+  spawns: z.array(z.tuple([z.number(), z.number()])), goals: z.array(z.tuple([z.number(), z.number()])),
+  teleIn: z.array(z.tuple([z.number(), z.number()])), teleOut: z.array(z.tuple([z.number(), z.number()])),
+  benchSegments: z.array(z.object({ r: z.number(), c0: z.number(), c1: z.number(), size: z.number() })),
+  equipSegments: z.array(z.object({ r: z.number(), c0: z.number(), c1: z.number(), size: z.number() })),
+  deployCounts: z.record(z.number()),
+  units: z.array(RC.extend({ key: z.string(), name: z.string().nullable(), direction: z.string().nullable(), hidden: z.boolean().nullable() })),
+  routes: z.array(z.object({ motionMode: z.string(), start: RC, end: RC, checkpoints: z.array(RC) })),
+  options: z.record(z.number().nullable()),
+  playerSideMasks: z.array(z.string()),
+});
+export type MapField = z.infer<typeof MapField>;
+export const GameMap = z.object({
+  id: z.string().startsWith('map.'), seasonId: z.string(), stageId: z.string(), code: z.string(), name: z.string(),
+  modeIds: z.array(z.string()), weight: z.number(), weightShare: z.record(z.number()),
+  prts: z.object({
+    modeText: z.array(z.string()), devices: z.array(z.string()), deviceNotes: z.array(z.string()),
+    terrain: z.array(z.object({ name: z.string(), text: z.string() })), fieldTabs: z.number(), modesMatch: z.boolean(),
+  }).nullable(),
+  specialTerrain: z.array(z.object({ tileKey: z.string(), name: z.string().nullable() })),
+  fields: z.array(MapField).min(1),
+  composite: z.object({ levelId: z.string(), width: z.number(), height: z.number(), placements: z.array(z.object({ field: z.number(), r: z.number(), c: z.number() })) }),
+  ...Provenance,
+});
+export type GameMap = z.infer<typeof GameMap>;
+
 export interface SeasonData {
   season: Season;
   bonds: Bond[];
@@ -221,4 +312,9 @@ export interface SeasonData {
   equipment: Equipment[];
   events: GameEvent[];
   modes: Mode[];
+  /** optional per season (data/seasons/<id>/{bosses,enemies,maps}.json); empty when the file does not exist */
+  bosses?: Boss[];
+  enemies?: Enemy[];
+  enemyTypes?: EnemyTypeGroup[];
+  maps?: GameMap[];
 }

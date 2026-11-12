@@ -6,6 +6,7 @@ import { FilterBar, ResultCount, Seg, Select, SearchBox, includesCI } from './fi
 import type { BondLite } from './OperatorsBrowser';
 
 export interface StratRow {
+  img?: string | null;
   id: string; name: string; initiator: string | null; hp: number | null; bandType: string | null; skillType: string | null;
   cost: number | null; avail: string | null; effect: string; bonds: string[]; inactive: number; unlock: string | null;
 }
@@ -38,7 +39,7 @@ export default function StrategiesBrowser({ season, rows, bonds }: { season: str
           <tbody>
             {list.map((r) => (
               <tr key={r.id}>
-                <td className="whitespace-nowrap"><Link href={href.strat(season, r.id)} className="hover:text-accent">{r.name}</Link>{r.inactive > 0 && <span className="ml-1 border border-warn/60 px-1 text-[10px] text-warn" title="部分模式中不可用">限</span>}</td>
+                <td className="whitespace-nowrap"><Link href={href.strat(season, r.id)} className="inline-flex items-center gap-2 hover:text-accent">{/* eslint-disable-next-line @next/next/no-img-element */}{r.img ? <img src={r.img} alt="" width={28} height={28} loading="lazy" className="h-7 w-7 bg-panel2" /> : null}{r.name}</Link>{r.inactive > 0 && <span className="ml-1 border border-warn/60 px-1 text-[10px] text-warn" title="部分模式中不可用">限</span>}</td>
                 <td className="whitespace-nowrap text-muted">{r.initiator ?? '—'}</td>
                 <td className="num text-right">{r.hp ?? '—'}</td>
                 <td className="whitespace-nowrap text-xs">{r.bandType ? BAND_TYPE_LABEL[r.bandType] ?? r.bandType : '—'}</td>

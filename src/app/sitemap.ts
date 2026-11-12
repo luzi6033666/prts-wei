@@ -2,10 +2,11 @@ import type { MetadataRoute } from 'next';
 import { slug } from '@/lib/relations';
 import { getIndex } from '@/lib/data';
 import { getView, seasonIds } from '@/lib/view';
+import { mapSlug } from '@/lib/enemies';
 
 export const dynamic = 'force-static';
 const BASE = 'https://prts.luzi66.de';
-const SECTIONS = ['', 'bonds/', 'operators/', 'strategies/', 'equipment/', 'events/', 'modes/', 'graph/', 'guides/', 'guides/combos/', 'guides/stacking/', 'calculator/'];
+const SECTIONS = ['', 'bonds/', 'operators/', 'strategies/', 'equipment/', 'events/', 'enemies/', 'maps/', 'modes/', 'graph/', 'guides/', 'guides/combos/', 'guides/stacking/', 'calculator/'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const current = getIndex().current;
@@ -21,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const o of d.operators) urls.push({ url: BASE + '/' + s + '/operators/' + slug(o.id) + '/', priority: pr });
     for (const x of d.strategies) urls.push({ url: BASE + '/' + s + '/strategies/' + slug(x.id) + '/', priority: pr });
     for (const e of d.equipment) urls.push({ url: BASE + '/' + s + '/equipment/' + slug(e.id) + '/', priority: pr });
+    for (const b of d.bosses ?? []) urls.push({ url: BASE + '/' + s + '/enemies/' + b.bossId + '/', priority: pr * 0.5 });
+    for (const m of d.maps ?? []) urls.push({ url: BASE + '/' + s + '/maps/' + mapSlug(m) + '/', priority: pr * 0.5 });
   }
   return urls;
 }

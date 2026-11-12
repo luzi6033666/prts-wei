@@ -15,7 +15,10 @@ const APPLIES: Record<Confidence, string> = {
 };
 
 export default function Page() {
-  const src = allSources();
+  const all = allSources();
+  const isCommunity = (id: string) => /^src-(bili|skland|skimg|community)-/.test(id);
+  const src = all.filter((s) => !isCommunity(s.id));
+  const communityCount = all.length - src.length;
   return (
     <div>
       <PageHead kicker="SOURCE REGISTRY" title="来源清单" sub="每条数据通过 sourceId 引用本表（含机制研究层登记的补充来源）。等级定义见下（来源：docs/research/source-list.md）。" />
@@ -28,6 +31,18 @@ export default function Page() {
         </TableWrap>
         <p className="mt-2 text-xs text-muted">独立性说明：PRTS 记录页与 SquadPool 的数据都来自同一份客户端数据（版本 26-11-06-12-56-09）。交叉一致能证明提取没有出错，但不能证明游戏实际运行行为，因此解包数据最高记为 B 级。</p>
       </Section>
+      {communityCount > 0 && (
+        <Section title="社区来源" code="L-02">
+          <p className="text-sm text-muted">社区流派引用了 {communityCount} 个 B 站视频 / 森空岛帖子（D 级）。为控制页面体积，不在此逐条列出：每条社区结论旁都附原文引用与链接，见 <a className="lnk" href="/regulation-s1/guides/community/">社区流派</a>；完整清单在仓库 data/curated/&lt;赛季&gt;/sources-extra.json。</p>
+        </Section>
+      )}
+      <Section id="artwork" title="美术素材" code="L-01">
+        <div className="space-y-1 text-sm text-muted">
+          <p>干员头像、策略发起人图标、敌人图标等游戏美术素材的版权归<b className="text-ink">上海鹰角网络科技有限公司</b>所有。本站为非商业同人资料站，仅以小尺寸缩略图（≤96px，本站转存为 webp）用于识别，不提供原图下载。</p>
+          <p>获取途径：干员与敌人图标来自 <a className="lnk" href="https://github.com/yuanyan3060/ArknightsGameResource" target="_blank" rel="noreferrer noopener">yuanyan3060/ArknightsGameResource</a>（固定提交，游戏解包素材）；策略发起人图标来自 PRTS 文件页（“卫戍协议：盟约 策略发起人 …”）。每张图的原始地址记录在仓库 data/assets/&lt;赛季&gt;.json。</p>
+          <p>如权利方要求，本站将立即移除相关素材。</p>
+        </div>
+      </Section>
       <Section id="license" title="内容许可与署名" code="L-00">
         <div className="space-y-2 border border-line bg-panel p-4 text-sm">
           <p>
@@ -38,7 +53,7 @@ export default function Page() {
           <p className="text-xs text-muted">
             许可名称与链接核实方式：PRTS MediaWiki API <span className="num">meta=siteinfo&amp;siprop=rightsinfo</span> 返回“知识共享署名-非商业性使用-相同方式共享”，链接 creativecommons.org/licenses/by-nc-sa/4.0/（核实日期 2026-11-12）。
           </p>
-          <p className="text-xs text-muted">游戏本身的文本、数值与名称版权归鹰角网络（Hypergryph）所有；本站为非官方、非商业玩家资料站，不使用官方图片、立绘与图标。</p>
+          <p className="text-xs text-muted">游戏本身的文本、数值与名称版权归鹰角网络（Hypergryph）所有；本站为非官方、非商业玩家资料站；美术素材仅以缩略图形式使用，见上方“美术素材”。</p>
         </div>
       </Section>
       <Section title={'来源（' + src.length + '）'} code="L-02">

@@ -3,7 +3,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import type { SeasonData, Season, Bond, Operator, Strategy, Equipment, GameEvent, Mode, SourceEntry } from './schema';
+import type { SeasonData, Season, Bond, Operator, Strategy, Equipment, GameEvent, Mode, SourceEntry, Boss, Enemy, EnemyTypeGroup, GameMap } from './schema';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 
@@ -25,6 +25,8 @@ export function loadSeason(seasonId: string): SeasonData {
   if (hit) return hit;
   if (!getIndex().seasons.some((s) => s.id === seasonId)) throw new Error(`unknown season ${seasonId}`);
   const ev = read<{ events: GameEvent[] }>('seasons', seasonId, 'events.json');
+  const opt = <T>(file: string, fallback: T): T => (fs.existsSync(path.join(DATA_DIR, 'seasons', seasonId, file)) ? read<T>('seasons', seasonId, file) : fallback);
+  const en = opt<{ types: EnemyTypeGroup[]; enemies: Enemy[] }>('enemies.json', { types: [], enemies: [] });
   const d: SeasonData = {
     season: read<Season>('seasons', seasonId, 'season.json'),
     bonds: read<Bond[]>('seasons', seasonId, 'bonds.json'),
@@ -33,6 +35,10 @@ export function loadSeason(seasonId: string): SeasonData {
     equipment: read<Equipment[]>('seasons', seasonId, 'equipment.json'),
     events: ev.events,
     modes: read<Mode[]>('seasons', seasonId, 'modes.json'),
+    bosses: opt<Boss[]>('bosses.json', []),
+    enemies: en.enemies,
+    enemyTypes: en.types,
+    maps: opt<GameMap[]>('maps.json', []),
   };
   cache.set(seasonId, d);
   return d;

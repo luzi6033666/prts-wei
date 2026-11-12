@@ -4,6 +4,7 @@ import { PROF_NAME, PROF_ORDER, href, tierLabel } from '@/lib/format';
 import { ResultCount, Seg, Select, includesCI } from './filters';
 
 export interface OpRow {
+  img?: string | null;
   id: string; name: string; en: string | null; prof: string | null; profName: string | null; tier: number; rarity: number | null;
   bondIds: string[]; traitType: string | null; trait: string; stack: string[]; hasStack: boolean; special: boolean;
 }
@@ -78,9 +79,13 @@ export default function OperatorsBrowser({ season, rows, bonds }: { season: stri
       <ul className="mt-1 divide-y divide-line border border-line bg-panel md:mt-3">
         {list.map((r) => (
           <li key={r.id}>
-            <a href={href.op(season, r.id)} className="grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-2 px-3 py-2 hover:bg-accent/5 md:grid-cols-[2.25rem_10rem_3.5rem_2.5rem_13rem_1fr]">
+            <a href={href.op(season, r.id)} className="grid grid-cols-[2.25rem_1fr_auto] items-center gap-x-2 px-3 py-2 hover:bg-accent/5 md:grid-cols-[2.25rem_10rem_3.5rem_2.5rem_13rem_1fr]">
               <span className="num text-accent">{tierLabel(r.tier)}</span>
-              <span className="min-w-0 truncate text-ink">{r.name}{r.special && <span className="ml-1 text-[10px] text-accent2">特殊</span>}</span>
+              <span className="flex min-w-0 items-center gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {r.img ? <img src={r.img} alt="" width={24} height={24} loading="lazy" className="h-6 w-6 shrink-0 bg-panel2" /> : <span className="h-6 w-6 shrink-0 bg-panel2" />}
+                <span className="truncate text-ink">{r.name}{r.special && <span className="ml-1 text-[10px] text-accent2">特殊</span>}</span>
+              </span>
               <span className="text-xs text-muted md:order-none">{r.profName ?? '—'}</span>
               <span className="num hidden text-xs text-dim md:block">{r.rarity ? r.rarity + '★' : ''}</span>
               <span className="col-start-2 col-end-4 truncate text-[11px] text-muted md:col-auto">

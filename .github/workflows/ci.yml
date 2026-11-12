@@ -19,6 +19,7 @@ jobs:
       - name: Rebuild database from pinned raw sources and verify it is unchanged
         run: |
           python3 scripts/build/build_data.py
+          python3 scripts/build/build_enemies.py
           git diff --exit-code -- data/seasons
       - run: npm run validate:data
       - run: npm test

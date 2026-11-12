@@ -62,6 +62,7 @@ main section, main aside, .grid > * { min-width: 0; }
 @layer components {
   .chip { display: inline-flex; align-items: center; gap: 0.25rem; border: 1px solid var(--color-line2); background: var(--color-panel2); padding: 0 0.375rem; font-size: 0.75rem; line-height: 1.25rem; }
   a.chip:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .th { width: 20px; height: 20px; flex-shrink: 0; background: var(--color-panel2); }
   .chip small { font-size: inherit; color: var(--color-muted); }
   .lnk { color: var(--color-accent); }
   .lnk:hover { text-decoration: underline; }

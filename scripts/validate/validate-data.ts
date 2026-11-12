@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
-import { Bond, Operator, Strategy, Equipment, GameEvent, Mode, Season, SourceEntry } from '../../src/lib/schema';
+import { Bond, Operator, Strategy, Equipment, GameEvent, Mode, Season, SourceEntry, Boss, Enemy, EnemyTypeGroup, GameMap } from '../../src/lib/schema';
 
 const ROOT = process.cwd();
 const DATA = path.join(ROOT, 'data');
@@ -123,6 +123,64 @@ for (const { id: sid } of index.seasons) {
   const eqNames = new Set(equips.map((e) => e.name));
   for (const o of ops) for (const t of [o.trait.base, o.trait.elite]) for (const m of (t ?? '').matchAll(/“([^”]+)”/g))
     if (!eqNames.has(m[1]) && !m[1].startsWith('<') && !/时$|类$/.test(m[1])) add('info', sid, 'unlisted-item', `trait mentions item “${m[1]}” not in shop equipment table (generated-only item)`, o.id);
+
+  // enemies & maps (optional files, scripts/build/build_enemies.py)
+  const has = (f: string) => fs.existsSync(path.join(dir, f));
+  const bosses = has('bosses.json') ? schemaCheck(sid, 'bosses', Boss, read('seasons', sid, 'bosses.json')) : [];
+  const enFile = has('enemies.json') ? read('seasons', sid, 'enemies.json') : { types: [], enemies: [] };
+  const enemyTypes = schemaCheck(sid, 'enemyTypes', EnemyTypeGroup, enFile.types);
+  const enemies = schemaCheck(sid, 'enemies', Enemy, enFile.enemies);
+  const maps = has('maps.json') ? schemaCheck(sid, 'maps', GameMap, read('seasons', sid, 'maps.json')) : [];
+  if (bosses.length || enemies.length || maps.length) {
+    Object.assign(summary[sid], { bosses: bosses.length, enemies: enemies.length, maps: maps.length });
+    const ents = [...bosses, ...enemies, ...maps] as { id: string; seasonId: string; name: string; sources: { sourceId: string }[]; verifiedAt: string; confidence: string; crossVerified: boolean }[];
+    const seen2 = new Map<string, number>();
+    for (const e of ents) seen2.set(e.id, (seen2.get(e.id) ?? 0) + 1);
+    for (const [k, n] of seen2) if (n > 1) add('error', sid, 'duplicate-id', `id appears ${n} times`, k);
+    for (const e of ents) {
+      if (!e.name?.trim()) add('error', sid, 'missing-name', 'empty name', e.id);
+      if (e.seasonId !== sid) add('error', sid, 'season-mismatch', `seasonId=${e.seasonId}`, e.id);
+      for (const x of e.sources ?? []) if (!sourceIds.has(x.sourceId)) add('error', sid, 'unknown-source', `source ${x.sourceId} not registered`, e.id);
+      const age = (today.getTime() - new Date(e.verifiedAt).getTime()) / 86400000;
+      if (age > STALE_DAYS) add('warn', sid, 'stale', `verifiedAt ${e.verifiedAt} older than ${STALE_DAYS} days`, e.id);
+      if (!e.crossVerified) add(sid === index.current ? 'warn' : 'info', sid, 'not-cross-verified', 'single-source entity', e.id);
+    }
+    const modeIds = new Set(modes.map((m) => m.id));
+    const eventIds = new Set(events.map((e) => e.id));
+    const bossIds = new Set(bosses.map((b) => b.id));
+    const enemyIds = new Set(enemies.map((e) => e.enemyId));
+    const typeIds = new Set(enemyTypes.map((t) => t.type));
+    const dangling = (what: string, ref: string, owner: string) => add('error', sid, 'dangling-ref', `${what} ${ref} missing`, owner);
+    for (const b of bosses) {
+      for (const m of [...Object.keys(b.hp), ...b.hpUnusedModeIds, ...b.appearances.map((a) => a.modeId)]) if (!modeIds.has(m)) dangling('mode', m, b.id);
+      for (const r of [b.hiddenCoreOf, b.hiddenCoreId]) if (r && !bossIds.has(r)) dangling('boss', r, b.id);
+      if (b.hpCheck.mismatches.length) add('error', sid, 'hp-mismatch', `PRTS HP differs in ${b.hpCheck.mismatches.length} modes`, b.id);
+      if (!b.appearances.length) add('warn', sid, 'boss-unused', 'boss never appears in battleDataDict', b.id);
+    }
+    for (const e of enemies) {
+      for (const x of e.special) {
+        if (!typeIds.has(x.type)) dangling('enemy type', x.type, e.id);
+        for (const k of [...(x.attachedNormal ?? []), ...(x.attachedElite ?? []), ...x.attachedTo.map((a) => a.enemyId)]) if (!enemyIds.has(k)) add('info', sid, 'enemy-ref-outside', `attached enemy ${k} is not an entity`, e.id);
+      }
+      for (const x of e.bounty) if (!eventIds.has(x.eventId)) dangling('event', x.eventId, e.id);
+    }
+    for (const m of maps) {
+      for (const x of m.modeIds) if (!modeIds.has(x)) dangling('mode', x, m.id);
+      if (m.prts && !m.prts.modesMatch) add('warn', sid, 'map-modes-mismatch', 'PRTS mode list differs from stageDatasDict', m.id);
+      for (const f of m.fields) {
+        const chars = new Set(f.palette.map((p) => p.ch));
+        if (f.grid.length !== f.height || f.grid.some((row) => row.length !== f.width)) add('error', sid, 'map-grid', `field ${f.index}: grid size != ${f.width}x${f.height}`, m.id);
+        if (f.grid.some((row) => [...row].some((ch) => !chars.has(ch)))) add('error', sid, 'map-grid', `field ${f.index}: grid char not in palette`, m.id);
+        const kindAt = (r: number, c: number) => f.palette.find((p) => p.ch === f.grid[r]?.[c])?.kind;
+        const inb = (p: { r: number; c: number }) => p.r >= 0 && p.r < f.height && p.c >= 0 && p.c < f.width;
+        for (const u of f.units) if (!inb(u)) add('error', sid, 'map-coords', `field ${f.index}: unit ${u.key} out of bounds`, m.id);
+        for (const rt of f.routes) {
+          if (!inb(rt.start) || !inb(rt.end)) add('error', sid, 'map-coords', `field ${f.index}: route out of bounds`, m.id);
+          else if (!['spawn', 'tele_out'].includes(kindAt(rt.start.r, rt.start.c) ?? '') || kindAt(rt.end.r, rt.end.c) !== 'goal') add('error', sid, 'map-orientation', `field ${f.index}: route does not run spawn→goal (row orientation?)`, m.id);
+        }
+      }
+    }
+  }
 
   // curated research files
   const cdir = path.join(DATA, 'curated', sid);

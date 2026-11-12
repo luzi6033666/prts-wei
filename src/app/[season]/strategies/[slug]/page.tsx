@@ -6,6 +6,7 @@ import { MechList, asMechFile, mechFor } from '@/components/MechanicsBlock';
 import { BondChip, EntityLink } from '@/components/BondChip';
 import { Provenance } from '@/components/Sources';
 import { DevData, GameText, GuessBadge, KV, Missing, PageHead, Panel, RawKV, Section, Tag } from '@/components/ui';
+import { Thumb } from '@/components/Thumb';
 import { BAND_TYPE_LABEL, SKILL_TYPE_LABEL, availText, href, tierLabel } from '@/lib/format';
 import { idFrom, slug } from '@/lib/relations';
 import { getView, seasonIds, loadMechanics } from '@/lib/view';
@@ -92,7 +93,7 @@ export default async function Page({ params }: P) {
     <div>
       <PageHead
         kicker="STRATEGY · 策略"
-        title={x.name}
+        title={<span className="flex items-center gap-3"><Thumb season={season} kind="strat" id={x.id} size={56} className="cut-sm border border-line2" /><span>{x.name}<span className="ml-3 text-base font-normal text-muted">{x.initiator}</span></span></span>}
         sub={<span className="flex flex-wrap gap-2">{x.bandType && <Tag tone="accent">{BAND_TYPE_LABEL[x.bandType] ?? x.bandType}</Tag>}{x.skill && <Tag>{SKILL_TYPE_LABEL[x.skill.type] ?? x.skill.type}</Tag>}{x.inactiveModeIds.length > 0 && <Tag tone="warn">部分模式禁用</Tag>}</span>}
       />
       <div className="grid gap-3 lg:grid-cols-[1fr_20rem]">

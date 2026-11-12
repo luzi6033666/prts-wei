@@ -7,6 +7,7 @@ import { Tag } from '@/components/ui';
 import type { LineupSummary, RouteKind } from '@/engine/guides';
 import { ROUTE_LABEL, ROUTE_DESC } from '@/engine/guides';
 import { ROLE_LABEL } from '@/engine/roles';
+import { Thumb } from '@/components/Thumb';
 import { GRADE_LABEL, type PairAnalysis } from '@/engine/synergy';
 
 export function names(season: string) {
@@ -33,7 +34,7 @@ export function OpLink({ season, id }: { season: string; id: string }) {
   const { op } = names(season);
   const o = op.get(id);
   if (!o) return <span className="text-dim">{id}</span>;
-  return <a href={href.op(season, id)} className="chip"><small>{tierLabel(o.tier)}</small>{o.name}</a>;
+  return <a href={href.op(season, id)} className="chip pl-0"><Thumb season={season} kind="op" id={id} size={20} /><small>{tierLabel(o.tier)}</small>{o.name}</a>;
 }
 
 export function BondLink({ season, id, extra }: { season: string; id: string; extra?: string }) {

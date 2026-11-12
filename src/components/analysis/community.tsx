@@ -9,17 +9,20 @@ import { names, OpLink, BondLink } from './common';
 import { Tag } from '@/components/ui';
 
 interface Ref { raw: string | null; id: string | null; role?: string | null }
+export interface GroundedClaim { type: string; archetype: string | null; subject: string | null; phase: string | null; statement: string; evidence: { sourceId: string; quote: string }[]; fromImage?: boolean; dbCheck?: { ok: boolean; mismatch: string[] } | null }
 export interface CommunityItem {
   id: string; name: string; aliases: string[]; bonds: Ref[]; operators: Ref[]; strategies: Ref[]; equipment: string[];
   timeline: { phase: string; actions: string }[]; winCondition: string | null; modes: string | null; pros: string[]; cons: string[];
   bosses: string | null; claims: string[]; agreement: string | null; sources: { sourceId: string; ref?: string }[];
   confidence: 'D'; status: 'current' | 'unverified_date'; jobs: string[];
+  grounded?: GroundedClaim[];
 }
 export interface CommunityFile {
   _meta: { queries: string[]; notes: string[]; excludedCount: number; tool: string };
   items: CommunityItem[];
   tips: { tip: string; sources: { sourceId: string }[] }[];
-  strategyOpinions: { strategy: Ref; opinion: string; sources: { sourceId: string }[] }[];
+  strategyOpinions: { strategy: Ref; opinion: string; sources: { sourceId: string }[]; quotes?: string[] }[];
+  clues?: GroundedClaim[];
 }
 
 export function loadCommunity(season: string): CommunityFile | null {
@@ -80,6 +83,30 @@ function EngineCompare({ season, it }: { season: string; it: CommunityItem }) {
   );
 }
 
+const CLAIM_LABEL: Record<string, string> = { archetype: '概述', timeline: '运营', operator_value: '干员', strategy_opinion: '策略', bond_opinion: '盟约', mechanic: '机制', ban: 'ban 位' };
+
+export function GroundedList({ season, claims, max = 99 }: { season: string; claims: GroundedClaim[]; max?: number }) {
+  if (!claims.length) return null;
+  const extra = loadCurated<{ id: string; name: string; url: string | null }[]>(season, 'sources-extra.json', []);
+  return (
+    <ul className="mt-2 space-y-1 text-xs">
+      {claims.slice(0, max).map((cl, i) => (
+        <li key={i}>
+          <span className="tg mr-1">{CLAIM_LABEL[cl.type] ?? cl.type}{cl.phase ? ' · ' + cl.phase : ''}</span>
+          <span className="text-ink">{cl.statement}</span>
+          {cl.fromImage && <span className="ml-1 text-[10px] text-accent2" title="引文出自帖子图片的 AI 转录，可能有识别错误">图片转录</span>}
+          {cl.dbCheck?.ok && <span className="ml-1 text-[10px] text-accent" title="引文中的数值与本站数据库中该干员特质一致">数值已核对</span>}
+          {cl.evidence.slice(0, 2).map((e, j) => {
+            const s = extra.find((x) => x.id === e.sourceId);
+            return <div key={j} className="ml-4 text-[11px] text-dim">“{e.quote}” —{s?.url ? <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="lnk">{s.name}</a> : e.sourceId}</div>;
+          })}
+        </li>
+      ))}
+      {claims.length > max && <li className="text-dim">另有 {claims.length - max} 条…</li>}
+    </ul>
+  );
+}
+
 export function CommunityCard({ season, it, compact = false }: { season: string; it: CommunityItem; compact?: boolean }) {
   return (
     <div id={compact ? undefined : it.id} className="scroll-mt-20 border border-line bg-panel p-3 text-sm">
@@ -101,6 +128,8 @@ export function CommunityCard({ season, it, compact = false }: { season: string;
         <ol className="mt-2 space-y-0.5 text-xs">{it.timeline.map((t, i) => <li key={i}><b className="text-accent2">{t.phase}</b> <span className="text-muted">{t.actions}</span></li>)}</ol>
       )}
       {!compact && it.winCondition && <p className="mt-1 text-xs text-muted">成型条件：{it.winCondition}</p>}
+      {!compact && <GroundedList season={season} claims={it.grounded ?? []} />}
+      {compact && (it.grounded?.length ?? 0) > 0 && <p className="mt-1 text-[11px] text-dim">另有 {it.grounded!.length} 条带原文引用的社区结论，见社区流派页</p>}
       {!compact && (it.pros.length > 0 || it.cons.length > 0) && <p className="mt-1 text-xs text-muted">{it.pros.length > 0 && <>优点：{it.pros.join('；')}。</>}{it.cons.length > 0 && <>缺点：{it.cons.join('；')}。</>}</p>}
       {!compact && it.claims.length > 0 && <p className="mt-1 text-[11px] text-dim">原文数值主张（未核实）：{it.claims.join('；')}</p>}
       <EngineCompare season={season} it={it} />
@@ -113,12 +142,16 @@ export function CommunityBlock({ season, items, title = '社区流派（玩家�
   if (!items.length) return null;
   return (
     <div className="mt-5">
-      <h3 className="mb-2 text-sm font-medium text-ink">{title}<span className="ml-2 text-[11px] font-normal text-muted">D 级：来自 B 站 / NGA 等社区，未经实测，仅供对照</span></h3>
-      <div className="space-y-2">{items.map((it) => <CommunityCard key={it.id} season={season} it={it} compact />)}</div>
-      <a className="lnk mt-1 inline-block text-xs" href={`/${season}/guides/community/`}>查看全部社区流派与运营时间线 →</a>
+      <h3 className="mb-2 text-sm font-medium text-ink">{title}<span className="ml-2 text-[11px] font-normal text-muted">D 级：B 站 / 森空岛玩家攻略，未经实测，仅供对照</span></h3>
+      <ul className="space-y-1 text-xs">{items.slice(0, 8).map((it) => (
+        <li key={it.id}><a className="lnk" href={communityHref(season, it.id)}>{it.name}</a><span className="ml-2 text-dim">{(it.grounded?.length ?? 0) + it.timeline.length} 条结论 · {it.sources.length} 个来源{it.agreement ? ' · ' + it.agreement.slice(0, 24) : ''}</span></li>
+      ))}</ul>
+      {items.length > 8 && <p className="text-[11px] text-dim">另有 {items.length - 8} 个</p>}
     </div>
   );
 }
+
+export const communityHref = (season: string, id: string) => `/${season}/guides/community/${encodeURIComponent(id.replace(/^community\./, ''))}/`;
 
 export function StrategyOpinions({ season, id }: { season: string; id: string }) {
   const ops = loadCommunity(season)?.strategyOpinions.filter((x) => x.strategy.id === id) ?? [];

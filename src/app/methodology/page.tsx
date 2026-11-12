@@ -81,7 +81,7 @@ export default function Page() {
       </Section>
 
       <Section title="素材与版权" code="M-04">
-        <p className="text-sm text-muted">游戏图标、立绘、头像版权归鹰角网络所有。本站只用文字、职业文字徽章和盟约色块标识，不使用或盗链官方图片。</p>
+        <p className="text-sm text-muted">游戏图标、立绘、头像版权归鹰角网络所有。本站对干员、策略、敌人只使用自托管的小尺寸缩略图（来源与说明见“来源”页的美术素材一节），盟约仍用文字与色块标识；不使用立绘原图，也不盗链外部图片。</p>
       </Section>
     </div>
   );

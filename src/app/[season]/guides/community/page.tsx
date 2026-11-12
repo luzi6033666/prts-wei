@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PageHead, Section, Missing } from '@/components/ui';
-import { loadCommunity, CommunityCard } from '@/components/analysis/community';
+import { loadCommunity, GroundedList, communityHref } from '@/components/analysis/community';
+import { BondLink } from '@/components/analysis/common';
 
 export const metadata: Metadata = { title: '社区流派' };
 
@@ -9,11 +10,20 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const c = loadCommunity(season);
   return (
     <div>
-      <PageHead kicker="COMMUNITY · 社区攻略" title="社区流派与运营路线" sub="依据 B 站公开接口检索到的规程赛季（2026-11-08 起）攻略视频的标题、简介与置顶评论整理，每条都附视频链接；agy 联网检索得到的内容只保留能追溯到具体链接的部分。全部为 D 级：玩家经验，未经实测；未能对应到数据库的名称以“？”标出。" />
+      <PageHead kicker="COMMUNITY · 社区攻略" title="社区流派与运营路线" sub="语料：B 站公开接口检索到的规程赛季（2026-11-08 起）攻略视频标题、简介、置顶评论，以及森空岛帖子正文。由 agy 只读本地语料抽取结论，每条结论都附原文引用，并经脚本逐字核对；核对不通过的一律丢弃。全部为 D 级：玩家经验，未经实测。" />
       {!c ? <Missing reason="社区资料尚未收录" /> : (
         <>
           <Section title="流派" note={`${c.items.length} 个`}>
-            <div className="grid gap-3 lg:grid-cols-2">{c.items.map((it) => <CommunityCard key={it.id} season={season} it={it} />)}</div>
+            <div className="overflow-x-auto"><table className="tbl min-w-[640px]"><thead><tr><th>流派</th><th>盟约</th><th className="text-right">结论</th><th className="text-right">来源</th><th>说明</th></tr></thead><tbody>
+              {c.items.map((it) => (
+                <tr key={it.id} id={it.id}>
+                  <td className="whitespace-nowrap"><a className="lnk" href={communityHref(season, it.id)}>{it.name}</a></td>
+                  <td>{it.bonds.filter((b) => b.id).slice(0, 4).map((b) => <BondLink key={b.id!} season={season} id={b.id!} />)}</td>
+                  <td className="num text-right">{(it.grounded?.length ?? 0) + it.timeline.length}</td>
+                  <td className="num text-right">{it.sources.length}</td>
+                  <td className="text-xs text-muted">{it.agreement?.slice(0, 40)}</td>
+                </tr>))}
+            </tbody></table></div>
           </Section>
           <Section title="社区打法与攻略引擎的已知差异" note="引擎没有建模、因此推荐里看不到的东西">
             <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
@@ -23,6 +33,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
               <li>许多攻略是一图流图片或视频画面，本站只依据标题、简介和置顶评论整理，没有转录图片内容。</li>
             </ul>
           </Section>
+          {(c.clues?.length ?? 0) > 0 && <Section title="其他打法线索" note="单一来源、尚不足以成为独立流派的社区结论（均附原文引用）"><GroundedList season={season} claims={c.clues!} max={20} /></Section>}
           {c.strategyOpinions.length > 0 && <Section title="社区对策略的评价"><ul className="space-y-1 text-sm text-muted">{c.strategyOpinions.map((o, i) => <li key={i}><b className="text-ink">{o.strategy.raw}</b>：{o.opinion}</li>)}</ul></Section>}
           {c.tips.length > 0 && <Section title="通用心得"><ul className="list-disc space-y-1 pl-5 text-sm text-muted">{c.tips.map((t, i) => <li key={i}>{t.tip}</li>)}</ul></Section>}
           <Section title="检索说明">

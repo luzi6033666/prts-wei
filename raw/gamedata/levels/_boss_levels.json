@@ -1,0 +1,3422 @@
+{
+ "_meta": {
+  "source_repo": "https://github.com/Kengxxiao/ArknightsGameData",
+  "commit": "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
+  "file": "zh_CN/gamedata/levels/activities/act3autochess/level_act3autochess_h0X_*.json",
+  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/6f63c14e27b847ef74b53b00fe51fc322b3cd7ff/zh_CN/gamedata/levels/activities/act3autochess/level_act3autochess_h0X_*.json",
+  "accessed": "2026-11-12",
+  "note": "enemyDbRefs of boss round levels; overwritten = fields with m_defined=true"
+ },
+ "levels": {
+  "level_act3autochess_h07_01": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1425_lrcmra",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1272_nhtank",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1040_bombd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9013_acstmk",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9016_acstmr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1006_shield_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_01_s": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1425_lrcmra",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1272_nhtank",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1040_bombd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9013_acstmk",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9016_acstmr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1006_shield_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_02": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9017_achunt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "skills": [
+      {
+       "prefabKey": "1",
+       "priority": 0,
+       "cooldown": 999.0,
+       "initCooldown": 999.0,
+       "spCost": 0,
+       "blackboard": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1430_lrrook",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "attributes": {
+      "maxHp": 60000
+     }
+    }
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_02_s": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9017_achunt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1430_lrrook",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "attributes": {
+      "maxHp": 60000
+     }
+    }
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_03": [
+   {
+    "id": "enemy_9023_acdums",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9021_acduml",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1209_sfden_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1210_msfden_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_03_s": [
+   {
+    "id": "enemy_9023_acdums",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9021_acduml",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1210_msfden_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1209_sfden_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_04": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1425_lrcmra",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1272_nhtank",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1040_bombd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1521_dslily",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "attributes": {
+      "atk": 480,
+      "magicResistance": 40.0
+     },
+     "skills": [
+      {
+       "prefabKey": "Tidewater",
+       "priority": 0,
+       "cooldown": 40.0,
+       "initCooldown": 45.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "ep_damage_ratio",
+         "value": 0.5,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 0.5,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "Rockfall",
+       "priority": 0,
+       "cooldown": 40.0,
+       "initCooldown": 37.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "ep_damage_ratio",
+         "value": 0.0,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 1.4,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "SummonTentac",
+       "priority": 0,
+       "cooldown": 40.0,
+       "initCooldown": 50.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "branch_id",
+         "value": 0.0,
+         "valueStr": "dslily_dstnta"
+        }
+       ]
+      },
+      {
+       "prefabKey": "TidewaterG1",
+       "priority": 0,
+       "cooldown": 35.0,
+       "initCooldown": 15.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "ep_damage_ratio",
+         "value": 0.667,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 0.5,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "RockfallG1",
+       "priority": 0,
+       "cooldown": 40.0,
+       "initCooldown": 4.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "ep_damage_ratio",
+         "value": 0.0,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 1.4,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "SummonTentacG1",
+       "priority": 0,
+       "cooldown": 35.0,
+       "initCooldown": 10.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "branch_id",
+         "value": 0.0,
+         "valueStr": "dslily_dstnta"
+        }
+       ]
+      },
+      {
+       "prefabKey": "TidewaterG2",
+       "priority": 0,
+       "cooldown": 3.5,
+       "initCooldown": 1.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "ep_damage_ratio",
+         "value": 0.2,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 0.2,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "RockfallG2",
+       "priority": 0,
+       "cooldown": 40.0,
+       "initCooldown": 13.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "ep_damage_ratio",
+         "value": 0.0,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 1.4,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "SummonTentacG2",
+       "priority": 0,
+       "cooldown": 18.0,
+       "initCooldown": 15.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "branch_id",
+         "value": 0.0,
+         "valueStr": "dslily_dstnta"
+        }
+       ]
+      },
+      {
+       "prefabKey": "Doom",
+       "priority": 0,
+       "cooldown": 999.0,
+       "initCooldown": 999.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "value",
+         "value": -100.0,
+         "valueStr": null
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "enemy_1438_dspred",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_04_s": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1425_lrcmra",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1040_bombd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1521_dslily",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "attributes": {
+      "atk": 480,
+      "magicResistance": 40.0
+     },
+     "skills": [
+      {
+       "prefabKey": "Tidewater",
+       "priority": 0,
+       "cooldown": 40.0,
+       "initCooldown": 45.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "ep_damage_ratio",
+         "value": 0.5,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 0.5,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "Rockfall",
+       "priority": 0,
+       "cooldown": 40.0,
+       "initCooldown": 37.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "ep_damage_ratio",
+         "value": 0.0,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 1.4,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "SummonTentac",
+       "priority": 0,
+       "cooldown": 40.0,
+       "initCooldown": 50.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "branch_id",
+         "value": 0.0,
+         "valueStr": "dslily_dstnta"
+        }
+       ]
+      },
+      {
+       "prefabKey": "TidewaterG1",
+       "priority": 0,
+       "cooldown": 35.0,
+       "initCooldown": 15.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "ep_damage_ratio",
+         "value": 0.667,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 0.5,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "RockfallG1",
+       "priority": 0,
+       "cooldown": 40.0,
+       "initCooldown": 4.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "ep_damage_ratio",
+         "value": 0.0,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 1.4,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "SummonTentacG1",
+       "priority": 0,
+       "cooldown": 35.0,
+       "initCooldown": 10.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "branch_id",
+         "value": 0.0,
+         "valueStr": "dslily_dstnta"
+        }
+       ]
+      },
+      {
+       "prefabKey": "TidewaterG2",
+       "priority": 0,
+       "cooldown": 3.5,
+       "initCooldown": 1.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "ep_damage_ratio",
+         "value": 0.2,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 0.2,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "RockfallG2",
+       "priority": 0,
+       "cooldown": 40.0,
+       "initCooldown": 13.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "ep_damage_ratio",
+         "value": 0.0,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 1.4,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "SummonTentacG2",
+       "priority": 0,
+       "cooldown": 18.0,
+       "initCooldown": 15.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "branch_id",
+         "value": 0.0,
+         "valueStr": "dslily_dstnta"
+        }
+       ]
+      },
+      {
+       "prefabKey": "Doom",
+       "priority": 0,
+       "cooldown": 999.0,
+       "initCooldown": 999.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "value",
+         "value": -100.0,
+         "valueStr": null
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "enemy_1438_dspred",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_06": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9032_aclionk",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "attributes": {
+      "maxHp": 150000
+     },
+     "talentBlackboard": [
+      {
+       "key": "advance.def",
+       "value": 1.0,
+       "valueStr": null
+      },
+      {
+       "key": "advance.hp_ratio",
+       "value": 0.5,
+       "valueStr": null
+      },
+      {
+       "key": "advance.magic_resistance",
+       "value": 45.0,
+       "valueStr": null
+      }
+     ],
+     "skills": [
+      {
+       "prefabKey": "equip",
+       "priority": 1,
+       "cooldown": 0.0,
+       "initCooldown": 0.0,
+       "spCost": 10,
+       "blackboard": [
+        {
+         "key": "projectile_range",
+         "value": 0.0,
+         "valueStr": "x-5"
+        },
+        {
+         "key": "atk_scale",
+         "value": 2.0,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "store",
+       "priority": 0,
+       "cooldown": 0.0,
+       "initCooldown": 0.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "atk_scale",
+         "value": 2.0,
+         "valueStr": null
+        },
+        {
+         "key": "damage_resistance",
+         "value": 0.8,
+         "valueStr": null
+        },
+        {
+         "key": "dynamic",
+         "value": 5000.0,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "storeA",
+       "priority": 0,
+       "cooldown": 0.0,
+       "initCooldown": 0.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "atk_scale",
+         "value": 2.0,
+         "valueStr": null
+        },
+        {
+         "key": "damage_resistance",
+         "value": 0.8,
+         "valueStr": null
+        },
+        {
+         "key": "max_target",
+         "value": 2.0,
+         "valueStr": null
+        },
+        {
+         "key": "dynamic",
+         "value": 5000.0,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "equipA",
+       "priority": 1,
+       "cooldown": 0.0,
+       "initCooldown": 0.0,
+       "spCost": 10,
+       "blackboard": [
+        {
+         "key": "projectile_range",
+         "value": 0.0,
+         "valueStr": "x-5"
+        },
+        {
+         "key": "max_target",
+         "value": 1.0,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 2.0,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "Suicide",
+       "priority": 5,
+       "cooldown": 999.0,
+       "initCooldown": 999.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "value",
+         "value": -100.0,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 1.0,
+         "valueStr": null
+        }
+       ]
+      }
+     ],
+     "spData": {
+      "spType": "INCREASE_WITH_TIME",
+      "maxSp": 15,
+      "initSp": 0,
+      "increment": 1.0
+     }
+    }
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_10085_hllevi_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_10028_vtswd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_10029_vtshld",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_10030_vtwand",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_06_s": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9032_aclionk",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "attributes": {
+      "maxHp": 15000
+     },
+     "talentBlackboard": [
+      {
+       "key": "advance.def",
+       "value": 1.0,
+       "valueStr": null
+      },
+      {
+       "key": "advance.hp_ratio",
+       "value": 0.5,
+       "valueStr": null
+      },
+      {
+       "key": "advance.magic_resistance",
+       "value": 45.0,
+       "valueStr": null
+      }
+     ],
+     "skills": [
+      {
+       "prefabKey": "equip",
+       "priority": 1,
+       "cooldown": 0.0,
+       "initCooldown": 0.0,
+       "spCost": 10,
+       "blackboard": [
+        {
+         "key": "projectile_range",
+         "value": 0.0,
+         "valueStr": "x-5"
+        },
+        {
+         "key": "atk_scale",
+         "value": 2.0,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "store",
+       "priority": 0,
+       "cooldown": 0.0,
+       "initCooldown": 0.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "atk_scale",
+         "value": 2.0,
+         "valueStr": null
+        },
+        {
+         "key": "damage_resistance",
+         "value": 0.8,
+         "valueStr": null
+        },
+        {
+         "key": "dynamic",
+         "value": 5000.0,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "storeA",
+       "priority": 0,
+       "cooldown": 0.0,
+       "initCooldown": 0.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "atk_scale",
+         "value": 2.0,
+         "valueStr": null
+        },
+        {
+         "key": "damage_resistance",
+         "value": 0.8,
+         "valueStr": null
+        },
+        {
+         "key": "max_target",
+         "value": 2.0,
+         "valueStr": null
+        },
+        {
+         "key": "dynamic",
+         "value": 5000.0,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "equipA",
+       "priority": 1,
+       "cooldown": 0.0,
+       "initCooldown": 0.0,
+       "spCost": 10,
+       "blackboard": [
+        {
+         "key": "projectile_range",
+         "value": 0.0,
+         "valueStr": "x-5"
+        },
+        {
+         "key": "max_target",
+         "value": 1.0,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 2.0,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "Suicide",
+       "priority": 5,
+       "cooldown": 999.0,
+       "initCooldown": 999.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "value",
+         "value": -100.0,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 1.0,
+         "valueStr": null
+        }
+       ]
+      }
+     ],
+     "spData": {
+      "spType": "INCREASE_WITH_TIME",
+      "maxSp": 15,
+      "initSp": 0,
+      "increment": 1.0
+     }
+    }
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_10085_hllevi_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_10028_vtswd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_10029_vtshld",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_10030_vtwand",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_07": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1425_lrcmra",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1040_bombd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1067_snslime",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1069_icebrk_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9033_acdeer",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "attributes": {
+      "atk": 650,
+      "def": 500,
+      "magicResistance": 35.0
+     },
+     "talentBlackboard": [
+      {
+       "key": "Madness.damage_resistance",
+       "value": 0.3,
+       "valueStr": null
+      },
+      {
+       "key": "Madness.enemy_smdeer_mad[attack].max_cnt",
+       "value": 2.0,
+       "valueStr": null
+      },
+      {
+       "key": "Madness.enemy_smdeer_mad[skill].max_target",
+       "value": 2.0,
+       "valueStr": null
+      },
+      {
+       "key": "Madness.attack@max_cnt",
+       "value": 1.0,
+       "valueStr": null
+      }
+     ],
+     "skills": [
+      {
+       "prefabKey": "Lasso",
+       "priority": 0,
+       "cooldown": 60.0,
+       "initCooldown": 40.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "atk_scale",
+         "value": 0.2,
+         "valueStr": null
+        },
+        {
+         "key": "projectile_life_time",
+         "value": 10.0,
+         "valueStr": null
+        },
+        {
+         "key": "max_target",
+         "value": 1.0,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "Doom",
+       "priority": 0,
+       "cooldown": 999.0,
+       "initCooldown": 999.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "value",
+         "value": -30.0,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 1.5,
+         "valueStr": null
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "enemy_1081_sotisd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_07_s": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1425_lrcmra",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1040_bombd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1067_snslime",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9033_acdeer",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "attributes": {
+      "atk": 650,
+      "def": 500,
+      "magicResistance": 35.0
+     },
+     "talentBlackboard": [
+      {
+       "key": "Madness.damage_resistance",
+       "value": 0.3,
+       "valueStr": null
+      },
+      {
+       "key": "Madness.enemy_smdeer_mad[attack].max_cnt",
+       "value": 2.0,
+       "valueStr": null
+      },
+      {
+       "key": "Madness.enemy_smdeer_mad[skill].max_target",
+       "value": 2.0,
+       "valueStr": null
+      },
+      {
+       "key": "Madness.attack@max_cnt",
+       "value": 1.0,
+       "valueStr": null
+      }
+     ],
+     "skills": [
+      {
+       "prefabKey": "Lasso",
+       "priority": 0,
+       "cooldown": 60.0,
+       "initCooldown": 40.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "atk_scale",
+         "value": 0.2,
+         "valueStr": null
+        },
+        {
+         "key": "projectile_life_time",
+         "value": 10.0,
+         "valueStr": null
+        },
+        {
+         "key": "max_target",
+         "value": 1.0,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "Doom",
+       "priority": 0,
+       "cooldown": 999.0,
+       "initCooldown": 999.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "value",
+         "value": -30.0,
+         "valueStr": null
+        },
+        {
+         "key": "atk_scale",
+         "value": 1.5,
+         "valueStr": null
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "enemy_1081_sotisd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_08": [
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9028_acfncb",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9027_acfnca",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_10196_ubba_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9029_acfnc",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_08_s": [
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9029_acfnc",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9028_acfncb",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9027_acfnca",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_10196_ubba_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_09": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1425_lrcmra",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1040_bombd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9035_acspider",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9036_acweb",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1424_lrboom",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "talentBlackboard": [
+      {
+       "key": "Boom.atk_scale",
+       "value": 2.5,
+       "valueStr": null
+      },
+      {
+       "key": "DetectStorm.range_radius",
+       "value": 0.3,
+       "valueStr": null
+      }
+     ]
+    }
+   }
+  ],
+  "level_act3autochess_h07_09_s": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1425_lrcmra",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1040_bombd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9035_acspider",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9036_acweb",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1424_lrboom",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "talentBlackboard": [
+      {
+       "key": "Boom.atk_scale",
+       "value": 2.5,
+       "valueStr": null
+      },
+      {
+       "key": "DetectStorm.range_radius",
+       "value": 0.3,
+       "valueStr": null
+      }
+     ]
+    }
+   }
+  ],
+  "level_act3autochess_h07_10": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9037_aceel",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1435_dsflys",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_10_s": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9037_aceel",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1435_dsflys",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_11": [
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_2124_dyjsfg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "attributes": {
+      "atk": 655,
+      "blockVolume": 2
+     },
+     "talentBlackboard": [
+      {
+       "key": "Huge.one_minus_status_resistance",
+       "value": -0.8,
+       "valueStr": null
+      },
+      {
+       "key": "Huge.enemy_dyjsfg_low_damage_resistance.damage_resistance",
+       "value": 0.2,
+       "valueStr": null
+      },
+      {
+       "key": "Huge.enemy_dyjsfg_high_damage_resistance.damage_resistance",
+       "value": 0.5,
+       "valueStr": null
+      },
+      {
+       "key": "Trample.range_radius",
+       "value": 1.6,
+       "valueStr": null
+      },
+      {
+       "key": "Trample.atk_scale",
+       "value": 1.0,
+       "valueStr": null
+      },
+      {
+       "key": "Overload.move_speed",
+       "value": 2.0,
+       "valueStr": null
+      },
+      {
+       "key": "Overload.block_volume",
+       "value": 1.0,
+       "valueStr": null
+      },
+      {
+       "key": "OutOfControll.atk_scale",
+       "value": 2.0,
+       "valueStr": null
+      },
+      {
+       "key": "Overload.atk",
+       "value": 0.5,
+       "valueStr": null
+      },
+      {
+       "key": "Trample.interval",
+       "value": 2.5,
+       "valueStr": null
+      }
+     ],
+     "spData": {
+      "spType": "INCREASE_WITH_TIME",
+      "maxSp": 0,
+      "initSp": 0,
+      "increment": 1.0
+     }
+    }
+   },
+   {
+    "id": "enemy_1299_ymkilr_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h07_11_s": [
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_2124_dyjsfg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "attributes": {
+      "atk": 655,
+      "blockVolume": 2
+     },
+     "talentBlackboard": [
+      {
+       "key": "Huge.one_minus_status_resistance",
+       "value": -0.8,
+       "valueStr": null
+      },
+      {
+       "key": "Huge.enemy_dyjsfg_low_damage_resistance.damage_resistance",
+       "value": 0.2,
+       "valueStr": null
+      },
+      {
+       "key": "Huge.enemy_dyjsfg_high_damage_resistance.damage_resistance",
+       "value": 0.5,
+       "valueStr": null
+      },
+      {
+       "key": "Trample.range_radius",
+       "value": 1.6,
+       "valueStr": null
+      },
+      {
+       "key": "Trample.atk_scale",
+       "value": 1.0,
+       "valueStr": null
+      },
+      {
+       "key": "Overload.move_speed",
+       "value": 2.0,
+       "valueStr": null
+      },
+      {
+       "key": "Overload.block_volume",
+       "value": 1.0,
+       "valueStr": null
+      },
+      {
+       "key": "OutOfControll.atk_scale",
+       "value": 2.0,
+       "valueStr": null
+      },
+      {
+       "key": "Overload.atk",
+       "value": 0.5,
+       "valueStr": null
+      },
+      {
+       "key": "Trample.interval",
+       "value": 2.5,
+       "valueStr": null
+      }
+     ],
+     "spData": {
+      "spType": "INCREASE_WITH_TIME",
+      "maxSp": 0,
+      "initSp": 0,
+      "increment": 1.0
+     }
+    }
+   },
+   {
+    "id": "enemy_1299_ymkilr_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h08_01": [
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9016_acstmr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9013_acstmk_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9014_acstma",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9015_acstmb",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_10027_vtsk",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h08_01_s": [
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9016_acstmr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9013_acstmk_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9014_acstma",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9015_acstmb",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_10027_vtsk",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h08_02": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9017_achunt_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "skills": [
+      {
+       "prefabKey": "1",
+       "priority": 0,
+       "cooldown": 999.0,
+       "initCooldown": 999.0,
+       "spCost": 0,
+       "blackboard": null
+      },
+      {
+       "prefabKey": "2",
+       "priority": 0,
+       "cooldown": 45.0,
+       "initCooldown": 20.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "dog_duration",
+         "value": 5.0,
+         "valueStr": null
+        },
+        {
+         "key": "move_speed",
+         "value": 8.0,
+         "valueStr": null
+        }
+       ]
+      },
+      {
+       "prefabKey": "3",
+       "priority": 0,
+       "cooldown": 10000000.0,
+       "initCooldown": 0.0,
+       "spCost": 0,
+       "blackboard": [
+        {
+         "key": "value",
+         "value": 100.0,
+         "valueStr": null
+        },
+        {
+         "key": "interval",
+         "value": 1.0,
+         "valueStr": null
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "enemy_9018_actrpa",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9019_actrpb",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9020_actrpc",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9007_acelem",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h08_02_s": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9017_achunt_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9018_actrpa",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9019_actrpb",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9020_actrpc",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9007_acelem",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h08_03": [
+   {
+    "id": "enemy_9023_acdums",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9022_acdumm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9021_acduml_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9010_acpupp",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h08_03_s": [
+   {
+    "id": "enemy_9023_acdums",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9022_acdumm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9021_acduml_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9010_acpupp",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h08_04": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1425_lrcmra",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1040_bombd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9029_acfnc_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9027_acfnca",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9028_acfncb",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "attributes": {
+      "maxHp": 6000,
+      "atk": 610
+     }
+    }
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_10196_ubba_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h08_04_s": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1425_lrcmra",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1040_bombd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9029_acfnc_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9027_acfnca",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9028_acfncb",
+    "level": 0,
+    "useDb": true,
+    "overwritten": {
+     "attributes": {
+      "maxHp": 6000,
+      "atk": 610
+     }
+    }
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_10196_ubba_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h08_05": [
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9016_acstmr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9035_acspider_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9036_acweb",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9040_accrit",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h08_05_s": [
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9016_acstmr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9035_acspider_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9036_acweb",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9040_accrit",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h08_06": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9007_acelem",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9037_aceel_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ],
+  "level_act3autochess_h08_06_s": [
+   {
+    "id": "enemy_1422_lrsldr",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1005_yokai",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1427_lrnazg",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_1042_frostd",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9007_acelem",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9012_acloon",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9037_aceel_2",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9024_acsgnt",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9025_aclts",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   },
+   {
+    "id": "enemy_9026_acltm",
+    "level": 0,
+    "useDb": true,
+    "overwritten": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import BossHpTable, { type HpRow } from '@/components/BossHpTable';
+import { SourceList } from '@/components/Sources';
+import { ConfidenceBadge, Missing, PageHead, Section, Tag } from '@/components/ui';
+import { assetPath } from '@/lib/assets';
+import { DAMAGE_LABEL, bossSlug, enemyHref, enemySlug, leaderRows } from '@/lib/enemies';
+import { href } from '@/lib/format';
+import type { Enemy } from '@/lib/schema';
+import { getView, seasonParams } from '@/lib/view';
+
+export const dynamicParams = false;
+export function generateStaticParams() { return seasonParams(); }
+export const metadata: Metadata = { title: '领袖与敌人' };
+
+function Icon({ src, name, size = 28 }: { src: string | null; name: string; size?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return src ? <img src={src} alt="" width={size} height={size} loading="lazy" decoding="async" className="shrink-0 bg-panel2" style={{ width: size, height: size }} />
+    : <span className="grid shrink-0 place-items-center bg-panel2 text-[11px] text-dim" style={{ width: size, height: size }}>{name.slice(0, 1)}</span>;
+}
+
+export default async function Page({ params }: { params: Promise<{ season: string }> }) {
+  const { season } = await params;
+  const { d } = getView(season);
+  const bosses = d.bosses ?? [];
+  const enemies = d.enemies ?? [];
+  const types = d.enemyTypes ?? [];
+  if (!bosses.length && !enemies.length) {
+    return <div><PageHead kicker="ENEMY INDEX" title="领袖与敌人" /><Missing reason="该赛季未收录领袖与敌人数据" /></div>;
+  }
+  const hpModes = d.modes.filter((m) => bosses.some((b) => m.id in b.hp));
+  const leaders = leaderRows(bosses);
+  const rows: HpRow[] = leaders.map(({ base, hidden }) => ({
+    href: enemyHref(season, bossSlug(base)), name: base.name, icon: assetPath(season, 'enemy', base.enemyId),
+    hp: hpModes.map((m) => (m.id in base.hp && !base.hpUnusedModeIds.includes(m.id) ? base.hp[m.id] : null)),
+    hidden: hidden ? { href: enemyHref(season, bossSlug(hidden)), hp: hpModes.map((m) => (m.id in hidden.hp && !hidden.hpUnusedModeIds.includes(m.id) ? hidden.hp[m.id] : null)) } : null,
+  }));
+  const init = Math.max(0, hpModes.findIndex((m) => m.id === 'mode.mode_multi_normal'));
+  const bounty = enemies.filter((e) => !e.categories.includes('special'));
+  const srcIds = [...new Set([...bosses, ...enemies].flatMap((e) => e.sources.map((s) => s.sourceId)))];
+  const allCross = [...bosses, ...enemies].every((e) => e.crossVerified);
+  const lnk = (e: Enemy) => <a href={enemyHref(season, enemySlug(e))} className="hover:text-accent">{e.name}</a>;
+  const chip = (e: Enemy, extra?: ReactNode) => (
+    <a key={e.id} href={enemyHref(season, enemySlug(e))} className="flex min-w-0 items-center gap-2 border border-line bg-panel px-2 py-1 hover:border-accent">
+      <Icon src={assetPath(season, 'enemy', e.enemyId)} name={e.name} />
+      <span className="min-w-0">
+        <span className="block truncate text-sm">{e.name}</span>
+        <span className="block truncate text-[11px] text-dim">{e.damageType.map((x) => DAMAGE_LABEL[x] ?? x).join('/')}{extra}</span>
+      </span>
+    </a>
+  );
+  return (
+    <div>
+      <PageHead kicker="ENEMY INDEX" title="领袖与敌人"
+        sub={<span>领袖 {leaders.length} 名（另有 {bosses.length - leaders.length} 个“隐秘核心”形态）· 特训敌人 {enemies.length - bounty.length} 种 · 仅出现在悬赏中的敌人 {bounty.length} 种。{allCross && <span className="ml-1 inline-flex items-center gap-1"><ConfidenceBadge c="B" crossVerified /> 名单与生命值已与 PRTS 逐条比对</span>}</span>} />
+      <div className="mb-4 text-xs"><SourceList refs={srcIds} /></div>
+
+      <Section title="领袖生命值" code="L-01" note="解包 bossInfoDict.bloodDataDict；“隐秘核心”为解包 isHidingBoss 形态，只在隐秘核心回合出场">
+        <BossHpTable modes={hpModes.map((m) => ({ id: m.id, name: m.name }))} rows={rows} initial={init} />
+        <p className="mt-2 text-xs text-dim">“—”表示该领袖不在该模式出场（表内虽有数值）。入门协议的领袖生命值不在 bloodDataDict 中，未收录。攻击、防御等属性见各领袖详情页。</p>
+      </Section>
+
+      <Section title="特训敌人" code="L-02" note={'按类型分组（global.enemyTypeDatas）。“主”为 specialEnemyInfoDict 中可被随机抽中的敌人，“随行”为随主敌人一同出现的普通/精英敌人'}>
+        <div className="space-y-5">
+          {types.map((t) => {
+            const list = enemies.filter((e) => e.special.some((x) => x.type === t.type));
+            const main = list.filter((e) => e.special.some((x) => x.type === t.type && x.role === 'main'));
+            const att = list.filter((e) => !main.includes(e));
+            const half = (e: Enemy) => e.special.find((x) => x.type === t.type && x.role === 'main')?.isInFirstHalf;
+            return (
+              <div key={t.type} id={'type-' + t.type}>
+                <div className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h3 className="font-semibold">{t.name.replace('特训敌人·', '')}</h3>
+                  <span className="text-xs text-muted">{t.description}</span>
+                  <span className="num text-[11px] text-dim">主 {main.length} · 随行 {att.length}{t.random && t.random.count > 0 ? ' · count=' + t.random.count + ' / countSingle=' + t.random.countSingle : ''}</span>
+                </div>
+                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
+                  {main.map((e) => chip(e, <> · {half(e) ? '前半' : '后半'}</>))}
+                </div>
+                {att.length > 0 && <p className="mt-1.5 text-xs leading-6 text-muted">随行：{att.map((e, i) => <span key={e.id}>{i > 0 && '、'}{lnk(e)}</span>)}</p>}
+              </div>
+            );
+          })}
+        </div>
+        <p className="mt-3 text-xs text-dim">“前半/后半”为解包字段 isInFirstHalf 的直译（推测指模拟的前半段/后半段回合），具体回合划分未核实。count / countSingle 为 specialEnemyRandomTypeDict 原值（含义未核实）。</p>
+      </Section>
+
+      <Section title="仅在悬赏中出现的敌人" code="L-03" note="机变阶段“敌人轮选”中由悬赏效果加入的敌人（effectBuffInfoDataDict 的 enemy_id）">
+        <p className="text-sm leading-7">{bounty.map((e, i) => <span key={e.id}>{i > 0 && '、'}{lnk(e)}</span>)}</p>
+        <p className="mt-2 text-xs text-dim">悬赏效果的完整列表见 <a className="lnk" href={href.season(season) + 'events/'}>机变阶段</a>。</p>
+      </Section>
+    </div>
+  );
+}

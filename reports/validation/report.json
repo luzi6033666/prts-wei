@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-12T11:58:50.758Z",
+ "generatedAt": "2026-11-12T15:43:11.268Z",
  "summary": {
   "regulation-s1": {
    "bonds": 26,
@@ -7,7 +7,10 @@
    "strategies": 61,
    "equipment": 70,
    "events": 146,
-   "modes": 26
+   "modes": 26,
+   "bosses": 16,
+   "enemies": 261,
+   "maps": 10
   },
   "alliance-2": {
    "bonds": 23,

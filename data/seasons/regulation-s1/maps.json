@@ -1,0 +1,8832 @@
+[
+ {
+  "id": "map.act3autochess_m01",
+  "seasonId": "regulation-s1",
+  "stageId": "act3autochess_m01",
+  "code": "#01",
+  "name": "战场01",
+  "modeIds": [
+   "mode.mode_training_2",
+   "mode.mode_single_funny",
+   "mode.mode_multi_normal",
+   "mode.mode_multi_funny",
+   "mode.mode_single_1",
+   "mode.mode_single_2",
+   "mode.mode_single_3",
+   "mode.mode_single_4",
+   "mode.mode_single_5",
+   "mode.mode_single_6",
+   "mode.mode_single_7",
+   "mode.mode_single_8"
+  ],
+  "weight": 50,
+  "weightShare": {
+   "mode.mode_training_2": 1.0,
+   "mode.mode_single_funny": 1.0,
+   "mode.mode_multi_normal": 0.1,
+   "mode.mode_multi_funny": 1.0,
+   "mode.mode_single_1": 1.0,
+   "mode.mode_single_2": 1.0,
+   "mode.mode_single_3": 1.0,
+   "mode.mode_single_4": 1.0,
+   "mode.mode_single_5": 0.1,
+   "mode.mode_single_6": 0.1,
+   "mode.mode_single_7": 0.1,
+   "mode.mode_single_8": 0.1
+  },
+  "prts": {
+   "modeText": [
+    "该地图是【入门协议】、【极速模拟】、【标准模拟】及【规程等级1】~【规程等级4】的固定地图。",
+    "该地图也可出现于【险境模拟】及【规程等级5】~【规程等级8】中。"
+   ],
+   "devices": [
+    "阻隔工事"
+   ],
+   "deviceNotes": [],
+   "terrain": [],
+   "fieldTabs": 3,
+   "modesMatch": true
+  },
+  "specialTerrain": [],
+  "fields": [
+   {
+    "index": 1,
+    "levelId": "level_act3autochess_m01_sub_01",
+    "width": 20,
+    "height": 7,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAA",
+     "AAABCCCCCDEAEDDDDDDA",
+     "AAABCBBBCDAADDDDDDDA",
+     "AAABCBBBCDAAFFFFFFFA",
+     "AAGCCAAACCEAEDDDDDDA",
+     "AAAAHHHHHAAADDDDDDDA",
+     "IIIIIIIIIIAAAAAAAAAA"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      12
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 6,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 5,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "any:LOWLAND": 22
+    },
+    "units": [
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 6,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 2,
+    "levelId": "level_act3autochess_m01_sub_02",
+    "width": 21,
+    "height": 6,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "NONE",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "BBBCDDDDDEFCDDDDDEFBB",
+     "BBBCDCCCDEBCDCCCDEBBB",
+     "BBBCDCCCDEBCDCCCDEBBB",
+     "BBGDDBBBDDFDDBBBDDFBB",
+     "HHHHHHHHHHBHHHHHHHHHH"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      18
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 5,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 5,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [],
+    "deployCounts": {
+     "any:LOWLAND": 44
+    },
+    "units": [
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 16,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 6,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 13,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 13,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 14,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [
+     {
+      "motionMode": "WALK",
+      "start": {
+       "r": 1,
+       "c": 10
+      },
+      "end": {
+       "r": 4,
+       "c": 2
+      },
+      "checkpoints": []
+     }
+    ],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 3,
+    "levelId": "level_act3autochess_m01_sub_03",
+    "width": 21,
+    "height": 13,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_telout",
+      "kind": "tele_out",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_telin",
+      "kind": "tele_in",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "K",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAADDDDDDDAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAEFFFFFCGCFFFFFEAAA",
+     "AAAEFEEEFCCCFEEEFEAAA",
+     "AAAEFEEEFCCCFEEEFEAAA",
+     "AAHFFAAAFFGFFAAAFFHAA",
+     "AAAIJJJJJAAAJJJJJIAAA",
+     "KKKKKKKKKKAKKKKKKKKKK"
+    ],
+    "spawns": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "goals": [
+     [
+      10,
+      2
+     ],
+     [
+      10,
+      18
+     ]
+    ],
+    "teleIn": [
+     [
+      11,
+      3
+     ],
+     [
+      11,
+      17
+     ]
+    ],
+    "teleOut": [
+     [
+      7,
+      10
+     ],
+     [
+      10,
+      10
+     ]
+    ],
+    "benchSegments": [
+     {
+      "r": 12,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 12,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 11,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     },
+     {
+      "r": 11,
+      "c0": 12,
+      "c1": 16,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "any:LOWLAND": 44
+    },
+    "units": [
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 8,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 9,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 9,
+      "c": 6,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 8,
+      "c": 15,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 9,
+      "c": 15,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 9,
+      "c": 14,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 12,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   }
+  ],
+  "composite": {
+   "levelId": "level_act3autochess_m01",
+   "width": 55,
+   "height": 36,
+   "placements": [
+    {
+     "field": 1,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 0,
+     "c": 35
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 35
+    },
+    {
+     "field": 2,
+     "r": 22,
+     "c": 17
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 0
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 34
+    }
+   ]
+  },
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "act3autochess.V3_1.stageDatasDict.act3autochess_m01"
+   },
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "levels/activities/act3autochess/level_act3autochess_m01/*_sub_*.json"
+   },
+   {
+    "sourceId": "src-prts-battlefield",
+    "ref": "#01"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "map.act3autochess_m02",
+  "seasonId": "regulation-s1",
+  "stageId": "act3autochess_m02",
+  "code": "#02",
+  "name": "战场02",
+  "modeIds": [
+   "mode.mode_multi_normal",
+   "mode.mode_multi_hard",
+   "mode.mode_multi_abyss",
+   "mode.mode_single_5",
+   "mode.mode_single_6",
+   "mode.mode_single_7",
+   "mode.mode_single_8",
+   "mode.mode_single_9",
+   "mode.mode_single_10",
+   "mode.mode_single_11",
+   "mode.mode_single_12",
+   "mode.mode_single_13",
+   "mode.mode_single_14",
+   "mode.mode_single_15",
+   "mode.mode_single_16",
+   "mode.mode_single_17",
+   "mode.mode_single_18",
+   "mode.mode_single_19",
+   "mode.mode_single_20"
+  ],
+  "weight": 50,
+  "weightShare": {
+   "mode.mode_multi_normal": 0.1,
+   "mode.mode_multi_hard": 0.1111,
+   "mode.mode_multi_abyss": 0.1111,
+   "mode.mode_single_5": 0.1,
+   "mode.mode_single_6": 0.1,
+   "mode.mode_single_7": 0.1,
+   "mode.mode_single_8": 0.1,
+   "mode.mode_single_9": 0.1111,
+   "mode.mode_single_10": 0.1111,
+   "mode.mode_single_11": 0.1111,
+   "mode.mode_single_12": 0.1111,
+   "mode.mode_single_13": 0.1111,
+   "mode.mode_single_14": 0.1111,
+   "mode.mode_single_15": 0.1111,
+   "mode.mode_single_16": 0.1111,
+   "mode.mode_single_17": 0.1111,
+   "mode.mode_single_18": 0.1111,
+   "mode.mode_single_19": 0.1111,
+   "mode.mode_single_20": 0.1111
+  },
+  "prts": {
+   "modeText": [
+    "该地图可出现于【险境模拟】、【绝境模拟】、【终极模拟】及【规程等级5】~【规程等级20】中。"
+   ],
+   "devices": [],
+   "deviceNotes": [],
+   "terrain": [],
+   "fieldTabs": 3,
+   "modesMatch": true
+  },
+  "specialTerrain": [],
+  "fields": [
+   {
+    "index": 1,
+    "levelId": "level_act3autochess_m02_sub_01",
+    "width": 20,
+    "height": 7,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAA",
+     "AAABBBBBBCDADCCCCCCA",
+     "AAABEEBBBCAACCCCCCCA",
+     "AAABEEBAACAAFFFFFFFA",
+     "AAGBBBBAABDADCCCCCCA",
+     "AAAAHHHHHAAACCCCCCCA",
+     "IIIIIIIIIIAAAAAAAAAA"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      12
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 6,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 5,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "any:LOWLAND": 21
+    },
+    "units": [
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 4,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 5,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 7,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 8,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 1,
+      "c": 4,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 1,
+      "c": 5,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 2,
+      "c": 7,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 2,
+      "c": 8,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 2,
+    "levelId": "level_act3autochess_m02_sub_02",
+    "width": 21,
+    "height": 6,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "NONE",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "BBBCCCCCCDECCCCCCDEBB",
+     "BBBCFFCCCDBCFFCCCDBBB",
+     "BBBCFFCBBDBCFFCBBDBBB",
+     "BBGCCCCBBCECCCCBBCEBB",
+     "HHHHHHHHHHBHHHHHHHHHH"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      18
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 5,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 5,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [],
+    "deployCounts": {
+     "any:LOWLAND": 42
+    },
+    "units": [
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 16,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 4,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 5,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 7,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 8,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 12,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 13,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 15,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 16,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 1,
+      "c": 4,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 1,
+      "c": 5,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 2,
+      "c": 7,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 2,
+      "c": 8,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 1,
+      "c": 12,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 1,
+      "c": 13,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 2,
+      "c": 15,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 2,
+      "c": 16,
+      "direction": "UP",
+      "hidden": true
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 3,
+    "levelId": "level_act3autochess_m02_sub_03",
+    "width": 21,
+    "height": 13,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_telout",
+      "kind": "tele_out",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_telin",
+      "kind": "tele_in",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "K",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAADDDDDDDAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAEEEEEECFCEEEEEEAAA",
+     "AAAEGGEEECCCEEEGGEAAA",
+     "AAAEGGEAACCCAAEGGEAAA",
+     "AAHEEEEAAEFEAAEEEEHAA",
+     "AAAIJJJJJAAAJJJJJIAAA",
+     "KKKKKKKKKKAKKKKKKKKKK"
+    ],
+    "spawns": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "goals": [
+     [
+      10,
+      2
+     ],
+     [
+      10,
+      18
+     ]
+    ],
+    "teleIn": [
+     [
+      11,
+      3
+     ],
+     [
+      11,
+      17
+     ]
+    ],
+    "teleOut": [
+     [
+      7,
+      10
+     ],
+     [
+      10,
+      10
+     ]
+    ],
+    "benchSegments": [
+     {
+      "r": 12,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 12,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 11,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     },
+     {
+      "r": 11,
+      "c0": 12,
+      "c1": 16,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "any:LOWLAND": 42
+    },
+    "units": [
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 7,
+      "c": 4,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 7,
+      "c": 5,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 8,
+      "c": 7,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 8,
+      "c": 8,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 7,
+      "c": 16,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 7,
+      "c": 15,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 8,
+      "c": 13,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 8,
+      "c": 12,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 7,
+      "c": 4,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 7,
+      "c": 5,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 8,
+      "c": 7,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 8,
+      "c": 8,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 7,
+      "c": 16,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 7,
+      "c": 15,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 8,
+      "c": 13,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 8,
+      "c": 12,
+      "direction": "UP",
+      "hidden": true
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 12,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [
+     {
+      "motionMode": "WALK",
+      "start": {
+       "r": 7,
+       "c": 10
+      },
+      "end": {
+       "r": 10,
+       "c": 2
+      },
+      "checkpoints": []
+     }
+    ],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   }
+  ],
+  "composite": {
+   "levelId": "level_act3autochess_m02",
+   "width": 55,
+   "height": 36,
+   "placements": [
+    {
+     "field": 1,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 0,
+     "c": 35
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 35
+    },
+    {
+     "field": 2,
+     "r": 22,
+     "c": 17
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 0
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 34
+    }
+   ]
+  },
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "act3autochess.V3_1.stageDatasDict.act3autochess_m02"
+   },
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "levels/activities/act3autochess/level_act3autochess_m02/*_sub_*.json"
+   },
+   {
+    "sourceId": "src-prts-battlefield",
+    "ref": "#02"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "map.act3autochess_m03",
+  "seasonId": "regulation-s1",
+  "stageId": "act3autochess_m03",
+  "code": "#03",
+  "name": "战场03",
+  "modeIds": [
+   "mode.mode_multi_normal",
+   "mode.mode_multi_hard",
+   "mode.mode_multi_abyss",
+   "mode.mode_single_5",
+   "mode.mode_single_6",
+   "mode.mode_single_7",
+   "mode.mode_single_8",
+   "mode.mode_single_9",
+   "mode.mode_single_10",
+   "mode.mode_single_11",
+   "mode.mode_single_12",
+   "mode.mode_single_13",
+   "mode.mode_single_14",
+   "mode.mode_single_15",
+   "mode.mode_single_16",
+   "mode.mode_single_17",
+   "mode.mode_single_18",
+   "mode.mode_single_19",
+   "mode.mode_single_20"
+  ],
+  "weight": 50,
+  "weightShare": {
+   "mode.mode_multi_normal": 0.1,
+   "mode.mode_multi_hard": 0.1111,
+   "mode.mode_multi_abyss": 0.1111,
+   "mode.mode_single_5": 0.1,
+   "mode.mode_single_6": 0.1,
+   "mode.mode_single_7": 0.1,
+   "mode.mode_single_8": 0.1,
+   "mode.mode_single_9": 0.1111,
+   "mode.mode_single_10": 0.1111,
+   "mode.mode_single_11": 0.1111,
+   "mode.mode_single_12": 0.1111,
+   "mode.mode_single_13": 0.1111,
+   "mode.mode_single_14": 0.1111,
+   "mode.mode_single_15": 0.1111,
+   "mode.mode_single_16": 0.1111,
+   "mode.mode_single_17": 0.1111,
+   "mode.mode_single_18": 0.1111,
+   "mode.mode_single_19": 0.1111,
+   "mode.mode_single_20": 0.1111
+  },
+  "prts": {
+   "modeText": [
+    "该地图可出现于【险境模拟】、【绝境模拟】、【终极模拟】及【规程等级5】~【规程等级20】中。"
+   ],
+   "devices": [
+    "阻隔工事",
+    "射击台"
+   ],
+   "deviceNotes": [],
+   "terrain": [],
+   "fieldTabs": 3,
+   "modesMatch": true
+  },
+  "specialTerrain": [],
+  "fields": [
+   {
+    "index": 1,
+    "levelId": "level_act3autochess_m03_sub_01",
+    "width": 20,
+    "height": 7,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAA",
+     "AAAAABCCCDEAEDDDDDDA",
+     "AAAAABCBBDAADDDDDDDA",
+     "AAADDCCBBDAAFFFFFFFA",
+     "AAGCCCCCCCEAEDDDDDDA",
+     "AAAAHHHHHAAADDDDDDDA",
+     "IIIIIIIIIIAAAAAAAAAA"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      12
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 6,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 5,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "any:LOWLAND": 19
+    },
+    "units": [
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 9,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 3,
+      "c": 3,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 3,
+      "c": 4,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 9,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 2,
+      "c": 7,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 2,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 2,
+    "levelId": "level_act3autochess_m03_sub_02",
+    "width": 21,
+    "height": 6,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "NONE",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "BBBBBCDDDEFBBCDDDEFBB",
+     "BBBBBCDCCEBBBCDCCEBBB",
+     "BBBEEDDCCEBEEDDCCEBBB",
+     "BBGDDDDDDDFDDDDDDDFBB",
+     "HHHHHHHHHHBHHHHHHHHHH"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      18
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 5,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 5,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [],
+    "deployCounts": {
+     "any:LOWLAND": 38
+    },
+    "units": [
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 17,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 9,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 3,
+      "c": 12,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 3,
+      "c": 3,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 3,
+      "c": 4,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 3,
+      "c": 11,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 17,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 13,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 9,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 2,
+      "c": 7,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 2,
+      "c": 16,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 2,
+      "c": 15,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 2,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 16,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 3,
+    "levelId": "level_act3autochess_m03_sub_03",
+    "width": 21,
+    "height": 13,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_telout",
+      "kind": "tele_out",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_telin",
+      "kind": "tele_in",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "K",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAADDDDDDDAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAAAEFFFCGCFFFEAAAAA",
+     "AAAAAEFEECCCEEFEAAAAA",
+     "AAACCFFEECCCEEFFCCAAA",
+     "AAHFFFFFFFGFFFFFFFHAA",
+     "AAAIJJJJJAAAJJJJJIAAA",
+     "KKKKKKKKKKAKKKKKKKKKK"
+    ],
+    "spawns": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "goals": [
+     [
+      10,
+      2
+     ],
+     [
+      10,
+      18
+     ]
+    ],
+    "teleIn": [
+     [
+      11,
+      3
+     ],
+     [
+      11,
+      17
+     ]
+    ],
+    "teleOut": [
+     [
+      7,
+      10
+     ],
+     [
+      10,
+      10
+     ]
+    ],
+    "benchSegments": [
+     {
+      "r": 12,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 12,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 11,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     },
+     {
+      "r": 11,
+      "c0": 12,
+      "c1": 16,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "any:LOWLAND": 38
+    },
+    "units": [
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 12,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 9,
+      "c": 16,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 9,
+      "c": 3,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 9,
+      "c": 4,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 9,
+      "c": 17,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 8,
+      "c": 15,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 8,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 8,
+      "c": 7,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 8,
+      "c": 12,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 8,
+      "c": 13,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1106_achplat",
+      "name": "射击台",
+      "r": 8,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [
+     {
+      "motionMode": "WALK",
+      "start": {
+       "r": 7,
+       "c": 10
+      },
+      "end": {
+       "r": 10,
+       "c": 2
+      },
+      "checkpoints": []
+     }
+    ],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   }
+  ],
+  "composite": {
+   "levelId": "level_act3autochess_m03",
+   "width": 55,
+   "height": 36,
+   "placements": [
+    {
+     "field": 1,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 0,
+     "c": 35
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 35
+    },
+    {
+     "field": 2,
+     "r": 22,
+     "c": 17
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 0
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 34
+    }
+   ]
+  },
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "act3autochess.V3_1.stageDatasDict.act3autochess_m03"
+   },
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "levels/activities/act3autochess/level_act3autochess_m03/*_sub_*.json"
+   },
+   {
+    "sourceId": "src-prts-battlefield",
+    "ref": "#03"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "map.act3autochess_m04",
+  "seasonId": "regulation-s1",
+  "stageId": "act3autochess_m04",
+  "code": "#04",
+  "name": "战场04",
+  "modeIds": [
+   "mode.mode_multi_normal",
+   "mode.mode_multi_hard",
+   "mode.mode_multi_abyss",
+   "mode.mode_single_5",
+   "mode.mode_single_6",
+   "mode.mode_single_7",
+   "mode.mode_single_8",
+   "mode.mode_single_9",
+   "mode.mode_single_10",
+   "mode.mode_single_11",
+   "mode.mode_single_12",
+   "mode.mode_single_13",
+   "mode.mode_single_14",
+   "mode.mode_single_15",
+   "mode.mode_single_16",
+   "mode.mode_single_17",
+   "mode.mode_single_18",
+   "mode.mode_single_19",
+   "mode.mode_single_20"
+  ],
+  "weight": 50,
+  "weightShare": {
+   "mode.mode_multi_normal": 0.1,
+   "mode.mode_multi_hard": 0.1111,
+   "mode.mode_multi_abyss": 0.1111,
+   "mode.mode_single_5": 0.1,
+   "mode.mode_single_6": 0.1,
+   "mode.mode_single_7": 0.1,
+   "mode.mode_single_8": 0.1,
+   "mode.mode_single_9": 0.1111,
+   "mode.mode_single_10": 0.1111,
+   "mode.mode_single_11": 0.1111,
+   "mode.mode_single_12": 0.1111,
+   "mode.mode_single_13": 0.1111,
+   "mode.mode_single_14": 0.1111,
+   "mode.mode_single_15": 0.1111,
+   "mode.mode_single_16": 0.1111,
+   "mode.mode_single_17": 0.1111,
+   "mode.mode_single_18": 0.1111,
+   "mode.mode_single_19": 0.1111,
+   "mode.mode_single_20": 0.1111
+  },
+  "prts": {
+   "modeText": [
+    "该地图可出现于【险境模拟】、【绝境模拟】、【终极模拟】及【规程等级5】~【规程等级20】中。"
+   ],
+   "devices": [
+    "阻隔工事"
+   ],
+   "deviceNotes": [],
+   "terrain": [
+    {
+     "name": "活性源石",
+     "text": "部署的友军和经过的敌军获得攻击力和攻击速度提升的效果，但会持续失去生命"
+    }
+   ],
+   "fieldTabs": 3,
+   "modesMatch": true
+  },
+  "specialTerrain": [
+   {
+    "tileKey": "tile_infection",
+    "name": "活性源石"
+   }
+  ],
+  "fields": [
+   {
+    "index": 1,
+    "levelId": "level_act3autochess_m04_sub_01",
+    "width": 20,
+    "height": 7,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_infection",
+      "kind": "terrain",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "damage": 70.0,
+       "atk": 0.2,
+       "attack_speed": 20.0,
+       "duration": 300.0
+      },
+      "terrainName": "活性源石"
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAA",
+     "AAABCAAACDEAEDDDDDDA",
+     "AAABCCFCCDAADDDDDDDA",
+     "AAABCCFCCDAAGGGGGGGA",
+     "AAHCCAAACCEAEDDDDDDA",
+     "AAAAIIIIIAAADDDDDDDA",
+     "JJJJJJJJJJAAAAAAAAAA"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      12
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 6,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 5,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "any:LOWLAND": 19
+    },
+    "units": [
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 3,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 4,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 2,
+    "levelId": "level_act3autochess_m04_sub_02",
+    "width": 21,
+    "height": 6,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "NONE",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_infection",
+      "kind": "terrain",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "damage": 70.0,
+       "atk": 0.2,
+       "attack_speed": 20.0,
+       "duration": 300.0
+      },
+      "terrainName": "活性源石"
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "BBBCDBBBDEFCDBBBDEFBB",
+     "BBBCDDGDDEBCDDGDDEBBB",
+     "BBBCDDGDDEBCDDGDDEBBB",
+     "BBHDDBBBDDFDDBBBDDFBB",
+     "IIIIIIIIIIBIIIIIIIIII"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      18
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 5,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 5,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [],
+    "deployCounts": {
+     "any:LOWLAND": 38
+    },
+    "units": [
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 3,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 4,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 11,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 12,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 1,
+      "c": 16,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 16,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 3,
+    "levelId": "level_act3autochess_m04_sub_03",
+    "width": 21,
+    "height": 13,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_telout",
+      "kind": "tele_out",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_infection",
+      "kind": "terrain",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "damage": 70.0,
+       "atk": 0.2,
+       "attack_speed": 20.0,
+       "duration": 300.0
+      },
+      "terrainName": "活性源石"
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_telin",
+      "kind": "tele_in",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "K",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "L",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAADDDDDDDAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAEFAAAFCGCFAAAFEAAA",
+     "AAAEFFHFFCCCFFHFFEAAA",
+     "AAAEFFHFFCCCFFHFFEAAA",
+     "AAIFFAAAFFGFFAAAFFIAA",
+     "AAAJKKKKKAAAKKKKKJAAA",
+     "LLLLLLLLLLALLLLLLLLLL"
+    ],
+    "spawns": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "goals": [
+     [
+      10,
+      2
+     ],
+     [
+      10,
+      18
+     ]
+    ],
+    "teleIn": [
+     [
+      11,
+      3
+     ],
+     [
+      11,
+      17
+     ]
+    ],
+    "teleOut": [
+     [
+      7,
+      10
+     ],
+     [
+      10,
+      10
+     ]
+    ],
+    "benchSegments": [
+     {
+      "r": 12,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 12,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 11,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     },
+     {
+      "r": 11,
+      "c0": 12,
+      "c1": 16,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "any:LOWLAND": 38
+    },
+    "units": [
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 12,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 7,
+      "c": 3,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 7,
+      "c": 4,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 7,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 7,
+      "c": 17,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 7,
+      "c": 16,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 7,
+      "c": 12,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [
+     {
+      "motionMode": "WALK",
+      "start": {
+       "r": 7,
+       "c": 10
+      },
+      "end": {
+       "r": 10,
+       "c": 2
+      },
+      "checkpoints": []
+     }
+    ],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   }
+  ],
+  "composite": {
+   "levelId": "level_act3autochess_m04",
+   "width": 55,
+   "height": 36,
+   "placements": [
+    {
+     "field": 1,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 0,
+     "c": 35
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 35
+    },
+    {
+     "field": 2,
+     "r": 22,
+     "c": 17
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 0
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 34
+    }
+   ]
+  },
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "act3autochess.V3_1.stageDatasDict.act3autochess_m04"
+   },
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "levels/activities/act3autochess/level_act3autochess_m04/*_sub_*.json"
+   },
+   {
+    "sourceId": "src-prts-battlefield",
+    "ref": "#04"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "map.act3autochess_m05",
+  "seasonId": "regulation-s1",
+  "stageId": "act3autochess_m05",
+  "code": "#05",
+  "name": "战场05",
+  "modeIds": [
+   "mode.mode_multi_normal",
+   "mode.mode_multi_hard",
+   "mode.mode_multi_abyss",
+   "mode.mode_single_5",
+   "mode.mode_single_6",
+   "mode.mode_single_7",
+   "mode.mode_single_8",
+   "mode.mode_single_9",
+   "mode.mode_single_10",
+   "mode.mode_single_11",
+   "mode.mode_single_12",
+   "mode.mode_single_13",
+   "mode.mode_single_14",
+   "mode.mode_single_15",
+   "mode.mode_single_16",
+   "mode.mode_single_17",
+   "mode.mode_single_18",
+   "mode.mode_single_19",
+   "mode.mode_single_20"
+  ],
+  "weight": 50,
+  "weightShare": {
+   "mode.mode_multi_normal": 0.1,
+   "mode.mode_multi_hard": 0.1111,
+   "mode.mode_multi_abyss": 0.1111,
+   "mode.mode_single_5": 0.1,
+   "mode.mode_single_6": 0.1,
+   "mode.mode_single_7": 0.1,
+   "mode.mode_single_8": 0.1,
+   "mode.mode_single_9": 0.1111,
+   "mode.mode_single_10": 0.1111,
+   "mode.mode_single_11": 0.1111,
+   "mode.mode_single_12": 0.1111,
+   "mode.mode_single_13": 0.1111,
+   "mode.mode_single_14": 0.1111,
+   "mode.mode_single_15": 0.1111,
+   "mode.mode_single_16": 0.1111,
+   "mode.mode_single_17": 0.1111,
+   "mode.mode_single_18": 0.1111,
+   "mode.mode_single_19": 0.1111,
+   "mode.mode_single_20": 0.1111
+  },
+  "prts": {
+   "modeText": [
+    "该地图可出现于【险境模拟】、【绝境模拟】、【终极模拟】及【规程等级5】~【规程等级20】中。"
+   ],
+   "devices": [
+    "源石流发生装置"
+   ],
+   "deviceNotes": [
+    "同向移动的敌人移速提升50%"
+   ],
+   "terrain": [],
+   "fieldTabs": 3,
+   "modesMatch": true
+  },
+  "specialTerrain": [],
+  "fields": [
+   {
+    "index": 1,
+    "levelId": "level_act3autochess_m05_sub_01",
+    "width": 20,
+    "height": 7,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAA",
+     "AAAABCCCADEAEDDDDDDA",
+     "AAAABCFCADAADDDDDDDA",
+     "AAAABCACADAAGGGGGGGA",
+     "AAHCCCACCCEAEDDDDDDA",
+     "AAAAIIIIIAAADDDDDDDA",
+     "JJJJJJJJJJAAAAAAAAAA"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      12
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 6,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 5,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "ranged:HIGHLAND": 3,
+     "any:LOWLAND": 14
+    },
+    "units": [
+     {
+      "key": "trap_013_blower",
+      "name": "源石流发生装置",
+      "r": 0,
+      "c": 5,
+      "direction": "DOWN",
+      "hidden": false
+     },
+     {
+      "key": "trap_013_blower",
+      "name": "源石流发生装置",
+      "r": 0,
+      "c": 9,
+      "direction": "DOWN",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 6,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 2,
+    "levelId": "level_act3autochess_m05_sub_02",
+    "width": 21,
+    "height": 6,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "NONE",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "BBBBCDDDBEFBCDDDBEFBB",
+     "BBABCDGDBEBBCDGDBEABB",
+     "BBABCDBDBEBBCDBDBEABB",
+     "BBHDDDBDDDFDDDBDDDFBB",
+     "IIIIIIIIIIBIIIIIIIIII"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      18
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 5,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 5,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [],
+    "deployCounts": {
+     "ranged:HIGHLAND": 6,
+     "any:LOWLAND": 28
+    },
+    "units": [
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 16,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_013_blower",
+      "name": "源石流发生装置",
+      "r": 0,
+      "c": 5,
+      "direction": "DOWN",
+      "hidden": false
+     },
+     {
+      "key": "trap_013_blower",
+      "name": "源石流发生装置",
+      "r": 0,
+      "c": 13,
+      "direction": "DOWN",
+      "hidden": false
+     },
+     {
+      "key": "trap_013_blower",
+      "name": "源石流发生装置",
+      "r": 0,
+      "c": 9,
+      "direction": "DOWN",
+      "hidden": false
+     },
+     {
+      "key": "trap_013_blower",
+      "name": "源石流发生装置",
+      "r": 0,
+      "c": 17,
+      "direction": "DOWN",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 3,
+    "levelId": "level_act3autochess_m05_sub_03",
+    "width": 21,
+    "height": 13,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_telout",
+      "kind": "tele_out",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "NONE",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "K",
+      "tileKey": "tile_telin",
+      "kind": "tele_in",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "L",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "M",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAADDDDDDDAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAAEFFFGCHCGFFFEAAAA",
+     "AAIAEFGFGCCCGFGFEAIAA",
+     "AAAAEFAFGCCCGFAFEAIAA",
+     "AAJFFFAFFFHFFFAFFFJAA",
+     "AAAKLLLLLAAALLLLLKAAA",
+     "MMMMMMMMMMAMMMMMMMMMM"
+    ],
+    "spawns": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "goals": [
+     [
+      10,
+      2
+     ],
+     [
+      10,
+      18
+     ]
+    ],
+    "teleIn": [
+     [
+      11,
+      3
+     ],
+     [
+      11,
+      17
+     ]
+    ],
+    "teleOut": [
+     [
+      7,
+      10
+     ],
+     [
+      10,
+      10
+     ]
+    ],
+    "benchSegments": [
+     {
+      "r": 12,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 12,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 11,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     },
+     {
+      "r": 11,
+      "c0": 12,
+      "c1": 16,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "ranged:HIGHLAND": 6,
+     "any:LOWLAND": 34
+    },
+    "units": [
+     {
+      "key": "trap_013_blower",
+      "name": "源石流发生装置",
+      "r": 6,
+      "c": 5,
+      "direction": "DOWN",
+      "hidden": false
+     },
+     {
+      "key": "trap_013_blower",
+      "name": "源石流发生装置",
+      "r": 6,
+      "c": 9,
+      "direction": "DOWN",
+      "hidden": false
+     },
+     {
+      "key": "trap_013_blower",
+      "name": "源石流发生装置",
+      "r": 6,
+      "c": 15,
+      "direction": "DOWN",
+      "hidden": false
+     },
+     {
+      "key": "trap_013_blower",
+      "name": "源石流发生装置",
+      "r": 6,
+      "c": 11,
+      "direction": "DOWN",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 12,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [
+     {
+      "motionMode": "WALK",
+      "start": {
+       "r": 7,
+       "c": 10
+      },
+      "end": {
+       "r": 10,
+       "c": 2
+      },
+      "checkpoints": []
+     }
+    ],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   }
+  ],
+  "composite": {
+   "levelId": "level_act3autochess_m05",
+   "width": 55,
+   "height": 36,
+   "placements": [
+    {
+     "field": 1,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 0,
+     "c": 35
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 35
+    },
+    {
+     "field": 2,
+     "r": 22,
+     "c": 17
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 0
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 34
+    }
+   ]
+  },
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "act3autochess.V3_1.stageDatasDict.act3autochess_m05"
+   },
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "levels/activities/act3autochess/level_act3autochess_m05/*_sub_*.json"
+   },
+   {
+    "sourceId": "src-prts-battlefield",
+    "ref": "#05"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "map.act3autochess_m06",
+  "seasonId": "regulation-s1",
+  "stageId": "act3autochess_m06",
+  "code": "#06",
+  "name": "战场06",
+  "modeIds": [
+   "mode.mode_multi_normal",
+   "mode.mode_multi_hard",
+   "mode.mode_multi_abyss",
+   "mode.mode_single_5",
+   "mode.mode_single_6",
+   "mode.mode_single_7",
+   "mode.mode_single_8",
+   "mode.mode_single_9",
+   "mode.mode_single_10",
+   "mode.mode_single_11",
+   "mode.mode_single_12",
+   "mode.mode_single_13",
+   "mode.mode_single_14",
+   "mode.mode_single_15",
+   "mode.mode_single_16",
+   "mode.mode_single_17",
+   "mode.mode_single_18",
+   "mode.mode_single_19",
+   "mode.mode_single_20"
+  ],
+  "weight": 50,
+  "weightShare": {
+   "mode.mode_multi_normal": 0.1,
+   "mode.mode_multi_hard": 0.1111,
+   "mode.mode_multi_abyss": 0.1111,
+   "mode.mode_single_5": 0.1,
+   "mode.mode_single_6": 0.1,
+   "mode.mode_single_7": 0.1,
+   "mode.mode_single_8": 0.1,
+   "mode.mode_single_9": 0.1111,
+   "mode.mode_single_10": 0.1111,
+   "mode.mode_single_11": 0.1111,
+   "mode.mode_single_12": 0.1111,
+   "mode.mode_single_13": 0.1111,
+   "mode.mode_single_14": 0.1111,
+   "mode.mode_single_15": 0.1111,
+   "mode.mode_single_16": 0.1111,
+   "mode.mode_single_17": 0.1111,
+   "mode.mode_single_18": 0.1111,
+   "mode.mode_single_19": 0.1111,
+   "mode.mode_single_20": 0.1111
+  },
+  "prts": {
+   "modeText": [
+    "该地图可出现于【险境模拟】、【绝境模拟】、【终极模拟】及【规程等级5】~【规程等级20】中。"
+   ],
+   "devices": [
+    "阻隔工事",
+    "沼泽控制"
+   ],
+   "deviceNotes": [],
+   "terrain": [
+    {
+     "name": "沼泽地段",
+     "text": "置于其中的干员攻击速度逐渐降低，经过的敌人攻击速度和移动速度逐渐降低"
+    }
+   ],
+   "fieldTabs": 3,
+   "modesMatch": true
+  },
+  "specialTerrain": [
+   {
+    "tileKey": "tile_mire",
+    "name": "沼泽地段"
+   }
+  ],
+  "fields": [
+   {
+    "index": 1,
+    "levelId": "level_act3autochess_m06_sub_01",
+    "width": 20,
+    "height": 7,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_mire",
+      "kind": "terrain",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": "沼泽地段"
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "K",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAA",
+     "AAAAAABCDEFAFEEEEEEA",
+     "AAAAABGCGEAAEEEEEEEA",
+     "AAAABGGCGEAAHHHHHHHA",
+     "AAIDDDDDDDFAFEEEEEEA",
+     "AAAAJJJJJAAAEEEEEEEA",
+     "KKKKKKKKKKAAAAAAAAAA"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      12
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 6,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 5,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "ranged:HIGHLAND": 3,
+     "any:LOWLAND": 16
+    },
+    "units": [
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 9,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 9,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_098_mire",
+      "name": "沼泽控制",
+      "r": 0,
+      "c": 6,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 2,
+    "levelId": "level_act3autochess_m06_sub_02",
+    "width": 21,
+    "height": 6,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "NONE",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_mire",
+      "kind": "terrain",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": "沼泽地段"
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "BBBBBBCDEFGBBBCDEFGBB",
+     "BBBBBCHDHFBBBCHDHFBBB",
+     "BBBBCHHDHFBBCHHDHFBBB",
+     "BBIEEEEEEEGEEEEEEEGBB",
+     "JJJJJJJJJJBJJJJJJJJJJ"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      18
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 5,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 5,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [],
+    "deployCounts": {
+     "ranged:HIGHLAND": 6,
+     "any:LOWLAND": 32
+    },
+    "units": [
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 9,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 9,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 17,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 17,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 16,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_098_mire",
+      "name": "沼泽控制",
+      "r": 0,
+      "c": 11,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 3,
+    "levelId": "level_act3autochess_m06_sub_03",
+    "width": 21,
+    "height": 13,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_mire",
+      "kind": "terrain",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": "沼泽地段"
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_telout",
+      "kind": "tele_out",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "K",
+      "tileKey": "tile_telin",
+      "kind": "tele_in",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "L",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "M",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAADDDDDDDAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAAAAEFGCHCGFEAAAAAA",
+     "AAAAAEIFICCCIFIEAAAAA",
+     "AAAAEIIFICCCIFIIEAAAA",
+     "AAJGGGGGGGHGGGGGGGJAA",
+     "AAAKLLLLLAAALLLLLKAAA",
+     "MMMMMMMMMMAMMMMMMMMMM"
+    ],
+    "spawns": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "goals": [
+     [
+      10,
+      2
+     ],
+     [
+      10,
+      18
+     ]
+    ],
+    "teleIn": [
+     [
+      11,
+      3
+     ],
+     [
+      11,
+      17
+     ]
+    ],
+    "teleOut": [
+     [
+      7,
+      10
+     ],
+     [
+      10,
+      10
+     ]
+    ],
+    "benchSegments": [
+     {
+      "r": 12,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 12,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 11,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     },
+     {
+      "r": 11,
+      "c0": 12,
+      "c1": 16,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "ranged:HIGHLAND": 6,
+     "any:LOWLAND": 32
+    },
+    "units": [
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 12,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_098_mire",
+      "name": "沼泽控制",
+      "r": 6,
+      "c": 11,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [
+     {
+      "motionMode": "WALK",
+      "start": {
+       "r": 7,
+       "c": 10
+      },
+      "end": {
+       "r": 10,
+       "c": 2
+      },
+      "checkpoints": []
+     }
+    ],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   }
+  ],
+  "composite": {
+   "levelId": "level_act3autochess_m06",
+   "width": 55,
+   "height": 36,
+   "placements": [
+    {
+     "field": 1,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 0,
+     "c": 35
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 35
+    },
+    {
+     "field": 2,
+     "r": 22,
+     "c": 17
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 0
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 34
+    }
+   ]
+  },
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "act3autochess.V3_1.stageDatasDict.act3autochess_m06"
+   },
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "levels/activities/act3autochess/level_act3autochess_m06/*_sub_*.json"
+   },
+   {
+    "sourceId": "src-prts-battlefield",
+    "ref": "#06"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "map.act3autochess_m09",
+  "seasonId": "regulation-s1",
+  "stageId": "act3autochess_m09",
+  "code": "#09",
+  "name": "战场09",
+  "modeIds": [
+   "mode.mode_multi_normal",
+   "mode.mode_multi_hard",
+   "mode.mode_multi_abyss",
+   "mode.mode_single_5",
+   "mode.mode_single_6",
+   "mode.mode_single_7",
+   "mode.mode_single_8",
+   "mode.mode_single_9",
+   "mode.mode_single_10",
+   "mode.mode_single_11",
+   "mode.mode_single_12",
+   "mode.mode_single_13",
+   "mode.mode_single_14",
+   "mode.mode_single_15",
+   "mode.mode_single_16",
+   "mode.mode_single_17",
+   "mode.mode_single_18",
+   "mode.mode_single_19",
+   "mode.mode_single_20"
+  ],
+  "weight": 50,
+  "weightShare": {
+   "mode.mode_multi_normal": 0.1,
+   "mode.mode_multi_hard": 0.1111,
+   "mode.mode_multi_abyss": 0.1111,
+   "mode.mode_single_5": 0.1,
+   "mode.mode_single_6": 0.1,
+   "mode.mode_single_7": 0.1,
+   "mode.mode_single_8": 0.1,
+   "mode.mode_single_9": 0.1111,
+   "mode.mode_single_10": 0.1111,
+   "mode.mode_single_11": 0.1111,
+   "mode.mode_single_12": 0.1111,
+   "mode.mode_single_13": 0.1111,
+   "mode.mode_single_14": 0.1111,
+   "mode.mode_single_15": 0.1111,
+   "mode.mode_single_16": 0.1111,
+   "mode.mode_single_17": 0.1111,
+   "mode.mode_single_18": 0.1111,
+   "mode.mode_single_19": 0.1111,
+   "mode.mode_single_20": 0.1111
+  },
+  "prts": {
+   "modeText": [
+    "该地图可出现于【险境模拟】、【绝境模拟】、【终极模拟】及【规程等级5】~【规程等级20】中。"
+   ],
+   "devices": [
+    "阻隔工事"
+   ],
+   "deviceNotes": [],
+   "terrain": [
+    {
+     "name": "隐匿模块",
+     "text": "位于其上的单位和敌人获得隐匿"
+    }
+   ],
+   "fieldTabs": 3,
+   "modesMatch": true
+  },
+  "specialTerrain": [
+   {
+    "tileKey": "tile_duel_grassland",
+    "name": "隐匿模块"
+   }
+  ],
+  "fields": [
+   {
+    "index": 1,
+    "levelId": "level_act3autochess_m09_sub_01",
+    "width": 20,
+    "height": 7,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_duel_grassland",
+      "kind": "terrain",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": "隐匿模块"
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "K",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAA",
+     "AAABBBBBBCDADCCCCCCA",
+     "AAABEBFFACAACCCCCCCA",
+     "AAABABGFACAAHHHHHHHA",
+     "AAIBBBAFBBDADCCCCCCA",
+     "AAAAJJJJJAAACCCCCCCA",
+     "KKKKKKKKKKAAAAAAAAAA"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      12
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 6,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 5,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "any:LOWLAND": 20,
+     "ranged:HIGHLAND": 1
+    },
+    "units": [
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 9,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 9,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 2,
+    "levelId": "level_act3autochess_m09_sub_02",
+    "width": 21,
+    "height": 6,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "NONE",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_duel_grassland",
+      "kind": "terrain",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": "隐匿模块"
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "BBBCCCCCCDECCCCCCDEBB",
+     "BBBCFCGGBDBCFCGGBDBBB",
+     "BBBCBCHGBDBCBCHGBDBBB",
+     "BBICCCBGCCECCCBGCCEBB",
+     "JJJJJJJJJJBJJJJJJJJJJ"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      18
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 5,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 5,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [],
+    "deployCounts": {
+     "any:LOWLAND": 40,
+     "ranged:HIGHLAND": 2
+    },
+    "units": [
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 9,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 9,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 2,
+      "c": 17,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1105_accrate",
+      "name": "阻隔工事",
+      "r": 3,
+      "c": 17,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 16,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 3,
+    "levelId": "level_act3autochess_m09_sub_03",
+    "width": 21,
+    "height": 13,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_telout",
+      "kind": "tele_out",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_duel_grassland",
+      "kind": "terrain",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": "隐匿模块"
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "K",
+      "tileKey": "tile_telin",
+      "kind": "tele_in",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "L",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "M",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAADDDDDDDAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAEEEEEECFCEEEEEEAAA",
+     "AAAEGEHHACCCAHHEGEAAA",
+     "AAAEAEIHACCCAHIEAEAAA",
+     "AAJEEEAHEEFEEHAEEEJAA",
+     "AAAKLLLLLAAALLLLLKAAA",
+     "MMMMMMMMMMAMMMMMMMMMM"
+    ],
+    "spawns": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "goals": [
+     [
+      10,
+      2
+     ],
+     [
+      10,
+      18
+     ]
+    ],
+    "teleIn": [
+     [
+      11,
+      3
+     ],
+     [
+      11,
+      17
+     ]
+    ],
+    "teleOut": [
+     [
+      7,
+      10
+     ],
+     [
+      10,
+      10
+     ]
+    ],
+    "benchSegments": [
+     {
+      "r": 12,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 12,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 11,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     },
+     {
+      "r": 11,
+      "c0": 12,
+      "c1": 16,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "any:LOWLAND": 40,
+     "ranged:HIGHLAND": 2
+    },
+    "units": [
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 12,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [
+     {
+      "motionMode": "WALK",
+      "start": {
+       "r": 7,
+       "c": 10
+      },
+      "end": {
+       "r": 10,
+       "c": 2
+      },
+      "checkpoints": []
+     }
+    ],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   }
+  ],
+  "composite": {
+   "levelId": "level_act3autochess_m09",
+   "width": 55,
+   "height": 36,
+   "placements": [
+    {
+     "field": 1,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 0,
+     "c": 35
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 35
+    },
+    {
+     "field": 2,
+     "r": 22,
+     "c": 17
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 0
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 34
+    }
+   ]
+  },
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "act3autochess.V3_1.stageDatasDict.act3autochess_m09"
+   },
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "levels/activities/act3autochess/level_act3autochess_m09/*_sub_*.json"
+   },
+   {
+    "sourceId": "src-prts-battlefield",
+    "ref": "#09"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "map.act3autochess_m10",
+  "seasonId": "regulation-s1",
+  "stageId": "act3autochess_m10",
+  "code": "#10",
+  "name": "战场10",
+  "modeIds": [
+   "mode.mode_multi_normal",
+   "mode.mode_multi_hard",
+   "mode.mode_multi_abyss",
+   "mode.mode_single_5",
+   "mode.mode_single_6",
+   "mode.mode_single_7",
+   "mode.mode_single_8",
+   "mode.mode_single_9",
+   "mode.mode_single_10",
+   "mode.mode_single_11",
+   "mode.mode_single_12",
+   "mode.mode_single_13",
+   "mode.mode_single_14",
+   "mode.mode_single_15",
+   "mode.mode_single_16",
+   "mode.mode_single_17",
+   "mode.mode_single_18",
+   "mode.mode_single_19",
+   "mode.mode_single_20"
+  ],
+  "weight": 50,
+  "weightShare": {
+   "mode.mode_multi_normal": 0.1,
+   "mode.mode_multi_hard": 0.1111,
+   "mode.mode_multi_abyss": 0.1111,
+   "mode.mode_single_5": 0.1,
+   "mode.mode_single_6": 0.1,
+   "mode.mode_single_7": 0.1,
+   "mode.mode_single_8": 0.1,
+   "mode.mode_single_9": 0.1111,
+   "mode.mode_single_10": 0.1111,
+   "mode.mode_single_11": 0.1111,
+   "mode.mode_single_12": 0.1111,
+   "mode.mode_single_13": 0.1111,
+   "mode.mode_single_14": 0.1111,
+   "mode.mode_single_15": 0.1111,
+   "mode.mode_single_16": 0.1111,
+   "mode.mode_single_17": 0.1111,
+   "mode.mode_single_18": 0.1111,
+   "mode.mode_single_19": 0.1111,
+   "mode.mode_single_20": 0.1111
+  },
+  "prts": {
+   "modeText": [
+    "该地图可出现于【险境模拟】、【绝境模拟】、【终极模拟】及【规程等级5】~【规程等级20】中。"
+   ],
+   "devices": [
+    "盐坨子炮"
+   ],
+   "deviceNotes": [],
+   "terrain": [],
+   "fieldTabs": 3,
+   "modesMatch": true
+  },
+  "specialTerrain": [],
+  "fields": [
+   {
+    "index": 1,
+    "levelId": "level_act3autochess_m10_sub_01",
+    "width": 20,
+    "height": 7,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAA",
+     "AAABCCCCCDEAEDDDDDDA",
+     "AAABCFCCCAAADDDDDDDA",
+     "AAABCFCFCDAAGGGGGGGA",
+     "AAHCCCCFACEAEDDDDDDA",
+     "AAAAIIIIIAAADDDDDDDA",
+     "JJJJJJJJJJAAAAAAAAAA"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      12
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 6,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 5,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "ranged:HIGHLAND": 3,
+     "any:LOWLAND": 21
+    },
+    "units": [
+     {
+      "key": "trap_196_cnnon",
+      "name": "盐坨子炮",
+      "r": 0,
+      "c": 6,
+      "direction": "DOWN",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 2,
+    "levelId": "level_act3autochess_m10_sub_02",
+    "width": 21,
+    "height": 6,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "NONE",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "BBBCDDDDDEFCDDDDDEFBB",
+     "BBBCDGDDDBBCDGDDDBBBB",
+     "BBBCDGDGDEBCDGDGDEBBB",
+     "BBHDDDDGBDFDDDDGBDFBB",
+     "IIIIIIIIIIBIIIIIIIIII"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      18
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 5,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 5,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [],
+    "deployCounts": {
+     "ranged:HIGHLAND": 6,
+     "any:LOWLAND": 42
+    },
+    "units": [
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 16,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_196_cnnon",
+      "name": "盐坨子炮",
+      "r": 0,
+      "c": 6,
+      "direction": "DOWN",
+      "hidden": false
+     },
+     {
+      "key": "trap_196_cnnon",
+      "name": "盐坨子炮",
+      "r": 0,
+      "c": 14,
+      "direction": "DOWN",
+      "hidden": false
+     }
+    ],
+    "routes": [
+     {
+      "motionMode": "WALK",
+      "start": {
+       "r": 1,
+       "c": 10
+      },
+      "end": {
+       "r": 4,
+       "c": 2
+      },
+      "checkpoints": []
+     }
+    ],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 3,
+    "levelId": "level_act3autochess_m10_sub_03",
+    "width": 21,
+    "height": 13,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_telout",
+      "kind": "tele_out",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_telin",
+      "kind": "tele_in",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "K",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "L",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAADDDDDDDAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAEFFFFFCGCFFFFFEAAA",
+     "AAAEFHFFFCCCFFFHFEAAA",
+     "AAAEFHFHFCCCFHFHFEAAA",
+     "AAIFFFFHAFGFAHFFFFIAA",
+     "AAAJKKKKKAAAKKKKKJAAA",
+     "LLLLLLLLLLALLLLLLLLLL"
+    ],
+    "spawns": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "goals": [
+     [
+      10,
+      2
+     ],
+     [
+      10,
+      18
+     ]
+    ],
+    "teleIn": [
+     [
+      11,
+      3
+     ],
+     [
+      11,
+      17
+     ]
+    ],
+    "teleOut": [
+     [
+      7,
+      10
+     ],
+     [
+      10,
+      10
+     ]
+    ],
+    "benchSegments": [
+     {
+      "r": 12,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 12,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 11,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     },
+     {
+      "r": 11,
+      "c0": 12,
+      "c1": 16,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "ranged:HIGHLAND": 6,
+     "any:LOWLAND": 42
+    },
+    "units": [
+     {
+      "key": "trap_196_cnnon",
+      "name": "盐坨子炮",
+      "r": 6,
+      "c": 6,
+      "direction": "DOWN",
+      "hidden": false
+     },
+     {
+      "key": "trap_196_cnnon",
+      "name": "盐坨子炮",
+      "r": 6,
+      "c": 14,
+      "direction": "DOWN",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 12,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   }
+  ],
+  "composite": {
+   "levelId": "level_act3autochess_m10",
+   "width": 55,
+   "height": 36,
+   "placements": [
+    {
+     "field": 1,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 0,
+     "c": 35
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 35
+    },
+    {
+     "field": 2,
+     "r": 22,
+     "c": 17
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 0
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 34
+    }
+   ]
+  },
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "act3autochess.V3_1.stageDatasDict.act3autochess_m10"
+   },
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "levels/activities/act3autochess/level_act3autochess_m10/*_sub_*.json"
+   },
+   {
+    "sourceId": "src-prts-battlefield",
+    "ref": "#10"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "map.act3autochess_m11",
+  "seasonId": "regulation-s1",
+  "stageId": "act3autochess_m11",
+  "code": "#11",
+  "name": "战场11",
+  "modeIds": [
+   "mode.mode_multi_normal",
+   "mode.mode_multi_hard",
+   "mode.mode_multi_abyss",
+   "mode.mode_single_5",
+   "mode.mode_single_6",
+   "mode.mode_single_7",
+   "mode.mode_single_8",
+   "mode.mode_single_9",
+   "mode.mode_single_10",
+   "mode.mode_single_11",
+   "mode.mode_single_12",
+   "mode.mode_single_13",
+   "mode.mode_single_14",
+   "mode.mode_single_15",
+   "mode.mode_single_16",
+   "mode.mode_single_17",
+   "mode.mode_single_18",
+   "mode.mode_single_19",
+   "mode.mode_single_20"
+  ],
+  "weight": 50,
+  "weightShare": {
+   "mode.mode_multi_normal": 0.1,
+   "mode.mode_multi_hard": 0.1111,
+   "mode.mode_multi_abyss": 0.1111,
+   "mode.mode_single_5": 0.1,
+   "mode.mode_single_6": 0.1,
+   "mode.mode_single_7": 0.1,
+   "mode.mode_single_8": 0.1,
+   "mode.mode_single_9": 0.1111,
+   "mode.mode_single_10": 0.1111,
+   "mode.mode_single_11": 0.1111,
+   "mode.mode_single_12": 0.1111,
+   "mode.mode_single_13": 0.1111,
+   "mode.mode_single_14": 0.1111,
+   "mode.mode_single_15": 0.1111,
+   "mode.mode_single_16": 0.1111,
+   "mode.mode_single_17": 0.1111,
+   "mode.mode_single_18": 0.1111,
+   "mode.mode_single_19": 0.1111,
+   "mode.mode_single_20": 0.1111
+  },
+  "prts": {
+   "modeText": [
+    "该地图可出现于【险境模拟】、【绝境模拟】、【终极模拟】及【规程等级5】~【规程等级20】中。"
+   ],
+   "devices": [],
+   "deviceNotes": [],
+   "terrain": [],
+   "fieldTabs": 3,
+   "modesMatch": true
+  },
+  "specialTerrain": [],
+  "fields": [
+   {
+    "index": 1,
+    "levelId": "level_act3autochess_m11_sub_01",
+    "width": 20,
+    "height": 7,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAA",
+     "AAABBBCCCDEAEDDDDDDA",
+     "AAACCCCBBAAADDDDDDDA",
+     "AAACFACCCDAAGGGGGGGA",
+     "AAHCCCCBADEAEDDDDDDA",
+     "AAAAIIIIIAAADDDDDDDA",
+     "JJJJJJJJJJAAAAAAAAAA"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      12
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 6,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 5,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "any:LOWLAND": 21,
+     "ranged:HIGHLAND": 1
+    },
+    "units": [
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 2,
+    "levelId": "level_act3autochess_m11_sub_02",
+    "width": 21,
+    "height": 6,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "NONE",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "BBBCCCDDDEFCCCDDDEFBB",
+     "BBBDDDDCCBBDDDDCCBBBB",
+     "BBBDGBDDDEBDGBDDDEBBB",
+     "BBHDDDDCBEFDDDDCBEFBB",
+     "IIIIIIIIIIBIIIIIIIIII"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      18
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 5,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 5,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [],
+    "deployCounts": {
+     "any:LOWLAND": 42,
+     "ranged:HIGHLAND": 2
+    },
+    "units": [
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 16,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 3,
+    "levelId": "level_act3autochess_m11_sub_03",
+    "width": 21,
+    "height": 13,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_telout",
+      "kind": "tele_out",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_wall",
+      "kind": "wall",
+      "deploy": "ranged",
+      "buildableType": "RANGED",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_telin",
+      "kind": "tele_in",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "K",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "L",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAADDDDDDDAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAEEEFFFCGCFFFEEEAAA",
+     "AAAFFFFEECCCEEFFFFAAA",
+     "AAAFHAFFFCCCFFFAHFAAA",
+     "AAIFFFFEACGCAEFFFFIAA",
+     "AAAJKKKKKAAAKKKKKJAAA",
+     "LLLLLLLLLLALLLLLLLLLL"
+    ],
+    "spawns": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "goals": [
+     [
+      10,
+      2
+     ],
+     [
+      10,
+      18
+     ]
+    ],
+    "teleIn": [
+     [
+      11,
+      3
+     ],
+     [
+      11,
+      17
+     ]
+    ],
+    "teleOut": [
+     [
+      7,
+      10
+     ],
+     [
+      10,
+      10
+     ]
+    ],
+    "benchSegments": [
+     {
+      "r": 12,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 12,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 11,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     },
+     {
+      "r": 11,
+      "c0": 12,
+      "c1": 16,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "any:LOWLAND": 42,
+     "ranged:HIGHLAND": 2
+    },
+    "units": [
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 12,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [
+     {
+      "motionMode": "WALK",
+      "start": {
+       "r": 7,
+       "c": 10
+      },
+      "end": {
+       "r": 10,
+       "c": 2
+      },
+      "checkpoints": []
+     }
+    ],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   }
+  ],
+  "composite": {
+   "levelId": "level_act3autochess_m11",
+   "width": 55,
+   "height": 36,
+   "placements": [
+    {
+     "field": 1,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 0,
+     "c": 35
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 35
+    },
+    {
+     "field": 2,
+     "r": 22,
+     "c": 17
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 0
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 34
+    }
+   ]
+  },
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "act3autochess.V3_1.stageDatasDict.act3autochess_m11"
+   },
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "levels/activities/act3autochess/level_act3autochess_m11/*_sub_*.json"
+   },
+   {
+    "sourceId": "src-prts-battlefield",
+    "ref": "#11"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ },
+ {
+  "id": "map.act3autochess_m12",
+  "seasonId": "regulation-s1",
+  "stageId": "act3autochess_m12",
+  "code": "#12",
+  "name": "战场12",
+  "modeIds": [
+   "mode.mode_multi_normal",
+   "mode.mode_multi_hard",
+   "mode.mode_multi_abyss",
+   "mode.mode_single_5",
+   "mode.mode_single_6",
+   "mode.mode_single_7",
+   "mode.mode_single_8",
+   "mode.mode_single_9",
+   "mode.mode_single_10",
+   "mode.mode_single_11",
+   "mode.mode_single_12",
+   "mode.mode_single_13",
+   "mode.mode_single_14",
+   "mode.mode_single_15",
+   "mode.mode_single_16",
+   "mode.mode_single_17",
+   "mode.mode_single_18",
+   "mode.mode_single_19",
+   "mode.mode_single_20"
+  ],
+  "weight": 50,
+  "weightShare": {
+   "mode.mode_multi_normal": 0.1,
+   "mode.mode_multi_hard": 0.1111,
+   "mode.mode_multi_abyss": 0.1111,
+   "mode.mode_single_5": 0.1,
+   "mode.mode_single_6": 0.1,
+   "mode.mode_single_7": 0.1,
+   "mode.mode_single_8": 0.1,
+   "mode.mode_single_9": 0.1111,
+   "mode.mode_single_10": 0.1111,
+   "mode.mode_single_11": 0.1111,
+   "mode.mode_single_12": 0.1111,
+   "mode.mode_single_13": 0.1111,
+   "mode.mode_single_14": 0.1111,
+   "mode.mode_single_15": 0.1111,
+   "mode.mode_single_16": 0.1111,
+   "mode.mode_single_17": 0.1111,
+   "mode.mode_single_18": 0.1111,
+   "mode.mode_single_19": 0.1111,
+   "mode.mode_single_20": 0.1111
+  },
+  "prts": {
+   "modeText": [
+    "该地图可出现于【险境模拟】、【绝境模拟】、【终极模拟】及【规程等级5】~【规程等级20】中。"
+   ],
+   "devices": [],
+   "deviceNotes": [],
+   "terrain": [
+    {
+     "name": "优化模块",
+     "text": "位于其上的干员攻击速度提升；经过的敌人移动速度提升"
+    }
+   ],
+   "fieldTabs": 3,
+   "modesMatch": true
+  },
+  "specialTerrain": [
+   {
+    "tileKey": "tile_speedup",
+    "name": "优化模块"
+   }
+  ],
+  "fields": [
+   {
+    "index": 1,
+    "levelId": "level_act3autochess_m12_sub_01",
+    "width": 20,
+    "height": 7,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_speedup",
+      "kind": "terrain",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "attack_speed": 25.0,
+       "move_speed": 1.5
+      },
+      "terrainName": "优化模块"
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAA",
+     "AAABBCCDAEFAFEEEEEEA",
+     "AAACCCADCEAAEEEEEEEA",
+     "AAACCCABAAAAGGGGGGGA",
+     "AAHCBCCDCCFAFEEEEEEA",
+     "AAAAIIIIIAAAEEEEEEEA",
+     "JJJJJJJJJJAAAAAAAAAA"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      12
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 6,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 5,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "any:LOWLAND": 21
+    },
+    "units": [
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 5,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 2,
+    "levelId": "level_act3autochess_m12_sub_02",
+    "width": 21,
+    "height": 6,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "NONE",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_speedup",
+      "kind": "terrain",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "attack_speed": 25.0,
+       "move_speed": 1.5
+      },
+      "terrainName": "优化模块"
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "BBBCCDDEBFGCCDDEBFGBB",
+     "BBBDDDBEDFBDDDBEDFBBB",
+     "BBBDDDBCBBBDDDBCBBBBB",
+     "BBHDCDDEDDGDCDDEDDGBB",
+     "IIIIIIIIIIBIIIIIIIIII"
+    ],
+    "spawns": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      18
+     ]
+    ],
+    "goals": [
+     [
+      4,
+      2
+     ]
+    ],
+    "teleIn": [],
+    "teleOut": [],
+    "benchSegments": [
+     {
+      "r": 5,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 5,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [],
+    "deployCounts": {
+     "any:LOWLAND": 42
+    },
+    "units": [
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 0,
+      "c": 16,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   },
+   {
+    "index": 3,
+    "levelId": "level_act3autochess_m12_sub_03",
+    "width": 21,
+    "height": 13,
+    "palette": [
+     {
+      "ch": "A",
+      "tileKey": "tile_forbidden",
+      "kind": "blocked",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "B",
+      "tileKey": "tile_start",
+      "kind": "spawn",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "C",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "D",
+      "tileKey": "tile_floor",
+      "kind": "floor",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "previewNotAlloed": 1.0
+      },
+      "terrainName": null
+     },
+     {
+      "ch": "E",
+      "tileKey": "tile_fence_bound",
+      "kind": "fence",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "F",
+      "tileKey": "tile_road",
+      "kind": "road",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "G",
+      "tileKey": "tile_speedup",
+      "kind": "terrain",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": {
+       "attack_speed": 25.0,
+       "move_speed": 1.5
+      },
+      "terrainName": "优化模块"
+     },
+     {
+      "ch": "H",
+      "tileKey": "tile_telout",
+      "kind": "tele_out",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "I",
+      "tileKey": "tile_end",
+      "kind": "goal",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "J",
+      "tileKey": "tile_telin",
+      "kind": "tele_in",
+      "deploy": "none",
+      "buildableType": "NONE",
+      "heightType": "LOWLAND",
+      "passableMask": "ALL",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "K",
+      "tileKey": "tile_acbag",
+      "kind": "equip",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     },
+     {
+      "ch": "L",
+      "tileKey": "tile_achand",
+      "kind": "bench",
+      "deploy": "any",
+      "buildableType": "ALL",
+      "heightType": "HIGHLAND",
+      "passableMask": "FLY_ONLY",
+      "blackboard": null,
+      "terrainName": null
+     }
+    ],
+    "grid": [
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAADDDDDDDAAAAAAA",
+     "AAAAAAABCCCCCCAAAAAAA",
+     "AAAAAAACCCCCCCAAAAAAA",
+     "AAAAAAAAAAAAAAAAAAAAA",
+     "AAAEEFFGACHCAGFFEEAAA",
+     "AAAFFFAGFCCCFGAFFFAAA",
+     "AAAFFFAEACCCAEAFFFAAA",
+     "AAIFEFFGFFHFFGFFEFIAA",
+     "AAAJKKKKKAAAKKKKKJAAA",
+     "LLLLLLLLLLALLLLLLLLLL"
+    ],
+    "spawns": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "goals": [
+     [
+      10,
+      2
+     ],
+     [
+      10,
+      18
+     ]
+    ],
+    "teleIn": [
+     [
+      11,
+      3
+     ],
+     [
+      11,
+      17
+     ]
+    ],
+    "teleOut": [
+     [
+      7,
+      10
+     ],
+     [
+      10,
+      10
+     ]
+    ],
+    "benchSegments": [
+     {
+      "r": 12,
+      "c0": 0,
+      "c1": 9,
+      "size": 10
+     },
+     {
+      "r": 12,
+      "c0": 11,
+      "c1": 20,
+      "size": 10
+     }
+    ],
+    "equipSegments": [
+     {
+      "r": 11,
+      "c0": 4,
+      "c1": 8,
+      "size": 5
+     },
+     {
+      "r": 11,
+      "c0": 12,
+      "c1": 16,
+      "size": 5
+     }
+    ],
+    "deployCounts": {
+     "any:LOWLAND": 42
+    },
+    "units": [
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 8,
+      "direction": "UP",
+      "hidden": false
+     },
+     {
+      "key": "trap_1112_acblzd",
+      "name": "盟约寒风",
+      "r": 6,
+      "c": 12,
+      "direction": "UP",
+      "hidden": false
+     }
+    ],
+    "routes": [
+     {
+      "motionMode": "WALK",
+      "start": {
+       "r": 7,
+       "c": 10
+      },
+      "end": {
+       "r": 10,
+       "c": 2
+      },
+      "checkpoints": []
+     }
+    ],
+    "options": {
+     "characterLimit": 8,
+     "maxLifePoint": 15,
+     "initialCost": 0,
+     "maxCost": 99
+    },
+    "playerSideMasks": [
+     "ALL"
+    ]
+   }
+  ],
+  "composite": {
+   "levelId": "level_act3autochess_m12",
+   "width": 55,
+   "height": 36,
+   "placements": [
+    {
+     "field": 1,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 0,
+     "c": 35
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 0
+    },
+    {
+     "field": 1,
+     "r": 29,
+     "c": 35
+    },
+    {
+     "field": 2,
+     "r": 22,
+     "c": 17
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 0
+    },
+    {
+     "field": 3,
+     "r": 8,
+     "c": 34
+    }
+   ]
+  },
+  "sources": [
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "act3autochess.V3_1.stageDatasDict.act3autochess_m12"
+   },
+   {
+    "sourceId": "src-gd-kengxxiao",
+    "ref": "levels/activities/act3autochess/level_act3autochess_m12/*_sub_*.json"
+   },
+   {
+    "sourceId": "src-prts-battlefield",
+    "ref": "#12"
+   }
+  ],
+  "crossVerified": true,
+  "confidence": "B",
+  "verifiedAt": "2026-11-12"
+ }
+]

@@ -9,6 +9,8 @@ import { strategyGuide, analyzeAllPairs } from '@/engine/guides';
 import { analyzePair } from '@/engine/synergy';
 import { bondAffinities } from '@/engine/affinity';
 import { buildRelations } from '@/lib/relations';
+import { planOperation } from '@/engine/promotion';
+import { suggestPlacement } from '@/engine/placement';
 
 let d: SeasonData;
 const op = (name: string): Operator => { const o = d.operators.find((x) => x.name === name); if (!o) throw new Error(name); return o; };
@@ -222,5 +224,50 @@ describe('v2：特殊特质与约束', () => {
     const g = strategyGuide(d, s, analyzeAllPairs(d), 8);
     expect(g.linkLevel).toBe('generic');
     expect(g.routes.length).toBe(0);
+  });
+});
+describe('运营规划：升级价与晋升奖励', () => {
+  const levels = [{ level: 1, upgradePrice: 5 }, { level: 2, upgradePrice: 8 }, { level: 3, upgradePrice: 11 }, { level: 4, upgradePrice: 12 }, { level: 5, upgradePrice: 13 }];
+  it('等待回合使升级价每回合 -1，升级后重置', () => {
+    // stay L1 for rounds 1-3, then 1→2→3→4 in round 4: price(1)=5-3=2, then 8, 11 (reset after each upgrade)
+    const r = planOperation(levels, [1, 2, 3, 4].map((round) => ({ round, shopLevel: round < 4 ? 1 : 4, promotions: 0 })));
+    expect(r.rounds[3].upgradeGold).toBe(2 + 8 + 11);
+  });
+  it('晋升奖励阶级 = 调度中心等级 + 1（最高 6），二重奏每回合额外 1 次', () => {
+    const r = planOperation(levels, [{ round: 1, shopLevel: 4, promotions: 1 }, { round: 2, shopLevel: 6, promotions: 2 }], { duet: true });
+    expect(r.rounds[0].rewardTier).toBe(5);
+    expect(r.rounds[0].rewardPicks).toBe(2);
+    expect(r.rounds[1].rewardTier).toBe(6);
+    expect(r.rounds[1].rewardPicks).toBe(3);
+  });
+});
+describe('站位推荐', () => {
+  const field = { width: 5, height: 3, grid: ['AAAAA', 'BCCCB', 'AAAAA'], goals: [[1, 0]], palette: [
+    { ch: 'A', kind: 'blocked', deploy: 'none' }, { ch: 'B', kind: 'fence', deploy: 'any' }, { ch: 'C', kind: 'road', deploy: 'any' }] };
+  const units = [
+    { id: 'a', name: 'A', position: 'MELEE', profession: 'TANK' },
+    { id: 'b', name: 'B', position: 'RANGED', profession: 'CASTER' },
+    { id: 'c', name: 'C', position: 'MELEE', profession: 'WARRIOR' },
+  ];
+  it('身前配对沿朝向相邻，且不重叠', () => {
+    const r = suggestPlacement(field, units, [{ back: 'b', front: 'a' }]);
+    const pa = r.placements.find((p) => p.opId === 'a')!, pb = r.placements.find((p) => p.opId === 'b')!;
+    const d = { right: [0, 1], left: [0, -1], up: [-1, 0], down: [1, 0] }[pb.dir];
+    expect([pb.r + d[0], pb.c + d[1]]).toEqual([pa.r, pa.c]);
+    expect(new Set(r.placements.map((p) => p.r + ',' + p.c)).size).toBe(r.placements.length);
+    expect(r.unsatisfied).toHaveLength(0);
+  });
+  it('只放在可部署格；格子不够时报告未放置', () => {
+    const r = suggestPlacement(field, [...units, ...['d', 'e', 'f'].map((id) => ({ id, name: id, position: 'MELEE', profession: 'TANK' }))], []);
+    for (const p of r.placements) expect(['B', 'C']).toContain(field.grid[p.r][p.c]);
+    expect(r.unplaced.length).toBe(1);
+  });
+  it('真实地图：场地 1 可放下 8 人并满足配对', () => {
+    const m = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'data', 'seasons', 'regulation-s1', 'maps.json'), 'utf8'));
+    const f = m[0].fields[0];
+    const ops = d.operators.filter((o) => ['鸿雪', '佩佩', '森蚺', '迷迭香', '帕拉斯', '泡泡', '艾丝黛尔', '至简'].includes(o.name));
+    const r = suggestPlacement(f, ops.map((o) => ({ id: o.id, name: o.name, position: o.position ?? null, profession: o.profession })), [{ back: op('帕拉斯').id, front: op('鸿雪').id }]);
+    expect(r.placements).toHaveLength(8);
+    expect(r.unsatisfied).toHaveLength(0);
   });
 });

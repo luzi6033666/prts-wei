@@ -192,6 +192,124 @@ if os.path.exists(cur_p) and os.path.exists(vid_p):
     for t in cur.get('tips', []):
         tips.append({'tip': t['tip'], 'sources': breg(t['sources'])})
 
+# ---- agy grounded extraction (every claim verified: post id exists + quote is a verbatim substring) ----
+ver_p = os.path.join(ROOT, 'raw', 'community', 'agy_extract', 'verified.json')
+idx_p = os.path.join(ROOT, 'raw', 'community', 'corpus', 'corpus_index.json')
+claims_out = []
+clues = []
+if os.path.exists(ver_p) and os.path.exists(idx_p):
+    idx = jl(idx_p)
+    ver = jl(ver_p)
+
+    def post_src(pid):
+        d = idx[pid]
+        sid = 'src-' + pid.replace(':', '-')
+        if pid.startswith('bili:'):
+            name = f"B站 · {d['title']} · {d['author']}"
+        elif pid.startswith('skimg:'):
+            name = f"森空岛 · {d['title']} · {d['author']}"
+        else:
+            name = f"森空岛 · {d['title'] or '（无标题帖子）'} · {d['author']}"
+        sources[sid] = {'id': sid, 'name': name, 'url': d['url'], 'type': 'player_video' if pid.startswith('bili:') else 'player',
+                        'version': d['date'], 'grade': 'D', 'accessedAt': '2026-11-12', 'note': '玩家经验，未经实测' + ('；引文出自帖子图片的 AI 转录，可能有识别错误' if pid.startswith('skimg:') else '')}
+        return sid
+
+    def key(n):
+        return re.sub(r'[\s（）()流派打法分队队阵容]', '', n or '')
+
+    def similar(a, b):
+        ka, kb = key(a), key(b)
+        if not ka or not kb: return False
+        if ka == kb: return True
+        if (ka in kb or kb in ka) and min(len(ka), len(kb)) / max(len(ka), len(kb)) >= 0.6: return True
+        sa, sb = set(ka), set(kb)
+        return len(sa & sb) / len(sa | sb) >= 0.75
+
+    op_by_id = {o['id']: o for o in ops}
+
+    def db_check(c):
+        """For claims about an operator that quote numbers, check the numbers against the operator's trait text."""
+        ref = resolve('op', c['subject']) if c.get('subject') else None
+        if not ref or not ref['id']:
+            return None
+        o = op_by_id[ref['id']]
+        trait = (o['trait'].get('base') or '') + (o['trait'].get('elite') or '')
+        nums = set(re.findall(r'\+(\d+)', ' '.join(e['quote'] for e in c['evidence'])))
+        if not nums:
+            return None
+        bad = [n for n in nums if '+' + n not in trait and n not in trait]
+        return {'opId': o['id'], 'ok': not bad, 'mismatch': bad}
+
+    for c in ver['claims']:
+        ev = [{'sourceId': post_src(e['post_id']), 'quote': e['quote']} for e in c['evidence']]
+        chk = db_check(c)
+        if chk and not chk['ok'] and any(e['post_id'].startswith('skimg:') for e in c['evidence']):
+            notes.append(f"丢弃图片转录结论（数值与数据库不符 {chk['mismatch']}）：{c['statement'][:40]}")
+            continue
+        claims_out.append({'type': c['type'], 'archetype': c.get('archetype'), 'subject': c.get('subject'), 'phase': c.get('phase'),
+                           'statement': c['statement'], 'evidence': ev, 'dbCheck': chk,
+                           'fromImage': any(e['post_id'].startswith('skimg:') for e in c['evidence']),
+                           'subjectRef': (resolve('op', c['subject']) if c.get('subject') else None)})
+    # attach to archetypes (curated first), else create new archetype groups
+    groups = {}
+    alias_p0 = os.path.join(ROOT, 'raw', 'community', 'archetype_aliases.json')
+    amap0 = jl(alias_p0) if os.path.exists(alias_p0) else {}
+    for c in claims_out:
+        if not c['archetype']: continue
+        c['archetype'] = amap0.get(c['archetype'], c['archetype'])
+        tgt = next((a for a in archetypes if similar(a['name'], c['archetype']) or any(similar(x, c['archetype']) for x in a.get('aliases', []))), None)
+        if tgt is None:
+            g = groups.setdefault(key(c['archetype']), {'name': c['archetype'], 'claims': []})
+            g['claims'].append(c)
+        else:
+            tgt.setdefault('grounded', []).append(c)
+    alias_p = os.path.join(ROOT, 'raw', 'community', 'archetype_aliases.json')
+    amap = jl(alias_p) if os.path.exists(alias_p) else {}
+    for g in list(groups.values()):
+        target = amap.get(g['name'])
+        if target:
+            tgt = next((a for a in archetypes if a['name'] == target), None)
+            if tgt is not None:
+                tgt.setdefault('grounded', []).extend(g['claims']); groups.pop(key(g['name'])); continue
+            g['name'] = target
+    merged_groups = {}
+    for g in groups.values():
+        m = merged_groups.setdefault(g['name'], {'name': g['name'], 'claims': []})
+        m['claims'].extend(g['claims'])
+    groups = merged_groups
+    clues = []
+    for g in groups.values():
+        srcs = sorted({e['sourceId'] for c in g['claims'] for e in c['evidence']})
+        if len(srcs) < 2:
+            clues.extend({**c, 'archetype': g['name']} for c in g['claims'])
+            continue
+        bnames = [b['name'] for b in bonds if b['name'] in g['name']]
+        opref = {}
+        for c in g['claims']:
+            if c['type'] in ('operator_value', 'timeline') and c.get('subject'):
+                rr = resolve('op', c['subject'])
+                if rr['id']: opref[rr['id']] = rr
+        stref = {}
+        for c in g['claims']:
+            if c['type'] == 'strategy_opinion' and c.get('subject'):
+                rr = resolve('strat', c['subject'])
+                if rr['id']: stref[rr['id']] = rr
+        archetypes.append({'name': g['name'], 'aliases': [], 'job': 'agy_grounded', 'bonds': [resolve('bond', x) for x in bnames],
+                           'operators': [{**v, 'role': None} for v in opref.values()], 'strategies': list(stref.values()),
+                           'equipment': [], 'timeline': [], 'winCondition': None, 'modes': None, 'pros': [], 'cons': [], 'bosses': None,
+                           'claims': [], 'grounded': g['claims'], 'agreement': '多来源' if len(srcs) > 1 else '单一来源',
+                           'sources': [{'sourceId': x, 'ref': 'grounded'} for x in srcs], 'datedCurrent': True})
+    for a in archetypes:
+        a.setdefault('grounded', [])
+        for c in a['grounded']:
+            for e in c['evidence']:
+                if e['sourceId'] not in {x['sourceId'] for x in a['sources']}:
+                    a['sources'].append({'sourceId': e['sourceId'], 'ref': 'grounded'})
+    for c in claims_out:
+        if c['type'] == 'strategy_opinion' and c.get('subject'):
+            tiers.append({'strategy': resolve('strat', c['subject']), 'opinion': c['statement'], 'sources': [{'sourceId': e['sourceId']} for e in c['evidence']], 'quotes': [e['quote'] for e in c['evidence']]})
+    notes.append(f"agy 依据本地语料抽取 {ver['stats']['claims']} 条结论，逐条核对原文引文后保留 {ver['stats']['verified']} 条")
+
 items = []
 for i, a in enumerate(a for a in archetypes if a['sources']):
     items.append({'id': f'community.{i + 1:03d}', **{k: v for k, v in a.items() if k != 'job'}, 'jobs': [a['job']],
@@ -202,7 +320,7 @@ out = {'_meta': {'generatedBy': 'scripts/build/build_community.py',
                  'grade': 'D', 'note': '社区攻略整理：玩家经验，未经实测；不参与引擎评分，仅作对照展示',
                  'queries': sorted(set(queries)), 'notes': notes + ([f'已丢弃 {len(dropped)} 条无法追溯的来源（搜索摘要占位/重定向链接）'] if dropped else []),
                  'excludedCount': len(excluded)},
-       'items': items, 'tips': tips, 'strategyOpinions': tiers, 'excluded': excluded}
+       'items': items, 'tips': tips, 'strategyOpinions': tiers, 'clues': clues if 'clues' in dir() else [], 'excluded': excluded}
 json.dump(out, open(os.path.join(CUR, 'community.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 extra_p = os.path.join(CUR, 'sources-extra.json')
 extra = [s for s in (jl(extra_p) if os.path.exists(extra_p) else []) if not s['id'].startswith(('src-community-', 'src-bili-'))]

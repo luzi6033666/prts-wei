@@ -6,6 +6,9 @@ import { RELIABILITY_LABEL, type Reliability } from '@/engine/stacking';
 import { ROLE_LABEL } from '@/engine/roles';
 import { names, EngineNote, OpLink, BondLink, GradeTag, Routes, Phases } from './common';
 import { CommunityBlock, communityFor, StrategyOpinions } from './community';
+import OperationPlanner from '@/components/calculator/OperationPlanner';
+import { PlacementBoard } from '@/components/PlacementBoard';
+import { suggestPlacement } from '@/engine/placement';
 
 const fmt = (n: number | null | undefined) => (n == null ? '无上限' : Number.isInteger(n) ? String(n) : n.toFixed(1));
 
@@ -47,7 +50,7 @@ export function StackerTable({ season, rows }: { season: string; rows: { opId: s
   );
 }
 
-export function BondAnalysis({ season, id }: { season: string; id: string }) {
+export function BondAnalysis({ season, id, full = false }: { season: string; id: string; full?: boolean }) {
   const der = loadDerived(season);
   if (!der) return <NoDerived />;
   const g = der.bonds[id];
@@ -81,6 +84,19 @@ export function BondAnalysis({ season, id }: { season: string; id: string }) {
           </div>
         </Sub>
       )}
+      {(() => {
+        const t = g.lineup.routes.theory; const { d, op } = names(season); const m = d.maps?.[0]; const f = m?.fields[0];
+        if (!t || !f) return null;
+        if (!full) return <Sub title="站位示例"><a className="lnk text-xs" href={`/${season}/guides/bonds/${encodeURIComponent(id.slice(5))}/#analysis`}>在战场格子上查看理论最优阵容的站位示例 →</a></Sub>;
+        const res = suggestPlacement(f, t.opIds.map((id) => { const o = op.get(id)!; return { id, name: o.name, position: o.position ?? null, profession: o.profession, isEgir: o.bondIds.includes('bond.egirShip') }; }), t.pairs ?? []);
+        return (
+          <Sub title="站位示例（理论最优阵容）" note={`${m!.code} ${m!.name} · 场地 1；示意，不考虑攻击范围`}>
+            <PlacementBoard field={f} placements={res.placements} names={Object.fromEntries(t.opIds.map((id) => [id, op.get(id)!.name]))} cell={30} />
+            {res.unsatisfied.length > 0 && <p className="mt-1 text-[11px] text-warn">未满足：{res.unsatisfied.map((p) => `${op.get(p.front)?.name} 在 ${op.get(p.back)?.name} 身前`).join('；')}</p>}
+            <p className="mt-1 text-[11px] text-dim">{res.notes[0]} 更多战场与场地可在 <a className="lnk" href={`/${season}/calculator/?bonds=${encodeURIComponent([id, g.lineup.partnerId].filter(Boolean).join(','))}`}>阵容计算器</a> 中切换。</p>
+          </Sub>
+        );
+      })()}
       <Sub title="叠层路线（运营）"><Phases season={season} phases={g.phases} /></Sub>
       <Sub title="联动策略">
         {g.strategies.length ? <ul className="space-y-1 text-xs">{g.strategies.map((s) => (
@@ -110,6 +126,11 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
       </div>
       <p className="mt-2 text-sm text-ink">{g.summary}</p>
       {g.tips?.length > 0 && <ul className="mt-2 list-disc pl-4 text-xs text-muted">{g.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>}
+      {/二本|晋升|升级调度中心|调度中心升级/.test(names(season).strat.get(id)?.effect ?? '') && (() => {
+        const mode = names(season).d.modes.find((m) => m.id === 'mode.mode_single_10');
+        const lv = Object.values(mode?.shopLevels ?? {}).map((x) => ({ level: x.shopLevel, upgradePrice: x.initialUpgradePrice }));
+        return lv.length ? <Sub title="运营规划（升本时机与晋升奖励）" note="已知规则推演；晋升次数与升本时机可改；以规程等级10的升级价为例"><OperationPlanner levels={lv} rounds={14} defaultDuet={id === 'strat.band_bonus'} /></Sub> : null;
+      })()}
       <StrategyOpinions season={season} id={id} />
       <CommunityBlock season={season} items={communityFor(season, (it) => it.strategies.some((x) => x.id === id))} title="使用该策略的社区流派" />
       {g.linkLevel === 'generic' && <p className="mt-2 text-xs"><Link className="text-accent hover:underline" href={`/${season}/guides/`}>查看当前版本推荐体系 →</Link></p>}

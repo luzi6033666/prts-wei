@@ -25,8 +25,8 @@ export default async function Page({ params }: P) {
   return (
     <div>
       <PageHead kicker="BOND GUIDE · 盟约攻略" title={'【' + b.name + '】玩法'} sub={<span className="flex flex-wrap items-center gap-2"><BondChip season={season} id={b.id} name={b.name} kind={b.kind} /><a href={href.bond(season, b.id) + '#data'} className="lnk text-xs">查看盟约数据（效果原文、数值、成员）→</a></span>} />
-      <p className="text-xs text-muted">本页与盟约详情页「玩法」标签使用同一组件，内容相同。</p>
-      <Section id="analysis" title="选择这个盟约之后怎么玩"><AnalysisSlot season={season} kind="bond" id={b.id} /></Section>
+      <p className="text-xs text-muted">本页与盟约详情页「玩法」标签使用同一组件，另含站位示例。</p>
+      <Section id="analysis" title="选择这个盟约之后怎么玩"><AnalysisSlot season={season} kind="bond" id={b.id} full /></Section>
     </div>
   );
 }

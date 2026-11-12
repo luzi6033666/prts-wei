@@ -1,0 +1,44 @@
+import type { Metadata } from 'next';
+import { MapGrid } from '@/components/MapGrid';
+import { SourceList } from '@/components/Sources';
+import { ConfidenceBadge, Missing, PageHead, Tag } from '@/components/ui';
+import { mapHref, modesText } from '@/lib/enemies';
+import { getView, seasonParams } from '@/lib/view';
+
+export const dynamicParams = false;
+export function generateStaticParams() { return seasonParams(); }
+export const metadata: Metadata = { title: '地图一览' };
+
+export default async function Page({ params }: { params: Promise<{ season: string }> }) {
+  const { season } = await params;
+  const { d } = getView(season);
+  const maps = d.maps ?? [];
+  if (!maps.length) return <div><PageHead kicker="MAP INDEX" title="地图一览" /><Missing reason="该赛季未收录地图数据" /></div>;
+  const srcIds = [...new Set(maps.flatMap((m) => m.sources.map((s) => s.sourceId)))];
+  return (
+    <div>
+      <PageHead kicker="MAP INDEX" title="地图一览"
+        sub={<span>共 {maps.length} 张战场，每张含 {[...new Set(maps.map((m) => m.fields.length))].join('/')} 个场地。可出现模式与 PRTS 战场一览逐张比对{maps.every((m) => m.crossVerified) ? '一致' : '（有差异，见详情）'} <ConfidenceBadge c={maps.every((m) => m.crossVerified) ? 'B' : 'C'} crossVerified={maps.every((m) => m.crossVerified)} /></span>} />
+      <div className="mb-4 text-xs"><SourceList refs={srcIds} /></div>
+      <div className="grid gap-3 md:grid-cols-2">
+        {maps.map((m) => (
+          <a key={m.id} href={mapHref(season, m)} className="frame cut frame-hover block">
+            <div className="cut pnl p-3">
+              <div className="flex flex-wrap items-baseline gap-2">
+                <span className="num text-lg text-accent">{m.code}</span>
+                {m.specialTerrain.map((t) => <Tag key={t.tileKey} tone="yellow">{t.name ?? t.tileKey}</Tag>)}
+                {(m.prts?.devices ?? []).map((x) => <Tag key={x}>{x}</Tag>)}
+              </div>
+              <div className="mt-1 text-xs text-muted">{modesText(m.modeIds, d.modes)}</div>
+              <div className="mt-2 max-w-full overflow-hidden">
+                <MapGrid f={m.fields[0]} cell={12} labels={false} title={m.code + ' 场地1'} />
+              </div>
+              <div className="mt-1 text-[11px] text-dim">场地1 预览 · 权重 {m.weight}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+      <p className="mt-4 text-xs text-dim">每局使用哪张战场按 stageDatasDict 的 weight 从该模式的候选中选取（当前所有战场 weight 均为 50）；三个场地分别在什么情况下使用未在客户端数据中说明，未知。</p>
+    </div>
+  );
+}

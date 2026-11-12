@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import OperatorsBrowser, { type OpRow } from '@/components/OperatorsBrowser';
+import { assetPath } from '@/lib/assets';
 import { PageHead } from '@/components/ui';
 import { profRank } from '@/lib/format';
 import { getView, hasStacking, seasonParams, stackedBondIds } from '@/lib/view';
@@ -12,6 +13,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const { season } = await params;
   const { d } = getView(season);
   const rows: OpRow[] = d.operators.map((o) => ({
+    img: assetPath(season, 'op', o.id),
     id: o.id, name: o.name, en: o.appellation ?? null, prof: o.profession, profName: o.professionName, tier: o.tier, rarity: o.rarity,
     bondIds: o.bondIds, traitType: o.trait.type, trait: o.trait.base ?? '', stack: stackedBondIds(o), hasStack: hasStacking(o), special: o.isSpecial,
   })).sort((a, b) => a.tier - b.tier || profRank(a.prof) - profRank(b.prof) || a.name.localeCompare(b.name, 'zh'));

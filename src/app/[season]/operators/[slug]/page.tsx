@@ -7,6 +7,7 @@ import { MechList, asMechFile, mechFor } from '@/components/MechanicsBlock';
 import { BondChip, EntityLink } from '@/components/BondChip';
 import { Provenance } from '@/components/Sources';
 import { DevData, GameText, KV, Missing, PageHead, Panel, ProfBadge, Rarity, Section, Tag, TierBadge } from '@/components/ui';
+import { Thumb } from '@/components/Thumb';
 import type { Operator, TraitComponent } from '@/lib/schema';
 import { CAP_SCOPE_LABEL, EVENT_LABEL, KIND_LABEL, SKILL_TRIGGER_LABEL, SP_TYPE_LABEL, TARGET_MODE_LABEL, TRIGGER_LABEL, fmtVal, href, tierLabel } from '@/lib/format';
 import { componentBondIds, idFrom, slug, type Relations } from '@/lib/relations';
@@ -163,7 +164,7 @@ export default async function Page({ params }: P) {
     <div>
       <PageHead
         kicker="OPERATOR · 干员"
-        title={<span>{o.name}{o.appellation && <span className="ml-3 text-base font-normal text-muted">{o.appellation}</span>}</span>}
+        title={<span className="flex items-center gap-3"><Thumb season={season} kind="op" id={o.id} size={56} className="cut-sm border border-line2" /><span>{o.name}{o.appellation && <span className="ml-3 text-base font-normal text-muted">{o.appellation}</span>}</span></span>}
         sub={<span className="flex flex-wrap items-center gap-2"><TierBadge tier={o.tier} /><Rarity r={o.rarity} /><ProfBadge prof={o.profession} name={o.professionName} />{o.trait.type && <Tag tone="accent">{o.trait.type}</Tag>}{o.isSpecial && <Tag tone="yellow" title="由策略或盟约生成的特殊单位，不在商店中出现">特殊单位</Tag>}{o.bondIds.map((b) => { const bb = r.bond.get(b); return bb ? <BondChip key={b} season={season} id={b} name={bb.name} kind={bb.kind} /> : null; })}</span>}
         right={<Link href={'/' + season + '/graph/?focus=' + encodeURIComponent(o.id)} className="border border-line2 px-2 py-1 text-xs hover:border-accent hover:text-accent">在关系图中查看 →</Link>}
       />
