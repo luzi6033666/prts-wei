@@ -163,3 +163,28 @@ export function StrategyOpinions({ season, id }: { season: string; id: string })
     </div>
   );
 }
+/** Community co-occurrence (D): among community archetypes that use X, how often each bond / strategy appears. */
+export function communityPairing(season: string, by: { strategyId?: string; bondId?: string }) {
+  const items = loadCommunity(season)?.items ?? [];
+  const hit = items.filter((it) => (by.strategyId ? it.strategies.some((s) => s.id === by.strategyId) : true) && (by.bondId ? it.bonds.some((b) => b.id === by.bondId) : true));
+  const bonds = new Map<string, number>(), strats = new Map<string, number>();
+  for (const it of hit) {
+    for (const b of new Set(it.bonds.map((x) => x.id).filter((x): x is string => !!x))) if (b !== by.bondId) bonds.set(b, (bonds.get(b) ?? 0) + 1);
+    for (const s of new Set(it.strategies.map((x) => x.id).filter((x): x is string => !!x))) if (s !== by.strategyId) strats.set(s, (strats.get(s) ?? 0) + 1);
+  }
+  const sort = (m: Map<string, number>) => [...m.entries()].sort((a, b) => b[1] - a[1]);
+  return { n: hit.length, bonds: sort(bonds), strategies: sort(strats), items: hit };
+}
+
+export function CommunityPairing({ season, strategyId, bondId }: { season: string; strategyId?: string; bondId?: string }) {
+  const p = communityPairing(season, { strategyId, bondId });
+  if (!p.n || (!p.bonds.length && !p.strategies.length)) return null;
+  const { strat } = names(season);
+  return (
+    <div className="mt-4 border-l-2 border-conf-d/60 pl-3 text-xs">
+      <div className="mb-1 text-muted">社区常见搭配（D 级：{p.n} 个社区流派中的出现次数，与引擎推荐分开统计）</div>
+      {p.bonds.length > 0 && <div className="flex flex-wrap items-center gap-1">{p.bonds.slice(0, 8).map(([b, n]) => <BondLink key={b} season={season} id={b} extra={'×' + n} />)}</div>}
+      {p.strategies.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1 text-muted">策略：{p.strategies.slice(0, 6).map(([s, n]) => <a key={s} className="chip" href={href.strat(season, s)}>{strat.get(s)?.name}<small>×{n}</small></a>)}</div>}
+    </div>
+  );
+}

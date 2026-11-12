@@ -130,10 +130,12 @@ _SUB = os.path.join(RAW, 'gamedata', 'tables_subset.json')
 if os.path.exists(_SUB):  # pinned subset committed with the repo (see _meta inside)
     _t = jload(_SUB)
     ct, st, ue = _t['character_table'], _t['skill_table'], _t['uniequip_table']
+    RANGES = _t.get('range_table', {})
 else:  # full tables downloaded by scripts/extract_autochess.py into AGD_CACHE
     ct = jload(os.path.join(CACHE, '6f63c14e27_character_table.json'))
     st = jload(os.path.join(CACHE, '6f63c14e27_skill_table.json'))
     ue = jload(os.path.join(CACHE, '6f63c14e27_uniequip_table.json'))['equipDict']
+    RANGES = jload(os.path.join(CACHE, '6f63c14e27_range_table.json'))
 
 
 def char_info(char_id, tmpl_id):
@@ -265,6 +267,8 @@ def build_season(S):
                 'note': '干员原本技能（默认携带技能，按该阶级养成状态的技能等级）；与卫戍协议特质、盟约效果相互独立',
             },
             'prototype': (p or {}).get('extra_params', {}).get('原型'),
+            'rangeIds': {k: ((c.get('phases') or [{}] * 3)[min(v, len(c.get('phases') or [1]) - 1)] or {}).get('rangeId') if v is not None and c.get('phases') else None
+                         for k, v in (('base', PHASE_NUM.get(stat_a.get('evolvePhase'))), ('elite', PHASE_NUM.get(stat_b.get('evolvePhase'))))},
             'sources': [src(GD, f"charShopChessDatas.{cid}"), src('src-gd-kengxxiao', 'character_table/skill_table'), *( [src(PR)] if p else [])],
             'crossVerified': cross, 'confidence': 'B' if cross else 'C', 'verifiedAt': VERIFIED_AT,
         }
@@ -495,6 +499,7 @@ def build_season(S):
                          'elite': PHASE_NUM.get(v['evolvePhase']), 'level': v['charLevel'], 'skillLevel': v['skillLevel'],
                          'moduleLevel': v['equipLevel']} for k, v in sorted(tier_status.items())],
         'diySlots': sum(1 for s_ in shop.values() if s_['chessType'] == 'DIY'),
+        'ranges': {rid: [[g['row'], g['col']] for g in RANGES[rid]['grids']] for rid in sorted({x for o in ops.values() for x in o['rangeIds'].values() if x and x in RANGES})},
         'sources': [S['gdSource'], S['prtsSource']],
         'counts': {'coreBonds': sum(1 for b in bonds.values() if b['kind'] == 'core'),
                    'additionalBonds': sum(1 for b in bonds.values() if b['kind'] == 'additional'),

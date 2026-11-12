@@ -5,7 +5,7 @@ import { Missing, Tag, TableWrap } from '@/components/ui';
 import { RELIABILITY_LABEL, type Reliability } from '@/engine/stacking';
 import { ROLE_LABEL } from '@/engine/roles';
 import { names, EngineNote, OpLink, BondLink, GradeTag, Routes, Phases } from './common';
-import { CommunityBlock, communityFor, StrategyOpinions } from './community';
+import { CommunityBlock, communityFor, StrategyOpinions, CommunityPairing } from './community';
 import OperationPlanner from '@/components/calculator/OperationPlanner';
 import { PlacementBoard } from '@/components/PlacementBoard';
 import { suggestPlacement } from '@/engine/placement';
@@ -68,6 +68,7 @@ export function BondAnalysis({ season, id, full = false }: { season: string; id:
       <EngineNote />
       <Sub title="成型条件"><ul className="list-disc pl-4 text-sm text-muted">{g.formation.map((f, i) => <li key={i}>{f}</li>)}</ul></Sub>
       <CommunityBlock season={season} items={communityFor(season, (it) => it.bonds.some((x) => x.id === id))} />
+      <CommunityPairing season={season} bondId={id} />
       <Sub title="最佳附加盟约" note="只列出存在干员重合、交叉叠层或事件联动的组合">{comboList(g.bestAdditional)}</Sub>
       <Sub title="最佳辅助核心盟约">{comboList(g.bestCore)}</Sub>
       <Sub title="叠层干员排行" note="按典型每回合层数（一次性层数折算 1/4）排序；典型值依赖可调假设">
@@ -88,7 +89,7 @@ export function BondAnalysis({ season, id, full = false }: { season: string; id:
         const t = g.lineup.routes.theory; const { d, op } = names(season); const m = d.maps?.[0]; const f = m?.fields[0];
         if (!t || !f) return null;
         if (!full) return <Sub title="站位示例"><a className="lnk text-xs" href={`/${season}/guides/bonds/${encodeURIComponent(id.slice(5))}/#analysis`}>在战场格子上查看理论最优阵容的站位示例 →</a></Sub>;
-        const res = suggestPlacement(f, t.opIds.map((id) => { const o = op.get(id)!; return { id, name: o.name, position: o.position ?? null, profession: o.profession, isEgir: o.bondIds.includes('bond.egirShip') }; }), t.pairs ?? []);
+        const res = suggestPlacement(f, t.opIds.map((id) => { const o = op.get(id)!; const rid = o.rangeIds?.base; return { id, name: o.name, position: o.position ?? null, profession: o.profession, isEgir: o.bondIds.includes('bond.egirShip'), range: rid ? (d.season.ranges?.[rid] ?? null) : null }; }), t.pairs ?? []);
         return (
           <Sub title="站位示例（理论最优阵容）" note={`${m!.code} ${m!.name} · 场地 1；示意，不考虑攻击范围`}>
             <PlacementBoard field={f} placements={res.placements} names={Object.fromEntries(t.opIds.map((id) => [id, op.get(id)!.name]))} cell={30} />
@@ -131,6 +132,7 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
         const lv = Object.values(mode?.shopLevels ?? {}).map((x) => ({ level: x.shopLevel, upgradePrice: x.initialUpgradePrice }));
         return lv.length ? <Sub title="运营规划（升本时机与晋升奖励）" note="已知规则推演；晋升次数与升本时机可改；以规程等级10的升级价为例"><OperationPlanner levels={lv} rounds={14} defaultDuet={id === 'strat.band_bonus'} /></Sub> : null;
       })()}
+      <CommunityPairing season={season} strategyId={id} />
       <StrategyOpinions season={season} id={id} />
       <CommunityBlock season={season} items={communityFor(season, (it) => it.strategies.some((x) => x.id === id))} title="使用该策略的社区流派" />
       {g.linkLevel === 'generic' && <p className="mt-2 text-xs"><Link className="text-accent hover:underline" href={`/${season}/guides/`}>查看当前版本推荐体系 →</Link></p>}

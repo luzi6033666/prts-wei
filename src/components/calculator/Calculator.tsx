@@ -341,7 +341,7 @@ function PlacementBox({ l, d }: { l: Lineup; d: SeasonData }) {
   const field = m?.fields[fi];
   const res = useMemo(() => {
     if (!field) return null;
-    const units = l.opIds.map((id) => { const o = d.operators.find((x) => x.id === id)!; return { id, name: o.name, position: o.position ?? null, profession: o.profession, isEgir: o.bondIds.includes('bond.egirShip') }; });
+    const units = l.opIds.map((id) => { const o = d.operators.find((x) => x.id === id)!; const rid = o.rangeIds?.base; return { id, name: o.name, position: o.position ?? null, profession: o.profession, isEgir: o.bondIds.includes('bond.egirShip'), range: rid ? (d.season.ranges?.[rid] ?? null) : null }; });
     return suggestPlacement(field, units, (l.pairs ?? []).map((p) => ({ back: p.back, front: p.front })));
   }, [field, l, d]);
   if (!maps.length) return null;
@@ -356,6 +356,7 @@ function PlacementBox({ l, d }: { l: Lineup; d: SeasonData }) {
       {res && (
         <ul className="mt-2 list-disc pl-4 text-[11px] text-muted">
           {res.satisfied.map((p, i) => <li key={'s' + i}>{names[p.front]} 在 {names[p.back]} 身前 ✓</li>)}
+          {res.placements.some((p) => p.roadCovered != null) && <li>攻击范围覆盖的敌人路线格：{res.placements.filter((p) => p.roadCovered != null).map((p) => `${names[p.opId]} ${p.roadCovered}`).join('，')}</li>}
           {res.unsatisfied.map((p, i) => <li key={'u' + i} className="text-warn">{names[p.front]} 在 {names[p.back]} 身前：{p.why}</li>)}
           {res.unplaced.length > 0 && <li className="text-warn">未能放下：{res.unplaced.map((x) => names[x]).join('、')}</li>}
           {res.notes.map((n, i) => <li key={'n' + i}>{n}</li>)}

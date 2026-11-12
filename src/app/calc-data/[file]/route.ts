@@ -14,10 +14,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   const { d } = getView(file.replace(/\.json$/, ''));
   const skill = (s: (typeof d.operators)[number]['gameSkill']['base']) => s && { skillId: s.skillId, name: s.name, skillType: s.skillType, duration: s.duration, spType: s.spType, spCost: s.spCost, initSp: s.initSp };
   return Response.json({
-    season: { id: d.season.id, name: d.season.name, sequence: d.season.sequence, dataVersion: d.season.dataVersion, isCurrent: d.season.isCurrent, constants: d.season.constants },
+    season: { id: d.season.id, name: d.season.name, sequence: d.season.sequence, dataVersion: d.season.dataVersion, isCurrent: d.season.isCurrent, constants: d.season.constants, ranges: d.season.ranges },
     bonds: d.bonds.map((b) => ({ id: b.id, name: b.name, kind: b.kind, activation: b.activation, memberIds: b.memberIds, effect: { milestones: b.effect.milestones, text: b.effect.text } })),
     operators: d.operators.map((o) => ({
-      id: o.id, name: o.name, tier: o.tier, position: o.position, rarity: o.rarity, profession: o.profession, professionName: o.professionName, isSpecial: o.isSpecial, bondIds: o.bondIds,
+      id: o.id, name: o.name, tier: o.tier, position: o.position, rangeIds: o.rangeIds, rarity: o.rarity, profession: o.profession, professionName: o.professionName, isSpecial: o.isSpecial, bondIds: o.bondIds,
       trait: { type: o.trait.type, base: o.trait.base, elite: o.trait.elite, components: o.trait.components },
       states: o.states, gameSkill: { base: skill(o.gameSkill.base), elite: skill(o.gameSkill.elite) }, equipmentRefIds: o.equipmentRefIds,
     })),

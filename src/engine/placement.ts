@@ -8,7 +8,7 @@
  *  - Enemies walk on road cells; ground units on road cells can block.
  * Heuristics (labelled in UI, not game data): blockers (重装/近卫/先锋/特种 melee) prefer road cells, ranged prefer
  * non-road cells within 2 tiles of a road; chains of “身前” pairs are laid out in a straight line along their facing.
- * Not modelled: attack ranges, enemy routing/timing, which field each mode uses (field 1 has one bench → assumed single player).
+ * Ranged units: attack range from range_table (B) — maximise road cells covered. Not modelled: skill range changes, enemy routing/timing, which field each mode uses (field 1 has one bench → assumed single player).
  */
 export type Dir = 'right' | 'left' | 'up' | 'down';
 const DV: Record<Dir, [number, number]> = { right: [0, 1], left: [0, -1], up: [-1, 0], down: [1, 0] };
@@ -19,8 +19,8 @@ export interface FieldLite {
   palette: { ch: string; kind: string; deploy: string; heightType?: string | null }[];
   goals?: number[][]; spawns?: number[][];
 }
-export interface UnitLite { id: string; name: string; position: string | null; profession: string | null; isEgir?: boolean }
-export interface Placement { opId: string; r: number; c: number; dir: Dir }
+export interface UnitLite { id: string; name: string; position: string | null; profession: string | null; isEgir?: boolean; range?: [number, number][] | null }
+export interface Placement { opId: string; r: number; c: number; dir: Dir; roadCovered?: number }
 export interface PlacementResult { placements: Placement[]; satisfied: { back: string; front: string }[]; unsatisfied: { back: string; front: string; why: string }[]; unplaced: string[]; notes: string[] }
 
 const BLOCKER = new Set(['TANK', 'WARRIOR', 'PIONEER', 'SPECIAL']);
@@ -40,8 +40,25 @@ export function suggestPlacement(field: FieldLite, units: UnitLite[], pairs: { b
   const nearRoad = (r: number, c: number) => { for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) if (road.has(r + dr + ',' + (c + dc))) return true; return false; };
   const byId = new Map(units.map((u) => [u.id, u]));
   const isRanged = (u: UnitLite) => u.position === 'RANGED';
-  const cellScore = (u: UnitLite, r: number, c: number) => {
+  /** road cells inside the unit's attack range when facing dir (range rows point up, cols forward). */
+  const covered = (u: UnitLite, r: number, c: number, dir: Dir) => {
+    if (!u.range?.length) return null;
+    let n = 0;
+    for (const [row, col] of u.range) {
+      const [dr, dc] = dir === 'right' ? [-row, col] : dir === 'left' ? [row, -col] : dir === 'up' ? [-col, -row] : [col, row];
+      if (road.has(r + dr + ',' + (c + dc))) n++;
+    }
+    return n;
+  };
+  const bestDir = (u: UnitLite, r: number, c: number): { dir: Dir; n: number | null } => {
+    let best: { dir: Dir; n: number | null } = { dir: 'right', n: null };
+    for (const d of Object.keys(DV) as Dir[]) { const n = covered(u, r, c, d); if (n != null && (best.n == null || n > best.n)) best = { dir: d, n }; }
+    return best;
+  };
+  const cellScore = (u: UnitLite, r: number, c: number, dir?: Dir) => {
     const onRoad = road.has(r + ',' + c);
+    const cov = dir ? covered(u, r, c, dir) : bestDir(u, r, c).n;
+    if (cov != null && isRanged(u)) return (onRoad ? 0 : 1) + Math.min(cov, 6) * 0.5;
     if (!isRanged(u) && BLOCKER.has(u.profession ?? '')) return onRoad ? 3 : 0.5;
     if (isRanged(u)) return onRoad ? 0 : nearRoad(r, c) ? 2 : 1;
     return onRoad ? 1.5 : 1;
@@ -66,14 +83,14 @@ export function suggestPlacement(field: FieldLite, units: UnitLite[], pairs: { b
       for (let r = 0; r < field.height; r++) for (let c = 0; c < field.width; c++) {
         const cells: [number, number][] = ch.map((_, i) => [r + dr * i, c + dc * i]);
         if (cells.some(([rr, cc], i) => used.has(rr + ',' + cc) || !deployable(rr, cc, isRanged(byId.get(ch[i])!)))) continue;
-        let s = cells.reduce((acc, [rr, cc], i) => acc + cellScore(byId.get(ch[i])!, rr, cc), 0);
+        let s = cells.reduce((acc, [rr, cc], i) => acc + cellScore(byId.get(ch[i])!, rr, cc, dir), 0);
         // a non-阿戈尔 unit standing in front of an 阿戈尔 unit gets devoured (5000 物理伤害)
         for (let i = 0; i + 1 < ch.length; i++) if (byId.get(ch[i])?.isEgir && !byId.get(ch[i + 1])?.isEgir) s -= 1;
         if (!best || s > best.s) best = { cells, dir, s };
       }
     }
     if (!best) { for (let i = 0; i + 1 < ch.length; i++) unsatisfied.push({ back: ch[i], front: ch[i + 1], why: '没有足够长的连续可部署格' }); continue; }
-    best.cells.forEach(([r, c], i) => { used.add(r + ',' + c); placements.push({ opId: ch[i], r, c, dir: best!.dir }); });
+    best.cells.forEach(([r, c], i) => { used.add(r + ',' + c); placements.push({ opId: ch[i], r, c, dir: best!.dir, roadCovered: covered(byId.get(ch[i])!, r, c, best!.dir) ?? undefined }); });
   }
   // remaining units: best free cell, blockers first
   const rest = units.filter((u) => !placements.some((p) => p.opId === u.id))
@@ -89,17 +106,19 @@ export function suggestPlacement(field: FieldLite, units: UnitLite[], pairs: { b
     }
     if (!best) { unplaced.push(u.id); continue; }
     used.add(best.r + ',' + best.c);
-    // face the nearest road cell direction (heuristic)
+    // facing: maximise road cells in attack range; without range data face the nearest road cell
     let dir: Dir = 'right', bd = Infinity;
-    for (const d of Object.keys(DV) as Dir[]) for (let k = 1; k <= 3; k++) { const [dr, dc] = DV[d]; if (road.has(best.r + dr * k + ',' + (best.c + dc * k)) && k < bd) { bd = k; dir = d; } }
-    placements.push({ opId: u.id, r: best.r, c: best.c, dir });
+    const bdir = bestDir(u, best.r, best.c);
+    if (bdir.n != null) dir = bdir.dir;
+    else for (const d of Object.keys(DV) as Dir[]) for (let k = 1; k <= 3; k++) { const [dr, dc] = DV[d]; if (road.has(best.r + dr * k + ',' + (best.c + dc * k)) && k < bd) { bd = k; dir = d; } }
+    placements.push({ opId: u.id, r: best.r, c: best.c, dir, roadCovered: covered(u, best.r, best.c, dir) ?? undefined });
   }
   const satisfied = pairs.filter((p) => !unsatisfied.some((u) => u.back === p.back && u.front === p.front) && placements.some((x) => x.opId === p.back) && placements.some((x) => x.opId === p.front));
   return {
     placements, satisfied, unsatisfied, unplaced,
     notes: [
       '“身前一格”按朝向判定；朝向在部署时选择（PRTS 帮助页）。本方案让“身前”配对沿朝向排成一列。',
-      '阻挡型近战优先放在敌人路线（road）格，远程优先放在路线 2 格内的非路线格；这是启发式，不考虑各干员攻击范围。',
+      '阻挡型近战优先放在敌人路线（road）格；远程按其攻击范围（range_table，B）覆盖的路线格数选择位置与朝向；技能改变范围的情况未计入。',
       '单人模式使用哪个场地未确认；默认场地 1（只有 1 段整备区，推断为单人场地）。多人模式右侧玩家左右镜像。',
     ],
   };

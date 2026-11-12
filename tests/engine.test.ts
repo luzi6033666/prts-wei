@@ -262,6 +262,11 @@ describe('站位推荐', () => {
     for (const p of r.placements) expect(['B', 'C']).toContain(field.grid[p.r][p.c]);
     expect(r.unplaced.length).toBe(1);
   });
+  it('远程按攻击范围覆盖路线格选择朝向', () => {
+    const f2 = { width: 5, height: 3, grid: ['BBBBB', 'BCCCB', 'BBBBB'], palette: field.palette };
+    const r = suggestPlacement(f2, [{ id: 'x', name: 'x', position: 'RANGED', profession: 'SNIPER', range: [[0, 1], [0, 2], [0, 3]] }], []);
+    expect(r.placements[0].roadCovered).toBe(3);
+  });
   it('真实地图：场地 1 可放下 8 人并满足配对', () => {
     const m = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'data', 'seasons', 'regulation-s1', 'maps.json'), 'utf8'));
     const f = m[0].fields[0];

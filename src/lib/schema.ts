@@ -119,6 +119,8 @@ export const Operator = z.object({
     note: z.string(),
   }),
   prototype: z.string().nullable().optional(),
+  /** attack range id per state (character_table phases[elite].rangeId; skills may override) */
+  rangeIds: z.object({ base: z.string().nullable(), elite: z.string().nullable() }).optional(),
   equipmentRefIds: z.array(z.string()),
   ...Provenance,
 });
@@ -201,6 +203,8 @@ export const Season = z.object({
   }),
   tierPricing: z.array(z.object({ tier: z.number(), golden: z.boolean(), buy: z.number(), sell: z.number(), elite: z.number().nullable().optional(), level: z.number(), skillLevel: z.number(), moduleLevel: z.number() })),
   diySlots: z.number(),
+  /** range grids [row, col] (row up, col forward; facing right) from range_table */
+  ranges: z.record(z.array(z.tuple([z.number(), z.number()]))).optional(),
   sources: z.array(z.string()),
   counts: z.record(z.number()),
   buildIssues: z.array(z.string()),
