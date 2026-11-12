@@ -13,7 +13,7 @@
     "lint": "next lint",
     "build:analysis": "tsx scripts/build/build-analysis.ts",
     "prebuild": "npm run -s validate:data && npm run -s build:analysis",
-    "deploy": "wrangler deploy"
+    "deploy": "bash -c 'set -a; [ -f ~/.config/protocol-lab/secrets.env ] && . ~/.config/protocol-lab/secrets.env; set +a; wrangler deploy'"
   },
   "dependencies": {
     "next": "^15.5.29",
