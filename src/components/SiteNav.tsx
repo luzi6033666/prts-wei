@@ -7,7 +7,7 @@ export interface NavSeason { id: string; name: string; sequence: string | null; 
 
 const SEASON_LINKS: [string, string][] = [
   ['', '概览'], ['bonds', '盟约'], ['operators', '干员'], ['strategies', '策略'], ['equipment', '装备'],
-  ['events', '机变'], ['modes', '模式'], ['graph', '关系图'], ['guides', '攻略'], ['calculator', '计算器'],
+  ['events', '机变'], ['modes', '模式'], ['graph', '关系图'], ['guides', '攻略'], ['guides/community', '社区流派'], ['calculator', '计算器'],
 ];
 const GLOBAL_LINKS: [string, string][] = [['/search/', '搜索'], ['/sources/', '来源'], ['/data-status/', '数据状态'], ['/methodology/', '方法']];
 
@@ -18,7 +18,7 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
   const segs = path.split('/').filter(Boolean);
   const inSeason = seasons.some((s) => s.id === segs[0]);
   const season = inSeason ? segs[0] : current;
-  const section = inSeason ? segs[1] ?? '' : path === '/' ? '' : null;
+  const section = inSeason ? (segs[1] === 'guides' && segs[2] === 'community' ? 'guides/community' : segs[1] ?? '') : path === '/' ? '' : null;
   const sObj = seasons.find((s) => s.id === season);
 
   const switchTo = (id: string) => {

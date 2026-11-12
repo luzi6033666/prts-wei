@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-12T10:06:31.882Z",
+ "generatedAt": "2026-11-12T11:58:50.758Z",
  "summary": {
   "regulation-s1": {
    "bonds": 26,
@@ -28,10 +28,16 @@
  },
  "counts": {
   "error": 0,
-  "warn": 19,
-  "info": 139
+  "warn": 3,
+  "info": 140
  },
  "findings": [
+  {
+   "level": "info",
+   "season": "regulation-s1",
+   "check": "phase-unknown",
+   "message": "修订期日期未公布：上线后需关注官方公告并更新 season 定义"
+  },
   {
    "level": "warn",
    "season": "regulation-s1",
@@ -548,70 +554,7 @@
    "season": "alliance-2",
    "check": "trait-unparsed",
    "message": "stacking trait without parsed stacking component",
-   "id": "op.char_258_podego"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-2",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_306_leizi"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-2",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_181_flower"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-2",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_431_ashlok"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-2",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_294_ayer"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-2",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_332_archet"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-2",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_4036_forcer"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-2",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_1039_thorn2"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-2",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
    "id": "op.char_4039_horn"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-2",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_4042_lumen"
   },
   {
    "level": "info",
@@ -1045,56 +988,7 @@
    "season": "alliance-1",
    "check": "trait-unparsed",
    "message": "stacking trait without parsed stacking component",
-   "id": "op.char_306_leizi"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-1",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_348_ceylon"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-1",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_4036_forcer"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-1",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
    "id": "op.char_422_aurora"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-1",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_449_glider"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-1",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_1039_thorn2"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-1",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_134_ifrit"
-  },
-  {
-   "level": "warn",
-   "season": "alliance-1",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_4042_lumen"
   },
   {
    "level": "info",

@@ -5,10 +5,11 @@
  */
 import type { SeasonData, Operator, Bond, Strategy, Equipment } from '@/lib/schema';
 import { analyzeAllPairs, type PairAnalysis, producerTags, consumerTags, EVENT_TAGS } from './synergy';
-import { calculate, type Lineup, type Objective, type CalcResult } from './lineup';
+import { calculate, isGenericFor, STRATEGY_UNITS, type Lineup, type Objective, type CalcResult } from './lineup';
 import { stackersForBond, defaultContext, operatorStacking, type StackerRow } from './stacking';
 import { bondAffinities, profileStrategy, type BondAffinity } from './affinity';
 import { operatorRoles, isGenericStacker, type Role } from './roles';
+import { bestPartners, isInteractionUnit } from './positional';
 
 export interface LineupSummary {
   opIds: string[];
@@ -22,9 +23,12 @@ export interface LineupSummary {
   excluded: { opId: string; reason: string }[];
   conflicts: string[];
   notes: string[];
+  genericIds: string[];
+  pairs: { back: string; front: string; gain: number }[];
+  beneficiaries: number;
 }
 
-export function summarize(l: Lineup | null): LineupSummary | null {
+export function summarize(l: Lineup | null, targets: string[] = [], ops?: Map<string, Operator>): LineupSummary | null {
   if (!l) return null;
   const m = l.metrics;
   return {
@@ -34,8 +38,26 @@ export function summarize(l: Lineup | null): LineupSummary | null {
     perBond: Object.fromEntries(Object.entries(m.perBond).map(([k, v]) => [k, { typical: +v.typical.toFixed(2), floor: +v.floor.toFixed(2), oneShot: v.oneShot }])),
     members: (l.members ?? []).map((x) => ({ opId: x.opId, roles: x.roles, marginal: x.marginal, substituteId: x.substitute?.opId ?? null, breaksActivation: x.breaksActivation, irreplaceable: x.irreplaceable })),
     excluded: (l.excludedWhy ?? []).slice(0, 4).map((x) => ({ opId: x.opId, reason: x.reason })),
-    conflicts: l.conflicts, notes: l.notes,
+    conflicts: l.conflicts, notes: l.notes.filter((n) => !n.startsWith('站位：')),
+    genericIds: ops ? l.opIds.filter((id) => ops.has(id) && isGenericFor(ops.get(id)!, targets)) : [],
+    pairs: (l.pairs ?? []).map((p) => ({ back: p.back, front: p.front, gain: p.gain })),
+    beneficiaries: +l.metrics.beneficiaries.toFixed(1),
   };
+}
+
+/** Guide lineups: target bonds activated by real members; at most 2 non-member stacking/interaction units. */
+export const GUIDE_CONSTRAINTS = { requireRealActivation: true, maxGeneric: 2 } as const;
+
+/** Memoised guide calculation: a strategy only changes the calculator result through multi-bond scoring (众志合一);
+ *  effect replacements / notes are shown on the strategy page itself. */
+const calcCache = new WeakMap<SeasonData, Map<string, CalcResult>>();
+function guideCalc(d: SeasonData, targets: string[], strategyId: string | null, width: number): CalcResult {
+  const sid = strategyId === 'strat.band_amiya' || (strategyId && STRATEGY_UNITS[strategyId]) ? strategyId : null;
+  let m = calcCache.get(d); if (!m) { m = new Map(); calcCache.set(d, m); }
+  const k = targets.join('+') + '|' + (sid ?? '') + '|' + width;
+  let r = m.get(k);
+  if (!r) { r = calculate(d, { targetBondIds: targets, strategyIds: sid ? [sid] : [], beamWidth: width, ...GUIDE_CONSTRAINTS }); m.set(k, r); }
+  return r;
 }
 
 export type RouteKind = 'theory' | 'stable' | 'budget' | 'ceiling';
@@ -47,11 +69,13 @@ export const ROUTE_DESC: Record<RouteKind, string> = {
   ceiling: '优先达成目标盟约高阶段效果（满编），代价是叠层速度或成本',
 };
 
-function routesFrom(r: CalcResult): Partial<Record<RouteKind, LineupSummary>> {
+function routesFrom(r: CalcResult, d: SeasonData): Partial<Record<RouteKind, LineupSummary>> {
+  const ops = new Map(d.operators.map((o) => [o.id, o]));
+  const t = r.input.targetBondIds;
   const pick = (o: Objective) => r.best[o];
   const all = [r.best.overall, r.best.fastest_stacking, r.best.lowest_cost, r.best.easiest, r.best.power, r.best.multi_bond, r.best.full_bond, ...r.pareto].filter((x): x is Lineup => !!x && x.metrics.feasible);
   const stable = all.slice().sort((a, b) => (b.metrics.stackFloor * 2 + b.metrics.stackTypical * 0.25) - (a.metrics.stackFloor * 2 + a.metrics.stackTypical * 0.25))[0] ?? null;
-  return { theory: summarize(pick('overall')) ?? undefined, stable: summarize(stable) ?? undefined, budget: summarize(pick('lowest_cost')) ?? undefined, ceiling: summarize(pick('full_bond')) ?? undefined };
+  return { theory: summarize(pick('overall'), t, ops) ?? undefined, stable: summarize(stable, t, ops) ?? undefined, budget: summarize(pick('lowest_cost'), t, ops) ?? undefined, ceiling: summarize(pick('full_bond'), t, ops) ?? undefined };
 }
 
 export interface Phases { early: string[]; mid: string[]; late: string[]; notes: string[] }
@@ -126,8 +150,8 @@ export function bondGuide(d: SeasonData, bondId: string, pairs: PairAnalysis[], 
   let required: string[] = [], priority: string[] = [];
   const alternatives: Record<string, string[]> = {};
   if (b.kind === 'core') {
-    const r = calculate(d, { targetBondIds: partner ? [bondId, partner] : [bondId], beamWidth: calcWidth });
-    routes = routesFrom(r);
+    const r = guideCalc(d, partner ? [bondId, partner] : [bondId], null, calcWidth);
+    routes = routesFrom(r, d);
     const t = routes.theory;
     if (t) {
       required = t.members.filter((m) => m.irreplaceable).map((m) => m.opId);
@@ -147,8 +171,11 @@ export function bondGuide(d: SeasonData, bondId: string, pairs: PairAnalysis[], 
 }
 
 /* ------------------------------------------------------------------ strategy guide */
+export interface Evidence { bondId: string | null; text: string }
 export interface StrategyRoute {
-  coreId: string; partnerId: string | null; affinity: number; evidence: string[];
+  coreId: string; partnerId: string | null; affinity: number;
+  /** why this core / partner — each line tagged with the bond it is about */
+  evidence: Evidence[];
   routes: Partial<Record<RouteKind, LineupSummary>>;
   equipment: { equipId: string; why: string[] }[];
   phases: Phases;
@@ -157,50 +184,73 @@ export interface StrategyGuide {
   strategyId: string;
   families: string[];
   generic: boolean;
+  /** 'core' = direct core-bond link; 'additional' = only an additional bond links; 'generic' = no link */
+  linkLevel: 'core' | 'additional' | 'generic';
   summary: string;
+  tips: string[];
   routes: StrategyRoute[];
   notRecommended: { bondId: string; why: string }[];
 }
 
+const FAMILY_TIPS: Record<string, string> = {
+  economy: '资金类效果：可以更早升级调度中心或多刷新，把节省的资金换成更早成型。',
+  refresh: '刷新类效果：配合需要找特定干员凑人数的体系（核心盟约 6 人阶段）价值更高。',
+  equipment: '装备类效果：优先给体系内的输出组件携带；【维多利亚】按携带装备数量增益。',
+  elite: '精锐类效果：精锐干员会激活【绝技】，并让特质数值翻倍。',
+  redeploy: '部署/复活类效果：与“部署时叠层”“被击倒时叠层/召唤”的特质联动。',
+  stack_cap: '叠层上限类效果：对“每回合/每场至多叠加”的战斗内叠层干员有效。',
+  active_count: '按激活盟约数量增益：倾向多盟约同时激活的阵容（见计算器“多盟约联动”目标）。',
+};
+
 export function strategyGuide(d: SeasonData, s: Strategy, pairs: PairAnalysis[], calcWidth = 20): StrategyGuide {
   const prof = profileStrategy(s);
   const aff = bondAffinities(d, s);
-  const coreAff = aff.filter((a) => d.bonds.find((b) => b.id === a.bondId)!.kind === 'core');
-  const addAff = aff.filter((a) => d.bonds.find((b) => b.id === a.bondId)!.kind === 'additional');
-  let cores: BondAffinity[] = coreAff.slice(0, 2);
+  const kind = (id: string) => d.bonds.find((b) => b.id === id)!.kind;
+  const name = (id: string) => d.bonds.find((b) => b.id === id)!.name;
+  const coreAff = aff.filter((a) => kind(a.bondId) === 'core');
+  const addAff = aff.filter((a) => kind(a.bondId) === 'additional');
+  const tips = prof.families.map((f) => FAMILY_TIPS[f.id]).filter(Boolean);
+  const pairOf = (a: string, b: string) => pairs.find((p) => (p.a === a && p.b === b) || (p.a === b && p.b === a));
+  let plan: { coreId: string; partnerId: string | null; affinity: number; evidence: Evidence[] }[] = [];
+  let linkLevel: StrategyGuide['linkLevel'];
   let summary: string;
-  if (!cores.length) {
-    // generic strategy: fall back to the strongest core bonds by combination score; say so explicitly
-    const top = [...new Set(pairs.filter((p) => p.grade === 'S').map((p) => p.a))].slice(0, 2);
-    cores = top.map((id) => ({ bondId: id, score: 0, evidence: [{ kind: 'partner', text: '策略与任何核心盟约无机制联动；按盟约组合综合评分最高的体系推荐', weight: 0 }] }));
-    const addTop = addAff[0];
-    summary = addTop ? `无核心盟约联动；与附加盟约【${d.bonds.find((b) => b.id === addTop.bondId)!.name}】存在联动：${addTop.evidence.map((e) => e.text).join('；')}。核心盟约按与该附加盟约的组合评分选择。`
-      : prof.generic ? '通用策略：不改变体系选择，以下按当前版本组合评分推荐。' : `策略作用于${prof.families.map((f) => f.label).join('、') || '通用效果'}，无指定核心盟约。`;
-    if (addTop) {
-      const best = pairs.filter((p) => p.b === addTop.bondId && p.grade !== 'not_recommended').slice(0, 2).map((p) => p.a);
-      if (best.length) cores = best.map((id) => ({ bondId: id, score: 0, evidence: [{ kind: 'partner', text: `与【${d.bonds.find((b) => b.id === addTop.bondId)!.name}】组合评分靠前`, weight: 0 }] }));
-    }
+  if (coreAff.length) {
+    linkLevel = 'core';
+    plan = coreAff.slice(0, 2).map((c) => {
+      const ev: Evidence[] = c.evidence.map((e) => ({ bondId: c.bondId, text: e.text }));
+      const partner = addAff.map((a) => ({ a, p: pairOf(c.bondId, a.bondId) })).filter((x) => x.p && x.p.grade !== 'not_recommended')
+        .sort((x, y) => (y.a.score + y.p!.score) - (x.a.score + x.p!.score))[0];
+      if (partner) ev.push(...partner.a.evidence.map((e) => ({ bondId: partner.a.bondId, text: e.text })), { bondId: partner.a.bondId, text: `【${name(c.bondId)}】+【${name(partner.a.bondId)}】组合：${partner.p!.reasons[0] ?? GRADE_SHORT(partner.p!.grade)}` });
+      const fb = !partner ? pairs.filter((p) => p.a === c.bondId && kind(p.b) === 'additional' && p.grade !== 'not_recommended')[0] : undefined;
+      if (fb) ev.push({ bondId: fb.b, text: `附加盟约按组合评分选择（与策略无直接联动）：${fb.reasons[0] ?? ''}` });
+      return { coreId: c.bondId, partnerId: partner?.a.bondId ?? fb?.b ?? null, affinity: c.score, evidence: ev };
+    });
+    summary = `首选【${name(plan[0].coreId)}】：${coreAff[0].evidence.map((e) => e.text).join('；')}`;
+  } else if (addAff.length) {
+    linkLevel = 'additional';
+    const a = addAff[0];
+    const cores = pairs.filter((p) => p.b === a.bondId && p.grade !== 'not_recommended').slice(0, 2);
+    plan = cores.map((p) => ({
+      coreId: p.a, partnerId: a.bondId, affinity: 0,
+      evidence: [...a.evidence.map((e) => ({ bondId: a.bondId, text: e.text })), { bondId: p.a, text: `核心盟约按与【${name(a.bondId)}】的组合评分选择：${p.reasons[0] ?? GRADE_SHORT(p.grade)}` }],
+    }));
+    summary = `与核心盟约无直接联动；与附加盟约【${name(a.bondId)}】联动：${a.evidence.map((e) => e.text).join('；')}。`;
   } else {
-    summary = `首选【${d.bonds.find((b) => b.id === cores[0].bondId)!.name}】：${cores[0].evidence.map((e) => e.text).join('；')}`;
+    linkLevel = 'generic';
+    summary = '通用策略：与任何盟约都没有机制联动，不改变体系选择。按“当前版本推荐体系”选择核心盟约即可。';
   }
-  const routes: StrategyRoute[] = cores.map((c) => {
-    const pairFor = (other: string) => pairs.find((p) => (p.a === c.bondId && p.b === other) || (p.b === c.bondId && p.a === other));
-    const partnerAff = addAff.map((a) => ({ a, p: pairFor(a.bondId) })).filter((x) => x.p && x.p.grade !== 'not_recommended')
-      .sort((x, y) => (y.a.score + y.p!.score) - (x.a.score + x.p!.score))[0];
-    const fallback = pairs.filter((p) => p.a === c.bondId && d.bonds.find((b) => b.id === p.b)!.kind === 'additional' && p.grade !== 'not_recommended')[0];
-    const partnerId = partnerAff?.a.bondId ?? fallback?.b ?? null;
-    const targets = partnerId ? [c.bondId, partnerId] : [c.bondId];
-    const r = calculate(d, { targetBondIds: targets, strategyIds: [s.id], beamWidth: calcWidth });
-    const routes = routesFrom(r);
-    const ev = c.evidence.map((e) => e.text);
-    if (partnerAff) ev.push(...partnerAff.a.evidence.map((e) => e.text));
-    else if (fallback) ev.push(`附加盟约按组合评分选择：${fallback.reasons[0] ?? ''}`);
-    return { coreId: c.bondId, partnerId, affinity: c.score, evidence: ev, routes, equipment: equipmentFor(d, targets), phases: phasesFor(d, targets, routes.theory?.opIds) };
+  const routes: StrategyRoute[] = plan.map((c) => {
+    const targets = c.partnerId ? [c.coreId, c.partnerId] : [c.coreId];
+    const r = guideCalc(d, targets, s.id, calcWidth);
+    const routes = routesFrom(r, d);
+    return { ...c, routes, equipment: equipmentFor(d, targets), phases: phasesFor(d, targets, routes.theory?.opIds) };
   });
-  const notRecommended = cores.length ? pairs.filter((p) => p.a === cores[0].bondId && p.grade === 'not_recommended').slice(0, 5)
+  const notRecommended = plan.length ? pairs.filter((p) => p.a === plan[0].coreId && p.grade === 'not_recommended').slice(0, 5)
     .map((p) => ({ bondId: p.b, why: p.cautions[0] ?? '无联动' })) : [];
-  return { strategyId: s.id, families: prof.families.map((f) => f.label), generic: prof.generic, summary, routes, notRecommended };
+  return { strategyId: s.id, families: prof.families.map((f) => f.label), generic: linkLevel === 'generic', linkLevel, summary, tips, routes, notRecommended };
 }
+
+const GRADE_SHORT = (g: PairAnalysis['grade']) => ({ S: 'S 级组合', A: 'A 级组合', B: 'B 级组合', C: 'C 级组合', conditional: '特定条件成立', not_recommended: '无联动' })[g];
 
 /* ------------------------------------------------------------------ operator advice */
 export interface OperatorAdvice {
@@ -212,6 +262,9 @@ export interface OperatorAdvice {
   strategies: { strategyId: string; why: string }[];
   alternatives: { opId: string; why: string }[];
   irreplaceable: { value: boolean; why: string };
+  /** interaction units (阿米娅/铃兰/华法琳/塞雷娅/帕拉斯…): best units to stand in front of / behind */
+  partners: { opId: string; role: 'front' | 'behind'; gain: number; why: string }[];
+  priceNote: string | null;
 }
 
 export function operatorAdvice(d: SeasonData, op: Operator, pairs: PairAnalysis[]): OperatorAdvice {
@@ -250,7 +303,8 @@ export function operatorAdvice(d: SeasonData, op: Operator, pairs: PairAnalysis[
   const irreplaceable = unique.length
     ? { value: true, why: `特质类型独有：${unique.map((c) => c.raw).join('；')}` }
     : alternatives.length ? { value: false, why: `有 ${alternatives.length} 名可替代干员` } : { value: true, why: '没有找到提供同类效果的同盟约干员' };
-  return { opId: op.id, roles: operatorRoles(op), stacks, stacksElite, combos, strategies: strategies.slice(0, 10), alternatives: alternatives.slice(0, 6), irreplaceable };
+  const partners = isInteractionUnit(op) ? bestPartners(op, d.operators, ctx) : [];
+  return { opId: op.id, roles: operatorRoles(op), stacks, stacksElite, combos, strategies: strategies.slice(0, 10), alternatives: alternatives.slice(0, 6), irreplaceable, partners, priceNote: op.states.base.price?.note ?? null };
 }
 
 /* ------------------------------------------------------------------ equipment reverse */

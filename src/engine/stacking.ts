@@ -28,6 +28,10 @@ export interface StackEstimate {
   usedAssumptions: (keyof Assumptions)[];
   notes: string[];
   raw: string;
+  /** layer-raising events per round (used by 阿米娅-type modifiers) */
+  perRoundEvents: number;
+  /** layers per single event */
+  amount: number;
 }
 
 /** Context in which an operator's trait is evaluated. */
@@ -47,18 +51,27 @@ export interface StackContext {
   assumptions: Assumptions;
   ops: Map<string, Operator>;
   bonds: Map<string, Bond>;
+  /** per-battle stacking cap modifiers from other units (Mon3tr / 凛御银灰 / 薇薇安娜): cap' = floor(cap × mul) + add */
+  capMod?: (opId: string) => { mul: number; add: number } | undefined;
+}
+
+const baseCache = new WeakMap<SeasonData, { ops: Map<string, Operator>; bonds: Map<string, Bond>; all: Set<string> }>();
+function base(d: SeasonData) {
+  let b = baseCache.get(d);
+  if (!b) { b = { ops: new Map(d.operators.map((o) => [o.id, o])), bonds: new Map(d.bonds.map((x) => [x.id, x])), all: new Set(d.bonds.map((x) => x.id)) }; baseCache.set(d, b); }
+  return b;
 }
 
 export function defaultContext(d: SeasonData, overrides: Partial<StackContext> = {}): StackContext {
-  const ops = new Map(d.operators.map((o) => [o.id, o]));
+  const { ops, bonds, all } = base(d);
   return {
-    activeBondIds: new Set(d.bonds.map((b) => b.id)),
+    activeBondIds: all,
     opBonds: (id) => ops.get(id)?.bondIds ?? [],
     board: [],
     investorMultiplier: 1,
     assumptions: DEFAULT_ASSUMPTIONS,
     ops,
-    bonds: new Map(d.bonds.map((b) => [b.id, b])),
+    bonds,
     ...overrides,
   };
 }
@@ -183,7 +196,13 @@ export function estimateComponent(c: TraitComponent, op: Operator | null, elite:
       ev.used.forEach((u) => used.add(u));
       if (ev.note) notes.push(ev.note);
       rel = ev.rel;
-      const capV = c.cap?.value ?? null;
+      let capV = c.cap?.value ?? null;
+      const mod = op && trig.includes('in_battle') ? ctx.capMod?.(op.id) : undefined;
+      if (capV != null && mod && (mod.mul !== 1 || mod.add !== 0)) {
+        const nv = Math.floor(capV * mod.mul) + mod.add;
+        notes.push(`叠层上限被友方修正：${capV} → ${nv}（合成方式为假设）`);
+        capV = nv;
+      }
       if (Number.isNaN(ev.n)) {
         typical = capV != null ? capV * a.conditionalCapShare : amount * a.uncappedEventsPerBattle;
         floor = 0;
@@ -209,9 +228,10 @@ export function estimateComponent(c: TraitComponent, op: Operator | null, elite:
   if (c.temporary) notes.push('临时层数：仅当场战斗有效（需经特质转化为固定层数，见乌萨斯相关干员）');
   if (c.worksInDeck) notes.push('在整备区也生效，不占战场位置');
   if (c.kind === 'convert_temp_layers') notes.push('将临时层数转化为固定层数，不新增层数总量');
+  const perRoundEvents = typical > 0 ? (amount > 0 ? typical / amount : 0) : 0;
   return targets.map((bondId) => ({
     bondId, oneShot, floor, typical, ceiling, temporary: !!c.temporary,
-    reliability: rel, requiresActive: !!c.requiresActive, usedAssumptions: [...used], notes, raw: c.raw,
+    reliability: rel, requiresActive: !!c.requiresActive, usedAssumptions: [...used], notes, raw: c.raw, perRoundEvents, amount,
   })).filter((e) => !e.requiresActive || ctx.activeBondIds.has(e.bondId) || ctx.activeBondIds.size === 0);
 }
 
@@ -261,9 +281,9 @@ export interface StackerRow {
 
 export function stackersForBond(d: SeasonData, bondId: string, ctxOverrides: Partial<StackContext> = {}): StackerRow[] {
   const rows: StackerRow[] = [];
+  const ctx = defaultContext(d, ctxOverrides);
   for (const op of d.operators) {
     // evaluate with the operator itself counted as owner; relative targets use the operator's own bonds
-    const ctx = defaultContext(d, ctxOverrides);
     const b = operatorStacking(op, false, ctx);
     const e = operatorStacking(op, true, ctx);
     const hb = b.byBond[bondId] ?? null, he = e.byBond[bondId] ?? null;

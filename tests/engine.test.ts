@@ -4,7 +4,8 @@ import type { SeasonData, Operator } from '@/lib/schema';
 import { computeActivation } from '@/engine/activation';
 import { defaultContext, operatorStacking, estimateSkillCasts } from '@/engine/stacking';
 import { DEFAULT_ASSUMPTIONS } from '@/engine/assumptions';
-import { calculate, evaluate as _evaluate } from '@/engine/lineup';
+import { calculate, evaluateLineup, isGenericFor } from '@/engine/lineup';
+import { strategyGuide, analyzeAllPairs } from '@/engine/guides';
 import { analyzePair } from '@/engine/synergy';
 import { bondAffinities } from '@/engine/affinity';
 import { buildRelations } from '@/lib/relations';
@@ -179,5 +180,47 @@ describe('组合分析与关系索引', () => {
   it('关系索引双向一致：盟约成员 ⇔ 干员所属盟约', () => {
     const r = buildRelations(d);
     for (const [b, ms] of r.bondMembers) for (const m of ms) expect(r.op.get(m)!.bondIds).toContain(b);
+  });
+});
+describe('v2：特殊特质与约束', () => {
+  const ids = (...n: string[]) => n.map((x) => op(x).id);
+  it('特质改价：真理/至简购买价格为 1', () => {
+    expect(op('真理').states.base.price?.buy).toBe(1);
+    expect(op('至简').states.base.price?.buy).toBe(1);
+  });
+  it('华法琳赋予他人的特质不会被当成自身叠层', () => {
+    expect(op('华法琳').trait.components.base.some((c) => c.kind === 'add_layers')).toBe(false);
+  });
+  it('站位配对一对一：同一干员不会同时作为多名“身前一格”对象', () => {
+    const l = evaluateLineup(d, { targetBondIds: [bond('萨尔贡')] }, ids('鸿雪', '帕拉斯', '空弦', '渡桥', '佩佩', '森蚺'));
+    const fronts = (l.pairs ?? []).map((p) => p.front);
+    expect(new Set(fronts).size).toBe(fronts.length);
+    const backs = (l.pairs ?? []).map((p) => p.back);
+    expect(new Set(backs).size).toBe(backs.length);
+  });
+  it('阿米娅为身前干员每次叠层额外 +1', () => {
+    const t = { targetBondIds: [bond('萨尔贡')] };
+    const without = evaluateLineup(d, t, ids('鸿雪', '佩佩', '森蚺', '灰喉'));
+    const withA = evaluateLineup(d, t, ids('鸿雪', '佩佩', '森蚺', '阿米娅'));
+    expect(withA.metrics.perBond[bond('萨尔贡')].typical).toBeGreaterThan(without.metrics.perBond[bond('萨尔贡')].typical);
+  });
+  it('真实成员约束：靠【调和】凑数时判定为不可行', () => {
+    const board = ids('鸿雪', '佩佩', '魔王');
+    expect(evaluateLineup(d, { targetBondIds: [bond('萨尔贡')] }, board).metrics.feasible).toBe(true);
+    expect(evaluateLineup(d, { targetBondIds: [bond('萨尔贡')], requireRealActivation: true }, board).metrics.feasible).toBe(false);
+  });
+  it('非成员组件数量上限被遵守', () => {
+    const r = calculate(d, { targetBondIds: [bond('萨尔贡')], maxGeneric: 1, beamWidth: 12 });
+    for (const l of Object.values(r.best)) if (l) expect(l.opIds.filter((x) => isGenericFor(op(d.operators.find((o) => o.id === x)!.name), [bond('萨尔贡')])).length).toBeLessThanOrEqual(1);
+  });
+  it('森蚺策略自动加入“暴躁铁皮”', () => {
+    const r = calculate(d, { targetBondIds: [bond('精准')], strategyIds: ['strat.band_mech'], beamWidth: 8 });
+    expect(r.best.overall!.opIds).toContain(d.operators.find((o) => o.name === '“暴躁铁皮”')!.id);
+  });
+  it('通用策略不再输出虚构的体系路线', () => {
+    const s = d.strategies.find((x) => x.name === '坚不可摧')!;
+    const g = strategyGuide(d, s, analyzeAllPairs(d), 8);
+    expect(g.linkLevel).toBe('generic');
+    expect(g.routes.length).toBe(0);
   });
 });

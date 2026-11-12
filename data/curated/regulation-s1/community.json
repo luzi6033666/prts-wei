@@ -1,0 +1,1095 @@
+{
+ "_meta": {
+  "generatedBy": "scripts/build/build_community.py",
+  "tool": "B站公开 API 检索（scripts/research/bili_search.py）+ 人工整理；agy 联网检索结果仅保留带具体 URL 的条目",
+  "grade": "D",
+  "note": "社区攻略整理：玩家经验，未经实测；不参与引擎评分，仅作对照展示",
+  "queries": [],
+  "notes": [
+   "agy 检索输出 4 份未发布：其来源链接存在占位或无法核实（含不存在的 BV 号），仅作为原始记录保留在 raw/community/"
+  ],
+  "excludedCount": 0
+ },
+ "items": [
+  {
+   "id": "community.001",
+   "name": "一本复奏流",
+   "aliases": [
+    "复奏分队一本流",
+    "复奏一本"
+   ],
+   "bonds": [
+    {
+     "raw": "莱塔尼亚",
+     "id": "bond.lethaniaShip"
+    },
+    {
+     "raw": "精准",
+     "id": "bond.preciShip"
+    },
+    {
+     "raw": "奥术",
+     "id": "bond.arcaneShip"
+    }
+   ],
+   "operators": [
+    {
+     "raw": "霍尔海雅",
+     "id": "op.char_4027_heyak",
+     "role": "雅雅；精准/奥术叠层"
+    },
+    {
+     "raw": "复奏",
+     "id": "op.char_4031_liesel",
+     "role": null
+    }
+   ],
+   "strategies": [
+    {
+     "raw": "二重奏",
+     "id": "strat.band_bonus"
+    }
+   ],
+   "equipment": [],
+   "timeline": [
+    {
+     "phase": "一本（约前 3 回合）",
+     "actions": "留在一本，靠碰对子做三连拿“晋升奖励”（三连会额外给一张更高一阶的干员），复奏分队每回合首次晋升再多一次奖励。【BV1eDWM6CEGF 术语表；BV1qEWt6TELq 标题：“1本待3回合然后跳4本碰5本”】"
+    },
+    {
+     "phase": "跳四本/碰五",
+     "actions": "攒够后直接升到四本，三连碰出五本干员。构筑以 1/4/5/6 阶为主，2/3 阶只作过渡。【BV1eDWM6CEGF 置顶评论】"
+    },
+    {
+     "phase": "成型",
+     "actions": "常见收尾为莱塔尼亚 + 精准/奥术（“雅雅”即霍尔海雅）；也有复奏乌萨斯、复奏伊比利亚、复奏阿戈尔等变体。【BV1mwW86dEoC、BV1XAW163EVx、BV1ADWT6RETh、BV1wJW16hE1R、BV1CDWD6CELB、BV1aTWm6jEa1 标题与简介】"
+    }
+   ],
+   "winCondition": "尽早拿到多张五本干员，围绕精准/奥术叠层成型",
+   "modes": null,
+   "pros": [
+    "保下限、提高通关率（作者观点）",
+    "上限高、变阵灵活"
+   ],
+   "cons": [
+    "与需要 1~6 阶每阶都有干员的大盟约相性差，后转这类盟约会落后层数（作者观点）",
+    "联机组排时复奏易被抢（BV1xHWL62EkM 置顶）"
+   ],
+   "bosses": null,
+   "claims": [
+    "血狼直播：复奏莱塔尼亚叠到 600 层精准奥术（BV1mwW86dEoC 标题）"
+   ],
+   "agreement": "多个 UP 主一致认为复奏分队是本赛季最强策略之一",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1eDWM6CEGF",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1hFW36LEJz",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1FoWj6kEBs",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1qEWt6TELq",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1mwW86dEoC",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1XAW163EVx",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1ADWT6RETh",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1adWM6gEw3",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1suWu6hEgm",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1wJW16hE1R",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1CDWD6CELB",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1aTWm6jEa1",
+     "ref": "video"
+    }
+   ],
+   "datedCurrent": true,
+   "jobs": [
+    "bili_curated"
+   ],
+   "confidence": "D",
+   "status": "current"
+  },
+  {
+   "id": "community.002",
+   "name": "二本森蚺精灵奥",
+   "aliases": [
+    "森蚺精灵奥",
+    "精灵奥大丑",
+    "精灵奥铁皮"
+   ],
+   "bonds": [
+    {
+     "raw": "精准",
+     "id": "bond.preciShip"
+    },
+    {
+     "raw": "灵巧",
+     "id": "bond.skillfulShip"
+    },
+    {
+     "raw": "奥术",
+     "id": "bond.arcaneShip"
+    },
+    {
+     "raw": "远见",
+     "id": "bond.visiShip"
+    },
+    {
+     "raw": "莱塔尼亚",
+     "id": "bond.lethaniaShip"
+    }
+   ],
+   "operators": [
+    {
+     "raw": "暴躁铁皮",
+     "id": "op.char_618_acrbot",
+     "role": "“大丑”，森蚺分队给的 4 装备位特殊干员"
+    },
+    {
+     "raw": "霍尔海雅",
+     "id": "op.char_4027_heyak",
+     "role": "雅雅"
+    },
+    {
+     "raw": "黑键",
+     "id": "op.char_4046_ebnhlz",
+     "role": "找不到霍尔海雅时的替代"
+    }
+   ],
+   "strategies": [
+    {
+     "raw": "暴躁铁皮",
+     "id": "strat.band_mech"
+    }
+   ],
+   "equipment": [],
+   "timeline": [
+    {
+     "phase": "二本",
+     "actions": "在二本运营（流派名即“二本”）；森蚺分队第 1 回合给“暴躁铁皮”。【BV1poWu6bENz、BV1ngWN65ETN 标题；策略效果见数据库】"
+    },
+    {
+     "phase": "中后期",
+     "actions": "核心是精准和灵巧，奥术不开也能过；找不到霍尔海雅就抓黑键、不开奥术，之后多抓精准体系的叠层卡，也可以开三莱塔尼亚。【BV1jMWM6VE5n 置顶评论】"
+    }
+   ],
+   "winCondition": "暴躁铁皮 + 精准/灵巧（/奥术）叠层输出",
+   "modes": null,
+   "pros": [
+    "道中能兜底、BOSS 有播报（作者观点）",
+    "上手简单、适应性强（BV1v2WK6BEqm 标题：“适应性极强，胜率极高”）"
+   ],
+   "cons": [
+    "有主播认为“大丑二本流是最亏的…要迅速去找到三不屈”（BV18gWm65EUF 标题）"
+   ],
+   "bosses": null,
+   "claims": [],
+   "agreement": "多来源一致；“精灵奥”= 精准 + 灵巧 + 奥术（多个标题中以“精准灵巧大丑”“ban精准奥术”等形式出现，属推断）",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1poWu6bENz",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1jMWM6VE5n",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1ngWN65ETN",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV19fWG69E7m",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1HMWN61EV9",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1uzWT6AELx",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1v2WK6BEqm",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV18gWm65EUF",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1ZMWd6mEow",
+     "ref": "video"
+    }
+   ],
+   "datedCurrent": true,
+   "jobs": [
+    "bili_curated"
+   ],
+   "confidence": "D",
+   "status": "current"
+  },
+  {
+   "id": "community.003",
+   "name": "森蚺乌萨斯刷砾机",
+   "aliases": [
+    "沙砾机",
+    "爱砾TV",
+    "999乌萨斯大丑"
+   ],
+   "bonds": [
+    {
+     "raw": "乌萨斯",
+     "id": "bond.ursusShip"
+    },
+    {
+     "raw": "不屈",
+     "id": "bond.indomShip"
+    },
+    {
+     "raw": "卡西米尔",
+     "id": "bond.kazimierzShip"
+    }
+   ],
+   "operators": [
+    {
+     "raw": "暴躁铁皮",
+     "id": "op.char_618_acrbot",
+     "role": "大丑"
+    },
+    {
+     "raw": "砾",
+     "id": "op.char_237_gravel",
+     "role": null
+    }
+   ],
+   "strategies": [
+    {
+     "raw": "暴躁铁皮",
+     "id": "strat.band_mech"
+    }
+   ],
+   "equipment": [],
+   "timeline": [
+    {
+     "phase": "全程",
+     "actions": "森蚺分队的另一种打法，围绕砾与乌萨斯叠层；有视频称乌萨斯可叠到 999 层。运营细节为一图流图片，本站未能读取。【BV1X3WK6aE7u、BV1CgW86nE5V、BV1ZMWd6mEow 标题】"
+    }
+   ],
+   "winCondition": null,
+   "modes": null,
+   "pros": [],
+   "cons": [],
+   "bosses": null,
+   "claims": [
+    "乌萨斯 999 层（BV1CgW86nE5V、BV169WD6rE5D 标题）"
+   ],
+   "agreement": "多来源提及，具体运营未能从文字资料确认",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1X3WK6aE7u",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1CgW86nE5V",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1ZMWd6mEow",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1DBWX68Eyk",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1g9WS6XEGP",
+     "ref": "video"
+    }
+   ],
+   "datedCurrent": true,
+   "jobs": [
+    "bili_curated"
+   ],
+   "confidence": "D",
+   "status": "current"
+  },
+  {
+   "id": "community.004",
+   "name": "森蚺机甲维多利亚",
+   "aliases": [
+    "大丑维多利亚"
+   ],
+   "bonds": [
+    {
+     "raw": "维多利亚",
+     "id": "bond.victoriaShip"
+    },
+    {
+     "raw": "灵巧",
+     "id": "bond.skillfulShip"
+    }
+   ],
+   "operators": [
+    {
+     "raw": "暴躁铁皮",
+     "id": "op.char_618_acrbot",
+     "role": "机甲"
+    }
+   ],
+   "strategies": [
+    {
+     "raw": "暴躁铁皮",
+     "id": "strat.band_mech"
+    }
+   ],
+   "equipment": [
+    "博士投影",
+    "变形同构体"
+   ],
+   "timeline": [
+    {
+     "phase": "前 7 回合",
+     "actions": "兜底能力强（作者观点）。"
+    },
+    {
+     "phase": "后期",
+     "actions": "需要博士投影 + 转职（变形同构体）机甲，并凑齐较好的装备，最好再凑一个灵巧提升攻速。【BV1bGW46pEdA 简介】"
+    }
+   ],
+   "winCondition": "转职后的暴躁铁皮携带多件装备输出",
+   "modes": null,
+   "pros": [
+    "前期兜底强、后期上限高"
+   ],
+   "cons": [
+    "后期成型困难",
+    "机甲打不了飞行，需要队友处理"
+   ],
+   "bosses": null,
+   "claims": [],
+   "agreement": "单一来源",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1bGW46pEdA",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1UYW26zETg",
+     "ref": "video"
+    }
+   ],
+   "datedCurrent": true,
+   "jobs": [
+    "bili_curated"
+   ],
+   "confidence": "D",
+   "status": "current"
+  },
+  {
+   "id": "community.005",
+   "name": "电表倒转",
+   "aliases": [
+    "永久电表倒转"
+   ],
+   "bonds": [
+    {
+     "raw": "远见",
+     "id": "bond.visiShip"
+    },
+    {
+     "raw": "奇迹",
+     "id": "bond.miraShip"
+    },
+    {
+     "raw": "投资人",
+     "id": "bond.investShip"
+    },
+    {
+     "raw": "炎",
+     "id": "bond.yanShip"
+    },
+    {
+     "raw": "助力",
+     "id": "bond.deputShip"
+    },
+    {
+     "raw": "叙拉古",
+     "id": "bond.siracusaShip"
+    },
+    {
+     "raw": "灵巧",
+     "id": "bond.skillfulShip"
+    },
+    {
+     "raw": "精准",
+     "id": "bond.preciShip"
+    }
+   ],
+   "operators": [
+    {
+     "raw": "渡桥",
+     "id": "op.char_4147_mitm",
+     "role": null
+    },
+    {
+     "raw": "云迹",
+     "id": "op.char_4165_ctrail",
+     "role": null
+    },
+    {
+     "raw": "空弦",
+     "id": "op.char_332_archet",
+     "role": "三本最高优先级"
+    },
+    {
+     "raw": "青枳",
+     "id": "op.char_488_buildr",
+     "role": null
+    },
+    {
+     "raw": "真理",
+     "id": "op.char_195_glassb",
+     "role": "二本经济"
+    },
+    {
+     "raw": "奥斯塔",
+     "id": "op.char_346_aosta",
+     "role": "二本经济"
+    },
+    {
+     "raw": "星极",
+     "id": "op.char_274_astesi",
+     "role": "奇迹，容易碰"
+    },
+    {
+     "raw": "水灯心",
+     "id": "op.char_4177_brigid",
+     "role": "灵巧兜底"
+    },
+    {
+     "raw": "奥尔佳",
+     "id": "op.char_4245_alga",
+     "role": null
+    },
+    {
+     "raw": "吉星",
+     "id": "op.char_4203_kichi",
+     "role": null
+    },
+    {
+     "raw": "忍冬",
+     "id": "op.char_4026_vulpis",
+     "role": null
+    },
+    {
+     "raw": "复奏",
+     "id": "op.char_4031_liesel",
+     "role": null
+    },
+    {
+     "raw": "伊桑",
+     "id": "op.char_355_ethan",
+     "role": null
+    }
+   ],
+   "strategies": [],
+   "equipment": [
+    "随身身份牌"
+   ],
+   "timeline": [
+    {
+     "phase": "开局",
+     "actions": "不能 ban 炎、投资人、远见、奇迹；助力有最好。叙拉古的二本、三本各有一张免费刷新的经济牌，尽量别 ban。【BV1CvWM69EcV 简介】"
+    },
+    {
+     "phase": "二本",
+     "actions": "留对子升二本，然后赖在二本找渡桥和云迹；身份牌 +3、“工牌”每回合 +1 也不错；其余拿真理、奥斯塔等二本经济牌，星极容易碰；尽量保证每回合都触发复奏。【同上】"
+    },
+    {
+     "phase": "三本",
+     "actions": "碰出的三本最高优先空弦，然后青枳；留一个灵巧（水灯心兜底很强）；奥尔佳给的装备能提供战斗力；吉星可检索一阶；空弦、渡桥越早出越好，很早开始打钱就会滚雪球。【同上】"
+    },
+    {
+     "phase": "成型",
+     "actions": "单机最快约 13 回合成型（“永久电表倒转”），联机用不了这一套。【同上】"
+    }
+   ],
+   "winCondition": "远见等经济盟约叠层带来持续资金（“电表倒转”）",
+   "modes": null,
+   "pros": [
+    "单机成功率高（作者观点）"
+   ],
+   "cons": [
+    "倒转时间极长，叠精准运气不好就叠不满奇迹",
+    "联机只能打普通版"
+   ],
+   "bosses": null,
+   "claims": [
+    "最快 13 回合成型（BV1CvWM69EcV 简介）"
+   ],
+   "agreement": "多个视频，细节主要来自单一简介",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1CvWM69EcV",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1jEWx68EFC",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1mKWu6YEbz",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1VGWQ68Ey1",
+     "ref": "video"
+    }
+   ],
+   "datedCurrent": true,
+   "jobs": [
+    "bili_curated"
+   ],
+   "confidence": "D",
+   "status": "current"
+  },
+  {
+   "id": "community.006",
+   "name": "速本歌蒂阿戈尔",
+   "aliases": [
+    "歌蒂阿戈尔"
+   ],
+   "bonds": [
+    {
+     "raw": "阿戈尔",
+     "id": "bond.egirShip"
+    },
+    {
+     "raw": "坚守",
+     "id": "bond.steadShip"
+    },
+    {
+     "raw": "助力",
+     "id": "bond.deputShip"
+    }
+   ],
+   "operators": [
+    {
+     "raw": "克莱门莎",
+     "id": "op.char_4231_clemnt",
+     "role": "BOSS 战输出"
+    },
+    {
+     "raw": "歌蕾蒂娅",
+     "id": "op.char_474_glady",
+     "role": null
+    }
+   ],
+   "strategies": [
+    {
+     "raw": "猎人战法",
+     "id": "strat.band_egir"
+    }
+   ],
+   "equipment": [],
+   "timeline": [
+    {
+     "phase": "前期",
+     "actions": "速升本；尊重五本战力卡，道中做好对策，注意点亮坚守、助力这类兜底盟约；没战力的真空期只有两到三回合。【BV1BeWm6ZEX9 简介】"
+    },
+    {
+     "phase": "BOSS",
+     "actions": "克莱门莎一轮技能打出大量播报。【同上】"
+    }
+   ],
+   "winCondition": "阿戈尔抓出干员即有直接战斗力，克莱门莎收尾",
+   "modes": null,
+   "pros": [
+    "作者称两人各测试几十把，野排胜率接近 100%（作者主张，未核实）"
+   ],
+   "cons": [
+    "阿戈尔被 ban 时不可用"
+   ],
+   "bosses": null,
+   "claims": [
+    "野排胜率接近 100%（BV1BeWm6ZEX9）"
+   ],
+   "agreement": "主要为单一作者的测试结论",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1BeWm6ZEX9",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1dLWy6VEwb",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1FnWn6XEA5",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1dtWX6TELi",
+     "ref": "video"
+    }
+   ],
+   "datedCurrent": true,
+   "jobs": [
+    "bili_curated"
+   ],
+   "confidence": "D",
+   "status": "current"
+  },
+  {
+   "id": "community.007",
+   "name": "杜遥夜走地炎",
+   "aliases": [
+    "杜遥夜分队"
+   ],
+   "bonds": [
+    {
+     "raw": "炎",
+     "id": "bond.yanShip"
+    },
+    {
+     "raw": "坚守",
+     "id": "bond.steadShip"
+    },
+    {
+     "raw": "聚合",
+     "id": "bond.docShip"
+    },
+    {
+     "raw": "灵巧",
+     "id": "bond.skillfulShip"
+    },
+    {
+     "raw": "投资人",
+     "id": "bond.investShip"
+    }
+   ],
+   "operators": [
+    {
+     "raw": "余",
+     "id": "op.char_2026_yu",
+     "role": "中期强"
+    },
+    {
+     "raw": "仇白",
+     "id": "op.char_4082_qiubai",
+     "role": "中期强，叠灵巧"
+    },
+    {
+     "raw": "华法琳",
+     "id": "op.char_171_bldsk",
+     "role": "ff0"
+    },
+    {
+     "raw": "风絮",
+     "id": "op.char_4222_taraxa",
+     "role": null
+    },
+    {
+     "raw": "逻各斯",
+     "id": "op.char_4133_logos",
+     "role": null
+    },
+    {
+     "raw": "火陈",
+     "id": null,
+     "role": "五本挂；未能确定对应干员"
+    }
+   ],
+   "strategies": [
+    {
+     "raw": "广交豪杰",
+     "id": "strat.band_yan"
+    }
+   ],
+   "equipment": [],
+   "timeline": [
+    {
+     "phase": "中期",
+     "actions": "余和仇白中期强度极高；纯买仇白就能叠很多灵巧。【BV1vRWG64E8c 简介】"
+    },
+    {
+     "phase": "后期",
+     "actions": "卡五本即可（本家六本卡偏弱）；三坚守给生存和脆弱增伤，二聚合奶住，三炎、二灵巧，投资人顺手拿。理想 BOSS 阵容：余 + 仇白 + 华法琳 + 风絮 + 坚守×2 + 火陈×2（火陈装狙击镜一类增伤装备）。【同上】"
+    }
+   ],
+   "winCondition": null,
+   "modes": null,
+   "pros": [
+    "组排时较少与热门分队（复奏、森蚺、杰西卡）抢牌",
+    "强度曲线平滑，中后期兜底强"
+   ],
+   "cons": [],
+   "bosses": null,
+   "claims": [],
+   "agreement": "单一作者（两期视频）",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1vRWG64E8c",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1teWU6mEdb",
+     "ref": "video"
+    }
+   ],
+   "datedCurrent": true,
+   "jobs": [
+    "bili_curated"
+   ],
+   "confidence": "D",
+   "status": "current"
+  },
+  {
+   "id": "community.008",
+   "name": "低本苏苏洛伊比利亚",
+   "aliases": [
+    "伊比利亚焚决",
+    "蓝毒伊比利亚"
+   ],
+   "bonds": [
+    {
+     "raw": "伊比利亚",
+     "id": "bond.iberiaShip"
+    }
+   ],
+   "operators": [
+    {
+     "raw": "蓝毒",
+     "id": "op.char_129_bluep",
+     "role": "三本流主 C"
+    },
+    {
+     "raw": "旅骨",
+     "id": "op.char_4232_hbound",
+     "role": null
+    }
+   ],
+   "strategies": [
+    {
+     "raw": "强制休整",
+     "id": "strat.band_prepfin"
+    }
+   ],
+   "equipment": [],
+   "timeline": [
+    {
+     "phase": "全程",
+     "actions": "无需升五本，开 D（刷新）找牌；另有“三本蓝毒主 C”的打法。【BV1yBW26KEkm、BV16bWm6wEYn 标题】"
+    }
+   ],
+   "winCondition": null,
+   "modes": null,
+   "pros": [
+    "有减速、道中打地面怪强（BV1yBW26KEkm 置顶，节选）"
+   ],
+   "cons": [
+    "伊比利亚常被 ban（同上）"
+   ],
+   "bosses": null,
+   "claims": [],
+   "agreement": "多个视频，打法不完全相同",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1yBW26KEkm",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV16bWm6wEYn",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1RcWm6nEQg",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1tpWb6WEi1",
+     "ref": "video"
+    }
+   ],
+   "datedCurrent": true,
+   "jobs": [
+    "bili_curated"
+   ],
+   "confidence": "D",
+   "status": "current"
+  },
+  {
+   "id": "community.009",
+   "name": "渡桥策略一波流",
+   "aliases": [
+    "渡桥分队"
+   ],
+   "bonds": [],
+   "operators": [],
+   "strategies": [
+    {
+     "raw": "专享情报",
+     "id": "strat.band_high"
+    }
+   ],
+   "equipment": [],
+   "timeline": [
+    {
+     "phase": "全程",
+     "actions": "作者称本质是“一波流复奏”，下限比复奏略高；研发动机是复奏在组排中太容易被抢。【BV1xHWL62EkM 简介与置顶】"
+    }
+   ],
+   "winCondition": null,
+   "modes": null,
+   "pros": [
+    "下限略高于复奏（作者观点）"
+   ],
+   "cons": [],
+   "bosses": null,
+   "claims": [],
+   "agreement": "单一作者",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1xHWL62EkM",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1UmWR6wEXC",
+     "ref": "video"
+    }
+   ],
+   "datedCurrent": true,
+   "jobs": [
+    "bili_curated"
+   ],
+   "confidence": "D",
+   "status": "current"
+  },
+  {
+   "id": "community.010",
+   "name": "百炼嘉维尔卡西米尔",
+   "aliases": [],
+   "bonds": [
+    {
+     "raw": "卡西米尔",
+     "id": "bond.kazimierzShip"
+    },
+    {
+     "raw": "不屈",
+     "id": "bond.indomShip"
+    }
+   ],
+   "operators": [],
+   "strategies": [
+    {
+     "raw": "意志鼓舞",
+     "id": "strat.band_survive"
+    }
+   ],
+   "equipment": [],
+   "timeline": [
+    {
+     "phase": "全程",
+     "actions": "不屈被 ban 也能随便叠；只靠本家就有足够输出。【BV1HgWU6PEMN 简介】"
+    }
+   ],
+   "winCondition": null,
+   "modes": null,
+   "pros": [],
+   "cons": [],
+   "bosses": null,
+   "claims": [],
+   "agreement": "单一来源",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1HgWU6PEMN",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1nRWt6kEtd",
+     "ref": "video"
+    }
+   ],
+   "datedCurrent": true,
+   "jobs": [
+    "bili_curated"
+   ],
+   "confidence": "D",
+   "status": "current"
+  }
+ ],
+ "tips": [
+  {
+   "tip": "术语：三连＝获得三个相同干员（星极两个）后，额外获得一个当前等阶 +1 的干员；“碰四/碰五”＝在三本/四本三连拿到四本/五本干员；“走地”＝按部就班用本家干员发育。（深糖幻梦QAQ 术语表，玩家整理）",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1eDWM6CEGF",
+     "ref": "video"
+    }
+   ]
+  },
+  {
+   "tip": "盟约叠层方式一图流：白樱iridescent《看懂十大核心盟约叠层方式》、-录音机-《十大盟约叠层&小盟约搭配》（图片内容本站未转录）",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1BTWH6nEXK",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV1U5WS6JEZJ",
+     "ref": "video"
+    }
+   ]
+  },
+  {
+   "tip": "敌人生成机制研究：里雪りあ《卫戍协议敌人生成机制深度解析》（数十万份玩家数据，作为下一阶段 BOSS/敌人资料的参考）",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1BrWQ6zEnX",
+     "ref": "video"
+    }
+   ]
+  }
+ ],
+ "strategyOpinions": [
+  {
+   "strategy": {
+    "raw": "二重奏",
+    "id": "strat.band_bonus"
+   },
+   "opinion": "“最强分队之一”；即使出现森蚺等强势套路，复奏仍应保持最强之一（深糖幻梦QAQ 置顶评论）",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1eDWM6CEGF",
+     "ref": "video"
+    }
+   ]
+  },
+  {
+   "strategy": {
+    "raw": "二重奏",
+    "id": "strat.band_bonus"
+   },
+   "opinion": "“复奏是断档最强策略”，核心盟约首选莱塔尼亚（血狼破军直播切片标题）",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1XAW163EVx",
+     "ref": "video"
+    }
+   ]
+  },
+  {
+   "strategy": {
+    "raw": "专享情报",
+    "id": "strat.band_high"
+   },
+   "opinion": "下限比复奏略高，本质一波流复奏（止肾宝）",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1xHWL62EkM",
+     "ref": "video"
+    }
+   ]
+  },
+  {
+   "strategy": {
+    "raw": "不稳定要素",
+    "id": "strat.band_mess"
+   },
+   "opinion": "主播认为昆图斯（不稳定要素）比复奏更强（龙哥哥直播切片标题）",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV18uW16MEhR",
+     "ref": "video"
+    }
+   ]
+  },
+  {
+   "strategy": {
+    "raw": "外勤医疗",
+    "id": "strat.band_amedic"
+   },
+   "opinion": "“超强 touch 策略，超模技能”（视频标题）",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1CBWg68Ese",
+     "ref": "video"
+    }
+   ]
+  },
+  {
+   "strategy": {
+    "raw": "暴躁铁皮",
+    "id": "strat.band_mech"
+   },
+   "opinion": "“二本大丑…适应性极强，胜率极高”；另有主播认为“大丑二本流是最亏的”",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1v2WK6BEqm",
+     "ref": "video"
+    },
+    {
+     "sourceId": "src-bili-BV18gWm65EUF",
+     "ref": "video"
+    }
+   ]
+  },
+  {
+   "strategy": {
+    "raw": "猎人战法",
+    "id": "strat.band_egir"
+   },
+   "opinion": "速本歌蒂阿戈尔：作者测试野排胜率接近 100%（作者主张）",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1BeWm6ZEX9",
+     "ref": "video"
+    }
+   ]
+  },
+  {
+   "strategy": {
+    "raw": "广交豪杰",
+    "id": "strat.band_yan"
+   },
+   "opinion": "中期强力、下限稳定，组排可避开热门分队",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1vRWG64E8c",
+     "ref": "video"
+    }
+   ]
+  }
+ ],
+ "excluded": []
+}

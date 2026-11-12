@@ -1,0 +1,204 @@
+{
+  "_meta": {
+    "note": "玩家常用简称。只收录基于干员名本身的简称（前缀或间隔号前部分），不收录无法核实的昵称。用于站内搜索。",
+    "updatedAt": "2026-11-12"
+  },
+  "items": [
+    {
+      "id": "alias.char_1027_greyy2",
+      "entityId": "op.char_1027_greyy2",
+      "aliases": [
+        "承曦"
+      ],
+      "confidence": "D",
+      "note": "取自干员名本身的前缀/简称",
+      "sources": [
+        {
+          "sourceId": "src-lab-analysis"
+        }
+      ]
+    },
+    {
+      "id": "alias.char_1023_ghost2",
+      "entityId": "op.char_1023_ghost2",
+      "aliases": [
+        "归溟"
+      ],
+      "confidence": "D",
+      "note": "取自干员名本身的前缀/简称",
+      "sources": [
+        {
+          "sourceId": "src-lab-analysis"
+        }
+      ]
+    },
+    {
+      "id": "alias.char_1031_slent2",
+      "entityId": "op.char_1031_slent2",
+      "aliases": [
+        "淬羽"
+      ],
+      "confidence": "D",
+      "note": "取自干员名本身的前缀/简称",
+      "sources": [
+        {
+          "sourceId": "src-lab-analysis"
+        }
+      ]
+    },
+    {
+      "id": "alias.char_1034_jesca2",
+      "entityId": "op.char_1034_jesca2",
+      "aliases": [
+        "涤火"
+      ],
+      "confidence": "D",
+      "note": "取自干员名本身的前缀/简称",
+      "sources": [
+        {
+          "sourceId": "src-lab-analysis"
+        }
+      ]
+    },
+    {
+      "id": "alias.char_1016_agoat2",
+      "entityId": "op.char_1016_agoat2",
+      "aliases": [
+        "纯烬"
+      ],
+      "confidence": "D",
+      "note": "取自干员名本身的前缀/简称",
+      "sources": [
+        {
+          "sourceId": "src-lab-analysis"
+        }
+      ]
+    },
+    {
+      "id": "alias.char_1019_siege2",
+      "entityId": "op.char_1019_siege2",
+      "aliases": [
+        "维娜"
+      ],
+      "confidence": "D",
+      "note": "取自干员名本身的前缀/简称",
+      "sources": [
+        {
+          "sourceId": "src-lab-analysis"
+        }
+      ]
+    },
+    {
+      "id": "alias.char_1045_svash2",
+      "entityId": "op.char_1045_svash2",
+      "aliases": [
+        "凛御"
+      ],
+      "confidence": "D",
+      "note": "取自干员名本身的前缀/简称",
+      "sources": [
+        {
+          "sourceId": "src-lab-analysis"
+        }
+      ]
+    },
+    {
+      "id": "alias.char_1046_sbell2",
+      "entityId": "op.char_1046_sbell2",
+      "aliases": [
+        "圣聆"
+      ],
+      "confidence": "D",
+      "note": "取自干员名本身的前缀/简称",
+      "sources": [
+        {
+          "sourceId": "src-lab-analysis"
+        }
+      ]
+    },
+    {
+      "id": "alias.char_1047_halo2",
+      "entityId": "op.char_1047_halo2",
+      "aliases": [
+        "溯光"
+      ],
+      "confidence": "D",
+      "note": "取自干员名本身的前缀/简称",
+      "sources": [
+        {
+          "sourceId": "src-lab-analysis"
+        }
+      ]
+    },
+    {
+      "id": "alias.char_1051_headb2",
+      "entityId": "op.char_1051_headb2",
+      "aliases": [
+        "怒潮"
+      ],
+      "confidence": "D",
+      "note": "取自干员名本身的前缀/简称",
+      "sources": [
+        {
+          "sourceId": "src-lab-analysis"
+        }
+      ]
+    },
+    {
+      "id": "alias.char_1012_skadi2",
+      "entityId": "op.char_1012_skadi2",
+      "aliases": [
+        "浊心"
+      ],
+      "confidence": "D",
+      "note": "取自干员名本身的前缀/简称",
+      "sources": [
+        {
+          "sourceId": "src-lab-analysis"
+        }
+      ]
+    },
+    {
+      "id": "alias.char_1014_nearl2",
+      "entityId": "op.char_1014_nearl2",
+      "aliases": [
+        "耀骑士"
+      ],
+      "confidence": "D",
+      "note": "取自干员名本身的前缀/简称",
+      "sources": [
+        {
+          "sourceId": "src-lab-analysis"
+        }
+      ]
+    },
+    {
+      "id": "alias.char_1038_whitw2",
+      "entityId": "op.char_1038_whitw2",
+      "aliases": [
+        "荒芜"
+      ],
+      "confidence": "D",
+      "note": "取自干员名本身的前缀/简称",
+      "sources": [
+        {
+          "sourceId": "src-lab-analysis"
+        }
+      ]
+    },
+    {
+      "id": "alias.char_1039_thorn2",
+      "entityId": "op.char_1039_thorn2",
+      "aliases": [
+        "引星"
+      ],
+      "confidence": "D",
+      "note": "取自干员名本身的前缀/简称",
+      "sources": [
+        {
+          "sourceId": "src-lab-analysis"
+        }
+      ]
+    }
+  ]
+}

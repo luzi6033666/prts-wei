@@ -16,6 +16,7 @@ import { computeActivation, type BondState } from './activation';
 import { DEFAULT_ASSUMPTIONS, type Assumptions } from './assumptions';
 import { defaultContext, operatorStacking, estimateComponent, type StackContext } from './stacking';
 import { operatorRoles, isGenericStacker, type Role } from './roles';
+import { planPositions, isInteractionUnit } from './positional';
 
 export type Objective = 'overall' | 'fastest_stacking' | 'lowest_cost' | 'easiest' | 'power' | 'multi_bond' | 'full_bond';
 export const OBJECTIVES: { id: Objective; label: string; desc: string }[] = [
@@ -43,6 +44,10 @@ export interface CalcInput {
   beamWidth?: number;
   /** 调和 +1 also counts toward later phases (unknown; default false) */
   maniCountsForPhases?: boolean;
+  /** target bonds must be activated by distinct real members (调和 bonus not counted) */
+  requireRealActivation?: boolean;
+  /** max units that are not target members (generic stackers / interaction units / 调和) */
+  maxGeneric?: number;
 }
 
 export interface LineupMetrics {
@@ -62,6 +67,10 @@ export interface LineupMetrics {
   highTierCount: number;
   power: number;
   multiBondOps: number;
+  /** board units receiving the target bonds' effects (members), weighted primary 1 / partner 0.6 */
+  beneficiaries: number;
+  /** units picked only for stacking/interaction (not target members) */
+  genericCount: number;
   bondStates?: BondState[];
 }
 
@@ -88,6 +97,7 @@ export interface Lineup {
   excludedWhy?: { opId: string; bestSwapOut: string | null; delta: number; reason: string }[];
   conflicts: string[];
   notes: string[];
+  pairs?: { back: string; front: string; gain: number; why: string[] }[];
 }
 
 export interface CalcResult {
@@ -116,14 +126,20 @@ interface Prepared {
 
 export const LIMITATIONS = [
   '不进行伤害或战斗模拟；“战斗力”为代理指标（阶级、阶段效果、激活盟约数），只用于排序。',
-  '位置类特质（身前/身后一格、同一行）假设可以排到收益最大的位置。',
+  '位置类特质（身前/身后一格）按“一对一站位配对”求解，未考虑地形格子与高台/地面限制；同一行人数按假设值。',
   '条件触发类叠层（击倒、冻结、恐惧、元素爆发等）按“上限 × 达成比例”估算，比例为可调假设。',
   '技能类叠层按自然回复技力模型估算开启次数，攻击/受击回复技力的技能为近似值。',
   '加算/乘算等属性公式不参与本计算；本计算只处理盟约激活与层数。',
   '【调和】激活人数+1 的作用范围、投资人 100 层后的 3 次触发等按文本最直接的解释处理，详见机制研究页。',
 ];
 
+/** Strategies that hand the player a special unit at round 1 (strategy text: “第1回合获得1名…特殊干员”). */
+export const STRATEGY_UNITS: Record<string, string> = { 'strat.band_mech': '“暴躁铁皮”', 'strat.band_pith': '盟约·辅助干员' };
+
 function prepare(d: SeasonData, input: CalcInput): Prepared {
+  const granted = (input.strategyIds ?? []).map((s) => STRATEGY_UNITS[s]).filter(Boolean)
+    .map((n) => d.operators.find((o) => o.name === n)?.id).filter((x): x is string => !!x);
+  if (granted.length) input = { ...input, locked: [...new Set([...(input.locked ?? []), ...granted])] };
   return {
     d, ops: new Map(d.operators.map((o) => [o.id, o])), targets: input.targetBondIds, primary: input.targetBondIds[0],
     board: input.boardSize ?? d.season.constants.maxBoard ?? 8, elite: new Set(input.eliteIds ?? []),
@@ -131,6 +147,11 @@ function prepare(d: SeasonData, input: CalcInput): Prepared {
     strategies: d.strategies.filter((s) => input.strategyIds?.includes(s.id)),
     equipment: d.equipment.filter((e) => input.equipmentIds?.includes(e.id)),
   };
+}
+
+/** Evaluate a fixed lineup under the given input (no search). */
+export function evaluateLineup(d: SeasonData, input: CalcInput, opIds: string[]): Lineup {
+  return evaluate(prepare(d, input), opIds);
 }
 
 export function candidateIds(d: SeasonData, input: CalcInput): string[] {
@@ -147,9 +168,15 @@ export function candidateIds(d: SeasonData, input: CalcInput): string[] {
     const s = operatorStacking(o, false, ctx);
     const stacks = Object.keys(s.byBond).some((b) => t.has(b));
     const rel = o.trait.components.base.some((c) => c.target && ['self_and_front', 'self_and_behind'].includes(c.target.mode));
-    if (member || stacks || rel || isGenericStacker(o) || (input.locked ?? []).includes(o.id)) out.push(o.id);
+    if (member || stacks || rel || isGenericStacker(o) || isInteractionUnit(o) || (input.locked ?? []).includes(o.id)) out.push(o.id);
   }
   return out;
+}
+
+/** Unit that does not belong to any target bond but is picked for stacking / interaction value only. */
+export function isGenericFor(o: Operator, targets: string[]) {
+  if (o.bondIds.some((b) => targets.includes(b))) return false;
+  return isGenericStacker(o) || isInteractionUnit(o) || o.bondIds.includes('bond.maniShip');
 }
 
 export function evaluate(p: Prepared, opIds: string[]): Lineup {
@@ -158,18 +185,10 @@ export function evaluate(p: Prepared, opIds: string[]): Lineup {
   const active = new Set(bondStates.filter((s) => s.active).map((s) => s.bondId));
   const t = p.targets;
   const investor = active.has('bond.investShip') ? 2 : 1;
-  const bestNeighbor = (self: string) => {
-    let best: string | undefined, score = -1;
-    for (const id of opIds) if (id !== self) {
-      const sc = p.ops.get(id)!.bondIds.filter((b) => t.includes(b) && active.has(b)).length;
-      if (sc > score) { score = sc; best = id; }
-    }
-    return best;
-  };
-  const ctx: StackContext = {
-    ...defaultContext(p.d), activeBondIds: active, board: opIds, assumptions: p.a, investorMultiplier: investor,
-    mostLayersBondId: p.primary, frontOf: bestNeighbor, behindOf: bestNeighbor,
-  };
+  const w = (b: string) => (b === p.primary ? 1 : t.includes(b) ? WEIGHTS.partnerLayer : active.has(b) ? 0.1 : 0);
+  const baseCtx: StackContext = { ...defaultContext(p.d), activeBondIds: active, board: opIds, assumptions: p.a, investorMultiplier: investor, mostLayersBondId: p.primary };
+  const pos = planPositions(board, p.elite, baseCtx, w);
+  const ctx: StackContext = { ...baseCtx, frontOf: (id) => pos.frontOf.get(id), behindOf: (id) => pos.behindOf.get(id), capMod: (id) => pos.capMod.get(id) };
   const perBond: LineupMetrics['perBond'] = Object.fromEntries(t.map((b) => [b, { typical: 0, floor: 0, oneShot: 0 }]));
   let ceiling: number | null = 0;
   for (const o of board) {
@@ -180,6 +199,7 @@ export function evaluate(p: Prepared, opIds: string[]): Lineup {
       ceiling = ceiling == null || v.ceiling == null ? null : ceiling + v.ceiling;
     }
   }
+  for (const x of pos.extra) if (perBond[x.bondId]) { perBond[x.bondId].typical += x.typical; perBond[x.bondId].floor += x.floor; perBond[x.bondId].oneShot += x.oneShot; }
   // equipment carried by a member of the primary target (assumption)
   for (const e of p.equipment) for (const c of e.components.base) {
     const carrier = board.find((o) => p.primary && o.bondIds.includes(p.primary)) ?? board[0];
@@ -189,7 +209,9 @@ export function evaluate(p: Prepared, opIds: string[]): Lineup {
     }
   }
   const sum = (k: 'typical' | 'floor' | 'oneShot') => Object.values(perBond).reduce((s, v) => s + v[k], 0);
-  const missing = bondStates.filter((s) => t.includes(s.bondId) && !s.active).map((s) => ({ bondId: s.bondId, missing: s.missing || (s.note ? 1 : 0) }));
+  const real = !!p.input.requireRealActivation;
+  const missing = bondStates.filter((s) => t.includes(s.bondId) && (!s.active || (real && s.distinct < s.required)))
+    .map((s) => ({ bondId: s.bondId, missing: Math.max(1, s.required - (real ? s.distinct : s.count)) }));
   const milestones = bondStates.flatMap((s) => s.phaseReached.slice(1).map((ph) => ({ bondId: s.bondId, phase: ph })));
   const roundsToTarget: LineupMetrics['roundsToTarget'] = {};
   for (const b of t) {
@@ -200,6 +222,7 @@ export function evaluate(p: Prepared, opIds: string[]): Lineup {
     roundsToTarget[b] = left === 0 ? 0 : rate > 0 ? Math.ceil(left / rate) : null;
   }
   const price = (o: Operator) => (o.states.base.price?.buy ?? o.tier) * (p.elite.has(o.id) ? (o.states.elite.upgradeFrom ?? 3) : 1);
+  const beneficiaries = board.reduce((s, o) => s + Math.max(0, ...t.map((b, i) => (o.bondIds.includes(b) && active.has(b) ? (i === 0 ? 1 : WEIGHTS.partnerLayer) : 0)), o.bondIds.includes('bond.maniShip') && active.has('bond.maniShip') && p.primary && active.has(p.primary) ? 0.5 : 0), 0);
   const metrics: LineupMetrics = {
     feasible: missing.length === 0, missing,
     activeBondIds: [...active], activeCount: active.size, milestones,
@@ -210,21 +233,26 @@ export function evaluate(p: Prepared, opIds: string[]): Lineup {
     highTierCount: board.filter((o) => o.tier >= 5).length,
     power: board.reduce((s, o) => s + o.tier, 0) + 3 * milestones.length + active.size,
     multiBondOps: board.filter((o) => o.bondIds.filter((b) => active.has(b)).length >= 2).length,
+    beneficiaries,
+    genericCount: board.filter((o) => isGenericFor(o, t)).length,
     bondStates,
   };
   const conflicts: string[] = [];
   const solo = bondStates.find((s) => s.bondId === 'bond.soloShip');
   if (solo && solo.count > 1) conflicts.push('多名【独行】干员同时在场，【独行】失效');
   if (board.some((o) => o.bondIds.includes('bond.egirShip')) && active.has('bond.egirShip')) conflicts.push('【阿戈尔】战斗开始时会吞噬身前一格干员（5000 物理伤害），需安排站位');
-  const notes: string[] = [];
-  if (board.some((o) => o.trait.components.base.some((c) => c.target && ['self_and_front', 'self_and_behind'].includes(c.target.mode)))) notes.push('含“身前/身后一格”类特质：已假设排到收益最大的位置');
-  if (investor > 1) notes.push('【投资人】已激活：“获得时”类特质按触发 2 次计算');
-  return { key: [...opIds].sort().join(','), opIds, metrics, bondStates, scores: scoreAll(metrics, p), conflicts, notes };
+  const notes: string[] = [...pos.notes];
+  for (const pr of pos.pairs) notes.push(`站位：${p.ops.get(pr.front)!.name} 站在 ${p.ops.get(pr.back)!.name} 身前 — ${pr.why[0] ?? ''}`);
+  if (investor > 1) notes.push('【投资人】已激活：“获得时”类特质按触发 2 次计算（≥100 层的 3 次未计入）');
+  const mani = bondStates.find((s) => s.bondId === 'bond.maniShip');
+  if (mani?.active) for (const s of bondStates) if (t.includes(s.bondId) && s.distinct < s.required && s.active) notes.push(`【${s.name}】仅 ${s.distinct} 名成员，靠【调和】+1 激活`);
+  for (const s of p.strategies) for (const r of s.bondEffectReplacements ?? []) if (r.bondId && t.includes(r.bondId)) notes.push(`策略「${s.name}」会替换【${p.d.bonds.find((b) => b.id === r.bondId)?.name}】的效果（${r.fromEffectId} → ${r.toEffectId}）；激活与层数计算不受影响`);
+  return { key: [...opIds].sort().join(','), opIds, metrics, bondStates, scores: scoreAll(metrics, p), conflicts, notes, pairs: pos.pairs };
 }
 
 /** Weights are part of the documented algorithm (methodology page). */
 export const WEIGHTS = {
-  primaryLayer: 1.0, partnerLayer: 0.6, floor: 0.5, cost: 0.3, highTier: 1.5, activeBond: 1.0,
+  primaryLayer: 1.0, partnerLayer: 0.6, floor: 0.5, cost: 0.3, highTier: 1.5, activeBond: 1.0, beneficiary: 8, generic: 3,
   corePhase: 25, additionalPhase: 8, partnerFactor: 0.6, depthPerMember: 2, otherPhase: 3,
 };
 
@@ -248,14 +276,38 @@ function scoreAll(m: LineupMetrics, p: Prepared): Record<Objective, number> {
   const depth = depthScore(m, p);
   const amiya = p.strategies.some((s) => s.id === 'strat.band_amiya');
   return {
-    overall: infeasible + stack + m.stackFloor * WEIGHTS.floor - m.cost * WEIGHTS.cost - m.highTierCount * WEIGHTS.highTier + m.activeCount * WEIGHTS.activeBond + depth,
+    overall: infeasible + stack + m.stackFloor * WEIGHTS.floor - m.cost * WEIGHTS.cost - m.highTierCount * WEIGHTS.highTier + m.activeCount * WEIGHTS.activeBond + depth + m.beneficiaries * WEIGHTS.beneficiary - m.genericCount * WEIGHTS.generic,
     fastest_stacking: infeasible + stack + m.stackFloor * 0.25,
     lowest_cost: infeasible - m.cost + stack * 0.01,
     easiest: infeasible - m.highTierCount * 5 - m.maxTier * 2 - m.cost * 0.2 + stack * 0.01,
-    power: infeasible + m.power + depth + stack * 0.01,
+    power: infeasible + m.power + depth + m.beneficiaries * WEIGHTS.beneficiary + stack * 0.01,
     full_bond: infeasible + depth * 4 + stack * 0.2 - m.cost * 0.05,
     multi_bond: infeasible + m.activeCount * 3 + m.multiBondOps + (amiya && m.activeCount >= 5 ? 6 : amiya && m.activeCount >= 3 ? 3 : 0) + stack * 0.01,
   };
+}
+
+/** 1-swap hill climbing after beam search (respects locked units and maxGeneric). */
+function improve(p: Prepared, start: Lineup, cands: string[], obj: Objective, seen: Map<string, Lineup>): Lineup {
+  const locked = new Set(p.input.locked ?? []);
+  const maxG = p.input.maxGeneric;
+  let cur = start;
+  for (let pass = 0; pass < 4; pass++) {
+    let bestAlt: Lineup | null = null;
+    for (const m of cur.opIds) {
+      if (locked.has(m)) continue;
+      for (const c of cands) {
+        if (cur.opIds.includes(c)) continue;
+        const ids = cur.opIds.map((x) => (x === m ? c : x));
+        if (maxG != null && ids.filter((x) => isGenericFor(p.ops.get(x)!, p.targets)).length > maxG) continue;
+        const k = [...ids].sort().join(',');
+        let alt = seen.get(k); if (!alt) { alt = evaluate(p, ids); seen.set(k, alt); }
+        if (alt.scores[obj] > (bestAlt ?? cur).scores[obj] + 1e-9) bestAlt = alt;
+      }
+    }
+    if (!bestAlt) break;
+    cur = bestAlt;
+  }
+  return cur;
 }
 
 function heuristic(l: Lineup, obj: Objective) {
@@ -273,9 +325,11 @@ function beam(p: Prepared, cands: string[], obj: Objective, width: number, seen:
   };
   for (let depth = locked.length; depth < Math.min(p.board, cands.length + locked.length); depth++) {
     const next = new Map<string, string[]>();
+    const maxG = p.input.maxGeneric;
     for (const ids of layer) for (const c of cands) {
       if (ids.includes(c)) continue;
       const n = [...ids, c]; const k = [...n].sort().join(',');
+      if (maxG != null && n.filter((x) => isGenericFor(p.ops.get(x)!, p.targets)).length > maxG) continue;
       if (!next.has(k)) next.set(k, n);
     }
     layer = [...next.values()].map((ids) => ({ ids, l: get(ids) }))
@@ -316,12 +370,14 @@ export function explain(p: Prepared, l: Lineup, cands: string[], obj: Objective)
   const excludedWhy = cands.filter((c) => !l.opIds.includes(c)).map((c) => {
     let best: { out: string | null; delta: number } = { out: null, delta: -Infinity };
     for (const m of l.opIds) {
-      const alt = evaluate(p, l.opIds.map((x) => (x === m ? c : x)));
+      const ids = l.opIds.map((x) => (x === m ? c : x));
+      if (p.input.maxGeneric != null && ids.filter((x) => isGenericFor(p.ops.get(x)!, p.targets)).length > p.input.maxGeneric) continue;
+      const alt = evaluate(p, ids);
       const delta = alt.scores[obj] - base;
       if (delta > best.delta) best = { out: m, delta };
     }
     const o = p.ops.get(c)!;
-    const reason = best.delta > 0 ? '换入后得分更高，但束搜索未选中（可尝试）' :
+    const reason = best.out == null ? `非目标盟约成员，超出“非成员组件 ≤ ${p.input.maxGeneric}”的约束` : best.delta > 0 ? '换入后得分更高（局部搜索未覆盖的组合）' :
       isGenericStacker(o) && best.delta > -500 ? `泛用叠层干员，但在此阵容中收益低于现有成员（最好情况 ${best.delta.toFixed(1)}）` :
       !o.bondIds.some((b) => p.targets.includes(b)) && !p.targets.some((t) => operatorStacking(o, false, defaultContext(p.d)).byBond[t]) ? '不属于目标盟约，也不为目标盟约叠层' :
       best.delta < -500 ? '换入会导致目标盟约无法激活' : `替换任一成员都会降低得分（最好情况 ${best.delta.toFixed(1)}）`;
@@ -340,7 +396,8 @@ export function calculate(d: SeasonData, input: CalcInput): CalcResult {
   const all = [...finals.values()].filter((l) => l.opIds.length > 0);
   const best = {} as Record<Objective, Lineup | null>;
   for (const o of OBJECTIVES) {
-    const top = all.slice().sort((x, y) => y.scores[o.id] - x.scores[o.id])[0];
+    let top = all.slice().sort((x, y) => y.scores[o.id] - x.scores[o.id])[0];
+    if (top) { top = improve(p, top, cands, o.id, seen); if (!finals.has(top.key)) { finals.set(top.key, top); all.push(top); } }
     best[o.id] = top ? explain(p, top, cands, o.id) : null;
   }
   const feas = all.filter((l) => l.metrics.feasible);

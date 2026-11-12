@@ -56,6 +56,14 @@ for (const { id: sid } of index.seasons) {
   if (!fs.existsSync(dir)) { add('error', sid, 'season-dir', 'season directory missing'); continue; }
   const season = Season.safeParse(read('seasons', sid, 'season.json'));
   if (!season.success) add('error', sid, 'schema', 'season.json: ' + season.error.issues[0]?.message);
+  else {
+    // phase sanity: dates that have passed but phase not advanced → data likely stale
+    const S = season.data;
+    const passed = (k: string) => { const x = S.dates[k]?.value; return !!x && new Date(x) <= today; };
+    if (S.phase === 'open' && passed('revisionPeriod')) add('warn', sid, 'phase-stale', '修订期开始日期已过，但 phase 仍为 open');
+    if (S.phase !== 'ended' && passed('seasonEnd')) add('warn', sid, 'phase-stale', '赛季结束日期已过，但 phase 未标记为 ended');
+    if (S.isCurrent && S.phase === 'open' && !S.dates.revisionPeriod?.value) add('info', sid, 'phase-unknown', '修订期日期未公布：上线后需关注官方公告并更新 season 定义');
+  }
   const bonds = schemaCheck(sid, 'bonds', Bond, read('seasons', sid, 'bonds.json'));
   const ops = schemaCheck(sid, 'operators', Operator, read('seasons', sid, 'operators.json'));
   const strats = schemaCheck(sid, 'strategies', Strategy, read('seasons', sid, 'strategies.json'));

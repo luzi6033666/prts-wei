@@ -3,10 +3,11 @@
  * Client-side lineup calculator UI. Engine: src/engine/lineup.ts (same code used for the precomputed guides).
  */
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { SeasonData, Operator } from '@/lib/schema';
-import { calculate, OBJECTIVES, LIMITATIONS, type CalcResult, type Objective, type Lineup } from '@/engine/lineup';
+import { OBJECTIVES, LIMITATIONS, type CalcResult, type CalcInput, type Objective, type Lineup } from '@/engine/lineup';
+import { layerTimeline, shopTable } from '@/engine/timeline';
 import { DEFAULT_ASSUMPTIONS, ASSUMPTION_LABELS, type Assumptions } from '@/engine/assumptions';
 import { ROLE_LABEL } from '@/engine/roles';
 import { href, tierLabel, bondColor } from '@/lib/format';
@@ -46,6 +47,13 @@ export default function Calculator({ season }: { season: string }) {
   const [goal, setGoal] = useState<number | ''>('');
   const [ass, setAss] = useState<Assumptions>(DEFAULT_ASSUMPTIONS);
   const [mani, setMani] = useState(false);
+  const [real, setReal] = useState(true);
+  const [maxGen, setMaxGen] = useState(2);
+  const [formRound, setFormRound] = useState(6);
+  const [modeId, setModeId] = useState('mode_single_10');
+  const [ms, setMs] = useState<number | null>(null);
+  const workerRef = useRef<Worker | null>(null);
+  const reqId = useRef(0);
   const [q, setQ] = useState('');
   const [res, setRes] = useState<CalcResult | null>(null);
   const [busy, setBusy] = useState(false);
@@ -59,15 +67,35 @@ export default function Calculator({ season }: { season: string }) {
       if (saved) { try { const s = JSON.parse(saved); setOwned(s.owned ?? []); if (s.owned?.length) setPoolMode('owned'); } catch { /* ignore */ } }
       const bonds = sp.get('bonds')?.split(',').filter((b) => x.bonds.some((y) => y.id === b));
       if (bonds?.length) setTargets(bonds);
+      const has = (id: string) => x.operators.some((o) => o.id === id);
+      const list = (k: string) => (sp.get(k)?.split(',').map((s) => 'op.' + s).filter(has) ?? null);
+      const ow = list('owned'); if (ow) { setOwned(ow); setPoolMode('owned'); }
+      const lks = list('locked'); if (lks) setLocked(lks);
+      const el = list('elite'); if (el) setElite(el);
+      const num = (k: string, f: (v: number) => void) => { const v = sp.get(k); if (v != null && !Number.isNaN(Number(v))) f(Number(v)); };
+      num('board', setBoard); num('tier', setMaxTier); num('gen', setMaxGen); num('form', setFormRound);
+      if (sp.get('real') === '0') setReal(false);
+      const w = new Worker(new URL('./calc.worker.ts', import.meta.url));
+      w.postMessage({ type: 'init', data: x });
+      w.onerror = (ev) => { setBusy(false); setErr('计算线程出错：' + (ev.message || 'unknown')); };
+      w.onmessage = (ev: MessageEvent<{ id: number; ok: boolean; result?: CalcResult; error?: string; ms?: number }>) => {
+        if (ev.data.id !== reqId.current) return;
+        setBusy(false);
+        if (ev.data.ok && ev.data.result) { setRes(ev.data.result); setMs(ev.data.ms ?? null); setTab('overall'); } else setErr(ev.data.error ?? '计算失败');
+      };
+      workerRef.current?.terminate();
+      workerRef.current = w;
       const st = sp.get('strategy'); if (st && x.strategies.some((s) => s.id === st)) setStrategy(st);
       const lk = sp.get('lock'); if (lk && x.operators.some((o) => o.id === lk)) {
         setLocked([lk]);
         if (!bonds?.length) { const o = x.operators.find((o) => o.id === lk)!; const core = o.bondIds.find((b) => x.bonds.find((y) => y.id === b)?.kind === 'core'); setTargets([core ?? o.bondIds[0]]); }
       }
     }).catch((e) => setErr(String(e)));
-  }, [season, sp]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [season]); // URL params are read once; later replaceState (share link) must not re-init the worker
 
   useEffect(() => { if (d) localStorage.setItem(LS + '.' + season, JSON.stringify({ owned })); }, [owned, d, season]);
+  useEffect(() => () => workerRef.current?.terminate(), []);
 
   const ops = useMemo(() => (d ? d.operators.filter((o) => !o.isSpecial) : []), [d]);
   const opName = useMemo(() => new Map((d?.operators ?? []).map((o) => [o.id, o])), [d]);
@@ -78,17 +106,26 @@ export default function Calculator({ season }: { season: string }) {
 
   const toggle = (arr: string[], set: (v: string[]) => void, id: string) => set(arr.includes(id) ? arr.filter((x) => x !== id) : [...arr, id]);
   const run = () => {
-    setBusy(true);
-    setTimeout(() => {
-      try {
-        const r = calculate(d, {
-          targetBondIds: targets, pool: poolMode === 'owned' ? owned : undefined, locked, eliteIds: elite,
-          strategyIds: strategy ? [strategy] : [], equipmentIds: equips, boardSize: board, maxTier,
-          targetLayers: goal && targets[0] ? { [targets[0]]: Number(goal) } : undefined, assumptions: ass, maniCountsForPhases: mani,
-        });
-        setRes(r); setTab('overall');
-      } finally { setBusy(false); }
-    }, 20);
+    const input: CalcInput = {
+      targetBondIds: targets, pool: poolMode === 'owned' ? owned : undefined, locked, eliteIds: elite,
+      strategyIds: strategy ? [strategy] : [], equipmentIds: equips, boardSize: board, maxTier,
+      targetLayers: goal && targets[0] ? { [targets[0]]: Number(goal) } : undefined, assumptions: ass, maniCountsForPhases: mani,
+      requireRealActivation: real, maxGeneric: maxGen >= board ? undefined : maxGen,
+    };
+    setBusy(true); setErr(null);
+    reqId.current += 1;
+    workerRef.current?.postMessage({ type: 'run', id: reqId.current, input });
+    // share link (state in URL; owned list kept compact as id slugs)
+    const q = new URLSearchParams();
+    q.set('bonds', targets.join(','));
+    const s = (a: string[]) => a.map((x) => x.slice(3)).join(',');
+    if (poolMode === 'owned' && owned.length) q.set('owned', s(owned));
+    if (locked.length) q.set('locked', s(locked));
+    if (elite.length) q.set('elite', s(elite));
+    if (strategy) q.set('strategy', strategy);
+    q.set('board', String(board)); q.set('tier', String(maxTier)); q.set('gen', String(maxGen)); q.set('form', String(formRound));
+    if (!real) q.set('real', '0');
+    window.history.replaceState(null, '', '?' + q.toString());
   };
   const shown = ops.filter((o) => !q || o.name.includes(q) || o.bondIds.some((b) => bondMap.get(b)?.name.includes(q)));
   const byTier = [1, 2, 3, 4, 5, 6].map((t) => shown.filter((o) => o.tier === t));
@@ -150,7 +187,9 @@ export default function Calculator({ season }: { season: string }) {
             <label>战场位 <input type="number" min={1} max={10} value={board} onChange={(e) => setBoard(Number(e.target.value))} className="w-14 border border-line2 bg-panel2 px-1 text-ink" /></label>
             <label>调度中心最高阶 <input type="number" min={1} max={6} value={maxTier} onChange={(e) => setMaxTier(Number(e.target.value))} className="w-14 border border-line2 bg-panel2 px-1 text-ink" /></label>
           </div>
-          <label className="mt-2 flex items-center gap-2 text-xs text-muted"><input type="checkbox" checked={mani} onChange={(e) => setMani(e.target.checked)} />【调和】的+1 也计入 6 人阶段（未确认，默认关闭）</label>
+          <label className="mt-2 flex items-center gap-2 text-xs text-muted"><input type="checkbox" checked={real} onChange={(e) => setReal(e.target.checked)} />目标盟约必须由真实成员激活（不靠【调和】凑人数）</label>
+          <label className="mt-1 flex items-center gap-2 text-xs text-muted">非目标成员的叠层/联动组件最多 <input type="number" min={0} max={10} value={maxGen} onChange={(e) => setMaxGen(Number(e.target.value))} className="w-12 border border-line2 bg-panel2 px-1 text-ink" /> 名</label>
+          <label className="mt-1 flex items-center gap-2 text-xs text-muted"><input type="checkbox" checked={mani} onChange={(e) => setMani(e.target.checked)} />【调和】的+1 也计入 6 人阶段（未确认，默认关闭）</label>
           <details className="mt-2 text-xs"><summary className="cursor-pointer text-muted">模型假设（非游戏数据）</summary>
             <div className="mt-2 grid grid-cols-1 gap-1">
               {(Object.keys(ass) as (keyof Assumptions)[]).map((k) => (
@@ -172,16 +211,19 @@ export default function Calculator({ season }: { season: string }) {
               <span>候选干员 <b className="num text-ink">{res.candidates.length}</b></span>
               <span>评估组合 <b className="num text-ink">{res.evaluated}</b></span>
               <span>Pareto 方案 <b className="num text-ink">{res.pareto.length}</b></span>
+              {ms != null && <span>耗时 <b className="num text-ink">{ms}</b> ms</span>}
+              <button type="button" className="border border-line2 px-1.5 text-accent hover:border-accent" onClick={() => navigator.clipboard?.writeText(window.location.href)}>复制分享链接</button>
               <span className="border border-conf-d px-1 text-conf-d" title="引擎推导，非实测">D · 引擎推导</span>
             </div>
             {res.infeasibleReason && <div className="border border-warn/60 bg-warn/10 p-3 text-sm text-warn">{res.infeasibleReason}</div>}
             <div className="flex flex-wrap gap-1">{OBJECTIVES.map((o) => <Chip key={o.id} on={tab === o.id} onClick={() => setTab(o.id)} title={o.desc}>{o.label}</Chip>)}</div>
             <p className="text-[11px] text-dim">{OBJECTIVES.find((o) => o.id === tab)?.desc}</p>
             {best ? <LineupView l={best} d={d} opName={opName} bondMap={bondMap} targets={targets} season={season} /> : <div className="text-sm text-muted">无结果</div>}
-            <Box title="全部 Pareto 最优方案" right={<span className="text-[11px] text-muted">任一方案都不会在所有指标上被其他方案超越</span>}>
-              <div className="overflow-x-auto"><table className="tbl min-w-[720px]"><thead><tr><th>阵容</th><th className="text-right">典型叠层</th><th className="text-right">保底</th><th className="text-right">资金</th><th className="text-right">≥Ⅴ阶</th><th className="text-right">激活盟约</th><th className="text-right">阶段</th></tr></thead>
-                <tbody>{res.pareto.map((l) => (<tr key={l.key}><td className="text-xs">{l.opIds.map((id) => opName.get(id)?.name).join('、')}</td><td className="num text-right">{l.metrics.stackTypical.toFixed(1)}</td><td className="num text-right">{l.metrics.stackFloor.toFixed(1)}</td><td className="num text-right">{l.metrics.cost}</td><td className="num text-right">{l.metrics.highTierCount}</td><td className="num text-right">{l.metrics.activeCount}</td><td className="num text-right">{l.metrics.milestones.length}</td></tr>))}</tbody></table></div>
+            <Box title="Pareto 最优方案（相似方案已合并）" right={<span className="text-[11px] text-muted">只差 1 名干员的方案合并为“可替换位”</span>}>
+              <div className="overflow-x-auto"><table className="tbl min-w-[720px]"><thead><tr><th>共同核心</th><th>可替换位</th><th className="text-right">典型叠层</th><th className="text-right">资金</th><th className="text-right">≥Ⅴ阶</th><th className="text-right">激活</th><th className="text-right">阶段</th></tr></thead>
+                <tbody>{clusterLineups(res.pareto).map((g) => (<tr key={g.rep.key}><td className="text-xs">{g.core.map((id) => opName.get(id)?.name).join('、')}</td><td className="text-xs text-accent2">{g.swaps.length ? g.swaps.map((id) => opName.get(id)?.name).join(' / ') : '—'}</td><td className="num text-right">{g.range('stackTypical')}</td><td className="num text-right">{g.range('cost')}</td><td className="num text-right">{g.range('highTierCount')}</td><td className="num text-right">{g.range('activeCount')}</td><td className="num text-right">{g.rep.metrics.milestones.length}</td></tr>))}</tbody></table></div>
             </Box>
+            {best && <TimelineBox l={best} d={d} targets={targets} formRound={formRound} setFormRound={setFormRound} modeId={modeId} setModeId={setModeId} bondMap={bondMap} />}
             {res.extraSources.length > 0 && <Box title="策略/装备的额外叠层来源"><ul className="text-xs text-muted">{res.extraSources.map((x, i) => <li key={i}>{x.kind === 'strategy' ? '策略' : '装备'}「{x.name}」：{x.note}</li>)}</ul></Box>}
             <Box title="计算限制"><ul className="list-disc pl-4 text-xs text-muted">{LIMITATIONS.map((x, i) => <li key={i}>{x}</li>)}</ul></Box>
           </>
@@ -204,7 +246,8 @@ function LineupView({ l, d, opName, bondMap, targets, season }: { l: Lineup; d: 
           <span>最高阶 <b className="text-ink">{tierLabel(m.maxTier)}</b></span>
           <span>激活盟约 <b className="text-ink">{m.activeCount}</b></span>
           <span>阶段效果 <b className="text-ink">{m.milestones.length}</b></span>
-          <span>代理战斗力 <b className="text-ink">{m.power}</b></span>
+          <span>受益成员 <b className="text-ink">{m.beneficiaries.toFixed(1)}</b></span>
+          <span>非成员组件 <b className="text-ink">{m.genericCount}</b></span>
         </div>
         {Object.entries(m.roundsToTarget).map(([b, r]) => <div key={b} className="text-xs text-accent2">【{bondMap.get(b)?.name}】达到目标层数约需 {r == null ? '—（无每回合叠层）' : r + ' 回合'}（按典型值）</div>)}
         <div className="overflow-x-auto"><table className="tbl mt-2 min-w-[720px]">
@@ -225,10 +268,60 @@ function LineupView({ l, d, opName, bondMap, targets, season }: { l: Lineup; d: 
           <span key={s.bondId} className={'border px-1.5 text-xs ' + (s.active ? 'border-accent/60 text-ink' : 'border-line2 text-dim')} style={s.active ? { borderColor: bondColor(s.bondId, s.kind) } : undefined} title={s.note}>
             {targets.includes(s.bondId) ? '◎' : ''}{s.name} <span className="num">{s.distinct}{s.count !== s.distinct ? '+1' : ''}/{s.required}</span>{s.phaseReached.length > 1 ? ' ★' + s.phaseReached.slice(1).join('/') : ''}{s.nextPhase ? <span className="num text-dim"> →{s.nextPhase}</span> : ''}
           </span>))}</div>
-        {(l.conflicts.length > 0 || l.notes.length > 0) && <ul className="mt-2 list-disc pl-4 text-xs text-muted">{l.conflicts.map((c, i) => <li key={i} className="text-warn">{c}</li>)}{l.notes.map((c, i) => <li key={'n' + i}>{c}</li>)}</ul>}
+        {(l.pairs?.length ?? 0) > 0 && (
+          <div className="mt-2 text-xs"><span className="text-muted">站位配对（可行性假设）：</span>{l.pairs!.map((p) => <span key={p.back + p.front} className="mr-2 inline-block border border-line2 px-1.5"><b className="text-ink">{opName.get(p.front)?.name}</b> 站在 {opName.get(p.back)?.name} 身前 <span className="num text-accent">+{p.gain}</span></span>)}</div>
+        )}
+        {(l.conflicts.length > 0 || l.notes.length > 0) && <ul className="mt-2 list-disc pl-4 text-xs text-muted">{l.conflicts.map((c, i) => <li key={i} className="text-warn">{c}</li>)}{l.notes.filter((n) => !n.startsWith('站位：')).map((c, i) => <li key={'n' + i}>{c}</li>)}</ul>}
       </Box>
       {l.excludedWhy && l.excludedWhy.length > 0 && <Box title="为什么不选其他干员"><ul className="space-y-0.5 text-xs text-muted">{l.excludedWhy.map((x) => <li key={x.opId}><b className="text-ink">{opName.get(x.opId)?.name}</b>：{x.reason}{x.bestSwapOut ? `（最佳替换对象：${opName.get(x.bestSwapOut)?.name}）` : ''}</li>)}</ul></Box>}
       <p className="text-[11px] text-dim">数据：{d.season.name} · {d.season.dataVersion}</p>
     </div>
+  );
+}
+function clusterLineups(list: Lineup[]) {
+  const groups: { rep: Lineup; members: Lineup[] }[] = [];
+  for (const l of list) {
+    const g = groups.find((x) => x.rep.opIds.filter((id) => l.opIds.includes(id)).length >= Math.min(x.rep.opIds.length, l.opIds.length) - 1);
+    if (g) g.members.push(l); else groups.push({ rep: l, members: [l] });
+  }
+  return groups.map((g) => {
+    const core = g.rep.opIds.filter((id) => g.members.every((m) => m.opIds.includes(id)));
+    const swaps = [...new Set(g.members.flatMap((m) => m.opIds.filter((id) => !core.includes(id))))];
+    const range = (k: 'stackTypical' | 'cost' | 'highTierCount' | 'activeCount') => {
+      const v = g.members.map((m) => m.metrics[k]); const lo = Math.min(...v), hi = Math.max(...v);
+      const f = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
+      return lo === hi ? f(lo) : `${f(lo)}~${f(hi)}`;
+    };
+    return { rep: g.rep, core, swaps, range };
+  });
+}
+
+const MODE_ROUNDS: Record<string, number> = { mode_single_funny: 9 };
+function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId, bondMap }: { l: Lineup; d: SeasonData; targets: string[]; formRound: number; setFormRound: (n: number) => void; modeId: string; setModeId: (s: string) => void; bondMap: Map<string, SeasonData['bonds'][number]> }) {
+  const rounds = MODE_ROUNDS[modeId] ?? 14;
+  const { rows, hits } = layerTimeline(l.metrics, d.bonds, targets, formRound, rounds);
+  const mode = d.modes.find((m) => m.id === 'mode.' + modeId);
+  const shop = shopTable(mode?.shopLevels as never);
+  return (
+    <Box title="回合推演（当前方案）" right={<span className="text-[11px] text-muted">从“成型回合”起按典型叠层累计；成型前的部分阵容不计（保守）</span>}>
+      <div className="mb-2 flex flex-wrap items-center gap-3 text-xs text-muted">
+        <label>成型回合 <input type="number" min={1} max={rounds} value={formRound} onChange={(e) => setFormRound(Number(e.target.value))} className="w-12 border border-line2 bg-panel2 px-1 text-ink" /></label>
+        <label>模式 <select value={modeId} onChange={(e) => setModeId(e.target.value)} className="border border-line2 bg-panel2 px-1 text-ink">
+          {d.modes.filter((m) => m.type === 'SINGLE').map((m) => <option key={m.id} value={m.id.slice(5)}>{m.name}</option>)}
+        </select></label>
+        <span>总回合 {rounds}（PRTS：标准独立模拟 14 回合，极速模拟 9 回合）</span>
+      </div>
+      <div className="overflow-x-auto"><table className="tbl min-w-[560px]"><thead><tr><th>盟约</th>{rows.map((r) => <th key={r.round} className="text-right">{r.round}</th>)}</tr></thead>
+        <tbody>{targets.map((b) => <tr key={b}><td className="whitespace-nowrap">{bondMap.get(b)?.name}</td>{rows.map((r) => <td key={r.round} className={'num text-right ' + (r.round < formRound ? 'text-dim' : '')}>{r.layers[b]}</td>)}</tr>)}</tbody></table></div>
+      {hits.length > 0 && <ul className="mt-2 text-xs text-muted">{hits.map((h, i) => <li key={i}>【{bondMap.get(h.bondId)?.name}】{h.label}：{h.round ? `第 ${h.round} 回合` : '本模式内达不到'}</li>)}</ul>}
+      {shop.length > 0 && (
+        <div className="mt-3">
+          <div className="mb-1 text-xs text-muted">调度中心升级（解包 shopLevelDataDict，B；“每回合 -1，升级后重置”来自 PRTS 帮助页，C）</div>
+          <div className="overflow-x-auto"><table className="tbl min-w-[480px]"><thead><tr><th>等级</th><th className="text-right">升到下一级所需资金（初始）</th><th className="text-right">刷新栏位</th><th className="text-right">装备栏位</th></tr></thead>
+            <tbody>{shop.map((s) => <tr key={s.level}><td className="num">{s.level}</td><td className="num text-right">{s.upgradePrice >= 99 ? '—（满级）' : s.upgradePrice}</td><td className="num text-right">{s.slots}</td><td className="num text-right">{s.items}</td></tr>)}</tbody></table></div>
+          <p className="mt-1 text-[11px] text-dim">每回合基础资金收入未包含在客户端数据中，本站暂不推演资金曲线。</p>
+        </div>
+      )}
+    </Box>
   );
 }

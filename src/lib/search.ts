@@ -1,6 +1,7 @@
 /**
  * Site search: a compact index built at build time (served as /search-index/<season>.json) and a
- * pure client-side matcher. Chinese substring matching, no tokeniser needed.
+ * pure client-side matcher. Chinese substring matching, no tokeniser needed. Names can also be matched by
+ * full pinyin / pinyin initials (py/pi, generated at build time in the search-index route) and curated aliases (al).
  *
  * Mechanism tags: operators are tagged from their parsed trait components (component.kind etc.);
  * operators without parsed components, and all bonds / strategies / equipment / events, are tagged
@@ -9,9 +10,9 @@
 import type { SeasonData, TraitComponent } from './schema';
 import { href, PROF_NAME, tierLabel } from './format';
 
-export type DocType = 'bond' | 'op' | 'strat' | 'equip' | 'event';
-export const DOC_TYPE_LABEL: Record<DocType, string> = { bond: '盟约', op: '干员', strat: '策略', equip: '装备', event: '机变' };
-export const DOC_TYPE_ORDER: DocType[] = ['bond', 'op', 'strat', 'equip', 'event'];
+export type DocType = 'bond' | 'op' | 'strat' | 'equip' | 'event' | 'community';
+export const DOC_TYPE_LABEL: Record<DocType, string> = { bond: '盟约', op: '干员', strat: '策略', equip: '装备', event: '机变', community: '社区流派' };
+export const DOC_TYPE_ORDER: DocType[] = ['bond', 'op', 'strat', 'equip', 'community', 'event'];
 
 export interface SearchDoc {
   t: DocType;
@@ -21,6 +22,9 @@ export interface SearchDoc {
   x: string; // effect / trait text
   g: string[]; // mechanism tags
   h: string; // href
+  py?: string; // full pinyin of the Chinese name (no tones), built at build time
+  pi?: string; // pinyin initials
+  al?: string[]; // curated player aliases (data/curated/<season>/aliases.json)
 }
 
 export interface TagRule {
@@ -114,10 +118,16 @@ export function runSearch(docs: SearchDoc[], q: string, tags: string[] = []): Se
     let score = 0;
     let where: SearchHit['where'] = 'text';
     let ok = true;
+    const latin = (t: string) => /^[a-z]+$/.test(t);
     for (const t of terms) {
       if (n === t) { score += 300; where = 'name'; }
+      else if (doc.al?.some((a) => a.toLowerCase() === t)) { score += 290; where = 'name'; }
+      else if (latin(t) && (doc.pi === t || doc.py === t)) { score += 240; where = 'name'; }
       else if (n.startsWith(t)) { score += 220; where = 'name'; }
       else if (n.includes(t)) { score += 160; where = 'name'; }
+      else if (latin(t) && t.length >= 2 && (doc.py?.startsWith(t) || doc.pi?.startsWith(t))) { score += 200; where = 'name'; }
+      else if (doc.al?.some((a) => a.toLowerCase().includes(t))) { score += 150; where = 'name'; }
+      else if (latin(t) && t.length >= 3 && doc.py?.includes(t)) { score += 120; where = 'name'; }
       else if (doc.g.some((g) => g === t || (TAG_ALIAS.get(t)?.includes(g) ?? false))) { score += 100; if (where !== 'name') where = 'tag'; }
       else if (doc.g.some((g) => g.includes(t))) { score += 80; if (where !== 'name') where = 'tag'; }
       else if (sub.includes(t)) { score += 60; }

@@ -16,7 +16,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 RAW = os.path.join(ROOT, 'raw')
 OUT = os.path.join(ROOT, 'data')
 CACHE = os.environ.get('AGD_CACHE', '/tmp/agd')
-VERIFIED_AT = '2026-11-12'
+def _accessed_date():
+    """Verification date = when the pinned raw sources were fetched (raw/gamedata/*._meta.accessed), not the build date."""
+    try:
+        m = json.load(open(os.path.join(RAW, 'gamedata', 'autochess_current.json'), encoding='utf-8'))['_meta']['accessed']
+        return m[:10]
+    except Exception:
+        return '2026-11-12'
+
+
+VERIFIED_AT = _accessed_date()
 
 PROF = {'PIONEER': '先锋', 'WARRIOR': '近卫', 'TANK': '重装', 'SNIPER': '狙击', 'CASTER': '术师',
         'MEDIC': '医疗', 'SUPPORT': '辅助', 'SPECIAL': '特种', 'TOKEN': '召唤物', 'TRAP': '装置'}
@@ -214,7 +223,16 @@ def build_season(S):
                     'skillLevel': x.get('skillLevel'), 'moduleLevel': x.get('equipLevel')} if x else None
         def price(golden):
             r = tier_status.get((lvl, golden))
-            return {'buy': r['purchasePrice'], 'sell': r['chessSoldPrice']} if r else None
+            if not r:
+                return None
+            p = {'buy': r['purchasePrice'], 'sell': r['chessSoldPrice']}
+            t = (tb if golden else ta) or ''
+            m = re.search(r'^购买价格为(\d+)', t)
+            if m: p['buy'] = int(m.group(1)); p['note'] = '特质：' + t.strip()
+            m = re.search(r'^售出价格为(\d+)', t)
+            if m: p['sell'] = int(m.group(1)); p['note'] = '特质：' + t.strip()
+            if '自身售出价格+' in t: p['note'] = '特质：售出价格随回合增长（' + t.strip() + '）'
+            return p
         dsi = sh.get('defaultSkillIndex')
         uni = sh.get('defaultUniEquipId')
         p = prts_ops.get(name)

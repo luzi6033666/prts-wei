@@ -21,8 +21,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
       trait: { type: o.trait.type, base: o.trait.base, elite: o.trait.elite, components: o.trait.components },
       states: o.states, gameSkill: { base: skill(o.gameSkill.base), elite: skill(o.gameSkill.elite) }, equipmentRefIds: o.equipmentRefIds,
     })),
-    strategies: d.strategies.map((s) => ({ id: s.id, name: s.name, initiator: s.initiator, effect: s.effect, components: s.components, relatedBondIds: s.relatedBondIds, declaredBondIds: s.declaredBondIds, operatorRefIds: s.operatorRefIds, equipmentRefIds: s.equipmentRefIds, skill: s.skill })),
+    strategies: d.strategies.map((s) => ({ id: s.id, name: s.name, initiator: s.initiator, effect: s.effect, components: s.components, bondEffectReplacements: s.bondEffectReplacements, relatedBondIds: s.relatedBondIds, declaredBondIds: s.declaredBondIds, operatorRefIds: s.operatorRefIds, equipmentRefIds: s.equipmentRefIds, skill: s.skill })),
     equipment: d.equipment.map((e) => ({ id: e.id, name: e.name, tier: e.tier, effect: { base: e.effect.base }, components: e.components, themeBondId: e.themeBondId })),
-    events: [], modes: [],
+    events: [],
+    modes: d.modes.map((m) => ({ id: m.id, name: m.name, code: m.code, type: m.type, difficulty: m.difficulty, unlockText: null, activeBondIds: m.activeBondIds, shopLevels: m.shopLevels })),
   });
 }

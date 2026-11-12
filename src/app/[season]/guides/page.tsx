@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { loadDerived } from '@/lib/derived';
 import { getView } from '@/lib/view';
-import { href } from '@/lib/format';
-import { PageHead, Section, TableWrap, Tag, Missing } from '@/components/ui';
-import { names, EngineNote, OpLink, BondLink, GradeTag, LineupCard } from '@/components/analysis/common';
+import { BAND_TYPE_LABEL, href } from '@/lib/format';
+import { Picker, type PickOption } from '@/components/DecisionPickers';
+import { loadCommunity } from '@/components/analysis/community';
+import { PageHead, Section, TableWrap, Missing } from '@/components/ui';
+import { names, EngineNote, OpLink, BondLink, GradeTag } from '@/components/analysis/common';
 import { GRADE_LABEL } from '@/engine/synergy';
 
 export const metadata: Metadata = { title: '攻略中心' };
@@ -19,6 +21,10 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const grades = Object.entries(GRADE_LABEL).map(([g, l]) => [l, der.pairs.filter((p) => p.grade === g).length] as const);
   const top = der.pairs.filter((p) => p.grade === 'S').slice(0, 12);
   const st = der.stacking;
+  const community = loadCommunity(season);
+  const stratOpts: PickOption[] = [...d.strategies].sort((a, b) => a.name.localeCompare(b.name, 'zh')).map((x) => ({ v: href.strat(season, x.id) + '#analysis', label: x.name + (x.initiator ? '（' + x.initiator + '）' : ''), group: x.bandType ? BAND_TYPE_LABEL[x.bandType] ?? x.bandType : '其他' }));
+  const byCore = new Map<string, typeof d.strategies>();
+  for (const x of d.strategies) { const k = der.strategies[x.id]?.routes[0]?.coreId ?? ''; byCore.set(k, [...(byCore.get(k) ?? []), x]); }
   return (
     <div>
       <PageHead kicker="GUIDES · 攻略中心" title="攻略中心" sub={<>当前版本 {d.season.name}【序列{d.season.sequence}】· 数据版本 <span className="num">{d.season.dataVersion}</span> · 引擎生成于 <span className="num">{der.meta.generatedAt.slice(0, 10)}</span></>} />
@@ -26,19 +32,29 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         <Link href={`/${season}/calculator/`} className="text-accent hover:underline">阵容计算器</Link>
       </EngineNote>
 
-      <Section code="01" title="当前版本推荐体系" note="每个核心盟约的「理论最优」阵容；点击查看完整盟约攻略（含实战稳定 / 低成本 / 高上限路线）">
-        <div className="grid gap-3 lg:grid-cols-2">
+      <a href={`/${season}/guides/community/`} className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 border border-line bg-panel px-3 py-2 text-sm hover:border-accent">
+        <span className="text-accent">社区流派 →</span>
+        <span className="text-xs text-muted">{community ? '已收录 ' + community.items.length + ' 个玩家流派与运营路线，' : '玩家流派与运营路线（资料收录中），'}D 级：玩家经验，未经实测，与引擎推荐分开展示</span>
+      </a>
+
+      <Section code="01" title="当前版本推荐体系" note="每个核心盟约的「理论最优」阵容摘要；完整攻略含实战稳定 / 低成本 / 高上限路线">
+        <div className="grid gap-2 lg:grid-cols-2">
           {core.map((b) => {
-            const g = der.bonds[b.id];
-            const l = g?.lineup.routes.theory;
+            const gd = der.bonds[b.id];
+            const l = gd?.lineup.routes.theory;
             return (
-              <div key={b.id}>
-                <div className="mb-1 flex flex-wrap items-center gap-2 text-sm">
+              <div key={b.id} className="border border-line bg-panel p-3 text-xs">
+                <div className="flex flex-wrap items-center gap-2 text-sm">
                   <BondLink season={season} id={b.id} />
-                  {g?.lineup.partnerId && <>+<BondLink season={season} id={g.lineup.partnerId} /></>}
-                  <Link href={`/${season}/guides/bonds/${encodeURIComponent(b.id.slice(5))}/`} className="ml-auto text-xs text-accent hover:underline">完整攻略 →</Link>
+                  {gd?.lineup.partnerId && <>+<BondLink season={season} id={gd.lineup.partnerId} /></>}
+                  <a href={`/${season}/guides/bonds/${encodeURIComponent(b.id.slice(5))}/`} className="lnk ml-auto text-xs">完整攻略 →</a>
                 </div>
-                {l ? <LineupCard season={season} kind="theory" l={l} /> : <Missing reason="无可行阵容" />}
+                {l ? (
+                  <>
+                    <div className="mt-2 leading-6">{l.opIds.map((id, i) => <span key={id}>{i > 0 && <span className="text-dim"> · </span>}<a href={href.op(season, id)} className="hover:text-accent">{op.get(id)?.name ?? id}</a></span>)}</div>
+                    <div className="num mt-1 text-muted">典型叠层/回合 <b className="text-ink">{l.stackTypical}</b> · 购买资金 <b className="text-ink">{l.cost}</b> · 激活盟约 <b className="text-ink">{l.activeBondIds.length}</b>{!l.feasible && <span className="ml-2 text-warn">不可行</span>}</div>
+                  </>
+                ) : <div className="mt-2"><Missing reason="无可行阵容" /></div>}
               </div>
             );
           })}
@@ -71,21 +87,16 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       </Section>
 
       <Section code="04" title="策略专属攻略" note="选择策略后应该怎么玩：首选/次选核心盟约、附加盟约、四种路线">
-        <TableWrap>
-          <table className="tbl min-w-[720px]">
-            <thead><tr><th>策略</th><th>发起人</th><th>首选体系</th><th>依据</th></tr></thead>
-            <tbody>{d.strategies.map((s) => {
-              const g = der.strategies[s.id]; const r = g?.routes[0];
-              return (
-                <tr key={s.id}>
-                  <td className="whitespace-nowrap"><Link href={href.strat(season, s.id) + '#analysis'} className="text-accent hover:underline">{s.name}</Link></td>
-                  <td className="text-xs text-muted">{s.initiator}</td>
-                  <td className="whitespace-nowrap">{r ? <><BondLink season={season} id={r.coreId} />{r.partnerId && <> + <BondLink season={season} id={r.partnerId} /></>}</> : '—'}</td>
-                  <td className="text-xs text-muted">{g?.generic ? <Tag>通用策略</Tag> : null} {r?.evidence[0]}</td>
-                </tr>);
-            })}</tbody>
-          </table>
-        </TableWrap>
+        <div className="max-w-xl"><Picker id="guides-pick-strategy" options={stratOpts} placeholder={'选择策略（共 ' + d.strategies.length + ' 个）'} action="怎么玩 →" /></div>
+        <div className="mt-3 text-xs text-muted">按引擎给出的首选核心盟约分组：</div>
+        <div className="mt-1 grid gap-2 md:grid-cols-2">
+          {[...byCore.entries()].map(([coreId, list]) => (
+            <div key={coreId} className="border border-line bg-panel p-2 text-xs">
+              <div className="mb-1 flex items-center gap-2">{coreId ? <BondLink season={season} id={coreId} /> : <span className="text-muted">无首选</span>}<span className="num text-muted">{list.length}</span></div>
+              <div className="leading-6">{list.map((x, i) => <span key={x.id}>{i > 0 && <span className="text-dim"> · </span>}<a href={href.strat(season, x.id) + '#analysis'} className="hover:text-accent">{x.name}</a></span>)}</div>
+            </div>
+          ))}
+        </div>
       </Section>
 
       <Section code="05" title="强度排行榜（叠层效率）" note="按典型每回合叠层排序；依赖可调假设，非实测">

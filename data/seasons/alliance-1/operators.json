@@ -1319,8 +1319,9 @@
     "skillLevel": 4,
     "moduleLevel": 0,
     "price": {
-     "buy": 2,
-     "sell": 1
+     "buy": 1,
+     "sell": 1,
+     "note": "特质：购买价格为1"
     },
     "equipSlots": null
    },
@@ -1330,8 +1331,9 @@
     "skillLevel": 7,
     "moduleLevel": 1,
     "price": {
-     "buy": 2,
-     "sell": 1
+     "buy": 1,
+     "sell": 1,
+     "note": "特质：购买价格为1"
     },
     "equipSlots": null,
     "upgradeFrom": 3
@@ -1415,8 +1417,56 @@
    "elite": "<获得时>获得等于两倍的“当前调度中心等级”的【炎】层数（无需激活盟约）",
    "eliteSameAsBase": false,
    "components": {
-    "base": [],
-    "elite": []
+    "base": [
+     {
+      "triggers": [
+       "on_gain"
+      ],
+      "event": "shop_level",
+      "raw": "<获得时>获得等于“当前调度中心等级”的【炎】层数（无需激活盟约）",
+      "kind": "add_layers",
+      "target": {
+       "mode": "explicit",
+       "bondIds": [
+        "bond.yanShip"
+       ]
+      },
+      "amount": {
+       "kind": "scaled",
+       "by": "“当前调度中心等级”"
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": false,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ],
+    "elite": [
+     {
+      "triggers": [
+       "on_gain"
+      ],
+      "event": "shop_level",
+      "raw": "<获得时>获得等于两倍的“当前调度中心等级”的【炎】层数（无需激活盟约）",
+      "kind": "add_layers",
+      "target": {
+       "mode": "explicit",
+       "bondIds": [
+        "bond.yanShip"
+       ]
+      },
+      "amount": {
+       "kind": "scaled",
+       "by": "两倍的“当前调度中心等级”"
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": false,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ]
    }
   },
   "states": {
@@ -3007,8 +3057,52 @@
    "elite": "<休整期结束时>当前激活且层数最多的盟约层数+4，此干员在整备区时也有效",
    "eliteSameAsBase": false,
    "components": {
-    "base": [],
-    "elite": []
+    "base": [
+     {
+      "triggers": [
+       "prep_end"
+      ],
+      "event": "prep_end",
+      "raw": "<休整期结束时>当前激活且层数最多的盟约层数+2，此干员在整备区时也有效",
+      "kind": "add_layers",
+      "target": {
+       "mode": "most_layers",
+       "bondIds": []
+      },
+      "amount": {
+       "kind": "fixed",
+       "value": 2
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": true,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ],
+    "elite": [
+     {
+      "triggers": [
+       "prep_end"
+      ],
+      "event": "prep_end",
+      "raw": "<休整期结束时>当前激活且层数最多的盟约层数+4，此干员在整备区时也有效",
+      "kind": "add_layers",
+      "target": {
+       "mode": "most_layers",
+       "bondIds": []
+      },
+      "amount": {
+       "kind": "fixed",
+       "value": 4
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": true,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ]
    }
   },
   "states": {
@@ -4977,8 +5071,52 @@
    "elite": "<休整期结束时>使自身及身后一格干员的已激活盟约分别各层数+6",
    "eliteSameAsBase": false,
    "components": {
-    "base": [],
-    "elite": []
+    "base": [
+     {
+      "triggers": [
+       "prep_end"
+      ],
+      "event": "prep_end",
+      "raw": "<休整期结束时>使自身及身后一格干员的已激活盟约分别各层数+3",
+      "kind": "add_layers",
+      "target": {
+       "mode": "self_and_behind",
+       "bondIds": []
+      },
+      "amount": {
+       "kind": "fixed",
+       "value": 3
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": true,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ],
+    "elite": [
+     {
+      "triggers": [
+       "prep_end"
+      ],
+      "event": "prep_end",
+      "raw": "<休整期结束时>使自身及身后一格干员的已激活盟约分别各层数+6",
+      "kind": "add_layers",
+      "target": {
+       "mode": "self_and_behind",
+       "bondIds": []
+      },
+      "amount": {
+       "kind": "fixed",
+       "value": 6
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": true,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ]
    }
   },
   "states": {
@@ -5270,8 +5408,9 @@
     "skillLevel": 4,
     "moduleLevel": 0,
     "price": {
-     "buy": 3,
-     "sell": 1
+     "buy": 1,
+     "sell": 1,
+     "note": "特质：购买价格为1"
     },
     "equipSlots": null
    },
@@ -5281,8 +5420,9 @@
     "skillLevel": 7,
     "moduleLevel": 1,
     "price": {
-     "buy": 3,
-     "sell": 1
+     "buy": 1,
+     "sell": 1,
+     "note": "特质：购买价格为1"
     },
     "equipSlots": null,
     "upgradeFrom": 3
@@ -5777,8 +5917,52 @@
    "elite": "<获得时>使随机一个已激活的盟约层数+4，重复2次",
    "eliteSameAsBase": false,
    "components": {
-    "base": [],
-    "elite": []
+    "base": [
+     {
+      "triggers": [
+       "on_gain"
+      ],
+      "event": "gain",
+      "raw": "<获得时>使随机一个已激活的盟约层数+2，重复2次",
+      "kind": "add_layers",
+      "target": {
+       "mode": "random_unit_bonds",
+       "bondIds": []
+      },
+      "amount": {
+       "kind": "fixed",
+       "value": 2
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": true,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ],
+    "elite": [
+     {
+      "triggers": [
+       "on_gain"
+      ],
+      "event": "gain",
+      "raw": "<获得时>使随机一个已激活的盟约层数+4，重复2次",
+      "kind": "add_layers",
+      "target": {
+       "mode": "random_unit_bonds",
+       "bondIds": []
+      },
+      "amount": {
+       "kind": "fixed",
+       "value": 4
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": true,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ]
    }
   },
   "states": {
@@ -5994,29 +6178,6 @@
    "components": {
     "base": [
      {
-      "triggers": [
-       "in_battle"
-      ],
-      "event": "skill_start",
-      "raw": "<战斗中>身前一格干员获得特质“开启技能时使已激活【精准】层数+1”（每场战斗至多10层）",
-      "kind": "add_layers",
-      "target": {
-       "mode": "explicit",
-       "bondIds": [
-        "bond.preciShip"
-       ]
-      },
-      "amount": {
-       "kind": "fixed",
-       "value": 1
-      },
-      "cap": null,
-      "temporary": false,
-      "requiresActive": true,
-      "perEvent": true,
-      "worksInDeck": false
-     },
-     {
       "kind": "grant_trait",
       "triggers": [
        "in_battle"
@@ -6029,29 +6190,6 @@
      }
     ],
     "elite": [
-     {
-      "triggers": [
-       "in_battle"
-      ],
-      "event": "skill_start",
-      "raw": "<战斗中>身前一格干员获得特质“开启技能时使已激活【精准】层数+2”（每场战斗至多20层）",
-      "kind": "add_layers",
-      "target": {
-       "mode": "explicit",
-       "bondIds": [
-        "bond.preciShip"
-       ]
-      },
-      "amount": {
-       "kind": "fixed",
-       "value": 2
-      },
-      "cap": null,
-      "temporary": false,
-      "requiresActive": true,
-      "perEvent": true,
-      "worksInDeck": false
-     },
      {
       "kind": "grant_trait",
       "triggers": [
@@ -6428,27 +6566,6 @@
    "components": {
     "base": [
      {
-      "triggers": [
-       "in_battle"
-      ],
-      "event": "skill_start",
-      "raw": "<战斗中>身前一格干员获得特质“开启技能时使自身所属已激活盟约层数+1”（每场战斗至多10层）",
-      "kind": "add_layers",
-      "target": {
-       "mode": "self_bonds",
-       "bondIds": []
-      },
-      "amount": {
-       "kind": "fixed",
-       "value": 1
-      },
-      "cap": null,
-      "temporary": false,
-      "requiresActive": true,
-      "perEvent": true,
-      "worksInDeck": false
-     },
-     {
       "kind": "grant_trait",
       "triggers": [
        "in_battle"
@@ -6458,27 +6575,6 @@
      }
     ],
     "elite": [
-     {
-      "triggers": [
-       "in_battle"
-      ],
-      "event": "skill_start",
-      "raw": "<战斗中>身前一格干员获得特质“开启技能时使自身所属已激活盟约层数+2”（每场战斗至多20层）",
-      "kind": "add_layers",
-      "target": {
-       "mode": "self_bonds",
-       "bondIds": []
-      },
-      "amount": {
-       "kind": "fixed",
-       "value": 2
-      },
-      "cap": null,
-      "temporary": false,
-      "requiresActive": true,
-      "perEvent": true,
-      "worksInDeck": false
-     },
      {
       "kind": "grant_trait",
       "triggers": [
@@ -9074,8 +9170,52 @@
    "elite": "<休整期结束时>使自身及身前一格干员的已激活盟约分别各层数+8",
    "eliteSameAsBase": false,
    "components": {
-    "base": [],
-    "elite": []
+    "base": [
+     {
+      "triggers": [
+       "prep_end"
+      ],
+      "event": "prep_end",
+      "raw": "<休整期结束时>使自身及身前一格干员的已激活盟约分别各层数+4",
+      "kind": "add_layers",
+      "target": {
+       "mode": "self_and_front",
+       "bondIds": []
+      },
+      "amount": {
+       "kind": "fixed",
+       "value": 4
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": true,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ],
+    "elite": [
+     {
+      "triggers": [
+       "prep_end"
+      ],
+      "event": "prep_end",
+      "raw": "<休整期结束时>使自身及身前一格干员的已激活盟约分别各层数+8",
+      "kind": "add_layers",
+      "target": {
+       "mode": "self_and_front",
+       "bondIds": []
+      },
+      "amount": {
+       "kind": "fixed",
+       "value": 8
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": true,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ]
    }
   },
   "states": {
@@ -11898,8 +12038,52 @@
    "elite": "<休整期结束时>自身正前方的所有干员所属已激活盟约分别各层数+4",
    "eliteSameAsBase": false,
    "components": {
-    "base": [],
-    "elite": []
+    "base": [
+     {
+      "triggers": [
+       "prep_end"
+      ],
+      "event": "prep_end",
+      "raw": "<休整期结束时>自身正前方的所有干员所属已激活盟约分别各层数+2",
+      "kind": "add_layers",
+      "target": {
+       "mode": "self_and_front",
+       "bondIds": []
+      },
+      "amount": {
+       "kind": "fixed",
+       "value": 2
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": true,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ],
+    "elite": [
+     {
+      "triggers": [
+       "prep_end"
+      ],
+      "event": "prep_end",
+      "raw": "<休整期结束时>自身正前方的所有干员所属已激活盟约分别各层数+4",
+      "kind": "add_layers",
+      "target": {
+       "mode": "self_and_front",
+       "bondIds": []
+      },
+      "amount": {
+       "kind": "fixed",
+       "value": 4
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": true,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ]
    }
   },
   "states": {
@@ -12533,8 +12717,52 @@
    "elite": "<休整期结束时>整备区中每名干员所在的已激活盟约分别层数+4",
    "eliteSameAsBase": false,
    "components": {
-    "base": [],
-    "elite": []
+    "base": [
+     {
+      "triggers": [
+       "prep_end"
+      ],
+      "event": "prep_end",
+      "raw": "<休整期结束时>整备区中每名干员所在的已激活盟约分别层数+2",
+      "kind": "add_layers",
+      "target": {
+       "mode": "deck_each",
+       "bondIds": []
+      },
+      "amount": {
+       "kind": "fixed",
+       "value": 2
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": true,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ],
+    "elite": [
+     {
+      "triggers": [
+       "prep_end"
+      ],
+      "event": "prep_end",
+      "raw": "<休整期结束时>整备区中每名干员所在的已激活盟约分别层数+4",
+      "kind": "add_layers",
+      "target": {
+       "mode": "deck_each",
+       "bondIds": []
+      },
+      "amount": {
+       "kind": "fixed",
+       "value": 4
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": true,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ]
    }
   },
   "states": {

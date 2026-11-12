@@ -1,9 +1,7 @@
 'use client';
-import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { PROF_NAME, PROF_ORDER, href, tierLabel } from '@/lib/format';
-import { BondChip } from './BondChip';
-import { FilterBar, ResultCount, Seg, Select, SearchBox, includesCI } from './filters';
+import { ResultCount, Seg, Select, includesCI } from './filters';
 
 export interface OpRow {
   id: string; name: string; en: string | null; prof: string | null; profName: string | null; tier: number; rarity: number | null;
@@ -11,6 +9,9 @@ export interface OpRow {
 }
 export interface BondLite { id: string; name: string; kind: string }
 
+/**
+ * Compact one-row-per-operator list. The search row is sticky; the filter panel is inline on md+ and a drawer on phones.
+ */
 export default function OperatorsBrowser({ season, rows, bonds }: { season: string; rows: OpRow[]; bonds: BondLite[] }) {
   const [q, setQ] = useState('');
   const [prof, setProf] = useState('');
@@ -20,8 +21,7 @@ export default function OperatorsBrowser({ season, rows, bonds }: { season: stri
   const [tt, setTt] = useState('');
   const [stack, setStack] = useState<'all' | 'yes' | 'no'>('all');
   const [stackTarget, setStackTarget] = useState('');
-  const [view, setView] = useState<'table' | 'card'>('table');
-  useEffect(() => { if (window.innerWidth < 768) setView('card'); }, []);
+  const [drawer, setDrawer] = useState(false);
   const bmap = useMemo(() => new Map(bonds.map((b) => [b.id, b])), [bonds]);
   const traitTypes = useMemo(() => [...new Set(rows.map((r) => r.traitType ?? ''))].filter(Boolean), [rows]);
   const profs = useMemo(() => PROF_ORDER.filter((p) => rows.some((r) => r.prof === p)), [rows]);
@@ -31,59 +31,68 @@ export default function OperatorsBrowser({ season, rows, bonds }: { season: stri
     && (!bond || r.bondIds.includes(bond)) && (!tt || r.traitType === tt)
     && (stack === 'all' || (stack === 'yes') === r.hasStack) && (!stackTarget || r.stack.includes(stackTarget))
     && (includesCI(r.name, q) || includesCI(r.en, q) || includesCI(r.trait, q)));
-
-  const bondChips = (ids: string[]) => ids.map((id) => { const b = bmap.get(id); return b ? <BondChip key={id} season={season} id={id} name={b.name} kind={b.kind} /> : null; });
+  const active = [prof, tier, rarity, bond, tt, stack !== 'all', stackTarget].filter(Boolean).length;
+  const clear = () => { setProf(''); setTier(0); setRarity(0); setBond(''); setTt(''); setStack('all'); setStackTarget(''); };
+  const bname = (id: string) => bmap.get(id)?.name ?? id;
 
   return (
     <div>
-      <FilterBar>
-        <SearchBox value={q} onChange={setQ} placeholder="干员名 / 英文代号 / 特质关键词" />
-        <Seg label="职业" value={prof} onChange={setProf} options={[{ v: '', label: '全部' }, ...profs.map((p) => ({ v: p, label: PROF_NAME[p] ?? p }))]} />
-        <Seg label="卫戍阶级" value={tier} onChange={setTier} options={[{ v: 0, label: '全部' }, ...[1, 2, 3, 4, 5, 6].map((t) => ({ v: t, label: tierLabel(t), title: '卫戍阶级（非星级）' }))]} />
-        <Seg label="星级" value={rarity} onChange={setRarity} options={[{ v: 0, label: '全部' }, ...rarities.map((t) => ({ v: t, label: t + '★', title: '干员原本星级' }))]} />
-        <Select label="盟约" value={bond} onChange={setBond} options={[{ v: '', label: '全部' }, ...bonds.map((b) => ({ v: b.id, label: (b.kind === 'core' ? '核心·' : '附加·') + b.name }))]} />
-        <Select label="特质类型" value={tt} onChange={setTt} options={[{ v: '', label: '全部' }, ...traitTypes.map((t) => ({ v: t, label: t }))]} />
-        <Seg label="叠层能力" value={stack} onChange={setStack} options={[{ v: 'all', label: '不限' }, { v: 'yes', label: '有', title: '特质含 add_layers / convert_temp_layers 组件' }, { v: 'no', label: '无' }]} />
-        <Select label="叠层目标盟约" value={stackTarget} onChange={setStackTarget} options={[{ v: '', label: '不限' }, ...bonds.map((b) => ({ v: b.id, label: b.name }))]} />
-        <Seg label="视图" value={view} onChange={setView} options={[{ v: 'table', label: '表格' }, { v: 'card', label: '卡片' }]} />
-      </FilterBar>
-      <ResultCount n={list.length} total={rows.length} />
-      {view === 'table' ? (
-        <div className="overflow-x-auto border border-line bg-panel">
-          <table className="tbl min-w-[880px]">
-            <thead><tr><th>干员</th><th>阶级</th><th>星级</th><th>职业</th><th>盟约</th><th>特质类型</th><th>普通特质</th><th>叠层目标</th></tr></thead>
-            <tbody>
-              {list.map((r) => (
-                <tr key={r.id}>
-                  <td className="whitespace-nowrap"><Link href={href.op(season, r.id)} className="hover:text-accent">{r.name}</Link>{r.special && <span className="ml-1 border border-accent2/60 px-1 text-[10px] text-accent2">特殊</span>}</td>
-                  <td className="num text-accent">{tierLabel(r.tier)}</td>
-                  <td className="num text-muted">{r.rarity ? r.rarity + '★' : '—'}</td>
-                  <td className="whitespace-nowrap">{r.profName ?? '—'}</td>
-                  <td><div className="flex flex-wrap gap-1">{bondChips(r.bondIds)}</div></td>
-                  <td className="whitespace-nowrap text-xs text-muted">{r.traitType ?? '—'}</td>
-                  <td className="max-w-md text-xs text-muted">{r.trait}</td>
-                  <td><div className="flex flex-wrap gap-1">{r.stack.length ? bondChips(r.stack) : r.hasStack ? <span className="text-[11px] text-dim">泛指</span> : null}</div></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <div className="sticky top-[var(--nav-h)] z-30 -mx-3 border-b border-line bg-bg/95 px-3 py-2 backdrop-blur md:mx-0 md:px-0">
+        <div className="flex items-center gap-2">
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="干员名 / 英文代号 / 特质关键词"
+            aria-label="搜索干员"
+            className="min-w-0 flex-1 border border-line2 bg-panel px-3 py-1.5 text-sm text-ink outline-none placeholder:text-dim focus:border-accent md:max-w-sm"
+          />
+          <button type="button" onClick={() => setDrawer(true)} aria-expanded={drawer} aria-controls="op-filters" className="shrink-0 border border-line2 px-3 py-1.5 text-sm text-ink md:hidden">
+            筛选{active > 0 && <span className="ml-1 text-accent">{active}</span>}
+          </button>
+          {active > 0 && <button type="button" onClick={clear} className="shrink-0 text-xs text-warn">清除</button>}
+          <span className="ml-auto hidden md:block"><ResultCount n={list.length} total={rows.length} /></span>
         </div>
-      ) : (
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((r) => (
-            <Link key={r.id} href={href.op(season, r.id)} className="frame frame-hover cut block">
-              <div className="cut h-full bg-panel p-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-medium">{r.name}</span>
-                  <span className="num text-xs"><span className="text-accent">{tierLabel(r.tier)}阶</span> <span className="text-muted">{r.profName}</span> <span className="text-dim">{r.rarity ? r.rarity + '★' : ''}</span></span>
-                </div>
-                <div className="mt-1 flex flex-wrap gap-1">{r.bondIds.map((id) => { const b = bmap.get(id); return b ? <span key={id} className="border border-line2 px-1 text-[10px] text-muted">{b.name}</span> : null; })}</div>
-                <p className="mt-1 line-clamp-3 text-xs text-muted">{r.trait}</p>
-              </div>
-            </Link>
-          ))}
+      </div>
+
+      <div
+        id="op-filters"
+        className={(drawer ? 'fixed inset-x-0 bottom-0 top-[var(--nav-h)] z-50 flex flex-col overflow-y-auto bg-bg p-3' : 'hidden') + ' md:static md:z-auto md:mt-3 md:flex md:flex-row md:flex-wrap md:items-center md:gap-x-5 md:gap-y-2 md:overflow-visible md:border md:border-line md:bg-panel/80 md:p-3'}
+      >
+        <div className="mb-3 flex items-center justify-between md:hidden">
+          <span className="text-sm font-medium">筛选</span>
+          <button type="button" onClick={() => setDrawer(false)} className="border border-accent px-3 py-1 text-sm text-accent">完成（{list.length}）</button>
         </div>
-      )}
+        <div className="flex flex-col gap-3 md:contents">
+          <Seg label="职业" value={prof} onChange={setProf} options={[{ v: '', label: '全部' }, ...profs.map((p) => ({ v: p, label: PROF_NAME[p] ?? p }))]} />
+          <Seg label="卫戍阶级" value={tier} onChange={setTier} options={[{ v: 0, label: '全部' }, ...[1, 2, 3, 4, 5, 6].map((t) => ({ v: t, label: tierLabel(t), title: '卫戍阶级（非星级）' }))]} />
+          <Seg label="星级" value={rarity} onChange={setRarity} options={[{ v: 0, label: '全部' }, ...rarities.map((t) => ({ v: t, label: t + '★', title: '干员原本星级' }))]} />
+          <Select label="盟约" value={bond} onChange={setBond} options={[{ v: '', label: '全部' }, ...bonds.map((b) => ({ v: b.id, label: (b.kind === 'core' ? '核心·' : '附加·') + b.name }))]} />
+          <Select label="特质类型" value={tt} onChange={setTt} options={[{ v: '', label: '全部' }, ...traitTypes.map((t) => ({ v: t, label: t }))]} />
+          <Seg label="叠层能力" value={stack} onChange={setStack} options={[{ v: 'all', label: '不限' }, { v: 'yes', label: '有', title: '特质含叠层组件' }, { v: 'no', label: '无' }]} />
+          <Select label="叠层目标盟约" value={stackTarget} onChange={setStackTarget} options={[{ v: '', label: '不限' }, ...bonds.map((b) => ({ v: b.id, label: b.name }))]} />
+        </div>
+      </div>
+
+      <div className="mt-3 md:hidden"><ResultCount n={list.length} total={rows.length} /></div>
+      <ul className="mt-1 divide-y divide-line border border-line bg-panel md:mt-3">
+        {list.map((r) => (
+          <li key={r.id}>
+            <a href={href.op(season, r.id)} className="grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-2 px-3 py-2 hover:bg-accent/5 md:grid-cols-[2.25rem_10rem_3.5rem_2.5rem_13rem_1fr]">
+              <span className="num text-accent">{tierLabel(r.tier)}</span>
+              <span className="min-w-0 truncate text-ink">{r.name}{r.special && <span className="ml-1 text-[10px] text-accent2">特殊</span>}</span>
+              <span className="text-xs text-muted md:order-none">{r.profName ?? '—'}</span>
+              <span className="num hidden text-xs text-dim md:block">{r.rarity ? r.rarity + '★' : ''}</span>
+              <span className="col-start-2 col-end-4 truncate text-[11px] text-muted md:col-auto">
+                {r.bondIds.map(bname).join(' / ')}
+                {r.hasStack && <span className="text-accent2"> · 叠层→{r.stack.length ? r.stack.map(bname).join('/') : '泛指'}</span>}
+              </span>
+              <span className="hidden truncate text-xs text-dim md:block">{r.trait}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {!list.length && <p className="mt-2 text-sm text-muted">没有符合条件的干员。</p>}
     </div>
   );
 }

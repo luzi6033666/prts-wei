@@ -2,9 +2,11 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 import SiteNav from '@/components/SiteNav';
+import { BondColorStyle } from '@/components/BondChip';
 import { getIndex } from '@/lib/data';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://prts.luzi66.de'),
   title: { default: '卫戍协议研究所', template: '%s · 卫戍协议研究所' },
   description: '明日方舟「卫戍协议·规程」数据图鉴与攻略决策平台。数据取自客户端解包与 PRTS，标注来源与可信度。',
 };
@@ -16,11 +18,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="zh-CN">
       <body className="antialiased">
+        <BondColorStyle />
         <SiteNav seasons={seasons} current={idx.current} />
         <main className="mx-auto max-w-7xl px-3 pb-16 md:px-6">{children}</main>
         <footer className="border-t border-line py-6 text-center text-[11px] leading-relaxed text-dim">
           <p>卫戍协议研究所 · 非官方玩家资料站 · 数据生成于 <span className="num">{idx.generatedAt}</span></p>
           <p>游戏内容版权归鹰角网络所有；本站不使用官方图片、立绘与图标。数据未经实测的部分均按来源等级标注。</p>
+          <p>
+            部分文本（如盟约带公式的效果文本、装备的 PRTS 原文）来自 <a href="https://prts.wiki/" target="_blank" rel="noreferrer noopener" className="underline underline-offset-2 hover:text-accent">PRTS</a>，
+            按其许可 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noreferrer noopener license" className="underline underline-offset-2 hover:text-accent">知识共享 署名-非商业性使用-相同方式共享 4.0（CC BY-NC-SA 4.0）</a> 使用；
+            <a href="/sources/#license" className="underline underline-offset-2 hover:text-accent">署名与许可说明</a>
+          </p>
         </footer>
       </body>
     </html>

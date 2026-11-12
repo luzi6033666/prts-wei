@@ -8,15 +8,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
-    "test": "vitest run",
+    "test": "vitest run && npm run -s test:py",
     "typecheck": "tsc --noEmit",
     "lint": "next lint",
     "build:analysis": "tsx scripts/build/build-analysis.ts",
     "prebuild": "npm run -s validate:data && npm run -s build:analysis",
-    "deploy": "bash -c 'set -a; [ -f ~/.config/protocol-lab/secrets.env ] && . ~/.config/protocol-lab/secrets.env; set +a; wrangler deploy'"
+    "deploy": "bash -c 'set -a; [ -f ~/.config/protocol-lab/secrets.env ] && . ~/.config/protocol-lab/secrets.env; set +a; wrangler deploy'",
+    "test:py": "python3 -m unittest discover -s scripts/build -p 'test_*.py'",
+    "test:e2e": "node tests/e2e/smoke.mjs"
   },
   "dependencies": {
     "next": "^15.5.29",
+    "pinyin-pro": "^3.29.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^3.25.76"
@@ -32,5 +35,8 @@
     "typescript": "^5.9.3",
     "vitest": "^3.2.7",
     "wrangler": "^3.114.17"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

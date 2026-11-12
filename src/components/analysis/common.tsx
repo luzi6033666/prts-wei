@@ -33,11 +33,7 @@ export function OpLink({ season, id }: { season: string; id: string }) {
   const { op } = names(season);
   const o = op.get(id);
   if (!o) return <span className="text-dim">{id}</span>;
-  return (
-    <Link href={href.op(season, id)} className="inline-flex items-center gap-1 border border-line2 bg-panel2 px-1.5 text-xs leading-5 hover:border-accent hover:text-accent" title={o.trait.base ?? ''}>
-      <span className="num text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}
-    </Link>
-  );
+  return <a href={href.op(season, id)} className="chip"><small>{tierLabel(o.tier)}</small>{o.name}</a>;
 }
 
 export function BondLink({ season, id, extra }: { season: string; id: string; extra?: string }) {
@@ -67,7 +63,7 @@ export function LineupCard({ season, kind, l, title }: { season: string; kind?: 
             return (
               <span key={id} className="inline-flex flex-col">
                 <OpLink season={season} id={id} />
-                {m && <span className="text-[10px] text-dim">{m.roles.map((r) => ROLE_LABEL[r]).join('/') || '—'}{m.breaksActivation ? ' · 关键' : ''}</span>}
+                {m && <span className="text-[10px] text-dim">{l.genericIds?.includes(id) ? <span className="text-accent2" title="不属于目标盟约，因叠层/联动价值入选；可按需替换">非成员组件</span> : m.roles.map((r) => ROLE_LABEL[r]).join('/') || '—'}{m.breaksActivation ? ' · 关键' : ''}</span>}
               </span>
             );
           })}
@@ -77,6 +73,7 @@ export function LineupCard({ season, kind, l, title }: { season: string; kind?: 
           <span>保底/回合 <b className="text-ink">{l.stackFloor}</b></span>
           <span>一次性 <b className="text-ink">{l.oneShot}</b></span>
           <span>购买资金 <b className="text-ink">{l.cost}</b></span>
+          <span>受益成员 <b className="text-ink">{l.beneficiaries}</b></span>
           <span>最高阶 <b className="text-ink">{tierLabel(l.maxTier)}</b></span>
           <span>≥Ⅴ阶 <b className="text-ink">{l.highTierCount}</b></span>
           <span>激活盟约 <b className="text-ink">{l.activeBondIds.length}</b></span>
@@ -88,6 +85,9 @@ export function LineupCard({ season, kind, l, title }: { season: string; kind?: 
             return <BondLink key={b} season={season} id={b} extra={ms.length ? '★' + ms.join('/') : undefined} />;
           })}
         </div>
+        {l.pairs?.length > 0 && (
+          <div className="mt-2 text-[11px] text-muted">站位：{l.pairs.map((p) => <span key={p.back + p.front} className="mr-2">{op.get(p.front)?.name} 在 {op.get(p.back)?.name} 身前</span>)}<span className="text-dim">（可行性假设）</span></div>
+        )}
         {(l.conflicts.length > 0 || l.notes.length > 0) && (
           <ul className="mt-2 list-disc pl-4 text-[11px] text-muted">
             {l.conflicts.map((c, i) => <li key={'c' + i} className="text-warn">{c}</li>)}
@@ -95,17 +95,14 @@ export function LineupCard({ season, kind, l, title }: { season: string; kind?: 
           </ul>
         )}
         {l.excluded.length > 0 && (
-          <details className="mt-2 text-[11px] text-muted">
-            <summary className="cursor-pointer text-accent">为什么不选其他干员</summary>
-            <ul className="mt-1 space-y-0.5">{l.excluded.map((x) => <li key={x.opId}>{op.get(x.opId)?.name}：{x.reason}</li>)}</ul>
-          </details>
+          <p className="mt-2 text-[11px] text-dim">未选：{l.excluded.map((x) => `${op.get(x.opId)?.name}（${x.reason}）`).join('；')}</p>
         )}
       </div>
     </div>
   );
 }
 
-export function Routes({ season, routes }: { season: string; routes: Partial<Record<RouteKind, LineupSummary>> }) {
+export function Routes({ season, routes, collapse = true }: { season: string; routes: Partial<Record<RouteKind, LineupSummary>>; collapse?: boolean }) {
   const kinds = (['theory', 'stable', 'budget', 'ceiling'] as RouteKind[]).filter((k) => routes[k]);
   const seen = new Map<string, RouteKind>();
   return (
@@ -114,9 +111,15 @@ export function Routes({ season, routes }: { season: string; routes: Partial<Rec
         const l = routes[k]!;
         const key = [...l.opIds].sort().join(',');
         const dup = seen.get(key); if (!dup) seen.set(key, k);
-        return dup
-          ? <div key={k} className="border border-dashed border-line2 p-3 text-xs text-muted"><b className="text-ink">{ROUTE_LABEL[k]}</b>：与「{ROUTE_LABEL[dup]}」为同一阵容。</div>
-          : <LineupCard key={k} season={season} kind={k} l={l} />;
+        if (dup) return <div key={k} className="border border-dashed border-line2 p-3 text-xs text-muted"><b className="text-ink">{ROUTE_LABEL[k]}</b>：与「{ROUTE_LABEL[dup]}」为同一阵容。</div>;
+        if (k === kinds[0] || !collapse) return <LineupCard key={k} season={season} kind={k} l={l} />;
+        const { op } = names(season);
+        return (
+          <details key={k} className="border border-line bg-panel p-3 text-xs">
+            <summary className="cursor-pointer"><b className="text-ink">{ROUTE_LABEL[k]}</b> <span className="text-muted">{l.opIds.map((id) => op.get(id)?.name).join('、')} · 叠层 {l.stackTypical}/回合 · 资金 {l.cost}</span></summary>
+            <div className="mt-2"><LineupCard season={season} kind={k} l={l} /></div>
+          </details>
+        );
       })}
     </div>
   );

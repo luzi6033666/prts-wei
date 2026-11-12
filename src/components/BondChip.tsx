@@ -1,16 +1,25 @@
-import Link from 'next/link';
-import { bondColor, href } from '@/lib/format';
+import type { ReactNode } from 'react';
+import { CORE_BOND_COLORS, bondColor, href } from '@/lib/format';
 
-/** Bond marker: coloured first-character block + name. No official icons are used. */
+const slugOf = (id: string) => id.slice(id.indexOf('.') + 1);
+
+/**
+ * Bond marker: coloured first-character block + name. No official icons are used.
+ * Uses a plain <a> and short CSS classes (.bchip, .c-<slug>) because it is repeated hundreds of times per page.
+ */
 export function BondChip({ season, id, name, kind, link = true, extra }: { season: string; id: string; name: string; kind: string; link?: boolean; extra?: string }) {
-  const c = bondColor(id, kind);
-  const body = (
-    <span className="inline-flex items-stretch border text-xs leading-5" style={{ borderColor: c + '66' }} title={(kind === 'core' ? '核心盟约' : '附加盟约') + '【' + name + '】'}>
-      <span className="px-1 font-semibold" style={{ background: c + '33', color: c }}>{name.slice(0, 1)}</span>
-      <span className="px-1.5 text-ink">{name}{extra && <span className="num ml-1 text-muted">{extra}</span>}</span>
-    </span>
-  );
-  return link ? <Link href={href.bond(season, id)} className="hover:brightness-125">{body}</Link> : body;
+  const s = slugOf(id);
+  const known = kind === 'core' && s in CORE_BOND_COLORS;
+  const cls = 'bchip' + (known ? ' c-' + s : '');
+  const style = kind === 'core' && !known ? ({ '--c': bondColor(id, kind) } as React.CSSProperties) : undefined;
+  const inner = <><i>{name.slice(0, 1)}</i><span>{name}{extra && <small>{extra}</small>}</span></>;
+  return link ? <a href={href.bond(season, id)} className={cls} style={style}>{inner}</a> : <span className={cls} style={style}>{inner}</span>;
+}
+
+/** CSS custom-property rules for core bond colours; rendered once in the root layout. */
+export function BondColorStyle() {
+  const css = Object.entries(CORE_BOND_COLORS).map(([k, c]) => '.c-' + k + '{--c:' + c + '}').join('');
+  return <style dangerouslySetInnerHTML={{ __html: css }} />;
 }
 
 export function BondBlock({ id, name, kind, size = 40 }: { id: string; name: string; kind: string; size?: number }) {
@@ -22,10 +31,6 @@ export function BondBlock({ id, name, kind, size = 40 }: { id: string; name: str
   );
 }
 
-export function EntityLink({ to, children, sub }: { to: string; children: React.ReactNode; sub?: React.ReactNode }) {
-  return (
-    <Link href={to} className="inline-flex items-center gap-1 border border-line2 bg-panel2 px-1.5 text-xs leading-5 hover:border-accent hover:text-accent">
-      {children}{sub && <span className="text-muted">{sub}</span>}
-    </Link>
-  );
+export function EntityLink({ to, children, sub }: { to: string; children: ReactNode; sub?: ReactNode }) {
+  return <a href={to} className="chip">{children}{sub && <small>{sub}</small>}</a>;
 }

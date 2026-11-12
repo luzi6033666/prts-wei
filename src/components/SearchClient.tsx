@@ -5,7 +5,7 @@ import { DOC_TYPE_LABEL, DOC_TYPE_ORDER, runSearch, type SearchDoc, type DocType
 
 export interface TagInfo { tag: string; desc: string }
 
-const EXAMPLES = ['叠层', '层数', '法术伤害', '资金', '技力', '冻结'];
+const EXAMPLES = ['叠层', '层数', '法术伤害', '资金', '技力', '冻结', 'yinhui', 'wnwdly'];
 
 function Highlight({ text, q }: { text: string; q: string }) {
   const terms = q.trim().split(/\s+/).filter(Boolean);
@@ -83,7 +83,7 @@ export default function SearchClient({ seasons, current, tags }: { seasons: { id
           <div className="text-sm text-muted">
             已载入 <span className="num text-ink">{docs.length}</span> 条记录。试试：
             {EXAMPLES.map((e) => <button key={e} type="button" onClick={() => setQ(e)} className="ml-2 border border-line2 px-2 text-xs hover:border-accent hover:text-accent">{e}</button>)}
-            <p className="mt-2 text-xs text-dim">排序：名称命中 &gt; 标签命中 &gt; 效果文本命中。机制标签对干员按特质解析组件打标，对盟约/策略/装备/机变按效果文本规则打标（规则见标签悬停说明）。</p>
+            <p className="mt-2 text-xs text-dim">名称支持拼音全拼与首字母（如 yinhui、yh），以及常见简称。排序：名称命中 &gt; 标签命中 &gt; 效果文本命中。机制标签对干员按特质解析组件打标，对盟约/策略/装备/机变按效果文本规则打标（规则见标签悬停说明）。</p>
           </div>
         )}
         {docs && active && !hits.length && <p className="text-sm text-muted">没有匹配结果。</p>}
@@ -97,6 +97,7 @@ export default function SearchClient({ seasons, current, tags }: { seasons: { id
                     <div className="flex flex-wrap items-baseline gap-2">
                       <span className="font-medium text-ink">{h.doc.n}</span>
                       <span className="text-[11px] text-muted">{h.doc.s}</span>
+                      {h.doc.al && <span className="text-[11px] text-dim">别名 {h.doc.al.join('、')}</span>}
                       {h.doc.g.map((g) => <span key={g} className={'border px-1 text-[10px] ' + (sel.includes(g) ? 'border-accent text-accent' : 'border-line2 text-dim')}>{g}</span>)}
                     </div>
                     {h.doc.x && <div className="mt-0.5 text-xs text-muted"><Highlight text={h.doc.x.replace(/\n/g, ' ')} q={q} /></div>}

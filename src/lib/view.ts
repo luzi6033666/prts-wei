@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getIndex, loadSeason, getSources, loadCurated } from './data';
 import { buildRelations, componentBondIds, type Relations } from './relations';
-import type { SeasonData, SourceEntry, Operator, Strategy } from './schema';
+import type { SeasonData, SourceEntry, Operator } from './schema';
 
 export interface View { d: SeasonData; r: Relations }
 const viewCache = new Map<string, View>();
@@ -86,14 +86,6 @@ export function stackedBondIds(o: Operator): string[] {
 }
 export function hasStacking(o: Operator): boolean {
   return [...o.trait.components.base, ...o.trait.components.elite].some((c) => c.kind === 'add_layers' || c.kind === 'convert_temp_layers');
-}
-
-/** Relation degree (number of ID-based links). Used only for "高关联度" ordering; NOT usage rate. */
-export function opDegree(v: View, o: Operator): number {
-  return o.bondIds.length + stackedBondIds(o).length + (v.r.opStrategies.get(o.id)?.length ?? 0) + o.equipmentRefIds.length;
-}
-export function stratDegree(s: Strategy): number {
-  return new Set(s.relatedBondIds).size + s.operatorRefIds.length + s.equipmentRefIds.length;
 }
 
 /** Curated mechanics research (optional file produced by the mechanics researcher). */

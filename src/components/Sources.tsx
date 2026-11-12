@@ -1,24 +1,30 @@
 import type { Confidence } from '@/lib/schema';
-
-type SourceRef = { sourceId: string; ref?: string };
 import { sourceMap } from '@/lib/view';
 import { ConfidenceBadge, Missing } from './ui';
 
-/** Server component: resolves source ids against data/sources.json. */
+type SourceRef = { sourceId: string; ref?: string };
+
+/** Server component: resolves source ids against data/sources.json. Refs to the same source are merged into one line. */
 export function SourceList({ refs }: { refs: (SourceRef | string)[] }) {
   const m = sourceMap();
   if (!refs.length) return <Missing reason="无来源记录" />;
+  const groups = new Map<string, string[]>();
+  for (const r of refs) {
+    const ref = typeof r === 'string' ? { sourceId: r } : r;
+    const g = groups.get(ref.sourceId) ?? [];
+    if (ref.ref && !g.includes(ref.ref)) g.push(ref.ref);
+    groups.set(ref.sourceId, g);
+  }
   return (
     <ul className="space-y-1 text-xs">
-      {refs.map((r, i) => {
-        const ref = typeof r === 'string' ? { sourceId: r } : r;
-        const s = m.get(ref.sourceId);
+      {[...groups.entries()].map(([id, subs]) => {
+        const s = m.get(id);
         return (
-          <li key={i} className="flex flex-wrap items-center gap-2">
+          <li key={id} className="flex flex-wrap items-center gap-x-2">
             {s ? <ConfidenceBadge c={s.grade} /> : null}
-            {s?.url ? <a href={s.url} target="_blank" rel="noreferrer noopener" className="text-ink underline decoration-line2 underline-offset-2 hover:text-accent">{s.name}</a> : <span>{s?.name ?? ref.sourceId}</span>}
+            {s?.url ? <a href={s.url} target="_blank" rel="noreferrer noopener" className="src">{s.name}</a> : <span>{s?.name ?? id}</span>}
             {s?.version && <span className="num text-dim">{s.version}</span>}
-            {ref.ref && <span className="num text-dim">· {ref.ref}</span>}
+            {subs.length > 0 && <span className="num break-all text-dim">· {subs.join(' · ')}</span>}
           </li>
         );
       })}

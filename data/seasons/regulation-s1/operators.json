@@ -3538,8 +3538,9 @@
     "skillLevel": 4,
     "moduleLevel": 0,
     "price": {
-     "buy": 3,
-     "sell": 1
+     "buy": 1,
+     "sell": 1,
+     "note": "特质：购买价格为1"
     },
     "equipSlots": 2
    },
@@ -3549,8 +3550,9 @@
     "skillLevel": 7,
     "moduleLevel": 1,
     "price": {
-     "buy": 3,
-     "sell": 1
+     "buy": 1,
+     "sell": 1,
+     "note": "特质：购买价格为1"
     },
     "equipSlots": 2,
     "upgradeFrom": 3
@@ -7760,8 +7762,9 @@
     "skillLevel": 4,
     "moduleLevel": 0,
     "price": {
-     "buy": 3,
-     "sell": 1
+     "buy": 1,
+     "sell": 1,
+     "note": "特质：购买价格为1"
     },
     "equipSlots": 2
    },
@@ -7771,8 +7774,9 @@
     "skillLevel": 7,
     "moduleLevel": 1,
     "price": {
-     "buy": 3,
-     "sell": 1
+     "buy": 1,
+     "sell": 1,
+     "note": "特质：购买价格为1"
     },
     "equipSlots": 2,
     "upgradeFrom": 3
@@ -7887,7 +7891,8 @@
     "moduleLevel": 0,
     "price": {
      "buy": 3,
-     "sell": 1
+     "sell": 1,
+     "note": "特质：售出价格随回合增长（<休整期结束时>自身售出价格+1（自身售出价格至多为4））"
     },
     "equipSlots": 2
    },
@@ -7898,7 +7903,8 @@
     "moduleLevel": 1,
     "price": {
      "buy": 3,
-     "sell": 1
+     "sell": 1,
+     "note": "特质：售出价格随回合增长（<休整期结束时>自身售出价格+2（自身售出价格至多为8））"
     },
     "equipSlots": 2,
     "upgradeFrom": 3
@@ -10855,31 +10861,6 @@
    "components": {
     "base": [
      {
-      "triggers": [
-       "battle_start",
-       "in_battle"
-      ],
-      "event": "skill_start",
-      "raw": "<战斗开始时>使身前一格干员获得特质“<开启技能时>使自身已激活的盟约层数+1（每回合至多叠加7层）”",
-      "kind": "add_layers",
-      "target": {
-       "mode": "self_bonds",
-       "bondIds": []
-      },
-      "amount": {
-       "kind": "fixed",
-       "value": 1
-      },
-      "cap": {
-       "scope": "round",
-       "value": 7
-      },
-      "temporary": false,
-      "requiresActive": true,
-      "perEvent": true,
-      "worksInDeck": false
-     },
-     {
       "kind": "grant_trait",
       "triggers": [
        "battle_start",
@@ -10890,31 +10871,6 @@
      }
     ],
     "elite": [
-     {
-      "triggers": [
-       "battle_start",
-       "in_battle"
-      ],
-      "event": "skill_start",
-      "raw": "<战斗开始时>使身前一格干员获得特质“<开启技能时>使自身已激活的盟约层数+2（每回合至多叠加14层）”",
-      "kind": "add_layers",
-      "target": {
-       "mode": "self_bonds",
-       "bondIds": []
-      },
-      "amount": {
-       "kind": "fixed",
-       "value": 2
-      },
-      "cap": {
-       "scope": "round",
-       "value": 14
-      },
-      "temporary": false,
-      "requiresActive": true,
-      "perEvent": true,
-      "worksInDeck": false
-     },
      {
       "kind": "grant_trait",
       "triggers": [
@@ -12293,7 +12249,8 @@
     "moduleLevel": 0,
     "price": {
      "buy": 3,
-     "sell": 1
+     "sell": 3,
+     "note": "特质：售出价格为3"
     },
     "equipSlots": 2
    },
@@ -12304,7 +12261,8 @@
     "moduleLevel": 1,
     "price": {
      "buy": 3,
-     "sell": 1
+     "sell": 6,
+     "note": "特质：售出价格为6"
     },
     "equipSlots": 2,
     "upgradeFrom": 3
@@ -14595,7 +14553,7 @@
    "components": {
     "base": [
      {
-      "kind": "stack_cap_modifier",
+      "kind": "stack_amount_modifier",
       "triggers": [
        "in_battle"
       ],
@@ -14605,7 +14563,7 @@
     ],
     "elite": [
      {
-      "kind": "stack_cap_modifier",
+      "kind": "stack_amount_modifier",
       "triggers": [
        "in_battle"
       ],

@@ -72,10 +72,39 @@ export const BAND_TYPE_LABEL: Record<string, string> = { GENERAL: '通用', BOND
 export function availText(availType: string | null, count: number): { text: string; guess: boolean } {
   if (!availType) return { text: '未收录', guess: false };
   if (availType === 'ROUND_RESET') return { text: '每回合可用 ' + count + ' 次', guess: false };
-  if (availType === 'DEFAULT') return { text: 'DEFAULT（表内无次数限制字段）', guess: false };
-  if (availType === 'ALL_LIMIT') return { text: 'ALL_LIMIT · ' + count + ' 次（推测为整局总次数）', guess: true };
-  if (availType === 'COOLDOWN') return { text: 'COOLDOWN · ' + count + '（冷却规则细节未知）', guess: true };
+  if (availType === 'DEFAULT') return { text: '表内无次数限制', guess: false };
+  if (availType === 'ALL_LIMIT') return { text: '共 ' + count + ' 次（推测为整局总次数）', guess: true };
+  if (availType === 'COOLDOWN') return { text: '冷却 ' + count + '（冷却规则细节未知）', guess: true };
   return { text: availType + ' · ' + count, guess: true };
+}
+
+/** Skill codes from the unpacked character table; unlisted codes are shown raw. */
+export const SP_TYPE_LABEL: Record<string, string> = { INCREASE_WITH_TIME: '自动回复', INCREASE_WHEN_ATTACK: '攻击回复', INCREASE_WHEN_TAKEN_DAMAGE: '受击回复' };
+export const SKILL_TRIGGER_LABEL: Record<string, string> = { MANUAL: '手动开启', AUTO: '自动开启', PASSIVE: '被动' };
+
+/**
+ * Locate a bond parameter's formula in the PRTS formula text, e.g. "(35+1×层数)%" for base 0.35 / perStack 0.01.
+ * Only numbers that match the unpacked base/perStack (as-is or ×100) are accepted; the clause is returned verbatim.
+ */
+export function paramFormula(text: string | null | undefined, base: unknown, perStack: unknown): { before: string; formula: string; after: string; baseShown: string; perShown: string; unit: string; scale: number } | null {
+  if (!text || typeof base !== 'number' || typeof perStack !== 'number') return null;
+  const eq = (shown: number, v: number) => Math.abs(shown - v) < 1e-9 || Math.abs(shown - v * 100) < 1e-6;
+  const re = /[(（]\s*(\d+(?:\.\d+)?)\s*[+＋]\s*(\d+(?:\.\d+)?)\s*[×x*]\s*层数\s*[)）]\s*(%|秒)?/g;
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    const a = Number(m[1]);
+    const b = Number(m[2]);
+    if (!eq(a, base) || !eq(b, perStack)) continue;
+    const head = text.slice(0, m.index);
+    const lastCut = (s: string) => Math.max(...['，', '。', '；', '\n', '>'].map((d) => s.lastIndexOf(d)));
+    let cut = lastCut(head);
+    // a very short clause ("持续(…)秒") gets the preceding clause for context
+    if (cut > 0 && head.length - cut - 1 < 6 && head[cut] === '，') cut = lastCut(head.slice(0, cut));
+    const scale = Math.abs(a - base) < 1e-9 && Math.abs(b - perStack) < 1e-9 ? 1 : 100;
+    const tail = text.slice(m.index + m[0].length);
+    const end = tail.search(/[，。；\n]/);
+    return { before: head.slice(cut + 1), formula: m[0], after: end < 0 ? tail : tail.slice(0, end), baseShown: m[1], perShown: m[2], unit: m[3] ?? '', scale };
+  }
+  return null;
 }
 
 /** "2026-11-08T16:00:00+08:00" -> "2026-11-08 16:00 (UTC+08:00)" without timezone conversion. */

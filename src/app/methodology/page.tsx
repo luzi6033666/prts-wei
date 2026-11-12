@@ -32,7 +32,7 @@ export default function Page() {
       <Section title="评分不是游戏内属性" code="M-03">
         <Panel>
           <div className="p-4 text-sm leading-relaxed text-muted">
-            <p>攻略与计算器中出现的评分、推荐度均由本站引擎根据 B 级数据推导（来源等级 D：src-lab-analysis），用于比较与决策参考，<strong className="text-ink">不是游戏内数值</strong>。本站没有玩家使用率数据，因此不提供“热门”排行；首页的“高关联度”仅按数据中的关联数量排序。</p>
+            <p>攻略与计算器中出现的评分、推荐度均由本站引擎根据 B 级数据推导（来源等级 D：src-lab-analysis），用于比较与决策参考，<strong className="text-ink">不是游戏内数值</strong>。本站没有玩家使用率数据，因此不提供“热门”排行。</p>
           </div>
         </Panel>
       </Section>

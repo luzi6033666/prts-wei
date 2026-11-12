@@ -78,7 +78,7 @@ export type TraitComponent = z.infer<typeof TraitComponent>;
 const UnitState = z.object({
   elite: z.number().nullable().optional(), level: z.number().nullable().optional(),
   skillLevel: z.number().nullable().optional(), moduleLevel: z.number().nullable().optional(),
-  price: z.object({ buy: z.number(), sell: z.number() }).nullable(),
+  price: z.object({ buy: z.number(), sell: z.number(), note: z.string().optional() }).nullable(),
   equipSlots: z.number().nullable().optional(), upgradeFrom: z.number().nullable().optional(),
 });
 const GameSkill = z.object({

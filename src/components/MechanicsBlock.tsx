@@ -40,7 +40,6 @@ export function MechList({ items, legend }: { items: MechItem[]; legend?: Record
               <Tag tone={st.tone} title={legend?.[e.status]}>{st.label}</Tag>
               <ConfidenceBadge c={e.confidence} />
               <Tag>{MECH_TOPIC[e.topic] ?? e.topic}</Tag>
-              <span className="num text-[10px] text-dim">{e.id}</span>
             </div>
             <div className="mt-2 font-medium text-ink">{e.question}</div>
             {e.answer ? <p className="prose-game mt-1 text-muted">{e.answer}</p> : <div className="mt-1"><Missing reason="结论未知" /></div>}

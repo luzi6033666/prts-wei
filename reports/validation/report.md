@@ -1,6 +1,6 @@
 # 数据质量检查报告
 
-生成时间：2026-11-12T10:06:31.882Z
+生成时间：2026-11-12T11:58:50.758Z
 
 | 赛季 | 盟约 | 干员 | 策略 | 装备 | 机变 | 模式 |
 |---|---|---|---|---|---|---|
@@ -8,7 +8,11 @@
 | alliance-2 | 23 | 121 | 40 | 59 | 173 | 9 |
 | alliance-1 | 18 | 96 | 30 | 46 | 93 | 7 |
 
-**错误 0 · 警告 19 · 提示 139**
+**错误 0 · 警告 3 · 提示 140**
+
+## info · regulation-s1 · phase-unknown（1）
+
+- 修订期日期未公布：上线后需关注官方公告并更新 season 定义
 
 ## warn · regulation-s1 · not-cross-verified（1）
 
@@ -58,18 +62,9 @@
 - `event.058` single-source entity
 - …另有 32 条，见 report.json
 
-## warn · alliance-2 · trait-unparsed（10）
+## warn · alliance-2 · trait-unparsed（1）
 
-- `op.char_258_podego` stacking trait without parsed stacking component
-- `op.char_306_leizi` stacking trait without parsed stacking component
-- `op.char_181_flower` stacking trait without parsed stacking component
-- `op.char_431_ashlok` stacking trait without parsed stacking component
-- `op.char_294_ayer` stacking trait without parsed stacking component
-- `op.char_332_archet` stacking trait without parsed stacking component
-- `op.char_4036_forcer` stacking trait without parsed stacking component
-- `op.char_1039_thorn2` stacking trait without parsed stacking component
 - `op.char_4039_horn` stacking trait without parsed stacking component
-- `op.char_4042_lumen` stacking trait without parsed stacking component
 
 ## info · alliance-2 · unlisted-item（11）
 
@@ -129,16 +124,9 @@
 - `equip.trap_1111_acchal` single-source entity
 - …另有 10 条，见 report.json
 
-## warn · alliance-1 · trait-unparsed（8）
+## warn · alliance-1 · trait-unparsed（1）
 
-- `op.char_306_leizi` stacking trait without parsed stacking component
-- `op.char_348_ceylon` stacking trait without parsed stacking component
-- `op.char_4036_forcer` stacking trait without parsed stacking component
 - `op.char_422_aurora` stacking trait without parsed stacking component
-- `op.char_449_glider` stacking trait without parsed stacking component
-- `op.char_1039_thorn2` stacking trait without parsed stacking component
-- `op.char_134_ifrit` stacking trait without parsed stacking component
-- `op.char_4042_lumen` stacking trait without parsed stacking component
 
 ## info · alliance-1 · unlisted-item（6）
 

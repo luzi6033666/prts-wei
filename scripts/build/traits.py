@@ -97,7 +97,11 @@ def stack_components(line):
                       'temporary': bool(m.group(3)), 'requiresActive': '已激活' in line[:m.start()] or '已激活' in pre})
         taken.append(m.span())
     # relative targets
-    REL = [(r'自身(?:以)?及身前一格干员已激活的盟约', 'self_and_front'), (r'自身及身后一格干员已激活的盟约', 'self_and_behind'),
+    REL = [(r'自身(?:以)?及身前一格干员(?:的)?已激活(?:的)?盟约(?:分别)?(?:各)?', 'self_and_front'), (r'自身及身后一格干员(?:的)?已激活(?:的)?盟约(?:分别)?(?:各)?', 'self_and_behind'),
+           (r'自身正前方的所有干员所属已激活盟约分别各', 'self_and_front'),
+           (r'整备区中?每名干员所在的已激活盟约分别', 'deck_each'),
+           (r'当前(?:已)?激活且层数最多的盟约', 'most_layers'),
+           (r'随机一个已激活的盟约', 'random_unit_bonds'),
            (r'自身及被召唤干员已激活的盟约', 'self_and_summoned'), (r'整备区每名干员已激活的盟约', 'deck_each'),
            (r'当前已激活且层数最多的盟约', 'most_layers'), (r'已激活的核心盟约', 'all_active_core'),
            (r'自身已激活的盟约', 'self_bonds'), (r'自身所属已激活盟约', 'self_bonds'), (r'自身所属盟约', 'self_bonds'),
@@ -123,7 +127,7 @@ def stack_components(line):
     for m in re.finditer(r'((?:【[^】]+】)+)(?:盟约)?叠加等同于(.+?)的层数' + CAP, line):
         comps.append({**base, 'kind': 'add_layers', 'target': {'mode': 'explicit', 'bonds': re.findall(r'【([^】]+)】', m.group(1))},
                       'amount': {'kind': 'scaled', 'by': m.group(2)}, 'cap': cap(m, 3), 'temporary': False, 'requiresActive': True})
-    m = re.search(r'获得等同于(.+?)的((?:【[^】]+】)+)层数', line)
+    m = re.search(r'获得(?:等同于|等于)(.+?)的((?:【[^】]+】)+)层数', line)
     if m:
         comps.append({**base, 'kind': 'add_layers', 'target': {'mode': 'explicit', 'bonds': re.findall(r'【([^】]+)】', m.group(2))},
                       'amount': {'kind': 'scaled', 'by': m.group(1)}, 'cap': None, 'temporary': False, 'requiresActive': False})
@@ -142,9 +146,9 @@ OTHER = [
     (r'每叠加(\d+)层，本干员(攻击力|攻击速度|技力自然回复速度)', 'scale_self_by_layers'),
     (r'每叠加(\d+)层，使自身及周围', 'scale_area_by_layers'),
     (r'每叠加(\d+)层，(本干员部署后|自身及周围|使场上所有敌人)', 'scale_by_layers'),
+    (r'每次提升的层数额外', 'stack_amount_modifier'),
     (r'叠层上限', 'stack_cap_modifier'),
     (r'盟约获得强化', 'bond_enhance'),
-    (r'每次提升的层数额外', 'stack_amount_modifier'),
     (r'触发身前.*“获得时”类效果', 'retrigger_on_gain'),
     (r'特质与其相同', 'copy_trait'),
     (r'获得特质', 'grant_trait'),
@@ -180,7 +184,9 @@ def parse_trait(text):
         else:
             merged.append(l)
     for l in merged:
-        sc = stack_components(l)
+        # text inside “…” describes an effect granted to ANOTHER unit (e.g. 华法琳): never parse it as own stacking
+        own = re.sub(r'“[^”]*”', '“…”', l) if '获得特质' in l else l
+        sc = stack_components(own)
         out.extend(sc)
         for rx, kind in OTHER:
             m = re.search(rx, l)

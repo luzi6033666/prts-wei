@@ -5,6 +5,7 @@ import { Missing, Tag, TableWrap } from '@/components/ui';
 import { RELIABILITY_LABEL, type Reliability } from '@/engine/stacking';
 import { ROLE_LABEL } from '@/engine/roles';
 import { names, EngineNote, OpLink, BondLink, GradeTag, Routes, Phases } from './common';
+import { CommunityBlock, communityFor, StrategyOpinions } from './community';
 
 const fmt = (n: number | null | undefined) => (n == null ? '无上限' : Number.isInteger(n) ? String(n) : n.toFixed(1));
 
@@ -63,6 +64,7 @@ export function BondAnalysis({ season, id }: { season: string; id: string }) {
     <div>
       <EngineNote />
       <Sub title="成型条件"><ul className="list-disc pl-4 text-sm text-muted">{g.formation.map((f, i) => <li key={i}>{f}</li>)}</ul></Sub>
+      <CommunityBlock season={season} items={communityFor(season, (it) => it.bonds.some((x) => x.id === id))} />
       <Sub title="最佳附加盟约" note="只列出存在干员重合、交叉叠层或事件联动的组合">{comboList(g.bestAdditional)}</Sub>
       <Sub title="最佳辅助核心盟约">{comboList(g.bestCore)}</Sub>
       <Sub title="叠层干员排行" note="按典型每回合层数（一次性层数折算 1/4）排序；典型值依赖可调假设">
@@ -103,7 +105,14 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
   return (
     <div>
       <EngineNote />
-      <p className="text-sm text-ink">{g.summary}</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <Tag tone={g.linkLevel === 'core' ? 'accent' : g.linkLevel === 'additional' ? 'yellow' : 'muted'}>{g.linkLevel === 'core' ? '与核心盟约有机制联动' : g.linkLevel === 'additional' ? '仅与附加盟约联动' : '通用策略'}</Tag>
+      </div>
+      <p className="mt-2 text-sm text-ink">{g.summary}</p>
+      {g.tips?.length > 0 && <ul className="mt-2 list-disc pl-4 text-xs text-muted">{g.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>}
+      <StrategyOpinions season={season} id={id} />
+      <CommunityBlock season={season} items={communityFor(season, (it) => it.strategies.some((x) => x.id === id))} title="使用该策略的社区流派" />
+      {g.linkLevel === 'generic' && <p className="mt-2 text-xs"><Link className="text-accent hover:underline" href={`/${season}/guides/`}>查看当前版本推荐体系 →</Link></p>}
       {g.families.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{g.families.map((f) => <Tag key={f} tone="yellow">作用对象：{f}</Tag>)}</div>}
       {(names(season).strat.get(id)?.bondEffectReplacements ?? []).map((r) => (
         <div key={r.fromEffectId} className="mt-2 border-l-2 border-accent2 bg-accent2/5 px-3 py-1.5 text-xs text-muted">
@@ -120,7 +129,7 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
             <BondLink season={season} id={r.coreId} />
             {r.partnerId && <>+<BondLink season={season} id={r.partnerId} /></>}
           </div>
-          <ul className="mt-2 list-disc pl-4 text-xs text-muted">{r.evidence.map((e, j) => <li key={j}>{e}</li>)}</ul>
+          <ul className="mt-2 space-y-0.5 text-xs text-muted">{r.evidence.map((e, j) => <li key={j} className="flex flex-wrap items-center gap-1">{e.bondId && <BondLink season={season} id={e.bondId} />}<span>{e.text}</span></li>)}</ul>
           <div className="mt-3"><Routes season={season} routes={r.routes} /></div>
           <Sub title="运营方向"><Phases season={season} phases={r.phases} /></Sub>
           {r.equipment.length > 0 && <Sub title="装备推荐"><ul className="space-y-1 text-xs">{r.equipment.slice(0, 6).map((e) => (
@@ -162,10 +171,17 @@ export function OperatorAnalysis({ season, id }: { season: string; id: string })
         {a.strategies.length ? <ul className="space-y-1 text-xs">{a.strategies.map((s) => (
           <li key={s.strategyId}><Link href={href.strat(season, s.strategyId)} className="text-accent hover:underline">{strat.get(s.strategyId)?.name}</Link><span className="text-muted">：{s.why}</span></li>))}</ul> : <Missing reason="无" />}
       </Sub>
+      {a.partners?.length > 0 && (
+        <Sub title="站位搭档" note="该干员的效果作用于身前/身后一格；按单独站位估算的收益（层/回合）">
+          <ul className="space-y-0.5 text-xs">{a.partners.map((x) => <li key={x.opId + x.role} className="flex flex-wrap items-center gap-1"><span className="text-muted">{x.role === 'front' ? '放在其身前：' : '放在其身后：'}</span><OpLink season={season} id={x.opId} /><span className="num text-accent">+{x.gain}</span><span className="text-muted">{x.why}</span></li>)}</ul>
+        </Sub>
+      )}
+      {a.priceNote && <p className="mt-3 text-xs text-accent2">价格：{a.priceNote}</p>}
       <Sub title="不可替代性与替代干员">
         <p className="text-xs"><Tag tone={a.irreplaceable.value ? 'warn' : 'muted'}>{a.irreplaceable.value ? '不可替代' : '可替代'}</Tag> <span className="text-muted">{a.irreplaceable.why}</span></p>
         {a.alternatives.length > 0 && <ul className="mt-1 space-y-0.5 text-xs">{a.alternatives.map((x) => <li key={x.opId} className="flex items-center gap-1"><OpLink season={season} id={x.opId} /><span className="text-muted">{x.why}</span></li>)}</ul>}
       </Sub>
+      <CommunityBlock season={season} items={communityFor(season, (it) => it.operators.some((x) => x.id === id))} title="包含该干员的社区流派" />
       <div className="mt-4 text-xs"><Link className="text-accent hover:underline" href={`/${season}/calculator/?lock=${encodeURIComponent(id)}`}>以该干员为核心计算阵容 →</Link></div>
     </div>
   );

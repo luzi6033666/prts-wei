@@ -1,21 +1,18 @@
 import type { ReactNode } from 'react';
 import type { Confidence } from '@/lib/schema';
-import { CONF_DESC, PROF_NAME, tierLabel } from '@/lib/format';
+import { PROF_NAME, tierLabel } from '@/lib/format';
 
 export function Panel({ children, className = '', inner = '', title, code, right }: { children: ReactNode; className?: string; inner?: string; title?: ReactNode; code?: string; right?: ReactNode }) {
   return (
-    <div className={'frame cut ' + className}>
-      <div className={'cut bg-panel h-full ' + inner}>
+    <div className={'frame cut' + (className ? ' ' + className : '')}>
+      <div className={'cut pnl' + (inner ? ' ' + inner : '')}>
         {title !== undefined && (
-          <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-2">
-            <div className="flex items-center gap-2 text-sm font-medium text-ink">
-              {code && <span className="num text-[10px] text-accent">{code}</span>}
-              {title}
-            </div>
+          <div className="pnl-h">
+            <div>{code && <code>{code}</code>}{title}</div>
             {right}
           </div>
         )}
-        <div className={title !== undefined ? 'p-4' : ''}>{children}</div>
+        {title !== undefined ? <div className="p-4">{children}</div> : children}
       </div>
     </div>
   );
@@ -23,32 +20,25 @@ export function Panel({ children, className = '', inner = '', title, code, right
 
 export function Section({ id, title, code, children, note }: { id?: string; title: string; code?: string; children: ReactNode; note?: ReactNode }) {
   return (
-    <section id={id} className="mt-8 scroll-mt-20">
-      <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-2">
-        {code && <span className="num text-xs text-accent">{code}</span>}
-        <h2 className="text-base font-semibold tracking-wide text-ink">{title}</h2>
-        {note && <span className="text-xs text-muted">{note}</span>}
+    <section id={id} className="sec">
+      <div className="sec-h">
+        {code && <code>{code}</code>}
+        <h2>{title}</h2>
+        {note && <small>{note}</small>}
       </div>
       {children}
     </section>
   );
 }
 
-const CONF_CLS: Record<Confidence, string> = {
-  A: 'border-conf-a text-conf-a', B: 'border-conf-b text-conf-b', C: 'border-conf-c text-conf-c', D: 'border-conf-d text-conf-d',
-};
 export function ConfidenceBadge({ c, crossVerified }: { c: Confidence | null | undefined; crossVerified?: boolean }) {
-  if (!c) return <span className="num inline-flex items-center border border-line2 px-1.5 text-[11px] text-dim" title="无可信度：数据未公布">—</span>;
-  return (
-    <span className="inline-flex items-center gap-1">
-      <span className={'num inline-flex items-center border px-1.5 text-[11px] leading-5 ' + CONF_CLS[c]} title={CONF_DESC[c]}>{c}</span>
-      {crossVerified && <span className="border border-line2 px-1.5 text-[11px] leading-5 text-muted" title="解包表与 PRTS 逐条比对一致（注意：二者同源于客户端数据）">已交叉核实</span>}
-    </span>
-  );
+  if (!c) return <span className="cb" title="无可信度：数据未公布">—</span>;
+  const b = <span className={'cb ' + c} title={c + ' 级（等级定义见“来源”页）'}>{c}</span>;
+  return crossVerified ? <span className="inline-flex gap-1">{b}<span className="tg" title="解包表与 PRTS 逐条比对一致（二者同源于客户端数据）">已交叉核实</span></span> : b;
 }
 
 export function GuessBadge({ title = '推测：由字段名与文本对照得出，未经实测' }: { title?: string }) {
-  return <span className="ml-1 inline-flex border border-accent2/60 px-1 text-[10px] leading-4 text-accent2" title={title}>推测</span>;
+  return <span className="tg y ml-1" title={title}>推测</span>;
 }
 
 export function Missing({ reason = '未知' }: { reason?: string }) {
@@ -58,21 +48,21 @@ export function Missing({ reason = '未知' }: { reason?: string }) {
 export function ProfBadge({ prof, name }: { prof: string | null; name?: string | null }) {
   const label = name ?? (prof ? PROF_NAME[prof] : null);
   if (!label) return <Missing reason="职业未知" />;
-  return <span className="inline-flex border border-line2 bg-panel2 px-1.5 text-[11px] leading-5 text-ink" title={prof ?? ''}>{label}</span>;
+  return <span className="prof">{label}</span>;
 }
 
 export function TierBadge({ tier }: { tier: number }) {
-  return <span className="num inline-flex min-w-7 justify-center border border-accent/50 px-1 text-[11px] leading-5 text-accent" title={'卫戍阶级 ' + tier + '（不是星级）'}>{tierLabel(tier)}阶</span>;
+  return <span className="tier">{tierLabel(tier)}阶</span>;
 }
 
 export function Rarity({ r }: { r: number | null }) {
   if (r === null) return <Missing reason="星级未知" />;
-  return <span className="num text-[11px] text-muted" title={'干员原本星级 ' + r + '★（与卫戍阶级无关）'}>{r}★</span>;
+  return <span className="num text-[11px] text-muted">{r}★</span>;
 }
 
 export function Tag({ children, title, tone = 'muted' }: { children: ReactNode; title?: string; tone?: 'muted' | 'accent' | 'warn' | 'yellow' }) {
-  const cls = { muted: 'border-line2 text-muted', accent: 'border-accent/60 text-accent', warn: 'border-warn/60 text-warn', yellow: 'border-accent2/60 text-accent2' }[tone];
-  return <span className={'inline-flex items-center border px-1.5 text-[11px] leading-5 ' + cls} title={title}>{children}</span>;
+  const cls = { muted: 'tg', accent: 'tg a', warn: 'tg w', yellow: 'tg y' }[tone];
+  return <span className={cls} title={title}>{children}</span>;
 }
 
 export function Stat({ label, value, sub }: { label: string; value: ReactNode; sub?: ReactNode }) {
@@ -87,13 +77,8 @@ export function Stat({ label, value, sub }: { label: string; value: ReactNode; s
 
 export function KV({ rows }: { rows: [ReactNode, ReactNode][] }) {
   return (
-    <dl className="grid grid-cols-[minmax(6rem,auto)_1fr] gap-x-4 gap-y-1.5 text-sm">
-      {rows.map(([k, v], i) => (
-        <div key={i} className="contents">
-          <dt className="text-muted">{k}</dt>
-          <dd className="min-w-0 break-words">{v}</dd>
-        </div>
-      ))}
+    <dl className="kv">
+      {rows.map(([k, v], i) => <div key={i}><dt>{k}</dt><dd>{v}</dd></div>)}
     </dl>
   );
 }
@@ -129,3 +114,23 @@ export function PageHead({ kicker, title, sub, right }: { kicker?: string; title
     </header>
   );
 }
+/** Raw unpacked fields (keys, codes, IDs) folded away from players. */
+export function DevData({ rows, children, title = '开发者数据' }: { rows?: [string, ReactNode][]; children?: ReactNode; title?: string }) {
+  return (
+    <details className="mt-8 border border-dashed border-line2 p-3 text-xs">
+      <summary className="cursor-pointer text-muted hover:text-ink">{title}<span className="ml-2 text-[11px] text-dim">解包原始键名、代码与 ID，供核对使用</span></summary>
+      {rows && rows.length > 0 && (
+        <dl className="mt-2 grid grid-cols-[minmax(7rem,auto)_1fr] gap-x-4 gap-y-1">
+          {rows.map(([k, v], i) => <div key={i} className="contents"><dt className="text-muted">{k}</dt><dd className="num min-w-0 break-all">{v}</dd></div>)}
+        </dl>
+      )}
+      {children && <div className="mt-2 space-y-3">{children}</div>}
+    </details>
+  );
+}
+/** Raw key = value dump as one text node (tiny markup; for developer sections only). */
+export function RawKV({ obj }: { obj: Record<string, unknown> }) {
+  const lines = Object.entries(obj).map(([k, v]) => k + ' = ' + (typeof v === 'number' ? fmtRaw(v) : typeof v === 'string' ? v : JSON.stringify(v)));
+  return <pre className="num max-h-96 overflow-auto whitespace-pre-wrap break-all border border-line bg-panel p-2 text-[11px] text-muted">{lines.join('\n')}</pre>;
+}
+const fmtRaw = (v: number) => (Number.isInteger(v) ? String(v) : String(Math.round(v * 1e6) / 1e6));
