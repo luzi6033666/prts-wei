@@ -38,6 +38,30 @@ class GuidesTest(unittest.TestCase):
                         if isinstance(v, str) and pat.search(v):
                             self.assertIn('同构', v, (g['id'], sec, k))
 
+    def test_item_name_normalized_in_prose(self):
+        # body prose must use the official 变形同构体; verbatim quotes may keep the community's garbled spelling
+        q = re.compile(r'「[^」]*」|“[^”]*”|"[^"]*"')
+        for g in self.items:
+            for sec in ('core_idea', 'lineups', 'timeline', 'key_operators', 'equipment', 'placement', 'variants', 'cautions'):
+                for x in g.get(sec) or []:
+                    for k, v in x.items():
+                        if isinstance(v, str) and k not in ('name', 'cites', 'postId', 'quote'):
+                            outside = q.sub('', v)
+                            self.assertNotIn('异构体', outside, (g['id'], sec, k))
+                            self.assertNotIn('异形体', outside, (g['id'], sec, k))
+            for f in ('summary', 'applicable'):
+                v = g.get(f)
+                if isinstance(v, str):
+                    self.assertNotIn('异形体', q.sub('', v), (g['id'], f))
+
+    def test_mechanism_note_once_per_guide(self):
+        full = '（机制注：单件主题装备不提供盟约，须与「变形同构体」同时携带才视为对应盟约成员——解包数据，B）'
+        for g in self.items:
+            n = sum(v.count(full) for sec in ('core_idea', 'lineups', 'timeline', 'key_operators', 'equipment', 'placement', 'variants', 'cautions')
+                    for x in g.get(sec) or [] for k, v in x.items() if isinstance(v, str))
+            n += (g.get('summary') or '').count(full)
+            self.assertLessEqual(n, 1, (g['id'], 'full mechanism note repeated'))
+
     def test_no_self_substitute(self):
         for g in self.items:
             for k in g['key_operators']:

@@ -21,7 +21,7 @@
    "策略主语更正：洛洛分队 → 自发制造（引文点名该策略）：洛洛分队携带补剂配合中间人，可以让所有干员享受维多利亚临时层",
    "策略主语更正：焰尾策略 → 骑士团长（引文点名该策略）：在规程20等高难度下，选择焰尾策略进行发育能够较为稳定地进入",
    "丢弃图片转录结论（数值与数据库不符 ['2']）：灵巧阿戈尔以6阿戈尔+2灵巧为核心，附赠2助力，可视情况补2不屈或2聚合。",
-   "丢弃图片转录结论（数值与数据库不符 ['7', '2']）：奥尔佳在攻击范围内存在领袖或精英敌人时可额外加攻并优先攻击领袖与精英。",
+   "丢弃图片转录结论（数值与数据库不符 ['2', '7']）：奥尔佳在攻击范围内存在领袖或精英敌人时可额外加攻并优先攻击领袖与精英。",
    "agy 依据本地语料抽取 1871 条结论，逐条核对原文引文后保留 1865 条"
   ],
   "excludedCount": 0
@@ -7378,18 +7378,18 @@
   },
   {
    "id": "community.009",
-   "name": "渡桥策略一波流",
+   "name": "渡桥空弦叠层阵容",
    "aliases": [
-    "渡桥分队"
+    "渡桥策略一波流",
+    "渡桥分队",
+    "渡桥空弦叠远见",
+    "渡桥空弦流",
+    "渡桥空弦叠远见流",
+    "渡桥空弦远见流"
    ],
    "bonds": [],
    "operators": [],
-   "strategies": [
-    {
-     "raw": "专享情报",
-     "id": "strat.band_high"
-    }
-   ],
+   "strategies": [],
    "equipment": [],
    "timeline": [
     {
@@ -7405,7 +7405,7 @@
    "cons": [],
    "bosses": null,
    "claims": [],
-   "agreement": "单一作者",
+   "agreement": "混合两类来源，已在攻略正文分开说明：主线是泰拉生鲜研究所一图流的「渡桥+空弦叠远见」叠层阵容；「渡桥策略」指渡桥发起的策略「专享情报」，来自止肾宝/星河依尘的视频，是另一套打法，见本条攻略的变种与注意事项。两者不是同一套阵容，故不再把本流派标为专享情报。",
    "sources": [
     {
      "sourceId": "src-bili-BV1xHWL62EkM",
@@ -7440,7 +7440,7 @@
    "grounded": [
     {
      "type": "archetype",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "渡桥",
      "phase": null,
      "statement": "开局选渡桥策略的一本囤卡流上手简单且可搜信标，能兜前期并无视BP。",
@@ -7459,7 +7459,7 @@
     },
     {
      "type": "strategy_opinion",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "渡桥",
      "phase": null,
      "statement": "渡桥策略相较复奏下限略高，且便于在复奏策略被抢时作为备选打法。",
@@ -7478,7 +7478,7 @@
     },
     {
      "type": "mechanic",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "空弦",
      "phase": null,
      "statement": "空弦与渡桥需面对面摆放，成型后约十回合可叠满100层远见盟约。",
@@ -7497,7 +7497,7 @@
     },
     {
      "type": "archetype",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": null,
      "phase": null,
      "statement": "渡桥与空弦面对面摆放叠加远见盟约，十回合左右即可叠至百层，道中与收尾表现极佳。",
@@ -7513,7 +7513,7 @@
     },
     {
      "type": "mechanic",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "渡桥/空弦",
      "phase": null,
      "statement": "因干员特质机制，实战中渡桥和空弦必须面对面放置才能互相叠加盟约层数。",
@@ -7532,7 +7532,7 @@
     },
     {
      "type": "timeline",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": null,
      "phase": "前期",
      "statement": "前期速升三本，找到渡桥与空弦后即可挂机叠层。",
@@ -7548,7 +7548,7 @@
     },
     {
      "type": "timeline",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": null,
      "phase": "中期",
      "statement": "中期抓取伺夜与任意重装过渡，随后直升五本寻找霍尔海雅加速叠层。",
@@ -7564,7 +7564,7 @@
     },
     {
      "type": "ban",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "空弦/渡桥",
      "phase": null,
      "statement": "渡桥空弦体系核心仅为该两名干员，只要未被ban即可游玩，其余干员可任意替换。",
@@ -7583,7 +7583,7 @@
     },
     {
      "type": "operator_value",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "渡桥",
      "phase": null,
      "statement": "渡桥仅用于配合空弦激活远见盟约，若未抓到空弦则无需抓取渡桥。",
@@ -7602,7 +7602,7 @@
     },
     {
      "type": "strategy_opinion",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "渡桥",
      "phase": null,
      "statement": "一本囤卡流渡桥策略不受禁用影响且易上手，能在前中期兜底、搜信标并在九回合碰出多个六阶干员。",
@@ -7621,7 +7621,7 @@
     },
     {
      "type": "archetype",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "空弦/渡桥",
      "phase": null,
      "statement": "渡桥与空弦面对面摆放可快速叠加远见层数，十回合左右即可叠至百层远见，兼具道中与攻坚战力。",
@@ -7640,7 +7640,7 @@
     },
     {
      "type": "strategy_opinion",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "渡桥",
      "phase": null,
      "statement": "开局选择渡桥策略无视BP且无需倒转，操作简单，联机能兜底前期并搜寻信标。",
@@ -7659,7 +7659,7 @@
     },
     {
      "type": "strategy_opinion",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "渡桥",
      "phase": "开局",
      "statement": "渡桥策略无视BP且不需要倒转，不吸血、好上手，联机前期能兜底并搜信标。",
@@ -7678,7 +7678,7 @@
     },
     {
      "type": "archetype",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": null,
      "phase": null,
      "statement": "以空弦和面对面摆放的渡桥为核心，十回合左右即可叠出上百层远见盟约。",
@@ -7694,7 +7694,7 @@
     },
     {
      "type": "mechanic",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "渡桥",
      "phase": null,
      "statement": "渡桥与空弦需要面对面摆放以触发叠远见机制。",
@@ -7713,7 +7713,7 @@
     },
     {
      "type": "mechanic",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "渡桥/空弦",
      "phase": null,
      "statement": "空弦与渡桥面对面摆放，约十回合即可叠加出100层远见。",
@@ -7732,7 +7732,7 @@
     },
     {
      "type": "archetype",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": null,
      "phase": null,
      "statement": "渡桥空弦叠远见阵容由渡桥和空弦为核心面对面摆放，十回合左右可达百层远见，道中结尾均强力。",
@@ -7748,7 +7748,7 @@
     },
     {
      "type": "mechanic",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "渡桥",
      "phase": null,
      "statement": "渡桥与空弦因特质原因，实战中需要两人面对面放置才能互相叠层。",
@@ -7767,7 +7767,7 @@
     },
     {
      "type": "timeline",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": null,
      "phase": "前期",
      "statement": "前期快速升三本，找到渡桥和空弦后即可挂机叠层。",
@@ -7783,7 +7783,7 @@
     },
     {
      "type": "timeline",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": null,
      "phase": "中期",
      "statement": "中期可用伺夜和任意重装过渡，随后直升五本寻找霍尔海雅加速叠层。",
@@ -7799,7 +7799,7 @@
     },
     {
      "type": "ban",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": null,
      "phase": null,
      "statement": "只要空弦和渡桥未被ban，其他干员可根据需要替换为自选体系干员。",
@@ -7815,7 +7815,7 @@
     },
     {
      "type": "mechanic",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "空弦/渡桥",
      "phase": null,
      "statement": "空弦与渡桥面对面摆放，十回合左右即可叠出100层远见。",
@@ -7834,7 +7834,7 @@
     },
     {
      "type": "archetype",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": null,
      "phase": null,
      "statement": "渡桥与空弦面对面摆放，利用技能机制快速叠高远见层数，道中与收尾表现均很强力。",
@@ -7850,7 +7850,7 @@
     },
     {
      "type": "strategy_opinion",
-     "archetype": "渡桥策略一波流",
+     "archetype": "渡桥空弦叠层阵容",
      "subject": "渡桥",
      "phase": null,
      "statement": "渡桥策略无视BP且无需倒转，简单易上手，联机能兼顾前期兜底与搜寻信标。",

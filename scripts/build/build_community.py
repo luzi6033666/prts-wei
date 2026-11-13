@@ -189,6 +189,7 @@ if os.path.exists(cur_p) and os.path.exists(vid_p):
             'equipment': a.get('equipment', []), 'timeline': a.get('timeline', []), 'winCondition': a.get('winCondition'),
             'modes': None, 'pros': a.get('pros', []), 'cons': a.get('cons', []), 'bosses': None, 'claims': a.get('claims', []),
             'agreement': a.get('agreement'), 'sources': breg(a['sources']),
+            'noStrategyInfer': a.get('noStrategyInfer', False),
             'datedCurrent': any(vids.get(b, {}).get('date', '') >= SEASON_START for b in a['sources'])})
     for t in cur.get('strategyOpinions', []):
         tiers.append({'strategy': resolve('strat', t['strategy']), 'opinion': t['opinion'], 'sources': breg(t['sources'])})
@@ -358,6 +359,8 @@ if os.path.exists(ver_p) and os.path.exists(idx_p):
 NICK = {'大丑': '暴躁铁皮', '铁皮': '暴躁铁皮', '优等生': '优等生', '大变': '变形同构', '变形者': '变形同构'}
 for a in archetypes:
     have = {x['id'] for x in a['strategies'] if x['id']}
+    if a.get('noStrategyInfer'):  # 流派名里的干员名恰好是某策略发起人（如「渡桥」），不要按名字硬套策略
+        continue
     for s_ in strats:
         names_ = [s_.get('initiator') or '', s_['name']] + [k for k, v in NICK.items() if v == s_['name']]
         if any(n and len(n) >= 2 and n.strip('“”') in a['name'] for n in names_) and s_['id'] not in have:
@@ -365,7 +368,7 @@ for a in archetypes:
 
 items = []
 for i, a in enumerate(a for a in archetypes if a['sources']):
-    items.append({'id': f'community.{i + 1:03d}', **{k: v for k, v in a.items() if k != 'job'}, 'jobs': [a['job']],
+    items.append({'id': f'community.{i + 1:03d}', **{k: v for k, v in a.items() if k not in ('job', 'noStrategyInfer')}, 'jobs': [a['job']],
                   'confidence': 'D', 'status': 'current' if a['datedCurrent'] else 'unverified_date'})
 os.makedirs(CUR, exist_ok=True)
 out = {'_meta': {'generatedBy': 'scripts/build/build_community.py',

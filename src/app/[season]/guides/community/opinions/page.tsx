@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { PageHead, Section } from '@/components/ui';
+import { PageHead, Section, Missing } from '@/components/ui';
 import { loadCommunity, SourceLinks } from '@/components/analysis/community';
 import { names } from '@/components/analysis/common';
 import { seasonIds } from '@/lib/view';
@@ -15,7 +14,7 @@ export const metadata: Metadata = { title: '社区对策略的评价' };
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;
   const c = loadCommunity(season);
-  if (!c) notFound();
+  if (!c) return <div><PageHead kicker="COMMUNITY · 策略评价" title="社区对策略的评价" /><Missing reason="该版本没有社区资料（仅规程赛季收录了社区语料）" /></div>;
   const { strat } = names(season);
   const by = new Map<string, typeof c.strategyOpinions>();
   for (const o of c.strategyOpinions) {

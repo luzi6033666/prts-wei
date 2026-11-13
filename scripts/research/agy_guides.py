@@ -401,12 +401,31 @@ def verify(use_overrides=True, dry=False):
     _short = ['小鼓', '狙击镜', '转职球', '转职道具', '转职装备']
     _conv = re.compile('(' + '|'.join(map(re.escape, _theme + _short)) + ')[^；。;]{0,16}?转(职|成|为|奥术|精准|莱塔|灵巧|炎|乌萨斯)|转职[^；。;]{0,12}?(' + '|'.join(map(re.escape, _theme + _short)) + ')')
     ISO_NOTE = '（机制注：单件主题装备不提供盟约，须与「变形同构体」同时携带才视为对应盟约成员——解包数据，B）'
+    ISO_SHORT = '（单件不提供盟约，须与「变形同构体」同装）'
+    # Community garbles the official item name 变形同构体 as 变形异构体 / 同构异形体. Normalize it in
+    # our own prose, but NEVER inside a verbatim quote (「…」/“…”/"…") — those must stay as the source wrote them.
+    QUOTE_SPAN = re.compile(r'「[^」]*」|“[^”]*”|"[^"]*"')
+    GARBLE = [('同构异形体', '变形同构体'), ('变形异构体', '变形同构体')]
 
-    def isomorph_note(t):
-        t = t.replace('变形异构体', '变形同构体')  # community typo of the official item name
-        if '同构' in t or ISO_NOTE in t or not _conv.search(t):
+    def norm_item_names(t):
+        res, last = [], 0
+        for m in QUOTE_SPAN.finditer(t):
+            seg = t[last:m.start()]
+            for a, b in GARBLE:
+                seg = seg.replace(a, b)
+            res.append(seg); res.append(m.group(0))  # quoted span untouched
+            last = m.end()
+        tail = t[last:]
+        for a, b in GARBLE:
+            tail = tail.replace(a, b)
+        res.append(tail)
+        # e.g. raw "变形异构体（变形同构体/转职蛋）" -> "变形同构体（转职蛋）"
+        return re.sub(r'变形同构体（变形同构体[/／]', '变形同构体（', ''.join(res))
+
+    def isomorph_note(t, short=False):
+        if '同构' in t or ISO_NOTE in t or ISO_SHORT in t or not _conv.search(t):
             return t
-        return t + ISO_NOTE
+        return t + (ISO_SHORT if short else ISO_NOTE)
     edits = load_overrides(idx, game) if use_overrides else []
     video_ov = load_video_overrides(vids, idx) if use_overrides else []
     checks['video_overrides_applied'] = 0
@@ -855,15 +874,33 @@ def verify(use_overrides=True, dry=False):
         g2 = {'summary': summary, 'applicable': applicable, **g}
         issues = check_guide(g2, gid)
         g = {s: g2[s] for s in SECTIONS}
+        # Normalize garbled item names in our prose (never inside verbatim quotes / cites).
         for sec in SECTIONS:
             for x in g[sec]:
                 for k, v in list(x.items()):
-                    if isinstance(v, str) and k not in ('name',):
-                        nv = isomorph_note(v)
-                        if nv != v:
-                            x[k] = nv; checks['conversion_isomorph_noted'] += 1
-        if isinstance(summary, str) and isomorph_note(summary) != summary:
-            summary = isomorph_note(summary); checks['conversion_isomorph_noted'] += 1
+                    if isinstance(v, str) and k not in ('name', 'cites', 'postId', 'quote'):
+                        x[k] = norm_item_names(v)
+        summary = norm_item_names(summary) if isinstance(summary, str) else summary
+        applicable = norm_item_names(applicable) if isinstance(applicable, str) else applicable
+        # Mechanism note: emit the full B-grade explanation ONCE per guide (on the longest qualifying
+        # prose string), short cross-references elsewhere. Repeating the same paragraph 8 times in one
+        # guide is noise; the fact itself must stay on every conversion claim.
+        iso_spots = []
+        for sec in SECTIONS:
+            for x in g[sec]:
+                for k, v in list(x.items()):
+                    if isinstance(v, str) and k not in ('name',) and '同构' not in v and ISO_NOTE not in v and ISO_SHORT not in v and _conv.search(v):
+                        iso_spots.append([x, k, v])
+        iso_full = max(iso_spots, key=lambda s: len(s[2])) if iso_spots else None
+        for spot in iso_spots:
+            x, k, v = spot
+            nv = isomorph_note(v, short=spot is not iso_full)
+            if nv != v:
+                x[k] = nv; checks['conversion_isomorph_noted'] += 1
+        if isinstance(summary, str):
+            ns = isomorph_note(summary, short=iso_full is not None)
+            if ns != summary:
+                summary = ns; checks['conversion_isomorph_noted'] += 1
         used = sorted({c['postId'] for v in g.values() for x in v for c in x['cites']})
         credits = []
         for pid in used:
