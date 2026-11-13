@@ -54,6 +54,21 @@ class GuidesTest(unittest.TestCase):
                 if isinstance(v, str):
                     self.assertNotIn('异形体', q.sub('', v), (g['id'], f))
 
+    def test_triage_notes_have_no_fake_verbatim_quotes(self):
+        # Review F2: 〔人数复核〕/〔盟约人数复核〕 prose must not wrap paraphrases in 「」 as if they were
+        # verbatim source quotes. Any 「…」 there must appear word-for-word in one of that lineup's cited posts.
+        idx = jl(os.path.join(ROOT, 'raw', 'community', 'corpus', 'corpus_index.json'))
+        q = re.compile(r'「([^」]+)」')
+        for g in self.items:
+            for l in g['lineups']:
+                n = l.get('note') or ''
+                for seg in re.split(r'〔(?:人数复核|盟约人数复核)[^〕]*〕', n)[1:]:
+                    seg = seg.split('（机制注')[0].split('（单件不提供盟约')[0]  # drop mechanism note tail
+                    posts = [c['postId'] for c in l['cites']]
+                    for frag in q.findall(seg):
+                        self.assertTrue(any(frag in (idx.get(p, {}).get('text') or '') for p in posts),
+                                        (g['id'], l['stage'], 'not verbatim in cites: ' + frag))
+
     def test_mechanism_note_once_per_guide(self):
         full = '（机制注：单件主题装备不提供盟约，须与「变形同构体」同时携带才视为对应盟约成员——解包数据，B）'
         for g in self.items:

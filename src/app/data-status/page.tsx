@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: '数据状态' };
  * 不再是 2026-11-12 的静态快照。状态词：已完成 / 已处理 / 等待版本更新 / 监控中 / 未知。
  */
 const PENDING: { item: string; status: string }[] = [
-  { item: '干员原本的技能与模组（character_table / skill_table / uniequip_table）', status: '已完成 — 143 名干员全部收录默认技能（普通/精锐态）与默认模组（gameSkill.base / elite / module），见干员页「干员原本技能」；不再是 P1 待办' },
+  { item: '干员原本的技能与模组（character_table / skill_table / uniequip_table）', status: '已完成 — 143 名干员全部收录默认技能（普通/精锐态，gameSkill.base / elite），默认模组字段齐备（gameSkill.module）；其中 5 名干员（云迹、风絮、冻河、克莱门莎、塔露拉）在解包数据中本就没有模组，字段为空值，属正确记录。见干员页「干员原本技能」；不再是 P1 待办' },
   { item: '自选（DIY）可选干员名单', status: '已完成 — data/seasons/regulation-s1/diy.json 已生成（构建输出 diy: 12 slots、75 candidates，含 32 阵营候选、6 条归属存疑），/diy 页展示；不再是 P1 待办' },
   { item: '机变阶段 PRTS 条目与解包事件的映射', status: '已完成 — 机变事件逐条与解包 effectInfoDataDict 文本比对（build_data.py），145/146 条一致为 B 级交叉核实，仅 1 条（圆仔·悬赏）为 C 级单一来源并记入 season.json buildIssues；「均为 C 级单一来源」已不成立' },
   { item: '领袖与特训敌人的完整数值', status: '已完成 — bosses.json 16、enemies.json 261、maps.json 10 均已收录，含 maxHp/atk/def/法抗等属性及领袖逐模式 hp（stats 字段）；不再是低优先级待办' },

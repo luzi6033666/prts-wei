@@ -66,7 +66,7 @@
 | `npx tsc --noEmit` | 0 错误 |
 | `npm run build` | 1211 页，最大 240KB，无页面 > 250KB |
 | `npm run test:e2e` | 70 次页面加载全部 200、无 console 错误 |
-| 404 页 | 0 |
+| 404 页 | 0（无路由级 404；仅有 Next 静态导出的全局兜底 `out/404.html`） |
 | `verify` | 237 条 override 全命中、0 stale、0 无效 gameRef |
 | 页面抽查 | 009 名称、人数复核注、变形同构体名称、data-status 未知项、alliance 提示页均在产物中正确渲染 |
 
