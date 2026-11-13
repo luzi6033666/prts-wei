@@ -11,6 +11,7 @@ import { bondAffinities } from '@/engine/affinity';
 import { buildRelations } from '@/lib/relations';
 import { planOperation } from '@/engine/promotion';
 import { suggestPlacement } from '@/engine/placement';
+import { resolveDiyPicks, normalizeDiy, type DiyCandidate, type DiyData, type CalcData } from '@/engine/diy';
 
 let d: SeasonData;
 const op = (name: string): Operator => { const o = d.operators.find((x) => x.name === name); if (!o) throw new Error(name); return o; };
@@ -274,5 +275,82 @@ describe('站位推荐', () => {
     const r = suggestPlacement(f, ops.map((o) => ({ id: o.id, name: o.name, position: o.position ?? null, profession: o.profession })), [{ back: op('帕拉斯').id, front: op('鸿雪').id }]);
     expect(r.placements).toHaveLength(8);
     expect(r.unsatisfied).toHaveLength(0);
+  });
+});
+describe('自选干员（DIY）', () => {
+  // 合成测试数据（非游戏数据）：只用于验证引擎对自选干员的处理
+  const cand = (n: string, tier: number, bondNames: string[], position = 'MELEE', profession = 'WARRIOR'): DiyCandidate => ({
+    id: 'diy.test_' + n, charId: 'test_' + n, name: '测试自选' + n, tier, rarity: 6, profession, professionName: null, position,
+    bondIds: bondNames.map(bond), price: null, rangeId: null, traitText: null, regularOpId: null, confidence: 'D',
+    bondVia: 'faction', altBondIds: null, isSystem: false, states: null,
+  });
+  const withDiy = (): CalcData => {
+    const diy: DiyData = { rules: { limitPerTier: { '5': 2, '6': 2 }, slots: 12 }, candidates: [cand('A', 6, ['萨尔贡']), cand('B', 6, ['萨尔贡']), cand('C', 6, ['精准'], 'RANGED', 'SNIPER'), cand('D', 5, ['萨尔贡'])] };
+    return { ...d, diy };
+  };
+  it('自选干员计入盟约激活，但不产生叠层', () => {
+    const dd = withDiy();
+    const ids = [op('鸿雪').id, op('佩佩').id];
+    expect(evaluateLineup(dd, { targetBondIds: [bond('萨尔贡')] }, ids).metrics.feasible).toBe(false);
+    const l = evaluateLineup(dd, { targetBondIds: [bond('萨尔贡')], diyIds: ['diy.test_A'] }, [...ids, 'diy.test_A']);
+    expect(l.metrics.feasible).toBe(true);
+    expect(l.bondStates.find((s) => s.bondId === bond('萨尔贡'))!.distinct).toBe(3);
+    expect(l.metrics.cost).toBe(op('鸿雪').states.base.price!.buy + op('佩佩').states.base.price!.buy + d.season.tierPricing.find((t) => t.tier === 6 && !t.golden)!.buy);
+    expect(l.notes.some((n) => /自选干员 测试自选A.*不产生叠层/.test(n))).toBe(true);
+    const without = evaluateLineup(dd, { targetBondIds: [bond('萨尔贡')] }, [...ids, op('森蚺').id]);
+    const withDiyOnly = evaluateLineup(dd, { targetBondIds: [bond('萨尔贡')], diyIds: ['diy.test_A'] }, [...ids, 'diy.test_A']);
+    expect(withDiyOnly.metrics.perBond[bond('萨尔贡')].typical).toBeLessThanOrEqual(without.metrics.perBond[bond('萨尔贡')].typical);
+  });
+  it('每阶上限：超出部分不计入并给出原因；同一干员只计一次', () => {
+    const dd = withDiy();
+    const r = resolveDiyPicks(dd.diy, ['diy.test_A', 'diy.test_B', 'diy.test_C', 'diy.test_D', 'diy.nope']);
+    expect(r.kept.map((c) => c.id)).toEqual(['diy.test_A', 'diy.test_B', 'diy.test_D']);
+    expect(r.dropped.map((x) => x.id)).toEqual(['diy.test_C', 'diy.nope']);
+    expect(r.dropped[0].reason).toMatch(/上限 2/);
+    const res = calculate(dd, { targetBondIds: [bond('精准')], diyIds: ['diy.test_A', 'diy.test_B', 'diy.test_C'], beamWidth: 8 });
+    expect(res.diy!.dropped.map((x) => x.id)).toEqual(['diy.test_C']);
+    for (const l of Object.values(res.best)) if (l) expect(l.opIds).not.toContain('diy.test_C');
+  });
+  it('仅已拥有 + 自选：池内不足时自选干员补足激活，且在方案中', () => {
+    const dd = withDiy();
+    const pool = ['鸿雪', '佩佩', '灰喉'].map((n) => op(n).id);
+    const r = calculate(dd, { targetBondIds: [bond('萨尔贡')], pool, diyIds: ['diy.test_A'], beamWidth: 10 });
+    expect(r.infeasibleReason).toBeUndefined();
+    expect(r.best.overall!.metrics.feasible).toBe(true);
+    expect(r.best.overall!.opIds).toContain('diy.test_A');
+    expect(r.candidates).toContain('diy.test_A');
+    for (const l of Object.values(r.best)) if (l) for (const id of l.opIds) expect([...pool, 'diy.test_A']).toContain(id);
+  });
+  it('不选自选时结果与原引擎一致', () => {
+    const t = { targetBondIds: [bond('萨尔贡')], beamWidth: 10 };
+    expect(calculate(withDiy(), t).best.overall!.key).toBe(calculate(d, t).best.overall!.key);
+  });
+  it('真实 diy.json：每名候选按Ⅴ/Ⅵ阶各生成一项，价格取槽位数据，无特质组件', () => {
+    const p = require('node:path').join(__dirname, '..', 'data', 'seasons', 'regulation-s1', 'diy.json');
+    if (!require('node:fs').existsSync(p)) return;
+    const diy = normalizeDiy(JSON.parse(require('node:fs').readFileSync(p, 'utf8')), d)!;
+    expect(diy.rules.limitPerTier).toEqual({ '5': 2, '6': 2 });
+    expect(diy.rules.slots).toBe(12);
+    const chen = diy.candidates.filter((c) => c.name === '陈');
+    expect(chen.map((c) => c.tier).sort()).toEqual([5, 6]);
+    expect(diy.tierStates?.['6'].base.price?.buy).toBe(4);
+    expect(diy.tierStates?.['5'].elite.moduleLevel).toBe(1);
+    for (const c of diy.candidates) if (c.rangeId) expect(d.season.ranges?.[c.rangeId] ?? diy.ranges?.[c.rangeId]).toBeTruthy();
+    for (const c of diy.candidates) for (const b of c.bondIds) expect(d.bonds.some((x) => x.id === b)).toBe(true);
+    // 选同一干员的两个阶：只计一次
+    const both = resolveDiyPicks(diy, chen.map((c) => c.id));
+    expect(both.kept).toHaveLength(1);
+    // 炎：2 名常规成员 + 自选陈 → 激活
+    const dd: CalcData = { ...d, diy };
+    const yan = d.operators.filter((o) => o.bondIds.includes('bond.yanShip') && !o.isSpecial).slice(0, 2).map((o) => o.id);
+    const l = evaluateLineup(dd, { targetBondIds: ['bond.yanShip'], diyIds: [chen[1].id] }, [...yan, chen[1].id]);
+    expect(l.bondStates.find((x) => x.bondId === 'bond.yanShip')!.distinct).toBe(3);
+    expect(l.metrics.perBond['bond.yanShip'].typical).toBe(evaluateLineup(dd, { targetBondIds: ['bond.yanShip'] }, yan).metrics.perBond['bond.yanShip'].typical);
+  });
+  it('站位：自选干员按 position/profession 放置并注明', () => {
+    const field = { width: 5, height: 3, grid: ['BBBBB', 'BCCCB', 'BBBBB'], palette: [{ ch: 'B', kind: 'fence', deploy: 'any' }, { ch: 'C', kind: 'road', deploy: 'any' }] };
+    const r = suggestPlacement(field, [{ id: 'diy.x', name: 'X', position: 'MELEE', profession: 'TANK', diy: true }], []);
+    expect(field.grid[r.placements[0].r][r.placements[0].c]).toBe('C');
+    expect(r.notes.some((n) => /自选干员 X/.test(n))).toBe(true);
   });
 });

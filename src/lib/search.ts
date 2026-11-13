@@ -10,9 +10,9 @@
 import type { SeasonData, TraitComponent } from './schema';
 import { href, PROF_NAME, tierLabel } from './format';
 
-export type DocType = 'bond' | 'op' | 'strat' | 'equip' | 'event' | 'community';
-export const DOC_TYPE_LABEL: Record<DocType, string> = { bond: '盟约', op: '干员', strat: '策略', equip: '装备', event: '机变', community: '社区流派' };
-export const DOC_TYPE_ORDER: DocType[] = ['bond', 'op', 'strat', 'equip', 'community', 'event'];
+export type DocType = 'bond' | 'op' | 'diy' | 'strat' | 'equip' | 'event' | 'community';
+export const DOC_TYPE_LABEL: Record<DocType, string> = { bond: '盟约', op: '干员', diy: '自选干员', strat: '策略', equip: '装备', event: '机变', community: '社区流派' };
+export const DOC_TYPE_ORDER: DocType[] = ['bond', 'op', 'diy', 'strat', 'equip', 'community', 'event'];
 
 export interface SearchDoc {
   t: DocType;
@@ -24,7 +24,7 @@ export interface SearchDoc {
   h: string; // href
   py?: string; // full pinyin of the Chinese name (no tones), built at build time
   pi?: string; // pinyin initials
-  al?: string[]; // curated player aliases (data/curated/<season>/aliases.json)
+  al?: string[]; // curated player aliases / nicknames (data/curated/<season>/aliases.json, see nicknames.ts)
 }
 
 export interface TagRule {

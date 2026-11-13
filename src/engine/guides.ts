@@ -189,9 +189,19 @@ export interface CommunityRoute {
 }
 export interface CommunityInput { items: { id: string; name: string; bonds: { id: string | null }[]; strategies: { id: string | null }[]; sources: unknown[] }[] }
 
+export interface CommunityVariant {
+  name: string;
+  archetypeIds: string[];
+  bondIds: string[];
+  sources: number;
+  theory: LineupSummary | null;
+}
+
 export interface StrategyGuide {
   strategyId: string;
   communityRoute?: CommunityRoute | null;
+  /** one entry per community archetype (variant) using this strategy, engine lineup for its bonds (D) */
+  communityVariants?: CommunityVariant[];
   families: string[];
   generic: boolean;
   /** 'core' = direct core-bond link; 'additional' = only an additional bond links; 'generic' = no link */
@@ -232,6 +242,25 @@ export function communityRoute(d: SeasonData, strategyId: string, community: Com
   const bondIds = [...core, ...add];
   const r = guideCalc(d, bondIds, strategyId, calcWidth);
   return { bondIds, archetypes: hits.map((h) => ({ id: h.id, name: h.name })), support: hits.length, routes: routesFrom(r, d) };
+}
+
+export function communityVariants(d: SeasonData, strategyId: string, community: CommunityInput | null, calcWidth = 20): CommunityVariant[] {
+  if (!community) return [];
+  const kind = (id: string) => d.bonds.find((b) => b.id === id)?.kind;
+  const byKey = new Map<string, CommunityVariant>();
+  for (const it of community.items.filter((x) => x.strategies.some((y) => y.id === strategyId))) {
+    const ids = [...new Set(it.bonds.map((b) => b.id).filter((x): x is string => !!x))];
+    const core = ids.filter((b) => kind(b) === 'core').slice(0, 1);
+    const add = ids.filter((b) => kind(b) === 'additional').slice(0, 3);
+    const bondIds = [...core, ...add];
+    if (!bondIds.length) continue;
+    const key = [...bondIds].sort().join('+');
+    const ex = byKey.get(key);
+    if (ex) { ex.archetypeIds.push(it.id); ex.name += ' / ' + it.name; ex.sources += it.sources.length; continue; }
+    const r = guideCalc(d, bondIds, strategyId, calcWidth);
+    byKey.set(key, { name: it.name, archetypeIds: [it.id], bondIds, sources: it.sources.length, theory: routesFrom(r, d).theory ?? null });
+  }
+  return [...byKey.values()].sort((a, b) => b.sources - a.sources);
 }
 
 export function strategyGuide(d: SeasonData, s: Strategy, pairs: PairAnalysis[], calcWidth = 20, community: CommunityInput | null = null): StrategyGuide {
@@ -279,7 +308,7 @@ export function strategyGuide(d: SeasonData, s: Strategy, pairs: PairAnalysis[],
   });
   const notRecommended = plan.length ? pairs.filter((p) => p.a === plan[0].coreId && p.grade === 'not_recommended').slice(0, 5)
     .map((p) => ({ bondId: p.b, why: p.cautions[0] ?? '无联动' })) : [];
-  return { strategyId: s.id, families: prof.families.map((f) => f.label), generic: linkLevel === 'generic', linkLevel, summary, tips, routes, notRecommended, communityRoute: communityRoute(d, s.id, community, calcWidth) };
+  return { strategyId: s.id, families: prof.families.map((f) => f.label), generic: linkLevel === 'generic', linkLevel, summary, tips, routes, notRecommended, communityRoute: communityRoute(d, s.id, community, calcWidth), communityVariants: communityVariants(d, s.id, community, calcWidth) };
 }
 
 const GRADE_SHORT = (g: PairAnalysis['grade']) => ({ S: 'S 级组合', A: 'A 级组合', B: 'B 级组合', C: 'C 级组合', conditional: '特定条件成立', not_recommended: '无联动' })[g];

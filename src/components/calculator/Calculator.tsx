@@ -10,6 +10,7 @@ import { OBJECTIVES, LIMITATIONS, type CalcResult, type CalcInput, type Objectiv
 import { layerTimeline, shopTable } from '@/engine/timeline';
 import OperationPlanner from './OperationPlanner';
 import { suggestPlacement, type FieldLite } from '@/engine/placement';
+import { diyOperator, isDiyId, resolveDiyPicks, type CalcData } from '@/engine/diy';
 import { PlacementBoard } from '@/components/PlacementBoard';
 import { DEFAULT_ASSUMPTIONS, ASSUMPTION_LABELS, type Assumptions } from '@/engine/assumptions';
 import { ROLE_LABEL } from '@/engine/roles';
@@ -36,12 +37,14 @@ function Box({ title, children, right }: { title: string; children: React.ReactN
 
 export default function Calculator({ season }: { season: string }) {
   const sp = useSearchParams();
-  const [d, setD] = useState<SeasonData | null>(null);
+  const [d, setD] = useState<CalcData | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [targets, setTargets] = useState<string[]>([]);
   const [poolMode, setPoolMode] = useState<'all' | 'owned'>('all');
   const [owned, setOwned] = useState<string[]>([]);
   const [locked, setLocked] = useState<string[]>([]);
+  const [diy, setDiy] = useState<string[]>([]);
+  const [dq, setDq] = useState('');
   const [elite, setElite] = useState<string[]>([]);
   const [strategy, setStrategy] = useState<string>('');
   const [equips, setEquips] = useState<string[]>([]);
@@ -63,15 +66,16 @@ export default function Calculator({ season }: { season: string }) {
   const [tab, setTab] = useState<Objective>('overall');
 
   useEffect(() => {
-    fetch(`/calc-data/${season}.json`).then((r) => r.json()).then((x: SeasonData) => {
+    fetch(`/calc-data/${season}.json`).then((r) => r.json()).then((x: CalcData) => {
       setD(x);
       setBoard(x.season.constants.maxBoard ?? 8);
       const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(LS + '.' + season) : null;
       if (saved) { try { const s = JSON.parse(saved); setOwned(s.owned ?? []); if (s.owned?.length) setPoolMode('owned'); } catch { /* ignore */ } }
       const bonds = sp.get('bonds')?.split(',').filter((b) => x.bonds.some((y) => y.id === b));
       if (bonds?.length) setTargets(bonds);
-      const has = (id: string) => x.operators.some((o) => o.id === id);
-      const list = (k: string) => (sp.get(k)?.split(',').map((s) => 'op.' + s).filter(has) ?? null);
+      const has = (id: string) => x.operators.some((o) => o.id === id) || !!x.diy?.candidates.some((c) => c.id === id);
+      const list = (k: string) => (sp.get(k)?.split(',').map((s) => (s.startsWith('diy.') ? s : 'op.' + s)).filter(has) ?? null);
+      const dy = sp.get('diy')?.split(',').map((s) => 'diy.' + s).filter(has); if (dy?.length) setDiy(resolveDiyPicks(x.diy, dy).kept.map((c) => c.id));
       const ow = list('owned'); if (ow) { setOwned(ow); setPoolMode('owned'); }
       const lks = list('locked'); if (lks) setLocked(lks);
       const el = list('elite'); if (el) setElite(el);
@@ -101,7 +105,8 @@ export default function Calculator({ season }: { season: string }) {
   useEffect(() => () => workerRef.current?.terminate(), []);
 
   const ops = useMemo(() => (d ? d.operators.filter((o) => !o.isSpecial) : []), [d]);
-  const opName = useMemo(() => new Map((d?.operators ?? []).map((o) => [o.id, o])), [d]);
+  const diyOps = useMemo(() => (d?.diy?.candidates ?? []).map((c) => diyOperator(d!, c)), [d]);
+  const opName = useMemo(() => new Map([...(d?.operators ?? []), ...diyOps].map((o) => [o.id, o])), [d, diyOps]);
   const bondMap = useMemo(() => new Map((d?.bonds ?? []).map((b) => [b.id, b])), [d]);
 
   if (err) return <div className="text-warn">数据加载失败：{err}</div>;
@@ -113,7 +118,7 @@ export default function Calculator({ season }: { season: string }) {
       targetBondIds: targets, pool: poolMode === 'owned' ? owned : undefined, locked, eliteIds: elite,
       strategyIds: strategy ? [strategy] : [], equipmentIds: equips, boardSize: board, maxTier,
       targetLayers: goal && targets[0] ? { [targets[0]]: Number(goal) } : undefined, assumptions: ass, maniCountsForPhases: mani,
-      requireRealActivation: real, maxGeneric: maxGen >= board ? undefined : maxGen,
+      requireRealActivation: real, maxGeneric: maxGen >= board ? undefined : maxGen, diyIds: diy,
     };
     setBusy(true); setErr(null);
     reqId.current += 1;
@@ -121,10 +126,11 @@ export default function Calculator({ season }: { season: string }) {
     // share link (state in URL; owned list kept compact as id slugs)
     const q = new URLSearchParams();
     q.set('bonds', targets.join(','));
-    const s = (a: string[]) => a.map((x) => x.slice(3)).join(',');
+    const s = (a: string[]) => a.map((x) => (isDiyId(x) ? x : x.slice(3))).join(',');
     if (poolMode === 'owned' && owned.length) q.set('owned', s(owned));
     if (locked.length) q.set('locked', s(locked));
     if (elite.length) q.set('elite', s(elite));
+    if (diy.length) q.set('diy', diy.map((x) => x.slice(4)).join(','));
     if (strategy) q.set('strategy', strategy);
     q.set('board', String(board)); q.set('tier', String(maxTier)); q.set('gen', String(maxGen)); q.set('form', String(formRound));
     if (!real) q.set('real', '0');
@@ -176,6 +182,8 @@ export default function Calculator({ season }: { season: string }) {
           </div>
         </Box>
 
+        {d.diy && d.diy.candidates.length > 0 && <DiyBox d={d} diy={diy} setDiy={setDiy} locked={locked} setLocked={setLocked} q={dq} setQ={setDq} bondMap={bondMap} />}
+
         <Box title="③ 策略 / 装备 / 条件">
           <label className="mb-2 block text-xs text-muted">策略
             <select value={strategy} onChange={(e) => setStrategy(e.target.value)} className="mt-1 w-full border border-line2 bg-panel2 px-1 py-1 text-ink">
@@ -218,6 +226,7 @@ export default function Calculator({ season }: { season: string }) {
               <button type="button" className="border border-line2 px-1.5 text-accent hover:border-accent" onClick={() => navigator.clipboard?.writeText(window.location.href)}>复制分享链接</button>
               <span className="border border-conf-d px-1 text-conf-d" title="引擎推导，非实测">D · 引擎推导</span>
             </div>
+            {res.diy && res.diy.dropped.length > 0 && <div className="border border-warn/60 bg-warn/10 p-2 text-xs text-warn">自选未计入：{res.diy.dropped.map((x) => `${opName.get(x.id)?.name ?? x.id}（${x.reason}）`).join('；')}</div>}
             {res.infeasibleReason && <div className="border border-warn/60 bg-warn/10 p-3 text-sm text-warn">{res.infeasibleReason}</div>}
             <div className="flex flex-wrap gap-1">{OBJECTIVES.map((o) => <Chip key={o.id} on={tab === o.id} onClick={() => setTab(o.id)} title={o.desc}>{o.label}</Chip>)}</div>
             <p className="text-[11px] text-dim">{OBJECTIVES.find((o) => o.id === tab)?.desc}</p>
@@ -226,7 +235,7 @@ export default function Calculator({ season }: { season: string }) {
               <div className="overflow-x-auto"><table className="tbl min-w-[720px]"><thead><tr><th>共同核心</th><th>可替换位</th><th className="text-right">典型叠层</th><th className="text-right">资金</th><th className="text-right">≥Ⅴ阶</th><th className="text-right">激活</th><th className="text-right">阶段</th></tr></thead>
                 <tbody>{clusterLineups(res.pareto).map((g) => (<tr key={g.rep.key}><td className="text-xs">{g.core.map((id) => opName.get(id)?.name).join('、')}</td><td className="text-xs text-accent2">{g.swaps.length ? g.swaps.map((id) => opName.get(id)?.name).join(' / ') : '—'}</td><td className="num text-right">{g.range('stackTypical')}</td><td className="num text-right">{g.range('cost')}</td><td className="num text-right">{g.range('highTierCount')}</td><td className="num text-right">{g.range('activeCount')}</td><td className="num text-right">{g.rep.metrics.milestones.length}</td></tr>))}</tbody></table></div>
             </Box>
-            {best && <PlacementBox l={best} d={d} />}
+            {best && <PlacementBox l={best} d={d} opName={opName} />}
             {best && <TimelineBox l={best} d={d} targets={targets} formRound={formRound} setFormRound={setFormRound} modeId={modeId} setModeId={setModeId} bondMap={bondMap} duet={strategy === 'strat.band_bonus'} />}
             {res.extraSources.length > 0 && <Box title="策略/装备的额外叠层来源"><ul className="text-xs text-muted">{res.extraSources.map((x, i) => <li key={i}>{x.kind === 'strategy' ? '策略' : '装备'}「{x.name}」：{x.note}</li>)}</ul></Box>}
             <Box title="计算限制"><ul className="list-disc pl-4 text-xs text-muted">{LIMITATIONS.map((x, i) => <li key={i}>{x}</li>)}</ul></Box>
@@ -258,7 +267,7 @@ function LineupView({ l, d, opName, bondMap, targets, season }: { l: Lineup; d: 
           <thead><tr><th>干员</th><th>角色</th><th>激活盟约</th><th>目标盟约叠层</th><th className="text-right">边际贡献</th><th>可替代为</th></tr></thead>
           <tbody>{(l.members ?? []).map((x) => { const o = opName.get(x.opId)!; return (
             <tr key={x.opId}>
-              <td className="whitespace-nowrap"><Link href={href.op(season, x.opId)} className="hover:text-accent"><span className="num mr-1 text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}</Link>{x.breaksActivation && <span className="ml-1 border border-warn/60 px-1 text-[10px] text-warn" title="移除后目标盟约失效">关键</span>}{x.irreplaceable && <span className="ml-1 border border-warn px-1 text-[10px] text-warn">不可替代</span>}</td>
+              <td className="whitespace-nowrap">{isDiyId(x.opId) ? <span><span className="num mr-1 text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}<span className="ml-1 border border-accent2/60 px-1 text-[10px] text-accent2" title="自选干员：按 diy 数据的阶级/盟约计入激活；无卫戍特质，不产生叠层">自选</span></span> : <Link href={href.op(season, x.opId)} className="hover:text-accent"><span className="num mr-1 text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}</Link>}{x.breaksActivation && <span className="ml-1 border border-warn/60 px-1 text-[10px] text-warn" title="移除后目标盟约失效">关键</span>}{x.irreplaceable && <span className="ml-1 border border-warn px-1 text-[10px] text-warn">不可替代</span>}</td>
               <td className="text-xs text-muted">{x.roles.map((r) => ROLE_LABEL[r]).join('、')}</td>
               <td className="text-xs">{x.activates.map((b) => bondMap.get(b)?.name).join('、')}</td>
               <td className="num text-xs">{Object.entries(x.stack).map(([b, v]) => `${bondMap.get(b)?.name} ${v}`).join('，') || '—'}{x.notes.length > 0 && <div className="text-[10px] text-dim">{x.notes.join('；')}</div>}</td>
@@ -333,7 +342,7 @@ function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId
     </Box>
   );
 }
-function PlacementBox({ l, d }: { l: Lineup; d: SeasonData }) {
+function PlacementBox({ l, d, opName }: { l: Lineup; d: SeasonData; opName: Map<string, Operator> }) {
   const maps = (d as unknown as { maps?: { id: string; code: string; name: string; fields: (FieldLite & { index: number })[] }[] }).maps ?? [];
   const [mapId, setMapId] = useState(maps[0]?.id ?? '');
   const [fi, setFi] = useState(0);
@@ -341,11 +350,11 @@ function PlacementBox({ l, d }: { l: Lineup; d: SeasonData }) {
   const field = m?.fields[fi];
   const res = useMemo(() => {
     if (!field) return null;
-    const units = l.opIds.map((id) => { const o = d.operators.find((x) => x.id === id)!; const rid = o.rangeIds?.base; return { id, name: o.name, position: o.position ?? null, profession: o.profession, isEgir: o.bondIds.includes('bond.egirShip'), range: rid ? (d.season.ranges?.[rid] ?? null) : null }; });
+    const units = l.opIds.map((id) => { const o = opName.get(id)!; const rid = o.rangeIds?.base; return { id, name: o.name, position: o.position ?? null, profession: o.profession, isEgir: o.bondIds.includes('bond.egirShip'), range: rid ? (d.season.ranges?.[rid] ?? (d as CalcData).diy?.ranges?.[rid] ?? null) : null, diy: isDiyId(id) }; });
     return suggestPlacement(field, units, (l.pairs ?? []).map((p) => ({ back: p.back, front: p.front })));
-  }, [field, l, d]);
+  }, [field, l, d, opName]);
   if (!maps.length) return null;
-  const names = Object.fromEntries(d.operators.map((o) => [o.id, o.name]));
+  const names = Object.fromEntries([...opName.values()].map((o) => [o.id, o.name]));
   return (
     <Box title="站位推荐（示意）" right={<span className="text-[11px] text-muted">满足“身前一格”配对 + 阻挡/远程位置启发式</span>}>
       <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted">
@@ -361,6 +370,57 @@ function PlacementBox({ l, d }: { l: Lineup; d: SeasonData }) {
           {res.unplaced.length > 0 && <li className="text-warn">未能放下：{res.unplaced.map((x) => names[x]).join('、')}</li>}
           {res.notes.map((n, i) => <li key={'n' + i}>{n}</li>)}
         </ul>
+      )}
+    </Box>
+  );
+}
+function DiyBox({ d, diy, setDiy, locked, setLocked, q, setQ, bondMap }: { d: CalcData; diy: string[]; setDiy: (v: string[]) => void; locked: string[]; setLocked: (v: string[]) => void; q: string; setQ: (v: string) => void; bondMap: Map<string, SeasonData['bonds'][number]> }) {
+  const { rules, candidates, ruleTexts, note } = d.diy!;
+  const byId = new Map(candidates.map((c) => [c.id, c]));
+  const tiers = Object.keys(rules.limitPerTier).map(Number).sort((a, b) => a - b);
+  const count = (t: number) => diy.filter((id) => byId.get(id)?.tier === t).length;
+  const bname = (b: string) => bondMap.get(b)?.name ?? b;
+  // one row per character; tier buttons pick the slot tier
+  const chars = [...new Map(candidates.map((c) => [c.charId, c])).values()]
+    .filter((c) => !q || c.name.includes(q) || c.bondIds.some((b) => bname(b).includes(q)) || (c.professionName ?? '').includes(q));
+  const groups = [...new Set(chars.flatMap((c) => c.bondIds))].sort((a, b) => Number(a === 'bond.emptyShip') - Number(b === 'bond.emptyShip') || bname(a).localeCompare(bname(b), 'zh'));
+  const pickTier = (charId: string, tier: number) => {
+    const c = candidates.find((x) => x.charId === charId && x.tier === tier);
+    if (!c) return;
+    if (diy.includes(c.id)) { setDiy(diy.filter((x) => x !== c.id)); setLocked(locked.filter((x) => x !== c.id)); return; }
+    const old = diy.filter((x) => byId.get(x)?.charId === charId);
+    setLocked(locked.filter((x) => !old.includes(x)));
+    setDiy(resolveDiyPicks(d.diy, [...diy.filter((x) => !old.includes(x)), c.id]).kept.map((x) => x.id));
+  };
+  return (
+    <Box title="②+ 自选干员（本局）" right={<span className="text-[11px] text-muted">{tiers.map((t) => `${tierLabel(t)} 阶 ${count(t)}/${rules.limitPerTier[t]}`).join(' · ')}</span>}>
+      <p className="mb-2 text-[11px] text-dim">每局开始时从每阶各选 0~{Math.max(...tiers.map((t) => rules.limitPerTier[t]))} 名已配置的自选干员（解包 diyCharLimitForLevels，B），点 {tiers.map((t) => tierLabel(t)).join('/')} 选择放入的阶。自选干员没有卫戍特质，只按阶级与盟约参与激活和评分，不产生叠层；所属盟约为本站按阵营推导（C），“存疑”项另有写法。</p>
+      <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="筛选：干员名、盟约名或职业" className="mb-2 w-full border border-line2 bg-panel2 px-2 py-1 text-sm" />
+      {diy.length > 0 && <div className="mb-2 flex flex-wrap gap-1 text-xs">{diy.map((id) => <button key={id} type="button" onClick={() => { setDiy(diy.filter((x) => x !== id)); setLocked(locked.filter((x) => x !== id)); }} className="border border-accent2/60 px-1.5 text-accent2" title="点击移除">{tierLabel(byId.get(id)?.tier ?? 0)} {byId.get(id)?.name} ×</button>)}<button type="button" className="border border-line2 px-1.5 text-[11px] text-muted hover:text-warn" onClick={() => { setLocked(locked.filter((x) => !isDiyId(x))); setDiy([]); }}>清空自选</button></div>}
+      <div className="max-h-[300px] space-y-2 overflow-y-auto pr-1">
+        {groups.map((g) => (
+          <div key={g}>
+            <div className="mb-1 text-[11px] text-accent">【{bname(g)}】</div>
+            <div className="flex flex-wrap gap-1">
+              {chars.filter((c) => c.bondIds[0] === g || (c.bondIds.includes(g) && !groups.includes(c.bondIds[0]))).map((c) => {
+                const sel = diy.find((x) => byId.get(x)?.charId === c.charId);
+                return (
+                  <span key={c.charId} className={'inline-flex items-stretch border text-xs ' + (sel ? 'border-accent2/70' : 'border-line2')}>
+                    <span className={'px-1.5 ' + (sel ? 'text-accent2' : 'text-muted')} title={[c.professionName, c.bondIds.map(bname).join(' / '), c.altBondIds?.length ? '存疑：另一种写法为 ' + c.altBondIds.map(bname).join(' / ') : '', c.isSystem ? '系统特派干员（无需持有）' : '', c.regularOpId ? '常规池也有此干员' : ''].filter(Boolean).join(' · ')}>{c.name}{c.altBondIds?.length ? '?' : ''}{c.isSystem ? '·特派' : ''}</span>
+                    {tiers.map((t) => { const id = candidates.find((x) => x.charId === c.charId && x.tier === t)?.id; const on = !!id && diy.includes(id); return (
+                      <button key={t} type="button" disabled={!id || (!on && count(t) >= rules.limitPerTier[t])} onClick={() => pickTier(c.charId, t)} className={'border-l border-line2 px-1 disabled:opacity-30 ' + (on ? 'bg-accent2/20 text-accent2' : 'text-dim')} title={`放入第 ${t} 阶`}>{tierLabel(t)}</button>); })}
+                    {sel && <button type="button" onClick={() => setLocked(locked.includes(sel) ? locked.filter((x) => x !== sel) : [...locked, sel])} className={'border-l border-line2 px-1 ' + (locked.includes(sel) ? 'bg-accent2/20 text-accent2' : 'text-dim')} title="锁定为在场">场</button>}
+                  </span>);
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+      {(ruleTexts?.length ?? 0) > 0 && (
+        <details className="mt-2 text-xs"><summary className="cursor-pointer text-muted">自选规则与可信度（{ruleTexts!.length}）</summary>
+          <ul className="mt-1 space-y-1 text-[11px] text-muted">{ruleTexts!.map((r) => <li key={r.id}><span className="mr-1 border border-line2 px-1">{r.confidence}</span><b className="text-ink">{r.title}</b>（{r.status === 'confirmed' ? '已确认' : r.status === 'inferred' ? '推断' : r.status === 'unknown' ? '未知' : r.status}）：{r.text}</li>)}</ul>
+          {note && <p className="mt-1 text-[11px] text-dim">{note}</p>}
+        </details>
       )}
     </Box>
   );

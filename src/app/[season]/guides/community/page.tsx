@@ -1,23 +1,43 @@
 import type { Metadata } from 'next';
 import { PageHead, Section, Missing } from '@/components/ui';
 import { loadCommunity, GroundedList, communityHref } from '@/components/analysis/community';
-import { BondLink } from '@/components/analysis/common';
+import { BondLink, names } from '@/components/analysis/common';
+import { loadCurated } from '@/lib/data';
+import { PartialTag, type Guide } from '@/components/analysis/GuideArticle';
+import { href } from '@/lib/format';
 
 export const metadata: Metadata = { title: '社区流派' };
 
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;
   const c = loadCommunity(season);
+  const guides = new Map((loadCurated<{ items: Pick<Guide, 'archetypeId' | 'completeness'>[] } | null>(season, 'guides.json', null)?.items ?? []).map((g) => [g.archetypeId, g]));
   return (
     <div>
-      <PageHead kicker="COMMUNITY · 社区攻略" title="社区流派与运营路线" sub="语料：B 站公开接口检索到的规程赛季（2026-11-08 起）攻略视频标题、简介、置顶评论，以及森空岛帖子正文。由 agy 只读本地语料抽取结论，每条结论都附原文引用，并经脚本逐字核对；核对不通过的一律丢弃。全部为 D 级：玩家经验，未经实测。" />
+      <PageHead kicker="COMMUNITY · 社区攻略" title="社区流派与运营路线" sub="语料：B 站公开接口检索到的规程赛季（2026-11-08 起）攻略视频的标题、简介与置顶评论；森空岛帖子正文；森空岛帖子里的“一图流”等攻略图片（图片文字经 AI 转录，可能有识别错误）。视频画面与语音没有转录。由 agy 只读本地语料抽取结论并整理攻略，每条都附原文引用：引句已逐字核对，核对不通过的一律丢弃；结论与攻略正文为整理改写，可能有理解偏差。全部为 D 级：玩家经验，未经实测。" />
       {!c ? <Missing reason="社区资料尚未收录" /> : (
         <>
+          {(() => {
+            const { strat } = names(season);
+            const guideTag = (id: string) => { const g = guides.get(id); return g ? (g.completeness === 'partial' ? <span className="ml-1"><PartialTag /></span> : <span className="ml-1 tg a">攻略</span>) : null; };
+            const by = new Map<string, typeof c.items>();
+            for (const it of c.items) for (const s of it.strategies) if (s.id) by.set(s.id, [...(by.get(s.id) ?? []), it]);
+            return (
+              <Section title="按策略（分队）查看打法变种" note="同一策略下的不同打法；带“攻略”标记的已整理成文，“线索 / 不完整”表示来源或章节不足">
+                <div className="grid gap-2 md:grid-cols-2">{[...by.entries()].sort((a, b) => b[1].length - a[1].length).map(([sid, its]) => (
+                  <div key={sid} className="border border-line bg-panel p-2 text-xs">
+                    <a className="lnk font-medium" href={href.strat(season, sid) + '#analysis'}>{strat.get(sid)?.name}（{strat.get(sid)?.initiator}）</a>
+                    <ul className="mt-1 space-y-0.5">{its.map((it) => <li key={it.id}><a className="lnk" href={communityHref(season, it.id)}>{it.name}</a>{guideTag(it.id)}</li>)}</ul>
+                  </div>
+                ))}</div>
+              </Section>
+            );
+          })()}
           <Section title="流派" note={`${c.items.length} 个`}>
             <div className="overflow-x-auto"><table className="tbl min-w-[640px]"><thead><tr><th>流派</th><th>盟约</th><th className="text-right">结论</th><th className="text-right">来源</th><th>说明</th></tr></thead><tbody>
               {c.items.map((it) => (
                 <tr key={it.id} id={it.id}>
-                  <td className="whitespace-nowrap"><a className="lnk" href={communityHref(season, it.id)}>{it.name}</a></td>
+                  <td className="whitespace-nowrap"><a className="lnk" href={communityHref(season, it.id)}>{it.name}</a>{guides.get(it.id)?.completeness === 'partial' && <span className="ml-1"><PartialTag /></span>}</td>
                   <td>{it.bonds.filter((b) => b.id).slice(0, 4).map((b) => <BondLink key={b.id!} season={season} id={b.id!} />)}</td>
                   <td className="num text-right">{(it.grounded?.length ?? 0) + it.timeline.length}</td>
                   <td className="num text-right">{it.sources.length}</td>
@@ -30,7 +50,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
               <li>“复奏分队”（策略二重奏）靠<b className="text-ink">三连晋升奖励</b>滚出高阶干员（一本流、碰四碰五）。引擎不模拟商店抽牌与三连经济，因此无法推导这类运营。</li>
               <li>“森蚺分队”的<b className="text-ink">“暴躁铁皮”</b>（大丑）靠 4 个装备位和转职（变形同构体）发挥作用。引擎会在选择该策略时把它加入阵容，但不计算装备和转职带来的战力。</li>
               <li>“电表倒转”是以远见等经济盟约为核心的资金滚雪球打法。每回合资金收入不在客户端数据中，引擎不推演资金曲线。</li>
-              <li>许多攻略是一图流图片或视频画面，本站只依据标题、简介和置顶评论整理，没有转录图片内容。</li>
+              <li>森空岛的“一图流”攻略图片经 AI 转录成文字后才被使用：表格、箭头、图标的含义可能被识别或理解错（例如把按阶级排列的阵容表当成站位），图片原意以原帖为准。视频画面与语音、B 站评论区图片没有转录，视频只依据标题、简介和置顶评论。</li>
             </ul>
           </Section>
           {(c.clues?.length ?? 0) > 0 && <Section title="其他打法线索" note="单一来源、尚不足以成为独立流派的社区结论（均附原文引用）"><GroundedList season={season} claims={c.clues!} max={20} /></Section>}

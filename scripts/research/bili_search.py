@@ -28,6 +28,8 @@ def get(url):
 
 op.open('https://www.bilibili.com/', timeout=20).read()
 videos = {}
+if sys.argv[1:] and os.path.exists(OUT):
+    videos = {v['bvid']: v for v in json.load(open(OUT, encoding='utf-8'))['videos']}
 for kw in KEYWORDS:
     for page in (1, 2):
         q = urllib.parse.urlencode({'search_type': 'video', 'keyword': kw, 'page': page, 'order': 'pubdate'})
@@ -52,7 +54,7 @@ for kw in KEYWORDS:
                           'desc_search': v.get('description'), 'keywords': [kw]}
         time.sleep(1.2)
 # details (full description) for the most relevant
-for bv, v in sorted(videos.items(), key=lambda x: -(x[1].get('play') or 0))[:80]:
+for bv, v in [x for x in sorted(videos.items(), key=lambda x: -(x[1].get('play') or 0)) if 'desc' not in x[1] and 'detail_error' not in x[1]][:120]:
     try:
         d = get('https://api.bilibili.com/x/web-interface/view?bvid=' + bv)['data']
         v['desc'] = d.get('desc'); v['dynamic'] = d.get('dynamic')

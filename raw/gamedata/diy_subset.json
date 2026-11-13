@@ -1,0 +1,5503 @@
+{
+ "_meta": {
+  "source_repo": "https://github.com/Kengxxiao/ArknightsGameData",
+  "commit": "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
+  "file": "zh_CN/gamedata/excel/character_table.json",
+  "accessed": "2026-11-13",
+  "note": "character_table 中 rarity=TIER_6 且职业为八大职业的全部条目（含不可获得的系统干员），只保留阵营/职业字段；用于自选干员候选与盟约推导",
+  "rangeTable": "zh_CN/gamedata/excel/range_table.json（同一提交），只保留上述干员各精英阶段用到的范围"
+ },
+ "chars": {
+  "char_4244_tocka": {
+   "name": "冻河",
+   "appellation": "Тоска",
+   "displayNumber": "US50",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "supportiveranger",
+   "position": "RANGED",
+   "nationId": "ursus",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "ursus",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-18",
+    "3-18"
+   ]
+  },
+  "char_103_angel": {
+   "name": "能天使",
+   "appellation": "Exusiai",
+   "displayNumber": "PL03",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "fastshot",
+   "position": "RANGED",
+   "nationId": "lungmen",
+   "groupId": "penguin",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "lungmen",
+    "groupId": "penguin",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "laterano",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_332_archet": {
+   "name": "空弦",
+   "appellation": "Archetto",
+   "displayNumber": "LT08",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "fastshot",
+   "position": "RANGED",
+   "nationId": "laterano",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "laterano",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_456_ash": {
+   "name": "灰烬",
+   "appellation": "Ash",
+   "displayNumber": "RS01",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "fastshot",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": "rainbow",
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": "rainbow"
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_611_acnipe": {
+   "name": "Stormeye",
+   "appellation": "Stormeye",
+   "displayNumber": null,
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "fastshot",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": true,
+   "itemObtainApproach": null,
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_340_shwaz": {
+   "name": "黑",
+   "appellation": "Schwarz",
+   "displayNumber": "SS02",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "closerange",
+   "position": "RANGED",
+   "nationId": "columbia",
+   "groupId": "siesta",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "columbia",
+    "groupId": "siesta",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-3",
+    "3-6",
+    "3-6"
+   ]
+  },
+  "char_4055_bgsnow": {
+   "name": "鸿雪",
+   "appellation": "Позёмка",
+   "displayNumber": "R145",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "closerange",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "sargon",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-3",
+    "3-6",
+    "3-6"
+   ]
+  },
+  "char_1048_orchd2": {
+   "name": "焰狐龙梓兰",
+   "appellation": "Violet Mizutsune Orchid",
+   "displayNumber": "MH05",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "closerange",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": "reserve6",
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": "reserve6"
+   },
+   "subPower": [
+    {
+     "nationId": "columbia",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-3",
+    "3-6",
+    "3-6"
+   ]
+  },
+  "char_430_fartth": {
+   "name": "远牙",
+   "appellation": "Fartooth",
+   "displayNumber": "KZ13",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "longrange",
+   "position": "RANGED",
+   "nationId": "kazimierz",
+   "groupId": "pinus",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "kazimierz",
+    "groupId": "pinus",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-3",
+    "3-9",
+    "3-9"
+   ]
+  },
+  "char_4193_lemuen": {
+   "name": "蕾缪安",
+   "appellation": "Lemuen",
+   "displayNumber": "LT17",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "longrange",
+   "position": "RANGED",
+   "nationId": "laterano",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "laterano",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-3",
+    "3-9",
+    "3-9"
+   ]
+  },
+  "char_113_cqbw": {
+   "name": "W",
+   "appellation": "W",
+   "displayNumber": "B214",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "aoesniper",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": "babel",
+   "teamId": null,
+   "mainPower": {
+    "nationId": null,
+    "groupId": "babel",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-3",
+    "3-8",
+    "3-10"
+   ]
+  },
+  "char_300_phenxi": {
+   "name": "菲亚梅塔",
+   "appellation": "Fiammetta",
+   "displayNumber": "LT11",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "aoesniper",
+   "position": "RANGED",
+   "nationId": "laterano",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "laterano",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-3",
+    "3-8",
+    "3-10"
+   ]
+  },
+  "char_197_poca": {
+   "name": "早露",
+   "appellation": "Роса",
+   "displayNumber": "USS4",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "siegesniper",
+   "position": "RANGED",
+   "nationId": "ursus",
+   "groupId": null,
+   "teamId": "student",
+   "mainPower": {
+    "nationId": "ursus",
+    "groupId": null,
+    "teamId": "student"
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "4-4",
+    "4-3",
+    "4-3"
+   ]
+  },
+  "char_2012_typhon": {
+   "name": "提丰",
+   "appellation": "Typhon",
+   "displayNumber": "SI07",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "siegesniper",
+   "position": "RANGED",
+   "nationId": "sami",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "sami",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "4-4",
+    "4-3",
+    "4-3"
+   ]
+  },
+  "char_391_rosmon": {
+   "name": "迷迭香",
+   "appellation": "Rosmontis",
+   "displayNumber": "RE45",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "bombarder",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": "elite",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": "elite",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "columbia",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-3",
+    "3-9",
+    "3-9"
+   ]
+  },
+  "char_1035_wisdel": {
+   "name": "维什戴尔",
+   "appellation": "Wiš'adel",
+   "displayNumber": "B00W",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "bombarder",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": "babel",
+   "teamId": null,
+   "mainPower": {
+    "nationId": null,
+    "groupId": "babel",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-3",
+    "3-9",
+    "3-9"
+   ]
+  },
+  "char_1013_chen2": {
+   "name": "假日威龙陈",
+   "appellation": "Ch'en the Holungday",
+   "displayNumber": "R112",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "reaperrange",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "yan",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-4",
+    "2-5",
+    "2-5"
+   ]
+  },
+  "char_4117_ray": {
+   "name": "莱伊",
+   "appellation": "Ray",
+   "displayNumber": "RB15",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "hunter",
+   "position": "RANGED",
+   "nationId": "rim",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rim",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-12",
+    "4-9",
+    "4-9"
+   ]
+  },
+  "char_4138_narant": {
+   "name": "娜仁图亚",
+   "appellation": "Narantuya",
+   "displayNumber": "SG17",
+   "rarity": "TIER_6",
+   "profession": "SNIPER",
+   "subProfessionId": "loopshooter",
+   "position": "RANGED",
+   "nationId": "sargon",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "sargon",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-3",
+    "y-7",
+    "y-7"
+   ]
+  },
+  "char_112_siege": {
+   "name": "推进之王",
+   "appellation": "Siege",
+   "displayNumber": "GG01",
+   "rarity": "TIER_6",
+   "profession": "PIONEER",
+   "subProfessionId": "pioneer",
+   "position": "MELEE",
+   "nationId": "victoria",
+   "groupId": "glasgow",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "victoria",
+    "groupId": "glasgow",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_222_bpipe": {
+   "name": "风笛",
+   "appellation": "Bagpipe",
+   "displayNumber": "RV02",
+   "rarity": "TIER_6",
+   "profession": "PIONEER",
+   "subProfessionId": "charger",
+   "position": "MELEE",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "victoria",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_362_saga": {
+   "name": "嵯峨",
+   "appellation": "Saga",
+   "displayNumber": "HK13",
+   "rarity": "TIER_6",
+   "profession": "PIONEER",
+   "subProfessionId": "pioneer",
+   "position": "MELEE",
+   "nationId": "higashi",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "higashi",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4026_vulpis": {
+   "name": "忍冬",
+   "appellation": "Vulpisfoglia",
+   "displayNumber": "SR40",
+   "rarity": "TIER_6",
+   "profession": "PIONEER",
+   "subProfessionId": "pioneer",
+   "position": "MELEE",
+   "nationId": "siracusa",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "siracusa",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_479_sleach": {
+   "name": "琴柳",
+   "appellation": "Saileach",
+   "displayNumber": "VC10",
+   "rarity": "TIER_6",
+   "profession": "PIONEER",
+   "subProfessionId": "bearer",
+   "position": "MELEE",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "victoria",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_420_flamtl": {
+   "name": "焰尾",
+   "appellation": "Flametail",
+   "displayNumber": "KZ11",
+   "rarity": "TIER_6",
+   "profession": "PIONEER",
+   "subProfessionId": "pioneer",
+   "position": "MELEE",
+   "nationId": "kazimierz",
+   "groupId": "pinus",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "kazimierz",
+    "groupId": "pinus",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_608_acpion": {
+   "name": "郁金香",
+   "appellation": "Tulip",
+   "displayNumber": null,
+   "rarity": "TIER_6",
+   "profession": "PIONEER",
+   "subProfessionId": "pioneer",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": true,
+   "itemObtainApproach": null,
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_427_vigil": {
+   "name": "伺夜",
+   "appellation": "Vigil",
+   "displayNumber": "SR36",
+   "rarity": "TIER_6",
+   "profession": "PIONEER",
+   "subProfessionId": "tactician",
+   "position": "RANGED",
+   "nationId": "siracusa",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "siracusa",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "活动获得",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_249_mlyss": {
+   "name": "缪尔赛思",
+   "appellation": "Muelsyse",
+   "displayNumber": "RL09",
+   "rarity": "TIER_6",
+   "profession": "PIONEER",
+   "subProfessionId": "tactician",
+   "position": "RANGED",
+   "nationId": "columbia",
+   "groupId": "rhine",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "columbia",
+    "groupId": "rhine",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_4228_closur": {
+   "name": "可露希尔",
+   "appellation": "Closure",
+   "displayNumber": "R00A",
+   "rarity": "TIER_6",
+   "profession": "PIONEER",
+   "subProfessionId": "tactician",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_1045_svash2": {
+   "name": "凛御银灰",
+   "appellation": "SilverAsh the Reignfrost",
+   "displayNumber": "KJ01",
+   "rarity": "TIER_6",
+   "profession": "PIONEER",
+   "subProfessionId": "counsellor",
+   "position": "MELEE",
+   "nationId": "kjerag",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "kjerag",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4087_ines": {
+   "name": "伊内丝",
+   "appellation": "Ines",
+   "displayNumber": "B215",
+   "rarity": "TIER_6",
+   "profession": "PIONEER",
+   "subProfessionId": "agent",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": "babel",
+   "teamId": null,
+   "mainPower": {
+    "nationId": null,
+    "groupId": "babel",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-2",
+    "2-2",
+    "2-2"
+   ]
+  },
+  "char_134_ifrit": {
+   "name": "伊芙利特",
+   "appellation": "Ifrit",
+   "displayNumber": "RL03",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "blastcaster",
+   "position": "RANGED",
+   "nationId": "columbia",
+   "groupId": "rhine",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "columbia",
+    "groupId": "rhine",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "4-1",
+    "5-1",
+    "5-1"
+   ]
+  },
+  "char_4229_aphris": {
+   "name": "谬因",
+   "appellation": "Aphrissa",
+   "displayNumber": "CB35",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "blastcaster",
+   "position": "RANGED",
+   "nationId": "columbia",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "columbia",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "4-1",
+    "5-1",
+    "5-1"
+   ]
+  },
+  "char_213_mostma": {
+   "name": "莫斯提马",
+   "appellation": "Mostima",
+   "displayNumber": "LT77",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "splashcaster",
+   "position": "RANGED",
+   "nationId": "laterano",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "laterano",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "lungmen",
+     "groupId": "penguin",
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-3",
+    "3-6",
+    "3-6"
+   ]
+  },
+  "char_180_amgoat": {
+   "name": "艾雅法拉",
+   "appellation": "Eyjafjalla",
+   "displayNumber": "LN02",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "corecaster",
+   "position": "RANGED",
+   "nationId": "leithanien",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "leithanien",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_2013_cerber": {
+   "name": "刻俄柏",
+   "appellation": "Ceobe",
+   "displayNumber": "R155",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "corecaster",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "bolivar",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_4027_heyak": {
+   "name": "霍尔海雅",
+   "appellation": "Ho'olheyak",
+   "displayNumber": "CB88",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "corecaster",
+   "position": "RANGED",
+   "nationId": "columbia",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "columbia",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_4133_logos": {
+   "name": "逻各斯",
+   "appellation": "Logos",
+   "displayNumber": "RE03",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "corecaster",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": "elite",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": "elite",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": null,
+     "groupId": "babel",
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_2015_dusk": {
+   "name": "夕",
+   "appellation": "Dusk",
+   "displayNumber": "NM02",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "splashcaster",
+   "position": "RANGED",
+   "nationId": "yan",
+   "groupId": "sui",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "yan",
+    "groupId": "sui",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-3",
+    "3-6",
+    "3-6"
+   ]
+  },
+  "char_4141_marcil": {
+   "name": "玛露西尔",
+   "appellation": "Marcille",
+   "displayNumber": "DD02",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "splashcaster",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": "laios",
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": "laios"
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-3",
+    "3-6",
+    "3-6"
+   ]
+  },
+  "char_612_accast": {
+   "name": "Pith",
+   "appellation": "Pith",
+   "displayNumber": null,
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "splashcaster",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": true,
+   "itemObtainApproach": null,
+   "rangeIdByPhase": [
+    "2-3",
+    "3-6",
+    "3-6"
+   ]
+  },
+  "char_472_pasngr": {
+   "name": "异客",
+   "appellation": "Passenger",
+   "displayNumber": "SG07",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "chain",
+   "position": "RANGED",
+   "nationId": "sargon",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "sargon",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_426_billro": {
+   "name": "卡涅利安",
+   "appellation": "Carnelian",
+   "displayNumber": "LN04",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "phalanx",
+   "position": "RANGED",
+   "nationId": "leithanien",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "leithanien",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "sargon",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "x-4",
+    "x-1",
+    "x-1"
+   ]
+  },
+  "char_4080_lin": {
+   "name": "林",
+   "appellation": "Lin",
+   "displayNumber": "LM21",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "phalanx",
+   "position": "RANGED",
+   "nationId": "lungmen",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "lungmen",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "x-4",
+    "x-1",
+    "x-1"
+   ]
+  },
+  "char_1046_sbell2": {
+   "name": "圣聆初雪",
+   "appellation": "Pramanix the Prerita",
+   "displayNumber": "KJ02",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "phalanx",
+   "position": "RANGED",
+   "nationId": "kjerag",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "kjerag",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "x-4",
+    "x-1",
+    "x-1"
+   ]
+  },
+  "char_377_gdglow": {
+   "name": "澄闪",
+   "appellation": "Goldenglow",
+   "displayNumber": "VC09",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "funnel",
+   "position": "RANGED",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "victoria",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_1038_whitw2": {
+   "name": "荒芜拉普兰德",
+   "appellation": "Lappland the Decadenza",
+   "displayNumber": "SR04",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "funnel",
+   "position": "RANGED",
+   "nationId": "siracusa",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "siracusa",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_4046_ebnhlz": {
+   "name": "黑键",
+   "appellation": "Ebenholz",
+   "displayNumber": "LN05",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "mystic",
+   "position": "RANGED",
+   "nationId": "leithanien",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "leithanien",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-13",
+    "3-14",
+    "3-14"
+   ]
+  },
+  "char_4226_veen": {
+   "name": "维伊",
+   "appellation": "Вий",
+   "displayNumber": "US53",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "mystic",
+   "position": "RANGED",
+   "nationId": "ursus",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "ursus",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "活动获得",
+   "rangeIdByPhase": [
+    "3-13",
+    "3-14",
+    "3-14"
+   ]
+  },
+  "char_4146_nymph": {
+   "name": "妮芙",
+   "appellation": "Nymph",
+   "displayNumber": "R182",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "primcaster",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_1040_blaze2": {
+   "name": "烛煌",
+   "appellation": "Blaze the Igniting Spark",
+   "displayNumber": "REX1",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "primcaster",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": "elite",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": "elite",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "yan",
+     "groupId": null,
+     "teamId": null
+    },
+    {
+     "nationId": "victoria",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_4204_mantra": {
+   "name": "真言",
+   "appellation": "Mantra",
+   "displayNumber": "RE06",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "primcaster",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": "elite",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": "elite",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": null,
+     "groupId": "babel",
+     "teamId": null
+    },
+    {
+     "nationId": "sargon",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_450_necras": {
+   "name": "死芒",
+   "appellation": "Necrass",
+   "displayNumber": "DB01",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "soulcaster",
+   "position": "RANGED",
+   "nationId": "victoria",
+   "groupId": "tara",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "victoria",
+    "groupId": "tara",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_206_gnosis": {
+   "name": "灵知",
+   "appellation": "Gnosis",
+   "displayNumber": "JC02",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "underminer",
+   "position": "RANGED",
+   "nationId": "kjerag",
+   "groupId": "karlan",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "kjerag",
+    "groupId": "karlan",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "y-2",
+    "y-6",
+    "y-6"
+   ]
+  },
+  "char_291_aglina": {
+   "name": "安洁莉娜",
+   "appellation": "Angelina",
+   "displayNumber": "SR02",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "slower",
+   "position": "RANGED",
+   "nationId": "siracusa",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "siracusa",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "y-2",
+    "y-2",
+    "y-2"
+   ]
+  },
+  "char_358_lisa": {
+   "name": "铃兰",
+   "appellation": "Suzuran",
+   "displayNumber": "R172",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "slower",
+   "position": "RANGED",
+   "nationId": "siracusa",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "siracusa",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "higashi",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "y-2",
+    "y-2",
+    "y-2"
+   ]
+  },
+  "char_614_acsupo": {
+   "name": "Raidian",
+   "appellation": "Raidian",
+   "displayNumber": null,
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "slower",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": true,
+   "itemObtainApproach": null,
+   "rangeIdByPhase": [
+    "y-2",
+    "y-2",
+    "y-2"
+   ]
+  },
+  "char_1047_halo2": {
+   "name": "溯光星源",
+   "appellation": "Astgenne the Lightchaser",
+   "displayNumber": "RL12",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "slower",
+   "position": "RANGED",
+   "nationId": "columbia",
+   "groupId": "rhine",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "columbia",
+    "groupId": "rhine",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "活动获得",
+   "rangeIdByPhase": [
+    "y-2",
+    "y-2",
+    "y-2"
+   ]
+  },
+  "char_248_mgllan": {
+   "name": "麦哲伦",
+   "appellation": "Magallan",
+   "displayNumber": "RL06",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "summoner",
+   "position": "RANGED",
+   "nationId": "columbia",
+   "groupId": "rhine",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "columbia",
+    "groupId": "rhine",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_4195_radian": {
+   "name": "电弧",
+   "appellation": "Raidian",
+   "displayNumber": "RE10",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "summoner",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": "elite",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": "elite",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "ursus",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "集成战略获得",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_1012_skadi2": {
+   "name": "浊心斯卡蒂",
+   "appellation": "Skadi the Corrupting Heart",
+   "displayNumber": "CR01",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "bard",
+   "position": "RANGED",
+   "nationId": "egir",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "egir",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "x-4",
+    "x-1",
+    "x-1"
+   ]
+  },
+  "char_4134_cetsyr": {
+   "name": "魔王",
+   "appellation": "Civilight Eterna",
+   "displayNumber": "DWDB",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "bard",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": null,
+     "groupId": "babel",
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "活动获得",
+   "rangeIdByPhase": [
+    "x-4",
+    "x-1",
+    "x-1"
+   ]
+  },
+  "char_1031_slent2": {
+   "name": "淬羽赫默",
+   "appellation": "Silence the Paradigmatic",
+   "displayNumber": "RL10",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "blessing",
+   "position": "RANGED",
+   "nationId": "columbia",
+   "groupId": "rhine",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "columbia",
+    "groupId": "rhine",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "活动获得",
+   "rangeIdByPhase": [
+    "y-2",
+    "y-6",
+    "y-6"
+   ]
+  },
+  "char_4202_haruka": {
+   "name": "遥",
+   "appellation": "Haruka",
+   "displayNumber": "HK15",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "blessing",
+   "position": "RANGED",
+   "nationId": "higashi",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "higashi",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "y-2",
+    "y-6",
+    "y-6"
+   ]
+  },
+  "char_2023_ling": {
+   "name": "令",
+   "appellation": "Ling",
+   "displayNumber": "NM03",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "summoner",
+   "position": "RANGED",
+   "nationId": "yan",
+   "groupId": "sui",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "yan",
+    "groupId": "sui",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_4072_ironmn": {
+   "name": "白铁",
+   "appellation": "Stainless",
+   "displayNumber": "VC17",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "craftsman",
+   "position": "MELEE",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "victoria",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4212_nasti": {
+   "name": "娜斯提",
+   "appellation": "Nasti",
+   "displayNumber": "RL11",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "craftsman",
+   "position": "MELEE",
+   "nationId": "columbia",
+   "groupId": "rhine",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "columbia",
+    "groupId": "rhine",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_245_cello": {
+   "name": "塑心",
+   "appellation": "Virtuosa",
+   "displayNumber": "LT22",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "ritualist",
+   "position": "RANGED",
+   "nationId": "laterano",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "laterano",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "y-2",
+    "y-2",
+    "y-2"
+   ]
+  },
+  "char_1042_phatm2": {
+   "name": "酒神",
+   "appellation": "Tragodia",
+   "displayNumber": "CT01",
+   "rarity": "TIER_6",
+   "profession": "SUPPORT",
+   "subProfessionId": "ritualist",
+   "position": "RANGED",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "victoria",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "y-2",
+    "y-2",
+    "y-2"
+   ]
+  },
+  "char_250_phatom": {
+   "name": "傀影",
+   "appellation": "Phantom",
+   "displayNumber": "R109",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "executor",
+   "position": "MELEE",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "victoria",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_1028_texas2": {
+   "name": "缄默德克萨斯",
+   "appellation": "Texas the Omertosa",
+   "displayNumber": "PL07",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "executor",
+   "position": "MELEE",
+   "nationId": "lungmen",
+   "groupId": "penguin",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "lungmen",
+    "groupId": "penguin",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "siracusa",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_1029_yato2": {
+   "name": "麒麟R夜刀",
+   "appellation": "Kirin R Yato",
+   "displayNumber": "MH02",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "executor",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": "action4",
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": "action4"
+   },
+   "subPower": [
+    {
+     "nationId": "higashi",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_1502_crosly": {
+   "name": "弑君者",
+   "appellation": "Crownslayer",
+   "displayNumber": "R315",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "executor",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "siracusa",
+     "groupId": null,
+     "teamId": null
+    },
+    {
+     "nationId": "ursus",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "活动获得",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_615_acspec": {
+   "name": "Misery",
+   "appellation": "Misery",
+   "displayNumber": null,
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "executor",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": true,
+   "itemObtainApproach": null,
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_322_lmlee": {
+   "name": "老鲤",
+   "appellation": "Lee",
+   "displayNumber": "LM18",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "merchant",
+   "position": "MELEE",
+   "nationId": "lungmen",
+   "groupId": null,
+   "teamId": "lee",
+   "mainPower": {
+    "nationId": "lungmen",
+    "groupId": null,
+    "teamId": "lee"
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_1033_swire2": {
+   "name": "琳琅诗怀雅",
+   "appellation": "Swire the Elegant Wit",
+   "displayNumber": "LM22",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "merchant",
+   "position": "MELEE",
+   "nationId": "lungmen",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "lungmen",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_400_weedy": {
+   "name": "温蒂",
+   "appellation": "Weedy",
+   "displayNumber": "R117",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "pusher",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "iberia",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_225_haak": {
+   "name": "阿",
+   "appellation": "Aak",
+   "displayNumber": "LM20",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "geek",
+   "position": "RANGED",
+   "nationId": "lungmen",
+   "groupId": null,
+   "teamId": "lee",
+   "mainPower": {
+    "nationId": "lungmen",
+    "groupId": null,
+    "teamId": "lee"
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_1041_angel2": {
+   "name": "新约能天使",
+   "appellation": "Exusiai the New Covenant",
+   "displayNumber": "PL08",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "geek",
+   "position": "RANGED",
+   "nationId": "lungmen",
+   "groupId": "penguin",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "lungmen",
+    "groupId": "penguin",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "laterano",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_474_glady": {
+   "name": "歌蕾蒂娅",
+   "appellation": "Gladiia",
+   "displayNumber": "AA05",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "hookmaster",
+   "position": "MELEE",
+   "nationId": "egir",
+   "groupId": "abyssal",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "egir",
+    "groupId": "abyssal",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "活动获得",
+   "rangeIdByPhase": [
+    "2-2",
+    "3-2",
+    "3-2"
+   ]
+  },
+  "char_437_mizuki": {
+   "name": "水月",
+   "appellation": "Mizuki",
+   "displayNumber": "HK07",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "stalker",
+   "position": "MELEE",
+   "nationId": "higashi",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "higashi",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "egir",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "y-1",
+    "y-1",
+    "y-1"
+   ]
+  },
+  "char_4132_ascln": {
+   "name": "阿斯卡纶",
+   "appellation": "Ascalon",
+   "displayNumber": "SW00",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "stalker",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": "sweep",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": "sweep",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": null,
+     "groupId": "babel",
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "y-1",
+    "y-1",
+    "y-1"
+   ]
+  },
+  "char_4246_dminon": {
+   "name": "国度",
+   "appellation": "Территория",
+   "displayNumber": "SPCE",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "stalker",
+   "position": "MELEE",
+   "nationId": "ursus",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "ursus",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "活动获得",
+   "rangeIdByPhase": [
+    "y-1",
+    "y-1",
+    "y-1"
+   ]
+  },
+  "char_1023_ghost2": {
+   "name": "归溟幽灵鲨",
+   "appellation": "Specter the Unchained",
+   "displayNumber": "CR02",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "dollkeeper",
+   "position": "MELEE",
+   "nationId": "egir",
+   "groupId": "abyssal",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "egir",
+    "groupId": "abyssal",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4217_makoto": {
+   "name": "结城理",
+   "appellation": "Makoto Yuki",
+   "displayNumber": "PS33",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "dollkeeper",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": "sees",
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": "sees"
+   },
+   "subPower": [
+    {
+     "nationId": "laterano",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4048_doroth": {
+   "name": "多萝西",
+   "appellation": "Dorothy",
+   "displayNumber": "RL07",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "traper",
+   "position": "RANGED",
+   "nationId": "columbia",
+   "groupId": "rhine",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "columbia",
+    "groupId": "rhine",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_4123_ela": {
+   "name": "艾拉",
+   "appellation": "Ela",
+   "displayNumber": "RS05",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "traper",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": "rainbow",
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": "rainbow"
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_2027_wang": {
+   "name": "望",
+   "appellation": "Wang",
+   "displayNumber": "NM07",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "traper",
+   "position": "RANGED",
+   "nationId": "yan",
+   "groupId": "sui",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "yan",
+    "groupId": "sui",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_1039_thorn2": {
+   "name": "引星棘刺",
+   "appellation": "Thorns the Lodestar",
+   "displayNumber": "II02",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "alchemist",
+   "position": "RANGED",
+   "nationId": "iberia",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "iberia",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-1",
+    "2-1",
+    "3-5"
+   ]
+  },
+  "char_1015_aglna2": {
+   "name": "予愿安洁莉娜",
+   "appellation": "Angelina the Mellow Wish",
+   "displayNumber": "R102",
+   "rarity": "TIER_6",
+   "profession": "SPECIAL",
+   "subProfessionId": "skywalker",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "siracusa",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "2-2",
+    "2-2"
+   ]
+  },
+  "char_147_shining": {
+   "name": "闪灵",
+   "appellation": "Shining",
+   "displayNumber": "FO01",
+   "rarity": "TIER_6",
+   "profession": "MEDIC",
+   "subProfessionId": "physician",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": "followers",
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": "followers"
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_613_acmedc": {
+   "name": "Touch",
+   "appellation": "Touch",
+   "displayNumber": null,
+   "rarity": "TIER_6",
+   "profession": "MEDIC",
+   "subProfessionId": "physician",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": true,
+   "itemObtainApproach": null,
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_179_cgbird": {
+   "name": "夜莺",
+   "appellation": "Nightingale",
+   "displayNumber": "FO03",
+   "rarity": "TIER_6",
+   "profession": "MEDIC",
+   "subProfessionId": "ringhealer",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": "followers",
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": "followers"
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "y-1",
+    "y-2",
+    "y-2"
+   ]
+  },
+  "char_003_kalts": {
+   "name": "凯尔希",
+   "appellation": "Kal'tsit",
+   "displayNumber": "B003",
+   "rarity": "TIER_6",
+   "profession": "MEDIC",
+   "subProfessionId": "physician",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": null,
+     "groupId": "babel",
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-3",
+    "3-8",
+    "3-10"
+   ]
+  },
+  "char_4042_lumen": {
+   "name": "流明",
+   "appellation": "Lumen",
+   "displayNumber": "II09",
+   "rarity": "TIER_6",
+   "profession": "MEDIC",
+   "subProfessionId": "healer",
+   "position": "RANGED",
+   "nationId": "iberia",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "iberia",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "活动获得",
+   "rangeIdByPhase": [
+    "3-3",
+    "3-4",
+    "3-4"
+   ]
+  },
+  "char_1016_agoat2": {
+   "name": "纯烬艾雅法拉",
+   "appellation": "Eyjafjalla the Hvít Aska",
+   "displayNumber": "LN10",
+   "rarity": "TIER_6",
+   "profession": "MEDIC",
+   "subProfessionId": "wandermedic",
+   "position": "RANGED",
+   "nationId": "leithanien",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "leithanien",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-3",
+    "3-17",
+    "3-17"
+   ]
+  },
+  "char_1020_reed2": {
+   "name": "焰影苇草",
+   "appellation": "Reed The Flame Shadow",
+   "displayNumber": "DB02",
+   "rarity": "TIER_6",
+   "profession": "MEDIC",
+   "subProfessionId": "incantationmedic",
+   "position": "RANGED",
+   "nationId": "victoria",
+   "groupId": "tara",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "victoria",
+    "groupId": "tara",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_4056_titi": {
+   "name": "缇缇",
+   "appellation": "Titi",
+   "displayNumber": "SG15",
+   "rarity": "TIER_6",
+   "profession": "MEDIC",
+   "subProfessionId": "incantationmedic",
+   "position": "RANGED",
+   "nationId": "sargon",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "sargon",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "minos",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-1",
+    "3-3",
+    "3-3"
+   ]
+  },
+  "char_4179_monstr": {
+   "name": "Mon3tr",
+   "appellation": "Mon3tr",
+   "displayNumber": "R003",
+   "rarity": "TIER_6",
+   "profession": "MEDIC",
+   "subProfessionId": "chainhealer",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "y-1",
+    "y-2",
+    "y-2"
+   ]
+  },
+  "char_1052_kalts2": {
+   "name": "凯尔希·思衡托",
+   "appellation": "Kal'tsit·Esperanta",
+   "displayNumber": "R002",
+   "rarity": "TIER_6",
+   "profession": "MEDIC",
+   "subProfessionId": "watchman",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "y-2",
+    "y-6",
+    "y-6"
+   ]
+  },
+  "char_136_hsguma": {
+   "name": "星熊",
+   "appellation": "Hoshiguma",
+   "displayNumber": "LM05",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "protector",
+   "position": "MELEE",
+   "nationId": "lungmen",
+   "groupId": "lgd",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "lungmen",
+    "groupId": "lgd",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "higashi",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_610_acfend": {
+   "name": "Mechanist",
+   "appellation": "Mechanist",
+   "displayNumber": null,
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "protector",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": true,
+   "itemObtainApproach": null,
+   "rangeIdByPhase": [
+    "0-1",
+    "0-1",
+    "0-1"
+   ]
+  },
+  "char_202_demkni": {
+   "name": "塞雷娅",
+   "appellation": "Saria",
+   "displayNumber": "RL02",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "guardian",
+   "position": "MELEE",
+   "nationId": "columbia",
+   "groupId": "rhine",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "columbia",
+    "groupId": "rhine",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "0-1",
+    "0-1",
+    "0-1"
+   ]
+  },
+  "char_423_blemsh": {
+   "name": "瑕光",
+   "appellation": "Blemishine",
+   "displayNumber": "KZ09",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "guardian",
+   "position": "MELEE",
+   "nationId": "kazimierz",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "kazimierz",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_2025_shu": {
+   "name": "黍",
+   "appellation": "Shu",
+   "displayNumber": "NM05",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "guardian",
+   "position": "MELEE",
+   "nationId": "yan",
+   "groupId": "sui",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "yan",
+    "groupId": "sui",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "0-1",
+    "0-1",
+    "0-1"
+   ]
+  },
+  "char_2014_nian": {
+   "name": "年",
+   "appellation": "Nian",
+   "displayNumber": "NM01",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "protector",
+   "position": "MELEE",
+   "nationId": "yan",
+   "groupId": "sui",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "yan",
+    "groupId": "sui",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_311_mudrok": {
+   "name": "泥岩",
+   "appellation": "Mudrock",
+   "displayNumber": "R159",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "unyield",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4065_judge": {
+   "name": "斥罪",
+   "appellation": "Penance",
+   "displayNumber": "SR35",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "unyield",
+   "position": "MELEE",
+   "nationId": "siracusa",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "siracusa",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_618_acrbot": {
+   "name": "“暴躁铁皮”",
+   "appellation": "Rage Ironhide",
+   "displayNumber": null,
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "unyield",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": true,
+   "itemObtainApproach": null,
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_416_zumama": {
+   "name": "森蚺",
+   "appellation": "Eunectes",
+   "displayNumber": "SG03",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "duelist",
+   "position": "MELEE",
+   "nationId": "sargon",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "sargon",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4039_horn": {
+   "name": "号角",
+   "appellation": "Horn",
+   "displayNumber": "VC16",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "fortress",
+   "position": "MELEE",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "victoria",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "4-5",
+    "4-5",
+    "4-6"
+   ]
+  },
+  "char_1034_jesca2": {
+   "name": "涤火杰西卡",
+   "appellation": "Jessica the Liberated",
+   "displayNumber": "BS30",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "shotprotector",
+   "position": "MELEE",
+   "nationId": "columbia",
+   "groupId": "blacksteel",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "columbia",
+    "groupId": "blacksteel",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "victoria",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-2",
+    "2-2",
+    "2-2"
+   ]
+  },
+  "char_4194_rmixer": {
+   "name": "信仰搅拌机",
+   "appellation": "Sankta Miksaparato",
+   "displayNumber": "LT32",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "shotprotector",
+   "position": "MELEE",
+   "nationId": "laterano",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "laterano",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "活动获得",
+   "rangeIdByPhase": [
+    "2-2",
+    "2-2",
+    "2-2"
+   ]
+  },
+  "char_4230_mcnist": {
+   "name": "机械师",
+   "appellation": "Mechanist",
+   "displayNumber": "RE21",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "shotprotector",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": "elite",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": "elite",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "columbia",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "集成战略获得",
+   "rangeIdByPhase": [
+    "2-2",
+    "2-2",
+    "2-2"
+   ]
+  },
+  "char_2026_yu": {
+   "name": "余",
+   "appellation": "Yu",
+   "displayNumber": "NM06",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "primprotector",
+   "position": "MELEE",
+   "nationId": "yan",
+   "groupId": "sui",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "yan",
+    "groupId": "sui",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "0-1",
+    "0-1",
+    "0-1"
+   ]
+  },
+  "char_4235_thumpy": {
+   "name": "珊比",
+   "appellation": "Thumpy",
+   "displayNumber": "RB19",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "primprotector",
+   "position": "MELEE",
+   "nationId": "rim",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rim",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "0-1",
+    "0-1",
+    "0-1"
+   ]
+  },
+  "char_1044_hsgma2": {
+   "name": "斩业星熊",
+   "appellation": "Hoshiguma the Breacher",
+   "displayNumber": "LM23",
+   "rarity": "TIER_6",
+   "profession": "TANK",
+   "subProfessionId": "artsprotector",
+   "position": "MELEE",
+   "nationId": "lungmen",
+   "groupId": "lgd",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "lungmen",
+    "groupId": "lgd",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "higashi",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_264_f12yin": {
+   "name": "山",
+   "appellation": "Mountain",
+   "displayNumber": "CB05",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "fighter",
+   "position": "MELEE",
+   "nationId": "columbia",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "columbia",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_2024_chyue": {
+   "name": "重岳",
+   "appellation": "Chongyue",
+   "displayNumber": "NM04",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "fighter",
+   "position": "MELEE",
+   "nationId": "yan",
+   "groupId": "sui",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "yan",
+    "groupId": "sui",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4037_demetr": {
+   "name": "贝洛内",
+   "appellation": "Bellone",
+   "displayNumber": "SR42",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "fighter",
+   "position": "MELEE",
+   "nationId": "siracusa",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "siracusa",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_172_svrash": {
+   "name": "银灰",
+   "appellation": "SilverAsh",
+   "displayNumber": "JC01",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "lord",
+   "position": "MELEE",
+   "nationId": "kjerag",
+   "groupId": "karlan",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "kjerag",
+    "groupId": "karlan",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-3",
+    "3-12",
+    "3-12"
+   ]
+  },
+  "char_293_thorns": {
+   "name": "棘刺",
+   "appellation": "Thorns",
+   "displayNumber": "II01",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "lord",
+   "position": "MELEE",
+   "nationId": "iberia",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "iberia",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-3",
+    "3-12",
+    "3-12"
+   ]
+  },
+  "char_4082_qiubai": {
+   "name": "仇白",
+   "appellation": "Qiubai",
+   "displayNumber": "YD20",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "lord",
+   "position": "MELEE",
+   "nationId": "yan",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "yan",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-3",
+    "3-12",
+    "3-12"
+   ]
+  },
+  "char_4182_oblvns": {
+   "name": "丰川祥子",
+   "appellation": "Togawa Sakiko",
+   "displayNumber": "AM01",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "lord",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": "mujica",
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": "mujica"
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-3",
+    "3-12",
+    "3-12"
+   ]
+  },
+  "char_617_sharp2": {
+   "name": "领主·Sharp",
+   "appellation": "Lord/Sharp",
+   "displayNumber": null,
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "lord",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": true,
+   "itemObtainApproach": null,
+   "rangeIdByPhase": [
+    "2-3",
+    "3-12",
+    "3-12"
+   ]
+  },
+  "char_4088_hodrer": {
+   "name": "赫德雷",
+   "appellation": "Hoederer",
+   "displayNumber": "B216",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "crusher",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": "babel",
+   "teamId": null,
+   "mainPower": {
+    "nationId": null,
+    "groupId": "babel",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4145_ulpia": {
+   "name": "乌尔比安",
+   "appellation": "Ulpianus",
+   "displayNumber": "AA00",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "crusher",
+   "position": "MELEE",
+   "nationId": "egir",
+   "groupId": "abyssal",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "egir",
+    "groupId": "abyssal",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4058_pepe": {
+   "name": "佩佩",
+   "appellation": "Pepe",
+   "displayNumber": "SG14",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "hammer",
+   "position": "MELEE",
+   "nationId": "sargon",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "sargon",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_1051_headb2": {
+   "name": "怒潮凛冬",
+   "appellation": "Zima the Raging Tide",
+   "displayNumber": "USS0",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "hammer",
+   "position": "MELEE",
+   "nationId": "ursus",
+   "groupId": null,
+   "teamId": "student",
+   "mainPower": {
+    "nationId": "ursus",
+    "groupId": null,
+    "teamId": "student"
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_010_chen": {
+   "name": "陈",
+   "appellation": "Ch'en",
+   "displayNumber": "LM04",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "sword",
+   "position": "MELEE",
+   "nationId": "lungmen",
+   "groupId": "lgd",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "lungmen",
+    "groupId": "lgd",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4009_irene": {
+   "name": "艾丽妮",
+   "appellation": "Irene",
+   "displayNumber": "II07",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "sword",
+   "position": "MELEE",
+   "nationId": "iberia",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "iberia",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4116_blkkgt": {
+   "name": "锏",
+   "appellation": "Degenbrecher",
+   "displayNumber": "JC07",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "sword",
+   "position": "MELEE",
+   "nationId": "kjerag",
+   "groupId": "karlan",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "kjerag",
+    "groupId": "karlan",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "kazimierz",
+     "groupId": null,
+     "teamId": null
+    },
+    {
+     "nationId": "leithanien",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_017_huang": {
+   "name": "煌",
+   "appellation": "Blaze",
+   "displayNumber": "RE41",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "centurion",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": "elite",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": "elite",
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "yan",
+     "groupId": null,
+     "teamId": null
+    },
+    {
+     "nationId": "victoria",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_1026_gvial2": {
+   "name": "百炼嘉维尔",
+   "appellation": "Gavial the Invincible",
+   "displayNumber": "RF22",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "centurion",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "sargon",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_350_surtr": {
+   "name": "史尔特尔",
+   "appellation": "Surtr",
+   "displayNumber": "R111",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "artsfghter",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4098_vvana": {
+   "name": "薇薇安娜",
+   "appellation": "Viviana",
+   "displayNumber": "LN11",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "artsfghter",
+   "position": "MELEE",
+   "nationId": "leithanien",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "leithanien",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "kazimierz",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_1019_siege2": {
+   "name": "维娜·维多利亚",
+   "appellation": "Vina Victoria",
+   "displayNumber": "VC00",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "artsfghter",
+   "position": "MELEE",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "victoria",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "victoria",
+     "groupId": "glasgow",
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_1050_chen3": {
+   "name": "赤刃明霄陈",
+   "appellation": "Ch'en the Dawnstreak",
+   "displayNumber": "YD30",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "artsfghter",
+   "position": "MELEE",
+   "nationId": "yan",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "yan",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_188_helage": {
+   "name": "赫拉格",
+   "appellation": "Hellagur",
+   "displayNumber": "AZ01",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "musha",
+   "position": "MELEE",
+   "nationId": "ursus",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "ursus",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4121_zuole": {
+   "name": "左乐",
+   "appellation": "Zuo Le",
+   "displayNumber": "YD06",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "musha",
+   "position": "MELEE",
+   "nationId": "yan",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "yan",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_485_pallas": {
+   "name": "帕拉斯",
+   "appellation": "Pallas",
+   "displayNumber": "MN04",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "instructor",
+   "position": "MELEE",
+   "nationId": "minos",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "minos",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "2-2",
+    "2-2",
+    "2-2"
+   ]
+  },
+  "char_1014_nearl2": {
+   "name": "耀骑士临光",
+   "appellation": "Nearl the Radiant Knight",
+   "displayNumber": "KZ01",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "fearless",
+   "position": "MELEE",
+   "nationId": "kazimierz",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "kazimierz",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": "followers"
+    },
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4011_lessng": {
+   "name": "止颂",
+   "appellation": "Lessing",
+   "displayNumber": "LN07",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "fearless",
+   "position": "MELEE",
+   "nationId": "leithanien",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "leithanien",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "活动获得",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_609_acguad": {
+   "name": "Sharp",
+   "appellation": "Sharp",
+   "displayNumber": null,
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "fearless",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": true,
+   "itemObtainApproach": null,
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_1032_excu2": {
+   "name": "圣约送葬人",
+   "appellation": "Executor the Ex Foedere",
+   "displayNumber": "LT40",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "reaper",
+   "position": "MELEE",
+   "nationId": "laterano",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "laterano",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-3",
+    "1-3",
+    "1-3"
+   ]
+  },
+  "char_4010_etlchi": {
+   "name": "隐德来希",
+   "appellation": "Entelechia",
+   "displayNumber": "R169",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "reaper",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "rhodes",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": null,
+     "groupId": "babel",
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-3",
+    "1-3",
+    "1-3"
+   ]
+  },
+  "char_4064_mlynar": {
+   "name": "玛恩纳",
+   "appellation": "Młynar",
+   "displayNumber": "KZ08",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "librator",
+   "position": "MELEE",
+   "nationId": "kazimierz",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "kazimierz",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-2",
+    "1-2",
+    "1-2"
+   ]
+  },
+  "char_1043_leizi2": {
+   "name": "司霆惊蛰",
+   "appellation": "Leizi the Thunderbringer",
+   "displayNumber": "YD25",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "librator",
+   "position": "MELEE",
+   "nationId": "yan",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "yan",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-2",
+    "1-2",
+    "1-2"
+   ]
+  },
+  "char_4247_oxi": {
+   "name": "塔露拉",
+   "appellation": "Talulah",
+   "displayNumber": "US00",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "primguard",
+   "position": "MELEE",
+   "nationId": "ursus",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "ursus",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_4231_clemnt": {
+   "name": "克莱门莎",
+   "appellation": "Clementia",
+   "displayNumber": "AE01",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "primguard",
+   "position": "MELEE",
+   "nationId": "egir",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "egir",
+    "groupId": null,
+    "teamId": null
+   },
+   "subPower": [
+    {
+     "nationId": "iberia",
+     "groupId": null,
+     "teamId": null
+    }
+   ],
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  },
+  "char_263_skadi": {
+   "name": "斯卡蒂",
+   "appellation": "Skadi",
+   "displayNumber": "AA01",
+   "rarity": "TIER_6",
+   "profession": "WARRIOR",
+   "subProfessionId": "fearless",
+   "position": "MELEE",
+   "nationId": "egir",
+   "groupId": "abyssal",
+   "teamId": null,
+   "mainPower": {
+    "nationId": "egir",
+    "groupId": "abyssal",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "1-1",
+    "1-1",
+    "1-1"
+   ]
+  }
+ },
+ "ranges": {
+  "0-1": [
+   [
+    0,
+    0
+   ]
+  ],
+  "1-1": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "1-2": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -1,
+    0
+   ]
+  ],
+  "1-3": [
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -1,
+    1
+   ]
+  ],
+  "2-1": [
+   [
+    2,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -2,
+    0
+   ]
+  ],
+  "2-2": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "2-3": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ]
+  ],
+  "2-4": [
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    1
+   ]
+  ],
+  "2-5": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ]
+  ],
+  "3-1": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ]
+  ],
+  "3-10": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    -1,
+    4
+   ]
+  ],
+  "3-12": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ]
+  ],
+  "3-13": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ]
+  ],
+  "3-14": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ]
+  ],
+  "3-17": [
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    -2,
+    1
+   ],
+   [
+    -2,
+    2
+   ],
+   [
+    -2,
+    3
+   ]
+  ],
+  "3-18": [
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -2,
+    1
+   ]
+  ],
+  "3-2": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "3-3": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ]
+  ],
+  "3-4": [
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -2,
+    1
+   ],
+   [
+    -2,
+    2
+   ]
+  ],
+  "3-5": [
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -2,
+    1
+   ]
+  ],
+  "3-6": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ]
+  ],
+  "3-8": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ]
+  ],
+  "3-9": [
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -2,
+    1
+   ],
+   [
+    -2,
+    2
+   ]
+  ],
+  "4-1": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ]
+  ],
+  "4-3": [
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    -1,
+    4
+   ],
+   [
+    -2,
+    2
+   ],
+   [
+    -2,
+    3
+   ]
+  ],
+  "4-4": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    -1,
+    4
+   ]
+  ],
+  "4-5": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    -1,
+    4
+   ]
+  ],
+  "4-6": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    -1,
+    4
+   ]
+  ],
+  "4-9": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ]
+  ],
+  "5-1": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ]
+  ],
+  "x-1": [
+   [
+    2,
+    0
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -2,
+    0
+   ]
+  ],
+  "x-4": [
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ]
+  ],
+  "y-1": [
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ]
+  ],
+  "y-2": [
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ]
+  ],
+  "y-6": [
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -2,
+    1
+   ]
+  ],
+  "y-7": [
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ]
+  ]
+ }
+}

@@ -6,7 +6,7 @@ import { useState } from 'react';
 export interface NavSeason { id: string; name: string; sequence: string | null; isCurrent: boolean; phase: string }
 
 const SEASON_LINKS: [string, string][] = [
-  ['', '概览'], ['bonds', '盟约'], ['operators', '干员'], ['strategies', '策略'], ['equipment', '装备'],
+  ['', '概览'], ['bonds', '盟约'], ['operators', '干员'], ['diy', '自选'], ['strategies', '策略'], ['equipment', '装备'],
   ['events', '机变'], ['enemies', '敌人'], ['maps', '地图'], ['modes', '模式'], ['graph', '关系图'], ['guides', '攻略'], ['guides/community', '社区流派'], ['calculator', '计算器'],
 ];
 const GLOBAL_LINKS: [string, string][] = [['/search/', '搜索'], ['/sources/', '来源'], ['/data-status/', '数据状态'], ['/methodology/', '方法']];

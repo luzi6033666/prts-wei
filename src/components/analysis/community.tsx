@@ -23,6 +23,7 @@ export interface CommunityFile {
   tips: { tip: string; sources: { sourceId: string }[] }[];
   strategyOpinions: { strategy: Ref; opinion: string; sources: { sourceId: string }[]; quotes?: string[] }[];
   clues?: GroundedClaim[];
+  economy?: GroundedClaim[];
 }
 
 export function loadCommunity(season: string): CommunityFile | null {
@@ -187,4 +188,13 @@ export function CommunityPairing({ season, strategyId, bondId }: { season: strin
       {p.strategies.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1 text-muted">策略：{p.strategies.slice(0, 6).map(([s, n]) => <a key={s} className="chip" href={href.strat(season, s)}>{strat.get(s)?.name}<small>×{n}</small></a>)}</div>}
     </div>
   );
+}
+/** Economy statements from community (D), flattened for the operation planner. */
+export function economyClaims(season: string) {
+  const f = loadCommunity(season);
+  const extra = loadCurated<{ id: string; name: string; url: string | null }[]>(season, 'sources-extra.json', []);
+  return (f?.economy ?? []).map((cl) => {
+    const e = cl.evidence[0]; const s = extra.find((x) => x.id === e.sourceId);
+    return { statement: cl.statement, quote: e.quote, url: s?.url ?? null, who: s?.name ?? e.sourceId };
+  });
 }

@@ -17,6 +17,7 @@ import { DEFAULT_ASSUMPTIONS, type Assumptions } from './assumptions';
 import { defaultContext, operatorStacking, estimateComponent, type StackContext } from './stacking';
 import { operatorRoles, isGenericStacker, type Role } from './roles';
 import { planPositions, isInteractionUnit } from './positional';
+import { withDiy, isDiyId, type CalcData, type DiyCandidate } from './diy';
 
 export type Objective = 'overall' | 'fastest_stacking' | 'lowest_cost' | 'easiest' | 'power' | 'multi_bond' | 'full_bond';
 export const OBJECTIVES: { id: Objective; label: string; desc: string }[] = [
@@ -48,6 +49,8 @@ export interface CalcInput {
   requireRealActivation?: boolean;
   /** max units that are not target members (generic stackers / interaction units / 调和) */
   maxGeneric?: number;
+  /** 自选（DIY）干员 id（'diy.*'，见 diy.ts）；按 diy 规则每阶截断，选中即视为可用 */
+  diyIds?: string[];
 }
 
 export interface LineupMetrics {
@@ -109,6 +112,8 @@ export interface CalcResult {
   limitations: string[];
   extraSources: { kind: 'strategy' | 'equipment'; id: string; name: string; bondIds: string[]; oneShot: number; typical: number; note: string }[];
   infeasibleReason?: string;
+  /** 自选干员：实际计入的与因规则被丢弃的 */
+  diy?: { used: string[]; dropped: { id: string; reason: string }[] };
 }
 
 interface Prepared {
@@ -122,6 +127,8 @@ interface Prepared {
   input: CalcInput;
   strategies: Strategy[];
   equipment: Equipment[];
+  diyKept: DiyCandidate[];
+  diyDropped: { id: string; reason: string }[];
 }
 
 export const LIMITATIONS = [
@@ -133,10 +140,13 @@ export const LIMITATIONS = [
   '【调和】激活人数+1 的作用范围、投资人 100 层后的 3 次触发等按文本最直接的解释处理，详见机制研究页。',
 ];
 
+export const DIY_LIMITATION = '自选干员只按 diy.json 给出的阶级、价格与盟约参与激活和评分；自选干员没有卫戍特质组件，叠层按 0 计；技能未建模。';
+
 /** Strategies that hand the player a special unit at round 1 (strategy text: “第1回合获得1名…特殊干员”). */
 export const STRATEGY_UNITS: Record<string, string> = { 'strat.band_mech': '“暴躁铁皮”', 'strat.band_pith': '盟约·辅助干员' };
 
-function prepare(d: SeasonData, input: CalcInput): Prepared {
+function prepare(d0: CalcData, input: CalcInput): Prepared {
+  const { d, kept, dropped } = withDiy(d0, input.diyIds);
   const granted = (input.strategyIds ?? []).map((s) => STRATEGY_UNITS[s]).filter(Boolean)
     .map((n) => d.operators.find((o) => o.name === n)?.id).filter((x): x is string => !!x);
   if (granted.length) input = { ...input, locked: [...new Set([...(input.locked ?? []), ...granted])] };
@@ -146,16 +156,23 @@ function prepare(d: SeasonData, input: CalcInput): Prepared {
     a: { ...DEFAULT_ASSUMPTIONS, ...(input.assumptions ?? {}) }, input,
     strategies: d.strategies.filter((s) => input.strategyIds?.includes(s.id)),
     equipment: d.equipment.filter((e) => input.equipmentIds?.includes(e.id)),
+    diyKept: kept, diyDropped: dropped,
   };
 }
 
 /** Evaluate a fixed lineup under the given input (no search). */
-export function evaluateLineup(d: SeasonData, input: CalcInput, opIds: string[]): Lineup {
+export function evaluateLineup(d: CalcData, input: CalcInput, opIds: string[]): Lineup {
   return evaluate(prepare(d, input), opIds);
 }
 
-export function candidateIds(d: SeasonData, input: CalcInput): string[] {
+export function candidateIds(d0: CalcData, input: CalcInput): string[] {
+  const { d, kept } = withDiy(d0, input.diyIds);
+  return candidatesIn(d, input, kept.map((c) => c.id));
+}
+
+function candidatesIn(d: SeasonData, input: CalcInput, diyIds: string[]): string[] {
   const allowed = new Set(input.pool ?? d.operators.filter((o) => !o.isSpecial).map((o) => o.id));
+  for (const x of diyIds) allowed.add(x);
   for (const l of input.locked ?? []) allowed.add(l);
   for (const x of input.excluded ?? []) allowed.delete(x);
   const t = new Set(input.targetBondIds);
@@ -242,6 +259,7 @@ export function evaluate(p: Prepared, opIds: string[]): Lineup {
   if (solo && solo.count > 1) conflicts.push('多名【独行】干员同时在场，【独行】失效');
   if (board.some((o) => o.bondIds.includes('bond.egirShip')) && active.has('bond.egirShip')) conflicts.push('【阿戈尔】战斗开始时会吞噬身前一格干员（5000 物理伤害），需安排站位');
   const notes: string[] = [...pos.notes];
+  for (const o of board) if (isDiyId(o.id)) notes.push(`自选干员 ${o.name}：按 ${o.tier} 阶、盟约 ${o.bondIds.map((b) => p.d.bonds.find((x) => x.id === b)?.name ?? b).join('/') || '无'} 计入激活（自选盟约归属可信度 ${o.confidence}）；无卫戍特质，不产生叠层`);
   for (const pr of pos.pairs) notes.push(`站位：${p.ops.get(pr.front)!.name} 站在 ${p.ops.get(pr.back)!.name} 身前 — ${pr.why[0] ?? ''}`);
   if (investor > 1) notes.push('【投资人】已激活：“获得时”类特质按触发 2 次计算（≥100 层的 3 次未计入）');
   const mani = bondStates.find((s) => s.bondId === 'bond.maniShip');
@@ -386,9 +404,10 @@ export function explain(p: Prepared, l: Lineup, cands: string[], obj: Objective)
   return { ...l, members, excludedWhy };
 }
 
-export function calculate(d: SeasonData, input: CalcInput): CalcResult {
-  const p = prepare(d, input);
-  const cands = candidateIds(d, input);
+export function calculate(d0: CalcData, input: CalcInput): CalcResult {
+  const p = prepare(d0, input);
+  const d = p.d;
+  const cands = candidatesIn(d, input, p.diyKept.map((c) => c.id));
   const width = input.beamWidth ?? 40;
   const seen = new Map<string, Lineup>();
   const finals = new Map<string, Lineup>();
@@ -415,5 +434,6 @@ export function calculate(d: SeasonData, input: CalcInput): CalcResult {
     infeasibleReason = '在当前可用干员与战场位下无法同时激活全部目标盟约：' + m.map((x) => `${d.bonds.find((b) => b.id === x.bondId)?.name} 还差 ${x.missing} 名`).join('，');
   }
   if (!cands.length) infeasibleReason = '没有可用的候选干员（检查已拥有干员与目标盟约）';
-  return { input: { targetBondIds: p.targets, boardSize: p.board, assumptions: p.a }, candidates: cands, best, pareto, evaluated: seen.size, limitations: LIMITATIONS, extraSources, infeasibleReason };
+  return { input: { targetBondIds: p.targets, boardSize: p.board, assumptions: p.a }, candidates: cands, best, pareto, evaluated: seen.size, limitations: p.diyKept.length ? [...LIMITATIONS, DIY_LIMITATION] : LIMITATIONS, extraSources, infeasibleReason,
+    diy: input.diyIds?.length ? { used: p.diyKept.map((c) => c.id), dropped: p.diyDropped } : undefined };
 }

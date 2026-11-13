@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageHead } from '@/components/ui';
 import { loadCommunity, CommunityCard } from '@/components/analysis/community';
+import { GuideArticle, loadGuide, isPartial } from '@/components/analysis/GuideArticle';
+import { Section } from '@/components/ui';
 import { seasonIds } from '@/lib/view';
 
 export const dynamicParams = false;
@@ -22,7 +24,8 @@ export default async function Page({ params }: P) {
   return (
     <div>
       <PageHead kicker="COMMUNITY · 社区流派" title={it.name} sub={<a className="lnk text-xs" href={`/${season}/guides/community/`}>← 全部社区流派</a>} />
-      <CommunityCard season={season} it={it} />
+      {(() => { const g = loadGuide(season, it.id); return g ? <Section title={isPartial(g) ? '打法线索（不完整）' : '玩法攻略'} note={(isPartial(g) ? '线索 / 不完整 · ' : '') + '据一图流等原作整理改写 · D'}><GuideArticle season={season} g={g} /></Section> : null; })()}
+      <p className="mt-6 text-sm"><a className="lnk" href={`/${season}/guides/community/${encodeURIComponent(slug)}/claims/`}>查看逐条结论与原文引用（{(it.grounded?.length ?? 0) + it.timeline.length} 条，便于核对）→</a></p>
     </div>
   );
 }

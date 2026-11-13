@@ -45,6 +45,13 @@ def main():
     c = Skland(cred=load_secrets().get('SKLAND_CRED', ''))
     c.refresh()
     seen = {}
+    global KEYWORDS
+    extra = [a for a in sys.argv[1:] if not a.startswith('--')]
+    if extra:  # incremental mode: keep existing posts, crawl only the given keywords
+        KEYWORDS = extra
+        if os.path.exists(OUT):
+            for e in json.load(open(OUT, encoding='utf-8'))['posts']:
+                seen[e['id']] = e
     for ki, kw in enumerate(KEYWORDS):
         print(f'[{ki + 1}/{len(KEYWORDS)}] {kw} posts={len(seen)}', flush=True)
         for sort in (2, 1):
@@ -76,7 +83,7 @@ def main():
     def score(e):
         s = e.get('stats') or {}
         return int(s.get('liked') or s.get('likedCount') or 0) + int(s.get('collected') or 0) * 3
-    for di, e in enumerate(sorted(seen.values(), key=lambda e: -score(e))[:400]):
+    for di, e in enumerate([e for e in sorted(seen.values(), key=lambda e: -score(e)) if 'document' not in e][:400]):
         if di % 25 == 0: print(f'detail {di}', flush=True)
         r = c.get('/web/v2/item', {'id': e['id']})
         if r.get('code') == 0:
@@ -92,7 +99,7 @@ def main():
         e['date'] = datetime.datetime.fromtimestamp(e['publishedAtTs'], datetime.timezone(datetime.timedelta(hours=8))).strftime('%Y-%m-%d')
         e['text'] = '\n'.join(x for x in [e.get('caption') or '', e.get('document') or ''] if x).strip()
     json.dump({'_meta': {'source': 'zonai.skland.com web API (anonymous, signed)', 'accessedAt': datetime.datetime.now().isoformat(timespec='seconds'),
-                         'since': '2026-11-08', 'keywords': KEYWORDS},
+                         'since': '2026-11-08', 'keywords': sorted(set(KEYWORDS) | set((json.load(open(OUT, encoding='utf-8'))['_meta'].get('keywords', []) if os.path.exists(OUT) else [])))},
                'posts': sorted(seen.values(), key=lambda e: -score(e))}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(len(seen), 'posts')
 

@@ -1,0 +1,147 @@
+/**
+ * Playbook compiled from community one-image guides & posts (data/curated/<season>/guides.json, grade D).
+ * Layout: attribution line → the playbook itself → example videos (by play count) → credits with quoted sentences.
+ * Credits are not collapsed so that [n] anchors work in every browser and the quotes are readable without hover.
+ */
+import { loadCurated } from '@/lib/data';
+import { href } from '@/lib/format';
+import { OpLink } from './common';
+
+interface Cite { postId: string; quote: string }
+interface GameRef { entityId: string; field: string; quote: string }
+interface Issue { check: string; note?: string; short?: { bond: string; claimed: number; counted: number }[] }
+interface Base { cites: Cite[]; oldSeasonNames?: string[]; unresolvedNames?: string[]; corrected?: boolean; gameRefs?: GameRef[]; issues?: Issue[] }
+/** kind: strategy = 策略名/发起人被写成干员；strategy-unit = 策略赠送的特殊单位（entityId 为 strat.*） */
+interface OpRef { name: string; id: string | null; diy?: boolean; entityId?: string | null; original?: string; kind?: 'strategy' | 'strategy-unit'; note?: string; unresolved?: boolean; offRoster?: boolean }
+interface Correction { section: string; op: string; reason: string; evidence: string[] }
+export interface Guide {
+  id: string; archetypeId: string; name: string; summary: string | null; applicable: string | null;
+  core_idea: (Base & { text: string })[];
+  lineups: (Base & { stage: string; operators: OpRef[]; note: string | null; strategies?: OpRef[] })[];
+  timeline: (Base & { when: string; do: string })[];
+  key_operators: (Base & { name: string; role: string; op: OpRef; substitutes: OpRef[] })[];
+  equipment: (Base & { text: string })[];
+  placement: (Base & { text: string })[];
+  variants: (Base & { name: string; difference: string })[];
+  cautions: (Base & { text: string })[];
+  videos: { bvid: string; title: string; author: string; date: string; play: number | null; url: string; variant?: string; cited?: boolean }[];
+  credits: { postId: string; author: string | null; title: string | null; date: string; url: string; platform: string; kind: string }[];
+  /** partial = clue-level write-up (too few sources or empty stages); absent on older files */
+  completeness?: 'full' | 'partial';
+  completenessReasons?: string[];
+  /** manual corrections applied after generation (review findings) */
+  corrections?: Correction[];
+}
+
+export const isPartial = (g: Pick<Guide, 'completeness'> | null | undefined) => g?.completeness === 'partial';
+export const PartialTag = () => <span className="tg y" title="来源或章节不足，达不到成套攻略的标准，只能当作打法线索参考">线索 / 不完整</span>;
+
+const SECTIONS = ['core_idea', 'lineups', 'timeline', 'key_operators', 'equipment', 'placement', 'variants', 'cautions'] as const;
+
+export function loadGuide(season: string, archetypeId: string): Guide | null {
+  const f = loadCurated<{ items: Guide[] } | null>(season, 'guides.json', null);
+  return f?.items.find((g) => g.archetypeId === archetypeId) ?? null;
+}
+
+export function GuideArticle({ season, g }: { season: string; g: Guide }) {
+  const num = new Map(g.credits.map((c, i) => [c.postId, i + 1]));
+  const quotes = new Map<string, string[]>();
+  for (const s of SECTIONS) for (const x of g[s] as Base[]) for (const c of x.cites) {
+    const q = quotes.get(c.postId) ?? [];
+    if (!q.includes(c.quote)) quotes.set(c.postId, [...q, c.quote]);
+  }
+  const Refs = ({ x }: { x: Base }) => (
+    <span className="ml-1 whitespace-nowrap">
+      {[...new Set(x.cites.map((c) => c.postId))].map((p) => (
+        <a key={p} href={'#cr-' + num.get(p)} className="num align-super text-[10px] text-accent" title={x.cites.filter((c) => c.postId === p).map((c) => '原文：“' + c.quote + '”').join(' ') + '（引句也列在文末出处中）'}>[{num.get(p)}]</a>
+      ))}
+      {x.oldSeasonNames && <span className="ml-1 text-[10px] text-warn" title="不在本赛季名单中的干员名，可能是旧赛季内容或图片识别错误">含非本赛季干员名：{x.oldSeasonNames.join('、')}</span>}
+      {x.unresolvedNames && <span className="ml-1 text-[10px] text-warn" title="原文昵称，未能确认对应哪名干员">未确认：{x.unresolvedNames.join('、')}</span>}
+      {x.corrected && <a href="#corrections" className="ml-1 text-[10px] text-accent2" title="本条在复查后人工更正过，见文末更正记录">已更正</a>}
+      {x.issues?.map((s, i) => <span key={i} className="ml-1 whitespace-normal text-[10px] text-warn">注意：{s.note ?? s.check}{s.short?.length ? '（' + s.short.map((b) => b.bond + ' 写 ' + b.claimed + ' 人，列出的只有 ' + b.counted + ' 人').join('；') + '）' : ''}</span>)}
+      {x.gameRefs && x.gameRefs.length > 0 && <span className="ml-1 whitespace-normal text-[10px] text-dim">游戏数据原文：{x.gameRefs.map((r) => '“' + r.quote + '”').join(' ')}</span>}
+    </span>
+  );
+  const Op = ({ o }: { o: OpRef }) => (o.id ? (o.original ? <span title={'原文写作“' + o.original + '”（昵称或图片识别/笔误，已对应到正式名）'}><OpLink season={season} id={o.id} /></span> : <OpLink season={season} id={o.id} />)
+    : o.diy ? <a className="chip" href={`/${season}/diy/`} title="自选干员：玩家自带的 5/6 星干员，见自选干员页">{o.name}<small>自选</small></a>
+      : (o.kind === 'strategy' || o.kind === 'strategy-unit') && o.entityId?.startsWith('strat.') ? <a className="chip" href={href.strat(season, o.entityId)} title={o.note}>{o.name}<small>{o.kind === 'strategy' ? '策略' : '策略单位'}</small></a>
+      : <span className="chip" title={o.note ?? '未能对应到本赛季干员（可能是昵称或识别错误）'}>{o.name}<small>{o.unresolved ? '未确认' : o.offRoster ? '非本赛季' : '？'}</small></span>);
+  const OpNote = ({ o }: { o: OpRef }) => (o.note && !o.id ? <span className="text-[11px] text-dim">（{o.note}）</span> : null);
+  const H = ({ children }: { children: React.ReactNode }) => <h3 className="mb-1 mt-5 font-medium text-accent">{children}</h3>;
+  const plays = (n: number | null) => (n == null ? '' : n >= 10000 ? (n / 10000).toFixed(1) + ' 万' : String(n));
+  return (
+    <article className="border border-line bg-panel p-4 text-[13px] leading-relaxed">
+      <p className="mb-2 flex flex-wrap items-center gap-2 border-b border-line pb-2 text-[11px] text-muted">
+        {isPartial(g) && <PartialTag />}
+        <span>整理改写 · 非转载 · 版权归原作者 · <a className="lnk" href="#credits">出处见文末</a></span>
+        {(g.corrections?.length ?? 0) > 0 && <a className="lnk" href="#corrections">已人工更正 {g.corrections!.length} 处</a>}
+      </p>
+      {isPartial(g) && <p className="mb-2 text-xs text-warn">本条达不到成套攻略的标准{g.completenessReasons?.length ? '（' + g.completenessReasons.join('、') + '）' : '（来源或章节不足）'}，只能当作打法线索参考。</p>}
+      {g.summary && <p className="text-sm text-ink">{g.summary}</p>}
+      {g.applicable && <p className="mt-1 text-xs text-muted">适用：{g.applicable}</p>}
+
+      {g.core_idea.length > 0 && <><H>核心思路</H><ul className="list-disc space-y-1 pl-5">{g.core_idea.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul></>}
+
+      {g.lineups.length > 0 && (
+        <><H>阶段阵容</H>
+          <div className="space-y-2">{g.lineups.map((l, i) => (
+            <div key={i} className="grid gap-1 border-l-2 border-line2 pl-3 sm:grid-cols-[7rem_1fr]">
+              <div className="text-xs text-accent2">{l.stage}</div>
+              <div>{(l.strategies?.length ?? 0) > 0 && <div className="mb-1 flex flex-wrap items-center gap-1 text-xs"><span className="text-muted">策略：</span>{l.strategies!.map((o, j) => <span key={j}><Op o={o} /><OpNote o={o} /></span>)}</div>}
+                <div className="flex flex-wrap gap-1">{l.operators.map((o, j) => <Op key={j} o={o} />)}</div>
+                {l.operators.some((o) => !o.id && o.note) && <p className="mt-0.5 text-[11px] text-dim">{[...new Map(l.operators.filter((o) => !o.id && o.note).map((o) => [o.name, o.name + '：' + o.note])).values()].join('；')}</p>}{l.note && <p className="mt-1 text-xs text-muted">{l.note}<Refs x={l} /></p>}</div>
+            </div>
+          ))}</div>
+        </>
+      )}
+
+      {g.timeline.length > 0 && (
+        <><H>运营时间线</H>
+          <div className="overflow-x-auto"><table className="tbl min-w-[520px]"><tbody>{g.timeline.map((t, i) => (
+            <tr key={i}><td className="w-36 whitespace-nowrap text-accent2">{t.when}</td><td>{t.do}<Refs x={t} /></td></tr>
+          ))}</tbody></table></div>
+        </>
+      )}
+
+      {g.key_operators.length > 0 && (
+        <><H>关键干员与替代</H>
+          <ul className="space-y-1">{g.key_operators.map((k, i) => (
+            <li key={i} className="flex flex-wrap items-center gap-1"><Op o={k.op} /><OpNote o={k.op} /><span>{k.role}</span>
+              {k.substitutes.length > 0 && <span className="text-xs text-muted">替代：</span>}{k.substitutes.map((o, j) => <Op key={j} o={o} />)}<Refs x={k} /></li>
+          ))}</ul>
+        </>
+      )}
+
+      {g.equipment.length > 0 && <><H>装备</H><ul className="list-disc space-y-1 pl-5">{g.equipment.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul></>}
+      {g.placement.length > 0 && <><H>站位</H><ul className="list-disc space-y-1 pl-5">{g.placement.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul></>}
+      {g.variants.length > 0 && <><H>变种</H><ul className="list-disc space-y-1 pl-5">{g.variants.map((x, i) => <li key={i}><b>{x.name}</b>：{x.difference}<Refs x={x} /></li>)}</ul></>}
+      {g.cautions.length > 0 && <><H>注意事项与分歧</H><ul className="list-disc space-y-1 pl-5 text-muted">{g.cautions.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul></>}
+
+      {g.videos.length > 0 && (
+        <><H>视频示例（按播放量）</H>
+          <ul className="space-y-1 text-xs">{g.videos.map((v) => (
+            <li key={v.bvid}>{v.variant && <span className="tg mr-1" title="该视频演示的是本打法的变种，不是主线">变种：{v.variant}</span>}{v.cited && <span className="tg a mr-1" title="正文引用过该视频的简介或置顶评论">正文引用</span>}<a className="lnk" href={v.url} target="_blank" rel="noopener noreferrer nofollow">{v.title}</a> <span className="text-dim">· {v.author} · {v.date} · 播放 {plays(v.play)}</span></li>
+          ))}</ul>
+          <p className="mt-1 text-[11px] text-dim">视频为原作者在 B 站发布的内容，本站仅提供链接。</p>
+        </>
+      )}
+
+      <section id="credits" className="mt-5 border-t border-line pt-3 text-[11px] text-muted">
+        <h3 className="font-medium text-ink">出处与整理说明（{g.credits.length} 篇原作）</h3>
+        <p className="mt-1">本文由卫戍协议研究所依据下列作者公开发布的内容（以“一图流”攻略图片为主，图片文字经 AI 转录）理解后<b className="text-ink">整理改写</b>成套打法，不是原文转载；正文 [n] 指向下列原作，每篇原作下列出正文引用的原文句子。引句已逐字核对；正文为整理改写，可能有理解偏差。原作版权归各作者所有；玩法未经本站实测（D 级）。如作者不希望被收录，请联系删除。</p>
+        <ol className="mt-2 space-y-1.5">{g.credits.map((c, i) => (
+          <li key={c.postId} id={'cr-' + (i + 1)} className="scroll-mt-16 target:bg-line/40">[{i + 1}] {c.author ?? '佚名'} · <a href={c.url} target="_blank" rel="noopener noreferrer nofollow" className="lnk">{c.platform}《{c.title || '无标题'}》</a> · {c.date} · {c.kind}
+            {(quotes.get(c.postId)?.length ?? 0) > 0 && <ul className="mt-0.5 space-y-0.5 pl-5 text-dim">{quotes.get(c.postId)!.map((q, j) => <li key={j}>“{q}”</li>)}</ul>}
+          </li>
+        ))}</ol>
+        {(g.corrections?.length ?? 0) > 0 && (
+          <div id="corrections" className="mt-3 scroll-mt-16">
+            <h3 className="font-medium text-ink">更正记录（{g.corrections!.length} 处）</h3>
+            <p className="mt-0.5">生成后复查发现的理解错误，已按原文与游戏数据人工更正；正文中标“已更正”的条目即为更正后的内容。</p>
+            <ol className="mt-1 list-decimal space-y-0.5 pl-5">{g.corrections!.map((c, i) => <li key={i}>{c.reason}<span className="text-dim">（依据：{c.evidence.join('、')}）</span></li>)}</ol>
+          </div>
+        )}
+      </section>
+    </article>
+  );
+}

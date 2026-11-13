@@ -1,7 +1,10 @@
 /**
  * Slim season payload for the client-side calculator (only fields the engine reads + display names).
  */
+import fs from 'node:fs';
+import path from 'node:path';
 import { getView, seasonIds } from '@/lib/view';
+import { normalizeDiy } from '@/engine/diy';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -11,7 +14,11 @@ export function generateStaticParams() {
 
 export async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {
   const { file } = await params;
-  const { d } = getView(file.replace(/\.json$/, ''));
+  const sid = file.replace(/\.json$/, '');
+  const { d } = getView(sid);
+  // 自选（DIY）规则与候选：data/seasons/<s>/diy.json（不存在时为 null）
+  const diyPath = path.join(process.cwd(), 'data', 'seasons', sid, 'diy.json');
+  const diy = normalizeDiy(fs.existsSync(diyPath) ? JSON.parse(fs.readFileSync(diyPath, 'utf8')) : null, d);
   const skill = (s: (typeof d.operators)[number]['gameSkill']['base']) => s && { skillId: s.skillId, name: s.name, skillType: s.skillType, duration: s.duration, spType: s.spType, spCost: s.spCost, initSp: s.initSp };
   return Response.json({
     season: { id: d.season.id, name: d.season.name, sequence: d.season.sequence, dataVersion: d.season.dataVersion, isCurrent: d.season.isCurrent, constants: d.season.constants, ranges: d.season.ranges },
@@ -25,6 +32,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
     equipment: d.equipment.map((e) => ({ id: e.id, name: e.name, tier: e.tier, effect: { base: e.effect.base }, components: e.components, themeBondId: e.themeBondId })),
     maps: (d.maps ?? []).map((m) => ({ id: m.id, code: m.code, name: m.name, fields: m.fields.map((f) => ({ index: f.index, width: f.width, height: f.height, grid: f.grid, palette: f.palette.map((p) => ({ ch: p.ch, kind: p.kind, deploy: p.deploy })), goals: f.goals, spawns: f.spawns, benchSegments: f.benchSegments })) })),
     events: [],
+    // 精简：去掉 null/false 字段（客户端按可选字段读取）
+    diy: diy && { ...diy, candidates: diy.candidates.map((c) => Object.fromEntries(Object.entries(c).filter(([, v]) => v != null && v !== false))) },
     modes: d.modes.map((m) => ({ id: m.id, name: m.name, code: m.code, type: m.type, difficulty: m.difficulty, unlockText: null, activeBondIds: m.activeBondIds, shopLevels: m.shopLevels })),
   });
 }

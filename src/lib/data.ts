@@ -3,7 +3,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import type { SeasonData, Season, Bond, Operator, Strategy, Equipment, GameEvent, Mode, SourceEntry, Boss, Enemy, EnemyTypeGroup, GameMap } from './schema';
+import type { SeasonData, Season, Bond, Operator, Strategy, Equipment, GameEvent, Mode, SourceEntry, Boss, Enemy, EnemyTypeGroup, GameMap, DiyFile } from './schema';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 
@@ -42,6 +42,12 @@ export function loadSeason(seasonId: string): SeasonData {
   };
   cache.set(seasonId, d);
   return d;
+}
+
+/** 自选干员 (data/seasons/<id>/diy.json, scripts/build/build_diy.py); null when the season has none */
+export function loadDiy(seasonId: string): DiyFile | null {
+  const p = path.join(DATA_DIR, 'seasons', seasonId, 'diy.json');
+  return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')) as DiyFile) : null;
 }
 
 export function loadCurrent(): SeasonData {

@@ -1,204 +1,1367 @@
 {
-  "_meta": {
-    "note": "玩家常用简称。只收录基于干员名本身的简称（前缀或间隔号前部分），不收录无法核实的昵称。用于站内搜索。",
-    "updatedAt": "2026-11-12"
-  },
-  "items": [
-    {
-      "id": "alias.char_1027_greyy2",
-      "entityId": "op.char_1027_greyy2",
-      "aliases": [
-        "承曦"
-      ],
-      "confidence": "D",
-      "note": "取自干员名本身的前缀/简称",
-      "sources": [
-        {
-          "sourceId": "src-lab-analysis"
-        }
-      ]
-    },
-    {
-      "id": "alias.char_1023_ghost2",
-      "entityId": "op.char_1023_ghost2",
-      "aliases": [
-        "归溟"
-      ],
-      "confidence": "D",
-      "note": "取自干员名本身的前缀/简称",
-      "sources": [
-        {
-          "sourceId": "src-lab-analysis"
-        }
-      ]
-    },
-    {
-      "id": "alias.char_1031_slent2",
-      "entityId": "op.char_1031_slent2",
-      "aliases": [
-        "淬羽"
-      ],
-      "confidence": "D",
-      "note": "取自干员名本身的前缀/简称",
-      "sources": [
-        {
-          "sourceId": "src-lab-analysis"
-        }
-      ]
-    },
-    {
-      "id": "alias.char_1034_jesca2",
-      "entityId": "op.char_1034_jesca2",
-      "aliases": [
-        "涤火"
-      ],
-      "confidence": "D",
-      "note": "取自干员名本身的前缀/简称",
-      "sources": [
-        {
-          "sourceId": "src-lab-analysis"
-        }
-      ]
-    },
-    {
-      "id": "alias.char_1016_agoat2",
-      "entityId": "op.char_1016_agoat2",
-      "aliases": [
-        "纯烬"
-      ],
-      "confidence": "D",
-      "note": "取自干员名本身的前缀/简称",
-      "sources": [
-        {
-          "sourceId": "src-lab-analysis"
-        }
-      ]
-    },
-    {
-      "id": "alias.char_1019_siege2",
-      "entityId": "op.char_1019_siege2",
-      "aliases": [
-        "维娜"
-      ],
-      "confidence": "D",
-      "note": "取自干员名本身的前缀/简称",
-      "sources": [
-        {
-          "sourceId": "src-lab-analysis"
-        }
-      ]
-    },
-    {
-      "id": "alias.char_1045_svash2",
-      "entityId": "op.char_1045_svash2",
-      "aliases": [
-        "凛御"
-      ],
-      "confidence": "D",
-      "note": "取自干员名本身的前缀/简称",
-      "sources": [
-        {
-          "sourceId": "src-lab-analysis"
-        }
-      ]
-    },
-    {
-      "id": "alias.char_1046_sbell2",
-      "entityId": "op.char_1046_sbell2",
-      "aliases": [
-        "圣聆"
-      ],
-      "confidence": "D",
-      "note": "取自干员名本身的前缀/简称",
-      "sources": [
-        {
-          "sourceId": "src-lab-analysis"
-        }
-      ]
-    },
-    {
-      "id": "alias.char_1047_halo2",
-      "entityId": "op.char_1047_halo2",
-      "aliases": [
-        "溯光"
-      ],
-      "confidence": "D",
-      "note": "取自干员名本身的前缀/简称",
-      "sources": [
-        {
-          "sourceId": "src-lab-analysis"
-        }
-      ]
-    },
-    {
-      "id": "alias.char_1051_headb2",
-      "entityId": "op.char_1051_headb2",
-      "aliases": [
-        "怒潮"
-      ],
-      "confidence": "D",
-      "note": "取自干员名本身的前缀/简称",
-      "sources": [
-        {
-          "sourceId": "src-lab-analysis"
-        }
-      ]
-    },
-    {
-      "id": "alias.char_1012_skadi2",
-      "entityId": "op.char_1012_skadi2",
-      "aliases": [
-        "浊心"
-      ],
-      "confidence": "D",
-      "note": "取自干员名本身的前缀/简称",
-      "sources": [
-        {
-          "sourceId": "src-lab-analysis"
-        }
-      ]
-    },
-    {
-      "id": "alias.char_1014_nearl2",
-      "entityId": "op.char_1014_nearl2",
-      "aliases": [
-        "耀骑士"
-      ],
-      "confidence": "D",
-      "note": "取自干员名本身的前缀/简称",
-      "sources": [
-        {
-          "sourceId": "src-lab-analysis"
-        }
-      ]
-    },
-    {
-      "id": "alias.char_1038_whitw2",
-      "entityId": "op.char_1038_whitw2",
-      "aliases": [
-        "荒芜"
-      ],
-      "confidence": "D",
-      "note": "取自干员名本身的前缀/简称",
-      "sources": [
-        {
-          "sourceId": "src-lab-analysis"
-        }
-      ]
-    },
-    {
-      "id": "alias.char_1039_thorn2",
-      "entityId": "op.char_1039_thorn2",
-      "aliases": [
-        "引星"
-      ],
-      "confidence": "D",
-      "note": "取自干员名本身的前缀/简称",
-      "sources": [
-        {
-          "sourceId": "src-lab-analysis"
-        }
-      ]
-    }
+ "_meta": {
+  "note": "玩家昵称词典。basis=name-part：取自正式名的一部分；basis=corpus：每条在 note 写明依据，evidence 为语料帖子 id（raw/community/corpus/corpus_index.json），scripts/build/test_nicknames.py 校验昵称确实出现在所引帖子中。kind=combo 的 entityIds 为多个盟约。无法确定唯一对象的昵称不收录（如 叔叔、拉狗、熊大/熊二、银老板）。",
+  "updatedAt": "2026-11-13",
+  "unresolved": [
+   {
+    "alias": "源源",
+    "status": "待确认",
+    "evidence": [
+     "skland:6477720"
+    ],
+    "note": "原文“运气好有对子就升四本找小鹿奶羊，没有就找找m3和源源，再没有就迷迭香”（莱塔尼亚阵容，Ⅳ/Ⅴ阶补位语境）；对应干员未确认，不做映射。"
+   }
   ]
+ },
+ "items": [
+  {
+   "id": "alias.name.char_1027_greyy2",
+   "entityId": "op.char_1027_greyy2",
+   "kind": "operator",
+   "basis": "name-part",
+   "aliases": [
+    "承曦"
+   ],
+   "confidence": "D",
+   "note": "取自干员名本身的前缀（异格名的前半部分），用于搜索；非社区昵称",
+   "sources": [
+    {
+     "sourceId": "src-lab-analysis"
+    }
+   ]
+  },
+  {
+   "id": "alias.name.char_1023_ghost2",
+   "entityId": "op.char_1023_ghost2",
+   "kind": "operator",
+   "basis": "name-part",
+   "aliases": [
+    "归溟"
+   ],
+   "confidence": "D",
+   "note": "取自干员名本身的前缀（异格名的前半部分），用于搜索；非社区昵称",
+   "sources": [
+    {
+     "sourceId": "src-lab-analysis"
+    }
+   ]
+  },
+  {
+   "id": "alias.name.char_1031_slent2",
+   "entityId": "op.char_1031_slent2",
+   "kind": "operator",
+   "basis": "name-part",
+   "aliases": [
+    "淬羽"
+   ],
+   "confidence": "D",
+   "note": "取自干员名本身的前缀（异格名的前半部分），用于搜索；非社区昵称",
+   "sources": [
+    {
+     "sourceId": "src-lab-analysis"
+    }
+   ]
+  },
+  {
+   "id": "alias.name.char_1034_jesca2",
+   "entityId": "op.char_1034_jesca2",
+   "kind": "operator",
+   "basis": "name-part",
+   "aliases": [
+    "涤火"
+   ],
+   "confidence": "D",
+   "note": "取自干员名本身的前缀（异格名的前半部分），用于搜索；非社区昵称",
+   "sources": [
+    {
+     "sourceId": "src-lab-analysis"
+    }
+   ]
+  },
+  {
+   "id": "alias.name.char_1019_siege2",
+   "entityId": "op.char_1019_siege2",
+   "kind": "operator",
+   "basis": "name-part",
+   "aliases": [
+    "维娜"
+   ],
+   "confidence": "D",
+   "note": "取自干员名本身的前缀（异格名的前半部分），用于搜索；非社区昵称",
+   "sources": [
+    {
+     "sourceId": "src-lab-analysis"
+    }
+   ]
+  },
+  {
+   "id": "alias.name.char_1045_svash2",
+   "entityId": "op.char_1045_svash2",
+   "kind": "operator",
+   "basis": "name-part",
+   "aliases": [
+    "凛御"
+   ],
+   "confidence": "D",
+   "note": "取自干员名本身的前缀（异格名的前半部分），用于搜索；非社区昵称",
+   "sources": [
+    {
+     "sourceId": "src-lab-analysis"
+    }
+   ]
+  },
+  {
+   "id": "alias.name.char_1046_sbell2",
+   "entityId": "op.char_1046_sbell2",
+   "kind": "operator",
+   "basis": "name-part",
+   "aliases": [
+    "圣聆"
+   ],
+   "confidence": "D",
+   "note": "取自干员名本身的前缀（异格名的前半部分），用于搜索；非社区昵称",
+   "sources": [
+    {
+     "sourceId": "src-lab-analysis"
+    }
+   ]
+  },
+  {
+   "id": "alias.name.char_1047_halo2",
+   "entityId": "op.char_1047_halo2",
+   "kind": "operator",
+   "basis": "name-part",
+   "aliases": [
+    "溯光"
+   ],
+   "confidence": "D",
+   "note": "取自干员名本身的前缀（异格名的前半部分），用于搜索；非社区昵称",
+   "sources": [
+    {
+     "sourceId": "src-lab-analysis"
+    }
+   ]
+  },
+  {
+   "id": "alias.name.char_1051_headb2",
+   "entityId": "op.char_1051_headb2",
+   "kind": "operator",
+   "basis": "name-part",
+   "aliases": [
+    "怒潮"
+   ],
+   "confidence": "D",
+   "note": "取自干员名本身的前缀（异格名的前半部分），用于搜索；非社区昵称",
+   "sources": [
+    {
+     "sourceId": "src-lab-analysis"
+    }
+   ]
+  },
+  {
+   "id": "alias.name.char_1012_skadi2",
+   "entityId": "op.char_1012_skadi2",
+   "kind": "operator",
+   "basis": "name-part",
+   "aliases": [
+    "浊心"
+   ],
+   "confidence": "D",
+   "note": "取自干员名本身的前缀（异格名的前半部分），用于搜索；非社区昵称",
+   "sources": [
+    {
+     "sourceId": "src-lab-analysis"
+    }
+   ]
+  },
+  {
+   "id": "alias.name.char_1014_nearl2",
+   "entityId": "op.char_1014_nearl2",
+   "kind": "operator",
+   "basis": "name-part",
+   "aliases": [
+    "耀骑士"
+   ],
+   "confidence": "D",
+   "note": "取自干员名本身的前缀（异格名的前半部分），用于搜索；非社区昵称",
+   "sources": [
+    {
+     "sourceId": "src-lab-analysis"
+    }
+   ]
+  },
+  {
+   "id": "alias.name.char_1038_whitw2",
+   "entityId": "op.char_1038_whitw2",
+   "kind": "operator",
+   "basis": "name-part",
+   "aliases": [
+    "荒芜"
+   ],
+   "confidence": "D",
+   "note": "取自干员名本身的前缀（异格名的前半部分），用于搜索；非社区昵称",
+   "sources": [
+    {
+     "sourceId": "src-lab-analysis"
+    }
+   ]
+  },
+  {
+   "id": "alias.name.char_1039_thorn2",
+   "entityId": "op.char_1039_thorn2",
+   "kind": "operator",
+   "basis": "name-part",
+   "aliases": [
+    "引星"
+   ],
+   "confidence": "D",
+   "note": "取自干员名本身的前缀（异格名的前半部分），用于搜索；非社区昵称",
+   "sources": [
+    {
+     "sourceId": "src-lab-analysis"
+    }
+   ]
+  },
+  {
+   "id": "alias.name.char_1016_agoat2",
+   "entityId": "op.char_1016_agoat2",
+   "kind": "operator",
+   "basis": "name-part",
+   "aliases": [
+    "纯烬"
+   ],
+   "confidence": "D",
+   "note": "取自干员名本身的前缀（异格名的前半部分），用于搜索；非社区昵称",
+   "sources": [
+    {
+     "sourceId": "src-lab-analysis"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_4027_heyak",
+   "entityId": "op.char_4027_heyak",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "雅雅",
+    "肥蛇",
+    "大肥蛇"
+   ],
+   "confidence": "D",
+   "note": "“带1的霍尔海雅（雅雅王朝了）”与“雅雅”在同一句并列（skland:6474380）；“大肥蛇……精准和奥术双户口”与霍尔海雅【奥术/精准】一致，本赛季仅她同时属于这两个盟约（skland:6468200）",
+   "evidence": [
+    "skland:6474380",
+    "skland:6479900",
+    "skland:6468200"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6474380"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_180_amgoat",
+   "entityId": "op.char_180_amgoat",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "小羊"
+   ],
+   "confidence": "D",
+   "note": "原文“小羊（艾雅法拉）”（skland:6479900）；“莱塔尼亚/奥术的特质让小羊……”与艾雅法拉【莱塔尼亚/奥术】一致（skimg:6467193_0）；与“奶羊”（纯烬艾雅法拉）区分使用",
+   "evidence": [
+    "skland:6479900",
+    "skimg:6467193_0"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6479900"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_1016_agoat2",
+   "entityId": "op.char_1016_agoat2",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "奶羊",
+    "纯艾",
+    "纯净艾雅法拉"
+   ],
+   "confidence": "D",
+   "note": "“奶羊是通用叠聚合卡”与纯烬艾雅法拉【聚合】一致（skland:6479409）；“纯净艾雅法拉……纯艾：<战斗中>……”为同一干员的误写与简称（skimg:6467193_0）",
+   "evidence": [
+    "skland:6479409",
+    "skimg:6473204_2",
+    "skimg:6467193_0"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6479409"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_4133_logos",
+   "entityId": "op.char_4133_logos",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "罗哥",
+    "罗格斯"
+   ],
+   "confidence": "D",
+   "note": "“罗哥自带攻速，还能吃精准奥数”（skland:6479409）；“核心输出为罗格斯和小羊”为“逻各斯”的音近误写（skland:6474380，另见 skland:6467136“罗格斯δ模”）",
+   "evidence": [
+    "skland:6479409",
+    "skland:6474380",
+    "skland:6467136"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6479409"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_171_bldsk",
+   "entityId": "op.char_171_bldsk",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "ff0",
+    "FF0"
+   ],
+   "confidence": "D",
+   "note": "原文“FF0（华法琳）”（skland:6479900）",
+   "evidence": [
+    "skland:6479900",
+    "skland:6474380",
+    "bili:BV1vRWG64E8c"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6479900"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_249_mlyss",
+   "entityId": "op.char_249_mlyss",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "缪缪"
+   ],
+   "confidence": "D",
+   "note": "“转职：六本的缪缪”“VI 招募缪缪”与缪尔赛思（Ⅵ阶，特质为获得变形同构体用于转职）一致",
+   "evidence": [
+    "bili:BV1eDWM6CEGF",
+    "skimg:6471133_0"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "bili:BV1eDWM6CEGF"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_426_billro",
+   "entityId": "op.char_426_billro",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "卡姐"
+   ],
+   "confidence": "D",
+   "note": "“卡姐是萨莱讯核心……早期还能叠一下迅捷”与卡涅利安【莱塔尼亚/萨尔贡/迅捷】一致，本赛季仅她同时属于这三个盟约（skland:6476494）",
+   "evidence": [
+    "skland:6476494",
+    "skland:6477720"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6476494"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_4098_vvana",
+   "entityId": "op.char_4098_vvana",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "小鹿"
+   ],
+   "confidence": "D",
+   "note": "卡西米尔不屈阵容中“高本只有小鹿算是有点用”（bili:BV1ejWd6GEe9）与莱塔尼亚阵容中“找小鹿奶羊”（skland:6477720）；同时属于卡西米尔与莱塔尼亚的高阶干员只有薇薇安娜与锏，锏无此称呼。语料中未见“小鹿（薇薇安娜）”式并列，依据为盟约特征与社区通用叫法",
+   "evidence": [
+    "bili:BV1ejWd6GEe9",
+    "skland:6477720"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "bili:BV1ejWd6GEe9"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_618_acrbot",
+   "entityId": "op.char_618_acrbot",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "大丑",
+    "铁皮"
+   ],
+   "confidence": "D",
+   "note": "“森蚺（大丑）……【暴躁铁皮】被动效果”（skimg:6480258_0）；“大丑属于协防干员”与“暴躁铁皮”单位的盟约一致（bili:BV1uzWT6AELx）。“暴躁铁皮”同时是策略名，故不作为该单位的昵称收录",
+   "evidence": [
+    "skimg:6480258_0",
+    "bili:BV1uzWT6AELx",
+    "bili:BV16dWj6GEW7"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6480258_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_1027_greyy2",
+   "entityId": "op.char_1027_greyy2",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "电狗"
+   ],
+   "confidence": "D",
+   "note": "原文“电狗（格雷伊）”（skland:6479900）；本赛季只有承曦格雷伊，“二本只找电话，云迹，电狗”（Ⅱ阶）与“空弦+电狗……叠精准灵巧”（【精准/灵巧】）一致",
+   "evidence": [
+    "skland:6479900",
+    "skland:6480937",
+    "bili:BV1XFW36LEU8"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6479900"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_4244_tocka",
+   "entityId": "op.char_4244_tocka",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "小皇帝"
+   ],
+   "confidence": "D",
+   "note": "“【迅捷】主要依靠小皇帝攻击范围内击杀”与冻河特质（攻击范围内敌人被击倒时【乌萨斯】【迅捷】层数+1）一致（skland:6480399）；“快速上5找小皇帝和六乌萨斯”与冻河Ⅴ阶【乌萨斯】一致（bili:BV15KWb6NE4E）",
+   "evidence": [
+    "skland:6480399",
+    "bili:BV15KWb6NE4E",
+    "skland:6470404"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6480399"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_4064_mlynar",
+   "entityId": "op.char_4064_mlynar",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "马头",
+    "马恩纳"
+   ],
+   "confidence": "D",
+   "note": "“卡西米尔伤害是马头占高”（skimg:6479693_0）、“卡西米尔马头”（bili:BV1oGWy6LEYt）；“马恩纳主c”为玛恩纳的误写（bili:BV1REWU6oEUi）。“叔叔”在语料中同时指玛恩纳与维伊，不收录",
+   "evidence": [
+    "skimg:6479693_0",
+    "bili:BV1oGWy6LEYt",
+    "bili:BV1REWU6oEUi"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6479693_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_237_gravel",
+   "entityId": "op.char_237_gravel",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "石乐"
+   ],
+   "confidence": "D",
+   "note": "“砾”字拆分；“卡西米尔不屈有石乐”（skland:6467862）、“核心三不屈靠石乐叠层”（bili:BV1REWU6oEUi）与砾【卡西米尔/不屈】一致",
+   "evidence": [
+    "skland:6467862",
+    "bili:BV1REWU6oEUi",
+    "skland:6476593"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467862"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_1014_nearl2",
+   "entityId": "op.char_1014_nearl2",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "174"
+   ],
+   "confidence": "D",
+   "note": "“耀骑士”谐音；“6本干员174……300卡和300突双吃”与耀骑士临光（Ⅵ阶【卡西米尔/突袭】）一致（skland:6477391）",
+   "evidence": [
+    "skland:6477391",
+    "skland:6476593"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6477391"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_350_surtr",
+   "entityId": "op.char_350_surtr",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "42"
+   ],
+   "confidence": "D",
+   "note": "原文“42是不屈+突袭”（skland:6467862），与史尔特尔【突袭/不屈】一致，本赛季仅她同时属于这两个盟约",
+   "evidence": [
+    "skland:6467862",
+    "skland:6476593"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467862"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_1045_svash2",
+   "entityId": "op.char_1045_svash2",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "异银"
+   ],
+   "confidence": "D",
+   "note": "“异格银灰”简称；本赛季银灰的异格只有凛御银灰；“异银对着佩佩叠的快”出现在灵巧叠层段落，与凛御银灰【灵巧】一致",
+   "evidence": [
+    "skimg:6476106_1",
+    "skland:6480399"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6476106_1"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_202_demkni",
+   "entityId": "op.char_202_demkni",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "塞爹"
+   ],
+   "confidence": "D",
+   "note": "“塞爹三钙质化”：钙质化为塞雷娅的第三技能（skland:6474380）",
+   "evidence": [
+    "skland:6474380",
+    "skland:6480149"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6474380"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_4247_oxi",
+   "entityId": "op.char_4247_oxi",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "塔姐"
+   ],
+   "confidence": "D",
+   "note": "“小皇帝和塔姐复辟乌萨斯王朝……4分半钟塔姐没解决boss”，乌萨斯阵容中仅塔露拉以“塔”开头（skimg:6469767_0）；仅 1 篇",
+   "evidence": [
+    "skimg:6469767_0"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6469767_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_1038_whitw2",
+   "entityId": "op.char_1038_whitw2",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "荒拉",
+    "异拉"
+   ],
+   "confidence": "D",
+   "note": "“荒芜拉普兰德”简称；“精锐异拉是叙拉古干员每个人都可以单独叠层”（skland:6480930），本赛季拉普兰德的异格只有荒芜拉普兰德。“拉狗”同时可能指拉普兰德（Ⅰ阶），不收录",
+   "evidence": [
+    "bili:BV1CZWp6NEyk",
+    "bili:BV1cyWG6NEcX",
+    "skland:6480930",
+    "bili:BV1rMWN61Ekf"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "bili:BV1CZWp6NEyk"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_1012_skadi2",
+   "entityId": "op.char_1012_skadi2",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "浊蒂",
+    "红蒂"
+   ],
+   "confidence": "D",
+   "note": "“浊心斯卡蒂”简称（bili:BV1aLW96NE3C 与克莱门莎、歌蒂并列于阿戈尔）；“配合红蒂还能开聚合”与浊心斯卡蒂【阿戈尔/聚合】一致（skland:6477789）",
+   "evidence": [
+    "bili:BV1aLW96NE3C",
+    "skland:6477789",
+    "skland:6470224"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "bili:BV1aLW96NE3C"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_474_glady",
+   "entityId": "op.char_474_glady",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "歌蒂"
+   ],
+   "confidence": "D",
+   "note": "“歌蕾蒂娅”简称；“速本歌蒂阿戈尔”（bili:BV1BeWm6ZEX9）。歌蕾蒂娅同时是策略「猎人战法」发起人，“歌蒂策略”指该策略",
+   "evidence": [
+    "bili:BV1BeWm6ZEX9",
+    "bili:BV1aLW96NE3C",
+    "bili:BV1dLWy6VEwb"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "bili:BV1BeWm6ZEX9"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_4231_clemnt",
+   "entityId": "op.char_4231_clemnt",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "克姐",
+    "克小姐"
+   ],
+   "confidence": "D",
+   "note": "同一条简介中“一回合拿到克莱门莎，浊蒂，歌蒂”与“一回合拿到克小姐，歌蒂，浊蒂”并列（bili:BV1aLW96NE3C）；“克姐、歌蒂、归鲨”（bili:BV1crWy64ELG）",
+   "evidence": [
+    "bili:BV1aLW96NE3C",
+    "bili:BV1crWy64ELG",
+    "bili:BV1BeWm6ZEX9"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "bili:BV1aLW96NE3C"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_1023_ghost2",
+   "entityId": "op.char_1023_ghost2",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "归鲨"
+   ],
+   "confidence": "D",
+   "note": "“归溟幽灵鲨”简称；“阿戈尔不屈……因为归鲨没办法无限叠层”与归溟幽灵鲨【阿戈尔/不屈】一致（skland:6467862）",
+   "evidence": [
+    "skland:6467862",
+    "bili:BV1crWy64ELG",
+    "skland:6475968"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467862"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_291_aglina",
+   "entityId": "op.char_291_aglina",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "洁哥"
+   ],
+   "confidence": "D",
+   "note": "“叙拉古前期叠层有点慢，不过洁哥下调到4本以后”与安洁莉娜（Ⅳ阶【叙拉古】）一致（bili:BV1ydWp6iESa）",
+   "evidence": [
+    "bili:BV1ydWp6iESa",
+    "bili:BV1oEWj6qEwj"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "bili:BV1ydWp6iESa"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_427_vigil",
+   "entityId": "op.char_427_vigil",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "四爷"
+   ],
+   "confidence": "D",
+   "note": "“伺夜”谐音；“叙拉古……三期只有四爷[叙拉古，精准]”与伺夜【叙拉古/精准】一致，本赛季仅她同时属于这两个盟约（skland:6468543）；同一帖中“精准（空弦，伺夜，黑键）……遇到四爷突然觉得，四爷也有精准”（skland:6479713）",
+   "evidence": [
+    "skland:6468543",
+    "skland:6479713",
+    "bili:BV1XnWW6JEQ5"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6468543"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_4037_demetr",
+   "entityId": "op.char_4037_demetr",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "贝贝"
+   ],
+   "confidence": "D",
+   "note": "同一条简介中“贝洛内没有精二……不然贝贝输出是比斥罪高很多的”（bili:BV11kWU63Eyd），叙拉古阵容语境；“贝贝好像真的可以当终端……叙拉古”（bili:BV15PWb6iEfd）",
+   "evidence": [
+    "bili:BV11kWU63Eyd",
+    "bili:BV15PWb6iEfd"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "bili:BV11kWU63Eyd"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_1037_amiya3",
+   "entityId": "op.char_1037_amiya3",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "奶兔"
+   ],
+   "confidence": "D",
+   "note": "“奶兔”是医疗形态阿米娅的社区叫法；本赛季名单只有一名阿米娅（Ⅴ阶【奇迹】），解包 tmplId 为 char_1037_amiya3（异形态模板，与本条推断一致，未逐字核对模板职业）。“乌萨斯……碰到冻河和奶兔无脑拿……抓一个吉星奇迹单词条五本寻呼大概率出奶兔”与阿米娅Ⅴ阶【奇迹】一致（bili:BV1zPWH6pEJj）；仅 1 篇",
+   "evidence": [
+    "bili:BV1zPWH6pEJj"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "bili:BV1zPWH6pEJj"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_188_helage",
+   "entityId": "op.char_188_helage",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "老爷子"
+   ],
+   "confidence": "D",
+   "note": "“为什么乌萨斯的干员不齐……老爷子我有，凛冬借了好友的”（skland:6476812）；乌萨斯阵营的社区通用叫法，指赫拉格；仅 1 篇",
+   "evidence": [
+    "skland:6476812"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6476812"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_1051_headb2",
+   "entityId": "op.char_1051_headb2",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "凛冬"
+   ],
+   "confidence": "D",
+   "note": "本赛季名单与自选候选中没有原版凛冬，只有怒潮凛冬；卫戍乌萨斯攻略“战力干员”一节写“怒凛凛冬：<战斗中>【乌萨斯】【奇迹】每叠加10层……”（与怒潮凛冬精锐特质一致），随后称“凛冬带三技能有更强的输出能力”（skimg:6466664_0）；“无限凛冬乌萨斯”（skland:6470145）。注意：怒潮凛冬也是策略「无惧风雪」的发起人，“策略选择”一节的“凛冬 发牌员对你很好的时候运起来很舒服……3个uss干员 凛冬就降到两费”（skimg:6476353_2）指的是该策略，不是干员",
+   "evidence": [
+    "skimg:6466664_0",
+    "skland:6470145"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6466664_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_4202_haruka",
+   "entityId": "op.char_4202_haruka",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "瑶",
+    "瑶瑶"
+   ],
+   "confidence": "D",
+   "note": "本赛季名单无“瑶”；“拿瑶搞个好点的奶凑三聚合”“[聚合]里面还有ff0和瑶瑶”与遥【聚合】一致，“瑶来的更早奇迹还能叠更高”与遥【奇迹】一致，判断为“遥”的同音写法",
+   "evidence": [
+    "skland:6477720",
+    "skland:6473903",
+    "bili:BV1FsWp6ZEZb"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6477720"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_4179_monstr",
+   "entityId": "op.char_4179_monstr",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "M3"
+   ],
+   "confidence": "D",
+   "note": "“五本强力干员：纯净艾雅法拉、M3、薇薇安娜”（Ⅴ阶，skimg:6467193_0）；“及时补充一个奶，例如奶羊、M3”（skland:6480881）",
+   "evidence": [
+    "skimg:6467193_0",
+    "skland:6480881"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6467193_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_4031_liesel",
+   "entityId": "op.char_4031_liesel",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "副奏"
+   ],
+   "confidence": "D",
+   "note": "“复奏”的同音误写，同句为叙拉古阵容（bili:BV1CZWp6NEyk）；仅 1 篇",
+   "evidence": [
+    "bili:BV1CZWp6NEyk"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "bili:BV1CZWp6NEyk"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_358_lisa",
+   "entityId": "op.char_358_lisa",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "铃兰妈"
+   ],
+   "confidence": "D",
+   "note": "叙拉古阵容中“铃兰妈购买就送的层数”与铃兰【叙拉古】一致（skland:6470346）；仅 1 篇",
+   "evidence": [
+    "skland:6470346"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6470346"
+    }
+   ]
+  },
+  {
+   "id": "alias.diy.char_1050_chen3",
+   "entityId": "diy.char_1050_chen3",
+   "kind": "diy",
+   "basis": "corpus",
+   "aliases": [
+    "火陈"
+   ],
+   "confidence": "D",
+   "note": "“自选六星阵营一图流”（skimg:6456357_0）用昵称、“自选干员所属盟约”（skimg:6467449_1）用正式名，两帖对同一盟约列出同一批干员，炎组可确定{火陈,水陈,剑陈}对应{赤刃明霄陈,假日威龙陈,陈}；火陈=赤刃明霄陈为社区通用叫法，另见“碰个缪缪给火陈转维”等",
+   "evidence": [
+    "skimg:6456357_0",
+    "skimg:6468812_2",
+    "bili:BV1umW163E4W"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6456357_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.diy.char_1013_chen2",
+   "entityId": "diy.char_1013_chen2",
+   "kind": "diy",
+   "basis": "corpus",
+   "aliases": [
+    "水陈"
+   ],
+   "confidence": "D",
+   "note": "“自选六星阵营一图流”（skimg:6456357_0）用昵称、“自选干员所属盟约”（skimg:6467449_1）用正式名，两帖对同一盟约列出同一批干员，逐一对应依据为社区通用叫法（假日威龙陈为泳装形象）；仅一图流 1 处",
+   "evidence": [
+    "skimg:6456357_0"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6456357_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.diy.char_010_chen",
+   "entityId": "diy.char_010_chen",
+   "kind": "diy",
+   "basis": "corpus",
+   "aliases": [
+    "剑陈"
+   ],
+   "confidence": "D",
+   "note": "“自选六星阵营一图流”（skimg:6456357_0）用昵称、“自选干员所属盟约”（skimg:6467449_1）用正式名，两帖对同一盟约列出同一批干员，逐一对应依据为社区通用叫法；仅一图流 1 处",
+   "evidence": [
+    "skimg:6456357_0"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6456357_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.diy.char_4138_narant",
+   "entityId": "diy.char_4138_narant",
+   "kind": "diy",
+   "basis": "corpus",
+   "aliases": [
+    "大姨"
+   ],
+   "confidence": "D",
+   "note": "“自选六星阵营一图流”（skimg:6456357_0）用昵称、“自选干员所属盟约”（skimg:6467449_1）用正式名，两帖对同一盟约列出同一批干员，萨尔贡组{缇缇,大姨,百嘉}对应{缇缇,娜仁图亚,百炼嘉维尔}；另有“抓大姨策略……大姨的减升本费用”与娜仁图亚发起的策略「沙洲梦魇」（调度中心升级消耗资金-3）一致（skland:6480607）",
+   "evidence": [
+    "skimg:6456357_0",
+    "skland:6480607",
+    "skland:6474570"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6456357_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.diy.char_1026_gvial2",
+   "entityId": "diy.char_1026_gvial2",
+   "kind": "diy",
+   "basis": "corpus",
+   "aliases": [
+    "百嘉"
+   ],
+   "confidence": "D",
+   "note": "“自选六星阵营一图流”（skimg:6456357_0）用昵称、“自选干员所属盟约”（skimg:6467449_1）用正式名，两帖对同一盟约列出同一批干员，“百嘉”为“百炼嘉维尔”简称；百炼嘉维尔也是策略「意志鼓舞」发起人，“百嘉策略”指该策略（skland:6476037）",
+   "evidence": [
+    "skimg:6456357_0",
+    "skland:6476037"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6456357_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.diy.char_1015_aglna2",
+   "entityId": "diy.char_1015_aglna2",
+   "kind": "diy",
+   "basis": "corpus",
+   "aliases": [
+    "芋圆",
+    "芋圆洁"
+   ],
+   "confidence": "D",
+   "note": "“自选六星阵营一图流”（skimg:6456357_0）用昵称、“自选干员所属盟约”（skimg:6467449_1）用正式名，两帖对同一盟约列出同一批干员，叙拉古组{芋圆,异德}对应{予愿安洁莉娜,缄默德克萨斯}；“芋圆”与“予愿”音近，“芋圆洁”含“洁”（安洁莉娜）",
+   "evidence": [
+    "skimg:6456357_0",
+    "bili:BV1FNW26fEjM",
+    "bili:BV1CZWp6NEyk"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6456357_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.diy.char_1028_texas2",
+   "entityId": "diy.char_1028_texas2",
+   "kind": "diy",
+   "basis": "corpus",
+   "aliases": [
+    "异德"
+   ],
+   "confidence": "D",
+   "note": "“自选六星阵营一图流”（skimg:6456357_0）用昵称、“自选干员所属盟约”（skimg:6467449_1）用正式名，两帖对同一盟约列出同一批干员，叙拉古组排除芋圆后余下缄默德克萨斯（德克萨斯的异格）；仅一图流 1 处",
+   "evidence": [
+    "skimg:6456357_0"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6456357_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.diy.char_112_siege",
+   "entityId": "diy.char_112_siege",
+   "kind": "diy",
+   "basis": "corpus",
+   "aliases": [
+    "推王"
+   ],
+   "confidence": "D",
+   "note": "“自选干员所属盟约”维多利亚组写作“推王”，其余均为正式名，维多利亚自选候选中对应推进之王（skimg:6467449_1）",
+   "evidence": [
+    "skimg:6467449_1",
+    "skimg:6478319_2",
+    "skimg:6456357_0"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6467449_1"
+    }
+   ]
+  },
+  {
+   "id": "alias.bond.arcane",
+   "entityId": "bond.arcaneShip",
+   "kind": "bond",
+   "basis": "corpus",
+   "aliases": [
+    "奥数"
+   ],
+   "confidence": "D",
+   "note": "“奥术”的同音写法：“开启奥数、精准、莱塔尼亚三盟约”（skimg:6467193_0）、“叠精准奥数”（bili:BV14eWW66EfP）",
+   "evidence": [
+    "skimg:6467193_0",
+    "bili:BV14eWW66EfP"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6467193_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.bond.yan",
+   "entityId": "bond.yanShip",
+   "kind": "bond",
+   "basis": "corpus",
+   "aliases": [
+    "大炎"
+   ],
+   "confidence": "D",
+   "note": "“大炎相关的附加盟约可以是灵巧、迅捷、奥数”（skimg:6468812_2）、“玩大炎”指【炎】盟约",
+   "evidence": [
+    "skimg:6468812_2",
+    "skimg:6470062_2"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6468812_2"
+    }
+   ]
+  },
+  {
+   "id": "alias.bond.ursus",
+   "entityId": "bond.ursusShip",
+   "kind": "bond",
+   "basis": "corpus",
+   "aliases": [
+    "uss",
+    "USS"
+   ],
+   "confidence": "D",
+   "note": "“100层uss后的面板”“牌库里面3个uss干员”均指【乌萨斯】（skimg:6476353_1/_2）",
+   "evidence": [
+    "skimg:6476353_1",
+    "skimg:6476353_2"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6476353_1"
+    }
+   ]
+  },
+  {
+   "id": "alias.bond.empty",
+   "entityId": "bond.emptyShip",
+   "kind": "bond",
+   "basis": "corpus",
+   "aliases": [
+    "协防"
+   ],
+   "confidence": "D",
+   "note": "“二本没有其他‘协防’盟约干员”（skimg:6473195_0），指【协防干员】",
+   "evidence": [
+    "skimg:6473195_0",
+    "skimg:6466664_0"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6473195_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.combo.precise-skill-arcane",
+   "entityIds": [
+    "bond.preciShip",
+    "bond.skillfulShip",
+    "bond.arcaneShip"
+   ],
+   "kind": "combo",
+   "basis": "corpus",
+   "aliases": [
+    "精灵奥"
+   ],
+   "confidence": "D",
+   "note": "精（准）+灵（巧）+奥（术）：标题“精灵奥公式化一图流”的简介写“核心还是精准和灵巧，奥术不开也随便过”（bili:BV1jMWM6VE5n）；“200精准200灵巧和奥术……最难的点就是精灵奥不被ban”（bili:BV1b4Wd6vEae）",
+   "evidence": [
+    "bili:BV1jMWM6VE5n",
+    "bili:BV1b4Wd6vEae"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "bili:BV1jMWM6VE5n"
+    }
+   ]
+  },
+  {
+   "id": "alias.combo.precise-skill",
+   "entityIds": [
+    "bond.preciShip",
+    "bond.skillfulShip"
+   ],
+   "kind": "combo",
+   "basis": "corpus",
+   "aliases": [
+    "精灵"
+   ],
+   "confidence": "D",
+   "note": "精（准）+灵（巧）：“一图流看懂精灵暴躁铁皮”，正文核心成员承曦格雷伊为“灵巧精准户口”（skimg:6473195_0）",
+   "evidence": [
+    "skimg:6473195_0"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6473195_0"
+    }
+   ]
+  },
+  {
+   "id": "alias.strat.fund",
+   "entityId": "strat.band_fund",
+   "kind": "strategy",
+   "basis": "corpus",
+   "aliases": [
+    "小贾"
+   ],
+   "confidence": "D",
+   "note": "“速本: 小贾”列在策略选择中（skimg:6476353_2），指小贾斯汀发起的「私募基金」",
+   "evidence": [
+    "skimg:6476353_2",
+    "bili:BV1ChWM64EcX"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6476353_2"
+    }
+   ]
+  },
+  {
+   "id": "alias.strat.evolve",
+   "entityId": "strat.band_evolve",
+   "kind": "strategy",
+   "basis": "corpus",
+   "aliases": [
+    "大嘴"
+   ],
+   "confidence": "D",
+   "note": "“大帝大嘴食腐都用了，最后发现还是焰尾策略”中与其它策略并列（bili:BV1DWW261E6f），指大嘴莫布发起的「全场聚焦」",
+   "evidence": [
+    "bili:BV1DWW261E6f",
+    "bili:BV1Y8Wt6fEe5"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "bili:BV1DWW261E6f"
+    }
+   ]
+  },
+  {
+   "id": "alias.strat.ioleta",
+   "entityId": "strat.band_ioleta",
+   "kind": "strategy",
+   "basis": "corpus",
+   "aliases": [
+    "罗素"
+   ],
+   "confidence": "D",
+   "note": "“增幅策略: 罗素，阿米娅”（skimg:6476353_2），指伊奥莱塔·罗素发起的「统御号令」",
+   "evidence": [
+    "skimg:6476353_2",
+    "skland:6469775"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skimg:6476353_2"
+    }
+   ]
+  },
+  {
+   "id": "alias.strat.damaztic",
+   "entityId": "strat.band_damaztic",
+   "kind": "strategy",
+   "basis": "corpus",
+   "aliases": [
+    "变形者"
+   ],
+   "confidence": "D",
+   "note": "“变形者分队可以获取到一个特殊装备‘变形异构体’”（bili:BV1eDWM6CEGF），指“变形者集群”发起的「变形同构」",
+   "evidence": [
+    "bili:BV1eDWM6CEGF",
+    "skland:6476037"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "bili:BV1eDWM6CEGF"
+    }
+   ]
+  },
+  {
+   "id": "alias.strat.random",
+   "entityId": "strat.band_random",
+   "kind": "strategy",
+   "basis": "corpus",
+   "aliases": [
+    "追随者"
+   ],
+   "confidence": "D",
+   "note": "“可以选昆图斯、追随者、杰西卡和雅拉”与其它策略发起人并列（bili:BV161Wy6XEQE），指“追随者们”发起的「好多委托！」",
+   "evidence": [
+    "bili:BV161Wy6XEQE",
+    "bili:BV1A1WU6gEtr"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "bili:BV161Wy6XEQE"
+    }
+   ]
+  }
+ ]
 }

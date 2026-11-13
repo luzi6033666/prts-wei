@@ -131,15 +131,19 @@ if os.path.exists(_SUB):  # pinned subset committed with the repo (see _meta ins
     _t = jload(_SUB)
     ct, st, ue = _t['character_table'], _t['skill_table'], _t['uniequip_table']
     RANGES = _t.get('range_table', {})
+    PATCH = _t.get('char_patch_table', {})
 else:  # full tables downloaded by scripts/extract_autochess.py into AGD_CACHE
     ct = jload(os.path.join(CACHE, '6f63c14e27_character_table.json'))
     st = jload(os.path.join(CACHE, '6f63c14e27_skill_table.json'))
     ue = jload(os.path.join(CACHE, '6f63c14e27_uniequip_table.json'))['equipDict']
     RANGES = jload(os.path.join(CACHE, '6f63c14e27_range_table.json'))
+    PATCH = jload(os.path.join(CACHE, '6f63c14e27_char_patch_table.json'))['patchChars']
 
 
 def char_info(char_id, tmpl_id):
     c = ct.get(char_id) or {}
+    if tmpl_id and tmpl_id != char_id and tmpl_id in PATCH:  # alternate form (e.g. 阿米娅(医疗)) lives in char_patch_table
+        return {**c, **PATCH[tmpl_id]}
     if tmpl_id and c.get('charTemplate', {}).get(tmpl_id):
         t = c['charTemplate'][tmpl_id]
         return {**c, 'skills': t.get('skills', c.get('skills')), 'name': t.get('name', c.get('name')),

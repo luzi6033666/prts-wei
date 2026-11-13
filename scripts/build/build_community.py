@@ -71,10 +71,13 @@ for s in strats:
 alias_file = os.path.join(CUR, 'aliases.json')
 if os.path.exists(alias_file):
     for it in jl(alias_file).get('items', []):
-        kind = it['entityId'].split('.')[0]
+        eid = it.get('entityId')
+        if not eid:
+            continue  # combo aliases (e.g. 精灵奥 = several bonds) have entityIds only
+        kind = eid.split('.')[0]
         if kind in ('bond', 'op', 'strat'):
             for a in it.get('aliases', []):
-                by_name.setdefault((kind, a), it['entityId'])
+                by_name.setdefault((kind, a), eid)
 
 
 def resolve(kind, x):
@@ -227,19 +230,60 @@ if os.path.exists(ver_p) and os.path.exists(idx_p):
 
     op_by_id = {o['id']: o for o in ops}
 
+    equips = jl(os.path.join(SD, 'equipment.json'))
+    eq_by_name = {e['name']: e for e in equips}
+    bond_by_id = {b['id']: b for b in bonds}
+
     def db_check(c):
-        """For claims about an operator that quote numbers, check the numbers against the operator's trait text."""
-        ref = resolve('op', c['subject']) if c.get('subject') else None
-        if not ref or not ref['id']:
+        """For claims about an operator / bond / equipment that quote '+N' numbers, check them against the database text."""
+        subj = c.get('subject')
+        if not subj:
             return None
-        o = op_by_id[ref['id']]
-        trait = (o['trait'].get('base') or '') + (o['trait'].get('elite') or '')
-        nums = set(re.findall(r'\+(\d+)', ' '.join(e['quote'] for e in c['evidence'])))
+        ref = resolve('op', subj)
+        if ref['id']:
+            o = op_by_id[ref['id']]
+            text, kind, eid = (o['trait'].get('base') or '') + (o['trait'].get('elite') or ''), 'op', o['id']
+        elif resolve('bond', subj)['id']:
+            b = bond_by_id[resolve('bond', subj)['id']]
+            text, kind, eid = (b['effect'].get('text') or '') + (b['effect'].get('textGame') or ''), 'bond', b['id']
+        elif subj.strip('“”「」') in eq_by_name:
+            e = eq_by_name[subj.strip('“”「」')]
+            text, kind, eid = (e['effect'].get('base') or '') + (e['effect'].get('advanced') or ''), 'equip', e['id']
+        else:
+            return None
+        nums = set(re.findall(r'\+(\d+(?:\.\d+)?)', ' '.join(e['quote'] for e in c['evidence'])))
         if not nums:
             return None
-        bad = [n for n in nums if '+' + n not in trait and n not in trait]
-        return {'opId': o['id'], 'ok': not bad, 'mismatch': bad}
+        bad = [n for n in nums if n not in text]
+        return {'entityId': eid, 'kind': kind, 'ok': not bad, 'mismatch': bad}
 
+    # strategy subject sanity: agy sometimes names the wrong strategy. If the quote names a strategy's
+    # initiator as a team (芬队/芬开局) or its unique <item> (e.g. <信标>), and that disagrees with the
+    # subject, use the quoted strategy and keep the agy subject as 'subjectOriginal'.
+    _items = {s_['id']: set(re.findall(r'<([^<>]{2,8})>', (s_.get('effect') or '') if isinstance(s_.get('effect'), str) else json.dumps(s_.get('effect'), ensure_ascii=False))) for s_ in strats}
+    _uniq = {}
+    for sid, its in _items.items():
+        for it_ in its:
+            _uniq.setdefault(it_, set()).add(sid)
+    def quoted_strategy(text):
+        hits = set()
+        for s_ in strats:
+            ini = (s_.get('initiator') or '').strip('“”')
+            if ini and re.search(re.escape(ini) + r'(队|开局|分队|策略)', text): hits.add(s_['id'])
+        for it_, sids in _uniq.items():
+            if len(sids) == 1 and it_.strip('<>') in text and len(it_) >= 2 and it_ not in ('战斗中', '战斗开始时'): hits |= sids
+        return hits
+    for c in ver['claims']:
+        if c['type'] != 'strategy_opinion' and not (c['type'] == 'timeline' and c.get('subject')):
+            continue
+        cur = resolve('strat', c['subject'])['id'] if c.get('subject') else None
+        if c['type'] == 'timeline' and not cur:
+            continue
+        hits = quoted_strategy(' '.join(e['quote'] for e in c['evidence']) + ' ' + (c.get('archetype') or ''))
+        if len(hits) == 1 and cur not in hits:
+            new = next(s_ for s_ in strats if s_['id'] in hits)
+            notes.append(f"策略主语更正：{c.get('subject')} → {new['name']}（引文点名该策略）：{c['statement'][:30]}")
+            c['subjectOriginal'], c['subject'] = c.get('subject'), new['name']
     for c in ver['claims']:
         ev = [{'sourceId': post_src(e['post_id']), 'quote': e['quote']} for e in c['evidence']]
         chk = db_check(c)
@@ -329,8 +373,22 @@ out = {'_meta': {'generatedBy': 'scripts/build/build_community.py',
                  'grade': 'D', 'note': '社区攻略整理：玩家经验，未经实测；不参与引擎评分，仅作对照展示',
                  'queries': sorted(set(queries)), 'notes': notes + ([f'已丢弃 {len(dropped)} 条无法追溯的来源（搜索摘要占位/重定向链接）'] if dropped else []),
                  'excludedCount': len(excluded)},
-       'items': items, 'tips': tips, 'strategyOpinions': tiers, 'clues': clues if 'clues' in dir() else [], 'excluded': excluded}
+       'items': items, 'tips': tips, 'strategyOpinions': tiers,
+       'economy': [c for c in claims_out if c['type'] == 'economy'], 'clues': clues if 'clues' in dir() else [], 'excluded': excluded}
 json.dump(out, open(os.path.join(CUR, 'community.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+# register every post cited by compiled guides (guides.json) as well
+gp = os.path.join(CUR, 'guides.json')
+if os.path.exists(gp) and os.path.exists(idx_p):
+    _idx = jl(idx_p)
+    for g in jl(gp).get('items', []):
+        for c in g.get('credits', []):
+            pid = c['postId']
+            if pid in _idx:
+                d = _idx[pid]
+                sid = 'src-' + pid.replace(':', '-', 1)
+                sources.setdefault(sid, {'id': sid, 'name': ('B站 · ' if pid.startswith('bili:') else '森空岛 · ') + (d['title'] or '（无标题）') + ' · ' + (d['author'] or ''),
+                                         'url': d['url'], 'type': 'player_video' if pid.startswith('bili:') else 'player', 'version': d['date'], 'grade': 'D',
+                                         'accessedAt': '2026-11-12', 'note': '玩家经验，未经实测' + ('；引文出自帖子图片的 AI 转录' if pid.startswith('skimg:') else '')})
 extra_p = os.path.join(CUR, 'sources-extra.json')
 extra = [s for s in (jl(extra_p) if os.path.exists(extra_p) else []) if not s['id'].startswith(('src-community-', 'src-bili-'))]
 extra += list(sources.values())

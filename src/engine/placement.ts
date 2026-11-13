@@ -19,7 +19,8 @@ export interface FieldLite {
   palette: { ch: string; kind: string; deploy: string; heightType?: string | null }[];
   goals?: number[][]; spawns?: number[][];
 }
-export interface UnitLite { id: string; name: string; position: string | null; profession: string | null; isEgir?: boolean; range?: [number, number][] | null }
+/** diy: 自选干员（无卫戍特质；只按 position/profession 与可选的攻击范围放置） */
+export interface UnitLite { id: string; name: string; position: string | null; profession: string | null; isEgir?: boolean; range?: [number, number][] | null; diy?: boolean }
 export interface Placement { opId: string; r: number; c: number; dir: Dir; roadCovered?: number }
 export interface PlacementResult { placements: Placement[]; satisfied: { back: string; front: string }[]; unsatisfied: { back: string; front: string; why: string }[]; unplaced: string[]; notes: string[] }
 
@@ -113,6 +114,7 @@ export function suggestPlacement(field: FieldLite, units: UnitLite[], pairs: { b
     else for (const d of Object.keys(DV) as Dir[]) for (let k = 1; k <= 3; k++) { const [dr, dc] = DV[d]; if (road.has(best.r + dr * k + ',' + (best.c + dc * k)) && k < bd) { bd = k; dir = d; } }
     placements.push({ opId: u.id, r: best.r, c: best.c, dir, roadCovered: covered(u, best.r, best.c, dir) ?? undefined });
   }
+  const diyNotes = units.filter((u) => u.diy).map((u) => `自选干员 ${u.name}：按${u.position === 'RANGED' ? '远程' : u.position === 'MELEE' ? '近战' : '未知站位类型（按近战）'}${u.profession && BLOCKER.has(u.profession) && u.position !== 'RANGED' ? '阻挡型' : ''}放置${u.range?.length ? '，朝向按其攻击范围' : '，无攻击范围数据'}`);
   const satisfied = pairs.filter((p) => !unsatisfied.some((u) => u.back === p.back && u.front === p.front) && placements.some((x) => x.opId === p.back) && placements.some((x) => x.opId === p.front));
   return {
     placements, satisfied, unsatisfied, unplaced,
@@ -120,6 +122,7 @@ export function suggestPlacement(field: FieldLite, units: UnitLite[], pairs: { b
       '“身前一格”按朝向判定；朝向在部署时选择（PRTS 帮助页）。本方案让“身前”配对沿朝向排成一列。',
       '阻挡型近战优先放在敌人路线（road）格；远程按其攻击范围（range_table，B）覆盖的路线格数选择位置与朝向；技能改变范围的情况未计入。',
       '单人模式使用哪个场地未确认；默认场地 1（只有 1 段整备区，推断为单人场地）。多人模式右侧玩家左右镜像。',
+      ...diyNotes,
     ],
   };
 }

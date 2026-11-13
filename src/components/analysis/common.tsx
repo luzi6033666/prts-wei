@@ -103,7 +103,7 @@ export function LineupCard({ season, kind, l, title }: { season: string; kind?: 
   );
 }
 
-export function Routes({ season, routes, collapse = true }: { season: string; routes: Partial<Record<RouteKind, LineupSummary>>; collapse?: boolean }) {
+export function Routes({ season, routes, collapse = true, lite = false }: { season: string; routes: Partial<Record<RouteKind, LineupSummary>>; collapse?: boolean; lite?: boolean }) {
   const kinds = (['theory', 'stable', 'budget', 'ceiling'] as RouteKind[]).filter((k) => routes[k]);
   const seen = new Map<string, RouteKind>();
   return (
@@ -113,8 +113,9 @@ export function Routes({ season, routes, collapse = true }: { season: string; ro
         const key = [...l.opIds].sort().join(',');
         const dup = seen.get(key); if (!dup) seen.set(key, k);
         if (dup) return <div key={k} className="border border-dashed border-line2 p-3 text-xs text-muted"><b className="text-ink">{ROUTE_LABEL[k]}</b>：与「{ROUTE_LABEL[dup]}」为同一阵容。</div>;
-        if (k === kinds[0] || !collapse) return <LineupCard key={k} season={season} kind={k} l={l} />;
+        if (!lite && (k === kinds[0] || !collapse)) return <LineupCard key={k} season={season} kind={k} l={l} />;
         const { op } = names(season);
+        if (lite) return <p key={k} className="border border-line bg-panel p-2 text-xs"><b className="text-ink">{ROUTE_LABEL[k]}</b> <span className="text-muted">{l.opIds.map((id) => op.get(id)?.name).join('、')} · 叠层 {l.stackTypical}/回合 · 资金 {l.cost}</span></p>;
         return (
           <details key={k} className="border border-line bg-panel p-3 text-xs">
             <summary className="cursor-pointer"><b className="text-ink">{ROUTE_LABEL[k]}</b> <span className="text-muted">{l.opIds.map((id) => op.get(id)?.name).join('、')} · 叠层 {l.stackTypical}/回合 · 资金 {l.cost}</span></summary>

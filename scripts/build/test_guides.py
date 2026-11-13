@@ -1,0 +1,76 @@
+"""Invariants of data/curated/<season>/guides.json (built by scripts/research/agy_guides.py verify)."""
+import json, os, re, sys, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, 'scripts', 'build'))
+import nicknames  # noqa: E402
+
+GP = os.path.join(ROOT, 'data', 'curated', 'regulation-s1', 'guides.json')
+CP = os.path.join(ROOT, 'raw', 'community', 'guides', 'checks.json')
+
+
+def jl(p):
+    with open(p, encoding='utf-8') as f:
+        return json.load(f)
+
+
+@unittest.skipUnless(os.path.exists(GP), 'guides.json not built')
+class GuidesTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.items = jl(GP)['items']
+        ops = jl(os.path.join(ROOT, 'data', 'seasons', 'regulation-s1', 'operators.json'))
+        cls.bonds = {o['id']: set(o['bondIds']) for o in ops}
+
+    def test_completeness_rule(self):
+        for g in self.items:
+            full = (len(g['sources']) >= 2 and g['timeline']
+                    and any(any(o.get('entityId') for o in l['operators']) for l in g['lineups']))
+            self.assertEqual(g['completeness'], 'full' if full else 'partial', g['id'])
+
+    def test_no_self_substitute(self):
+        for g in self.items:
+            for k in g['key_operators']:
+                e = k['op'].get('entityId')
+                self.assertFalse(e and any(s.get('entityId') == e for s in k['substitutes']), (g['id'], k['name']))
+
+    def test_strategy_names_are_not_operators(self):
+        for g in self.items:
+            for l in g['lineups']:
+                for o in l['operators']:
+                    self.assertNotEqual(o.get('kind'), 'strategy', (g['id'], o['name']))
+                    if (o.get('entityId') or '').startswith('strat.'):
+                        self.assertEqual(o.get('kind'), 'strategy-unit')
+
+    def test_official_names(self):
+        for g in self.items:
+            for l in g['lineups']:
+                for o in l['operators']:
+                    if (o.get('id') or '').startswith('op.'):
+                        self.assertEqual(o['name'], nicknames._get().label[o['id']], (g['id'], o))
+
+    def test_no_generation_residue(self):
+        blob = json.dumps([{k: v for k, v in g.items() if k != 'corrections'} for g in self.items], ensure_ascii=False)
+        self.assertNotRegex(blob, r'又称[:：]\s*无')
+
+    def test_review_regressions(self):
+        by = {g['id']: g for g in self.items}
+        g011 = by['guide.011']
+        self.assertFalse(any('石乐炮决流' in v['name'] for v in g011['variants']))
+        self.assertFalse(any('栏位1' in p['text'] for p in g011['placement']))
+        final = [l for l in g011['lineups'] if l['stage'].startswith('成型')][0]
+        self.assertIn('op.char_4207_branch', {o['entityId'] for o in final['operators']})  # 折桠
+        heyak = [k for k in by['guide.001']['key_operators'] if k['op'].get('id') == 'op.char_4027_heyak'][0]
+        self.assertNotIn('具备莱塔尼亚', heyak['role'])
+        self.assertNotIn('源石污染源', json.dumps(by['guide.001']['timeline'], ensure_ascii=False))
+
+    def test_checks_clean(self):
+        if not os.path.exists(CP):
+            self.skipTest('checks.json missing')
+        c = jl(CP)
+        self.assertEqual(c['stale'], [])
+        self.assertEqual(c['invalidGameRefs'], [])
+
+
+if __name__ == '__main__':
+    unittest.main()

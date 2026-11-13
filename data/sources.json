@@ -112,6 +112,26 @@
   "note": "修订早于规程开服，需逐条确认"
  },
  {
+  "id": "src-prts-overview",
+  "name": "PRTS · 卫戍协议（总览：物资调配、自选编队、盟约分配、特质）",
+  "url": "https://prts.wiki/w/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE",
+  "type": "wiki",
+  "version": "rev 450140 · 2026-11-11",
+  "grade": "C",
+  "accessedAt": "2026-11-13",
+  "note": "原文存 raw/overview.wiki；2026-11-13 经 m.prts.wiki API 复核仍为该修订"
+ },
+ {
+  "id": "src-community-corpus",
+  "name": "社区语料库（B 站简介/置顶评论、森空岛帖子与图片转录）",
+  "url": null,
+  "type": "player",
+  "version": "raw/community/corpus/corpus_index.json",
+  "grade": "D",
+  "accessedAt": "2026-11-13",
+  "note": "ref 为语料中的帖子 id（bili:BV… / skland:… / skimg:…_n）；图片转录为 AI 转录，可能有误；用于昵称与交叉参考，不作为事实来源"
+ },
+ {
   "id": "src-prts-mengyue",
   "name": "PRTS · 卫戍协议：盟约/PRTS盟约记录",
   "url": "https://prts.wiki/w/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6/PRTS%E7%9B%9F%E7%BA%A6%E8%AE%B0%E5%BD%95",

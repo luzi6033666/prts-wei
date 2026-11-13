@@ -4,8 +4,8 @@ import { href, tierLabel } from '@/lib/format';
 import { Missing, Tag, TableWrap } from '@/components/ui';
 import { RELIABILITY_LABEL, type Reliability } from '@/engine/stacking';
 import { ROLE_LABEL } from '@/engine/roles';
-import { names, EngineNote, OpLink, BondLink, GradeTag, Routes, Phases } from './common';
-import { CommunityBlock, communityFor, StrategyOpinions, CommunityPairing } from './community';
+import { names, EngineNote, OpLink, BondLink, GradeTag, Routes, Phases, LineupCard } from './common';
+import { CommunityBlock, communityFor, StrategyOpinions, CommunityPairing, communityHref, economyClaims } from './community';
 import OperationPlanner from '@/components/calculator/OperationPlanner';
 import { PlacementBoard } from '@/components/PlacementBoard';
 import { suggestPlacement } from '@/engine/placement';
@@ -130,7 +130,7 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
       {/二本|晋升|升级调度中心|调度中心升级/.test(names(season).strat.get(id)?.effect ?? '') && (() => {
         const mode = names(season).d.modes.find((m) => m.id === 'mode.mode_single_10');
         const lv = Object.values(mode?.shopLevels ?? {}).map((x) => ({ level: x.shopLevel, upgradePrice: x.initialUpgradePrice }));
-        return lv.length ? <Sub title="运营规划（升本时机与晋升奖励）" note="已知规则推演；晋升次数与升本时机可改；以规程等级10的升级价为例"><OperationPlanner levels={lv} rounds={14} defaultDuet={id === 'strat.band_bonus'} /></Sub> : null;
+        return lv.length ? <Sub title="运营规划（升本时机与晋升奖励）" note="已知规则推演；晋升次数与升本时机可改；以规程等级10的升级价为例"><OperationPlanner levels={lv} rounds={14} defaultDuet={id === 'strat.band_bonus'} economy={economyClaims(season).slice(0, 12)} /></Sub> : null;
       })()}
       {g.communityRoute && (
         <div className="mt-5 border border-conf-d/40 bg-conf-d/5 p-3">
@@ -141,6 +141,20 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
           <p className="mt-1 text-[11px] text-muted">盟约组合取自 {g.communityRoute.support} 个使用该策略的社区流派（{g.communityRoute.archetypes.map((a) => a.name).join('、')}）中按来源数加权、支持度 ≥30% 的盟约；阵容由引擎针对这些盟约计算。社区选择这组盟约的理由（如伤害、装备、三连经济）引擎无法验证。</p>
           {g.communityRoute.routes.theory && <div className="mt-2"><Routes season={season} routes={g.communityRoute.routes} /></div>}
         </div>
+      )}
+      {(g.communityVariants?.length ?? 0) > 0 && (
+        <Sub title="社区打法变种" note="每个变种的盟约组合取自对应社区流派（D）；阵容由引擎按这组盟约计算">
+          <div className="space-y-2">{g.communityVariants!.map((v, i) => (
+            <details key={v.archetypeIds.join()} open={i < 3} className="border border-line bg-panel p-2 text-xs">
+              <summary className="cursor-pointer"><b className="text-ink">{v.name}</b> <span className="ml-1 inline-flex flex-wrap gap-1 align-middle">{v.bondIds.map((b) => <BondLink key={b} season={season} id={b} />)}</span> <span className="text-dim">· {v.sources} 个来源</span></summary>
+              <div className="mt-2 flex flex-wrap gap-2">{v.archetypeIds.map((a) => <a key={a} className="lnk" href={communityHref(season, a)}>查看该流派的整理攻略与原文出处 →</a>)}</div>
+              {v.theory ? (i === 0
+                ? <div className="mt-2"><LineupCard season={season} kind="theory" l={v.theory} title="引擎按此盟约组合计算的阵容" /></div>
+                : <p className="mt-2 text-muted">引擎阵容：{v.theory.opIds.map((x) => names(season).op.get(x)?.name).join('、')} · 叠层 {v.theory.stackTypical}/回合 · <a className="lnk" href={`/${season}/calculator/?bonds=${encodeURIComponent(v.bondIds.join(','))}&strategy=${encodeURIComponent(id)}`}>在计算器中展开</a></p>)
+                : <p className="mt-1 text-dim">引擎未找到可行阵容</p>}
+            </details>
+          ))}</div>
+        </Sub>
       )}
       <CommunityPairing season={season} strategyId={id} />
       <StrategyOpinions season={season} id={id} />
@@ -163,7 +177,7 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
             {r.partnerId && <>+<BondLink season={season} id={r.partnerId} /></>}
           </div>
           <ul className="mt-2 space-y-0.5 text-xs text-muted">{r.evidence.map((e, j) => <li key={j} className="flex flex-wrap items-center gap-1">{e.bondId && <BondLink season={season} id={e.bondId} />}<span>{e.text}</span></li>)}</ul>
-          <div className="mt-3"><Routes season={season} routes={r.routes} /></div>
+          <div className="mt-3"><Routes season={season} routes={r.routes} lite={i > 0} /></div>
           <Sub title="运营方向"><Phases season={season} phases={r.phases} /></Sub>
           {r.equipment.length > 0 && <Sub title="装备推荐"><ul className="space-y-1 text-xs">{r.equipment.slice(0, 6).map((e) => (
             <li key={e.equipId}><Link href={href.equip(season, e.equipId)} className="text-accent hover:underline">{equip.get(e.equipId)?.name}</Link><span className="text-muted">：{e.why.join('；')}</span></li>))}</ul></Sub>}

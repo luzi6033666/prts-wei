@@ -14,7 +14,8 @@
 - bond_opinion：对某个盟约的强弱/搭配评价
 - mechanic：玩家对机制的实测/解释（如叠层、晋升奖励、站位、BOSS）
 - ban：ban 位/被 ban 时的应对
+- economy：资金相关的具体描述（每回合基础资金收入、利息/继承、出售得钱、升本花费、刷新花费、某回合大致有多少钱等，尽量保留原文数字）
 
 只输出一个 JSON 对象（不要 markdown 代码块、不要其它文字）：
-{"claims":[{"type":"archetype|timeline|operator_value|strategy_opinion|bond_opinion|mechanic|ban","archetype":"相关流派名或null","subject":"干员/盟约/策略名或null","phase":"阶段或null","statement":"用你自己的话概括的结论（中文，<=80字）","evidence":[{"post_id":"bili:BV…或skland:…","quote":"原文逐字片段"}]}]}
+{"claims":[{"type":"archetype|timeline|operator_value|strategy_opinion|bond_opinion|mechanic|ban|economy","archetype":"相关流派名或null","subject":"干员/盟约/策略名或null","phase":"阶段或null","statement":"用你自己的话概括的结论（中文，<=80字）","evidence":[{"post_id":"bili:BV…或skland:…","quote":"原文逐字片段"}]}]}
 没有可提取内容时输出 {"claims":[]}。

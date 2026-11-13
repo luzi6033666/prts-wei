@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
-import { Bond, Operator, Strategy, Equipment, GameEvent, Mode, Season, SourceEntry, Boss, Enemy, EnemyTypeGroup, GameMap } from '../../src/lib/schema';
+import { Bond, Operator, Strategy, Equipment, GameEvent, Mode, Season, SourceEntry, Boss, Enemy, EnemyTypeGroup, GameMap, DiyFile, AliasFile } from '../../src/lib/schema';
 
 const ROOT = process.cwd();
 const DATA = path.join(ROOT, 'data');
@@ -179,6 +179,68 @@ for (const { id: sid } of index.seasons) {
           else if (!['spawn', 'tele_out'].includes(kindAt(rt.start.r, rt.start.c) ?? '') || kindAt(rt.end.r, rt.end.c) !== 'goal') add('error', sid, 'map-orientation', `field ${f.index}: route does not run spawn→goal (row orientation?)`, m.id);
         }
       }
+    }
+  }
+
+  // 自选干员 (optional, scripts/build/build_diy.py)
+  const diyIds = new Set<string>();
+  if (has('diy.json')) {
+    const r = DiyFile.safeParse(read('seasons', sid, 'diy.json'));
+    if (!r.success) add('error', sid, 'schema', 'diy.json: ' + r.error.issues.slice(0, 3).map((x) => x.path.join('.') + ' ' + x.message).join('; '));
+    else {
+      const D = r.data;
+      summary[sid].diyCandidates = D.candidates.length;
+      const S = season.success ? season.data : null;
+      if (S && D.slots.length !== S.diySlots) add('error', sid, 'diy-slots', `diy.json has ${D.slots.length} slots, season.diySlots=${S.diySlots}`);
+      const lim = S?.constants.diyLimitPerTier ?? {};
+      for (const t of Object.keys(lim)) if (!D.slots.some((x) => String(x.tier) === t)) add('error', sid, 'diy-slots', `no slot for tier ${t}`);
+      const opChar = new Set(ops.map((o) => o.charId));
+      for (const c of D.candidates) {
+        if (diyIds.has(c.id)) add('error', sid, 'duplicate-id', 'diy candidate listed twice', c.id);
+        diyIds.add(c.id);
+        if (c.seasonId !== sid) add('error', sid, 'season-mismatch', `seasonId=${c.seasonId}`, c.id);
+        if (opChar.has(c.charId)) add('error', sid, 'diy-fixed', 'candidate is already on the fixed operator list', c.id);
+        for (const b of [...c.bondIds, ...(c.altBondIds ?? [])]) if (!bondIds.has(b)) add('error', sid, 'dangling-bond', `diy candidate references missing bond ${b}`, c.id);
+        if (c.bondVia === 'faction' && c.bondIds.some((b) => bonds.find((x) => x.id === b)?.kind !== 'core')) add('error', sid, 'diy-bond-kind', 'faction-derived bond is not a core bond', c.id);
+        for (const x of c.sources) if (!sourceIds.has(x.sourceId)) add('error', sid, 'unknown-source', `source ${x.sourceId} not registered`, c.id);
+        if (!c.checks.prtsPage && !c.isSystem) add('warn', sid, 'diy-no-prts', 'no PRTS operator page (may be unreleased on CN server)', c.id);
+        if (c.checks.community === 'mismatch') add('warn', sid, 'diy-community-mismatch', 'derived bond differs from every community image (D): ' + (c.checks.communityNote ?? ''), c.id);
+        if (c.checks.community === 'split') add('info', sid, 'diy-community-split', 'community images disagree with each other; derived bond matches at least one (D): ' + (c.checks.communityNote ?? ''), c.id);
+        if (c.altBondIds) add('info', sid, 'diy-disputed', 'bond assignment depends on the matching rule', c.id);
+      }
+      for (const ru of D.rules) for (const x of ru.sources) if (!sourceIds.has(x.sourceId)) add('error', sid, 'unknown-source', `source ${x.sourceId} not registered`, 'diy-rule.' + ru.id);
+      for (const sl of D.slots) for (const x of sl.sources) if (!sourceIds.has(x.sourceId)) add('error', sid, 'unknown-source', `source ${x.sourceId} not registered`, sl.chessId);
+      for (const m of D._meta.issues) add('warn', sid, 'diy-build-issue', m);
+    }
+  }
+
+  // 玩家昵称词典 (curated aliases.json): schema, targets, collisions with official names
+  const aliasPath = path.join(DATA, 'curated', sid, 'aliases.json');
+  if (fs.existsSync(aliasPath)) {
+    const r = AliasFile.safeParse(JSON.parse(fs.readFileSync(aliasPath, 'utf8')));
+    if (!r.success) add('error', sid, 'schema', 'aliases.json: ' + r.error.issues.slice(0, 3).map((x) => x.path.join('.') + ' ' + x.message).join('; '));
+    else {
+      const known = new Set<string>([...ids, ...diyIds]);
+      const official = new Map<string, string>();
+      for (const e of [...all] as { id: string; name: string }[]) official.set(e.name, e.id);
+      const owner = new Map<string, string>();
+      for (const it of r.data.items) {
+        const targets = it.entityIds ?? (it.entityId ? [it.entityId] : []);
+        if (!targets.length) add('error', sid, 'alias-target', 'alias item has neither entityId nor entityIds', it.id);
+        if (it.kind === 'combo' && !it.entityIds) add('error', sid, 'alias-target', 'combo alias needs entityIds', it.id);
+        for (const t of targets) if (!known.has(t)) add('error', sid, 'alias-target', `alias target ${t} does not exist`, it.id);
+        if (!it.note.trim()) add('error', sid, 'alias-note', 'alias without evidence note', it.id);
+        if (it.basis === 'corpus' && !it.evidence?.length) add('error', sid, 'alias-evidence', 'corpus-based alias without evidence post ids', it.id);
+        const key = targets.join('+');
+        for (const a of it.aliases) {
+          const o = official.get(a);
+          if (o && !targets.includes(o)) add('error', sid, 'alias-collision', `alias “${a}” is the official name of ${o}`, it.id);
+          const prev = owner.get(a);
+          if (prev && prev !== key) add('error', sid, 'alias-collision', `alias “${a}” maps to both ${prev} and ${key}`, it.id);
+          owner.set(a, key);
+        }
+      }
+      summary[sid].aliases = r.data.items.reduce((n, it) => n + it.aliases.length, 0);
     }
   }
 

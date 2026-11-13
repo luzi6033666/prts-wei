@@ -308,6 +308,85 @@ export const GameMap = z.object({
 });
 export type GameMap = z.infer<typeof GameMap>;
 
+/* ---------------------------------------------------------------- 自选干员 (scripts/build/build_diy.py → data/seasons/<id>/diy.json) */
+const DiyState = z.object({
+  elite: z.number(), level: z.number(), skillLevel: z.number(), moduleLevel: z.number(),
+  price: z.object({ buy: z.number(), sell: z.number() }).nullable(), equipSlots: z.number().nullable(), upgradeFrom: z.number().nullable().optional(),
+});
+export const DiyRule = z.object({
+  id: z.string(), title: z.string(), text: z.string().min(1),
+  /** confirmed = 解包字段或 PRTS 原文直接给出；inferred = 本站推导；unknown = 未知 */
+  status: z.enum(['confirmed', 'inferred', 'unknown']),
+  confidence: Confidence, crossVerified: z.boolean(), sources: z.array(SourceRef).min(1),
+});
+export type DiyRule = z.infer<typeof DiyRule>;
+export const DiySlot = z.object({
+  chessId: z.string(), goldenChessId: z.string(), tier: z.number().int().min(1).max(6), index: z.number().int(),
+  rarityRequired: z.string().nullable(), states: z.object({ base: DiyState, elite: DiyState }),
+  bondIdsInTable: z.array(z.string()), descInTable: z.string().nullable(), sources: z.array(SourceRef).min(1),
+});
+export type DiySlot = z.infer<typeof DiySlot>;
+const Power = z.object({ nationId: z.string().nullable(), groupId: z.string().nullable(), teamId: z.string().nullable(), main: z.boolean() });
+export const DiyCandidate = z.object({
+  id: z.string().startsWith('diy.'), seasonId: z.string(), charId: z.string(), name: z.string().min(1), appellation: z.string().nullable(),
+  rarity: z.number().int(), profession: z.string(), professionName: z.string().nullable(), subProfessionId: z.string().nullable(), position: z.string().nullable(),
+  nationId: z.string().nullable(), groupId: z.string().nullable(), teamId: z.string().nullable(), powers: z.array(Power),
+  /** attack range at elite 2 (character_table phases[2].rangeId); grids in DiyFile.ranges */
+  rangeId: z.string().nullable(),
+  /** derived core bonds, or the fallback bond (协防干员) when no faction matches */
+  bondIds: z.array(z.string().startsWith('bond.')).min(1),
+  bondVia: z.enum(['faction', 'fallback']),
+  /** result of the alternative matching rule when it differs (disputed assignment) */
+  altBondIds: z.array(z.string().startsWith('bond.')).nullable(),
+  isSystem: z.boolean(),
+  skillTriggers: z.array(z.object({ skillIndex: z.number(), types: z.array(z.string()) })).nullable(),
+  /** community = comparison with the two community images (D): match (all agree), split (images disagree with each other), mismatch (none agrees) */
+  checks: z.object({ prtsPage: z.boolean(), community: z.enum(['match', 'split', 'mismatch', 'not-listed']), communityNote: z.string().optional() }),
+  ...Provenance,
+});
+export type DiyCandidate = z.infer<typeof DiyCandidate>;
+export const DiyFile = z.object({
+  _meta: z.object({ generatedBy: z.string(), gamedataCommit: z.string(), issues: z.array(z.string()), note: z.string() }),
+  seasonId: z.string(),
+  rules: z.array(DiyRule).min(1),
+  slots: z.array(DiySlot),
+  bondRule: z.object({
+    method: z.string(), fallbackBondId: z.string().nullable(),
+    calibration: z.object({ fixedSixStars: z.number(), mismatchSpecific: z.array(z.object({ name: z.string(), table: z.array(z.string()), derived: z.array(z.string()) })), mismatchUnion: z.array(z.object({ name: z.string(), table: z.array(z.string()), derived: z.array(z.string()) })) }),
+    community: z.object({
+      posts: z.array(z.object({ postId: z.string(), image: z.string(), title: z.string() })).min(1),
+      match: z.number(), notListed: z.number(),
+      split: z.array(z.object({ name: z.string(), derived: z.array(z.string()), note: z.string(), detail: z.string(), posts: z.array(z.object({ postId: z.string(), listed: z.array(z.string()) })) })),
+      mismatch: z.array(z.object({ name: z.string(), derived: z.array(z.string()), note: z.string(), detail: z.string(), posts: z.array(z.object({ postId: z.string(), listed: z.array(z.string()) })) })),
+    }),
+  }),
+  candidates: z.array(DiyCandidate),
+  ranges: z.record(z.array(z.tuple([z.number(), z.number()]))),
+  counts: z.object({ slots: z.number(), candidates: z.number(), system: z.number(), faction: z.number(), disputed: z.number(), byBond: z.record(z.number()) }),
+});
+export type DiyFile = z.infer<typeof DiyFile>;
+
+/* ---------------------------------------------------------------- 玩家昵称词典 (data/curated/<id>/aliases.json) */
+export const AliasKind = z.enum(['operator', 'diy', 'bond', 'strategy', 'equipment', 'combo']);
+export const AliasItem = z.object({
+  id: z.string(),
+  /** op.* / diy.* / bond.* / strat.* / equip.* ; for kind 'combo' use entityIds */
+  entityId: z.string().optional(),
+  entityIds: z.array(z.string()).min(2).optional(),
+  kind: AliasKind.optional(),
+  /** name-part = 取自正式名的一部分；corpus = 语料依据（evidence 必填） */
+  basis: z.enum(['name-part', 'corpus']).optional(),
+  aliases: z.array(z.string().min(1)).min(1),
+  confidence: Confidence,
+  note: z.string(),
+  /** corpus post ids that show the evidence */
+  evidence: z.array(z.string()).optional(),
+  sources: z.array(SourceRef).min(1),
+});
+export type AliasItem = z.infer<typeof AliasItem>;
+export const AliasFile = z.object({ _meta: z.object({ note: z.string(), updatedAt: z.string() }).passthrough(), items: z.array(AliasItem) });
+export type AliasFile = z.infer<typeof AliasFile>;
+
 export interface SeasonData {
   season: Season;
   bonds: Bond[];
