@@ -74,6 +74,8 @@ export interface LineupMetrics {
   beneficiaries: number;
   /** units picked only for stacking/interaction (not target members) */
   genericCount: number;
+  /** units handed out by the selected strategy (STRATEGY_UNITS); bought for 0 and excluded from cost */
+  grantedIds: string[];
   bondStates?: BondState[];
 }
 
@@ -129,6 +131,8 @@ interface Prepared {
   equipment: Equipment[];
   diyKept: DiyCandidate[];
   diyDropped: { id: string; reason: string }[];
+  /** strategy-granted units (cost 0) */
+  granted: Set<string>;
 }
 
 export const LIMITATIONS = [
@@ -156,7 +160,7 @@ function prepare(d0: CalcData, input: CalcInput): Prepared {
     a: { ...DEFAULT_ASSUMPTIONS, ...(input.assumptions ?? {}) }, input,
     strategies: d.strategies.filter((s) => input.strategyIds?.includes(s.id)),
     equipment: d.equipment.filter((e) => input.equipmentIds?.includes(e.id)),
-    diyKept: kept, diyDropped: dropped,
+    diyKept: kept, diyDropped: dropped, granted: new Set(granted),
   };
 }
 
@@ -238,7 +242,7 @@ export function evaluate(p: Prepared, opIds: string[]): Lineup {
     const left = Math.max(0, goal - perBond[b].oneShot);
     roundsToTarget[b] = left === 0 ? 0 : rate > 0 ? Math.ceil(left / rate) : null;
   }
-  const price = (o: Operator) => (o.states.base.price?.buy ?? o.tier) * (p.elite.has(o.id) ? (o.states.elite.upgradeFrom ?? 3) : 1);
+  const price = (o: Operator) => (p.granted.has(o.id) ? 0 : (o.states.base.price?.buy ?? o.tier) * (p.elite.has(o.id) ? (o.states.elite.upgradeFrom ?? 3) : 1));
   const beneficiaries = board.reduce((s, o) => s + Math.max(0, ...t.map((b, i) => (o.bondIds.includes(b) && active.has(b) ? (i === 0 ? 1 : WEIGHTS.partnerLayer) : 0)), o.bondIds.includes('bond.maniShip') && active.has('bond.maniShip') && p.primary && active.has(p.primary) ? 0.5 : 0), 0);
   const metrics: LineupMetrics = {
     feasible: missing.length === 0, missing,
@@ -252,6 +256,7 @@ export function evaluate(p: Prepared, opIds: string[]): Lineup {
     multiBondOps: board.filter((o) => o.bondIds.filter((b) => active.has(b)).length >= 2).length,
     beneficiaries,
     genericCount: board.filter((o) => isGenericFor(o, t)).length,
+    grantedIds: opIds.filter((id) => p.granted.has(id)),
     bondStates,
   };
   const conflicts: string[] = [];
@@ -364,9 +369,11 @@ export function explain(p: Prepared, l: Lineup, cands: string[], obj: Objective)
   const base = l.scores[obj];
   const members: MemberExplain[] = l.opIds.map((id) => {
     const o = p.ops.get(id)!;
+    // strategy-granted units are always on the board: no substitute / swap marginal for them
+    const granted = p.granted.has(id);
     const without = evaluate(p, l.opIds.filter((x) => x !== id));
     let sub: { opId: string; delta: number } | null = null;
-    for (const c of cands) {
+    for (const c of granted ? [] : cands) {
       if (l.opIds.includes(c)) continue;
       const alt = evaluate(p, l.opIds.map((x) => (x === id ? c : x)));
       const delta = alt.scores[obj] - base;
@@ -378,9 +385,9 @@ export function explain(p: Prepared, l: Lineup, cands: string[], obj: Objective)
       opId: id, roles: operatorRoles(o, p.targets),
       activates: o.bondIds.filter((b) => l.metrics.activeBondIds.includes(b)),
       stack: Object.fromEntries(Object.entries(st.byBond).filter(([b]) => p.targets.includes(b)).map(([b, v]) => [b, +(v.typical + v.oneShot / 5).toFixed(2)])),
-      marginal: +(without.metrics.feasible || !l.metrics.feasible ? base - without.scores[obj] : base - without.scores[obj] - 1000).toFixed(2),
+      marginal: granted ? 0 : +(without.metrics.feasible || !l.metrics.feasible ? base - without.scores[obj] : base - without.scores[obj] - 1000).toFixed(2),
       substitute: sub ? { opId: sub.opId, delta: +sub.delta.toFixed(2) } : null,
-      irreplaceable: !without.metrics.feasible && !sub,
+      irreplaceable: !granted && !without.metrics.feasible && !sub,
       breaksActivation: l.metrics.feasible && !without.metrics.feasible,
       notes: st.estimates.filter((e) => p.targets.includes(e.bondId)).flatMap((e) => e.notes).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3),
     };
@@ -388,6 +395,7 @@ export function explain(p: Prepared, l: Lineup, cands: string[], obj: Objective)
   const excludedWhy = cands.filter((c) => !l.opIds.includes(c)).map((c) => {
     let best: { out: string | null; delta: number } = { out: null, delta: -Infinity };
     for (const m of l.opIds) {
+      if (p.granted.has(m)) continue;
       const ids = l.opIds.map((x) => (x === m ? c : x));
       if (p.input.maxGeneric != null && ids.filter((x) => isGenericFor(p.ops.get(x)!, p.targets)).length > p.input.maxGeneric) continue;
       const alt = evaluate(p, ids);
@@ -396,6 +404,7 @@ export function explain(p: Prepared, l: Lineup, cands: string[], obj: Objective)
     }
     const o = p.ops.get(c)!;
     const reason = best.out == null ? `非目标盟约成员，超出“非成员组件 ≤ ${p.input.maxGeneric}”的约束` : best.delta > 0 ? '换入后得分更高（局部搜索未覆盖的组合）' :
+      best.delta >= -0.05 ? `与现有成员等价，可互换（最佳替换对象：${p.ops.get(best.out)?.name ?? best.out}）` :
       isGenericStacker(o) && best.delta > -500 ? `泛用叠层干员，但在此阵容中收益低于现有成员（最好情况 ${best.delta.toFixed(1)}）` :
       !o.bondIds.some((b) => p.targets.includes(b)) && !p.targets.some((t) => operatorStacking(o, false, defaultContext(p.d)).byBond[t]) ? '不属于目标盟约，也不为目标盟约叠层' :
       best.delta < -500 ? '换入会导致目标盟约无法激活' : `替换任一成员都会降低得分（最好情况 ${best.delta.toFixed(1)}）`;

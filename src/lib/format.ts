@@ -67,7 +67,7 @@ export const CONDITION_LABEL: Record<string, string> = {
 
 export const MODE_TYPE_LABEL: Record<string, string> = { LOCAL: '本地', MULTI: '联合模拟', SINGLE: '个人模拟' };
 export const SKILL_TYPE_LABEL: Record<string, string> = { ACTIVE: '主动', PASSIVE: '被动', NONE: '无' };
-export const BAND_TYPE_LABEL: Record<string, string> = { GENERAL: '通用', BONDRELEVANT: '盟约关联' };
+export const BAND_TYPE_LABEL: Record<string, string> = { GENERAL: '通用分队', BONDRELEVANT: '盟约关联' };
 
 export function availText(availType: string | null, count: number): { text: string; guess: boolean } {
   if (!availType) return { text: '未收录', guess: false };

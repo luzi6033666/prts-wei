@@ -41,7 +41,7 @@ const PAGES = [
   '/', '/regulation-s1/', '/regulation-s1/bonds/', '/regulation-s1/bonds/sargonShip/', '/regulation-s1/bonds/sargonShip/#data',
   '/regulation-s1/operators/', '/regulation-s1/operators/char_4055_bgsnow/', '/regulation-s1/diy/', '/alliance-1/diy/', '/search/?q=火陈', '/regulation-s1/strategies/band_dance/',
   '/regulation-s1/equipment/trap_1041_acarm041/', '/regulation-s1/guides/', '/regulation-s1/guides/combos/',
-  '/regulation-s1/guides/stacking/', '/regulation-s1/guides/community/', '/regulation-s1/guides/bonds/sargonShip/', '/regulation-s1/events/', '/regulation-s1/modes/',
+  '/regulation-s1/guides/stacking/', '/regulation-s1/guides/community/', '/regulation-s1/guides/community/opinions/', '/regulation-s1/guides/community/001/', '/regulation-s1/guides/community/027/', '/regulation-s1/guides/community/025/', '/regulation-s1/guides/bonds/sargonShip/', '/regulation-s1/events/', '/regulation-s1/modes/',
   '/regulation-s1/enemies/', '/regulation-s1/enemies/boss_1/', '/regulation-s1/enemies/boss_8/', '/regulation-s1/enemies/enemy_1041_lazerd_2/',
   '/regulation-s1/maps/', '/regulation-s1/maps/m04/', '/alliance-2/enemies/',
   '/regulation-s1/graph/', '/search/?q=yinhui', '/sources/', '/alliance-2/', '/alliance-2/bonds/',

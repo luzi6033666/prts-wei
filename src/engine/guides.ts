@@ -7,7 +7,7 @@ import type { SeasonData, Operator, Bond, Strategy, Equipment } from '@/lib/sche
 import { analyzeAllPairs, type PairAnalysis, producerTags, consumerTags, EVENT_TAGS } from './synergy';
 import { calculate, isGenericFor, STRATEGY_UNITS, type Lineup, type Objective, type CalcResult } from './lineup';
 import { stackersForBond, defaultContext, operatorStacking, type StackerRow } from './stacking';
-import { bondAffinities, profileStrategy, type BondAffinity } from './affinity';
+import { bondAffinities, profileStrategy, grantedCarrier, type BondAffinity } from './affinity';
 import { operatorRoles, isGenericStacker, type Role } from './roles';
 import { bestPartners, isInteractionUnit } from './positional';
 
@@ -26,6 +26,8 @@ export interface LineupSummary {
   genericIds: string[];
   pairs: { back: string; front: string; gain: number }[];
   beneficiaries: number;
+  /** units handed out by the strategy: bought for 0 (策略赠送) */
+  grantedIds: string[];
 }
 
 export function summarize(l: Lineup | null, targets: string[] = [], ops?: Map<string, Operator>): LineupSummary | null {
@@ -42,21 +44,26 @@ export function summarize(l: Lineup | null, targets: string[] = [], ops?: Map<st
     genericIds: ops ? l.opIds.filter((id) => ops.has(id) && isGenericFor(ops.get(id)!, targets)) : [],
     pairs: (l.pairs ?? []).map((p) => ({ back: p.back, front: p.front, gain: p.gain })),
     beneficiaries: +l.metrics.beneficiaries.toFixed(1),
+    grantedIds: m.grantedIds ?? [],
   };
 }
 
 /** Guide lineups: target bonds activated by real members; at most 2 non-member stacking/interaction units. */
 export const GUIDE_CONSTRAINTS = { requireRealActivation: true, maxGeneric: 2 } as const;
 
-/** Memoised guide calculation: a strategy only changes the calculator result through multi-bond scoring (众志合一);
- *  effect replacements / notes are shown on the strategy page itself. */
+/** Memoised guide calculation: a strategy only changes the calculator result through multi-bond scoring (众志合一)
+ *  and the units it hands out (STRATEGY_UNITS); effect replacements / notes are shown on the strategy page itself. */
 const calcCache = new WeakMap<SeasonData, Map<string, CalcResult>>();
-function guideCalc(d: SeasonData, targets: string[], strategyId: string | null, width: number): CalcResult {
-  const sid = strategyId === 'strat.band_amiya' || (strategyId && STRATEGY_UNITS[strategyId]) ? strategyId : null;
+/** true when the engine's lineup search is affected by this strategy at all */
+export const strategyModelled = (strategyId: string | null) => strategyId === 'strat.band_amiya' || !!(strategyId && STRATEGY_UNITS[strategyId]);
+function guideCalc(d: SeasonData, targets: string[], strategyId: string | null, width: number, opts: { maxGeneric?: number; locked?: string[] } = {}): CalcResult {
+  const sid = strategyModelled(strategyId) ? strategyId : null;
+  const maxGeneric = opts.maxGeneric ?? GUIDE_CONSTRAINTS.maxGeneric;
+  const locked = opts.locked ?? [];
   let m = calcCache.get(d); if (!m) { m = new Map(); calcCache.set(d, m); }
-  const k = targets.join('+') + '|' + (sid ?? '') + '|' + width;
+  const k = targets.join('+') + '|' + (sid ?? '') + '|' + width + '|' + maxGeneric + '|' + locked.join(',');
   let r = m.get(k);
-  if (!r) { r = calculate(d, { targetBondIds: targets, strategyIds: sid ? [sid] : [], beamWidth: width, ...GUIDE_CONSTRAINTS }); m.set(k, r); }
+  if (!r) { r = calculate(d, { targetBondIds: targets, strategyIds: sid ? [sid] : [], beamWidth: width, requireRealActivation: true, maxGeneric, locked }); m.set(k, r); }
   return r;
 }
 
@@ -180,26 +187,69 @@ export interface StrategyRoute {
   equipment: { equipId: string; why: string[] }[];
   phases: Phases;
 }
-export interface CommunityRoute {
-  /** bonds chosen by community co-occurrence (D); lineup computed by the engine for those bonds */
-  bondIds: string[];
-  archetypes: { id: string; name: string }[];
-  support: number;
-  routes: Partial<Record<RouteKind, LineupSummary>>;
-}
 export interface CommunityInput { items: { id: string; name: string; bonds: { id: string | null }[]; strategies: { id: string | null }[]; sources: unknown[] }[] }
+
+/** Curated playbooks (data/curated/<s>/guides.json): one per community archetype. */
+export interface PlaybookOp { name: string; id: string | null; diy?: boolean; entityId?: string | null; kind?: string; unresolved?: boolean; offRoster?: boolean }
+export interface PlaybookInput { items: { id: string; archetypeId: string; name: string; completeness?: string | null; lineups: { stage: string; note?: string | null; operators: PlaybookOp[] }[] }[] }
+/** DIY candidates (diy.json): bonds count only when matched by faction (fallback【协防干员】is a C-grade guess). */
+export type DiyBonds = Record<string, { name: string; bondIds: string[]; faction: boolean }>;
+
+export interface ArchetypeBonds {
+  archetypeId: string;
+  guideId: string | null;
+  /** where the bond combination came from: the playbook's 成型 lineup, community.bonds (no usable playbook), or nothing */
+  source: 'playbook' | 'community' | 'none';
+  stage: string | null;
+  note: string | null;
+  /** op.* / diy.* ids of the playbook stage lineup */
+  opIds: string[];
+  /** names in the lineup that are not roster/DIY operators (strategy units, unresolved nicknames) */
+  extras: string[];
+  /** distinct members per bond in that lineup */
+  counts: Record<string, number>;
+  /** “3不屈3卡西米尔…” counts written in the stage note */
+  explicit: { bondId: string; n: number }[];
+  /** engine targets, core bonds first */
+  bondIds: string[];
+  /** bonds named by the playbook / community that are not engine targets, with the reason (never silently dropped) */
+  notModelled: { bondId: string; reason: string }[];
+}
 
 export interface CommunityVariant {
   name: string;
   archetypeIds: string[];
+  guideId: string | null;
+  completeness: 'full' | 'partial' | null;
   bondIds: string[];
+  bondSource: ArchetypeBonds['source'];
+  explicitBonds: { bondId: string; n: number }[];
+  notModelled: { bondId: string; reason: string }[];
   sources: number;
+  /** the playbook's own 成型 lineup (D, from the curated guide) */
+  playbook: { stage: string; opIds: string[]; extras: string[]; note: string | null } | null;
   theory: LineupSummary | null;
+  /** engine lineup ∩ playbook lineup (roster operators only) */
+  overlap: { shared: string[]; playbookSize: number } | null;
+  /** false: the engine's lineup search ignores this strategy (same lineup on every strategy page) */
+  strategyModelled: boolean;
+  /** playbook operators named in the archetype name, locked into the engine lineup */
+  locked: string[];
+  notes: string[];
+}
+
+/** Engine pick vs community consensus (M2). */
+export interface Consensus {
+  engineBondIds: string[];
+  top: { name: string; archetypeId: string; sources: number; bondIds: string[] } | null;
+  agrees: boolean;
+  text: string;
 }
 
 export interface StrategyGuide {
   strategyId: string;
-  communityRoute?: CommunityRoute | null;
+  /** engine pick vs the community archetype with the most sources */
+  consensus?: Consensus | null;
   /** one entry per community archetype (variant) using this strategy, engine lineup for its bonds (D) */
   communityVariants?: CommunityVariant[];
   families: string[];
@@ -215,55 +265,149 @@ export interface StrategyGuide {
 const FAMILY_TIPS: Record<string, string> = {
   economy: '资金类效果：可以更早升级调度中心或多刷新，把节省的资金换成更早成型。',
   refresh: '刷新类效果：配合需要找特定干员凑人数的体系（核心盟约 6 人阶段）价值更高。',
-  equipment: '装备类效果：优先给体系内的输出组件携带；【维多利亚】按携带装备数量增益。',
+  equipment: '装备类效果：得到的装备优先给体系内的输出组件携带；【维多利亚】只对携带装备的【维多利亚】干员增益。',
+  gain_unit: '获得干员类效果：免费补充干员（同盟约或同阶），帮助凑齐体系人数；对所有盟约同样有效，本身不决定体系选择。',
   elite: '精锐类效果：精锐干员会激活【绝技】，并让特质数值翻倍。',
   redeploy: '部署/复活类效果：与“部署时叠层”“被击倒时叠层/召唤”的特质联动。',
   stack_cap: '叠层上限类效果：对“每回合/每场至多叠加”的战斗内叠层干员有效。',
   active_count: '按激活盟约数量增益：倾向多盟约同时激活的阵容（见计算器“多盟约联动”目标）。',
 };
 
-/** Community route: bonds that co-occur with the strategy in ≥2 community archetypes (core first, up to 3 bonds). */
-export function communityRoute(d: SeasonData, strategyId: string, community: CommunityInput | null, calcWidth = 20): CommunityRoute | null {
-  if (!community) return null;
-  const hits = community.items.filter((it) => it.strategies.some((x) => x.id === strategyId));
-  if (hits.length < 2) return null;
-  // weight each archetype by its number of sources; keep bonds supported by ≥30% of the total weight
-  const cnt = new Map<string, number>();
-  let total = 0;
-  for (const it of hits) {
-    const w = Math.max(1, it.sources.length); total += w;
-    for (const b of new Set(it.bonds.map((x) => x.id).filter((x): x is string => !!x))) cnt.set(b, (cnt.get(b) ?? 0) + w);
+const CN_NUM: Record<string, number> = { 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+const esc = (x: string) => x.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&');
+
+/** “3不屈3卡西米尔”“6名维多利亚”“三精准三奥术” in a playbook note → bond counts. Negated ones (“不需要凑六莱塔尼亚”) are skipped. */
+export function explicitBondCounts(d: SeasonData, text: string | null | undefined): { bondId: string; n: number }[] {
+  if (!text) return [];
+  const names = d.bonds.flatMap((b) => [...new Set([b.name, b.name.replace(/干员$/, '')])].map((n) => ({ n, id: b.id }))).sort((a, b) => b.n.length - a.n.length);
+  const alt = new RegExp(names.map((x) => esc(x.n)).join('|'), 'g');
+  const rx = new RegExp('(?<![0-9])([1-9一二两三四五六七八九])\\s*(?:名|个)?\\s*(' + alt.source + ')', 'g');
+  const out: { bondId: string; n: number }[] = [];
+  for (const m of text.matchAll(rx)) {
+    const pre = text.slice(Math.max(0, (m.index ?? 0) - 4), m.index);
+    if (/不|无需|无须|别/.test(pre.replace(alt, ''))) continue; // “3不屈3卡西米尔”: the 不 of 不屈 is not a negation
+    const id = names.find((x) => x.n === m[2])!.id;
+    if (!out.some((o) => o.bondId === id)) out.push({ bondId: id, n: Number(m[1]) || CN_NUM[m[1]] });
   }
-  const kind = (id: string) => d.bonds.find((b) => b.id === id)?.kind;
-  const ranked = [...cnt.entries()].filter(([, n]) => n >= total * 0.3).sort((a, b) => b[1] - a[1] || (kind(a[0]) === 'core' ? -1 : 1));
-  if (!ranked.length) return null;
-  const core = ranked.filter(([b]) => kind(b) === 'core').slice(0, 1).map(([b]) => b);
-  const add = ranked.filter(([b]) => kind(b) === 'additional').slice(0, 3).map(([b]) => b);
-  const bondIds = [...core, ...add];
-  const r = guideCalc(d, bondIds, strategyId, calcWidth);
-  return { bondIds, archetypes: hits.map((h) => ({ id: h.id, name: h.name })), support: hits.length, routes: routesFrom(r, d) };
+  return out;
 }
 
-export function communityVariants(d: SeasonData, strategyId: string, community: CommunityInput | null, calcWidth = 20): CommunityVariant[] {
+const MAX_CORE = 2;
+
+/**
+ * Bond combination of a community archetype, derived from its curated playbook's 成型 lineup:
+ * bonds whose distinct members in that lineup reach the activation count, plus counts written in the stage note.
+ * Falls back to community.bonds only when the playbook has no usable lineup.
+ */
+export function archetypeBonds(d: SeasonData, it: CommunityInput['items'][number], guide: PlaybookInput['items'][number] | undefined, diy: DiyBonds = {}): ArchetypeBonds {
+  const bond = new Map(d.bonds.map((b) => [b.id, b]));
+  const ops = new Map(d.operators.map((o) => [o.id, o]));
+  const communityIds = [...new Set(it.bonds.map((b) => b.id).filter((x): x is string => !!x && bond.has(x)))];
+  const resolve = (o: PlaybookOp) => (o.id && ops.has(o.id) ? o.id : o.entityId?.startsWith('diy.') && diy[o.entityId] ? o.entityId : null);
+  const stages = guide?.lineups ?? [];
+  const stage = [...stages].reverse().find((l) => l.operators.filter(resolve).length >= 2) ?? [...stages].reverse().find((l) => l.operators.some(resolve)) ?? null;
+  const opIds = stage ? [...new Set(stage.operators.map(resolve).filter((x): x is string => !!x))] : [];
+  const extras = stage ? stage.operators.filter((o) => !resolve(o)).map((o) => o.name) : [];
+  const counts: Record<string, number> = {};
+  for (const id of opIds) for (const b of ops.get(id)?.bondIds ?? (diy[id]?.faction ? diy[id].bondIds : [])) counts[b] = (counts[b] ?? 0) + 1;
+  const note = stage?.note ?? null;
+  const explicit = explicitBondCounts(d, note).filter((e) => bond.has(e.bondId));
+  const act = (id: string) => bond.get(id)!.activation.count;
+  const isCore = (id: string) => bond.get(id)!.kind === 'core';
+  const counted = Object.entries(counts).filter(([b, n]) => act(b) >= 2 && n >= act(b)).sort((a, b) => b[1] - a[1]).map(([b]) => b);
+  const exIds = explicit.map((e) => e.bondId);
+  let source: ArchetypeBonds['source'] = 'playbook';
+  let cores = [...new Set([...exIds.filter(isCore), ...counted.filter(isCore)])];
+  let adds = [...new Set([...exIds.filter((b) => !isCore(b)), ...counted.filter((b) => !isCore(b))])];
+  if (!cores.length && !adds.length) {
+    source = communityIds.length ? 'community' : 'none';
+    cores = communityIds.filter(isCore); adds = communityIds.filter((b) => !isCore(b));
+  }
+  const limit = Math.max(4, Math.min(5, exIds.length));
+  const ordered = [...cores.slice(0, MAX_CORE), ...adds];
+  const bondIds = ordered.slice(0, limit);
+  const notModelled: ArchetypeBonds['notModelled'] = [];
+  const nm = (b: string, reason: string) => { if (!bondIds.includes(b) && !notModelled.some((x) => x.bondId === b)) notModelled.push({ bondId: b, reason }); };
+  for (const b of cores.slice(MAX_CORE)) nm(b, '引擎每个阵容至多计算 ' + MAX_CORE + ' 个核心盟约');
+  for (const b of ordered.slice(limit)) nm(b, '超出引擎同时计算的盟约数上限（' + limit + ' 个）' + (counts[b] ? '；原文阵容中有 ' + counts[b] + ' 名' : ''));
+  if (source === 'playbook') {
+    for (const b of d.bonds) {
+      if (b.name.length < 2 || bondIds.includes(b.id) || !note?.includes(b.name.replace(/干员$/, ''))) continue;
+      const n = b.name.replace(/干员$/, '');
+      const transfer = new RegExp('转(?:职)?(?:成|为)?【?' + esc(n) + '|' + esc(n) + '】?转职').test(note);
+      nm(b.id, transfer ? '原文靠转职补足（引擎不模拟转职）；成型阵容中有 ' + (counts[b.id] ?? 0) + ' 名成员' : '原文提及，但成型阵容中只有 ' + (counts[b.id] ?? 0) + ' 名成员（激活需 ' + b.activation.count + ' 名）');
+    }
+    for (const b of communityIds) nm(b, '社区流派标注了该盟约，但整理攻略的成型阵容中只有 ' + (counts[b] ?? 0) + ' 名成员（激活需 ' + act(b) + ' 名）');
+  }
+  return { archetypeId: it.id, guideId: guide?.id ?? null, source, stage: stage?.stage ?? null, note, opIds, extras, counts, explicit, bondIds, notModelled };
+}
+
+/** One variant per community archetype that uses this strategy; bonds from the archetype's playbook (see archetypeBonds). */
+export function communityVariants(d: SeasonData, strategyId: string, community: CommunityInput | null, calcWidth = 20, playbooks: PlaybookInput | null = null, diy: DiyBonds = {}): CommunityVariant[] {
   if (!community) return [];
-  const kind = (id: string) => d.bonds.find((b) => b.id === id)?.kind;
-  const byKey = new Map<string, CommunityVariant>();
+  const ops = new Map(d.operators.map((o) => [o.id, o]));
+  const strat = d.strategies.find((x) => x.id === strategyId);
+  const modelled = strategyModelled(strategyId);
+  const out: CommunityVariant[] = [];
   for (const it of community.items.filter((x) => x.strategies.some((y) => y.id === strategyId))) {
-    const ids = [...new Set(it.bonds.map((b) => b.id).filter((x): x is string => !!x))];
-    const core = ids.filter((b) => kind(b) === 'core').slice(0, 1);
-    const add = ids.filter((b) => kind(b) === 'additional').slice(0, 3);
-    const bondIds = [...core, ...add];
-    if (!bondIds.length) continue;
-    const key = [...bondIds].sort().join('+');
-    const ex = byKey.get(key);
-    if (ex) { ex.archetypeIds.push(it.id); ex.name += ' / ' + it.name; ex.sources += it.sources.length; continue; }
-    const r = guideCalc(d, bondIds, strategyId, calcWidth);
-    byKey.set(key, { name: it.name, archetypeIds: [it.id], bondIds, sources: it.sources.length, theory: routesFrom(r, d).theory ?? null });
+    const guide = playbooks?.items.find((g) => g.archetypeId === it.id);
+    const ab = archetypeBonds(d, it, guide, diy);
+    const roster = ab.opIds.filter((id) => ops.has(id));
+    const notes: string[] = [];
+    // operators named in the archetype name (刷砾机 → 砾) are locked; the strategy initiator's name refers to the strategy
+    const locked = roster.filter((id) => { const n = ops.get(id)!.name; return n !== strat?.initiator && it.name.includes(n) && !STRATEGY_UNITS[strategyId]?.includes(n); });
+    let targets = ab.bondIds.slice();
+    const notModelled = ab.notModelled.slice();
+    let theory: LineupSummary | null = null;
+    // unit handed out by the strategy is locked by the calculator; it must not use up the (playbook-based) non-member allowance
+    const granted = STRATEGY_UNITS[strategyId] ? d.operators.filter((o) => o.name === STRATEGY_UNITS[strategyId]).map((o) => o.id) : [];
+    if (targets.length) {
+      for (let tries = 0; tries < 4; tries++) {
+        const generic = (ids: string[]) => ids.filter((id) => !granted.includes(id) && isGenericFor(ops.get(id)!, targets)).length;
+        const maxGeneric = Math.min(2, Math.max(generic(roster), generic(locked))) + granted.filter((id) => isGenericFor(ops.get(id)!, targets)).length;
+        const r = guideCalc(d, targets, strategyId, calcWidth, { maxGeneric, locked });
+        theory = routesFrom(r, d).theory ?? null;
+        if ((theory && theory.feasible) || targets.length <= 1) break;
+        const drop = targets[targets.length - 1];
+        notModelled.push({ bondId: drop, reason: '引擎在 8 个战场位内无法与其余盟约同时激活，已移出计算' });
+        targets = targets.slice(0, -1);
+      }
+    }
+    if (!modelled && theory) notes.push('阵容与所选策略无关（引擎未建模该策略效果），各策略页上同一流派的引擎阵容相同。');
+    if (strat?.initiator && it.name.includes(strat.initiator)) {
+      const same = d.operators.find((o) => o.name === strat.initiator);
+      if (same && (theory?.opIds.includes(same.id) || roster.includes(same.id))) notes.push('流派名中的“' + strat.initiator + '”指策略「' + strat.name + '」（发起人' + strat.initiator + '）；阵容中的【' + strat.initiator + '】是同名干员，与策略无关。');
+      else if (same) notes.push('流派名中的“' + strat.initiator + '”指策略「' + strat.name + '」（发起人' + strat.initiator + '），不是同名干员。');
+    }
+    if (ab.opIds.some((id) => !ops.has(id))) notes.push('原文阵容含自选干员（' + ab.opIds.filter((id) => !ops.has(id)).map((id) => diy[id]?.name ?? id).join('、') + '），引擎阵容不使用自选干员。');
+    const shared = theory ? roster.filter((id) => theory!.opIds.includes(id)) : [];
+    out.push({
+      name: it.name, archetypeIds: [it.id], guideId: ab.guideId, completeness: guide?.completeness === 'full' ? 'full' : guide?.completeness === 'partial' ? 'partial' : null,
+      bondIds: targets, bondSource: ab.source, explicitBonds: ab.explicit, notModelled, sources: it.sources.length,
+      playbook: ab.stage ? { stage: ab.stage, opIds: ab.opIds, extras: ab.extras, note: ab.note } : null,
+      theory, overlap: theory && roster.length ? { shared, playbookSize: roster.length } : null,
+      strategyModelled: modelled, locked, notes,
+    });
   }
-  return [...byKey.values()].sort((a, b) => b.sources - a.sources);
+  return out.sort((a, b) => b.sources - a.sources);
 }
 
-export function strategyGuide(d: SeasonData, s: Strategy, pairs: PairAnalysis[], calcWidth = 20, community: CommunityInput | null = null): StrategyGuide {
+function consensusFor(d: SeasonData, plan: { coreId: string; partnerId: string | null }[], linkLevel: StrategyGuide['linkLevel'], variants: CommunityVariant[]): Consensus | null {
+  const top = variants.find((v) => v.bondIds.length) ?? null;
+  if (!top) return null;
+  const name = (id: string) => d.bonds.find((b) => b.id === id)?.name ?? id;
+  const engineBondIds = plan[0] ? [plan[0].coreId, plan[0].partnerId].filter((x): x is string => !!x) : [];
+  const agrees = !!plan[0] && top.bondIds.includes(plan[0].coreId);
+  const t = { name: top.name, archetypeId: top.archetypeIds[0], sources: top.sources, bondIds: top.bondIds };
+  const comm = '社区来源最多的流派是「' + top.name + '」（' + top.sources + ' 个来源，盟约 ' + top.bondIds.map((b) => '【' + name(b) + '】').join('') + '）';
+  let text: string;
+  if (!plan[0]) text = '引擎：该策略与盟约没有机制联动，不据此推荐体系；' + comm + '。';
+  else if (agrees) text = '引擎首选与社区一致：' + comm + '。';
+  else text = (linkLevel === 'additional' && plan[0].partnerId ? '策略只与附加盟约【' + name(plan[0].partnerId) + '】联动，引擎按与它的组合评分首选核心【' + name(plan[0].coreId) + '】' : '引擎按机制联动首选【' + name(plan[0].coreId) + '】') + '；' + comm + '。两者依据不同：引擎只看策略文本与盟约、特质之间的联动，社区的选择还考虑了伤害、经济、实战容错等引擎没有建模的因素。';
+  return { engineBondIds, top: t, agrees, text };
+}
+
+export function strategyGuide(d: SeasonData, s: Strategy, pairs: PairAnalysis[], calcWidth = 20, community: CommunityInput | null = null, playbooks: PlaybookInput | null = null, diy: DiyBonds = {}): StrategyGuide {
   const prof = profileStrategy(s);
   const aff = bondAffinities(d, s);
   const kind = (id: string) => d.bonds.find((b) => b.id === id)!.kind;
@@ -271,6 +415,11 @@ export function strategyGuide(d: SeasonData, s: Strategy, pairs: PairAnalysis[],
   const coreAff = aff.filter((a) => kind(a.bondId) === 'core');
   const addAff = aff.filter((a) => kind(a.bondId) === 'additional');
   const tips = prof.families.map((f) => FAMILY_TIPS[f.id]).filter(Boolean);
+  const carrier = grantedCarrier(s);
+  if (carrier) {
+    const u = d.operators.find((o) => o.name === carrier);
+    tips.push(carrier + '是策略赠送的特殊干员' + (u ? '，本身属于' + u.bondIds.map((b) => '【' + (d.bonds.find((x) => x.id === b)?.name ?? b) + '】').join('') : '') + '；它的装备栏只让它自己变强。按“携带装备的成员”增益的盟约（如【维多利亚】）需要先给它转职（如变形同构体）才能吃到这些装备。');
+  }
   const pairOf = (a: string, b: string) => pairs.find((p) => (p.a === a && p.b === b) || (p.a === b && p.b === a));
   let plan: { coreId: string; partnerId: string | null; affinity: number; evidence: Evidence[] }[] = [];
   let linkLevel: StrategyGuide['linkLevel'];
@@ -298,7 +447,7 @@ export function strategyGuide(d: SeasonData, s: Strategy, pairs: PairAnalysis[],
     summary = `与核心盟约无直接联动；与附加盟约【${name(a.bondId)}】联动：${a.evidence.map((e) => e.text).join('；')}。`;
   } else {
     linkLevel = 'generic';
-    summary = '通用策略：与任何盟约都没有机制联动，不改变体系选择。按“当前版本推荐体系”选择核心盟约即可。';
+    summary = '无盟约联动：该策略与任何盟约都没有机制联动，不改变体系选择。按“当前版本推荐体系”或下方社区打法选择核心盟约即可。';
   }
   const routes: StrategyRoute[] = plan.map((c) => {
     const targets = c.partnerId ? [c.coreId, c.partnerId] : [c.coreId];
@@ -308,7 +457,8 @@ export function strategyGuide(d: SeasonData, s: Strategy, pairs: PairAnalysis[],
   });
   const notRecommended = plan.length ? pairs.filter((p) => p.a === plan[0].coreId && p.grade === 'not_recommended').slice(0, 5)
     .map((p) => ({ bondId: p.b, why: p.cautions[0] ?? '无联动' })) : [];
-  return { strategyId: s.id, families: prof.families.map((f) => f.label), generic: linkLevel === 'generic', linkLevel, summary, tips, routes, notRecommended, communityRoute: communityRoute(d, s.id, community, calcWidth), communityVariants: communityVariants(d, s.id, community, calcWidth) };
+  const communityVariantsOut = communityVariants(d, s.id, community, calcWidth, playbooks, diy);
+  return { strategyId: s.id, families: prof.families.map((f) => f.label), generic: linkLevel === 'generic', linkLevel, summary, tips, routes, notRecommended, consensus: consensusFor(d, plan, linkLevel, communityVariantsOut), communityVariants: communityVariantsOut };
 }
 
 const GRADE_SHORT = (g: PairAnalysis['grade']) => ({ S: 'S 级组合', A: 'A 级组合', B: 'B 级组合', C: 'C 级组合', conditional: '特定条件成立', not_recommended: '无联动' })[g];

@@ -97,8 +97,8 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
 
       {g.timeline.length > 0 && (
         <><H>运营时间线</H>
-          <div className="overflow-x-auto"><table className="tbl min-w-[520px]"><tbody>{g.timeline.map((t, i) => (
-            <tr key={i}><td className="w-36 whitespace-nowrap text-accent2">{t.when}</td><td>{t.do}<Refs x={t} /></td></tr>
+          <div className="overflow-x-auto"><table className="tbl tbl-stack sm:min-w-[520px]"><tbody>{g.timeline.map((t, i) => (
+            <tr key={i}><td className="text-accent2 sm:w-36 sm:whitespace-nowrap">{t.when}</td><td>{t.do}<Refs x={t} /></td></tr>
           ))}</tbody></table></div>
         </>
       )}

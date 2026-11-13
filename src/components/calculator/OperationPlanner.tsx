@@ -22,12 +22,12 @@ export default function OperationPlanner({ levels, rounds, defaultDuet = false, 
         <span className="text-dim">{PLAN_PRESETS.find((p) => p.id === preset)?.source}</span>
       </div>
       <div className="overflow-x-auto"><table className="tbl min-w-[620px]">
-        <thead><tr><th>回合</th>{res.rounds.map((r) => <th key={r.round} className="text-right">{r.round}</th>)}</tr></thead>
+        <thead><tr><th className="min-w-[6em] whitespace-nowrap">回合</th>{res.rounds.map((r) => <th key={r.round} className="text-right">{r.round}</th>)}</tr></thead>
         <tbody>
-          <tr><td>调度中心等级</td>{res.rounds.map((r, i) => <td key={r.round} className="text-right"><input type="number" min={1} max={6} value={path[i].shopLevel} onChange={(e) => set(i, 'shopLevel', Number(e.target.value))} className="w-10 border border-line2 bg-panel2 text-right text-ink" /></td>)}</tr>
-          <tr><td>晋升次数</td>{res.rounds.map((r, i) => <td key={r.round} className="text-right"><input type="number" min={0} max={5} value={path[i].promotions} onChange={(e) => set(i, 'promotions', Number(e.target.value))} className="w-10 border border-line2 bg-panel2 text-right text-ink" /></td>)}</tr>
-          <tr><td>升级花费资金</td>{res.rounds.map((r) => <td key={r.round} className="num text-right">{r.upgradeGold || ''}</td>)}</tr>
-          <tr><td>晋升奖励</td>{res.rounds.map((r) => <td key={r.round} className="num text-right text-accent">{r.rewardTier ? `${tierLabel(r.rewardTier)}×${r.rewardPicks}` : ''}</td>)}</tr>
+          <tr><td className="min-w-[6em] whitespace-nowrap">调度中心等级</td>{res.rounds.map((r, i) => <td key={r.round} className="text-right"><input type="number" min={1} max={6} value={path[i].shopLevel} onChange={(e) => set(i, 'shopLevel', Number(e.target.value))} className="w-10 border border-line2 bg-panel2 text-right text-ink" /></td>)}</tr>
+          <tr><td className="min-w-[6em] whitespace-nowrap">晋升次数</td>{res.rounds.map((r, i) => <td key={r.round} className="text-right"><input type="number" min={0} max={5} value={path[i].promotions} onChange={(e) => set(i, 'promotions', Number(e.target.value))} className="w-10 border border-line2 bg-panel2 text-right text-ink" /></td>)}</tr>
+          <tr><td className="min-w-[6em] whitespace-nowrap">升级花费资金</td>{res.rounds.map((r) => <td key={r.round} className="num text-right">{r.upgradeGold || ''}</td>)}</tr>
+          <tr><td className="min-w-[6em] whitespace-nowrap">晋升奖励</td>{res.rounds.map((r) => <td key={r.round} className="num text-right text-accent">{r.rewardTier ? `${tierLabel(r.rewardTier)}×${r.rewardPicks}` : ''}</td>)}</tr>
         </tbody>
       </table></div>
       <div className="mt-2 text-xs text-muted">升级总花费 <b className="num text-ink">{res.totalUpgradeGold}</b> 资金；免费高阶干员：{Object.entries(res.picksByTier).sort().map(([t, n]) => `${tierLabel(Number(t))}阶 ×${n}`).join('，') || '无'}</div>

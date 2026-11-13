@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadSeasonForTest } from '../../tests/helpers';
-import { analyzeAllPairs, bondGuide, strategyGuide, operatorAdvice, equipmentAdvice, stackingOverview } from '../../src/engine/guides';
+import { analyzeAllPairs, bondGuide, strategyGuide, operatorAdvice, equipmentAdvice, stackingOverview, archetypeBonds, type DiyBonds, type PlaybookInput, type CommunityInput } from '../../src/engine/guides';
 import { DEFAULT_ASSUMPTIONS } from '../../src/engine/assumptions';
 import { LIMITATIONS } from '../../src/engine/lineup';
 
@@ -23,9 +23,16 @@ const bonds = Object.fromEntries(d.bonds.map((b) => [b.id, bondGuide(d, b.id, pa
 w('bond-guides.json', bonds);
 console.log('bond guides', Date.now() - t0, 'ms');
 const comP = path.join('data', 'curated', sid, 'community.json');
-const community = fs.existsSync(comP) ? JSON.parse(fs.readFileSync(comP, 'utf8')) : null;
-const strategies = Object.fromEntries(d.strategies.map((s) => [s.id, strategyGuide(d, s, pairs, 20, community)]));
-console.log('community routes', Object.values(strategies).filter((x) => x.communityRoute).length);
+const community: CommunityInput | null = fs.existsSync(comP) ? JSON.parse(fs.readFileSync(comP, 'utf8')) : null;
+const pbP = path.join('data', 'curated', sid, 'guides.json');
+const playbooks: PlaybookInput | null = fs.existsSync(pbP) ? JSON.parse(fs.readFileSync(pbP, 'utf8')) : null;
+const diyP = path.join('data', 'seasons', sid, 'diy.json');
+const diyRaw: { candidates?: { id: string; name: string; bondIds: string[]; bondVia?: string | null }[] } = fs.existsSync(diyP) ? JSON.parse(fs.readFileSync(diyP, 'utf8')) : {};
+const diy: DiyBonds = Object.fromEntries((diyRaw.candidates ?? []).map((c) => [c.id, { name: c.name, bondIds: c.bondIds, faction: c.bondVia === 'faction' }]));
+// bond combination per community archetype (from its playbook's 成型 lineup) — shared by strategy pages and community pages
+if (community) w('archetype-bonds.json', Object.fromEntries(community.items.map((it) => [it.id, archetypeBonds(d, it, playbooks?.items.find((g) => g.archetypeId === it.id), diy)])));
+const strategies = Object.fromEntries(d.strategies.map((s) => [s.id, strategyGuide(d, s, pairs, 20, community, playbooks, diy)]));
+console.log('community variants', Object.values(strategies).reduce((n, x) => n + (x.communityVariants?.length ?? 0), 0));
 w('strategy-guides.json', strategies);
 console.log('strategy guides', Date.now() - t0, 'ms');
 w('operator-advice.json', Object.fromEntries(d.operators.map((o) => [o.id, operatorAdvice(d, o, pairs)])));

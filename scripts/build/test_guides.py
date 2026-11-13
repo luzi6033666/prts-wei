@@ -28,6 +28,16 @@ class GuidesTest(unittest.TestCase):
                     and any(any(o.get('entityId') for o in l['operators']) for l in g['lineups']))
             self.assertEqual(g['completeness'], 'full' if full else 'partial', g['id'])
 
+    def test_single_item_conversion_is_annotated(self):
+        # only 变形同构体 can give a bond (unpacked canGiveBond); a text saying "小鼓转莱塔尼亚" must carry the note
+        pat = re.compile(r'(莱塔尼亚小鼓|小鼓|精准狙击镜|狙击镜)[^；。;]{0,16}?转(职|成|为|莱塔)')
+        for g in self.items:
+            for sec in ('core_idea', 'lineups', 'timeline', 'key_operators', 'equipment', 'placement', 'variants', 'cautions'):
+                for x in g.get(sec) or []:
+                    for k, v in x.items():
+                        if isinstance(v, str) and pat.search(v):
+                            self.assertIn('同构', v, (g['id'], sec, k))
+
     def test_no_self_substitute(self):
         for g in self.items:
             for k in g['key_operators']:

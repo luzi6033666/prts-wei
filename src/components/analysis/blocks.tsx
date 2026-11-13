@@ -5,7 +5,9 @@ import { Missing, Tag, TableWrap } from '@/components/ui';
 import { RELIABILITY_LABEL, type Reliability } from '@/engine/stacking';
 import { ROLE_LABEL } from '@/engine/roles';
 import { names, EngineNote, OpLink, BondLink, GradeTag, Routes, Phases, LineupCard } from './common';
-import { CommunityBlock, communityFor, StrategyOpinions, CommunityPairing, communityHref, economyClaims } from './community';
+import { CommunityBlock, communityFor, CommunityPairing, communityHref, economyClaims, loadCommunity, SourceLinks } from './community';
+import type { CommunityVariant } from '@/engine/guides';
+import { loadDiy } from '@/lib/data';
 import OperationPlanner from '@/components/calculator/OperationPlanner';
 import { PlacementBoard } from '@/components/PlacementBoard';
 import { suggestPlacement } from '@/engine/placement';
@@ -113,6 +115,81 @@ export function BondAnalysis({ season, id, full = false }: { season: string; id:
   );
 }
 
+const COMPLETENESS: Record<string, { label: string; tone: 'accent' | 'warn' }> = { full: { label: '整理攻略·完整', tone: 'accent' }, partial: { label: '线索/不完整', tone: 'warn' } };
+
+function VariantCard({ season, strategyId, v, open, full }: { season: string; strategyId: string; v: CommunityVariant; open: boolean; full: boolean }) {
+  const { op, bond } = names(season);
+  const diy = new Map((loadDiy(season)?.candidates ?? []).map((c) => [c.id, c.name]));
+  const pb = v.playbook;
+  const pbRoster = pb?.opIds.filter((x) => op.has(x)) ?? [];
+  const nameOf = (x: string) => op.get(x)?.name ?? diy.get(x) ?? x;
+  const onlyPlaybook = v.theory ? pbRoster.filter((x) => !v.theory!.opIds.includes(x)) : [];
+  const onlyEngine = v.theory ? v.theory.opIds.filter((x) => !pbRoster.includes(x)) : [];
+  const c = v.completeness ? COMPLETENESS[v.completeness] : null;
+  return (
+    <details open={open} className="border border-line bg-panel p-2 text-xs">
+      <summary className="cursor-pointer">
+        <b className="text-ink">{v.name}</b>
+        {c && <span className="ml-1"><Tag tone={c.tone}>{c.label}</Tag></span>}
+        <span className="ml-1 inline-flex flex-wrap gap-1 align-middle">{v.bondIds.map((b) => <BondLink key={b} season={season} id={b} />)}</span>
+        <span className="text-dim"> · {v.sources} 个来源{v.overlap ? ' · 引擎阵容与原文重合 ' + v.overlap.shared.length + '/' + v.overlap.playbookSize : ''}</span>
+      </summary>
+      <p className="mt-1 text-[11px] text-dim">{v.bondSource === 'playbook' ? '盟约组合：按整理攻略成型阵容的成员人数与原文写明的盟约人数推出' : v.bondSource === 'community' ? '盟约组合：整理攻略没有可用的成型阵容，取社区流派标注的盟约' : '整理攻略与社区标注都没有给出盟约组合，引擎无法计算'}</p>
+      {pb ? (
+        <div className="mt-2 border-l-2 border-conf-d/60 pl-2">
+          <div className="text-muted"><span className="cb D mr-1">D</span>原文成型阵容（{pb.stage}）</div>
+          <div className="mt-1 flex flex-wrap gap-1">
+            {pb.opIds.map((x) => op.has(x) ? <OpLink key={x} season={season} id={x} /> : <span key={x} className="chip">{nameOf(x)}<small>自选</small></span>)}
+            {pb.extras.map((x, k) => <span key={'e' + k} className="chip text-dim" title="策略赠送单位或未能确认的昵称">{x}</span>)}
+          </div>
+          {v.explicitBonds.length > 0 && <div className="mt-1 text-muted">原文写明：{v.explicitBonds.map((e) => e.n + (bond.get(e.bondId)?.name ?? e.bondId)).join(' ')}</div>}
+          {pb.note && <p className="mt-1 text-dim">{pb.note}</p>}
+        </div>
+      ) : <p className="mt-2 text-dim">整理攻略中没有成型阶段的阵容。</p>}
+      {v.notModelled.length > 0 && <ul className="mt-1 text-warn">{v.notModelled.map((n) => <li key={n.bondId}>未计入引擎：【{bond.get(n.bondId)?.name ?? n.bondId}】（{n.reason}）</li>)}</ul>}
+      <div className="mt-2 flex flex-wrap gap-2">{v.archetypeIds.map((a) => <a key={a} className="lnk" href={communityHref(season, a)}>查看该流派的整理攻略与原文出处 →</a>)}</div>
+      {v.theory ? (
+        <div className="mt-2">
+          <div className="mb-1 text-muted">引擎按同一盟约组合计算（与原文阵容不同处已标出）{v.overlap && <span className="text-dim"> · 重合 {v.overlap.shared.length}/{v.overlap.playbookSize} 名</span>}{v.locked.length > 0 && <span className="text-dim"> · 已锁定流派名点名的 {v.locked.map(nameOf).join('、')}</span>}</div>
+          {full ? <LineupCard season={season} kind="theory" l={v.theory} title="引擎阵容" />
+            : <p className="flex flex-wrap items-center gap-1 text-muted">{v.theory.opIds.map((x) => <span key={x} className={pbRoster.includes(x) ? '' : 'text-accent2'}>{nameOf(x)}{v.theory!.grantedIds?.includes(x) ? '（策略赠送）' : ''}{pbRoster.length > 0 && !pbRoster.includes(x) ? '*' : ''}</span>)}<span>· 叠层 {v.theory.stackTypical}/回合 · 购买资金 {v.theory.cost}{v.theory.grantedIds?.length ? '（不含策略赠送）' : ''}{!v.theory.feasible ? ' · 未能全部激活' : ''}</span></p>}
+          {pbRoster.length > 0 && (onlyPlaybook.length > 0 || onlyEngine.length > 0) && (
+            <p className="mt-1 text-[11px] text-dim">{onlyPlaybook.length > 0 && <>原文有、引擎未选：{onlyPlaybook.map(nameOf).join('、')}。</>}{onlyEngine.length > 0 && <>引擎新增{full ? '' : '（*）'}：{onlyEngine.map(nameOf).join('、')}。</>}</p>
+          )}
+          {v.notes.map((n, k) => <p key={k} className="mt-1 text-[11px] text-dim">{n}</p>)}
+          <a className="lnk mt-1 inline-block" href={`/${season}/calculator/?bonds=${encodeURIComponent(v.bondIds.join(','))}&strategy=${encodeURIComponent(strategyId)}`}>在计算器中展开 →</a>
+        </div>
+      ) : v.bondIds.length > 0 ? <p className="mt-1 text-dim">引擎未找到可行阵容</p> : null}
+    </details>
+  );
+}
+
+/** 社区评价 (D): one entry per source, near-duplicate statements merged; 8 shown, the rest folded. */
+const bigrams = (t: string) => { const x = t.replace(/[\s，。、；：！？“”‘’（）()【】,.;:!?"'-]/g, ''); const s = new Set<string>(); for (let i = 0; i < x.length - 1; i++) s.add(x.slice(i, i + 2)); return s; };
+const similar = (a: Set<string>, b: Set<string>) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / Math.max(1, Math.min(a.size, b.size)); };
+function OpinionsDeduped({ season, id }: { season: string; id: string }) {
+  const all = loadCommunity(season)?.strategyOpinions.filter((x) => x.strategy.id === id) ?? [];
+  if (!all.length) return null;
+  const kept: { opinion: string; sources: { sourceId: string }[]; bg: Set<string> }[] = [];
+  const seen = new Set<string>();
+  for (const o of all) {
+    const bg = bigrams(o.opinion);
+    const dup = kept.find((k) => similar(k.bg, bg) >= 0.6);
+    if (dup) { for (const s of o.sources) if (!dup.sources.some((x) => x.sourceId === s.sourceId)) dup.sources.push(s); continue; }
+    if (o.sources.length && o.sources.every((s) => seen.has(s.sourceId))) continue;
+    o.sources.forEach((s) => seen.add(s.sourceId));
+    kept.push({ opinion: o.opinion, sources: [...o.sources], bg });
+  }
+  const li = (o: (typeof kept)[number], i: number) => <li key={i}>{o.opinion} <SourceLinks season={season} refs={o.sources} /></li>;
+  return (
+    <div className="mt-5">
+      <h3 className="mb-2 text-sm font-medium text-ink">社区评价<span className="ml-2 text-[11px] font-normal text-muted">D 级 · 同一来源只保留一条，近似说法已合并（{all.length} → {kept.length}）</span></h3>
+      <ul className="space-y-1 text-xs text-muted">{kept.slice(0, 8).map(li)}</ul>
+      {kept.length > 8 && <details className="mt-1 text-xs"><summary className="cursor-pointer text-muted">其余 {kept.length - 8} 条</summary><ul className="mt-1 space-y-1 text-muted">{kept.slice(8).map((o, i) => li(o, i + 8))}</ul></details>}
+    </div>
+  );
+}
+
 export function StrategyAnalysis({ season, id }: { season: string; id: string }) {
   const der = loadDerived(season);
   if (!der) return <NoDerived />;
@@ -123,41 +200,28 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
     <div>
       <EngineNote />
       <div className="flex flex-wrap items-center gap-2">
-        <Tag tone={g.linkLevel === 'core' ? 'accent' : g.linkLevel === 'additional' ? 'yellow' : 'muted'}>{g.linkLevel === 'core' ? '与核心盟约有机制联动' : g.linkLevel === 'additional' ? '仅与附加盟约联动' : '通用策略'}</Tag>
+        <Tag tone={g.linkLevel === 'core' ? 'accent' : g.linkLevel === 'additional' ? 'yellow' : 'muted'}>{g.linkLevel === 'core' ? '与核心盟约有机制联动' : g.linkLevel === 'additional' ? '仅与附加盟约联动' : '无盟约联动'}</Tag>
       </div>
       <p className="mt-2 text-sm text-ink">{g.summary}</p>
+      {g.consensus && (
+        <div className={'mt-2 border-l-2 px-3 py-1.5 text-xs ' + (g.consensus.agrees ? 'border-line2 text-muted' : 'border-conf-d bg-conf-d/5 text-ink')}>
+          <span className="cb D mr-1">D</span>{g.consensus.text}
+          {g.consensus.top && <> <a className="lnk" href={communityHref(season, g.consensus.top.archetypeId)}>查看「{g.consensus.top.name}」→</a></>}
+        </div>
+      )}
       {g.tips?.length > 0 && <ul className="mt-2 list-disc pl-4 text-xs text-muted">{g.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>}
       {/二本|晋升|升级调度中心|调度中心升级/.test(names(season).strat.get(id)?.effect ?? '') && (() => {
         const mode = names(season).d.modes.find((m) => m.id === 'mode.mode_single_10');
         const lv = Object.values(mode?.shopLevels ?? {}).map((x) => ({ level: x.shopLevel, upgradePrice: x.initialUpgradePrice }));
         return lv.length ? <Sub title="运营规划（升本时机与晋升奖励）" note="已知规则推演；晋升次数与升本时机可改；以规程等级10的升级价为例"><OperationPlanner levels={lv} rounds={14} defaultDuet={id === 'strat.band_bonus'} economy={economyClaims(season).slice(0, 12)} /></Sub> : null;
       })()}
-      {g.communityRoute && (
-        <div className="mt-5 border border-conf-d/40 bg-conf-d/5 p-3">
-          <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="cb D">D</span><b className="text-ink">社区路线</b>
-            {g.communityRoute.bondIds.map((b) => <BondLink key={b} season={season} id={b} />)}
-          </div>
-          <p className="mt-1 text-[11px] text-muted">盟约组合取自 {g.communityRoute.support} 个使用该策略的社区流派（{g.communityRoute.archetypes.map((a) => a.name).join('、')}）中按来源数加权、支持度 ≥30% 的盟约；阵容由引擎针对这些盟约计算。社区选择这组盟约的理由（如伤害、装备、三连经济）引擎无法验证。</p>
-          {g.communityRoute.routes.theory && <div className="mt-2"><Routes season={season} routes={g.communityRoute.routes} /></div>}
-        </div>
-      )}
       {(g.communityVariants?.length ?? 0) > 0 && (
-        <Sub title="社区打法变种" note="每个变种的盟约组合取自对应社区流派（D）；阵容由引擎按这组盟约计算">
-          <div className="space-y-2">{g.communityVariants!.map((v, i) => (
-            <details key={v.archetypeIds.join()} open={i < 3} className="border border-line bg-panel p-2 text-xs">
-              <summary className="cursor-pointer"><b className="text-ink">{v.name}</b> <span className="ml-1 inline-flex flex-wrap gap-1 align-middle">{v.bondIds.map((b) => <BondLink key={b} season={season} id={b} />)}</span> <span className="text-dim">· {v.sources} 个来源</span></summary>
-              <div className="mt-2 flex flex-wrap gap-2">{v.archetypeIds.map((a) => <a key={a} className="lnk" href={communityHref(season, a)}>查看该流派的整理攻略与原文出处 →</a>)}</div>
-              {v.theory ? (i === 0
-                ? <div className="mt-2"><LineupCard season={season} kind="theory" l={v.theory} title="引擎按此盟约组合计算的阵容" /></div>
-                : <p className="mt-2 text-muted">引擎阵容：{v.theory.opIds.map((x) => names(season).op.get(x)?.name).join('、')} · 叠层 {v.theory.stackTypical}/回合 · <a className="lnk" href={`/${season}/calculator/?bonds=${encodeURIComponent(v.bondIds.join(','))}&strategy=${encodeURIComponent(id)}`}>在计算器中展开</a></p>)
-                : <p className="mt-1 text-dim">引擎未找到可行阵容</p>}
-            </details>
-          ))}</div>
+        <Sub title="社区打法变种" note="盟约组合取自各流派整理攻略的成型阵容（D）；先列原文阵容，再列引擎按同一盟约组合算出的阵容">
+          <div className="space-y-2">{g.communityVariants!.map((v, i) => <VariantCard key={v.archetypeIds.join()} season={season} strategyId={id} v={v} open={i < 3} full={i === 0} />)}</div>
         </Sub>
       )}
       <CommunityPairing season={season} strategyId={id} />
-      <StrategyOpinions season={season} id={id} />
+      <OpinionsDeduped season={season} id={id} />
       <CommunityBlock season={season} items={communityFor(season, (it) => it.strategies.some((x) => x.id === id))} title="使用该策略的社区流派" />
       {g.linkLevel === 'generic' && <p className="mt-2 text-xs"><Link className="text-accent hover:underline" href={`/${season}/guides/`}>查看当前版本推荐体系 →</Link></p>}
       {g.families.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{g.families.map((f) => <Tag key={f} tone="yellow">作用对象：{f}</Tag>)}</div>}

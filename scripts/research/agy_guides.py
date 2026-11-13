@@ -245,6 +245,29 @@ def load_overrides(idx, game):
     return edits
 
 
+def load_video_overrides(vids, idx):
+    """Video-level manual fixes (drop / clearVariant / setVariant). Videos are picked after the text
+    overrides, so they live in a separate list. guide uses community.NNN, same as edits. Evidence must
+    be a corpus post id (or a bvid present in bili_videos.json). Fails hard if malformed."""
+    if not os.path.exists(OVR_P):
+        return []
+    out = []
+    for i, e in enumerate(jl(OVR_P).get('videoOverrides', [])):
+        if not e.get('guide') or not e.get('reason') or not e.get('evidence'):
+            raise SystemExit(f'videoOverrides #{i}: missing guide/reason/evidence')
+        if not any(e.get(k) for k in ('drop', 'clearVariant', 'setVariant')):
+            raise SystemExit(f'videoOverrides #{i}: no drop/clearVariant/setVariant')
+        for ev in e['evidence']:
+            if not (ev in idx or ev in vids or 'bili:' + ev in idx):
+                raise SystemExit(f'videoOverrides #{i}: unknown evidence {ev}')
+        bs = list(e.get('drop') or []) + list(e.get('clearVariant') or []) + list((e.get('setVariant') or {}).keys())
+        for b in bs:
+            if b not in vids:
+                raise SystemExit(f'videoOverrides #{i}: bvid not in bili_videos.json: {b}')
+        out.append(e)
+    return out
+
+
 def apply_overrides(gid, d, edits, stale):
     applied = []
 
@@ -367,10 +390,26 @@ def verify(use_overrides=True, dry=False):
                              'alias_as_distinct_variant_dropped', 'alias_as_distinct_flagged', 'bond_claim_contradicted_dropped',
                              'bond_count_short_flagged', 'strategy_name_as_operator', 'strategy_unit', 'old_or_offroster_names',
                              'unresolved_names', 'official_name_backfilled', 'residue_removed', 'videos_dropped_irrelevant',
-                             'videos_variant_labelled', 'game_refs_invalid']}
+                             'videos_variant_labelled', 'game_refs_invalid', 'conversion_isomorph_noted', 'headcount_flagged']}
     report = []
     game_err = []
+    # Mechanism (B, unpacked): only 变形同构体 (trap_1073_acarm073) has canGiveBond=true; a themed item such as
+    # 莱塔尼亚小鼓 only decides WHICH bond the 同构体 grants when both are carried (skimg:6467449_2「变形同构体盟约条件」).
+    _eq = jl(os.path.join(ROOT, 'data', 'seasons', 'regulation-s1', 'equipment.json'))
+    _eq = _eq if isinstance(_eq, list) else _eq.get('equipment', [])
+    _theme = sorted({e['name'] for e in _eq if e.get('themeBondId') and '同构' not in e['name']}, key=len, reverse=True)
+    _short = ['小鼓', '狙击镜', '转职球', '转职道具', '转职装备']
+    _conv = re.compile('(' + '|'.join(map(re.escape, _theme + _short)) + ')[^；。;]{0,16}?转(职|成|为|奥术|精准|莱塔|灵巧|炎|乌萨斯)|转职[^；。;]{0,12}?(' + '|'.join(map(re.escape, _theme + _short)) + ')')
+    ISO_NOTE = '（机制注：单件主题装备不提供盟约，须与「变形同构体」同时携带才视为对应盟约成员——解包数据，B）'
+
+    def isomorph_note(t):
+        t = t.replace('变形异构体', '变形同构体')  # community typo of the official item name
+        if '同构' in t or ISO_NOTE in t or not _conv.search(t):
+            return t
+        return t + ISO_NOTE
     edits = load_overrides(idx, game) if use_overrides else []
+    video_ov = load_video_overrides(vids, idx) if use_overrides else []
+    checks['video_overrides_applied'] = 0
     stale = []
 
     def ok_cites(cites):
@@ -544,7 +583,7 @@ def verify(use_overrides=True, dry=False):
 
     bond_names = sorted([(b['name'], b['id']) for b in jl(os.path.join(SD, 'bonds.json'))] + list(BOND_ABBR.items()) + [('协防', 'bond.emptyShip')],
                         key=lambda x: -len(x[0]))
-    BOND_COUNT = re.compile(r'([2-9一二两三四五六七八九双])\s*(?:个|名)?(' + '|'.join(re.escape(n) for n, _ in bond_names) + ')(?!本|回合|级|阶|星)')
+    BOND_COUNT = re.compile(r'(?<![0-9])([2-9一二两三四五六七八九双])\s*(?:个|名)?(' + '|'.join(re.escape(n) for n, _ in bond_names) + ')(?!本|回合|级|阶|星|层)')
     bond_by_name = dict(bond_names)
 
     def check_guide(g, gid):
@@ -637,21 +676,28 @@ def verify(use_overrides=True, dry=False):
         # 4. staged lineup claims N members of a bond that the listed operators cannot provide
         for l in g['lineups']:
             t = (l.get('stage') or '') + ' ' + (l.get('note') or '')
-            if CONVERT.search(t):  # conversions / 调和 can supply members that are not listed
-                continue
+            # A note mentioning 转职/同构体 often describes target counts reached by conversion in an
+            # adjacent clause ("给 X 转精准，凑成 3精准"); the listed operators cannot show those members.
             short = []
-            for m in BOND_COUNT.finditer(t):
+            for m in ([] if CONVERT.search(t) else BOND_COUNT.finditer(t)):
                 if re.search(r'(不|避免|舍弃|舍去|放弃|无需|不用|别|或|可)[^，。；]{0,6}$', t[max(0, m.start() - 8):m.start()]):
                     continue
                 n = int(m.group(1)) if m.group(1).isdigit() else CN_NUM[m.group(1)]
                 b = bond_by_name[m.group(2)]
                 have = sum(1 for o in l['operators'] if b in bond_ids_of.get(o.get('entityId'), set()))
-                if have < n:
+                if have < n and not any(s['bond'] == rv.label.get(b) and s['claimed'] == n for s in short):
                     short.append({'bond': rv.label.get(b), 'claimed': n, 'counted': have})
             if short:
                 l['issues'] = l.get('issues', []) + [{'check': 'bond-count', 'short': short, 'note': '列出的干员凑不出正文声称的盟约人数（可能依赖转职装备或未列出的干员）'}]
                 checks['bond_count_short_flagged'] += 1
                 issues.append({'check': 'bond-count', 'section': 'lineups', 'stage': l.get('stage'), 'short': short, 'action': 'flagged'})
+            # a lineup listing more units than the 8 board cells is a candidate pool, not a deployment plan
+            n_ops = sum(1 for o in l['operators'] if o.get('entityId'))
+            cap = 9 if re.search(r'人事部(文档|档案)|部署位\s*\+|增加部署位', t) else 8
+            if n_ops > cap:
+                l['issues'] = l.get('issues', []) + [{'check': 'headcount', 'note': f'本阶段列出 {n_ops} 名干员，多于战场 {cap} 格；可能是可选/替补名单，原文未逐一说明'}]
+                checks['headcount_flagged'] += 1
+                issues.append({'check': 'headcount', 'section': 'lineups', 'stage': l.get('stage'), 'n': n_ops, 'cap': cap, 'action': 'flagged'})
         return issues
 
     # entity -> searchable surface terms (normalized) for video relevance
@@ -682,7 +728,7 @@ def verify(use_overrides=True, dry=False):
     def ents_in(text):
         return {e for *_, r in mentions(text) for e in (r.get('entityIds') or [])}
 
-    def pick_videos(g, it, cited_bv):
+    def pick_videos(g, it, cited_bv, gid, vo):
         name_n = nick.norm(it['name'] + ' ' + ' '.join(it.get('aliases') or []))
         st = terms_of([s['id'] for s in it.get('strategies', []) if s.get('id')])
         bt = terms_of([b['id'] for b in it.get('bonds', []) if b.get('id')])
@@ -706,6 +752,14 @@ def verify(use_overrides=True, dry=False):
         cand = {sid_to_pid(s_['sourceId'])[5:] for s_ in it['sources'] if s_['sourceId'].startswith('src-bili-')}
         cand |= {bv for bv, v in vids.items() if matches(v['title'], it, si)}
         cand |= set(cited_bv)
+        for e in vo:  # manual fix: drop videos that belong to another archetype or have unconfirmed relevance
+            for b in e.get('drop') or []:
+                if b in cited_bv:
+                    stale.append({'guide': gid, 'edit': e, 'why': 'cannot drop a body-cited video: ' + b}); continue
+                if b in cand:
+                    cand.discard(b); checks['video_overrides_applied'] += 1
+                else:
+                    stale.append({'guide': gid, 'edit': e, 'why': 'drop bvid not a candidate: ' + b})
         picked = []
         for b in cand:
             v = vids.get(b)
@@ -727,6 +781,20 @@ def verify(use_overrides=True, dry=False):
             picked.append(rec)
         picked.sort(key=lambda r: (0 if r.get('cited') else 1, -(r.get('play') or 0)))
         out = picked[:5]
+        vnames = {v['name'] for v in g['variants']}
+        for e in vo:
+            for b in e.get('clearVariant') or []:
+                r = next((r for r in out if r['bvid'] == b), None)
+                if not r or 'variant' not in r:
+                    stale.append({'guide': gid, 'edit': e, 'why': 'clearVariant: no labelled video ' + b}); continue
+                r.pop('variant'); checks['video_overrides_applied'] += 1
+            for b, lab in (e.get('setVariant') or {}).items():
+                r = next((r for r in out if r['bvid'] == b), None)
+                if not r:
+                    stale.append({'guide': gid, 'edit': e, 'why': 'setVariant: video not in top5 ' + b}); continue
+                if lab not in vnames:
+                    stale.append({'guide': gid, 'edit': e, 'why': 'setVariant label is not a variant name: ' + lab}); continue
+                r['variant'] = lab; checks['video_overrides_applied'] += 1
         checks['videos_variant_labelled'] += sum(1 for r in out if r.get('variant'))
         return out
 
@@ -787,6 +855,15 @@ def verify(use_overrides=True, dry=False):
         g2 = {'summary': summary, 'applicable': applicable, **g}
         issues = check_guide(g2, gid)
         g = {s: g2[s] for s in SECTIONS}
+        for sec in SECTIONS:
+            for x in g[sec]:
+                for k, v in list(x.items()):
+                    if isinstance(v, str) and k not in ('name',):
+                        nv = isomorph_note(v)
+                        if nv != v:
+                            x[k] = nv; checks['conversion_isomorph_noted'] += 1
+        if isinstance(summary, str) and isomorph_note(summary) != summary:
+            summary = isomorph_note(summary); checks['conversion_isomorph_noted'] += 1
         used = sorted({c['postId'] for v in g.values() for x in v for c in x['cites']})
         credits = []
         for pid in used:
@@ -795,7 +872,7 @@ def verify(use_overrides=True, dry=False):
                             'platform': 'B站' if pid.startswith('bili:') else '森空岛',
                             'kind': '一图流图片（AI 转录）' if pid.startswith('skimg:') else ('视频简介/置顶评论' if pid.startswith('bili:') else '帖子正文')})
         cited_bv = [p[5:] for p in used if p.startswith('bili:')]
-        videos = pick_videos(g2, it, cited_bv)
+        videos = pick_videos(g2, it, cited_bv, gid, [x for x in video_ov if x['guide'] == gid])
         has_lineup = any(any(o.get('entityId') for o in l['operators']) for l in g['lineups'])
         why = [w for w, bad in (('来源少于 2 个', len(used) < 2), ('没有阶段阵容', not has_lineup), ('没有时间线', not g['timeline'])) if bad]
         entry = {'id': 'guide.' + gid.split('.', 1)[1], 'archetypeId': gid, 'name': it['name'], 'summary': summary,

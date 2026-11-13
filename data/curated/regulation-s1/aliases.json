@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "note": "玩家昵称词典。basis=name-part：取自正式名的一部分；basis=corpus：每条在 note 写明依据，evidence 为语料帖子 id（raw/community/corpus/corpus_index.json），scripts/build/test_nicknames.py 校验昵称确实出现在所引帖子中。kind=combo 的 entityIds 为多个盟约。无法确定唯一对象的昵称不收录（如 叔叔、拉狗、熊大/熊二、银老板）。",
+  "note": "玩家昵称词典。basis=name-part：取自正式名的一部分；basis=corpus：每条在 note 写明依据，evidence 为语料帖子 id（raw/community/corpus/corpus_index.json），scripts/build/test_nicknames.py 校验昵称确实出现在所引帖子中。kind=combo 的 entityIds 为多个盟约。无法确定唯一对象的昵称不收录（如 拉狗、熊大/熊二、银老板），统一记在 _meta.unresolved（待确认）。",
   "updatedAt": "2026-11-13",
   "unresolved": [
    {
@@ -10,6 +10,159 @@
      "skland:6477720"
     ],
     "note": "原文“运气好有对子就升四本找小鹿奶羊，没有就找找m3和源源，再没有就迷迭香”（莱塔尼亚阵容，Ⅳ/Ⅴ阶补位语境）；对应干员未确认，不做映射。"
+   },
+   {
+    "alias": "冬将军",
+    "status": "待确认",
+    "evidence": [
+     "skland:6470404"
+    ],
+    "note": "guide.023 写入怒潮凛冬；推荐表里最合理的对象是怒潮凛冬，但没有直接证据区分，保留原文写法。"
+   },
+   {
+    "alias": "蒂蒂",
+    "status": "待确认",
+    "evidence": [
+     "bili:BV1frWb6gEHD",
+     "bili:BV1EaW16HEAc"
+    ],
+    "note": "guide.018 直接当成斯卡蒂；同一作者另一视频写「浊蒂3技能没办法保活自己」，更像浊心斯卡蒂，未确认。"
+   },
+   {
+    "alias": "老奶",
+    "status": "待确认",
+    "evidence": [
+     "skland:6476494"
+    ],
+    "note": "guide.021 佩佩的替代写成「大姨/老奶」，具体干员未确认。"
+   },
+   {
+    "alias": "卡羊",
+    "status": "待确认",
+    "evidence": [
+     "skland:6480607"
+    ],
+    "note": "guide.023/020 出现的叫法，未确认对应干员。"
+   },
+   {
+    "alias": "隐匿",
+    "status": "待确认",
+    "evidence": [
+     "skimg:6466664_0"
+    ],
+    "note": "疑为隐德来希，未确认。"
+   },
+   {
+    "alias": "□乐小姐",
+    "status": "待确认",
+    "evidence": [
+     "skland:6476593"
+    ],
+    "note": "guide.015 引用的一图流写法，疑为「石乐」（砾）的 OCR 残缺，未确认。"
+   },
+   {
+    "alias": "叔叔",
+    "status": "待确认",
+    "evidence": [
+     "skland:6476593"
+    ],
+    "note": "guide.011 变种里保留作者原话的昵称，未确认。"
+   },
+   {
+    "alias": "异银",
+    "status": "待确认",
+    "evidence": [
+     "skland:6476593"
+    ],
+    "note": "guide.011 变种里保留作者原话的昵称，未确认。"
+   },
+   {
+    "alias": "贝爷",
+    "status": "待确认",
+    "evidence": [
+     "skland:6479713"
+    ],
+    "note": "guide.031 的昵称；语料里贝洛内叫「贝贝」，是否同一人未确认（verify 已标 unresolved）。"
+   },
+   {
+    "alias": "小猫",
+    "status": "待确认",
+    "evidence": [
+     "skland:6480773"
+    ],
+    "note": "guide.013 的昵称，未确认对应干员。"
+   },
+   {
+    "alias": "魔丸",
+    "status": "待确认",
+    "evidence": [
+     "skland:6479147"
+    ],
+    "note": "guide.004 对转职道具的社区叫法，不是干员昵称；具体对应装备未确认。"
+   },
+   {
+    "alias": "转职机甲",
+    "status": "待确认",
+    "evidence": [
+     "bili:BV1bGW46pEdA"
+    ],
+    "note": "guide.004 对道具/单位的社区叫法，未确认。"
+   },
+   {
+    "alias": "电话",
+    "status": "待确认",
+    "evidence": [
+     "skimg:6480258_0"
+    ],
+    "note": "guide.004/032 对寻呼模块的社区叫法，未确认。"
+   },
+   {
+    "alias": "流形",
+    "status": "待确认",
+    "evidence": [
+     "skland:6479147"
+    ],
+    "note": "guide.004 的社区叫法，未确认。"
+   },
+   {
+    "alias": "镰刀",
+    "status": "待确认",
+    "evidence": [
+     "skland:6479147"
+    ],
+    "note": "guide.004 的社区叫法，未确认。"
+   },
+   {
+    "alias": "复活甲",
+    "status": "待确认",
+    "evidence": [
+     "skland:6479147"
+    ],
+    "note": "guide.004 的社区叫法，未确认。"
+   },
+   {
+    "alias": "金博士头",
+    "status": "待确认",
+    "evidence": [
+     "bili:BV1mmWX6sE5b"
+    ],
+    "note": "guide.005 的社区叫法，未确认。"
+   },
+   {
+    "alias": "工牌",
+    "status": "待确认",
+    "evidence": [
+     "skland:6472273"
+    ],
+    "note": "guide.005 的社区叫法，未确认。"
+   },
+   {
+    "alias": "专职蛋",
+    "status": "待确认",
+    "evidence": [
+     "skland:6480149"
+    ],
+    "note": "guide.012 的社区叫法，未确认。"
    }
   ]
  },
@@ -1360,6 +1513,27 @@
     {
      "sourceId": "src-community-corpus",
      "ref": "bili:BV161Wy6XEQE"
+    }
+   ]
+  },
+  {
+   "id": "alias.char_472_pasngr_kami",
+   "entityId": "op.char_472_pasngr",
+   "kind": "operator",
+   "basis": "corpus",
+   "aliases": [
+    "卡密"
+   ],
+   "confidence": "D",
+   "note": "skland:6476494「卡密是萨尔贡奥术，不过卡密能挖钱和许愿」：本赛季同属【萨尔贡】【奥术】、且特质给「盟约之币/萨尔贡浓茶」的只有异客；同帖另写「卡姐是萨莱讯核心」，可区分 卡姐=卡涅利安。skland:6468200「萨尔贡浓茶卡密会给」与异客特质一致。",
+   "evidence": [
+    "skland:6476494",
+    "skland:6468200"
+   ],
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6476494"
     }
    ]
   }

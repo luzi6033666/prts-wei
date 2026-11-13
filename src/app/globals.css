@@ -45,12 +45,23 @@ a { color: inherit; }
 main section, main aside, .grid > * { min-width: 0; }
 .frame:hover.frame-hover { background: var(--color-line2); }
 
-.tbl { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
-.tbl th { text-align: left; font-weight: 500; color: var(--color-muted); background: var(--color-panel2); border-bottom: 1px solid var(--color-line2); padding: 6px 10px; white-space: nowrap; font-size: 0.75rem; letter-spacing: 0.04em; }
-.tbl td { border-bottom: 1px solid var(--color-line); padding: 6px 10px; vertical-align: top; }
-.tbl .missing { white-space: nowrap; }
-.tbl tr:target td { background: rgba(42, 212, 192, 0.1); }
-.tbl tr:hover td { background: rgba(42, 212, 192, 0.035); }
+/* in the components layer so that utilities on cells (text-right, whitespace-nowrap, w-*) win; unlayered rules used to force every <th> left-aligned */
+@layer components {
+  .tbl { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+  .tbl th { text-align: left; font-weight: 500; color: var(--color-muted); background: var(--color-panel2); border-bottom: 1px solid var(--color-line2); padding: 6px 10px; white-space: nowrap; font-size: 0.75rem; letter-spacing: 0.04em; }
+  .tbl td { border-bottom: 1px solid var(--color-line); padding: 6px 10px; vertical-align: top; }
+  .tbl .missing { white-space: nowrap; }
+  .tbl tr:target td { background: rgba(42, 212, 192, 0.1); }
+  .tbl tr:hover td { background: rgba(42, 212, 192, 0.035); }
+  /* .tbl-stack: below 640px every row becomes a card (cells stacked, header hidden); td[data-label] gets an inline label */
+  @media (max-width: 639px) {
+    .tbl-stack, .tbl-stack tbody, .tbl-stack tr, .tbl-stack td { display: block; width: auto; }
+    .tbl-stack thead { display: none; }
+    .tbl-stack tr { border-bottom: 1px solid var(--color-line); padding: 6px 0; }
+    .tbl-stack td { border-bottom: 0; padding: 2px 10px; }
+    .tbl-stack td[data-label]::before { content: attr(data-label) "："; color: var(--color-dim); font-size: 11px; }
+  }
+}
 
 .prose-game { white-space: pre-line; line-height: 1.75; }
 .hl-bond { color: var(--color-accent); }

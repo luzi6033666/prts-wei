@@ -49,13 +49,23 @@ export function GradeTag({ g }: { g: PairAnalysis['grade'] }) {
   return <Tag tone={GRADE_TONE[g]} title="组合评分分级：按全部组合得分分位数划分（S 前 10%，A 前 30%，B 前 60%）">{GRADE_LABEL[g]}</Tag>;
 }
 
-export function LineupCard({ season, kind, l, title }: { season: string; kind?: RouteKind; l: LineupSummary; title?: string }) {
+/** Units given for free by the selected strategy (e.g. “暴躁铁皮”); already excluded from cost by the engine. */
+const giftedOf = (l: LineupSummary) => l.grantedIds ?? [];
+
+/** Small "= 实战稳定" tag listing the other routes that produced exactly this lineup. */
+function SameAs({ kinds }: { kinds?: RouteKind[] }) {
+  if (!kinds?.length) return null;
+  return <span className="ml-2 border border-line2 px-1 text-[10px] font-normal text-muted" title="这些路线算出的阵容与本卡完全相同，不再重复展示">= {kinds.map((k) => ROUTE_LABEL[k]).join(' / ')}</span>;
+}
+
+export function LineupCard({ season, kind, l, title, sameAs }: { season: string; kind?: RouteKind; l: LineupSummary; title?: string; sameAs?: RouteKind[] }) {
   const { op, bond } = names(season);
+  const gifted = giftedOf(l);
   return (
     <div className="frame cut">
       <div className="cut h-full bg-panel p-3">
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-          <div className="text-sm font-medium">{title ?? (kind ? ROUTE_LABEL[kind] : '阵容')}{kind && <span className="ml-2 text-[11px] text-muted">{ROUTE_DESC[kind]}</span>}</div>
+          <div className="text-sm font-medium">{title ?? (kind ? ROUTE_LABEL[kind] : '阵容')}<SameAs kinds={sameAs} />{kind && <span className="ml-2 text-[11px] text-muted">{ROUTE_DESC[kind]}</span>}</div>
           {!l.feasible && <Tag tone="warn">不可行：{l.missing.map((m) => `${bond.get(m.bondId)?.name}差${m.missing}`).join('、')}</Tag>}
         </div>
         <div className="mb-2 flex flex-wrap gap-1">
@@ -64,7 +74,8 @@ export function LineupCard({ season, kind, l, title }: { season: string; kind?: 
             return (
               <span key={id} className="inline-flex flex-col">
                 <OpLink season={season} id={id} />
-                {m && <span className="text-[10px] text-dim">{l.genericIds?.includes(id) ? <span className="text-accent2" title="不属于目标盟约，因叠层/联动价值入选；可按需替换">非成员组件</span> : m.roles.map((r) => ROLE_LABEL[r]).join('/') || '—'}{m.breaksActivation ? ' · 关键' : ''}</span>}
+                {gifted.includes(id) ? <span className="text-[10px] text-accent" title="所选策略免费给予的单位，不计入购买资金">策略赠送</span>
+                  : m && <span className="text-[10px] text-dim">{l.genericIds?.includes(id) ? <span className="text-accent2" title="不属于目标盟约，因叠层/联动价值入选；可按需替换">非成员组件</span> : m.roles.map((r) => ROLE_LABEL[r]).join('/') || '—'}{m.breaksActivation ? ' · 关键' : ''}</span>}
               </span>
             );
           })}
@@ -73,7 +84,7 @@ export function LineupCard({ season, kind, l, title }: { season: string; kind?: 
           <span>典型叠层/回合 <b className="text-ink">{l.stackTypical}</b></span>
           <span>保底/回合 <b className="text-ink">{l.stackFloor}</b></span>
           <span>一次性 <b className="text-ink">{l.oneShot}</b></span>
-          <span>购买资金 <b className="text-ink">{l.cost}</b></span>
+          <span title={gifted.length ? '不含策略赠送单位' : undefined}>购买资金 <b className="text-ink">{l.cost}</b>{gifted.length > 0 && <span className="text-dim">（不含策略赠送）</span>}</span>
           <span>受益成员 <b className="text-ink">{l.beneficiaries}</b></span>
           <span>最高阶 <b className="text-ink">{tierLabel(l.maxTier)}</b></span>
           <span>≥Ⅴ阶 <b className="text-ink">{l.highTierCount}</b></span>
@@ -104,22 +115,28 @@ export function LineupCard({ season, kind, l, title }: { season: string; kind?: 
 }
 
 export function Routes({ season, routes, collapse = true, lite = false }: { season: string; routes: Partial<Record<RouteKind, LineupSummary>>; collapse?: boolean; lite?: boolean }) {
-  const kinds = (['theory', 'stable', 'budget', 'ceiling'] as RouteKind[]).filter((k) => routes[k]);
-  const seen = new Map<string, RouteKind>();
+  const all = (['theory', 'stable', 'budget', 'ceiling'] as RouteKind[]).filter((k) => routes[k]);
+  // a route identical to an earlier one is not rendered again; the earlier card carries a "= X" tag instead
+  const first = new Map<string, RouteKind>();
+  const same = new Map<RouteKind, RouteKind[]>();
+  for (const k of all) {
+    const key = [...routes[k]!.opIds].sort().join(',');
+    const f = first.get(key);
+    if (f) same.set(f, [...(same.get(f) ?? []), k]); else first.set(key, k);
+  }
+  const kinds = all.filter((k) => [...first.values()].includes(k));
+  const { op } = names(season);
+  const line = (k: RouteKind, l: LineupSummary) => <><b className="text-ink">{ROUTE_LABEL[k]}</b><SameAs kinds={same.get(k)} /> <span className="text-muted">{l.opIds.map((id) => op.get(id)?.name).join('、')} · 叠层 {l.stackTypical}/回合 · 资金 {l.cost}</span></>;
   return (
-    <div className="grid gap-3 lg:grid-cols-2">
+    <div className={'grid items-start gap-3 ' + (kinds.length > 1 ? 'lg:grid-cols-2' : '')}>
       {kinds.map((k) => {
         const l = routes[k]!;
-        const key = [...l.opIds].sort().join(',');
-        const dup = seen.get(key); if (!dup) seen.set(key, k);
-        if (dup) return <div key={k} className="border border-dashed border-line2 p-3 text-xs text-muted"><b className="text-ink">{ROUTE_LABEL[k]}</b>：与「{ROUTE_LABEL[dup]}」为同一阵容。</div>;
-        if (!lite && (k === kinds[0] || !collapse)) return <LineupCard key={k} season={season} kind={k} l={l} />;
-        const { op } = names(season);
-        if (lite) return <p key={k} className="border border-line bg-panel p-2 text-xs"><b className="text-ink">{ROUTE_LABEL[k]}</b> <span className="text-muted">{l.opIds.map((id) => op.get(id)?.name).join('、')} · 叠层 {l.stackTypical}/回合 · 资金 {l.cost}</span></p>;
+        if (!lite && (k === kinds[0] || !collapse)) return <LineupCard key={k} season={season} kind={k} l={l} sameAs={same.get(k)} />;
+        if (lite) return <p key={k} className="border border-line bg-panel p-2 text-xs">{line(k, l)}</p>;
         return (
           <details key={k} className="border border-line bg-panel p-3 text-xs">
-            <summary className="cursor-pointer"><b className="text-ink">{ROUTE_LABEL[k]}</b> <span className="text-muted">{l.opIds.map((id) => op.get(id)?.name).join('、')} · 叠层 {l.stackTypical}/回合 · 资金 {l.cost}</span></summary>
-            <div className="mt-2"><LineupCard season={season} kind={k} l={l} /></div>
+            <summary className="cursor-pointer">{line(k, l)}</summary>
+            <div className="mt-2"><LineupCard season={season} kind={k} l={l} sameAs={same.get(k)} /></div>
           </details>
         );
       })}

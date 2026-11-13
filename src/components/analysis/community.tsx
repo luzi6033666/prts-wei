@@ -35,7 +35,7 @@ export function communityFor(season: string, pred: (it: CommunityItem) => boolea
   return loadCommunity(season)?.items.filter(pred) ?? [];
 }
 
-function SourceLinks({ season, refs }: { season: string; refs: { sourceId: string }[] }) {
+export function SourceLinks({ season, refs }: { season: string; refs: { sourceId: string }[] }) {
   const extra = loadCurated<{ id: string; name: string; url: string | null; version: string | null }[]>(season, 'sources-extra.json', []);
   return (
     <span className="text-[11px] text-dim">

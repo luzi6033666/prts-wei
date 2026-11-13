@@ -248,6 +248,7 @@ export default function Calculator({ season }: { season: string }) {
 
 function LineupView({ l, d, opName, bondMap, targets, season }: { l: Lineup; d: SeasonData; opName: Map<string, Operator>; bondMap: Map<string, SeasonData['bonds'][number]>; targets: string[]; season: string }) {
   const m = l.metrics;
+  const granted: string[] = m.grantedIds ?? [];
   return (
     <div className="space-y-3">
       <Box title="方案" right={!m.feasible ? <span className="text-xs text-warn">不可行：{m.missing.map((x) => `${bondMap.get(x.bondId)?.name}差${x.missing}`).join('、')}</span> : <span className="text-xs text-accent">目标盟约全部激活</span>}>
@@ -255,7 +256,7 @@ function LineupView({ l, d, opName, bondMap, targets, season }: { l: Lineup; d: 
           <span>典型叠层/回合 <b className="text-ink">{m.stackTypical.toFixed(1)}</b></span>
           <span>保底/回合 <b className="text-ink">{m.stackFloor.toFixed(1)}</b></span>
           <span>一次性 <b className="text-ink">{m.oneShot}</b></span>
-          <span>购买资金 <b className="text-ink">{m.cost}</b></span>
+          <span>购买资金 <b className="text-ink">{m.cost}</b>{granted.length > 0 && <span className="text-dim">（不含策略赠送）</span>}</span>
           <span>最高阶 <b className="text-ink">{tierLabel(m.maxTier)}</b></span>
           <span>激活盟约 <b className="text-ink">{m.activeCount}</b></span>
           <span>阶段效果 <b className="text-ink">{m.milestones.length}</b></span>
@@ -267,12 +268,12 @@ function LineupView({ l, d, opName, bondMap, targets, season }: { l: Lineup; d: 
           <thead><tr><th>干员</th><th>角色</th><th>激活盟约</th><th>目标盟约叠层</th><th className="text-right">边际贡献</th><th>可替代为</th></tr></thead>
           <tbody>{(l.members ?? []).map((x) => { const o = opName.get(x.opId)!; return (
             <tr key={x.opId}>
-              <td className="whitespace-nowrap">{isDiyId(x.opId) ? <span><span className="num mr-1 text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}<span className="ml-1 border border-accent2/60 px-1 text-[10px] text-accent2" title="自选干员：按 diy 数据的阶级/盟约计入激活；无卫戍特质，不产生叠层">自选</span></span> : <Link href={href.op(season, x.opId)} className="hover:text-accent"><span className="num mr-1 text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}</Link>}{x.breaksActivation && <span className="ml-1 border border-warn/60 px-1 text-[10px] text-warn" title="移除后目标盟约失效">关键</span>}{x.irreplaceable && <span className="ml-1 border border-warn px-1 text-[10px] text-warn">不可替代</span>}</td>
+              <td className="whitespace-nowrap">{isDiyId(x.opId) ? <span><span className="num mr-1 text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}<span className="ml-1 border border-accent2/60 px-1 text-[10px] text-accent2" title="自选干员：按 diy 数据的阶级/盟约计入激活；无卫戍特质，不产生叠层">自选</span></span> : <Link href={href.op(season, x.opId)} className="hover:text-accent"><span className="num mr-1 text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}</Link>}{granted.includes(x.opId) && <span className="ml-1 border border-accent/60 px-1 text-[10px] text-accent" title="所选策略第 1 回合免费给予，不计入购买资金">策略赠送</span>}{x.breaksActivation && <span className="ml-1 border border-warn/60 px-1 text-[10px] text-warn" title="移除后目标盟约失效">关键</span>}{x.irreplaceable && <span className="ml-1 border border-warn px-1 text-[10px] text-warn">不可替代</span>}</td>
               <td className="text-xs text-muted">{x.roles.map((r) => ROLE_LABEL[r]).join('、')}</td>
               <td className="text-xs">{x.activates.map((b) => bondMap.get(b)?.name).join('、')}</td>
               <td className="num text-xs">{Object.entries(x.stack).map(([b, v]) => `${bondMap.get(b)?.name} ${v}`).join('，') || '—'}{x.notes.length > 0 && <div className="text-[10px] text-dim">{x.notes.join('；')}</div>}</td>
               <td className="num text-right">{x.breaksActivation ? '激活必需' : x.marginal.toFixed(1)}</td>
-              <td className="text-xs text-muted">{x.substitute ? `${opName.get(x.substitute.opId)?.name}（${x.substitute.delta >= 0 ? '+' : ''}${x.substitute.delta.toFixed(1)}）` : '—'}</td>
+              <td className="text-xs text-muted">{x.substitute ? (Math.abs(x.substitute.delta) <= 0.05 ? `与 ${opName.get(x.substitute.opId)?.name} 等价，可互换` : `${opName.get(x.substitute.opId)?.name}（${x.substitute.delta >= 0 ? '+' : ''}${x.substitute.delta.toFixed(1)}）`) : '—'}</td>
             </tr>); })}</tbody>
         </table></div>
       </Box>
@@ -330,8 +331,8 @@ function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId
       {shop.length > 0 && (
         <div className="mt-3">
           <div className="mb-1 text-xs text-muted">调度中心升级（解包 shopLevelDataDict，B；“每回合 -1，升级后重置”来自 PRTS 帮助页，C）</div>
-          <div className="overflow-x-auto"><table className="tbl min-w-[480px]"><thead><tr><th>等级</th><th className="text-right">升到下一级所需资金（初始）</th><th className="text-right">刷新栏位</th><th className="text-right">装备栏位</th></tr></thead>
-            <tbody>{shop.map((s) => <tr key={s.level}><td className="num">{s.level}</td><td className="num text-right">{s.upgradePrice >= 99 ? '—（满级）' : s.upgradePrice}</td><td className="num text-right">{s.slots}</td><td className="num text-right">{s.items}</td></tr>)}</tbody></table></div>
+          <div className="overflow-x-auto"><table className="tbl min-w-[480px] table-fixed"><thead><tr><th className="w-[6em] text-right">等级</th><th className="text-right">升到下一级所需资金（初始）</th><th className="w-[7em] text-right">刷新栏位</th><th className="w-[7em] text-right">装备栏位</th></tr></thead>
+            <tbody>{shop.map((s) => <tr key={s.level}><td className="num text-right">{s.level}</td><td className="num text-right">{s.upgradePrice >= 99 ? '—（满级）' : s.upgradePrice}</td><td className="num text-right">{s.slots}</td><td className="num text-right">{s.items}</td></tr>)}</tbody></table></div>
           <p className="mt-1 text-[11px] text-dim">每回合基础资金收入未包含在客户端数据中，本站暂不推演资金曲线。</p>
           <div className="mt-3 border-t border-line pt-3">
             <div className="mb-1 text-sm text-ink">运营规划：升本时机与晋升奖励</div>

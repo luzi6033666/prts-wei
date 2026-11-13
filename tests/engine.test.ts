@@ -5,9 +5,11 @@ import { computeActivation } from '@/engine/activation';
 import { defaultContext, operatorStacking, estimateSkillCasts } from '@/engine/stacking';
 import { DEFAULT_ASSUMPTIONS } from '@/engine/assumptions';
 import { calculate, evaluateLineup, isGenericFor } from '@/engine/lineup';
-import { strategyGuide, analyzeAllPairs } from '@/engine/guides';
+import { strategyGuide, analyzeAllPairs, archetypeBonds, communityVariants, explicitBondCounts, type CommunityInput, type PlaybookInput } from '@/engine/guides';
+import fs from 'node:fs';
+import path from 'node:path';
 import { analyzePair } from '@/engine/synergy';
-import { bondAffinities } from '@/engine/affinity';
+import { bondAffinities, profileStrategy } from '@/engine/affinity';
 import { buildRelations } from '@/lib/relations';
 import { planOperation } from '@/engine/promotion';
 import { suggestPlacement } from '@/engine/placement';
@@ -352,5 +354,69 @@ describe('自选干员（DIY）', () => {
     const r = suggestPlacement(field, [{ id: 'diy.x', name: 'X', position: 'MELEE', profession: 'TANK', diy: true }], []);
     expect(field.grid[r.placements[0].r][r.placements[0].c]).toBe('C');
     expect(r.notes.some((n) => /自选干员 X/.test(n))).toBe(true);
+  });
+});
+describe('社区变种：盟约组合取自整理攻略成型阵容', () => {
+  const cur = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'curated', 'regulation-s1', f), 'utf8'));
+  let community: CommunityInput; let playbooks: PlaybookInput;
+  beforeAll(() => { community = cur('community.json'); playbooks = cur('guides.json'); });
+  const ab = (id: string) => archetypeBonds(d, community.items.find((x) => x.id === id)!, playbooks.items.find((g) => g.archetypeId === id));
+  it('原文写明的盟约人数可解析，否定句与层数不计', () => {
+    expect(explicitBondCounts(d, '达成3不屈3卡西米尔3乌萨斯2协防2突袭').map((e) => e.bondId)).toEqual([bond('不屈'), bond('卡西米尔'), bond('乌萨斯'), bond('协防干员'), bond('突袭')]);
+    expect(explicitBondCounts(d, '不需要凑六莱塔尼亚')).toEqual([]);
+    expect(explicitBondCounts(d, '大丑杀砾瞬间叠满999乌萨斯')).toEqual([]);
+    expect(explicitBondCounts(d, '凑满6名维多利亚干员')).toEqual([{ bondId: bond('维多利亚'), n: 6 }]);
+  });
+  it('002 二本森蚺精灵奥：莱塔尼亚不是核心，且列为未计入', () => {
+    const x = ab('community.002');
+    expect(x.source).toBe('playbook');
+    expect(x.bondIds).not.toContain(bond('莱塔尼亚'));
+    expect(x.bondIds).toEqual(expect.arrayContaining([bond('精准'), bond('奥术')]));
+    expect(x.notModelled.some((n) => n.bondId === bond('莱塔尼亚'))).toBe(true);
+  });
+  it('003 刷砾机：卡西米尔 + 不屈，乌萨斯标为转职；引擎阵容含砾', () => {
+    const x = ab('community.003');
+    expect(x.bondIds[0]).toBe(bond('卡西米尔'));
+    expect(x.bondIds).toContain(bond('不屈'));
+    expect(x.notModelled.find((n) => n.bondId === bond('乌萨斯'))?.reason).toMatch(/转职/);
+    const v = communityVariants(d, 'strat.band_mech', { items: community.items.filter((it) => it.id === 'community.003') }, 10, playbooks)[0];
+    expect(v.bondIds).toEqual(expect.arrayContaining([bond('卡西米尔'), bond('不屈')]));
+    expect(v.theory?.opIds).toContain(op('砾').id);
+    expect(v.playbook?.opIds).toContain(op('砾').id);
+    expect(v.overlap!.shared.length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('策略赠送单位与装备类策略', () => {
+  it('暴躁铁皮赠送的单位计 0 资金并标注', () => {
+    const r = calculate(d, { targetBondIds: [bond('卡西米尔')], strategyIds: ['strat.band_mech'], beamWidth: 10 });
+    const l = r.best.overall!;
+    const unit = op('“暴躁铁皮”').id;
+    expect(l.opIds).toContain(unit);
+    expect(l.metrics.grantedIds).toEqual([unit]);
+    const paid = l.opIds.filter((id) => id !== unit).reduce((s, id) => { const o = d.operators.find((x) => x.id === id)!; return s + (o.states.base.price?.buy ?? o.tier); }, 0);
+    expect(l.metrics.cost).toBe(paid);
+  });
+  it('策略赠送单位没有替代建议，也不会被换出', () => {
+    const r = calculate(d, { targetBondIds: [bond('卡西米尔')], strategyIds: ['strat.band_mech'], beamWidth: 10 });
+    const l = r.best.overall!;
+    const unit = op('“暴躁铁皮”').id;
+    const m = l.members!.find((x) => x.opId === unit)!;
+    expect(m.substitute).toBeNull();
+    expect(m.marginal).toBe(0);
+    expect((l.excludedWhy ?? []).every((x) => x.bestSwapOut !== unit)).toBe(true);
+  });
+  it('“装备时销毁”的道具不算装备类（集结指示、协力共进），电气化仍是装备类', () => {
+    const fam = (n: string) => profileStrategy(d.strategies.find((x) => x.name === n)!).families.map((f) => f.id);
+    expect(fam('集结指示')).not.toContain('equipment');
+    expect(fam('集结指示')).toContain('gain_unit');
+    expect(fam('协力共进')).not.toContain('equipment');
+    expect(fam('电气化！')).toContain('equipment');
+  });
+  it('暴躁铁皮不因“携带装备”首选维多利亚（赠送单位不是维多利亚成员）', () => {
+    const s = d.strategies.find((x) => x.name === '暴躁铁皮')!;
+    expect(bondAffinities(d, s).find((a) => a.bondId === bond('维多利亚'))).toBeUndefined();
+    const jes = d.strategies.find((x) => x.name === '集结指示')!;
+    expect(bondAffinities(d, jes).find((a) => a.bondId === bond('维多利亚'))?.evidence.some((e) => /携带装备/.test(e.text)) ?? false).toBe(false);
   });
 });
