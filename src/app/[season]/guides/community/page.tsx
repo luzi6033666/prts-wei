@@ -5,6 +5,7 @@ import { BondLink, names } from '@/components/analysis/common';
 import { loadCurated } from '@/lib/data';
 import { PartialTag, type Guide } from '@/components/analysis/GuideArticle';
 import { href } from '@/lib/format';
+import { loadUpdates } from '@/lib/research';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -29,6 +30,12 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   return (
     <div>
       <PageHead kicker="COMMUNITY · 社区攻略" title="社区流派与运营路线" sub="D 级社区经验，未经实测；语料来源与核对口径见下方「语料与口径」。" />
+      {(() => { const u = loadUpdates(season); return u && u.posts.length > 0 ? (
+        <a href={`/${season}/guides/updates/`} className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 border border-line bg-panel px-3 py-2 text-sm hover:border-accent">
+          <span className="text-accent">攻略动态 →</span>
+          <span className="text-xs text-muted">定期检索到的新帖（{u.posts.length} 篇），自动抽取、引文逐字核对，尚未并入下方流派</span>
+        </a>
+      ) : null; })()}
       <Section title="语料与口径">
         <div className="space-y-2 text-sm leading-relaxed text-muted">
           <p><b className="text-ink">语料来源。</b>B 站公开接口检索到的规程赛季（2026-11-08 起）攻略视频的标题、简介与置顶评论；森空岛帖子正文；森空岛帖子里的“一图流”等攻略图片（图片文字经 AI 转录，可能有识别错误）。视频画面与语音没有转录。</p>

@@ -1,0 +1,560 @@
+{
+ "_meta": {
+  "grade": "D",
+  "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
+  "lastRun": "2026-11-14T23:29+08:00",
+  "runs": [
+   {
+    "at": "2026-11-14T23:29+08:00",
+    "newDocuments": 21,
+    "postsWithClaims": 12,
+    "claims": 29,
+    "rejectedClaims": 7,
+    "failedBatches": 0,
+    "models": [
+     "gemini-3.8-flash-medium"
+    ]
+   }
+  ]
+ },
+ "posts": [
+  {
+   "postId": "skland:6487002",
+   "url": "https://www.skland.com/article?id=6487002",
+   "title": "新版卫戍协议谢拉格阵营萌新攻略（个人见解   1611字完整版)",
+   "author": "玄月币唐铺",
+   "date": "2026-11-14",
+   "platform": "森空岛",
+   "addedAt": "2026-11-14",
+   "claims": [
+    {
+     "type": "ban",
+     "archetype": "坚守迅捷谢拉格",
+     "subject": "青枳/霍尔海雅",
+     "phase": null,
+     "statement": "若青枳与霍尔海雅被ban，前期可用陨星叠迅捷，用旅骨、伺夜、空弦与黑键叠精准。",
+     "quotes": [
+      {
+       "postId": "skland:6487002",
+       "quote": "如果青枳与霍尔海雅被ban,那么前期可以通过陨星进行迅捷的叠层，旅骨，伺夜，空弦与黑键进行精准的叠层"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "坚守迅捷谢拉格",
+     "subject": "灵知/雪猎",
+     "phase": null,
+     "statement": "灵知是谢拉格阵营的核心控场大C，而雪猎则是对BOSS输出的主力干员。",
+     "quotes": [
+      {
+       "postId": "skland:6487002",
+       "quote": "因为玩谢拉格阵营的核心是灵知，迅捷叠层干员可以加快灵知的技力回复，而对BOSS输出主力是雪猎"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6484968",
+   "url": "https://www.skland.com/article?id=6484968",
+   "title": "一本奏神力！！！",
+   "author": "woasxel",
+   "date": "2026-11-14",
+   "platform": "森空岛",
+   "addedAt": "2026-11-14",
+   "claims": [
+    {
+     "type": "timeline",
+     "archetype": "一本复奏流",
+     "subject": null,
+     "phase": "1-6回合",
+     "statement": "一本凑两只对子不碰攒到5-6回合，3回合战力足够打3块钱悬赏，一本至多碰一次对子。",
+     "quotes": [
+      {
+       "postId": "skland:6484968",
+       "quote": "一本找两只不碰攒对子到5或者6回合，凑对子的同时优先凑一本战力牌，三回合战力足够就打三块钱"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "economy",
+     "archetype": "一本复奏流",
+     "subject": null,
+     "phase": "5回合",
+     "statement": "5回合花9块钱速升3本，碰对子找四阶叠层核心雅雅，抓到后主走精准奥术。",
+     "quotes": [
+      {
+       "postId": "skland:6484968",
+       "quote": "5回合花九块钱速升3本碰对子找四阶叠层核心，抓到雅雅直接走精准奥术为输出的主盟约"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "ban",
+     "archetype": "一本复奏流",
+     "subject": "霍尔海雅",
+     "phase": null,
+     "statement": "霍尔海雅被ban时，一本可对出云迹开灵巧，或找三阶青枳开迅捷。",
+     "quotes": [
+      {
+       "postId": "skland:6484968",
+       "quote": "雅雅ban了一本就对出云迹开灵巧或者找三阶青枳开迅捷"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "锏",
+     "phase": null,
+     "statement": "本期锏特性较弱且3技能伤害过低，莱塔尼亚和卡西米尔体系中均无抓取必要。",
+     "quotes": [
+      {
+       "postId": "skland:6484968",
+       "quote": "由于这一期锏的特性过于区了，导致三技能伤害过低不如不拿，所以莱塔尼亚和卡西米尔都没有抓锏的必要"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "bili:BV1mwsV61Ett",
+   "url": "https://www.bilibili.com/video/BV1mwsV61Ett",
+   "title": "【舟】卫戍森蚺：不屈卡大丑，这都是拿命堆出来的胜利啊。",
+   "author": "寻心述语",
+   "date": "2026-11-14",
+   "platform": "B 站",
+   "addedAt": "2026-11-14",
+   "claims": [
+    {
+     "type": "timeline",
+     "archetype": "不屈卡大丑",
+     "subject": "砾",
+     "phase": "2回合",
+     "statement": "第2回合直接升二本，二本主要抓砾和对讲机，其中砾的抓取优先级最高。",
+     "quotes": [
+      {
+       "postId": "bili:BV1mwsV61Ett",
+       "quote": "2T直接升二本，二本主要找砾和对讲机，砾优先级是最高的，其次是不屈弹射器和卡西米尔棋子这两个装备"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6483136",
+   "url": "https://www.skland.com/article?id=6483136",
+   "title": "[卫戍协议：规程] “坚守迅捷”谢拉格，耶拉才是真正的解法（已追加联机视频攻略）",
+   "author": "终结之暗",
+   "date": "2026-11-13",
+   "platform": "森空岛",
+   "addedAt": "2026-11-14",
+   "claims": [
+    {
+     "type": "bond_opinion",
+     "archetype": "坚守迅捷谢拉格",
+     "subject": "坚守",
+     "phase": null,
+     "statement": "3坚守盟约除了提供阻挡和生存外，还能对敌人施加40%脆弱增伤。",
+     "quotes": [
+      {
+       "postId": "skland:6483136",
+       "quote": "3坚守不光能提供阻挡和生存，还能提供对敌人的40%脆弱"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "坚守迅捷谢拉格",
+     "subject": null,
+     "phase": "前2本",
+     "statement": "前2本集齐角峰、哈洛德、雪猎后立刻升本，不来也不硬等，直接上3本继续找并碰灵知。",
+     "quotes": [
+      {
+       "postId": "skland:6483136",
+       "quote": "前2本只要拿到所需的3个干员（角峰、哈洛德、雪猎）就立马升本，实在不来也不要硬等，升到3本继续找"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "坚守迅捷谢拉格",
+     "subject": "雪猎",
+     "phase": null,
+     "statement": "雪猎携带1技能不仅可以通过迅捷盟约给队友充能，自身伤害表现也不低。",
+     "quotes": [
+      {
+       "postId": "skland:6483136",
+       "quote": "不要小看雪猎，带1技能既可以利用迅捷给队友充能，伤害也不低"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6482984",
+   "url": "https://www.skland.com/article?id=6482984",
+   "title": "基于大变精灵坚的倒转可能性",
+   "author": "久留喵",
+   "date": "2026-11-13",
+   "platform": "森空岛",
+   "addedAt": "2026-11-14",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "大变精灵坚",
+     "subject": "大变",
+     "phase": null,
+     "statement": "以策略「大变」组建精灵坚，道中防守强力能兜底，后期具备倒转的可能性。",
+     "quotes": [
+      {
+       "postId": "skland:6482984",
+       "quote": "不得不说大变真的太好玩了，最有想象力的分队"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "大变精灵坚",
+     "subject": "承曦格雷伊",
+     "phase": null,
+     "statement": "承曦格雷伊是转精准的基础组件且具备精灵盟约，2技能道中守线能力优秀。",
+     "quotes": [
+      {
+       "postId": "skland:6482984",
+       "quote": "电狗（狙击镜批发是转精准的基础，还有高贵的精灵户口，2技能道中守线优秀"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6482761",
+   "url": "https://www.skland.com/article?id=6482761",
+   "title": "标题：真·轮椅阵容！「卫戍协议」乌萨斯冻河+塔露拉，有手就行无脑通关🔥",
+   "author": "宁晓梦",
+   "date": "2026-11-13",
+   "platform": "森空岛",
+   "addedAt": "2026-11-14",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "乌萨斯冻河塔露拉",
+     "subject": null,
+     "phase": null,
+     "statement": "乌萨斯轮椅体系核心为前期依靠冻河叠层，后期拿到塔露拉直接清屏锁血通关。",
+     "quotes": [
+      {
+       "postId": "skland:6482761",
+       "quote": "前期靠冻河叠层，后期靠塔露拉清屏"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "economy",
+     "archetype": "乌萨斯冻河塔露拉",
+     "subject": "真理",
+     "phase": "1-6回合",
+     "statement": "前期购买1费真理凑羁绊数，3张卡花费3费，用完后直接卖出不亏钱。",
+     "quotes": [
+      {
+       "postId": "skland:6482761",
+       "quote": "真理（1块钱）买来凑数，3张卡才3费，用完直接卖不亏"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "乌萨斯冻河塔露拉",
+     "subject": "冻河",
+     "phase": "7-10回合",
+     "statement": "7-10回合中期必须在10回合前搜到冻河，冻河到手后基本可以稳定保住血量。",
+     "quotes": [
+      {
+       "postId": "skland:6482761",
+       "quote": "中期（7-10回合）：重中之重，必须在10回合前找到“冻河”！ 冻河一出，这把基本就稳了"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6482716",
+   "url": "https://www.skland.com/article?id=6482716",
+   "title": "莱塔尼亚奥术转",
+   "author": "宁晓梦",
+   "date": "2026-11-13",
+   "platform": "森空岛",
+   "addedAt": "2026-11-14",
+   "claims": [
+    {
+     "type": "bond_opinion",
+     "archetype": "莱塔尼亚奥术转",
+     "subject": "莱塔尼亚/奥术",
+     "phase": null,
+     "statement": "以3莱塔尼亚攻速增益放大3奥术的高额法穿并搭配3精准，不需要硬凑6莱塔尼亚。",
+     "quotes": [
+      {
+       "postId": "skland:6482716",
+       "quote": "用 3莱塔尼亚 的攻速与召唤物增益，去放大 3奥术 的高额法术穿透，再搭配 3精准 进一步强化输出。这套体系不需要硬追6莱"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "莱塔尼亚奥术转",
+     "subject": null,
+     "phase": "8-9回合",
+     "statement": "血量健康后8-9回合升4本，全力搜霍尔海雅、黑键和火山羊，必抓车尔尼拿装备。",
+     "quotes": [
+      {
+       "postId": "skland:6482716",
+       "quote": "中期（8-9回合）：血量健康后升4本，全力搜霍尔海雅、黑键和火山羊"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "莱塔尼亚奥术转",
+     "subject": "艾雅法拉/霍尔海雅",
+     "phase": null,
+     "statement": "火山羊为绝对主力法伤输出，霍尔海雅同时享受精准与奥术盟约，是中期必抓支点。",
+     "quotes": [
+      {
+       "postId": "skland:6482716",
+       "quote": "火山羊（艾雅法拉）是绝对主力输出；霍尔海雅（肥蛇）同时吃精准和奥术，是中期支点，必抓"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6482233",
+   "url": "https://www.skland.com/article?id=6482233",
+   "title": "卫戍协议版本答案——复奏莱塔尼亚死芒",
+   "author": "泰拉生鲜研究所",
+   "date": "2026-11-13",
+   "platform": "森空岛",
+   "addedAt": "2026-11-14",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "复奏莱塔尼亚死芒",
+     "subject": "复奏",
+     "phase": null,
+     "statement": "复奏莱塔尼亚死芒通过复奏被动频繁凑对子白嫖干员，前中期强度稳定在线。",
+     "quotes": [
+      {
+       "postId": "skland:6482233",
+       "quote": "利用复奏的被动来凑对子频繁的找调度中心白嫖干员，然后因为我们一直在找对子，所以前期的强度也是非常在线的"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "复奏莱塔尼亚死芒",
+     "subject": "卡涅利安/艾雅法拉/黑键",
+     "phase": null,
+     "statement": "前期依靠卡涅利安输出，中期依靠小羊黑键输出，后期寻找转职给高层数大C打播报。",
+     "quotes": [
+      {
+       "postId": "skland:6482233",
+       "quote": "前期靠卡涅利安输出，中期靠小羊黑键输出，后期只需要找转职给相对于高层数的大C就行了"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6481850",
+   "url": "https://www.skland.com/article?id=6481850",
+   "title": "大嘴莫布可能是能比肩复奏的策略",
+   "author": "雨泽谷",
+   "date": "2026-11-13",
+   "platform": "森空岛",
+   "addedAt": "2026-11-14",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "大嘴莫布",
+     "phase": null,
+     "statement": "大嘴莫布策略泛用性较高且对策性强，整体强度评价属于超大杯上。",
+     "quotes": [
+      {
+       "postId": "skland:6481850",
+       "quote": "大嘴莫布策略泛用性较高，对策性较强，总的来说属于超大杯上"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "大嘴莫布",
+     "phase": null,
+     "statement": "大嘴莫布每回合花1块钱使一名干员战斗中精锐，不可触发休整期/获得类效果但可双倍叠层。",
+     "quotes": [
+      {
+       "postId": "skland:6481850",
+       "quote": "大嘴莫布的效果是每回合可以花费1块钱使一名干员在战斗开始时精锐持续至战斗结束"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "云迹",
+     "phase": null,
+     "statement": "云迹能同时叠灵巧与奇迹盟约，在大嘴莫布等体系中属于首推的关键干员。",
+     "quotes": [
+      {
+       "postId": "skland:6481850",
+       "quote": "在这之中，我们首推云迹，既能叠灵巧又能叠奇迹"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6481398",
+   "url": "https://www.skland.com/article?id=6481398",
+   "title": "快来玩伊比利亚坚守聚合，不需要奥术精准",
+   "author": "络绎喽",
+   "date": "2026-11-13",
+   "platform": "森空岛",
+   "addedAt": "2026-11-14",
+   "claims": [
+    {
+     "type": "timeline",
+     "archetype": "伊比利亚坚守聚合",
+     "subject": "蓝毒/旅骨",
+     "phase": "3本",
+     "statement": "三本D出2星蓝毒和旅骨后再上本，策略推荐罗素和苏苏洛，不需要五本六本卡。",
+     "quotes": [
+      {
+       "postId": "skland:6481398",
+       "quote": "三本d到2星蓝毒和旅骨再上本，策略推荐罗素和苏苏洛，不需要五本六本的伊比利亚卡"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "bili:BV1VNWB6oECu",
+   "url": "https://www.bilibili.com/video/BV1VNWB6oECu",
+   "title": "【卫戍协议】雅拉速本抓佩佩，通关只叠副盟约，生存输出全都有，千层精灵萨聚奥",
+   "author": "冻月QWQ",
+   "date": "2026-11-13",
+   "platform": "B 站",
+   "addedAt": "2026-11-14",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": "雅拉速本千层精灵萨聚奥",
+     "subject": "雅拉",
+     "phase": null,
+     "statement": "雅拉策略每回合提供3次特殊刷新，能稳定获取高阶牌，相比复奏策略更稳定。",
+     "quotes": [
+      {
+       "postId": "bili:BV1VNWB6oECu",
+       "quote": "选雅拉策略，每回合3次特殊刷新可以稳定获取高阶牌。相比复奏更稳定"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "ban",
+     "archetype": "雅拉速本千层精灵萨聚奥",
+     "subject": "佩佩/霍尔海雅",
+     "phase": null,
+     "statement": "萨尔贡佩佩和霍尔海雅是千层精灵萨聚奥的核心叠层干员，绝对不能被ban。",
+     "quotes": [
+      {
+       "postId": "bili:BV1VNWB6oECu",
+       "quote": "萨尔贡佩佩和霍尔海雅是叠层核心，一定不可以被ban"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "economy",
+     "archetype": "雅拉速本千层精灵萨聚奥",
+     "subject": null,
+     "phase": "5回合",
+     "statement": "5回合拉4本会差1块钱需卖干员升本，若打2金币悬赏或有经济道具则无需卖干员。",
+     "quotes": [
+      {
+       "postId": "bili:BV1VNWB6oECu",
+       "quote": "悬赏最好拿一金币求稳，5回合拉4本会差一块，需要卖干员升本。如果打两金币悬赏或者有经济道具，就不用卖干员升本"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "大盟约/小盟约",
+     "phase": null,
+     "statement": "本赛季大盟约效果较弱，而小盟约叠层速度更快，推荐弃用6人大盟约转叠小盟约。",
+     "quotes": [
+      {
+       "postId": "bili:BV1VNWB6oECu",
+       "quote": "这期卫的大盟约效果都很弱，反而叠小盟约的叠层速度快了很多。索性直接抛弃6人大盟约，转战叠层小盟约"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "bili:BV1diWo67ESV",
+   "url": "https://www.bilibili.com/video/BV1diWo67ESV",
+   "title": "二重奏发工资，黑键奶羊数人头｜卫戍协议复奏 × 莱塔尼亚",
+   "author": "鲸鲸女儿真可爱",
+   "date": "2026-11-12",
+   "platform": "B 站",
+   "addedAt": "2026-11-14",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "二重奏",
+     "phase": null,
+     "statement": "复奏分队的「二重奏」效果为每回合第一次晋升精锐时额外获得一份奖励。",
+     "quotes": [
+      {
+       "postId": "bili:BV1diWo67ESV",
+       "quote": "而让它们转起来的钱，来自复奏的「二重奏」——每回合第一次晋升精锐，多拿一份奖励"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  }
+ ]
+}

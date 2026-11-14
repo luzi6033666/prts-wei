@@ -1,0 +1,54 @@
+#!/bin/bash
+# Scheduled community refresh: crawl -> agy extraction of NEW posts -> tests -> build -> deploy -> commit/push.
+# Publishes only when every gate passes; on any failure the data files are restored and nothing is deployed.
+# usage: scripts/research/refresh.sh [--dry]    (--dry: stop after the gates, no deploy / commit)
+set -uo pipefail
+export PATH="/root/.local/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+cd "$ROOT" || exit 1
+LOG_DIR="$HOME/.local/state/protocol-lab"; mkdir -p "$LOG_DIR"
+LOG="$LOG_DIR/refresh.log"
+exec 9>"$LOG_DIR/refresh.lock"
+flock -n 9 || { echo "[$(date '+%F %T')] another refresh is running" >> "$LOG"; exit 0; }
+exec >> "$LOG" 2>&1
+echo "===== $(date '+%F %T') refresh start (${1:-live})"
+
+DATA=(data/curated/regulation-s1/updates.json raw/community/corpus/corpus_index.json raw/community/skland_posts.json raw/community/bili_videos.json raw/community/updates/state.json)
+restore() {
+  echo "!! $1 — restoring data files, nothing deployed"
+  for f in "${DATA[@]}"; do
+    if git ls-files --error-unmatch "$f" >/dev/null 2>&1; then git checkout -- "$f"; else rm -f "$f"; fi
+  done
+  git checkout -- data/derived reports/validation 2>/dev/null
+  exit 1
+}
+
+if [ -n "$(git status --porcelain -- src scripts tests package.json)" ]; then
+  echo "!! working tree has uncommitted source changes; skipping this run"; exit 1
+fi
+
+OUT=$(python3 scripts/research/refresh.py) || { echo "$OUT"; restore "refresh.py failed"; }
+echo "$OUT"
+NEW=$(echo "$OUT" | sed -n 's/^REFRESH new_posts=\([0-9]*\).*/\1/p' | tail -1)
+if [ "${NEW:-0}" = "0" ]; then
+  if [ -z "$(git status --porcelain -- raw/community/updates/state.json data/curated/regulation-s1/updates.json)" ]; then
+    # nothing was processed: drop the crawler's stat-only churn
+    git checkout -- raw/community/skland_posts.json raw/community/bili_videos.json 2>/dev/null
+    echo "no new documents; done"; exit 0
+  fi
+  # new documents were read but yielded no verifiable claim: record them as seen, nothing to deploy
+  git add "${DATA[@]}" && git commit -q -m "chore(updates): 增量检索 $(date +%F)（无可发布的新结论）" && git push -q origin main
+  echo "new documents processed, no verified claims; recorded"; exit 0
+fi
+
+npm run -s test:py   || restore "python tests failed"
+npx vitest run >/dev/null 2>&1 || restore "vitest failed"
+npm run -s build >/dev/null 2>&1 || restore "build failed"
+[ -f "out/regulation-s1/guides/updates/index.html" ] || restore "updates page missing from build"
+
+if [ "${1:-}" = "--dry" ]; then echo "dry run: gates passed, $NEW new posts; not deploying"; exit 0; fi
+
+npm run -s deploy 2>&1 | tail -4 || restore "deploy failed"
+git add "${DATA[@]}" data/derived reports/validation
+git commit -q -m "chore(updates): 攻略动态增量更新 $(date +%F)（$NEW 篇新帖，agy 抽取，引文逐字核对）" && git push -q origin main
+echo "===== $(date '+%F %T') published $NEW new posts"

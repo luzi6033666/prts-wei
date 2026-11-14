@@ -4,7 +4,7 @@ import { getView } from '@/lib/view';
 import { PHASE_LABEL } from '@/lib/format';
 import { Tag } from './ui';
 import { BondChip } from './BondChip';
-import { loadCoreBondStacks, loadRunGuides, orderedPairs } from '@/lib/research';
+import { loadCoreBondStacks, loadRunGuides, loadUpdates, orderedPairs } from '@/lib/research';
 
 function EntryCard({ n, kicker, title, sub, counts, to }: { n: string; kicker: string; title: string; sub: string; counts?: string; to: string }) {
   return (
@@ -28,6 +28,7 @@ export default function SeasonHome({ season }: { season: string }) {
   const hasGuides = !!loadDerived(season);
   const stacks = hasGuides ? loadCoreBondStacks(season) : null;
   const runs = hasGuides ? loadRunGuides(season) : null;
+  const updates = hasGuides ? loadUpdates(season) : null;
   const kind = new Map(d.bonds.map((b) => [b.id, b]));
   const quick: { to: string; title: string; sub: string }[] = hasGuides ? [
     { to: '/' + season + '/guides/ban/', title: '模拟 ban 位', sub: '勾选本局可用盟约，看哪些大盟约还好打、推荐哪些指令' },
@@ -95,6 +96,13 @@ export default function SeasonHome({ season }: { season: string }) {
             })}
           </div>
         </section>
+      )}
+
+      {updates && updates.posts.length > 0 && (
+        <p className="mt-4 border border-line bg-panel px-3 py-2 text-sm" id="home-updates">
+          <Link href={'/' + season + '/guides/updates/'} className="lnk">攻略动态 →</Link>
+          <span className="ml-2 text-xs text-muted">定期检索新帖，已收录 {updates.posts.length} 篇{updates._meta.lastRun ? '，最近检索 ' + updates._meta.lastRun.slice(0, 10) : ''} · 自动抽取，未经人工复查</span>
+        </p>
       )}
 
       <p className="mt-6 text-xs text-dim">

@@ -55,3 +55,12 @@ export function loadRunGuides(season: string): RunGuides | null {
 export const runSlug = (archetypeId: string) => archetypeId.replace(/^community\./, '');
 export const runHref = (season: string, archetypeId: string) => `/${season}/guides/run/${encodeURIComponent(runSlug(archetypeId))}/`;
 export const EGIR_BOND = 'bond.egirShip';
+
+/** 攻略动态: claims agy extracted from NEW posts (scripts/research/refresh.py). Verbatim-checked, not human-reviewed. */
+export interface UpdateClaim { type: string; archetype: string | null; archetypeId: string | null; subject: string | null; phase: string | null; statement: string; quotes: Cite[] }
+export interface UpdatePost { postId: string; url: string | null; title: string | null; author: string | null; date: string | null; platform: string; addedAt: string; claims: UpdateClaim[] }
+export interface UpdatesFile { _meta: { grade?: string; note?: string; lastRun?: string; runs?: { at: string; newDocuments: number; postsWithClaims: number; claims: number; rejectedClaims: number; failedBatches: number; models: string[] }[] }; posts: UpdatePost[] }
+export function loadUpdates(season: string): UpdatesFile | null {
+  const f = loadCurated<UpdatesFile | null>(season, "updates.json", null);
+  return f && Array.isArray(f.posts) ? f : null;
+}

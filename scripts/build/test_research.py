@@ -60,5 +60,52 @@ class ResearchLayer(unittest.TestCase):
         self.assertGreater(seen, 100)
 
 
+class UpdatesFeed(unittest.TestCase):
+    """攻略动态 (scripts/research/refresh.py): automatic, so the guard is strict."""
+
+    def test_published_quotes_are_exact_substrings_of_their_posts(self):
+        p = br.CURATED / 'updates.json'
+        if not p.exists():
+            self.skipTest('尚未运行过增量检索')
+        import sys
+        sys.path.insert(0, str(ROOT / 'scripts' / 'research'))
+        import refresh
+        doc = br.load(p)
+        corpus = br.load(br.CORPUS)
+        self.assertEqual(doc['_meta'].get('grade'), 'D')
+        for post in doc['posts']:
+            self.assertIn(post['postId'], corpus)
+            self.assertEqual(post['url'], corpus[post['postId']]['url'])
+            self.assertTrue(post['claims'])
+            for c in post['claims']:
+                self.assertTrue(c['statement'])
+                self.assertTrue(c['quotes'])
+                self.assertTrue(refresh.numbers_supported(c['statement'], c['quotes']), c['statement'])
+                for q in c['quotes']:
+                    self.assertIn(q['quote'], corpus[q['postId']]['text'])
+
+    def test_locate_returns_the_original_span_or_nothing(self):
+        import sys
+        sys.path.insert(0, str(ROOT / 'scripts' / 'research'))
+        import refresh
+        text = '前期，先抓 云迹；然后（第3回合）升二本。之后看牌。'
+        self.assertEqual(refresh.locate(text, '先抓云迹,然后第3回合升二本'), '先抓 云迹；然后（第3回合）升二本')
+        self.assertIsNone(refresh.locate(text, '先抓云迹然后第4回合升二本'))
+        self.assertIsNone(refresh.locate(text, '云迹'))  # too short to count as evidence
+        idx = {'skland:1': {'text': text}}
+        ok, bad = refresh.verify_claims({'claims': [
+            {'type': 'timeline', 'statement': '第3回合升二本', 'evidence': [{'post_id': 'skland:1', 'quote': '然后第3回合升二本'}]},
+            {'type': 'timeline', 'statement': '编造的', 'evidence': [{'post_id': 'skland:1', 'quote': '第9回合直接升六本找核心'}]},
+            {'type': 'timeline', 'statement': '别的帖子', 'evidence': [{'post_id': 'skland:2', 'quote': '然后第3回合升二本'}]},
+            {'type': 'nonsense', 'statement': 'x', 'evidence': [{'post_id': 'skland:1', 'quote': '然后第3回合升二本'}]},
+        ]}, idx, {'skland:1'})
+        self.assertEqual((len(ok), bad), (1, 3))
+        q = [{'postId': 'skland:1', 'quote': '5回合花九块钱速升3本，灵巧炎需要火陈作为主输出'}]
+        self.assertTrue(refresh.numbers_supported('5回合花9块钱速升三本', q))
+        self.assertFalse(refresh.numbers_supported('火陈可打出50%播报', q))
+        self.assertTrue(refresh.numbers_supported('灵巧炎以火陈为主输出', q))
+        self.assertEqual(ok[0]['quotes'], [{'postId': 'skland:1', 'quote': '然后（第3回合）升二本'}])
+
+
 if __name__ == '__main__':
     unittest.main()

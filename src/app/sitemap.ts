@@ -8,7 +8,7 @@ import { loadRunGuides, runHref } from '@/lib/research';
 
 export const dynamic = 'force-static';
 const BASE = 'https://prts.luzi66.de';
-const SECTIONS = ['', 'bonds/', 'operators/', 'diy/', 'strategies/', 'equipment/', 'events/', 'enemies/', 'maps/', 'modes/', 'graph/', 'guides/', 'guides/ban/', 'guides/combos/', 'guides/stacking/', 'guides/community/', 'guides/run/', 'guides/core-stacks/', 'calculator/', 'wiki/'];
+const SECTIONS = ['', 'bonds/', 'operators/', 'diy/', 'strategies/', 'equipment/', 'events/', 'enemies/', 'maps/', 'modes/', 'graph/', 'guides/', 'guides/ban/', 'guides/combos/', 'guides/stacking/', 'guides/community/', 'guides/run/', 'guides/core-stacks/', 'guides/updates/', 'calculator/', 'wiki/'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const current = getIndex().current;
