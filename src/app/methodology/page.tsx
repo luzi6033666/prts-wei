@@ -37,37 +37,62 @@ export default function Page() {
         </Panel>
       </Section>
       <Section title="攻略引擎算法" code="M-03b" note="完整版本见仓库 docs/algorithm.md">
-        <div className="space-y-3 text-sm leading-relaxed text-muted">
-          <div><b className="text-ink">① 特质组件解析。</b>把每条干员特质、策略和装备效果文本解析为结构化组件：触发时机、事件、目标盟约、层数、每回合/每场上限、是否需已激活、是否为临时层数。构建时与解包 blackboard 的 bond_add_count / max_add_count_per_battle 逐条比对，当前赛季 0 差异。</div>
-          <div><b className="text-ink">② 叠层模型。</b>每个叠层来源给出四个数：一次性、保底/回合、典型/回合、上限/回合，并标注可靠性（确定触发 / 依赖技能循环 / 依赖战斗条件 / 依赖运营状态）。
-            <ul className="mt-1 list-disc pl-5 text-xs">
+        <div className="space-y-5 text-sm leading-relaxed text-muted">
+          <div className="space-y-2">
+            <h3 className="text-sm font-medium text-ink">① 特质组件解析</h3>
+            <p>把每条干员特质、策略和装备效果文本解析为结构化组件：触发时机、事件、目标盟约、层数、每回合/每场上限、是否需已激活、是否为临时层数。</p>
+            <p>构建时与解包 blackboard 的 bond_add_count / max_add_count_per_battle 逐条比对，当前赛季 0 差异。</p>
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-sm font-medium text-ink">② 叠层模型</h3>
+            <p>每个叠层来源给出四个数：一次性、保底/回合、典型/回合、上限/回合，并标注可靠性（确定触发 / 依赖技能循环 / 依赖战斗条件 / 依赖运营状态）。</p>
+            <ul className="list-disc pl-5 text-xs">
               <li>技能类按自然回复技力模型估算开启次数：1 + ⌊(T − (技力消耗 − 初始技力)) / (技力消耗 + 持续时间)⌋。</li>
               <li>条件触发类按“上限 × 达成比例”估算。</li>
               <li>运营类按可调假设估算（每回合获得干员数、刷新次数等）。</li>
               <li>临时层数不计入固定层数。</li>
             </ul>
-            这些假设都不是游戏数据，计算器中可以修改。</div>
-          <div><b className="text-ink">③ 盟约激活。</b>按场上不同干员计数。【远见】【投资人】整备区也计入；【绝技】按精锐数；【独行】在场 2 名及以上即失效。【调和】使场上已有成员的核心盟约 +1，但默认不计入“6 名不同”阶段（该点未知，可切换）。</div>
-          <div><b className="text-ink">④ 盟约组合评分</b>（205 组）。由五项相加：
-            <ul className="mt-1 list-disc pl-5 text-xs">
+            <p>这些假设都不是游戏数据，计算器中可以修改。</p>
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-sm font-medium text-ink">③ 盟约激活</h3>
+            <p>按场上不同干员计数。【远见】【投资人】整备区也计入；【绝技】按精锐数；【独行】在场 2 名及以上即失效。【调和】使场上已有成员的核心盟约 +1，但默认不计入“6 名不同”阶段（该点未知，可切换）。</p>
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-sm font-medium text-ink">④ 盟约组合评分</h3>
+            <p>（205 组）。由五项相加：</p>
+            <ul className="list-disc pl-5 text-xs">
               <li>干员重合（×2.5，上限 10）；</li>
               <li>交叉叠层（双向 ×2，单向 ×0.75）；</li>
               <li>事件联动（一侧产生的事件被另一侧特质消费，每个消费方 ×2，上限 6）；</li>
               <li>叠层效率（上限 3）；</li>
               <li>成型难度（所需战场位越少越高，上限 2）。</li>
             </ul>
-            泛用叠层干员（层数最多的盟约、全部核心盟约等）不计入联动。按分位数分级：S 前 10%、A 前 30%、B 前 60%，其余为 C。另有“特定条件成立”（满编时放不下）和“不推荐”（零联动）两档。</div>
-          <div><b className="text-ink">⑤ 阵容计算器。</b>
-            <ul className="mt-1 list-disc pl-5 text-xs">
+            <p>泛用叠层干员（层数最多的盟约、全部核心盟约等）不计入联动。</p>
+            <p>按分位数分级：S 前 10%、A 前 30%、B 前 60%，其余为 C。</p>
+            <p>另有“特定条件成立”（满编时放不下）和“不推荐”（零联动）两档。</p>
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-sm font-medium text-ink">⑤ 阵容计算器</h3>
+            <ul className="list-disc pl-5 text-xs">
               <li>候选集：目标盟约成员、目标盟约叠层者、位置类或泛用叠层干员、锁定干员。</li>
               <li>对 7 个目标（综合、叠层、成本、成型难度、代理战斗力、多盟约、满编）分别做束搜索，宽度 40、深度等于战场位数。</li>
               <li>所有阵容用同一套指标评价；目标盟约必须激活，这是硬约束。</li>
               <li>输出每个目标的最优阵容和 Pareto 前沿（比较维度：叠层、资金、难度、代理战斗力、激活数）。</li>
               <li>同时给出每名成员的边际贡献、移除后是否失效、最佳替代，以及落选干员的最佳换入结果和原因。</li>
             </ul>
-            “战斗力”是代理指标（阶级和 + 阶段数 + 激活数），不是伤害计算。</div>
-          <div><b className="text-ink">⑥ 策略反向推荐。</b>策略与盟约的亲和度只来自三类证据：解包 relateBondList 或文本点名；事件产生→消费；触发族（获得时、休整期结束时、精锐、装备、刷新、单名干员所有盟约）。取亲和度最高的核心盟约，配上最佳附加盟约，再运行计算器，得到四条路线：理论最优、实战稳定（保底占比最高）、低成本、高上限（满编）。与任何盟约都无联动的策略会明确标注为“通用策略”。</div>
-          <div><b className="text-ink">⑦ 测试。</b>tests/engine.test.ts 共 27 项，覆盖激活条件、叠层计算、多盟约、人数上限、已拥有限制、替换后结果变化、策略联动、关系双向一致。</div>
+            <p>“战斗力”是代理指标（阶级和 + 阶段数 + 激活数），不是伤害计算。</p>
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-sm font-medium text-ink">⑥ 策略反向推荐</h3>
+            <p>策略与盟约的亲和度只来自三类证据：解包 relateBondList 或文本点名；事件产生→消费；触发族（获得时、休整期结束时、精锐、装备、刷新、单名干员所有盟约）。</p>
+            <p>取亲和度最高的核心盟约，配上最佳附加盟约，再运行计算器，得到四条路线：理论最优、实战稳定（保底占比最高）、低成本、高上限（满编）。</p>
+            <p>与任何盟约都无联动的策略会明确标注为“通用策略”。</p>
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-sm font-medium text-ink">⑦ 测试</h3>
+            <p>tests/engine.test.ts 共 27 项，覆盖激活条件、叠层计算、多盟约、人数上限、已拥有限制、替换后结果变化、策略联动、关系双向一致。</p>
+          </div>
         </div>
       </Section>
       <Section id="mechanics" title="通用机制规则（当前赛季）" code="M-05" note={mf ? '共 ' + mf.items.length + ' 条机制条目：' + Object.entries(byStatus).map(([k, n]) => (MECH_STATUS[k]?.label ?? k) + ' ' + n).join(' / ') : undefined}>

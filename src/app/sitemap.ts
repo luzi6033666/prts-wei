@@ -6,7 +6,7 @@ import { mapSlug } from '@/lib/enemies';
 
 export const dynamic = 'force-static';
 const BASE = 'https://prts.luzi66.de';
-const SECTIONS = ['', 'bonds/', 'operators/', 'diy/', 'strategies/', 'equipment/', 'events/', 'enemies/', 'maps/', 'modes/', 'graph/', 'guides/', 'guides/combos/', 'guides/stacking/', 'calculator/'];
+const SECTIONS = ['', 'bonds/', 'operators/', 'diy/', 'strategies/', 'equipment/', 'events/', 'enemies/', 'maps/', 'modes/', 'graph/', 'guides/', 'guides/combos/', 'guides/stacking/', 'calculator/', 'wiki/'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const current = getIndex().current;

@@ -19,9 +19,11 @@ export default async function Page({ params }: P) {
   const { season, slug } = await params;
   const it = loadCommunity(season)?.items.find((x) => x.id === 'community.' + decodeURIComponent(slug));
   if (!it) notFound();
+  const hasBranch = (it.grounded ?? []).some((c) => c.branch);
   return (
     <div>
-      <PageHead kicker="COMMUNITY · 逐条结论" title={it.name} sub={<a className="lnk text-xs" href={communityHref(season, it.id)}>← 返回玩法攻略</a>} />
+      <PageHead kicker="COMMUNITY · 逐条结论" title={it.name}
+        sub={<span className="text-xs text-muted">{hasBranch && '本页区分主线结论与另一套打法的分支结论。 '}<a className="lnk" href={communityHref(season, it.id)}>← 返回玩法攻略</a></span>} />
       <CommunityCard season={season} it={it} />
     </div>
   );

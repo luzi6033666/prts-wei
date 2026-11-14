@@ -246,21 +246,23 @@ def load_overrides(idx, game):
 
 
 def load_video_overrides(vids, idx):
-    """Video-level manual fixes (drop / clearVariant / setVariant). Videos are picked after the text
-    overrides, so they live in a separate list. guide uses community.NNN, same as edits. Evidence must
-    be a corpus post id (or a bvid present in bili_videos.json). Fails hard if malformed."""
+    """Video-level manual fixes (drop / clearVariant / setVariant / setBranch). Videos are picked after
+    the text overrides, so they live in a separate list. setBranch marks a video as belonging to a
+    DIFFERENT playstyle (branch), shown as a 分支 badge. guide uses community.NNN, same as edits.
+    Evidence must be a corpus post id (or a bvid present in bili_videos.json). Fails hard if malformed."""
     if not os.path.exists(OVR_P):
         return []
     out = []
     for i, e in enumerate(jl(OVR_P).get('videoOverrides', [])):
         if not e.get('guide') or not e.get('reason') or not e.get('evidence'):
             raise SystemExit(f'videoOverrides #{i}: missing guide/reason/evidence')
-        if not any(e.get(k) for k in ('drop', 'clearVariant', 'setVariant')):
-            raise SystemExit(f'videoOverrides #{i}: no drop/clearVariant/setVariant')
+        if not any(e.get(k) for k in ('drop', 'clearVariant', 'setVariant', 'setBranch')):
+            raise SystemExit(f'videoOverrides #{i}: no drop/clearVariant/setVariant/setBranch')
         for ev in e['evidence']:
             if not (ev in idx or ev in vids or 'bili:' + ev in idx):
                 raise SystemExit(f'videoOverrides #{i}: unknown evidence {ev}')
-        bs = list(e.get('drop') or []) + list(e.get('clearVariant') or []) + list((e.get('setVariant') or {}).keys())
+        bs = (list(e.get('drop') or []) + list(e.get('clearVariant') or [])
+              + list((e.get('setVariant') or {}).keys()) + list((e.get('setBranch') or {}).keys()))
         for b in bs:
             if b not in vids:
                 raise SystemExit(f'videoOverrides #{i}: bvid not in bili_videos.json: {b}')
@@ -656,8 +658,11 @@ def verify(use_overrides=True, dry=False):
                         gap = sent[a[1]:b[0]]
                         if ALIAS_OK_BEFORE.search(sent[max(0, b[0] - 8):b[0]]):
                             continue
+                        # Contrast words must be BETWEEN the two surfaces (the gap), not anywhere in the
+                        # sentence — a label like 「替代方案」 at the start of a variant must not make two
+                        # legitimate surfaces of one unit (暴躁铁皮/铁皮) look like an alias collision.
                         if re.fullmatch(r'\s*[/、,，]\s*|\s*[（(]?\s*(或|或者|和|与|及|以及)\s*', gap) or (
-                                re.search(r'不找|转而|而是|而非|替代|代替|取代|换成|改用|不稳定', sent) and not re.fullmatch(r'\s*[（(]\s*', gap)):
+                                re.search(r'不找|转而|而是|而非|替代|代替|取代|换成|改用|不稳定', gap) and not re.fullmatch(r'\s*[（(]\s*', gap)):
                             hits.append((a[2], b[2]))
             return hits
 
@@ -814,6 +819,11 @@ def verify(use_overrides=True, dry=False):
                 if lab not in vnames:
                     stale.append({'guide': gid, 'edit': e, 'why': 'setVariant label is not a variant name: ' + lab}); continue
                 r['variant'] = lab; checks['video_overrides_applied'] += 1
+            for b, lab in (e.get('setBranch') or {}).items():
+                r = next((r for r in out if r['bvid'] == b), None)
+                if not r:
+                    stale.append({'guide': gid, 'edit': e, 'why': 'setBranch: video not in top5 ' + b}); continue
+                r['branch'] = lab; checks['video_overrides_applied'] += 1
         checks['videos_variant_labelled'] += sum(1 for r in out if r.get('variant'))
         return out
 
@@ -901,6 +911,25 @@ def verify(use_overrides=True, dry=False):
             ns = isomorph_note(summary, short=iso_full is not None)
             if ns != summary:
                 summary = ns; checks['conversion_isomorph_noted'] += 1
+        # Enforce "one FULL mechanism note per guide": full notes added by hand via overrides are not
+        # seen by isomorph_note's dedup. Keep the first full note, convert any 2nd+ to the short
+        # cross-reference so readability stays consistent and the invariant test holds.
+        full_seen = [0]
+        def cap_full(v):
+            if not isinstance(v, str) or ISO_NOTE not in v:
+                return v
+            out, cur = [], v
+            while ISO_NOTE in cur:
+                head, cur = cur.split(ISO_NOTE, 1)
+                out.append(head + (ISO_NOTE if full_seen[0] == 0 else ISO_SHORT))
+                full_seen[0] += 1
+            out.append(cur)
+            return ''.join(out)
+        for sec in SECTIONS:
+            for xx in g[sec]:
+                for kk, vv in list(xx.items()):
+                    if isinstance(vv, str) and kk not in ('name',):
+                        xx[kk] = cap_full(vv)
         used = sorted({c['postId'] for v in g.values() for x in v for c in x['cites']})
         credits = []
         for pid in used:

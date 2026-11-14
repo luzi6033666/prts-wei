@@ -28,7 +28,15 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const guides = new Map((loadCurated<{ items: Pick<Guide, 'archetypeId' | 'completeness'>[] } | null>(season, 'guides.json', null)?.items ?? []).map((g) => [g.archetypeId, g]));
   return (
     <div>
-      <PageHead kicker="COMMUNITY · 社区攻略" title="社区流派与运营路线" sub="语料：B 站公开接口检索到的规程赛季（2026-11-08 起）攻略视频的标题、简介与置顶评论；森空岛帖子正文；森空岛帖子里的“一图流”等攻略图片（图片文字经 AI 转录，可能有识别错误）。视频画面与语音没有转录。由 agy 只读本地语料抽取结论并整理攻略，每条都附原文引用：引句已逐字核对，核对不通过的一律丢弃；结论与攻略正文为整理改写，可能有理解偏差。全部为 D 级：玩家经验，未经实测。" />
+      <PageHead kicker="COMMUNITY · 社区攻略" title="社区流派与运营路线" sub="D 级社区经验，未经实测；语料来源与核对口径见下方「语料与口径」。" />
+      <Section title="语料与口径">
+        <div className="space-y-2 text-sm leading-relaxed text-muted">
+          <p><b className="text-ink">语料来源。</b>B 站公开接口检索到的规程赛季（2026-11-08 起）攻略视频的标题、简介与置顶评论；森空岛帖子正文；森空岛帖子里的“一图流”等攻略图片（图片文字经 AI 转录，可能有识别错误）。视频画面与语音没有转录。</p>
+          <p><b className="text-ink">抽取方式。</b>由 agy 只读本地语料抽取结论并整理攻略，每条都附原文引用。</p>
+          <p><b className="text-ink">引用逐字核对口径。</b>引句已逐字核对，核对不通过的一律丢弃；结论与攻略正文为整理改写，可能有理解偏差。</p>
+          <p><b className="text-ink">D 级声明。</b>全部为 D 级：玩家经验，未经实测。</p>
+        </div>
+      </Section>
       {!c ? <Missing reason="社区资料尚未收录" /> : (
         <>
           {(() => {

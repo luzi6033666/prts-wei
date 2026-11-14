@@ -45,6 +45,7 @@ const PAGES = [
   '/regulation-s1/enemies/', '/regulation-s1/enemies/boss_1/', '/regulation-s1/enemies/boss_8/', '/regulation-s1/enemies/enemy_1041_lazerd_2/',
   '/regulation-s1/maps/', '/regulation-s1/maps/m04/', '/alliance-2/enemies/',
   '/regulation-s1/graph/', '/search/?q=yinhui', '/sources/', '/alliance-2/', '/alliance-2/bonds/',
+  '/regulation-s1/wiki/', '/alliance-2/wiki/', '/alliance-1/wiki/',
 ];
 
 const { chromium } = await loadPlaywright();
@@ -73,22 +74,26 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   }
 
   const page = await ctx.newPage();
-  // detail tabs: 玩法 visible by default, #data switches
+  // detail tabs: 数据 visible by default, #analysis opens 玩法, #data switches back
   await page.goto(BASE + '/regulation-s1/bonds/sargonShip/', { waitUntil: 'networkidle' });
-  if (!(await page.locator('#panel-play').isVisible()) || (await page.locator('#panel-data').isVisible())) fail(tag, 'bond tabs', 'default tab is not 玩法');
+  if (!(await page.locator('#panel-data').isVisible()) || (await page.locator('#panel-play').isVisible())) fail(tag, 'bond tabs', 'default tab is not 数据');
+  await page.goto(BASE + '/regulation-s1/bonds/sargonShip/#analysis', { waitUntil: 'networkidle' });
+  if (!(await page.locator('#panel-play').isVisible())) fail(tag, 'bond tabs', '#analysis hash did not open the play panel');
   await page.getByRole('tab', { name: /数据/ }).click();
   if (!(await page.locator('#panel-data').isVisible())) fail(tag, 'bond tabs', 'clicking 数据 did not show the data panel');
   await page.goto(BASE + '/regulation-s1/strategies/band_dance/#data', { waitUntil: 'networkidle' });
   if (!(await page.locator('#panel-data').isVisible())) fail(tag, 'strategy tabs', '#data hash did not open the data panel');
-  // home pickers
-  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  // home pickers (moved to guides hub)
+  await page.goto(BASE + '/regulation-s1/guides/', { waitUntil: 'networkidle' });
   for (const id of ['#pick-strategy', '#pick-bond']) if ((await page.locator(id + ' option').count()) < 2) fail(tag, 'home', id + ' has no options');
-  await page.locator('main details summary').first().click();
-  const homeOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  if (homeOverflow > 0) fail(tag, 'home', 'overflow after expanding the schedule: ' + homeOverflow + 'px');
   const v = await page.locator('#pick-strategy option').nth(1).getAttribute('value');
   await page.selectOption('#pick-strategy', v);
   await Promise.all([page.waitForURL(/\/strategies\//), page.locator('#pick-strategy').locator('xpath=ancestor::form').getByRole('button').click()]);
+  // data-status <details> (moved to wiki hub): expanding must not cause horizontal overflow
+  await page.goto(BASE + '/regulation-s1/wiki/', { waitUntil: 'networkidle' });
+  await page.locator('main details summary').first().click();
+  const homeOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  if (homeOverflow > 0) fail(tag, 'home', 'overflow after expanding the schedule: ' + homeOverflow + 'px');
   // operators: drawer on phones, inline filters on desktop
   await page.goto(BASE + '/regulation-s1/operators/', { waitUntil: 'networkidle' });
   if (tag === 'mobile') {

@@ -9,7 +9,7 @@ import { names, OpLink, BondLink } from './common';
 import { Tag } from '@/components/ui';
 
 interface Ref { raw: string | null; id: string | null; role?: string | null }
-export interface GroundedClaim { type: string; archetype: string | null; subject: string | null; phase: string | null; statement: string; evidence: { sourceId: string; quote: string }[]; fromImage?: boolean; dbCheck?: { ok: boolean; mismatch: string[] } | null }
+export interface GroundedClaim { type: string; archetype: string | null; subject: string | null; phase: string | null; statement: string; evidence: { sourceId: string; quote: string }[]; fromImage?: boolean; dbCheck?: { ok: boolean; mismatch: string[] } | null; branch?: string | null }
 export interface CommunityItem {
   id: string; name: string; aliases: string[]; bonds: Ref[]; operators: Ref[]; strategies: Ref[]; equipment: string[];
   timeline: { phase: string; actions: string }[]; winCondition: string | null; modes: string | null; pros: string[]; cons: string[];
@@ -89,22 +89,38 @@ const CLAIM_LABEL: Record<string, string> = { archetype: '概述', timeline: '�
 export function GroundedList({ season, claims, max = 99 }: { season: string; claims: GroundedClaim[]; max?: number }) {
   if (!claims.length) return null;
   const extra = loadCurated<{ id: string; name: string; url: string | null }[]>(season, 'sources-extra.json', []);
+  const row = (cl: GroundedClaim, i: number) => (
+    <li key={i}>
+      <span className="tg mr-1">{CLAIM_LABEL[cl.type] ?? cl.type}{cl.phase ? ' · ' + cl.phase : ''}</span>
+      {cl.branch && <span className="tg y mr-1" title={cl.branch}>分支</span>}
+      <span className="text-ink">{cl.statement}</span>
+      {cl.fromImage && <span className="ml-1 text-[10px] text-accent2" title="引文出自帖子图片的 AI 转录，可能有识别错误">图片转录</span>}
+      {cl.dbCheck?.ok && <span className="ml-1 text-[10px] text-accent" title="引文中的数值与本站数据库中该干员特质一致">数值已核对</span>}
+      {cl.evidence.slice(0, 2).map((e, j) => {
+        const s = extra.find((x) => x.id === e.sourceId);
+        return <div key={j} className="ml-4 text-[11px] text-dim">“{e.quote}” —{s?.url ? <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="lnk">{s.name}</a> : e.sourceId}</div>;
+      })}
+    </li>
+  );
+  const shown = claims.slice(0, max);
+  const main = shown.filter((c) => !c.branch);
+  const branch = shown.filter((c) => c.branch);
+  // No branch claims: keep the original flat list (all 33 other archetypes).
+  if (!branch.length) {
+    return <ul className="mt-2 space-y-1 text-xs">{main.map(row)}{claims.length > max && <li className="text-dim">另有 {claims.length - max} 条…</li>}</ul>;
+  }
+  const branchLabel = branch[0].branch!;
   return (
-    <ul className="mt-2 space-y-1 text-xs">
-      {claims.slice(0, max).map((cl, i) => (
-        <li key={i}>
-          <span className="tg mr-1">{CLAIM_LABEL[cl.type] ?? cl.type}{cl.phase ? ' · ' + cl.phase : ''}</span>
-          <span className="text-ink">{cl.statement}</span>
-          {cl.fromImage && <span className="ml-1 text-[10px] text-accent2" title="引文出自帖子图片的 AI 转录，可能有识别错误">图片转录</span>}
-          {cl.dbCheck?.ok && <span className="ml-1 text-[10px] text-accent" title="引文中的数值与本站数据库中该干员特质一致">数值已核对</span>}
-          {cl.evidence.slice(0, 2).map((e, j) => {
-            const s = extra.find((x) => x.id === e.sourceId);
-            return <div key={j} className="ml-4 text-[11px] text-dim">“{e.quote}” —{s?.url ? <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="lnk">{s.name}</a> : e.sourceId}</div>;
-          })}
-        </li>
-      ))}
-      {claims.length > max && <li className="text-dim">另有 {claims.length - max} 条…</li>}
-    </ul>
+    <div className="mt-2 text-xs">
+      <h4 className="mb-1 font-medium text-muted">主线结论（{main.length}）</h4>
+      <ul className="space-y-1">{main.map(row)}</ul>
+      <details className="mt-2 border-l-2 border-line2 pl-2">
+        <summary className="cursor-pointer text-muted">分支结论（{branch.length}）· {branchLabel}</summary>
+        <p className="mt-1 text-[11px] text-dim">下列结论来自另一套打法的语料，因语料抽取整体挂载到本流派名下。此处单独列出，避免与主线混淆；不代表本流派主线的运营。</p>
+        <ul className="mt-1 space-y-1">{branch.map(row)}</ul>
+      </details>
+      {claims.length > max && <p className="mt-1 text-dim">另有 {claims.length - max} 条…</p>}
+    </div>
   );
 }
 
@@ -130,7 +146,10 @@ export function CommunityCard({ season, it, compact = false }: { season: string;
       )}
       {!compact && it.winCondition && <p className="mt-1 text-xs text-muted">成型条件：{it.winCondition}</p>}
       {!compact && <GroundedList season={season} claims={it.grounded ?? []} />}
-      {compact && (it.grounded?.length ?? 0) > 0 && <p className="mt-1 text-[11px] text-dim">另有 {it.grounded!.length} 条带原文引用的社区结论，见社区流派页</p>}
+      {compact && (it.grounded?.length ?? 0) > 0 && (() => {
+        const nBranch = (it.grounded ?? []).filter((c) => c.branch).length;
+        return <p className="mt-1 text-[11px] text-dim">另有 {it.grounded!.length} 条带原文引用的社区结论{nBranch > 0 ? `（其中 ${nBranch} 条属另一套打法的分支结论，见逐条结论页分区）` : ''}，见社区流派页</p>;
+      })()}
       {!compact && (it.pros.length > 0 || it.cons.length > 0) && <p className="mt-1 text-xs text-muted">{it.pros.length > 0 && <>优点：{it.pros.join('；')}。</>}{it.cons.length > 0 && <>缺点：{it.cons.join('；')}。</>}</p>}
       {!compact && it.claims.length > 0 && <p className="mt-1 text-[11px] text-dim">原文数值主张（未核实）：{it.claims.join('；')}</p>}
       <EngineCompare season={season} it={it} />

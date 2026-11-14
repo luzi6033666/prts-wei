@@ -350,6 +350,23 @@ if os.path.exists(ver_p) and os.path.exists(idx_p):
             for e in c['evidence']:
                 if e['sourceId'] not in {x['sourceId'] for x in a['sources']}:
                     a['sources'].append({'sourceId': e['sourceId'], 'ref': 'grounded'})
+    # F1-a: some archetypes carry grounded claims that belong to a DIFFERENT playstyle (a branch),
+    # because agy extraction + archetype_aliases re-pointed a whole source group. Tag them by evidence
+    # source id (never by index) so the claims page can separate main-line from branch. Annotation only:
+    # archetype membership, claim count and community ids are untouched.
+    gb_p = os.path.join(ROOT, 'raw', 'community', 'grounded_branches.json')
+    gb = jl(gb_p) if os.path.exists(gb_p) else {}
+    for a in archetypes:
+        cfg = gb.get(a['name'])
+        if not cfg:
+            continue
+        branch_srcs = set(cfg.get('branchSourceIds') or [])
+        for c in a['grounded']:
+            srcs = {e['sourceId'] for e in c['evidence']}
+            c['branch'] = cfg['branchLabel'] if (srcs & branch_srcs) else None
+        n = sum(1 for c in a['grounded'] if c.get('branch'))
+        if n:
+            notes.append(f"分支结论标注：{a['name']} 的 {len(a['grounded'])} 条 grounded 中 {n} 条属分支（按证据来源 id 判定，仅标注不改归属）")
     for c in claims_out:
         if c['type'] == 'strategy_opinion' and c.get('subject'):
             tiers.append({'strategy': resolve('strat', c['subject']), 'opinion': c['statement'], 'sources': [{'sourceId': e['sourceId']} for e in c['evidence']], 'quotes': [e['quote'] for e in c['evidence']]})

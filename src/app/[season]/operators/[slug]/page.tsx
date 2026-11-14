@@ -174,7 +174,9 @@ export default async function Page({ params }: P) {
       </div>
       <p className="mt-1 text-[11px] text-dim">特质仅在卫戍协议中生效，与干员原本技能相互独立。</p>
       <DetailTabs
-        playNote="攻略引擎 · D"
+        defaultTab="data"
+        playNote="攻略（D）· 引擎推导"
+        dataNote="解包 / PRTS · B/C"
         play={<Section id="analysis" title="体系与替代分析" code="P"><AnalysisSlot season={season} kind="operator" id={o.id} /></Section>}
         data={data}
       />

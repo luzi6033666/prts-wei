@@ -9,7 +9,22 @@ import { PageHead, Section, TableWrap, Missing } from '@/components/ui';
 import { names, EngineNote, OpLink, BondLink, GradeTag } from '@/components/analysis/common';
 import { GRADE_LABEL } from '@/engine/synergy';
 
-export const metadata: Metadata = { title: '攻略中心' };
+export const metadata: Metadata = { title: '攻略中心 · GUIDES' };
+
+function QuickCard({ n, title, desc, children }: { n: string; title: string; desc: string; children: React.ReactNode }) {
+  return (
+    <div className="frame cut">
+      <div className="cut flex h-full flex-col gap-3 bg-panel p-4">
+        <div>
+          <div className="num text-[11px] tracking-[0.2em] text-accent">{n}</div>
+          <h3 className="mt-1 text-base font-semibold">{title}</h3>
+          <p className="mt-1 text-xs text-muted">{desc}</p>
+        </div>
+        <div className="mt-auto">{children}</div>
+      </div>
+    </div>
+  );
+}
 
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;
@@ -18,6 +33,9 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   if (!der) return (<div><PageHead kicker="GUIDES" title="攻略中心" /><Missing reason="历史版本不提供攻略分析" /></div>);
   const { op, strat } = names(season);
   const core = d.bonds.filter((b) => b.kind === 'core');
+  const add = d.bonds.filter((b) => b.kind === 'additional');
+  const bondUrl = (id: string) => '/' + season + '/guides/bonds/' + encodeURIComponent(id.slice(id.indexOf('.') + 1)) + '/';
+  const bondOpts: PickOption[] = [...core, ...add].map((b) => ({ v: bondUrl(b.id), label: b.name + '（' + b.activation.count + ' 人激活）', group: b.kind === 'core' ? '核心盟约' : '附加盟约' }));
   const grades = Object.entries(GRADE_LABEL).map(([g, l]) => [l, der.pairs.filter((p) => p.grade === g).length] as const);
   const top = der.pairs.filter((p) => p.grade === 'S').slice(0, 12);
   const st = der.stacking;
@@ -27,7 +45,24 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   for (const x of d.strategies) { const k = der.strategies[x.id]?.routes[0]?.coreId ?? ''; byCore.set(k, [...(byCore.get(k) ?? []), x]); }
   return (
     <div>
-      <PageHead kicker="GUIDES · 攻略中心" title="攻略中心" sub={<>当前版本 {d.season.name}【序列{d.season.sequence}】· 数据版本 <span className="num">{d.season.dataVersion}</span> · 引擎生成于 <span className="num">{der.meta.generatedAt.slice(0, 10)}</span></>} />
+      <PageHead kicker="GUIDES · 攻略中心" title="攻略中心" sub={<><span className="num mr-2 border border-conf-d px-1 text-conf-d" title="D 级：引擎推导，未经游戏内实测">D 级</span>攻略内容由引擎根据 B 级数据推导，未经实测 · 当前版本 {d.season.name}【序列{d.season.sequence}】· 数据版本 <span className="num">{d.season.dataVersion}</span> · 引擎生成于 <span className="num">{der.meta.generatedAt.slice(0, 10)}</span></>} />
+
+      <Section code="D" title="快捷决策 · 怎么玩（D）" note="D 级 · 引擎推导，未经实测；可核实的 B/C 级数据见「图鉴」区">
+        <div className="grid gap-3 md:grid-cols-3">
+          <QuickCard n="01" title="我选了一个策略" desc="选出开局策略后，看首选/次选核心盟约、附加盟约、阵容路线与装备。">
+            <Picker id="pick-strategy" options={stratOpts} placeholder={'选择策略（共 ' + d.strategies.length + ' 个）'} action="怎么玩 →" />
+          </QuickCard>
+          <QuickCard n="02" title="我想玩某个盟约" desc="看这个盟约的成型条件、叠层干员排行、推荐阵容、联动策略与装备。">
+            <Picker id="pick-bond" options={bondOpts} placeholder={'选择盟约（共 ' + d.bonds.length + ' 个）'} action="怎么玩 →" />
+            <div className="mt-2 flex flex-wrap gap-1">{core.map((b) => <a key={b.id} href={bondUrl(b.id)} className="chip">{b.name}</a>)}</div>
+          </QuickCard>
+          <QuickCard n="03" title="我手上有这些干员" desc="勾选已有干员（可锁定核心、指定盟约），计算可激活的盟约与层数，给出阵容方案。">
+            <Link href={'/' + season + '/calculator/'} className="block border border-accent bg-accent/10 px-3 py-2 text-center text-sm text-accent hover:bg-accent/20">打开阵容计算器 →</Link>
+          </QuickCard>
+        </div>
+        <p className="mt-2 text-[11px] text-dim">以上入口由攻略引擎根据 B 级数据推导（D 级），未经实测；可核实的数据见 <Link href={'/' + season + '/wiki/'} className="lnk">图鉴区 →</Link></p>
+      </Section>
+
       <EngineNote>
         <Link href={`/${season}/calculator/`} className="text-accent hover:underline">阵容计算器</Link>
       </EngineNote>

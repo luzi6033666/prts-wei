@@ -118,7 +118,9 @@ export default async function Page({ params }: P) {
         <Panel title="进阶效果">{e.effect.advanced ? <GameText text={e.effect.advanced} className="text-sm" /> : <Missing reason="无单独进阶效果（PRTS 标注基础与进阶相同或不存在）" />}</Panel>
       </div>
       <DetailTabs
-        playNote="攻略引擎 · D"
+        defaultTab="data"
+        playNote="攻略（D）· 引擎推导"
+        dataNote="解包 / PRTS · B/C"
         play={<Section id="analysis" title="适用分析" code="P"><AnalysisSlot season={season} kind="equipment" id={e.id} /></Section>}
         data={data}
       />

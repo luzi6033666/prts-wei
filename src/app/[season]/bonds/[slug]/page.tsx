@@ -230,7 +230,9 @@ export default async function Page({ params }: P) {
         <GameText text={b.effect.text} className="text-sm" />
       </Panel>
       <DetailTabs
-        playNote="攻略引擎 · D"
+        defaultTab="data"
+        playNote="攻略（D）· 引擎推导"
+        dataNote="解包 / PRTS · B/C"
         play={<Section id="analysis" title="选择这个盟约之后怎么玩" code="P"><AnalysisSlot season={season} kind="bond" id={b.id} /></Section>}
         data={data}
       />

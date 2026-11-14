@@ -57,6 +57,12 @@ class GuidesTest(unittest.TestCase):
     def test_triage_notes_have_no_fake_verbatim_quotes(self):
         # Review F2: 〔人数复核〕/〔盟约人数复核〕 prose must not wrap paraphrases in 「」 as if they were
         # verbatim source quotes. Any 「…」 there must appear word-for-word in one of that lineup's cited posts.
+        # Coverage boundary (review F2-a, intentionally NOT widened to avoid false positives):
+        #  - only the text AFTER a 〔…人数复核〕 marker in lineups[].note is checked; prose before the marker,
+        #    and triage notes in other sections (timeline/key_operators/...), are not checked here;
+        #  - the baseline is the cited posts' FULL text (not cites[].quote), so a phrase that appears
+        #    anywhere in a cited post passes. Single-character fragments pass trivially.
+        # cite[] quotes themselves are validated verbatim by agy_guides.py verify (ok_cites / load_overrides).
         idx = jl(os.path.join(ROOT, 'raw', 'community', 'corpus', 'corpus_index.json'))
         q = re.compile(r'「([^」]+)」')
         for g in self.items:

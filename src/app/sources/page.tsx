@@ -48,8 +48,10 @@ export default function Page() {
           <p>
             本站部分文本来自 <a href="https://prts.wiki/" target="_blank" rel="noreferrer noopener" className="lnk">PRTS（明日方舟中文 Wiki）</a>，按其许可
             {' '}<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noreferrer noopener license" className="lnk">知识共享 署名-非商业性使用-相同方式共享 4.0 国际（CC BY-NC-SA 4.0）</a>{' '}
-            使用。涉及的内容包括盟约带公式的效果文本、装备的 PRTS 原文等；每条数据引用了哪些来源，见下表与各详情页的来源区。这些文本的版权归 PRTS 的原作者所有；依该许可的“相同方式共享”条款，本站对这些文本的改编（拆分、字段化）同样适用 CC BY-NC-SA 4.0。
+            使用。
           </p>
+          <p>涉及的内容包括盟约带公式的效果文本、装备的 PRTS 原文等；每条数据引用了哪些来源，见下表与各详情页的来源区。</p>
+          <p>这些文本的版权归 PRTS 的原作者所有；依该许可的“相同方式共享”条款，本站对这些文本的改编（拆分、字段化）同样适用 CC BY-NC-SA 4.0。</p>
           <p className="text-xs text-muted">
             许可名称与链接核实方式：PRTS MediaWiki API <span className="num">meta=siteinfo&amp;siprop=rightsinfo</span> 返回“知识共享署名-非商业性使用-相同方式共享”，链接 creativecommons.org/licenses/by-nc-sa/4.0/（核实日期 2026-11-12）。
           </p>

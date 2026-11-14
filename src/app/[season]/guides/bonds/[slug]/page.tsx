@@ -15,7 +15,7 @@ type P = { params: Promise<{ season: string; slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { season, slug: s } = await params;
   const b = getView(season).r.bond.get(idFrom('bond', s));
-  return { title: b ? '【' + b.name + '】攻略' : '盟约攻略', alternates: b ? { canonical: href.bond(season, b.id) } : undefined };
+  return { title: b ? '【' + b.name + '】攻略' : '盟约攻略', alternates: b ? { canonical: '/' + season + '/guides/bonds/' + encodeURIComponent(s) + '/' } : undefined };
 }
 
 export default async function Page({ params }: P) {

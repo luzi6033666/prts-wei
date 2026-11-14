@@ -24,7 +24,7 @@ export interface Guide {
   placement: (Base & { text: string })[];
   variants: (Base & { name: string; difference: string })[];
   cautions: (Base & { text: string })[];
-  videos: { bvid: string; title: string; author: string; date: string; play: number | null; url: string; variant?: string; cited?: boolean }[];
+  videos: { bvid: string; title: string; author: string; date: string; play: number | null; url: string; variant?: string; branch?: string; cited?: boolean }[];
   credits: { postId: string; author: string | null; title: string | null; date: string; url: string; platform: string; kind: string }[];
   /** partial = clue-level write-up (too few sources or empty stages); absent on older files */
   completeness?: 'full' | 'partial';
@@ -50,18 +50,39 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
     const q = quotes.get(c.postId) ?? [];
     if (!q.includes(c.quote)) quotes.set(c.postId, [...q, c.quote]);
   }
+  // Inline refs stay compact: only the [n] citation anchors. All other per-item annotations used to be
+  // up to six 10px inline spans per list item ("badge soup"); they now live in one collapsed block per
+  // section (see SectionNotes), readable at 11-12px instead of crammed into the sentence.
   const Refs = ({ x }: { x: Base }) => (
     <span className="ml-1 whitespace-nowrap">
       {[...new Set(x.cites.map((c) => c.postId))].map((p) => (
-        <a key={p} href={'#cr-' + num.get(p)} className="num align-super text-[10px] text-accent" title={x.cites.filter((c) => c.postId === p).map((c) => '原文：“' + c.quote + '”').join(' ') + '（引句也列在文末出处中）'}>[{num.get(p)}]</a>
+        <a key={p} href={'#cr-' + num.get(p)} className="num align-super text-[11px] text-accent" title={x.cites.filter((c) => c.postId === p).map((c) => '原文：“' + c.quote + '”').join(' ') + '（引句也列在文末出处中）'}>[{num.get(p)}]</a>
       ))}
-      {x.oldSeasonNames && <span className="ml-1 text-[10px] text-warn" title="不在本赛季名单中的干员名，可能是旧赛季内容或图片识别错误">含非本赛季干员名：{x.oldSeasonNames.join('、')}</span>}
-      {x.unresolvedNames && <span className="ml-1 text-[10px] text-warn" title="原文昵称，未能确认对应哪名干员">未确认：{x.unresolvedNames.join('、')}</span>}
-      {x.corrected && <a href="#corrections" className="ml-1 text-[10px] text-accent2" title="本条在复查后人工更正过，见文末更正记录">已更正</a>}
-      {x.issues?.map((s, i) => <span key={i} className="ml-1 whitespace-normal text-[10px] text-warn">注意：{s.note ?? s.check}{s.short?.length ? '（' + s.short.map((b) => b.bond + ' 写 ' + b.claimed + ' 人，列出的只有 ' + b.counted + ' 人').join('；') + '）' : ''}</span>)}
-      {x.gameRefs && x.gameRefs.length > 0 && <span className="ml-1 whitespace-normal text-[10px] text-dim">游戏数据原文：{x.gameRefs.map((r) => '“' + r.quote + '”').join(' ')}</span>}
     </span>
   );
+  const noteLines = (x: Base): string[] => {
+    const out: string[] = [];
+    if (x.oldSeasonNames?.length) out.push('含非本赛季干员名（可能是旧赛季内容或图片识别错误）：' + x.oldSeasonNames.join('、'));
+    if (x.unresolvedNames?.length) out.push('原文昵称未确认对应干员：' + x.unresolvedNames.join('、'));
+    if (x.corrected) out.push('本条在复查后人工更正过，见文末更正记录');
+    for (const s of x.issues ?? []) out.push('注意：' + (s.note ?? s.check) + (s.short?.length ? '（' + s.short.map((b) => b.bond + ' 写 ' + b.claimed + ' 人，列出的只有 ' + b.counted + ' 人').join('；') + '）' : ''));
+    for (const r of x.gameRefs ?? []) out.push('游戏数据原文：“' + r.quote + '”');
+    return out;
+  };
+  const SectionNotes = ({ label, items }: { label: string; items: Base[] }) => {
+    const annotated: { i: number; lines: string[] }[] = [];
+    items.forEach((x, i) => { const n = noteLines(x); if (n.length) annotated.push({ i, lines: n }); });
+    if (!annotated.length) return null;
+    const total = annotated.reduce((a, b) => a + b.lines.length, 0);
+    return (
+      <details className="ref-note mt-2 border-l-2 border-line2 pl-2 text-dim">
+        <summary className="cursor-pointer text-muted">注记与出处（{label} · {total} 条，点击展开）</summary>
+        <ul className="mt-1 list-disc space-y-0.5 pl-5">
+          {annotated.map(({ i, lines }) => <li key={i}>第 {i + 1} 条：{lines.join('；')}</li>)}
+        </ul>
+      </details>
+    );
+  };
   const Op = ({ o }: { o: OpRef }) => (o.id ? (o.original ? <span title={'原文写作“' + o.original + '”（昵称或图片识别/笔误，已对应到正式名）'}><OpLink season={season} id={o.id} /></span> : <OpLink season={season} id={o.id} />)
     : o.diy ? <a className="chip" href={`/${season}/diy/`} title="自选干员：玩家自带的 5/6 星干员，见自选干员页">{o.name}<small>自选</small></a>
       : (o.kind === 'strategy' || o.kind === 'strategy-unit') && o.entityId?.startsWith('strat.') ? <a className="chip" href={href.strat(season, o.entityId)} title={o.note}>{o.name}<small>{o.kind === 'strategy' ? '策略' : '策略单位'}</small></a>
@@ -80,7 +101,7 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
       {g.summary && <p className="text-sm text-ink">{g.summary}</p>}
       {g.applicable && <p className="mt-1 text-xs text-muted">适用：{g.applicable}</p>}
 
-      {g.core_idea.length > 0 && <><H>核心思路</H><ul className="list-disc space-y-1 pl-5">{g.core_idea.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul></>}
+      {g.core_idea.length > 0 && <><H>核心思路</H><ul className="list-disc space-y-1 pl-5">{g.core_idea.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul><SectionNotes label="核心思路" items={g.core_idea} /></>}
 
       {g.lineups.length > 0 && (
         <><H>阶段阵容</H>
@@ -92,6 +113,7 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
                 {l.operators.some((o) => !o.id && o.note) && <p className="mt-0.5 text-[11px] text-dim">{[...new Map(l.operators.filter((o) => !o.id && o.note).map((o) => [o.name, o.name + '：' + o.note])).values()].join('；')}</p>}{l.note && <p className="mt-1 text-xs text-muted">{l.note}<Refs x={l} /></p>}</div>
             </div>
           ))}</div>
+          <SectionNotes label="阶段阵容" items={g.lineups} />
         </>
       )}
 
@@ -100,6 +122,7 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
           <div className="overflow-x-auto"><table className="tbl tbl-stack sm:min-w-[520px]"><tbody>{g.timeline.map((t, i) => (
             <tr key={i}><td className="text-accent2 sm:w-36 sm:whitespace-nowrap">{t.when}</td><td>{t.do}<Refs x={t} /></td></tr>
           ))}</tbody></table></div>
+          <SectionNotes label="运营时间线" items={g.timeline} />
         </>
       )}
 
@@ -109,18 +132,19 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
             <li key={i} className="flex flex-wrap items-center gap-1"><Op o={k.op} /><OpNote o={k.op} /><span>{k.role}</span>
               {k.substitutes.length > 0 && <span className="text-xs text-muted">替代：</span>}{k.substitutes.map((o, j) => <Op key={j} o={o} />)}<Refs x={k} /></li>
           ))}</ul>
+          <SectionNotes label="关键干员与替代" items={g.key_operators} />
         </>
       )}
 
-      {g.equipment.length > 0 && <><H>装备</H><ul className="list-disc space-y-1 pl-5">{g.equipment.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul></>}
-      {g.placement.length > 0 && <><H>站位</H><ul className="list-disc space-y-1 pl-5">{g.placement.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul></>}
-      {g.variants.length > 0 && <><H>变种</H><ul className="list-disc space-y-1 pl-5">{g.variants.map((x, i) => <li key={i}><b>{x.name}</b>：{x.difference}<Refs x={x} /></li>)}</ul></>}
-      {g.cautions.length > 0 && <><H>注意事项与分歧</H><ul className="list-disc space-y-1 pl-5 text-muted">{g.cautions.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul></>}
+      {g.equipment.length > 0 && <><H>装备</H><ul className="list-disc space-y-1 pl-5">{g.equipment.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul><SectionNotes label="装备" items={g.equipment} /></>}
+      {g.placement.length > 0 && <><H>站位</H><ul className="list-disc space-y-1 pl-5">{g.placement.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul><SectionNotes label="站位" items={g.placement} /></>}
+      {g.variants.length > 0 && <><H>变种</H><ul className="list-disc space-y-1 pl-5">{g.variants.map((x, i) => <li key={i}><b>{x.name}</b>：{x.difference}<Refs x={x} /></li>)}</ul><SectionNotes label="变种" items={g.variants} /></>}
+      {g.cautions.length > 0 && <><H>注意事项与分歧</H><ul className="list-disc space-y-1 pl-5 text-muted">{g.cautions.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul><SectionNotes label="注意事项与分歧" items={g.cautions} /></>}
 
       {g.videos.length > 0 && (
         <><H>视频示例（按播放量）</H>
           <ul className="space-y-1 text-xs">{g.videos.map((v) => (
-            <li key={v.bvid}>{v.variant && <span className="tg mr-1" title="该视频演示的是本打法的变种，不是主线">变种：{v.variant}</span>}{v.cited && <span className="tg a mr-1" title="正文引用过该视频的简介或置顶评论">正文引用</span>}<a className="lnk" href={v.url} target="_blank" rel="noopener noreferrer nofollow">{v.title}</a> <span className="text-dim">· {v.author} · {v.date} · 播放 {plays(v.play)}</span></li>
+            <li key={v.bvid}>{v.branch && <span className="tg y mr-1" title={v.branch}>分支</span>}{v.variant && <span className="tg mr-1" title="该视频演示的是本打法的变种，不是主线">变种：{v.variant}</span>}{v.cited && <span className="tg a mr-1" title="正文引用过该视频的简介或置顶评论">正文引用</span>}<a className="lnk" href={v.url} target="_blank" rel="noopener noreferrer nofollow">{v.title}</a> <span className="text-dim">· {v.author} · {v.date} · 播放 {plays(v.play)}</span></li>
           ))}</ul>
           <p className="mt-1 text-[11px] text-dim">视频为原作者在 B 站发布的内容，本站仅提供链接。</p>
         </>
@@ -128,7 +152,9 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
 
       <section id="credits" className="mt-5 border-t border-line pt-3 text-[11px] text-muted">
         <h3 className="font-medium text-ink">出处与整理说明（{g.credits.length} 篇原作）</h3>
-        <p className="mt-1">本文由卫戍协议研究所依据下列作者公开发布的内容（以“一图流”攻略图片为主，图片文字经 AI 转录）理解后<b className="text-ink">整理改写</b>成套打法，不是原文转载；正文 [n] 指向下列原作，每篇原作下列出正文引用的原文句子。引句已逐字核对；正文为整理改写，可能有理解偏差。原作版权归各作者所有；玩法未经本站实测（D 级）。如作者不希望被收录，请联系删除。</p>
+        <p className="mt-1">本文由卫戍协议研究所依据下列作者公开发布的内容（以“一图流”攻略图片为主，图片文字经 AI 转录）理解后<b className="text-ink">整理改写</b>成套打法，不是原文转载。</p>
+        <p className="mt-1">正文 [n] 指向下列原作，每篇原作下列出正文引用的原文句子。引句已逐字核对；正文为整理改写，可能有理解偏差。玩法未经本站实测（D 级）。</p>
+        <p className="mt-1">原作版权归各作者所有；如作者不希望被收录，请联系删除。</p>
         <ol className="mt-2 space-y-1.5">{g.credits.map((c, i) => (
           <li key={c.postId} id={'cr-' + (i + 1)} className="scroll-mt-16 target:bg-line/40">[{i + 1}] {c.author ?? '佚名'} · <a href={c.url} target="_blank" rel="noopener noreferrer nofollow" className="lnk">{c.platform}《{c.title || '无标题'}》</a> · {c.date} · {c.kind}
             {(quotes.get(c.postId)?.length ?? 0) > 0 && <ul className="mt-0.5 space-y-0.5 pl-5 text-dim">{quotes.get(c.postId)!.map((q, j) => <li key={j}>“{q}”</li>)}</ul>}

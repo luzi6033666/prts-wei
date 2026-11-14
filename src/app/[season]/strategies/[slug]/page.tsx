@@ -110,7 +110,9 @@ export default async function Page({ params }: P) {
         </Panel>
       </div>
       <DetailTabs
-        playNote="攻略引擎 · D"
+        defaultTab="data"
+        playNote="攻略（D）· 引擎推导"
+        dataNote="解包 / PRTS · B/C"
         play={<Section id="analysis" title="选了这个策略之后怎么玩" code="P"><AnalysisSlot season={season} kind="strategy" id={x.id} /></Section>}
         data={data}
       />

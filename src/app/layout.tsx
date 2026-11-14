@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://prts.luzi66.de'),
   title: { default: '卫戍协议研究所', template: '%s · 卫戍协议研究所' },
   description: '明日方舟「卫戍协议·规程」数据图鉴与攻略决策平台。数据取自客户端解包与 PRTS，标注来源与可信度。',
+  icons: { icon: '/icon.svg' },
 };
 export const viewport: Viewport = { themeColor: '#0b0e10', width: 'device-width', initialScale: 1 };
 
@@ -17,7 +18,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   const seasons = idx.seasons.map((s) => ({ id: s.id, name: s.name, sequence: s.sequence, isCurrent: s.isCurrent, phase: s.phase }));
   return (
     <html lang="zh-CN">
-      <body className="antialiased">
+      <body>
         <BondColorStyle />
         <SiteNav seasons={seasons} current={idx.current} />
         <main className="mx-auto max-w-7xl px-3 pb-16 md:px-6">{children}</main>

@@ -22,6 +22,7 @@
    "策略主语更正：焰尾策略 → 骑士团长（引文点名该策略）：在规程20等高难度下，选择焰尾策略进行发育能够较为稳定地进入",
    "丢弃图片转录结论（数值与数据库不符 ['2']）：灵巧阿戈尔以6阿戈尔+2灵巧为核心，附赠2助力，可视情况补2不屈或2聚合。",
    "丢弃图片转录结论（数值与数据库不符 ['2', '7']）：奥尔佳在攻击范围内存在领袖或精英敌人时可额外加攻并优先攻击领袖与精英。",
+   "分支结论标注：渡桥空弦叠层阵容 的 24 条 grounded 中 6 条属分支（按证据来源 id 判定，仅标注不改归属）",
    "agy 依据本地语料抽取 1871 条结论，逐条核对原文引文后保留 1865 条"
   ],
   "excludedCount": 0
@@ -7402,11 +7403,11 @@
     },
     {
      "phase": "主线 · 后期（6本）",
-     "actions": "后期没有逻各斯也可用塔露拉等大C代替输出，输出终端视 ban 位调整。【skimg:6470056_0、skimg:6470056_1】"
+     "actions": "后期没有逻各斯也可用塔露拉等大C代替输出。【skimg:6470056_1】"
     },
     {
      "phase": "渡桥策略分支（专享情报，非本流派主线）",
-     "actions": "止肾宝提出以渡桥发起的策略「专享情报」打「一波流复奏」，称下限比复奏略高、因复奏在组排中易被抢而研发；星河依尘的「一本囤卡流渡桥」（九回合七个六阶）亦属该分支。两者与上面的渡桥+空弦叠层阵容不是同一套打法，详见攻略正文的变种与注意事项。【BV1xHWL62EkM、BV1UmWR6wEXC、BV1PMWD6VEdC】"
+     "actions": "止肾宝的「渡桥策略」视频称该打法「本质一波流复奏」「只有下限比复奏高」，并说研发动机是「复奏太容易被抢了」（止肾宝 BV1xHWL62EkM 简介与置顶评论）；其策略在游戏数据中名为「专享情报」(strat.band_high，发起人为渡桥，属解包策略名，非视频原话）。星河依尘的「一本囤卡流渡桥」（九回合七个六阶，BV1PMWD6VEdC）亦属该分支。两者与上面的「渡桥+空弦叠层」主线阵容不是同一套打法，详见攻略正文的变种与注意事项。以上为对视频简介/置顶评论的整理改写，非逐字引文。【BV1xHWL62EkM、BV1UmWR6wEXC、BV1PMWD6VEdC、strat.band_high】"
     }
    ],
    "winCondition": null,
@@ -7418,7 +7419,7 @@
    "cons": [],
    "bosses": null,
    "claims": [],
-   "agreement": "本条按主线的「渡桥+空弦叠远见」叠层阵容命名（泰拉生鲜研究所一图流 skimg:6470056_0/_1、B站 BV12yWt6JEth）。curated 项直接挂的另两条 B站来源为止肾宝的「渡桥策略（专享情报）」视频（BV1xHWL62EkM / BV1UmWR6wEXC），属另一套打法，已在本页时间线里明确标为分支，并在攻略正文单列（变种与注意事项）。一图流的图片结论与其余来源经语料抽取的 grounded 结论进入，不在 curated 项的 sources 里。旧名「渡桥策略一波流」曾把两者混称，现仅作搜索兼容保留，并非等价名。",
+   "agreement": "本条按主线的「渡桥+空弦叠远见」叠层阵容命名（泰拉生鲜研究所一图流 skimg:6470056_0/_1、B站 BV12yWt6JEth）。curated 项直接挂 4 条 B站视频来源：主线一图流 BV12yWt6JEth，以及止肾宝「渡桥策略」BV1xHWL62EkM / BV1UmWR6wEXC 与星河依尘「一本囤卡流渡桥」BV1PMWD6VEdC——后三者属另一套打法（渡桥策略分支），已在本页时间线里单独标为分支，并在攻略正文单列。另有 3 条来源（skland:6470056 / skimg:6470056_1 / skland:6479409）由语料抽取的 grounded 结论回填进本条 sources，合计 7 条；其中 6 条 grounded 结论属分支，已在逐条结论页分区列出。旧名「渡桥策略一波流」曾把两者混称，现仅作搜索兼容保留，并非等价名。",
    "sources": [
     {
      "sourceId": "src-bili-BV12yWt6JEth",
@@ -7468,7 +7469,8 @@
      "subjectRef": {
       "raw": "渡桥",
       "id": "op.char_4147_mitm"
-     }
+     },
+     "branch": "渡桥策略分支（专享情报 / 一本囤卡流渡桥，非本流派主线）"
     },
     {
      "type": "strategy_opinion",
@@ -7487,7 +7489,8 @@
      "subjectRef": {
       "raw": "渡桥",
       "id": "op.char_4147_mitm"
-     }
+     },
+     "branch": "渡桥策略分支（专享情报 / 一本囤卡流渡桥，非本流派主线）"
     },
     {
      "type": "mechanic",
@@ -7506,7 +7509,8 @@
      "subjectRef": {
       "raw": "空弦",
       "id": "op.char_332_archet"
-     }
+     },
+     "branch": null
     },
     {
      "type": "archetype",
@@ -7522,7 +7526,8 @@
      ],
      "dbCheck": null,
      "fromImage": false,
-     "subjectRef": null
+     "subjectRef": null,
+     "branch": null
     },
     {
      "type": "mechanic",
@@ -7541,7 +7546,8 @@
      "subjectRef": {
       "raw": "渡桥/空弦",
       "id": null
-     }
+     },
+     "branch": null
     },
     {
      "type": "timeline",
@@ -7557,7 +7563,8 @@
      ],
      "dbCheck": null,
      "fromImage": true,
-     "subjectRef": null
+     "subjectRef": null,
+     "branch": null
     },
     {
      "type": "timeline",
@@ -7573,7 +7580,8 @@
      ],
      "dbCheck": null,
      "fromImage": true,
-     "subjectRef": null
+     "subjectRef": null,
+     "branch": null
     },
     {
      "type": "ban",
@@ -7592,7 +7600,8 @@
      "subjectRef": {
       "raw": "空弦/渡桥",
       "id": null
-     }
+     },
+     "branch": null
     },
     {
      "type": "operator_value",
@@ -7611,7 +7620,8 @@
      "subjectRef": {
       "raw": "渡桥",
       "id": "op.char_4147_mitm"
-     }
+     },
+     "branch": null
     },
     {
      "type": "strategy_opinion",
@@ -7630,7 +7640,8 @@
      "subjectRef": {
       "raw": "渡桥",
       "id": "op.char_4147_mitm"
-     }
+     },
+     "branch": "渡桥策略分支（专享情报 / 一本囤卡流渡桥，非本流派主线）"
     },
     {
      "type": "archetype",
@@ -7649,7 +7660,8 @@
      "subjectRef": {
       "raw": "空弦/渡桥",
       "id": null
-     }
+     },
+     "branch": null
     },
     {
      "type": "strategy_opinion",
@@ -7668,7 +7680,8 @@
      "subjectRef": {
       "raw": "渡桥",
       "id": "op.char_4147_mitm"
-     }
+     },
+     "branch": "渡桥策略分支（专享情报 / 一本囤卡流渡桥，非本流派主线）"
     },
     {
      "type": "strategy_opinion",
@@ -7687,7 +7700,8 @@
      "subjectRef": {
       "raw": "渡桥",
       "id": "op.char_4147_mitm"
-     }
+     },
+     "branch": "渡桥策略分支（专享情报 / 一本囤卡流渡桥，非本流派主线）"
     },
     {
      "type": "archetype",
@@ -7703,7 +7717,8 @@
      ],
      "dbCheck": null,
      "fromImage": false,
-     "subjectRef": null
+     "subjectRef": null,
+     "branch": null
     },
     {
      "type": "mechanic",
@@ -7722,7 +7737,8 @@
      "subjectRef": {
       "raw": "渡桥",
       "id": "op.char_4147_mitm"
-     }
+     },
+     "branch": null
     },
     {
      "type": "mechanic",
@@ -7741,7 +7757,8 @@
      "subjectRef": {
       "raw": "渡桥/空弦",
       "id": null
-     }
+     },
+     "branch": null
     },
     {
      "type": "archetype",
@@ -7757,7 +7774,8 @@
      ],
      "dbCheck": null,
      "fromImage": false,
-     "subjectRef": null
+     "subjectRef": null,
+     "branch": null
     },
     {
      "type": "mechanic",
@@ -7776,7 +7794,8 @@
      "subjectRef": {
       "raw": "渡桥",
       "id": "op.char_4147_mitm"
-     }
+     },
+     "branch": null
     },
     {
      "type": "timeline",
@@ -7792,7 +7811,8 @@
      ],
      "dbCheck": null,
      "fromImage": true,
-     "subjectRef": null
+     "subjectRef": null,
+     "branch": null
     },
     {
      "type": "timeline",
@@ -7808,7 +7828,8 @@
      ],
      "dbCheck": null,
      "fromImage": true,
-     "subjectRef": null
+     "subjectRef": null,
+     "branch": null
     },
     {
      "type": "ban",
@@ -7824,7 +7845,8 @@
      ],
      "dbCheck": null,
      "fromImage": true,
-     "subjectRef": null
+     "subjectRef": null,
+     "branch": null
     },
     {
      "type": "mechanic",
@@ -7843,7 +7865,8 @@
      "subjectRef": {
       "raw": "空弦/渡桥",
       "id": null
-     }
+     },
+     "branch": null
     },
     {
      "type": "archetype",
@@ -7859,7 +7882,8 @@
      ],
      "dbCheck": null,
      "fromImage": false,
-     "subjectRef": null
+     "subjectRef": null,
+     "branch": null
     },
     {
      "type": "strategy_opinion",
@@ -7878,7 +7902,8 @@
      "subjectRef": {
       "raw": "渡桥",
       "id": "op.char_4147_mitm"
-     }
+     },
+     "branch": "渡桥策略分支（专享情报 / 一本囤卡流渡桥，非本流派主线）"
     }
    ],
    "jobs": [
