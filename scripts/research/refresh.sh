@@ -37,7 +37,8 @@ if [ "${NEW:-0}" = "0" ]; then
     echo "no new documents; done"; exit 0
   fi
   # new documents were read but yielded no verifiable claim: record them as seen, nothing to deploy
-  git add "${DATA[@]}" && git commit -q -m "chore(updates): 增量检索 $(date +%F)（无可发布的新结论）" && git push -q origin main
+  if [ "${1:-}" = "--dry" ]; then echo "dry run: new documents processed, no verified claims; not committing"; exit 0; fi
+  git add "${DATA[@]}" raw/community/updates && git commit -q -m "chore(updates): 增量检索 $(date +%F)（无可发布的新结论）" && git push -q origin main
   echo "new documents processed, no verified claims; recorded"; exit 0
 fi
 
@@ -49,6 +50,6 @@ npm run -s build >/dev/null 2>&1 || restore "build failed"
 if [ "${1:-}" = "--dry" ]; then echo "dry run: gates passed, $NEW new posts; not deploying"; exit 0; fi
 
 npm run -s deploy 2>&1 | tail -4 || restore "deploy failed"
-git add "${DATA[@]}" data/derived reports/validation
+git add "${DATA[@]}" raw/community/updates data/derived reports/validation
 git commit -q -m "chore(updates): 攻略动态增量更新 $(date +%F)（$NEW 篇新帖，agy 抽取，引文逐字核对）" && git push -q origin main
 echo "===== $(date '+%F %T') published $NEW new posts"
