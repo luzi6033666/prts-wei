@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { RELIABILITY_LABEL, type Reliability } from '@/engine/stacking';
 import Link from 'next/link';
 import { loadDerived } from '@/lib/derived';
 import { getView } from '@/lib/view';
@@ -163,7 +164,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <Section code="05" title="强度排行榜（叠层效率）" note="按典型每回合叠层排序；依赖可调假设，非实测">
         <TableWrap>
           <table className="tbl"><thead><tr><th>#</th><th>干员</th><th>盟约</th><th className="text-right">典型/回合</th><th>可靠性</th></tr></thead>
-            <tbody>{st.highEfficiency.map((x, i) => (<tr key={x.opId + x.bondId}><td className="num">{i + 1}</td><td><OpLink season={season} id={x.opId} /></td><td><BondLink season={season} id={x.bondId} /></td><td className="num text-right text-accent">{x.typical}</td><td className="text-xs text-muted">{x.reliability}</td></tr>))}</tbody></table>
+            <tbody>{st.highEfficiency.map((x, i) => (<tr key={x.opId + x.bondId}><td className="num">{i + 1}</td><td><OpLink season={season} id={x.opId} /></td><td><BondLink season={season} id={x.bondId} /></td><td className="num text-right text-accent">{x.typical}</td><td className="text-xs text-muted">{RELIABILITY_LABEL[x.reliability as Reliability] ?? x.reliability}</td></tr>))}</tbody></table>
         </TableWrap>
         <p className="mt-2 text-[11px] text-dim">没有任何官方或社区使用率数据接入，本站不提供“热门”排行。{op.size} 名干员、{strat.size} 个策略全部参与计算。</p>
       </Section>

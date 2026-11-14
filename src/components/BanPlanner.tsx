@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { href, BAND_TYPE_LABEL } from '@/lib/format';
-import { rankStrategies, type BanPlanData, type RankedStrategy, type BondEvidence, type ScanCard } from '@/engine/banPlan';
+import { rankStrategies, coreOutlook, type BanPlanData, type RankedStrategy, type BondEvidence, type ScanCard } from '@/engine/banPlan';
 
 /** Evidence kind codes (from unpacked fields) -> short Chinese label. */
 const EVIDENCE_KIND_LABEL: Record<string, string> = {
@@ -29,11 +29,12 @@ function EvidenceList({ ev }: { ev: BondEvidence[] }) {
 }
 
 /** 速览卡: PURE extraction from a community playbook. Empty field -> 未知, never invented. */
-function ScanCardView({ card, communityUrl }: { card: ScanCard; communityUrl: string }) {
+function ScanCardView({ card, communityUrl, runUrl }: { card: ScanCard; communityUrl: string; runUrl?: string }) {
   return (
     <div data-scan-card className="mt-2 border border-line2 bg-panel2 p-2 text-xs">
       <div className="mb-1 flex flex-wrap items-center gap-2">
         <a href={communityUrl} className="lnk text-xs">{card.guideName} → 社区流派</a>
+        {runUrl && <a href={runUrl} className="lnk text-xs" data-run-link>道中运营（几本停几回合 / 抓谁）→</a>}
         <span className="tg w">D 级</span>
       </div>
       <p className="mb-2 text-[11px] text-dim">D 级 · 纯摘录自社区攻略，未经核实；缺失项标未知</p>
@@ -62,7 +63,7 @@ function ScanCardView({ card, communityUrl }: { card: ScanCard; communityUrl: st
 }
 
 /** One ranked strategy (and, when rank=null, one of the 通用 score=0 strategies). */
-function StrategyCard({ r, rank, tied = false, season, bondName, scan, communityUrl }: {
+function StrategyCard({ r, rank, tied = false, season, bondName, scan, communityUrl, runIds }: {
   r: RankedStrategy;
   rank: number | null;
   tied?: boolean;
@@ -70,6 +71,7 @@ function StrategyCard({ r, rank, tied = false, season, bondName, scan, community
   bondName: Map<string, string>;
   scan: ScanCard[];
   communityUrl: string;
+  runIds: Set<string>;
 }) {
   const s = r.s;
   const missingNames = [...new Set(r.missing.map((e) => bondName.get(e.bondId) ?? e.bondId))];
@@ -95,7 +97,7 @@ function StrategyCard({ r, rank, tied = false, season, bondName, scan, community
         )}
         {scan.length > 0 && (
           <div className="mt-2 space-y-2">
-            {scan.map((c, i) => <ScanCardView key={i} card={c} communityUrl={communityUrl} />)}
+            {scan.map((c, i) => <ScanCardView key={i} card={c} communityUrl={communityUrl} runUrl={runIds.has(c.guideId) ? '/' + season + '/guides/run/' + encodeURIComponent(c.guideId.replace(/^community\./, '')) + '/' : undefined} />)}
           </div>
         )}
       </div>
@@ -157,6 +159,9 @@ export default function BanPlanner({ season }: { season: string }) {
   const communityUrl = '/' + season + '/guides/community/';
   const bondName = useMemo(() => new Map((plan?.bonds ?? []).map((b) => [b.id, b.name])), [plan]);
   const ranked = useMemo(() => (plan ? rankStrategies(plan, new Set(checked)) : []), [plan, checked]);
+  const outlook = useMemo(() => (plan ? coreOutlook(plan, checked) : []), [plan, checked]);
+  const runIds = useMemo(() => new Set(plan?.runGuideIds ?? []), [plan]);
+  const bondUrl = (id: string) => '/' + season + '/guides/bonds/' + encodeURIComponent(id.slice(id.indexOf('.') + 1)) + '/#core-stacks';
   const scored = ranked.filter((r) => r.score > 0);
   const generic = ranked.filter((r) => r.score === 0);
   const core = plan?.bonds.filter((b) => b.kind === 'core') ?? [];
@@ -239,9 +244,32 @@ export default function BanPlanner({ season }: { season: string }) {
             </div>
           </section>
 
-          {/* ② 指令亲和度排序 */}
+          {/* ② 大盟约可行性：D 级社区共识的集合对照，不是评分，不参与 ③ 的排序 */}
+          {outlook.length > 0 && (
+            <section className="mb-4" id="ban-core-outlook">
+              <div className="sec-h mb-2"><h2 className="text-base font-semibold">② 哪些大盟约还好打</h2><small><span className="tg w mr-1">D 级</span>社区共识：该大盟约常叠的小盟约还剩几个可用 · 不是评分，不参与下方指令排序</small></div>
+              <div className="overflow-x-auto">
+                <table className="tbl tbl-stack sm:min-w-[560px]">
+                  <thead><tr><th>大盟约</th><th>常叠的小盟约 · 可用</th><th>已被排除</th><th /></tr></thead>
+                  <tbody>
+                    {outlook.map((o) => (
+                      <tr key={o.coreId} data-outlook={o.coreId} data-core-available={o.coreAvailable ? '1' : '0'} className={o.coreAvailable ? '' : 'opacity-50'}>
+                        <td className="sm:whitespace-nowrap"><span className={o.coreAvailable ? 'text-ink' : 'text-dim line-through'}>{bondName.get(o.coreId) ?? o.coreId}</span>{!o.coreAvailable && <span className="ml-1 text-[11px] text-warn">本局不可用</span>}</td>
+                        <td data-label="可用"><div className="flex flex-wrap gap-1">{o.strongOk.length ? o.strongOk.map((x) => <span key={x} className="chip">{bondName.get(x) ?? x}</span>) : <span className="text-xs text-warn">一个都不剩</span>}</div></td>
+                        <td data-label="已被排除"><div className="flex flex-wrap gap-1">{o.strongOut.length ? o.strongOut.map((x) => <span key={x} className="chip text-warn line-through">{bondName.get(x) ?? x}</span>) : <span className="text-xs text-dim">—</span>}</div></td>
+                        <td className="sm:whitespace-nowrap"><a className="lnk text-xs" href={bondUrl(o.coreId)}>看原帖引文 →</a></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-1 text-[11px] text-dim">“常叠”只取原帖明确主张搭配的小盟约；排在前面的 = 被排除的更少。没列出的小盟约不代表不能搭。</p>
+            </section>
+          )}
+
+          {/* ③ 指令亲和度排序 */}
           <section className="mb-4">
-            <div className="sec-h mb-2"><h2 className="text-base font-semibold">② 指令亲和度排序</h2></div>
+            <div className="sec-h mb-2"><h2 className="text-base font-semibold">③ 指令亲和度排序</h2></div>
             <p className="mb-2 text-xs text-muted">评分相同的指令并列同一名次，组内按名称排列，先后不代表优劣。</p>
             <div id="ban-ranking">
               {scored.length > 0 ? (
@@ -256,6 +284,7 @@ export default function BanPlanner({ season }: { season: string }) {
                       bondName={bondName}
                       scan={plan.scanByStrategy[r.s.strategyId] ?? []}
                       communityUrl={communityUrl}
+                      runIds={runIds}
                     />
                   ))}
                 </ol>
@@ -279,6 +308,7 @@ export default function BanPlanner({ season }: { season: string }) {
                         bondName={bondName}
                         scan={plan.scanByStrategy[r.s.strategyId] ?? []}
                         communityUrl={communityUrl}
+                      runIds={runIds}
                       />
                     ))}
                   </ul>

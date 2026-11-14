@@ -14,6 +14,9 @@
  *    live in a separate, default-collapsed panel and the 速览卡 (pure extraction, marked D).
  *  - 速览卡 is PURE EXTRACTION from playbook fields (lineups/timeline/key_operators). Missing → 未知,
  *    never invented.
+ *  - 大盟约可行性 (coreOutlook) is a D-grade lookup, shown in its own labelled panel: for each core bond it
+ *    lists which of the additional bonds the community stacks with it (research layer, verbatim-quoted)
+ *    are still in the declared pool. It is a set intersection, not a score, and never feeds the ranking.
  */
 import type { SeasonData, Strategy } from '@/lib/schema';
 
@@ -61,6 +64,15 @@ export interface BanPlanData {
   scanByStrategy: Record<string, ScanCard[]>;
   /** D-grade community ban notes (default-collapsed panel). */
   communityNotes: CommunityNote[];
+  /** D-grade: per core bond, the additional bonds the community stacks with it (strong = argued for, weak = merely mentioned). */
+  coreStacks?: CoreStacks[];
+  /** archetype ids that have a structured 道中运营 page */
+  runGuideIds?: string[];
+}
+export interface CoreStacks { coreId: string; strong: string[]; weak: string[] }
+export interface ResearchLike {
+  coreStacks?: Record<string, { pairs?: { additionalBondId: string; evidenceLevel: string }[] } | unknown> | null;
+  runGuideIds?: string[];
 }
 
 // --- minimal structural types for curated inputs (avoid coupling to component modules) ---
@@ -152,6 +164,7 @@ export function buildBanPlan(
   derivedStrategies: Record<string, DerivedStrategyLike>,
   guides: { items: PlaybookLike[] } | null,
   community: CommunityLike | null,
+  research: ResearchLike | null = null,
 ): BanPlanData {
   const bonds = d.bonds.map((b) => ({ id: b.id, name: b.name, kind: b.kind as 'core' | 'additional' }));
   const modes = d.modes.map((m) => ({ id: m.id, name: m.name, activeBondIds: m.activeBondIds }));
@@ -189,7 +202,24 @@ export function buildBanPlan(
     grade: 'B/C evidence · D inference',
     disclaimer: '本站不模拟 ban 规则：客户端解包数据没有「每局随机禁用哪些盟约、禁用几个」的信息（只有各模式的固定盟约池 activeBondIds，B 级）。请按本局实际可用盟约勾选；下方排序为「给定你声明的可用盟约 → 解包数据可解释的指令亲和度」，不是游戏内推荐，也不是对局模拟。每回合资金、ban 位数量等未知项不猜测填充。',
     bonds, modes, strategies, scanByStrategy, communityNotes,
+    coreStacks: bonds.filter((b) => b.kind === 'core').flatMap((b) => {
+      const pairs = (research?.coreStacks?.[b.id] as { pairs?: { additionalBondId: string; evidenceLevel: string }[] } | undefined)?.pairs;
+      if (!pairs) return [];
+      const known = (id: string) => bonds.some((x) => x.id === id && x.kind === 'additional');
+      return [{ coreId: b.id, strong: pairs.filter((p) => p.evidenceLevel === 'strong' && known(p.additionalBondId)).map((p) => p.additionalBondId), weak: pairs.filter((p) => p.evidenceLevel !== 'strong' && known(p.additionalBondId)).map((p) => p.additionalBondId) }];
+    }),
+    runGuideIds: research?.runGuideIds ?? [],
   };
+}
+
+/** D-grade lookup: which community-stacked additional bonds of each core bond are still available. No score. */
+export interface CoreOutlook { coreId: string; coreAvailable: boolean; strongOk: string[]; strongOut: string[] }
+export function coreOutlook(plan: BanPlanData, available: Set<string>): CoreOutlook[] {
+  const order = new Map(plan.bonds.map((b, i) => [b.id, i]));
+  return (plan.coreStacks ?? []).map((c) => ({
+    coreId: c.coreId, coreAvailable: available.has(c.coreId),
+    strongOk: c.strong.filter((x) => available.has(x)), strongOut: c.strong.filter((x) => !available.has(x)),
+  })).sort((a, b) => Number(b.coreAvailable) - Number(a.coreAvailable) || a.strongOut.length - b.strongOut.length || (order.get(a.coreId) ?? 0) - (order.get(b.coreId) ?? 0));
 }
 
 /** Deterministic, explainable ranking over the user's AVAILABLE bond set. Pure function (testable). */

@@ -3,6 +3,8 @@ import { loadDerived } from '@/lib/derived';
 import { getView } from '@/lib/view';
 import { PHASE_LABEL } from '@/lib/format';
 import { Tag } from './ui';
+import { BondChip } from './BondChip';
+import { loadCoreBondStacks, loadRunGuides, orderedPairs } from '@/lib/research';
 
 function EntryCard({ n, kicker, title, sub, counts, to }: { n: string; kicker: string; title: string; sub: string; counts?: string; to: string }) {
   return (
@@ -24,6 +26,15 @@ export default function SeasonHome({ season }: { season: string }) {
   const { d } = getView(season);
   const s = d.season;
   const hasGuides = !!loadDerived(season);
+  const stacks = hasGuides ? loadCoreBondStacks(season) : null;
+  const runs = hasGuides ? loadRunGuides(season) : null;
+  const kind = new Map(d.bonds.map((b) => [b.id, b]));
+  const quick: { to: string; title: string; sub: string }[] = hasGuides ? [
+    { to: '/' + season + '/guides/ban/', title: '模拟 ban 位', sub: '勾选本局可用盟约，看哪些大盟约还好打、推荐哪些指令' },
+    ...(runs ? [{ to: '/' + season + '/guides/run/', title: '道中运营', sub: `${runs.archetypes.length} 个流派：几本停几回合、每阶段抓谁、最终阵容与站位` }] : []),
+    { to: '/' + season + '/calculator/', title: '阵容计算器', sub: '勾选手上的干员，算能激活的盟约与层数' },
+    { to: '/' + season + '/guides/community/', title: '社区流派', sub: '玩家整理的成套打法与原帖出处' },
+  ] : [];
 
   return (
     <div>
@@ -50,6 +61,41 @@ export default function SeasonHome({ season }: { season: string }) {
           to={'/' + season + '/guides/'}
         />}
       </div>
+
+      {quick.length > 0 && (
+        <section className="mt-6" id="home-quick">
+          <div className="sec-h"><h2>开一局之前</h2><small><span className="tg w mr-1">D 级</span>攻略与社区经验，未经实测</small></div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {quick.map((q) => (
+              <Link key={q.to} href={q.to} className="frame frame-hover cut block">
+                <div className="cut flex h-full flex-col gap-1 bg-panel p-3">
+                  <span className="text-sm font-medium text-accent">{q.title} →</span>
+                  <span className="text-xs text-muted">{q.sub}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {stacks && (
+        <section className="mt-6" id="home-core-stacks">
+          <div className="sec-h"><h2>大盟约速查：一般叠什么</h2><small><span className="tg w mr-1">D 级</span>社区共识，只列原帖明确推荐的小盟约 · <Link href={'/' + season + '/guides/core-stacks/'} className="lnk">总览与说明 →</Link></small></div>
+          <div className="grid gap-2 md:grid-cols-2">
+            {d.bonds.filter((b) => b.kind === 'core' && stacks.bonds[b.id]).map((b) => {
+              const strong = orderedPairs(stacks.bonds[b.id].pairs).filter((p) => p.evidenceLevel === 'strong');
+              return (
+                <div key={b.id} className="flex flex-wrap items-center gap-x-2 gap-y-1 border border-line bg-panel px-3 py-2" data-home-core={b.id}>
+                  <BondChip season={season} id={b.id} name={b.name} kind={b.kind} />
+                  <span className="text-dim">→</span>
+                  <span className="flex flex-wrap gap-1">{strong.length ? strong.map((p) => { const x = kind.get(p.additionalBondId); return x ? <BondChip key={x.id} season={season} id={x.id} name={x.name} kind={x.kind} /> : null; }) : <span className="text-xs text-dim">语料中没有明确推荐</span>}</span>
+                  <Link href={'/' + season + '/guides/bonds/' + encodeURIComponent(b.id.slice(b.id.indexOf('.') + 1)) + '/#core-stacks'} className="lnk ml-auto text-xs">引文 →</Link>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <p className="mt-6 text-xs text-dim">
         <Link href="/data-status/" className="lnk">数据状态与缺口 →</Link>

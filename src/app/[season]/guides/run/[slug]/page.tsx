@@ -19,8 +19,6 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   return { title: a ? a.name + ' · 道中运营' : '道中运营' };
 }
 
-const GRAB_SOURCE: Record<string, string> = { key_operators: '取自关键干员表', lineups: '取自阶段阵容表' };
-
 export default async function Page({ params }: P) {
   const { season, slug } = await params;
   const f = loadRunGuides(season);
@@ -30,6 +28,8 @@ export default async function Page({ params }: P) {
   const it = loadCommunity(season)?.items.find((x) => x.id === a.archetypeId);
   const isEgir = a.name.includes('阿戈尔') || !!it?.bonds.some((b) => b.id === EGIR_BOND);
   const lineup = a.finalLineup?.operators ?? [];
+  const keys = a.phaseGrabs.filter((g) => g.source === 'key_operators');
+  const stages = a.phaseGrabs.filter((g) => g.source !== 'key_operators');
   return (
     <div>
       <PageHead
@@ -59,19 +59,34 @@ export default async function Page({ params }: P) {
         ) : <Missing reason="未知：语料没有给出升本节奏" />}
       </Section>
 
-      <Section id="grabs" code="02" title="每个阶段抓谁" note="核心叠层手与过渡牌；名单为原文写法">
+      <Section id="grabs" code="02" title="每个阶段抓谁" note="先看各阶段的整套阵容，再看关键干员（核心叠层手 / 终端）各自在哪个阶段抓">
         {a.phaseGrabs.length ? (
-          <div className="space-y-2">{a.phaseGrabs.map((g, i) => (
-            <div key={i} className="border border-line bg-panel p-3" data-grab-row>
-              <div className="flex flex-wrap items-baseline gap-2">
-                <b className="text-sm text-accent2">{g.phase}</b>
-                {GRAB_SOURCE[g.source] && <span className="text-[11px] text-dim">{GRAB_SOURCE[g.source]}</span>}
+          <>
+            {stages.length > 0 && (
+              <div className="space-y-2">{stages.map((g, i) => (
+                <div key={i} className="border border-line bg-panel p-3" data-grab-row>
+                  <b className="text-sm text-accent2">{g.phase}</b>
+                  <div className="mt-1"><RunOps season={season} list={g.operators} refs={a.opRefs} /></div>
+                  {g.why && <p className="mt-1 text-sm text-muted">{g.why}</p>}
+                  <div className="mt-1"><QuotesFold cites={g.cites} sources={f.sources} /></div>
+                </div>
+              ))}</div>
+            )}
+            {keys.length > 0 && (
+              <div className="mt-3 overflow-x-auto">
+                <table className="tbl tbl-stack sm:min-w-[640px]" id="key-grabs">
+                  <thead><tr><th>关键干员</th><th>什么时候抓</th><th>作用</th></tr></thead>
+                  <tbody>{keys.map((g, i) => (
+                    <tr key={i} data-grab-row>
+                      <td className="sm:whitespace-nowrap"><RunOps season={season} list={g.operators} refs={a.opRefs} /></td>
+                      <td data-label="阶段" className="text-xs text-accent2 sm:w-52">{g.phase}</td>
+                      <td>{g.why}<div className="mt-1"><QuotesFold cites={g.cites} sources={f.sources} /></div></td>
+                    </tr>
+                  ))}</tbody>
+                </table>
               </div>
-              <div className="mt-1"><RunOps season={season} list={g.operators} refs={a.opRefs} /></div>
-              {g.why && <p className="mt-1 text-sm text-muted">{g.why}</p>}
-              <div className="mt-1"><QuotesFold cites={g.cites} sources={f.sources} /></div>
-            </div>
-          ))}</div>
+            )}
+          </>
         ) : <Missing reason="未知：语料没有给出分阶段抓位" />}
       </Section>
 

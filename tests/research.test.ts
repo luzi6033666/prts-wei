@@ -103,3 +103,29 @@ describe('复查缺陷回归', () => {
     expect(r.notes.join()).toContain('阿戈尔');
   });
 });
+
+describe("ban 位：大盟约可行性（D，集合对照，不是评分）", () => {
+  it("按被排除的常叠小盟约数量排序；大盟约本身不可用的排最后；不改变指令排序", async () => {
+    const { buildBanPlan, coreOutlook, rankStrategies } = await import("@/engine/banPlan");
+    const stacks = JSON.parse((await import("node:fs")).readFileSync("data/curated/regulation-s1/core-bond-stacks.json", "utf8"));
+    const plan = buildBanPlan(d, {}, null, null, { coreStacks: stacks, runGuideIds: ["community.018"] });
+    expect(plan.coreStacks).toHaveLength(10);
+    expect(plan.runGuideIds).toEqual(["community.018"]);
+    const all = new Set(plan.bonds.map((b) => b.id));
+    const full = coreOutlook(plan, all);
+    expect(full.every((o) => o.coreAvailable && o.strongOut.length === 0)).toBe(true);
+    // 社区原话：不屈和突袭被 ban 了基本不用选卡西米尔
+    const banned = new Set(all); banned.delete("bond.unyieldShip"); banned.delete("bond.raidShip");
+    const name = new Map(plan.bonds.map((b) => [b.name, b.id]));
+    const cut = new Set(all); cut.delete(name.get("不屈")!); cut.delete(name.get("突袭")!); cut.delete("bond.egirShip");
+    const o = coreOutlook(plan, cut);
+    const kz = o.find((x) => x.coreId === "bond.kazimierzShip")!;
+    expect(kz.strongOut.map((x) => plan.bonds.find((b) => b.id === x)!.name).sort()).toEqual(["不屈", "突袭"]);
+    expect(o[o.length - 1].coreId).toBe("bond.egirShip");
+    expect(o[o.length - 1].coreAvailable).toBe(false);
+    for (let i = 1; i < o.length; i++) if (o[i].coreAvailable) expect(o[i].strongOut.length).toBeGreaterThanOrEqual(o[i - 1].strongOut.length);
+    const withStacks = rankStrategies(plan, cut).map((r) => [r.s.strategyId, r.score]);
+    const without = rankStrategies(buildBanPlan(d, {}, null, null), cut).map((r) => [r.s.strategyId, r.score]);
+    expect(withStacks).toEqual(without);
+  });
+});

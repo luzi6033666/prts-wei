@@ -38,7 +38,9 @@ w('strategy-guides.json', strategies);
 console.log('strategy guides', Date.now() - t0, 'ms');
 // ban 位决策器客户端载荷：给定声明的可用盟约 → 解包数据可解释的指令亲和度排序（B/C 证据）+ D 级速览卡。
 // 排序只依赖 B/C 解包字段；D 级社区内容仅进速览卡/折叠参考区。见 src/engine/banPlan.ts 的 HONESTY CONTRACT。
-const banPlan = buildBanPlan(d, strategies, playbooks, community);
+const cur = (f: string) => { const p = path.join('data', 'curated', sid, f); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null; };
+const runGuides: { archetypes?: { archetypeId: string }[] } | null = cur('run-guides.json');
+const banPlan = buildBanPlan(d, strategies, playbooks, community, { coreStacks: cur('core-bond-stacks.json'), runGuideIds: (runGuides?.archetypes ?? []).map((a) => a.archetypeId) });
 w('strategy-affinity.json', banPlan);
 console.log('ban plan', banPlan.strategies.length, 'strategies', banPlan.communityNotes.length, 'community notes', Date.now() - t0, 'ms');
 w('operator-advice.json', Object.fromEntries(d.operators.map((o) => [o.id, operatorAdvice(d, o, pairs)])));

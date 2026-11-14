@@ -412,6 +412,9 @@ if os.path.exists(gp) and os.path.exists(idx_p):
 extra_p = os.path.join(CUR, 'sources-extra.json')
 extra = [s for s in (jl(extra_p) if os.path.exists(extra_p) else []) if not s['id'].startswith(('src-community-', 'src-bili-'))]
 extra += list(sources.values())
+# one entry per id (the freshly built one wins, at its first position): re-running must not grow the file
+_by_id = {s['id']: s for s in extra}
+extra = list(_by_id.values())
 json.dump(extra, open(extra_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 unmapped = sorted({x['raw'] for it in items for f in ('bonds', 'operators', 'strategies') for x in it[f] if not x['id'] and x['raw']})
 print(f'archetypes {len(items)}, tips {len(tips)}, strategy opinions {len(tiers)}, sources {len(sources)}, dropped urls {len(dropped)}')
