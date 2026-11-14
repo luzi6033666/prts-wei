@@ -2,7 +2,7 @@
  "_meta": {
   "grade": "D",
   "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串，且概括里的数字都能在引文中找到（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
-  "lastRun": "2026-11-15T00:04+08:00",
+  "lastRun": "2026-11-15T06:20+08:00",
   "runs": [
    {
     "at": "2026-11-14T23:29+08:00",
@@ -25,10 +25,438 @@
     "models": [
      "gemini-3.8-flash-medium"
     ]
+   },
+   {
+    "at": "2026-11-15T06:20+08:00",
+    "newDocuments": 9,
+    "postsWithClaims": 6,
+    "claims": 29,
+    "rejectedClaims": 1,
+    "failedBatches": 0,
+    "models": [
+     "gemini-3.8-flash-medium"
+    ]
    }
   ]
  },
  "posts": [
+  {
+   "postId": "skland:6487741",
+   "url": "https://www.skland.com/article?id=6487741",
+   "title": "卫戍协议三期（复奏思路）",
+   "author": "123ciallo",
+   "date": "2026-11-15",
+   "platform": "森空岛",
+   "addedAt": "2026-11-15",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "复奏流",
+     "subject": "复奏",
+     "phase": null,
+     "statement": "复奏分队以维谢乌炎莱为主盟约，搭配精准、奥术、远见、灵巧、聚合、投资人、奇迹等小盟约。",
+     "quotes": [
+      {
+       "postId": "skland:6487741",
+       "quote": "大盟约：维谢乌炎莱 小盟约：精准，奥术，远见，灵巧，聚合，投资人，奇迹"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "timeline",
+     "archetype": "复奏流",
+     "subject": null,
+     "phase": "一至四回合",
+     "statement": "1至4回合买一星凑对子，有两对以上对子时刷新碰二星，不要留太多对子以免升本后难以碰出。",
+     "quotes": [
+      {
+       "postId": "skland:6487741",
+       "quote": "一到四回合买一星凑对子。对子不要留多，后续升本后一星很难找到碰，有两对对子以上时就刷新碰二星"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "timeline",
+     "archetype": "复奏流",
+     "subject": null,
+     "phase": "五至六回合",
+     "statement": "5或6回合一次性升三本并碰两个四星，升本前一回合锁住可碰干员；一回合只碰一次，不升六本。",
+     "quotes": [
+      {
+       "postId": "skland:6487741",
+       "quote": "5或6回合一次性升到三本。有牌就碰，一回合只碰一次。三本后有对子买对子，没对子升本并卖孤张碰牌。不升六本"
+      },
+      {
+       "postId": "skland:6487741",
+       "quote": "五六回合升到三本并碰出两个四星。尽量保证升三本的前一回合锁住可碰的干员"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "timeline",
+     "archetype": "复奏流",
+     "subject": null,
+     "phase": "四本阶段",
+     "statement": "在四本停留寻找关键干员（雅雅、空弦、华法琳），并碰五星叠层手（佩佩、鸿雪、星源）。",
+     "quotes": [
+      {
+       "postId": "skland:6487741",
+       "quote": "四本后停留一段时间找关键干员（雅雅，空弦，华法琳）和碰五星叠层手（佩佩，鸿雪，星源"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "timeline",
+     "archetype": "复奏流",
+     "subject": null,
+     "phase": "十回合左右",
+     "statement": "找到叠层手后在十回合左右升五本，通过刷新碰成精锐加快叠层，同时寻找终端干员与转职。",
+     "quotes": [
+      {
+       "postId": "skland:6487741",
+       "quote": "在找到叠层手后升到五本（一般在十回合左右），通过刷新把叠层手碰成精锐加快叠层速度，同时找终端干员和转职"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "timeline",
+     "archetype": null,
+     "subject": "非主阵营策略",
+     "phase": "三至五回合",
+     "statement": "战力足够时，三四五回合各升一级或四回合连升两级、五回合升一级，五回合上四本并锁碰五星。",
+     "quotes": [
+      {
+       "postId": "skland:6487741",
+       "quote": "三四五回合各升一级（或四回合连升两级，五回合再升一级），同时锁一个碰出五星"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "复奏流",
+     "subject": "霍尔海雅",
+     "phase": "四本",
+     "statement": "霍尔海雅在四本干员中断档强，是核心精准奥术叠层手。",
+     "quotes": [
+      {
+       "postId": "skland:6487741",
+       "quote": "四本：雅雅（断档强），DJ（听坚守维），黑键（精奥叠层"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "operator_value",
+     "archetype": "复奏流",
+     "subject": "冻河",
+     "phase": "五本",
+     "statement": "冻河是乌萨斯盟约的核心干员，兼具优秀的数值与叠层能力。",
+     "quotes": [
+      {
+       "postId": "skland:6487741",
+       "quote": "冻河（乌核心，数值叠层两开花），初雪（谢核心，奥术"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "operator_value",
+     "archetype": "复奏流",
+     "subject": "终端干员",
+     "phase": "终端",
+     "statement": "逻各斯、克莱门莎、塔露拉为通用终端大C，空弦与术士小羊为次选，全被ban时可选火陈。",
+     "quotes": [
+      {
+       "postId": "skland:6487741",
+       "quote": "通用终端卡：罗，克，塔，空弦（次选），术羊（次选），火陈（大C全被ban可选"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": "莱塔尼亚",
+     "subject": "莱塔尼亚",
+     "phase": null,
+     "statement": "莱塔尼亚必须叠精准与聚合，理想阵容为双羊、黑键、雅雅、空弦加聚合奥术，非喂牌不玩。",
+     "quotes": [
+      {
+       "postId": "skland:6487741",
+       "quote": "关于莱塔尼亚：一定要叠精准聚合（除非莱奥层数特别高能秒boss）。理想阵容为双羊黑键雅雅空弦加一额外聚合奥术"
+      }
+     ],
+     "archetypeId": "community.029"
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": "复奏流",
+     "subject": "投资人",
+     "phase": null,
+     "statement": "投资人盟约无需刻意叠层，主要用于获取维式重锤与转职，有时可通过逻各斯多叠40层奥术远见。",
+     "quotes": [
+      {
+       "postId": "skland:6487741",
+       "quote": "投资人用法：不用刻意叠层，主要用来多拿维锤和转职，有时可以靠获得罗多叠40层奥远"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": "复奏流",
+     "subject": "小盟约",
+     "phase": null,
+     "statement": "小盟约至少要叠两个以保证生存与伤害；精准与奥术必须升至三级，否则伤害不足。",
+     "quotes": [
+      {
+       "postId": "skland:6487741",
+       "quote": "小盟约叠层至少叠两个，不然要么没生存，要么伤害不够。精准奥术一定要上三，不然叠层再多也没伤害"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": "复奏流",
+     "subject": "终端盟约",
+     "phase": "终端",
+     "statement": "灵巧为最泛用的强终端盟约，精准、奥术及依靠缪缪转职的维多利亚同样强势。",
+     "quotes": [
+      {
+       "postId": "skland:6487741",
+       "quote": "强终端盟约：灵巧（最泛用），精准，奥术，维多利亚（用缪缪转职，最好有六维"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "economy",
+     "archetype": "复奏流",
+     "subject": "赏金",
+     "phase": "前期",
+     "statement": "赏金尽量避开1块，第一波赏金到手后勿直接升本，应用来抓一星和碰二星滚雪球。",
+     "quotes": [
+      {
+       "postId": "skland:6487741",
+       "quote": "关于赏金：尽量不选1块，部分三块可打。第一波赏金拿到后即使钱够也不要升本，用来拿更多一星和碰二星"
+      }
+     ],
+     "archetypeId": "community.001"
+    }
+   ]
+  },
+  {
+   "postId": "skland:6487717",
+   "url": "https://www.skland.com/article?id=6487717",
+   "title": "我已参透了卫戍的核心，卫戍大成，化吾为王。",
+   "author": "望幽丶默影",
+   "date": "2026-11-15",
+   "platform": "森空岛",
+   "addedAt": "2026-11-15",
+   "claims": [
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "核心盟约",
+     "phase": null,
+     "statement": "核心盟约（除莱塔尼亚外）强度均不高，应放弃大盟约转投小众副盟约。",
+     "quotes": [
+      {
+       "postId": "skland:6487717",
+       "quote": "核心盟约全是区（莱塔尼亚除外） 你应该放弃一切核心盟约，学习小众副盟约大杀四方"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "archetype",
+     "archetype": "小贾副盟约流",
+     "subject": "集结指示",
+     "phase": "开局",
+     "statement": "集结指示（小贾）开局，放弃核心大盟约，依据ban位在精准、灵巧、奥术、远见中选两项为主盟约。",
+     "quotes": [
+      {
+       "postId": "skland:6487717",
+       "quote": "小贾开，核心思路是看ban位灵活转变，精准灵巧奥术远见任选其二为主盟约"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "小贾副盟约流",
+     "subject": null,
+     "phase": "开局至三本",
+     "statement": "开局直接速升二本，第2回合开始找渡桥、云迹、格雷伊等前期核心，找不到不上三本。",
+     "quotes": [
+      {
+       "postId": "skland:6487717",
+       "quote": "开局直接速二，第二回合就开始找前期核心，渡桥，云迹，格雷伊，一般看ban位来找其中之二或一，找不到不上三"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "小贾副盟约流",
+     "subject": "空弦",
+     "phase": "三本至四本",
+     "statement": "升三本直奔空弦叠精准远见；空弦被ban则抓远见或奇迹补经济，速升四本找霍尔海雅或黑键。",
+     "quotes": [
+      {
+       "postId": "skland:6487717",
+       "quote": "上三本直奔卫戍真神空弦开始猛叠精准远见，空弦被ban就直接随便抓一个远见或奇迹补点经济速上四找霍尔海雅或黑键叠精准"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "小贾副盟约流",
+     "subject": null,
+     "phase": "五至六本",
+     "statement": "若无云迹则走奥术精准，6本选苇草且核心为逻各斯；有灵巧优先灵巧，自选5本维小妹、6本祥子做终端。",
+     "quotes": [
+      {
+       "postId": "skland:6487717",
+       "quote": "如果这局没有云迹，直接走奥术精准，6本自选一个苇草，核心是逻。有灵巧就优先走灵巧，自选5本维小妹，6本祥子做终端"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "ban",
+     "archetype": "小贾副盟约流",
+     "subject": null,
+     "phase": null,
+     "statement": "若远见精准双ban则走奥术灵巧；若精准奥术被ban走灵巧；若精准灵巧奥术远见奇迹全ban只能转卡西米尔。",
+     "quotes": [
+      {
+       "postId": "skland:6487717",
+       "quote": "要是真的把精准灵巧奥术远见奇迹全ban掉导致一个核心都没有的话。恭喜你，这把除了玩卡西米尔以外没有任何出路了"
+      },
+      {
+       "postId": "skland:6487717",
+       "quote": "ban位，我们的前期核心都是必须双ban才能堵住，比如远见精准双ban拿不到空弦，这时候直接走奥术灵巧"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6487657",
+   "url": "https://www.skland.com/article?id=6487657",
+   "title": "卫戍协议调整建议第二波试玩",
+   "author": "太薇",
+   "date": "2026-11-15",
+   "platform": "森空岛",
+   "addedAt": "2026-11-15",
+   "claims": [
+    {
+     "type": "bond_opinion",
+     "archetype": "叙拉古",
+     "subject": "叙拉古",
+     "phase": null,
+     "statement": "叙拉古在当前赛季表现偏弱，六盟约强度不足。",
+     "quotes": [
+      {
+       "postId": "skland:6487657",
+       "quote": "救救叙拉古，六盟约好多区"
+      },
+      {
+       "postId": "skland:6487726",
+       "quote": "只能说叙拉古这赛季强度不行，导致中间漏了几波怪"
+      }
+     ],
+     "archetypeId": "community.016"
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "装备",
+     "phase": null,
+     "statement": "装备前期不能叠层亏发育，后期不缺数值，整体作用有限。",
+     "quotes": [
+      {
+       "postId": "skland:6487657",
+       "quote": "虽然装备强了很多但是还是没啥用，不能叠层的装备前期亏发育后期不缺这点数值"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6487626",
+   "url": "https://www.skland.com/article?id=6487626",
+   "title": "森蚺策略问题请教 #终极挑战",
+   "author": "途陌路狼狼子",
+   "date": "2026-11-15",
+   "platform": "森空岛",
+   "addedAt": "2026-11-15",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": "暴躁铁皮",
+     "subject": "暴躁铁皮",
+     "phase": null,
+     "statement": "暴躁铁皮策略高度依赖转职（如依靠缪缪），否则大丑难以吃到加成。",
+     "quotes": [
+      {
+       "postId": "skland:6487626",
+       "quote": "暴躁铁皮比较需要转职（尤其是玩维多利亚和乌萨斯全自动杀砾假账机的时候）但是感觉好难找到缪缪"
+      }
+     ],
+     "archetypeId": "community.002"
+    }
+   ]
+  },
+  {
+   "postId": "skland:6487606",
+   "url": "https://www.skland.com/article?id=6487606",
+   "title": "不认识所有角色，通关卫戍协议终极模拟",
+   "author": "温柔小栗moe",
+   "date": "2026-11-15",
+   "platform": "森空岛",
+   "addedAt": "2026-11-15",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "站位",
+     "phase": null,
+     "statement": "肉盾应放置在最前排抗伤，剑士放其身后输出并刷技能，后排布置射手、法师与医疗。",
+     "quotes": [
+      {
+       "postId": "skland:6487606",
+       "quote": "肉盾一定要放前面，我们把肉盾放最前面，剑士放后面，在后面放射手法师医疗"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": null,
+     "phase": null,
+     "statement": "凑齐六个相同阵营角色后，盟约层数会自动叠加。",
+     "quotes": [
+      {
+       "postId": "skland:6487606",
+       "quote": "关于叠层，只要你凑到六个同阵营角色，层数会自己叠上去的"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
   {
    "postId": "skland:6487002",
    "url": "https://www.skland.com/article?id=6487002",
@@ -154,6 +582,73 @@
       {
        "postId": "bili:BV1mwsV61Ett",
        "quote": "2T直接升二本，二本主要找砾和对讲机，砾优先级是最高的，其次是不屈弹射器和卡西米尔棋子这两个装备"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "bili:BV1QLs56REXs",
+   "url": "https://www.bilibili.com/video/BV1QLs56REXs",
+   "title": "【卫戍协议：规程】如何成为叙拉古领域高手",
+   "author": "一般通过超市咸鱼",
+   "date": "2026-11-14",
+   "platform": "B 站",
+   "addedAt": "2026-11-15",
+   "claims": [
+    {
+     "type": "operator_value",
+     "archetype": "叙拉古",
+     "subject": "肥蛇",
+     "phase": null,
+     "statement": "肥蛇对叙拉古体系提升极小，因其不吃精准且没有奥术，不建议抓取。",
+     "quotes": [
+      {
+       "postId": "bili:BV1QLs56REXs",
+       "quote": "不要因为肥蛇很强看到就拿，肥蛇对叙的提升近乎没有，一不吃精准二没有奥术"
+      }
+     ],
+     "archetypeId": "community.016"
+    },
+    {
+     "type": "timeline",
+     "archetype": "叙拉古",
+     "subject": "远见",
+     "phase": "中期",
+     "statement": "叙拉古体系道中可抓渡桥、弦包等远见干员补贴经济，但关键仍是叠灵巧。",
+     "quotes": [
+      {
+       "postId": "bili:BV1QLs56REXs",
+       "quote": "中间可以适当找点远见吃吃补钱，渡桥弦包之类，但关键是要叠灵巧"
+      }
+     ],
+     "archetypeId": "community.016"
+    },
+    {
+     "type": "mechanic",
+     "archetype": "叙拉古",
+     "subject": "叙拉古",
+     "phase": null,
+     "statement": "叙拉古不肉全靠隐身输出且缺乏反隐，易被隐匿怪破阵，粪车的地面AOE能打中隐身单位。",
+     "quotes": [
+      {
+       "postId": "bili:BV1QLs56REXs",
+       "quote": "叙拉古不肉全靠隐身偷输出，叙拉古也没有反隐，隐匿单位会非常容易地破阵"
+      }
+     ],
+     "archetypeId": "community.016"
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "给给",
+     "phase": null,
+     "statement": "给给分队每回合提供一次额外刷新，泛用性极强，不玩叙拉古也值得选。",
+     "quotes": [
+      {
+       "postId": "bili:BV1QLs56REXs",
+       "quote": "以及给给是很强的分队，每回合一次刷新+1，即使是不玩叙也是强分队"
       }
      ],
      "archetypeId": null
