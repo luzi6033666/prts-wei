@@ -346,7 +346,11 @@ function beam(p: Prepared, cands: string[], obj: Objective, width: number, seen:
     let l = seen.get(k); if (!l) { l = evaluate(p, ids); seen.set(k, l); }
     return l;
   };
-  for (let depth = locked.length; depth < Math.min(p.board, cands.length + locked.length); depth++) {
+  // `cands` already contains the locked units, so the reachable size is the union, not the sum. Before this
+  // was fixed, a pool smaller than the board plus any locked unit (or a strategy-granted one) ran one level
+  // too deep, found nothing to add, and threw away every lineup it had built: the calculator showed no result.
+  const reachable = new Set([...locked, ...cands]).size;
+  for (let depth = locked.length; depth < Math.min(p.board, reachable); depth++) {
     const next = new Map<string, string[]>();
     const maxG = p.input.maxGeneric;
     for (const ids of layer) for (const c of cands) {
@@ -355,11 +359,11 @@ function beam(p: Prepared, cands: string[], obj: Objective, width: number, seen:
       if (maxG != null && n.filter((x) => isGenericFor(p.ops.get(x)!, p.targets)).length > maxG) continue;
       if (!next.has(k)) next.set(k, n);
     }
+    if (!next.size) break; // nothing left to add (e.g. maxGeneric blocks every remaining candidate): keep what we have
     layer = [...next.values()].map((ids) => ({ ids, l: get(ids) }))
       .sort((x, y) => heuristic(y.l, obj) - heuristic(x.l, obj)).slice(0, width).map((x) => x.ids);
-    if (!layer.length) break;
   }
-  return layer.map(get);
+  return layer.filter((ids) => ids.length > 0).map(get);
 }
 
 const VEC = (m: LineupMetrics) => [m.stackTypical + m.oneShot / 5, -m.cost, -(m.highTierCount * 10 + m.maxTier), m.power, m.activeCount];

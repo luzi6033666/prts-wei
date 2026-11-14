@@ -39,6 +39,7 @@ export default function Calculator({ season }: { season: string }) {
   const sp = useSearchParams();
   const [d, setD] = useState<CalcData | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [calcErr, setCalcErr] = useState<string | null>(null);
   const [targets, setTargets] = useState<string[]>([]);
   const [poolMode, setPoolMode] = useState<'all' | 'owned'>('all');
   const [owned, setOwned] = useState<string[]>([]);
@@ -80,22 +81,23 @@ export default function Calculator({ season }: { season: string }) {
       const lks = list('locked'); if (lks) setLocked(lks);
       const el = list('elite'); if (el) setElite(el);
       const num = (k: string, f: (v: number) => void) => { const v = sp.get(k); if (v != null && !Number.isNaN(Number(v))) f(Number(v)); };
-      num('board', setBoard); num('tier', setMaxTier); num('gen', setMaxGen); num('form', setFormRound);
+      const clamp = (lo: number, hi: number, f: (v: number) => void) => (v: number) => f(Math.min(hi, Math.max(lo, Math.round(v))));
+      num('board', clamp(1, 10, setBoard)); num('tier', clamp(1, 6, setMaxTier)); num('gen', clamp(0, 10, setMaxGen)); num('form', clamp(1, 30, setFormRound));
       if (sp.get('real') === '0') setReal(false);
       const w = new Worker(new URL('./calc.worker.ts', import.meta.url));
       w.postMessage({ type: 'init', data: x });
-      w.onerror = (ev) => { setBusy(false); setErr('计算线程出错：' + (ev.message || 'unknown')); };
+      w.onerror = (ev) => { setBusy(false); setCalcErr('计算线程出错：' + (ev.message || 'unknown')); };
       w.onmessage = (ev: MessageEvent<{ id: number; ok: boolean; result?: CalcResult; error?: string; ms?: number }>) => {
         if (ev.data.id !== reqId.current) return;
         setBusy(false);
-        if (ev.data.ok && ev.data.result) { setRes(ev.data.result); setMs(ev.data.ms ?? null); setTab('overall'); } else setErr(ev.data.error ?? '计算失败');
+        if (ev.data.ok && ev.data.result) { setRes(ev.data.result); setMs(ev.data.ms ?? null); setTab('overall'); } else setCalcErr(ev.data.error ?? '计算失败');
       };
       workerRef.current?.terminate();
       workerRef.current = w;
       const st = sp.get('strategy'); if (st && x.strategies.some((s) => s.id === st)) setStrategy(st);
       const lk = sp.get('lock'); if (lk && x.operators.some((o) => o.id === lk)) {
         setLocked([lk]);
-        if (!bonds?.length) { const o = x.operators.find((o) => o.id === lk)!; const core = o.bondIds.find((b) => x.bonds.find((y) => y.id === b)?.kind === 'core'); setTargets([core ?? o.bondIds[0]]); }
+        if (!bonds?.length) { const o = x.operators.find((o) => o.id === lk)!; const core = o.bondIds.find((b) => x.bonds.find((y) => y.id === b)?.kind === 'core'); const t = core ?? o.bondIds[0]; if (t) setTargets([t]); }
       }
     }).catch((e) => setErr(String(e)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -120,7 +122,7 @@ export default function Calculator({ season }: { season: string }) {
       targetLayers: goal && targets[0] ? { [targets[0]]: Number(goal) } : undefined, assumptions: ass, maniCountsForPhases: mani,
       requireRealActivation: real, maxGeneric: maxGen >= board ? undefined : maxGen, diyIds: diy,
     };
-    setBusy(true); setErr(null);
+    setBusy(true); setCalcErr(null);
     reqId.current += 1;
     workerRef.current?.postMessage({ type: 'run', id: reqId.current, input });
     // share link (state in URL; owned list kept compact as id slugs)
@@ -159,7 +161,7 @@ export default function Calculator({ season }: { season: string }) {
 
         <Box title="② 可用干员" right={<div className="flex gap-1"><Chip on={poolMode === 'all'} onClick={() => setPoolMode('all')}>全部（理论）</Chip><Chip on={poolMode === 'owned'} onClick={() => setPoolMode('owned')}>仅已拥有 {owned.length}</Chip></div>}>
           <p className="mb-2 text-[11px] text-dim">点击干员名切换“已拥有”；点“场”锁定为当前在场（必须出现在方案中）；点“精”视为精锐状态。已拥有列表保存在本机浏览器。</p>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="筛选：干员名或盟约名" className="mb-2 w-full border border-line2 bg-panel2 px-2 py-1 text-sm" />
+          <input aria-label="筛选干员" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="筛选：干员名或盟约名" className="mb-2 w-full border border-line2 bg-panel2 px-2 py-1 text-sm" />
           <div className="mb-2 flex flex-wrap gap-1">
             {targets.map((t) => <button key={t} type="button" className="border border-line2 px-1.5 text-[11px] text-muted hover:text-accent" onClick={() => setOwned([...new Set([...owned, ...ops.filter((o) => o.bondIds.includes(t)).map((o) => o.id)])])}>+ 全部【{bondMap.get(t)?.name}】成员</button>)}
             <button type="button" className="border border-line2 px-1.5 text-[11px] text-muted hover:text-warn" onClick={() => setOwned([])}>清空已拥有</button>
@@ -186,7 +188,7 @@ export default function Calculator({ season }: { season: string }) {
 
         <Box title="③ 策略 / 装备 / 条件">
           <label className="mb-2 block text-xs text-muted">策略
-            <select value={strategy} onChange={(e) => setStrategy(e.target.value)} className="mt-1 w-full border border-line2 bg-panel2 px-1 py-1 text-ink">
+            <select aria-label="选择策略" value={strategy} onChange={(e) => setStrategy(e.target.value)} className="mt-1 w-full border border-line2 bg-panel2 px-1 py-1 text-ink">
               <option value="">不指定</option>
               {d.strategies.map((s) => <option key={s.id} value={s.id}>{s.name}（{s.initiator}）</option>)}
             </select>
@@ -211,6 +213,7 @@ export default function Calculator({ season }: { season: string }) {
             </div>
           </details>
         </Box>
+        {calcErr && <p role="alert" className="mb-2 border border-warn/60 bg-warn/10 p-2 text-xs text-warn">{calcErr}。已填的条件都还在，可以调整后重新计算。</p>}
         <button type="button" disabled={!targets.length || busy} onClick={run} className="cut w-full bg-accent px-4 py-2 text-sm font-semibold text-bg disabled:opacity-40">{busy ? '计算中…' : !targets.length ? '请先选择目标盟约' : '计算阵容'}</button>
       </div>
 
@@ -396,7 +399,7 @@ function DiyBox({ d, diy, setDiy, locked, setLocked, q, setQ, bondMap }: { d: Ca
   return (
     <Box title="②+ 自选干员（本局）" right={<span className="text-[11px] text-muted">{tiers.map((t) => `${tierLabel(t)} 阶 ${count(t)}/${rules.limitPerTier[t]}`).join(' · ')}</span>}>
       <p className="mb-2 text-[11px] text-dim">每局开始时从每阶各选 0~{Math.max(...tiers.map((t) => rules.limitPerTier[t]))} 名已配置的自选干员（解包 diyCharLimitForLevels，B），点 {tiers.map((t) => tierLabel(t)).join('/')} 选择放入的阶。自选干员没有卫戍特质，只按阶级与盟约参与激活和评分，不产生叠层；所属盟约为本站按阵营推导（C），“存疑”项另有写法。</p>
-      <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="筛选：干员名、盟约名或职业" className="mb-2 w-full border border-line2 bg-panel2 px-2 py-1 text-sm" />
+      <input aria-label="筛选自选干员" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="筛选：干员名、盟约名或职业" className="mb-2 w-full border border-line2 bg-panel2 px-2 py-1 text-sm" />
       {diy.length > 0 && <div className="mb-2 flex flex-wrap gap-1 text-xs">{diy.map((id) => <button key={id} type="button" onClick={() => { setDiy(diy.filter((x) => x !== id)); setLocked(locked.filter((x) => x !== id)); }} className="border border-accent2/60 px-1.5 text-accent2" title="点击移除">{tierLabel(byId.get(id)?.tier ?? 0)} {byId.get(id)?.name} ×</button>)}<button type="button" className="border border-line2 px-1.5 text-[11px] text-muted hover:text-warn" onClick={() => { setLocked(locked.filter((x) => !isDiyId(x))); setDiy([]); }}>清空自选</button></div>}
       <div className="max-h-[300px] space-y-2 overflow-y-auto pr-1">
         {groups.map((g) => (

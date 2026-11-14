@@ -70,7 +70,7 @@ export default function GraphExplorer({ season, data }: { season: string; data: 
         {(['bond', 'op', 'strat', 'equip'] as GType[]).map((t) => (
           <label key={t} className="flex items-center gap-1 text-[11px] text-muted">
             {TYPE_LABEL[t]}
-            <select value={center?.t === t ? focus : ''} onChange={(e) => e.target.value && go(e.target.value)} className="max-w-[12rem] border border-line2 bg-panel px-1.5 py-0.5 text-xs text-ink outline-none focus:border-accent">
+            <select aria-label="选择关系图中心" value={center?.t === t ? focus : ''} onChange={(e) => e.target.value && go(e.target.value)} className="max-w-[12rem] border border-line2 bg-panel px-1.5 py-0.5 text-xs text-ink outline-none focus:border-accent">
               <option value="">选择{TYPE_LABEL[t]}…</option>
               {options[t].map(([id, nd]) => <option key={id} value={id}>{nd.tier ? tierLabel(nd.tier) + ' ' : ''}{nd.n}</option>)}
             </select>

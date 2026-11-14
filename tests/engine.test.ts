@@ -244,6 +244,29 @@ describe('运营规划：升级价与晋升奖励', () => {
     expect(r.rounds[1].rewardPicks).toBe(3);
   });
 });
+describe('阵容计算器：候选少于战场位', () => {
+  // regression: the beam ran one level too deep when a locked / strategy-granted unit was also a candidate,
+  // found nothing to add and returned no lineup at all
+  const d = loadSeasonForTest();
+  const pool = d.operators.filter((o) => !o.isSpecial && o.bondIds.includes('bond.kazimierzShip')).slice(0, 5).map((o) => o.id);
+  it('只有 5 名可用干员且锁定其中 1~2 名时仍给出阵容', () => {
+    for (const locked of [[pool[0]], [pool[0], pool[1]]]) {
+      const r = calculate(d, { targetBondIds: ['bond.kazimierzShip'], pool, locked, beamWidth: 8 });
+      expect(r.best.overall?.opIds.slice().sort()).toEqual(pool.slice().sort());
+      expect(r.pareto.length).toBeGreaterThan(0);
+    }
+  });
+  it('可用干员很少并选了赠送单位的策略时仍给出阵容', () => {
+    const r = calculate(d, { targetBondIds: ['bond.kazimierzShip'], pool: pool.slice(0, 3), strategyIds: ['strat.band_mech'], beamWidth: 8 });
+    expect(r.best.overall).not.toBeNull();
+    expect(r.best.overall!.metrics.grantedIds.length).toBe(1);
+  });
+  it('没有任何阵容时一定给出原因', () => {
+    const r = calculate(d, { targetBondIds: ['bond.kazimierzShip'], pool: [], beamWidth: 8 });
+    expect(r.best.overall).toBeNull();
+    expect(r.infeasibleReason).toBeTruthy();
+  });
+});
 describe('站位推荐', () => {
   const field = { width: 5, height: 3, grid: ['AAAAA', 'BCCCB', 'AAAAA'], goals: [[1, 0]], palette: [
     { ch: 'A', kind: 'blocked', deploy: 'none' }, { ch: 'B', kind: 'fence', deploy: 'any' }, { ch: 'C', kind: 'road', deploy: 'any' }] };

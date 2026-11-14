@@ -1,10 +1,18 @@
 import type { ReactNode } from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getView, isSeason, seasonParams } from '@/lib/view';
 import { PHASE_LABEL } from '@/lib/format';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
+
+export async function generateMetadata({ params }: { params: Promise<{ season: string }> }): Promise<Metadata> {
+  const { season } = await params;
+  if (!isSeason(season)) return {};
+  const s = getView(season).d.season;
+  return s.isCurrent ? {} : { title: { template: `%s · ${s.name}（历史） · 卫戍协议研究所`, default: `${s.name}（历史）` } };
+}
 
 export default async function SeasonLayout({ children, params }: { children: ReactNode; params: Promise<{ season: string }> }) {
   const { season } = await params;

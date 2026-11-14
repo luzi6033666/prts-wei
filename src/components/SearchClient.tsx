@@ -57,8 +57,8 @@ export default function SearchClient({ seasons, current, tags }: { seasons: { id
     <div>
       <div className="flex flex-col gap-3 border border-line bg-panel p-3">
         <div className="flex flex-col gap-2 md:flex-row md:items-center">
-          <input autoFocus type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="输入名称、效果或机制关键词（空格分隔多个词）" className="w-full flex-1 border border-line2 bg-bg px-3 py-2 text-base outline-none placeholder:text-dim focus:border-accent" />
-          <select value={season} onChange={(e) => setSeason(e.target.value)} className="border border-line2 bg-bg px-2 py-2 text-sm outline-none focus:border-accent">
+          <input autoFocus aria-label="全站搜索" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="输入名称、效果或机制关键词（空格分隔多个词）" className="w-full flex-1 border border-line2 bg-bg px-3 py-2 text-base outline-none placeholder:text-dim focus:border-accent" />
+          <select aria-label="搜索范围：赛季" value={season} onChange={(e) => setSeason(e.target.value)} className="border border-line2 bg-bg px-2 py-2 text-sm outline-none focus:border-accent">
             {seasons.map((s) => <option key={s.id} value={s.id}>{s.name}{s.isCurrent ? '（当前）' : '（历史）'}</option>)}
           </select>
         </div>
