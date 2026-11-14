@@ -86,6 +86,46 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   if (!(await page.locator('#panel-data').isVisible())) fail(tag, 'bond tabs', 'clicking 数据 did not show the data panel');
   await page.goto(BASE + '/regulation-s1/strategies/band_dance/#data', { waitUntil: 'networkidle' });
   if (!(await page.locator('#panel-data').isVisible())) fail(tag, 'strategy tabs', '#data hash did not open the data panel');
+  // navigation: five primary destinations; the second row only lists the current section's pages
+  await page.goto(BASE + '/regulation-s1/bonds/', { waitUntil: 'networkidle' });
+  if (tag === 'mobile') {
+    if (await page.locator('header nav').isVisible()) fail(tag, 'nav', 'section nav open by default on phones');
+    await page.getByRole('button', { name: '展开导航' }).click();
+    if (!(await page.locator('header nav').isVisible())) fail(tag, 'nav', 'menu button did not open the nav');
+    if ((await page.locator('header nav a:visible').count()) > 14) fail(tag, 'nav', 'too many links in the phone menu');
+    await page.getByRole('button', { name: '收起导航' }).click();
+  } else {
+    if ((await page.locator('#nav-primary a').count()) !== 5) fail(tag, 'nav', 'expected 5 primary links');
+    const sec = await page.locator('header nav a:visible').allInnerTexts();
+    if (sec.length > 8 || !sec.includes('盟约') || sec.includes('道中运营')) fail(tag, 'nav', 'second row should list only 图鉴 pages, got ' + sec.join('/'));
+    if ((await page.locator('#nav-primary a[aria-current="true"]').innerText()) !== '图鉴') fail(tag, 'nav', 'wrong primary section highlighted');
+  }
+  if ((await page.locator('#footer-links a').count()) < 3) fail(tag, 'nav', 'footer reference links missing');
+  // 开局 flow on the season home: ban → 大盟约 → 流派, state mirrored into the URL
+  await page.goto(BASE + '/regulation-s1/', { waitUntil: 'networkidle' });
+  try {
+    const sf = page.locator('#start-flow');
+    if ((await sf.locator('button[data-core]').count()) !== 10) fail(tag, 'start', '10 core bond cards expected');
+    for (const n of ['不屈', '突袭']) await sf.locator('button[data-ban]', { hasText: new RegExp('^' + n + '$') }).click();
+    if ((await page.locator('#sf-ban-count').innerText()) !== '2') fail(tag, 'start', 'ban count not 2');
+    await sf.locator('button[data-core="bond.kazimierzShip"]').click();
+    if ((await page.locator('#sf-archetypes > li').count()) < 1) fail(tag, 'start', 'no archetypes listed for 卡西米尔');
+    if (!(await page.locator('#sf-result').getByText('被 ban 了', { exact: false }).first().isVisible())) fail(tag, 'start', 'banned-stack warning missing');
+    const u = new URL(page.url());
+    if (u.searchParams.get('core') !== 'kazimierzShip' || (u.searchParams.get('ban') ?? '').split(',').length !== 2) fail(tag, 'start', 'state not mirrored into the URL: ' + u.search);
+    await page.reload({ waitUntil: 'networkidle' });
+    if ((await page.locator('#sf-ban-count').innerText()) !== '2' || (await page.locator('#sf-archetypes > li').count()) < 1) fail(tag, 'start', 'state not restored from the URL');
+    // banning the core bond itself disables its card
+    await sf.locator('button[data-ban="bond.kazimierzShip"]').click();
+    if (!(await sf.locator('button[data-core="bond.kazimierzShip"]').isDisabled())) fail(tag, 'start', 'banned core bond card should be disabled');
+    const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (ov > 0) fail(tag, 'start', 'overflow ' + ov + 'px');
+  } catch (e) { fail(tag, 'start', 'flow failed: ' + e.message); }
+  // archetype views read as tabs
+  await page.goto(BASE + '/regulation-s1/guides/run/018/', { waitUntil: 'networkidle' });
+  if ((await page.locator('[data-archetype-tabs] a[aria-current="page"]').innerText()).indexOf('道中速查') < 0) fail(tag, 'tabs', 'run tab not current');
+  await page.locator('[data-archetype-tabs] a', { hasText: '完整攻略' }).click();
+  await page.waitForURL(/\/guides\/community\/018\//);
   // home pickers (moved to guides hub)
   await page.goto(BASE + '/regulation-s1/guides/', { waitUntil: 'networkidle' });
   for (const id of ['#pick-strategy', '#pick-bond']) if ((await page.locator(id + ' option').count()) < 2) fail(tag, 'home', id + ' has no options');

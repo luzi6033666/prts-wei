@@ -3,7 +3,7 @@
 # Publishes only when every gate passes; on any failure the data files are restored and nothing is deployed.
 # usage: scripts/research/refresh.sh [--dry]    (--dry: stop after the gates, no deploy / commit)
 set -uo pipefail
-export PATH="/root/.local/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+export PATH="/root/.local/node22/bin:/root/.local/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$ROOT" || exit 1
 LOG_DIR="$HOME/.local/state/protocol-lab"; mkdir -p "$LOG_DIR"

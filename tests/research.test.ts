@@ -129,3 +129,25 @@ describe("ban 位：大盟约可行性（D，集合对照，不是评分）", ()
     expect(withStacks).toEqual(without);
   });
 });
+
+describe("开局流程数据（首页）", () => {
+  it("每个流派的盟约/指令都是真实条目；常叠小盟约只取明确推荐；指令取自解包声明", async () => {
+    const { loadStartData } = await import("@/lib/start");
+    const s = loadStartData("regulation-s1")!;
+    const kind = new Map(d.bonds.map((b) => [b.id, b.kind]));
+    expect(s.bonds).toHaveLength(d.bonds.length);
+    expect(s.archetypes).toHaveLength(33);
+    for (const a of s.archetypes) {
+      for (const b of a.bondIds) expect(kind.has(b), a.name + " " + b).toBe(true);
+      for (const st of a.strategies) expect(d.strategies.some((x) => x.id === st.id)).toBe(true);
+      if (!a.hasRun) expect(a.tempo).toEqual([]);
+    }
+    const f = loadCoreBondStacks("regulation-s1")!;
+    for (const [core, list] of Object.entries(s.stacks)) {
+      expect(kind.get(core)).toBe("core");
+      expect(list).toEqual(f.bonds[core].pairs.filter((p) => p.evidenceLevel === "strong").map((p) => p.additionalBondId));
+    }
+    for (const [core, list] of Object.entries(s.declared)) for (const st of list) expect(d.strategies.find((x) => x.id === st.id)!.declaredBondIds).toContain(core);
+    expect(loadStartData("alliance-1")).toBeNull();
+  });
+});

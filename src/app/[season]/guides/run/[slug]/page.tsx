@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageHead, Section, Missing } from '@/components/ui';
 import { names } from '@/components/analysis/common';
-import { loadCommunity, communityHref } from '@/components/analysis/community';
+import { loadCommunity } from '@/components/analysis/community';
 import { AegirRules, QuotesFold, RunOps } from '@/components/analysis/research';
 import { EGIR_BOND, loadRunGuides, runSlug } from '@/lib/research';
 import { seasonIds } from '@/lib/view';
+import { ArchetypeTabs } from '@/components/analysis/ArchetypeTabs';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -35,8 +36,9 @@ export default async function Page({ params }: P) {
       <PageHead
         kicker="GUIDES · 道中运营"
         title={a.name}
-        sub={<span className="flex flex-wrap items-center gap-x-3 gap-y-1"><span className="num border border-conf-d px-1 text-conf-d" title="D 级：玩家经验，未经实测">D 级</span><a className="lnk text-xs" href={`/${season}/guides/run/`}>← 全部流派</a>{it && <a className="lnk text-xs" href={communityHref(season, a.archetypeId)}>完整玩法攻略（思路 / 装备 / 变种）→</a>}</span>}
+        sub={<span className="flex flex-wrap items-center gap-x-3 gap-y-1"><span className="num border border-conf-d px-1 text-conf-d" title="D 级：玩家经验，未经实测">D 级</span><span className="text-xs">社区经验整理，每条附原帖原句；语料没说的标未知</span></span>}
       />
+      <ArchetypeTabs season={season} id={a.archetypeId} active="run" />
       {a.unknown.length > 0 && (
         <div className="mb-4 border-l-2 border-warn/60 bg-panel px-3 py-2 text-xs text-muted" id="run-unknown">
           <b className="text-warn">语料没有给出：</b>{a.unknown.join('；')}。这些项保持未知，没有用推测补上。

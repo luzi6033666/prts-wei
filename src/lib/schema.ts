@@ -40,7 +40,7 @@ export const Bond = z.object({
       base: z.union([z.number(), z.string()]).nullable(), perStack: z.union([z.number(), z.string()]).nullable(),
       max: z.number().nullable(),
     })),
-    blackboard: z.record(z.union([z.number(), z.string()])),
+    blackboard: z.record(z.string(), z.union([z.number(), z.string()])),
     milestones: z.array(z.object({ type: z.enum(['people', 'every_layers', 'reach_layers']), value: z.number(), label: z.string() })),
     formulaCheck: z.object({ formulas: z.number(), matched: z.number() }).nullable(),
   }),
@@ -138,7 +138,7 @@ export const Strategy = z.object({
     type: z.string(), cost: z.number(), availType: z.string().nullable(), availCount: z.number(),
     targetType: z.string().nullable().optional(), targetFilter: z.string().nullable().optional(), targetTip: z.string().nullable().optional(),
   }).nullable(),
-  params: z.record(z.array(z.record(z.any()))),
+  params: z.record(z.string(), z.array(z.record(z.string(), z.any()))),
   relatedBondIds: z.array(z.string()),
   declaredBondIds: z.array(z.string()),
   inactiveModeIds: z.array(z.string()),
@@ -147,7 +147,7 @@ export const Strategy = z.object({
   /** strategy swaps a bond's effect for an alternate version (解包 auto_chess_effect_replace) */
   bondEffectReplacements: z.array(z.object({
     bondId: z.string().nullable(), fromEffectId: z.string(), toEffectId: z.string().nullable(),
-    params: z.record(z.union([z.number(), z.string()])), paramsAvailable: z.boolean(),
+    params: z.record(z.string(), z.union([z.number(), z.string()])), paramsAvailable: z.boolean(),
   })).optional(),
   equipmentRefIds: z.array(z.string()),
   operatorRefIds: z.array(z.string()),
@@ -165,7 +165,7 @@ export const Equipment = z.object({
   price: z.number().nullable(),
   hideInShop: z.boolean().nullable().optional(),
   effect: z.object({ base: z.string().nullable(), advanced: z.string().nullable(), textPrts: z.string().nullable().optional() }),
-  params: z.record(z.any()),
+  params: z.record(z.string(), z.any()),
   giveBondId: z.string().nullable(),
   themeBondId: z.string().nullable(),
   upgradeNum: z.number().nullable().optional(),
@@ -186,7 +186,7 @@ export type GameEvent = z.infer<typeof GameEvent>;
 export const Mode = z.object({
   id: z.string().startsWith('mode.'), name: z.string(), code: z.string().nullable(), type: z.string().nullable(),
   difficulty: z.string().nullable(), unlockText: z.string().nullable(), activeBondIds: z.array(z.string()),
-  shopLevels: z.record(z.object({ shopLevel: z.number(), initialUpgradePrice: z.number(), charChessCount: z.number(), itemCount: z.number() }).passthrough()).nullable().optional(),
+  shopLevels: z.record(z.string(), z.object({ shopLevel: z.number(), initialUpgradePrice: z.number(), charChessCount: z.number(), itemCount: z.number() }).passthrough()).nullable().optional(),
 });
 export type Mode = z.infer<typeof Mode>;
 
@@ -195,18 +195,18 @@ export const Season = z.object({
   id: z.string(), name: z.string(), subtitle: z.string(), sequence: z.string().nullable(), phase: z.enum(['open', 'revision', 'terminated', 'ended']),
   isCurrent: z.boolean(), server: z.string(), actId: z.string(), versionId: z.string().nullable(),
   dataVersion: z.string(), clientVersion: z.string(), note: z.string().optional(),
-  dates: z.record(DatedValue),
+  dates: z.record(z.string(), DatedValue),
   constants: z.object({
     maxBoard: z.number().nullable().optional(), maxDeck: z.number().nullable().optional(), maxDeckEquipment: z.number().nullable().optional(),
     refreshPrice: z.number().nullable().optional(), borrowCount: z.number().nullable().optional(),
-    diyLimitPerTier: z.record(z.number()).nullable().optional(), bondVoiceLayers: z.array(z.number()).nullable().optional(),
+    diyLimitPerTier: z.record(z.string(), z.number()).nullable().optional(), bondVoiceLayers: z.array(z.number()).nullable().optional(),
   }),
   tierPricing: z.array(z.object({ tier: z.number(), golden: z.boolean(), buy: z.number(), sell: z.number(), elite: z.number().nullable().optional(), level: z.number(), skillLevel: z.number(), moduleLevel: z.number() })),
   diySlots: z.number(),
   /** range grids [row, col] (row up, col forward; facing right) from range_table */
-  ranges: z.record(z.array(z.tuple([z.number(), z.number()]))).optional(),
+  ranges: z.record(z.string(), z.array(z.tuple([z.number(), z.number()]))).optional(),
   sources: z.array(z.string()),
-  counts: z.record(z.number()),
+  counts: z.record(z.string(), z.number()),
   buildIssues: z.array(z.string()),
 });
 export type Season = z.infer<typeof Season>;
@@ -223,7 +223,7 @@ const Ability = z.object({ text: z.string(), title: z.boolean() });
 const EnemyStats = z.object({
   level: z.number(),
   /** enemy_database attributes at this level (only fields the database defines) */
-  attrs: z.record(z.number()),
+  attrs: z.record(z.string(), z.number()),
   immune: z.array(z.string()),
   applyWay: z.string().nullable().optional(), motion: z.string().nullable().optional(), rangeRadius: z.number().nullable().optional(),
   lifePointReduce: z.number().nullable().optional(), enemyTags: z.array(z.string()).nullable().optional(),
@@ -236,11 +236,11 @@ export const Boss = z.object({
   weight: z.number(), isHidingBoss: z.boolean(), hiddenCoreOf: z.string().nullable(), hiddenCoreId: z.string().nullable(),
   description: z.string().nullable(), abilities: z.array(Ability), damageType: z.array(z.string()),
   /** HP per mode id (bloodDataDict) */
-  hp: z.record(z.number()),
+  hp: z.record(z.string(), z.number()),
   hpUnusedModeIds: z.array(z.string()),
   appearances: z.array(z.object({ modeId: z.string(), round: z.number().int(), levelId: z.string(), isSpPrepare: z.boolean(), candidates: z.number().int() })),
   hpCheck: z.object({ compared: z.number(), matched: z.number(), mismatches: z.array(z.object({ modeId: z.string(), unpacked: z.number(), prts: z.number() })) }),
-  stats: EnemyStats.extend({ levelOverrides: z.array(z.object({ levelId: z.string(), attrs: z.record(z.union([z.number(), z.boolean()])) })) }).nullable(),
+  stats: EnemyStats.extend({ levelOverrides: z.array(z.object({ levelId: z.string(), attrs: z.record(z.string(), z.union([z.number(), z.boolean()])) })) }).nullable(),
   ...Provenance,
 });
 export type Boss = z.infer<typeof Boss>;
@@ -265,7 +265,7 @@ export const Enemy = z.object({
   bounty: z.array(z.object({ eventId: z.string(), effectId: z.string(), variant: z.string().nullable(), coin: z.number().nullable().optional(), buffKey: z.string() })),
   rewardType: z.string().nullable().optional(),
   randomAttr: z.object({ level: z.number(), isFlyEnemy: z.boolean(), enemyBattleEffectivenessFactor: z.number(), extraEnemyKeyList: z.array(z.string()).nullable(), extraEnemyIdentifier: z.number() }).nullable(),
-  stats: EnemyStats.extend({ autochessOverride: z.record(z.union([z.number(), z.boolean()])).nullable() }).nullable(),
+  stats: EnemyStats.extend({ autochessOverride: z.record(z.string(), z.union([z.number(), z.boolean()])).nullable() }).nullable(),
   prtsListedIn: z.array(z.string()),
   ...Provenance,
 });
@@ -279,7 +279,7 @@ export const MapField = z.object({
   palette: z.array(z.object({
     ch: z.string().length(1), tileKey: z.string(), kind: TileKind, deploy: z.enum(['any', 'melee', 'ranged', 'none']),
     buildableType: z.string(), heightType: z.string(), passableMask: z.string(),
-    blackboard: z.record(z.union([z.number(), z.string()])).nullable(), terrainName: z.string().nullable(),
+    blackboard: z.record(z.string(), z.union([z.number(), z.string()])).nullable(), terrainName: z.string().nullable(),
   })),
   /** rows top→bottom as shown in game; grid[r][c]. Level files count rows bottom-up: position.row = height-1-r */
   grid: z.array(z.string()),
@@ -287,16 +287,16 @@ export const MapField = z.object({
   teleIn: z.array(z.tuple([z.number(), z.number()])), teleOut: z.array(z.tuple([z.number(), z.number()])),
   benchSegments: z.array(z.object({ r: z.number(), c0: z.number(), c1: z.number(), size: z.number() })),
   equipSegments: z.array(z.object({ r: z.number(), c0: z.number(), c1: z.number(), size: z.number() })),
-  deployCounts: z.record(z.number()),
+  deployCounts: z.record(z.string(), z.number()),
   units: z.array(RC.extend({ key: z.string(), name: z.string().nullable(), direction: z.string().nullable(), hidden: z.boolean().nullable() })),
   routes: z.array(z.object({ motionMode: z.string(), start: RC, end: RC, checkpoints: z.array(RC) })),
-  options: z.record(z.number().nullable()),
+  options: z.record(z.string(), z.number().nullable()),
   playerSideMasks: z.array(z.string()),
 });
 export type MapField = z.infer<typeof MapField>;
 export const GameMap = z.object({
   id: z.string().startsWith('map.'), seasonId: z.string(), stageId: z.string(), code: z.string(), name: z.string(),
-  modeIds: z.array(z.string()), weight: z.number(), weightShare: z.record(z.number()),
+  modeIds: z.array(z.string()), weight: z.number(), weightShare: z.record(z.string(), z.number()),
   prts: z.object({
     modeText: z.array(z.string()), devices: z.array(z.string()), deviceNotes: z.array(z.string()),
     terrain: z.array(z.object({ name: z.string(), text: z.string() })), fieldTabs: z.number(), modesMatch: z.boolean(),
@@ -361,8 +361,8 @@ export const DiyFile = z.object({
     }),
   }),
   candidates: z.array(DiyCandidate),
-  ranges: z.record(z.array(z.tuple([z.number(), z.number()]))),
-  counts: z.object({ slots: z.number(), candidates: z.number(), system: z.number(), faction: z.number(), disputed: z.number(), byBond: z.record(z.number()) }),
+  ranges: z.record(z.string(), z.array(z.tuple([z.number(), z.number()]))),
+  counts: z.object({ slots: z.number(), candidates: z.number(), system: z.number(), faction: z.number(), disputed: z.number(), byBond: z.record(z.string(), z.number()) }),
 });
 export type DiyFile = z.infer<typeof DiyFile>;
 

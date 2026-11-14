@@ -24,7 +24,7 @@ npm run deploy   # 自动读取 ~/.config/protocol-lab/secrets.env（CLOUDFLARE_
 
 说明：
 
-- 本机为 Node 20，所以 devDependencies 使用 wrangler 3。若升级到 Node 22 以上，可以改用 wrangler 4。
+- 需要 Node 22.12 以上（vitest 5、wrangler 4 的要求）。meow 的系统 Node 仍是 20，本项目用装在 `~/.local/node22` 的 Node 22：手动操作前先 `export PATH=/root/.local/node22/bin:$PATH`；定时任务脚本已自带。
 - 404 由 `not_found_handling: 404-page` 处理。
 
 ## 数据更新流程（新序列或游戏更新）

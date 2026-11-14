@@ -23,6 +23,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteNav seasons={seasons} current={idx.current} />
         <main className="mx-auto max-w-7xl px-3 pb-16 md:px-6">{children}</main>
         <footer className="border-t border-line py-6 text-center text-[11px] leading-relaxed text-dim">
+          <p className="mb-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs" id="footer-links">
+            <a href="/sources/" className="text-muted hover:text-accent">来源与可信度</a>
+            <a href="/data-status/" className="text-muted hover:text-accent">数据状态</a>
+            <a href="/methodology/" className="text-muted hover:text-accent">算法与方法</a>
+            <a href="/search/" className="text-muted hover:text-accent">全站搜索</a>
+          </p>
           <p>卫戍协议研究所 · 非官方玩家资料站 · 数据生成于 <span className="num">{idx.generatedAt}</span></p>
           <p>游戏内容版权归鹰角网络所有；本站仅以小尺寸缩略图识别干员、策略与敌人，不使用立绘原图。数据未经实测的部分均按来源等级标注。</p>
           <p>

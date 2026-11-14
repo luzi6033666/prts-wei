@@ -1,27 +1,39 @@
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 
 export interface NavSeason { id: string; name: string; sequence: string | null; isCurrent: boolean; phase: string }
 
-const WIKI_LINKS: [string, string][] = [['wiki', '图鉴'], ['bonds', '盟约'], ['operators', '干员'], ['strategies', '策略'], ['equipment', '装备']];
-const GUIDE_LINKS: [string, string][] = [['guides', '攻略'], ['guides/run', '道中运营'], ['guides/community', '社区流派']];
-const TOOL_LINKS: [string, string][] = [['calculator', '计算器']];
-const GLOBAL_LINKS: [string, string][] = [['/search/', '搜索'], ['/sources/', '来源'], ['/data-status/', '数据状态'], ['/methodology/', '方法']];
-
-/** All season section keys (used by switchTo to preserve the current section across seasons).
- * Also include the six sections folded into the wiki hub grid (diy/events/enemies/maps/modes/graph):
- * they are not top-level nav links, but their segs[1] is still a valid section to keep across seasons. */
-const ALL_SEASON_KEYS = [
-  ...WIKI_LINKS, ...GUIDE_LINKS, ...TOOL_LINKS,
-].map(([k]) => k).concat(['diy', 'events', 'enemies', 'maps', 'modes', 'graph']);
-
-const NAV_GROUPS: { label: string; links: [string, string][] }[] = [
-  { label: '图鉴 WIKI', links: WIKI_LINKS },
-  { label: '攻略 GUIDES', links: GUIDE_LINKS },
-  { label: '工具 TOOLS', links: TOOL_LINKS },
+/**
+ * Navigation = five primary destinations + one contextual row.
+ *   开局   the season home: ban → 大盟约 → 流派 decision flow
+ *   攻略   everything grade D (engine guides, community archetypes, run guides, updates)
+ *   图鉴   everything grade B/C (unpacked data)
+ *   计算器 / 搜索
+ * The second row lists only the pages of the section you are in, so a visitor sees at most ~7 links at a time
+ * instead of the previous 13 always-on links. 来源 / 数据状态 / 方法 moved to the footer (and stay in the
+ * second row while you are on one of them).
+ */
+type Section = 'start' | 'guides' | 'wiki' | 'calculator' | 'global';
+const PRIMARY: { key: Section; label: string; to: (s: string) => string }[] = [
+  { key: 'start', label: '开局', to: (s) => `/${s}/` },
+  { key: 'guides', label: '攻略', to: (s) => `/${s}/guides/` },
+  { key: 'wiki', label: '图鉴', to: (s) => `/${s}/wiki/` },
+  { key: 'calculator', label: '计算器', to: (s) => `/${s}/calculator/` },
+  { key: 'global', label: '搜索', to: () => '/search/' },
 ];
+/** [path under the season, label]; '' = the section's own landing page */
+const SECONDARY: Record<Section, [string, string][]> = {
+  start: [['guides/ban', '模拟 ban 位'], ['guides/run', '道中运营'], ['guides/core-stacks', '大盟约叠什么'], ['guides/updates', '攻略动态']],
+  guides: [['guides', '攻略中心'], ['guides/run', '道中运营'], ['guides/community', '社区流派'], ['guides/core-stacks', '大盟约叠什么'], ['guides/ban', '模拟 ban 位'], ['guides/updates', '攻略动态']],
+  wiki: [['wiki', '总览'], ['bonds', '盟约'], ['operators', '干员'], ['strategies', '策略'], ['equipment', '装备'], ['enemies', '敌人'], ['maps', '地图'], ['diy', '自选干员']],
+  calculator: [['calculator', '阵容计算器'], ['guides/combos', '盟约组合'], ['guides/stacking', '叠层排行']],
+  global: [],
+};
+const GLOBAL_LINKS: [string, string][] = [['/search/', '搜索'], ['/sources/', '来源'], ['/data-status/', '数据状态'], ['/methodology/', '方法']];
+const WIKI_KEYS = new Set(['wiki', 'bonds', 'operators', 'strategies', 'equipment', 'enemies', 'maps', 'diy', 'events', 'modes', 'graph']);
+const CALC_GUIDES = new Set(['combos', 'stacking']);
 
 export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; current: string }) {
   const path = usePathname() ?? '/';
@@ -30,23 +42,33 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
   const segs = path.split('/').filter(Boolean);
   const inSeason = seasons.some((s) => s.id === segs[0]);
   const season = inSeason ? segs[0] : current;
-  const section = inSeason ? (segs[1] === 'guides' && (segs[2] === 'community' || segs[2] === 'run') ? 'guides/' + segs[2] : segs[1] ?? '') : path === '/' ? '' : null;
   const sObj = seasons.find((s) => s.id === season);
+  // the page inside the season, e.g. 'guides/run' or 'bonds'
+  const sub = inSeason ? (segs[1] === 'guides' && segs[2] ? 'guides/' + segs[2] : segs[1] ?? '') : null;
+  const section: Section = !inSeason ? (path === '/' ? 'start' : 'global')
+    : !segs[1] ? 'start'
+      : segs[1] === 'calculator' || (segs[1] === 'guides' && CALC_GUIDES.has(segs[2] ?? '')) ? 'calculator'
+        : segs[1] === 'guides' ? 'guides'
+          : WIKI_KEYS.has(segs[1]) ? 'wiki' : 'start';
 
+  // keep the page when switching seasons if that page exists for every season (all listed ones do)
   const switchTo = (id: string) => {
-    const sec = section && ALL_SEASON_KEYS.includes(section) ? section + '/' : '';
+    const keep = sub && [...SECONDARY.guides, ...SECONDARY.wiki, ...SECONDARY.calculator].some(([k]) => k === sub) ? sub + '/' : sub && WIKI_KEYS.has(sub) ? sub + '/' : '';
     setOpen(false);
-    router.push('/' + id + '/' + sec);
+    router.push('/' + id + '/' + keep);
   };
 
-  const linkCls = (active: boolean) =>
-    'block whitespace-nowrap px-2.5 py-1.5 text-sm transition-colors ' + (active ? 'text-accent bg-accent/10 border-b border-accent lg:border-b-2' : 'text-muted hover:text-ink');
-  const groupLabelCls = 'num mr-1 py-1.5 text-[10px] uppercase tracking-[0.15em] text-dim';
-  const divider = <span className="mx-2 hidden h-4 w-px shrink-0 bg-line2 lg:block" />;
+  const secondary = section === 'global' ? GLOBAL_LINKS.map(([to, label]) => ({ to, label, active: path === to || path + '/' === to }))
+    : SECONDARY[section].map(([k, label]) => ({ to: `/${season}/${k}/`, label, active: sub === k }));
+  const primCls = (active: boolean) => 'block whitespace-nowrap px-3 py-2 text-[15px] font-medium transition-colors ' + (active ? 'text-accent' : 'text-muted hover:text-ink');
+  const secCls = (active: boolean) => 'block whitespace-nowrap px-2.5 py-1.5 text-sm transition-colors ' + (active ? 'text-accent bg-accent/10 border-b border-accent lg:border-b-2' : 'text-muted hover:text-ink');
+  const primaryLinks = PRIMARY.map((p) => (
+    <Link key={p.key} href={p.to(season)} className={primCls(section === p.key)} aria-current={section === p.key ? 'true' : undefined} onClick={() => setOpen(false)}>{p.label}</Link>
+  ));
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2 md:px-6 lg:gap-3">
+      <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2 md:px-6 lg:gap-4">
         <Link href="/" className="flex shrink-0 items-center gap-2" onClick={() => setOpen(false)}>
           <img src="/brand/logo.svg" alt="" aria-hidden="true" width={32} height={32} className="h-8 w-8 shrink-0" />
           <span className="leading-tight">
@@ -54,7 +76,8 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
             <span className="num block text-[10px] tracking-[0.18em] text-dim">PROTOCOL LAB</span>
           </span>
         </Link>
-        <label className="ml-auto flex items-center gap-1 text-xs text-muted lg:ml-4">
+        <div id="nav-primary" role="navigation" aria-label="主导航" className="hidden items-center lg:flex">{primaryLinks}</div>
+        <label className="ml-auto flex items-center gap-1 text-xs text-muted">
           <span className="hidden sm:inline">赛季</span>
           <select
             aria-label="切换赛季"
@@ -71,24 +94,12 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
           {open ? '收起' : '菜单'}
         </button>
       </div>
-      <nav className={(open ? 'block' : 'hidden') + ' border-t border-line lg:block'}>
-        <div className="mx-auto flex max-w-7xl flex-col px-3 py-1 md:px-6 lg:flex-row lg:items-center lg:gap-0.5 lg:overflow-x-auto lg:py-0">
-          {NAV_GROUPS.map((g, i) => (
-            <Fragment key={g.label}>
-              {i > 0 && divider}
-              <div role="group" aria-label={g.label} className="flex flex-wrap items-center">
-                <span className={groupLabelCls}>{g.label}</span>
-                {g.links.map(([k, label]) => (
-                  <Link key={k} href={'/' + season + '/' + k + '/'} className={linkCls(section === k)} onClick={() => setOpen(false)}>{label}</Link>
-                ))}
-              </div>
-            </Fragment>
-          ))}
-          {divider}
-          <div className="flex flex-wrap items-center">
-            {GLOBAL_LINKS.map(([to, label]) => (
-              <Link key={to} href={to} className={linkCls(path === to || path + '/' === to)} onClick={() => setOpen(false)}>{label}</Link>
-            ))}
+      {/* second row: pages of the current section (always present on desktop so the header height is constant) */}
+      <nav aria-label="分区导航" className={(open ? 'block' : 'hidden') + ' border-t border-line lg:block'}>
+        <div className="mx-auto max-w-7xl px-3 py-1 md:px-6 lg:flex lg:items-center lg:gap-0.5 lg:overflow-x-auto lg:py-0">
+          <div className="flex flex-wrap items-center border-b border-line pb-1 lg:hidden">{primaryLinks}</div>
+          <div className="flex flex-wrap items-center pt-1 lg:pt-0">
+            {secondary.map((l) => <Link key={l.to} href={l.to} className={secCls(l.active)} onClick={() => setOpen(false)}>{l.label}</Link>)}
           </div>
         </div>
       </nav>
