@@ -3,7 +3,11 @@ import json, os, re, sys, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'build'))
+sys.path.insert(0, os.path.join(ROOT, 'scripts', 'research'))
 import nicknames  # noqa: E402
+# Import the SAME constants/regex the generator uses (agy_guides.py has no import-time side effects),
+# so the invariant test cannot silently drift from what verify() emits (review-phase9-visual S1).
+from agy_guides import ISO_NOTE, ISO_SHORT, ISO_LONG_RE, cap_full_notes  # noqa: E402
 
 GP = os.path.join(ROOT, 'data', 'curated', 'regulation-s1', 'guides.json')
 CP = os.path.join(ROOT, 'raw', 'community', 'guides', 'checks.json')
@@ -65,6 +69,7 @@ class GuidesTest(unittest.TestCase):
         # cite[] quotes themselves are validated verbatim by agy_guides.py verify (ok_cites / load_overrides).
         idx = jl(os.path.join(ROOT, 'raw', 'community', 'corpus', 'corpus_index.json'))
         q = re.compile(r'「([^」]+)」')
+        checked = 0
         for g in self.items:
             for l in g['lineups']:
                 n = l.get('note') or ''
@@ -72,16 +77,47 @@ class GuidesTest(unittest.TestCase):
                     seg = seg.split('（机制注')[0].split('（单件不提供盟约')[0]  # drop mechanism note tail
                     posts = [c['postId'] for c in l['cites']]
                     for frag in q.findall(seg):
+                        checked += 1
                         self.assertTrue(any(frag in (idx.get(p, {}).get('text') or '') for p in posts),
                                         (g['id'], l['stage'], 'not verbatim in cites: ' + frag))
+        # S1 self-check: a regex/marker change could make the loop above check zero fragments and
+        # pass vacuously. Fail loudly instead.
+        self.assertGreater(checked, 0, 'triage-note guard ran vacuously (no 「」 fragments checked)')
 
     def test_mechanism_note_once_per_guide(self):
-        full = '（机制注：单件主题装备不提供盟约，须与「变形同构体」同时携带才视为对应盟约成员——解包数据，B）'
+        # Pattern-based (imported ISO_LONG_RE), NOT an exact-string count: rewritten long notes
+        # added via overrides must be counted too (review-phase9-data finding 1). guide.021 had
+        # 2 long notes but the old exact-string test only saw 1 → false PASS.
+        total = 0
         for g in self.items:
-            n = sum(v.count(full) for sec in ('core_idea', 'lineups', 'timeline', 'key_operators', 'equipment', 'placement', 'variants', 'cautions')
-                    for x in g.get(sec) or [] for k, v in x.items() if isinstance(v, str))
-            n += (g.get('summary') or '').count(full)
+            strings = [v for sec in ('core_idea', 'lineups', 'timeline', 'key_operators', 'equipment', 'placement', 'variants', 'cautions')
+                       for x in g.get(sec) or [] for k, v in x.items() if isinstance(v, str)]
+            strings.append(g.get('summary') or '')
+            n = sum(len(ISO_LONG_RE.findall(v)) for v in strings)
+            total += n
             self.assertLessEqual(n, 1, (g['id'], 'full mechanism note repeated'))
+        # S1 self-check: if the emitted wording ever drifts, findall would match nothing and the
+        # assertion above becomes vacuously true. Fail loudly instead.
+        self.assertGreater(total, 0, 'ISO_LONG_RE matched nothing — long-note wording may have drifted')
+
+    def test_cap_full_notes_preserves_rewritten_facts_and_dedupes(self):
+        # Constructed regression (review-phase9-data finding 1 + general-purpose-1 caveat): a
+        # rewritten long note carries unique 「装备→盟约」 facts; a pure canonical note must become
+        # the short cross-reference, and NO matched note may be rebuilt/dropped.
+        rewrite = ('（机制注：单件主题装备不提供盟约，须与「变形同构体」同时携带才视为对应盟约成员；'
+                   '转萨尔贡用「萨尔贡浓茶」、转精准用「精准狙击镜」——解包数据，B）')
+        src = '甲' + rewrite + '乙' + ISO_NOTE + '丙'
+        out = cap_full_notes([src])[0]
+        self.assertIn('转萨尔贡用「萨尔贡浓茶」', out, 'unique facts were dropped')
+        self.assertIn('转精准用「精准狙击镜」', out, 'unique facts were dropped')
+        self.assertEqual(len(ISO_LONG_RE.findall(out)), 1, 'more than one full note remains')
+        self.assertIn(ISO_SHORT, out, 'pure canonical duplicate was not shortened')
+        # order-independent: pure note first must not delete the rich note's facts
+        out2 = cap_full_notes(['甲' + ISO_NOTE + '乙' + rewrite + '丙'])[0]
+        self.assertIn('转精准用「精准狙击镜」', out2, 'rich-note facts lost when pure note came first')
+        self.assertEqual(len(ISO_LONG_RE.findall(out2)), 1)
+        # single note is left untouched
+        self.assertEqual(cap_full_notes(['甲' + ISO_NOTE + '乙'])[0], '甲' + ISO_NOTE + '乙')
 
     def test_no_self_substitute(self):
         for g in self.items:

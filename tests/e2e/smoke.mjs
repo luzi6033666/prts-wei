@@ -46,6 +46,7 @@ const PAGES = [
   '/regulation-s1/maps/', '/regulation-s1/maps/m04/', '/alliance-2/enemies/',
   '/regulation-s1/graph/', '/search/?q=yinhui', '/sources/', '/alliance-2/', '/alliance-2/bonds/',
   '/regulation-s1/wiki/', '/alliance-2/wiki/', '/alliance-1/wiki/',
+  '/regulation-s1/guides/ban/',
 ];
 
 const { chromium } = await loadPlaywright();
@@ -89,9 +90,13 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   const v = await page.locator('#pick-strategy option').nth(1).getAttribute('value');
   await page.selectOption('#pick-strategy', v);
   await Promise.all([page.waitForURL(/\/strategies\//), page.locator('#pick-strategy').locator('xpath=ancestor::form').getByRole('button').click()]);
-  // data-status <details> (moved to wiki hub): expanding must not cause horizontal overflow
+  // data-status <details> (moved to wiki hub): expanding must not cause horizontal overflow.
+  // IA-5: also assert the <details> actually opened (remove the weak assertion that passed even
+  // when the click did nothing).
   await page.goto(BASE + '/regulation-s1/wiki/', { waitUntil: 'networkidle' });
-  await page.locator('main details summary').first().click();
+  const details = page.locator('main details').first();
+  await details.locator('summary').first().click();
+  if (!(await details.evaluate((el) => el.hasAttribute('open')))) fail(tag, 'home', 'details did not open after clicking summary');
   const homeOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   if (homeOverflow > 0) fail(tag, 'home', 'overflow after expanding the schedule: ' + homeOverflow + 'px');
   // operators: drawer on phones, inline filters on desktop
@@ -111,6 +116,51 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   // community archetype search (D 级) when community.json exists
   await page.goto(BASE + '/search/?q=' + encodeURIComponent('精灵奥'), { waitUntil: 'networkidle' });
   if (!(await page.getByText('二本森蚺精灵奥').first().isVisible().catch(() => false))) fail(tag, 'search', '"精灵奥" did not return a community archetype');
+  // ban 位决策器 (client-fetched /ban-data/<season>/strategy-affinity.json)
+  await page.goto(BASE + '/regulation-s1/guides/ban/', { waitUntil: 'networkidle' });
+  try {
+    await page.waitForSelector('#ban-planner input[data-bond-id]', { timeout: 15000 });
+    const nBoxes = await page.locator('#ban-planner input[data-bond-id]').count();
+    if (nBoxes < 10) fail(tag, 'ban', 'bond checkboxes not rendered (' + nBoxes + ')');
+    // 数据准确性声明全文（含「不模拟 ban 规则」）必须在页面上
+    if (!(await page.getByText('不模拟 ban 规则', { exact: false }).first().isVisible())) fail(tag, 'ban', 'disclaimer missing');
+    // 排序容器存在；默认全选时应有带分数的指令
+    if (!(await page.locator('#ban-ranking').isVisible())) fail(tag, 'ban', '#ban-ranking missing');
+    const scoredBefore = await page.locator('#ban-ranking ol > li').count();
+    if (scoredBefore < 1) fail(tag, 'ban', 'no scored strategies with full bond set');
+    // 交互：清空 → 分数策略归零、通用区出现；全选 → 恢复
+    await page.locator('#ban-none').click();
+    const checkedNone = await page.locator('#ban-planner input[data-bond-id]:checked').count();
+    if (checkedNone !== 0) fail(tag, 'ban', '#ban-none did not clear selection');
+    await page.locator('#ban-all').click();
+    const checkedAll = await page.locator('#ban-planner input[data-bond-id]:checked').count();
+    if (checkedAll !== nBoxes) fail(tag, 'ban', '#ban-all did not restore full selection');
+    // 模式预设改变勾选集：选中一个有别于「全部 26」的 mode，校验 checked 恰等于该 mode 的
+    // activeBondIds（B 级固定池）。这是核心交互语义，不能只断言「选项存在」而放过「onMode 回归」。
+    // 先取出各 option 的 value，再选一个 pool < nBoxes 的；断言勾选数与该池长度一致、且被勾选的
+    // 恰是该池的 id 集，然后点「全选」复位，避免把状态留给后续断言。
+    const modeVals = await page.locator('#ban-mode option').evaluateAll((els) => els.map((e) => e.value).filter(Boolean));
+    if (modeVals.length < 2) fail(tag, 'ban', 'mode presets missing');
+    const planJson = await (await fetch(BASE + '/ban-data/regulation-s1/strategy-affinity.json')).json();
+    const restricted = (planJson.modes || []).find((m) => Array.isArray(m.activeBondIds) && m.activeBondIds.length < nBoxes && modeVals.includes(m.id));
+    if (!restricted) {
+      fail(tag, 'ban', 'no restricted mode preset to exercise');
+    } else {
+      await page.selectOption('#ban-mode', restricted.id);
+      const checkedIds = await page.locator('#ban-planner input[data-bond-id]:checked').evaluateAll((els) => els.map((e) => e.getAttribute('data-bond-id')).sort());
+      const expected = [...restricted.activeBondIds].sort();
+      if (checkedIds.length !== expected.length || checkedIds.some((v, i) => v !== expected[i])) {
+        fail(tag, 'ban', `mode preset ${restricted.id} did not set checked=activeBondIds (got ${checkedIds.length}, expected ${expected.length})`);
+      }
+      await page.locator('#ban-all').click();
+      if ((await page.locator('#ban-planner input[data-bond-id]:checked').count()) !== nBoxes) fail(tag, 'ban', '#ban-all did not reset after mode preset');
+    }
+    // 社区 ban 说法默认折叠、D 级声明在
+    const cn = page.locator('#ban-community-notes');
+    if (await cn.evaluate((el) => el.hasAttribute('open'))) fail(tag, 'ban', 'community notes should default collapsed');
+    const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (ov > 0) fail(tag, 'ban', 'overflow ' + ov + 'px');
+  } catch (e) { fail(tag, 'ban', 'planner did not load: ' + e.message); }
   // calculator (web worker): run, results, share URL, timeline
   await page.goto(BASE + '/regulation-s1/calculator/?bonds=bond.sargonShip,bond.preciShip', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: '计算阵容' }).click();
@@ -121,6 +171,53 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     if (ov > 0) fail(tag, 'calculator', 'overflow ' + ov + 'px');
   } catch { fail(tag, 'calculator', 'no result within 60s'); }
   await page.close();
+  await ctx.close();
+}
+
+// --- G1 breakpoint sweep: --nav-h / lg: row stay in sync -----------------------------------
+// CSS media-query rem is resolved against the browser's INITIAL font-size (16px), NOT
+// html{font-size:106.25%} (17px), so sm/lg are fixed at 40rem=640px / 64rem=1024px. The Phase 9
+// claim that the 17px root shifted them to 680/1088 was disproven: hardcoded 1024/639px were
+// already aligned. The 64rem/39.99rem change is a robustness unification (both custom breakpoints
+// and Tailwind's lg:/sm: now share the same rem unit, so non-default browser font sizes keep them
+// in sync). We assert the INVARIANT, not a fixed boundary: because --nav-h and the lg: nav row are
+// driven by the SAME media query, --nav-h===84px must hold EXACTLY when the second nav row is
+// visible and 50px otherwise. This catches any future regression where one breakpoint is changed
+// without the other. Bands cover 640/680/768/1024/1080/1088 plus scroll-padding-top alignment.
+const BAND_PAGES = [
+  '/regulation-s1/guides/ban/',
+  '/regulation-s1/wiki/',
+  '/regulation-s1/guides/community/', // has .tbl-stack + sm:min-w-[640px] (the 640-679 band)
+];
+for (const w of [640, 680, 768, 1024, 1080, 1088]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+  for (const p of BAND_PAGES) {
+    const page = await ctx.newPage();
+    const errs = [];
+    page.on('pageerror', (e) => errs.push(e.message));
+    page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+    await page.goto(BASE + p, { waitUntil: 'networkidle' });
+    const m = await page.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      const navH = parseFloat(root.getPropertyValue('--nav-h'));
+      const spt = parseFloat(root.getPropertyValue('scroll-padding-top'));
+      const nav = document.querySelector('header nav');
+      const navDisplay = nav ? getComputedStyle(nav).display : 'none';
+      return {
+        navH, spt, navDisplay,
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+      };
+    });
+    const lgActive = m.navDisplay !== 'none';
+    const navHMatches = lgActive ? m.navH === 84 : m.navH === 50;
+    if (!navHMatches) fail('band' + w, p, `--nav-h=${m.navH}px out of sync with lg nav row (display=${m.navDisplay}); breakpoint misalignment`);
+    if (m.overflow > 0) fail('band' + w, p, 'horizontal overflow ' + m.overflow + 'px');
+    if (Math.abs(m.spt - (m.navH + 8)) > 1) fail('band' + w, p, `scroll-padding-top=${m.spt} not aligned with --nav-h=${m.navH}`);
+    if (errs.length) fail('band' + w, p, 'console errors: ' + errs.slice(0, 2).join(' | '));
+    if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, 'band' + w + p.replace(/[^a-z0-9]+/gi, '_') + '.png') }); }
+    results.push({ tag: 'band' + w, p, status: 200, overflow: m.overflow, height: 0, errors: errs.length });
+    await page.close();
+  }
   await ctx.close();
 }
 await browser.close();

@@ -10,8 +10,12 @@ const GUIDE_LINKS: [string, string][] = [['guides', '攻略'], ['guides/communit
 const TOOL_LINKS: [string, string][] = [['calculator', '计算器']];
 const GLOBAL_LINKS: [string, string][] = [['/search/', '搜索'], ['/sources/', '来源'], ['/data-status/', '数据状态'], ['/methodology/', '方法']];
 
-/** All season section keys (used by switchTo to preserve the current section across seasons). */
-const ALL_SEASON_KEYS = [...WIKI_LINKS, ...GUIDE_LINKS, ...TOOL_LINKS].map(([k]) => k);
+/** All season section keys (used by switchTo to preserve the current section across seasons).
+ * Also include the six sections folded into the wiki hub grid (diy/events/enemies/maps/modes/graph):
+ * they are not top-level nav links, but their segs[1] is still a valid section to keep across seasons. */
+const ALL_SEASON_KEYS = [
+  ...WIKI_LINKS, ...GUIDE_LINKS, ...TOOL_LINKS,
+].map(([k]) => k).concat(['diy', 'events', 'enemies', 'maps', 'modes', 'graph']);
 
 const NAV_GROUPS: { label: string; links: [string, string][] }[] = [
   { label: '图鉴 WIKI', links: WIKI_LINKS },
@@ -63,7 +67,7 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
             ))}
           </select>
         </label>
-        <button type="button" className="shrink-0 whitespace-nowrap border border-line2 px-2 py-1 text-xs text-ink lg:hidden" aria-expanded={open} aria-label="展开导航" onClick={() => setOpen((v) => !v)}>
+        <button type="button" className="shrink-0 whitespace-nowrap border border-line2 px-2 py-1 text-xs text-ink lg:hidden" aria-expanded={open} aria-label={open ? '收起导航' : '展开导航'} onClick={() => setOpen((v) => !v)}>
           {open ? '收起' : '菜单'}
         </button>
       </div>

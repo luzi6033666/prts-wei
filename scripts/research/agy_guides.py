@@ -24,6 +24,45 @@ CUR = os.path.join(ROOT, 'data', 'curated', SEASON)
 SD = os.path.join(ROOT, 'data', 'seasons', SEASON)
 MAX_CHARS = 32000
 
+# Mechanism note (B, unpacked). Module-level so tests import the SAME source of truth instead of a
+# drifting hardcoded literal (review-phase9-visual S1). ISO_LONG_RE matches the canonical note AND
+# override-rewritten variants that append section-specific facts before 「——解包数据，B）」,
+# e.g. 「；转萨尔贡用「萨尔贡浓茶」、转精准用「精准狙击镜」」.
+ISO_NOTE = '（机制注：单件主题装备不提供盟约，须与「变形同构体」同时携带才视为对应盟约成员——解包数据，B）'
+ISO_SHORT = '（单件不提供盟约，须与「变形同构体」同装）'
+ISO_LONG_RE = re.compile(r'（机制注：单件主题装备不提供盟约[^）]*?——解包数据，B）')
+
+
+def cap_full_notes(strings):
+    """Deduplicate full mechanism notes per guide WITHOUT dropping sourced facts (data > readability).
+
+    `strings`: ordered prose fields of one guide; returns a same-length list.
+    - Match BOTH the canonical ISO_NOTE and override-rewritten long notes via ISO_LONG_RE
+      (review-phase9-data finding 1: exact-string cap_full missed rewritten variants).
+    - Every kept note is preserved byte-for-byte (the original matched substring), NEVER rebuilt
+      from ISO_NOTE — so a rewritten variant keeps its unique 「装备→盟约」 mapping facts
+      (general-purpose-1 caveat: `head + ISO_NOTE` reconstruction would silently delete them).
+    - Choose ONE survivor, preferring a rewritten (fact-carrying) note: the first rich note if any,
+      else the first pure note. Keep it verbatim.
+    - All non-survivor PURE canonical duplicates collapse to ISO_SHORT. A second rich note, if one
+      ever appears, is kept verbatim too (data accuracy wins over the ≤1 readability invariant);
+      the pattern-based test then flags it for human review instead of mangling data.
+    - Order-independent: a pure note appearing before a rich note cannot cause data loss.
+    """
+    occ = []
+    for i, s in enumerate(strings):
+        if isinstance(s, str):
+            for m in ISO_LONG_RE.finditer(s):
+                occ.append((i, m.group(0)))
+    if len(occ) <= 1:
+        return list(strings)
+    rich = [k for k, (_, t) in enumerate(occ) if t != ISO_NOTE]
+    pure = [k for k, (_, t) in enumerate(occ) if t == ISO_NOTE]
+    keep = rich[0] if rich else pure[0]
+    decision = [t if (k == keep or t != ISO_NOTE) else ISO_SHORT for k, (_, t) in enumerate(occ)]
+    it = iter(decision)
+    return [ISO_LONG_RE.sub(lambda m: next(it), s) if isinstance(s, str) else s for s in strings]
+
 
 def jl(p):
     with open(p, encoding='utf-8') as f:
@@ -402,8 +441,8 @@ def verify(use_overrides=True, dry=False):
     _theme = sorted({e['name'] for e in _eq if e.get('themeBondId') and '同构' not in e['name']}, key=len, reverse=True)
     _short = ['小鼓', '狙击镜', '转职球', '转职道具', '转职装备']
     _conv = re.compile('(' + '|'.join(map(re.escape, _theme + _short)) + ')[^；。;]{0,16}?转(职|成|为|奥术|精准|莱塔|灵巧|炎|乌萨斯)|转职[^；。;]{0,12}?(' + '|'.join(map(re.escape, _theme + _short)) + ')')
-    ISO_NOTE = '（机制注：单件主题装备不提供盟约，须与「变形同构体」同时携带才视为对应盟约成员——解包数据，B）'
-    ISO_SHORT = '（单件不提供盟约，须与「变形同构体」同装）'
+    # ISO_NOTE / ISO_SHORT / ISO_LONG_RE are module-level (see top): shared with test_guides.py,
+    # so the invariant test cannot silently drift from what verify() emits.
     # Community garbles the official item name 变形同构体 as 变形异构体 / 同构异形体. Normalize it in
     # our own prose, but NEVER inside a verbatim quote (「…」/“…”/"…") — those must stay as the source wrote them.
     QUOTE_SPAN = re.compile(r'「[^」]*」|“[^”]*”|"[^"]*"')
@@ -911,25 +950,24 @@ def verify(use_overrides=True, dry=False):
             ns = isomorph_note(summary, short=iso_full is not None)
             if ns != summary:
                 summary = ns; checks['conversion_isomorph_noted'] += 1
-        # Enforce "one FULL mechanism note per guide": full notes added by hand via overrides are not
-        # seen by isomorph_note's dedup. Keep the first full note, convert any 2nd+ to the short
-        # cross-reference so readability stays consistent and the invariant test holds.
-        full_seen = [0]
-        def cap_full(v):
-            if not isinstance(v, str) or ISO_NOTE not in v:
-                return v
-            out, cur = [], v
-            while ISO_NOTE in cur:
-                head, cur = cur.split(ISO_NOTE, 1)
-                out.append(head + (ISO_NOTE if full_seen[0] == 0 else ISO_SHORT))
-                full_seen[0] += 1
-            out.append(cur)
-            return ''.join(out)
-        for sec in SECTIONS:
-            for xx in g[sec]:
-                for kk, vv in list(xx.items()):
-                    if isinstance(vv, str) and kk not in ('name',):
-                        xx[kk] = cap_full(vv)
+        # Enforce "one FULL mechanism note per guide": full notes added by hand via overrides are
+        # not seen by isomorph_note's dedup. cap_full_notes matches BOTH canonical and rewritten
+        # long notes, keeps the chosen one verbatim (never reconstructs it, so unique 「装备→盟约」
+        # facts survive) and collapses only pure duplicates to the short cross-reference. summary
+        # is included so a full note there is deduped too.
+        slots = [(x, k) for sec in SECTIONS for x in g[sec] for k in list(x.keys())
+                 if k not in ('name',) and isinstance(x[k], str)]
+        vals = [x[k] for x, k in slots]
+        sum_i = None
+        if isinstance(summary, str):
+            sum_i = len(vals)
+            vals.append(summary)
+        vals = cap_full_notes(vals)
+        for (x, k), nv in zip(slots, vals):
+            if nv != x[k]:
+                x[k] = nv
+        if sum_i is not None:
+            summary = vals[sum_i]
         used = sorted({c['postId'] for v in g.values() for x in v for c in x['cites']})
         credits = []
         for pid in used:

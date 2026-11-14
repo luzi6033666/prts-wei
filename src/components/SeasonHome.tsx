@@ -37,18 +37,18 @@ export default function SeasonHome({ season }: { season: string }) {
 
       {!hasGuides && <p className="mb-3 border border-warn/60 bg-warn/10 p-2 text-xs text-warn">该赛季不提供攻略引擎分析（D 级）；图鉴为可核实的 B/C 级解包数据。</p>}
 
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className={'grid gap-3 ' + (hasGuides ? 'md:grid-cols-2' : '')}>
         <EntryCard
           n="01" kicker="WIKI" title="图鉴"
           sub="B/C 级 · 解包数据 / PRTS 原文 / 逐字段来源与可信度 · 可核实"
           counts={`${d.bonds.length} 盟约 · ${d.operators.length} 干员 · ${d.strategies.length} 策略 · ${d.equipment.length} 装备`}
           to={'/' + season + '/wiki/'}
         />
-        <EntryCard
+        {hasGuides && <EntryCard
           n="02" kicker="GUIDES" title="攻略"
           sub="D 级 · 引擎推导 + 社区经验，未经实测 · 决策导向（怎么玩 / 第几回合升本 / 靠谁叠层）"
           to={'/' + season + '/guides/'}
-        />
+        />}
       </div>
 
       <p className="mt-6 text-xs text-dim">

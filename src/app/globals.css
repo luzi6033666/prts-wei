@@ -23,7 +23,7 @@
 
 /* height of the sticky SiteNav (one row below lg, two rows from lg) */
 :root { --nav-h: 50px; }
-@media (min-width: 1024px) { :root { --nav-h: 84px; } }
+@media (min-width: 64rem) { :root { --nav-h: 84px; } }
 html { font-size: 106.25%; scroll-padding-top: calc(var(--nav-h) + 8px); background: var(--color-bg); color: var(--color-ink); color-scheme: dark; }
 body {
   font-family: var(--font-sans);
@@ -56,8 +56,8 @@ main section, main aside, .grid > * { min-width: 0; }
   .tbl .missing { white-space: nowrap; }
   .tbl tr:target td { background: rgba(42, 212, 192, 0.1); }
   .tbl tr:hover td { background: rgba(42, 212, 192, 0.035); }
-  /* .tbl-stack: below 640px every row becomes a card (cells stacked, header hidden); td[data-label] gets an inline label */
-  @media (max-width: 639px) {
+  /* .tbl-stack: below the sm breakpoint (40rem) every row becomes a card (cells stacked, header hidden); td[data-label] gets an inline label */
+  @media (max-width: 39.99rem) {
     .tbl-stack, .tbl-stack tbody, .tbl-stack tr, .tbl-stack td { display: block; width: auto; }
     .tbl-stack thead { display: none; }
     .tbl-stack tr { border-bottom: 1px solid var(--color-line); padding: 6px 0; }

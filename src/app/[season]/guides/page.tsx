@@ -48,6 +48,14 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <PageHead kicker="GUIDES · 攻略中心" title="攻略中心" sub={<><span className="num mr-2 border border-conf-d px-1 text-conf-d" title="D 级：引擎推导，未经游戏内实测">D 级</span>攻略内容由引擎根据 B 级数据推导，未经实测 · 当前版本 {d.season.name}【序列{d.season.sequence}】· 数据版本 <span className="num">{d.season.dataVersion}</span> · 引擎生成于 <span className="num">{der.meta.generatedAt.slice(0, 10)}</span></>} />
 
       <Section code="D" title="快捷决策 · 怎么玩（D）" note="D 级 · 引擎推导，未经实测；可核实的 B/C 级数据见「图鉴」区">
+        <a href={`/${season}/guides/ban/`} className="frame frame-hover cut mb-3 block">
+          <div className="cut flex flex-wrap items-center gap-x-3 gap-y-1 bg-panel p-3">
+            <span className="tg w" title="D 级：引擎推导 / 社区摘录，未经实测">D 级</span>
+            <span className="text-sm font-medium text-accent">模拟 ban 位 · 自选可用盟约 → 快速推荐指令</span>
+            <span className="text-xs text-muted">勾选本局可用盟约（大/小盟约），即时看指令亲和度排序与后续攻略速览</span>
+            <span className="lnk ml-auto text-xs">打开 →</span>
+          </div>
+        </a>
         <div className="grid gap-3 md:grid-cols-3">
           <QuickCard n="01" title="我选了一个策略" desc="选出开局策略后，看首选/次选核心盟约、附加盟约、阵容路线与装备。">
             <Picker id="pick-strategy" options={stratOpts} placeholder={'选择策略（共 ' + d.strategies.length + ' 个）'} action="怎么玩 →" />

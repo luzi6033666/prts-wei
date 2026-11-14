@@ -59,8 +59,7 @@ export default function Page() {
             <p>按场上不同干员计数。【远见】【投资人】整备区也计入；【绝技】按精锐数；【独行】在场 2 名及以上即失效。【调和】使场上已有成员的核心盟约 +1，但默认不计入“6 名不同”阶段（该点未知，可切换）。</p>
           </div>
           <div className="space-y-2">
-            <h3 className="text-sm font-medium text-ink">④ 盟约组合评分</h3>
-            <p>（205 组）。由五项相加：</p>
+            <h3 className="text-sm font-medium text-ink">④ 盟约组合评分（205 组）。由五项相加：</h3>
             <ul className="list-disc pl-5 text-xs">
               <li>干员重合（×2.5，上限 10）；</li>
               <li>交叉叠层（双向 ×2，单向 ×0.75）；</li>

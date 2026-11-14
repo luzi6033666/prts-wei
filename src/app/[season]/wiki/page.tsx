@@ -26,6 +26,10 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const core = d.bonds.filter((b) => b.kind === 'core');
   const add = d.bonds.filter((b) => b.kind === 'additional');
 
+  // 计数只取 getView().d 中可核实、口径唯一的数组长度，与既有 6 项一致（不猜测数字）：
+  // 地图 = d.maps.length，仅收录 maps.json 的赛季有值，否则回退 null →「数据页」，避免误显示「0 项」。
+  // 自选（d 无 diy 字段，另由 loadDiy 加载且落地页含 D 级社区语料）、敌人（领袖/特训/悬赏多种口径，无单一条目数）、
+  // 关系图（派生关系视图，无条目数）保持「数据页」。
   const areas: [string, string, number | null][] = [
     ['盟约', 'bonds', d.bonds.length],
     ['干员', 'operators', d.operators.length],
@@ -34,7 +38,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
     ['装备', 'equipment', d.equipment.length],
     ['机变', 'events', d.events.length],
     ['敌人', 'enemies', null],
-    ['地图', 'maps', null],
+    ['地图', 'maps', d.maps?.length || null],
     ['模式', 'modes', d.modes.length],
     ['关系图', 'graph', null],
   ];

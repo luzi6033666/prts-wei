@@ -8,6 +8,7 @@ import { loadSeasonForTest } from '../../tests/helpers';
 import { analyzeAllPairs, bondGuide, strategyGuide, operatorAdvice, equipmentAdvice, stackingOverview, archetypeBonds, type DiyBonds, type PlaybookInput, type CommunityInput } from '../../src/engine/guides';
 import { DEFAULT_ASSUMPTIONS } from '../../src/engine/assumptions';
 import { LIMITATIONS } from '../../src/engine/lineup';
+import { buildBanPlan } from '../../src/engine/banPlan';
 
 const index = JSON.parse(fs.readFileSync('data/index.json', 'utf8'));
 const sid: string = process.argv[2] ?? index.current;
@@ -35,6 +36,11 @@ const strategies = Object.fromEntries(d.strategies.map((s) => [s.id, strategyGui
 console.log('community variants', Object.values(strategies).reduce((n, x) => n + (x.communityVariants?.length ?? 0), 0));
 w('strategy-guides.json', strategies);
 console.log('strategy guides', Date.now() - t0, 'ms');
+// ban 位决策器客户端载荷：给定声明的可用盟约 → 解包数据可解释的指令亲和度排序（B/C 证据）+ D 级速览卡。
+// 排序只依赖 B/C 解包字段；D 级社区内容仅进速览卡/折叠参考区。见 src/engine/banPlan.ts 的 HONESTY CONTRACT。
+const banPlan = buildBanPlan(d, strategies, playbooks, community);
+w('strategy-affinity.json', banPlan);
+console.log('ban plan', banPlan.strategies.length, 'strategies', banPlan.communityNotes.length, 'community notes', Date.now() - t0, 'ms');
 w('operator-advice.json', Object.fromEntries(d.operators.map((o) => [o.id, operatorAdvice(d, o, pairs)])));
 w('equipment-advice.json', Object.fromEntries(d.equipment.map((e) => [e.id, equipmentAdvice(d, e)])));
 w('stacking.json', stackingOverview(d));

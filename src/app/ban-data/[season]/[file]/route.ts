@@ -1,0 +1,24 @@
+/**
+ * Static JSON payload for the ban-position decision tool (ban 位决策器).
+ * data/derived/<season>/strategy-affinity.json is produced by scripts/build/build-analysis.ts;
+ * only seasons that have derived data get a file. Client fetches /ban-data/<season>/strategy-affinity.json.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { loadDerived } from '@/lib/derived';
+import { seasonIds } from '@/lib/view';
+
+export const dynamic = 'force-static';
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return seasonIds().filter((season) => loadDerived(season)).map((season) => ({ season, file: 'strategy-affinity.json' }));
+}
+
+export async function GET(_req: Request, { params }: { params: Promise<{ season: string; file: string }> }) {
+  const { season } = await params;
+  const p = path.join(process.cwd(), 'data', 'derived', season, 'strategy-affinity.json');
+  if (!fs.existsSync(p)) return new Response('strategy-affinity.json 尚未生成', { status: 404 });
+  const data: unknown = JSON.parse(fs.readFileSync(p, 'utf8'));
+  return Response.json(data);
+}

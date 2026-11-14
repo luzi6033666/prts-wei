@@ -60,17 +60,17 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
       ))}
     </span>
   );
-  const noteLines = (x: Base): string[] => {
-    const out: string[] = [];
+  const noteLines = (x: Base): React.ReactNode[] => {
+    const out: React.ReactNode[] = [];
     if (x.oldSeasonNames?.length) out.push('含非本赛季干员名（可能是旧赛季内容或图片识别错误）：' + x.oldSeasonNames.join('、'));
     if (x.unresolvedNames?.length) out.push('原文昵称未确认对应干员：' + x.unresolvedNames.join('、'));
-    if (x.corrected) out.push('本条在复查后人工更正过，见文末更正记录');
+    if (x.corrected) out.push(<a href="#corrections" className="lnk">本条在复查后人工更正过，见文末更正记录</a>);
     for (const s of x.issues ?? []) out.push('注意：' + (s.note ?? s.check) + (s.short?.length ? '（' + s.short.map((b) => b.bond + ' 写 ' + b.claimed + ' 人，列出的只有 ' + b.counted + ' 人').join('；') + '）' : ''));
     for (const r of x.gameRefs ?? []) out.push('游戏数据原文：“' + r.quote + '”');
     return out;
   };
   const SectionNotes = ({ label, items }: { label: string; items: Base[] }) => {
-    const annotated: { i: number; lines: string[] }[] = [];
+    const annotated: { i: number; lines: React.ReactNode[] }[] = [];
     items.forEach((x, i) => { const n = noteLines(x); if (n.length) annotated.push({ i, lines: n }); });
     if (!annotated.length) return null;
     const total = annotated.reduce((a, b) => a + b.lines.length, 0);
@@ -78,7 +78,7 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
       <details className="ref-note mt-2 border-l-2 border-line2 pl-2 text-dim">
         <summary className="cursor-pointer text-muted">注记与出处（{label} · {total} 条，点击展开）</summary>
         <ul className="mt-1 list-disc space-y-0.5 pl-5">
-          {annotated.map(({ i, lines }) => <li key={i}>第 {i + 1} 条：{lines.join('；')}</li>)}
+          {annotated.map(({ i, lines }) => <li key={i}>第 {i + 1} 条：{lines.map((ln, k) => <span key={k}>{k > 0 ? '；' : ''}{ln}</span>)}</li>)}
         </ul>
       </details>
     );
@@ -163,7 +163,7 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
         {(g.corrections?.length ?? 0) > 0 && (
           <div id="corrections" className="mt-3 scroll-mt-16">
             <h3 className="font-medium text-ink">更正记录（{g.corrections!.length} 处）</h3>
-            <p className="mt-0.5">生成后复查发现的理解错误，已按原文与游戏数据人工更正；正文中标“已更正”的条目即为更正后的内容。</p>
+            <p className="mt-0.5">生成后复查发现的理解错误，已按原文与游戏数据人工更正；各节末尾“注记与出处”（点击展开）中标注“本条在复查后人工更正过”的条目即为更正后的内容，点击该注记可跳转至下方更正记录。</p>
             <ol className="mt-1 list-decimal space-y-0.5 pl-5">{g.corrections!.map((c, i) => <li key={i}>{c.reason}<span className="text-dim">（依据：{c.evidence.join('、')}）</span></li>)}</ol>
           </div>
         )}
