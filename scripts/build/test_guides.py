@@ -84,6 +84,14 @@ class GuidesTest(unittest.TestCase):
         # pass vacuously. Fail loudly instead.
         self.assertGreater(checked, 0, 'triage-note guard ran vacuously (no 「」 fragments checked)')
 
+    def test_long_note_pattern_survives_inner_brackets(self):
+        s = '前文（机制注：单件主题装备不提供盟约，须与「变形同构体」同时携带（转萨尔贡用「萨尔贡浓茶」）才算——解包数据，B）后文'
+        m = ISO_LONG_RE.findall(s)
+        self.assertEqual(len(m), 1)
+        self.assertTrue(m[0].endswith('——解包数据，B）') and '萨尔贡浓茶' in m[0])
+        self.assertEqual(ISO_LONG_RE.findall(ISO_NOTE), [ISO_NOTE])
+        self.assertEqual(len(ISO_LONG_RE.findall(ISO_NOTE + '中间' + ISO_NOTE)), 2)
+
     def test_mechanism_note_once_per_guide(self):
         # Pattern-based (imported ISO_LONG_RE), NOT an exact-string count: rewritten long notes
         # added via overrides must be counted too (review-phase9-data finding 1). guide.021 had
@@ -93,6 +101,7 @@ class GuidesTest(unittest.TestCase):
             strings = [v for sec in ('core_idea', 'lineups', 'timeline', 'key_operators', 'equipment', 'placement', 'variants', 'cautions')
                        for x in g.get(sec) or [] for k, v in x.items() if isinstance(v, str)]
             strings.append(g.get('summary') or '')
+            strings.append(g.get('applicable') or '')
             n = sum(len(ISO_LONG_RE.findall(v)) for v in strings)
             total += n
             self.assertLessEqual(n, 1, (g['id'], 'full mechanism note repeated'))

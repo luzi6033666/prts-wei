@@ -215,7 +215,7 @@ export default function BanPlanner({ season }: { season: string }) {
           {/* 排序依据（引擎推导 D 级） */}
           <div className="mb-3 flex flex-wrap items-center gap-2 border-l-2 border-conf-d bg-conf-d/5 px-3 py-1.5 text-[11px] text-muted">
             <span className="num border border-conf-d px-1 text-conf-d" title="D 级：引擎推导，未经游戏内实测">D</span>
-            <span>排序依据：B/C 解包数据 · 评分为引擎推导（D，可解释）</span>
+            <span>排序依据：B/C 解包数据 · 评分为引擎推导（D，可解释）{!plan.strategies.some((s) => s.evidence.some((e) => e.grade === 'C')) && '（本赛季的证据均为 B 级）'}</span>
           </div>
 
           {/* ① 设定本局可用盟约 */}

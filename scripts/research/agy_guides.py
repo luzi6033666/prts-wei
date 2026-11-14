@@ -30,7 +30,8 @@ MAX_CHARS = 32000
 # e.g. 「；转萨尔贡用「萨尔贡浓茶」、转精准用「精准狙击镜」」.
 ISO_NOTE = '（机制注：单件主题装备不提供盟约，须与「变形同构体」同时携带才视为对应盟约成员——解包数据，B）'
 ISO_SHORT = '（单件不提供盟约，须与「变形同构体」同装）'
-ISO_LONG_RE = re.compile(r'（机制注：单件主题装备不提供盟约[^）]*?——解包数据，B）')
+# `.*?` (not `[^）]*?`): a rewritten note may contain a full-width ） before the closing anchor (review-phase10-data S5)
+ISO_LONG_RE = re.compile(r'（机制注：单件主题装备不提供盟约.*?——解包数据，B）')
 
 
 def cap_full_notes(strings):

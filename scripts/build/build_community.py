@@ -255,7 +255,7 @@ if os.path.exists(ver_p) and os.path.exists(idx_p):
         nums = set(re.findall(r'\+(\d+(?:\.\d+)?)', ' '.join(e['quote'] for e in c['evidence'])))
         if not nums:
             return None
-        bad = [n for n in nums if n not in text]
+        bad = sorted(n for n in nums if n not in text)  # sorted: byte-reproducible notes
         return {'entityId': eid, 'kind': kind, 'ok': not bad, 'mismatch': bad}
 
     # strategy subject sanity: agy sometimes names the wrong strategy. If the quote names a strategy's
