@@ -1,8 +1,8 @@
 {
  "_meta": {
   "grade": "D",
-  "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
-  "lastRun": "2026-11-14T23:29+08:00",
+  "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串，且概括里的数字都能在引文中找到（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
+  "lastRun": "2026-11-15T00:04+08:00",
   "runs": [
    {
     "at": "2026-11-14T23:29+08:00",
@@ -10,6 +10,17 @@
     "postsWithClaims": 12,
     "claims": 29,
     "rejectedClaims": 7,
+    "failedBatches": 0,
+    "models": [
+     "gemini-3.8-flash-medium"
+    ]
+   },
+   {
+    "at": "2026-11-15T00:04+08:00",
+    "newDocuments": 1,
+    "postsWithClaims": 0,
+    "claims": 0,
+    "rejectedClaims": 0,
     "failedBatches": 0,
     "models": [
      "gemini-3.8-flash-medium"
