@@ -48,7 +48,7 @@ export interface ScanCard {
 export interface CommunityNote {
   guideId: string;
   guideName: string;
-  /** ban-related wording, verbatim from summary/applicable/cautions */
+  /** ban-related wording taken from the guide's summary/applicable/cautions; cut at 160 chars with a trailing … */
   quote: string;
 }
 export interface BanPlanData {
@@ -83,7 +83,8 @@ export interface DerivedStrategyLike {
 }
 
 const K_GRAB = /核心|主C|主c|终端|必抓|优先|抓位|关键/;
-const K_TEMPO = /升|本|回合/;
+// rows that actually talk about 升本 / 调度中心等级 (the old /升|本|回合/ matched 133 of 134 timeline rows)
+const K_TEMPO = /升.{0,8}本|[0-9一二三四五六两]\s*本|升级|调度中心|速[0-9一二三四五六]/;
 const K_STACK = /叠层/;
 const BAN_WORD = /ban|禁用|被禁|已禁/i;
 
@@ -181,7 +182,7 @@ export function buildBanPlan(
   for (const g of guides?.items ?? []) {
     const hay = [g.summary ?? '', g.applicable ?? '', ...(g.cautions ?? []).map((c) => c.text)];
     const hit = hay.find((t) => t && BAN_WORD.test(t));
-    if (hit) communityNotes.push({ guideId: g.archetypeId, guideName: g.name, quote: hit.slice(0, 160) });
+    if (hit) communityNotes.push({ guideId: g.archetypeId, guideName: g.name, quote: hit.length > 160 ? hit.slice(0, 160) + '…' : hit });
   }
 
   return {

@@ -6,7 +6,7 @@ import { Fragment, useState } from 'react';
 export interface NavSeason { id: string; name: string; sequence: string | null; isCurrent: boolean; phase: string }
 
 const WIKI_LINKS: [string, string][] = [['wiki', '图鉴'], ['bonds', '盟约'], ['operators', '干员'], ['strategies', '策略'], ['equipment', '装备']];
-const GUIDE_LINKS: [string, string][] = [['guides', '攻略'], ['guides/community', '社区流派']];
+const GUIDE_LINKS: [string, string][] = [['guides', '攻略'], ['guides/run', '道中运营'], ['guides/community', '社区流派']];
 const TOOL_LINKS: [string, string][] = [['calculator', '计算器']];
 const GLOBAL_LINKS: [string, string][] = [['/search/', '搜索'], ['/sources/', '来源'], ['/data-status/', '数据状态'], ['/methodology/', '方法']];
 
@@ -30,7 +30,7 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
   const segs = path.split('/').filter(Boolean);
   const inSeason = seasons.some((s) => s.id === segs[0]);
   const season = inSeason ? segs[0] : current;
-  const section = inSeason ? (segs[1] === 'guides' && segs[2] === 'community' ? 'guides/community' : segs[1] ?? '') : path === '/' ? '' : null;
+  const section = inSeason ? (segs[1] === 'guides' && (segs[2] === 'community' || segs[2] === 'run') ? 'guides/' + segs[2] : segs[1] ?? '') : path === '/' ? '' : null;
   const sObj = seasons.find((s) => s.id === season);
 
   const switchTo = (id: string) => {

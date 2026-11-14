@@ -60,7 +60,12 @@ export function getSources(): SourceEntry[] {
 }
 
 /** Curated research layer (mechanics notes, verified analysis). Optional per season. */
+const curatedCache = new Map<string, unknown>();
 export function loadCurated<T>(seasonId: string, file: string, fallback: T): T {
   const p = path.join(DATA_DIR, 'curated', seasonId, file);
-  return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')) as T) : fallback;
+  if (curatedCache.has(p)) return curatedCache.get(p) as T;
+  if (!fs.existsSync(p)) return fallback;
+  const v = JSON.parse(fs.readFileSync(p, 'utf8')) as T;
+  curatedCache.set(p, v);
+  return v;
 }

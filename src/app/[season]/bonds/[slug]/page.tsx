@@ -10,6 +10,8 @@ import { DevData, RawKV, GameText, GuessBadge, KV, Missing, PageHead, Panel, Pro
 import { BAND_TYPE_LABEL, CONDITION_LABEL, fmtVal, href, paramFormula, tierLabel } from '@/lib/format';
 import { idFrom, slug } from '@/lib/relations';
 import { getView, loadMechanics, seasonIds } from '@/lib/view';
+import { loadDerived } from '@/lib/derived';
+import { CoreStacksMechanics } from '@/components/analysis/research';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -126,6 +128,12 @@ export default async function Page({ params }: P) {
             </div>
           ) : <Missing reason="无重合" />}
         </Section>
+
+        {b.kind === 'core' && loadDerived(season) && (
+          <Section id="stack-mechanics" title="与附加盟约的叠层关系" code="05B" note="哪些干员把本盟约和小盟约连在一起 · 只列数据关系，不含评分">
+            <CoreStacksMechanics season={season} id={b.id} />
+          </Section>
+        )}
 
         <Section title={'关联策略（' + strats.length + '）'} code="06">
           {strats.length ? (

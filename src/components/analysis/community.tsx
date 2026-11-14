@@ -44,7 +44,7 @@ export function SourceLinks({ season, refs }: { season: string; refs: { sourceId
         const s = extra.find((x) => x.id === r.sourceId);
         return s?.url ? <a key={i} href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="lnk mr-2">{s.name}{s.version ? ` · ${s.version}` : ''}</a> : <span key={i} className="mr-2">{s?.name ?? r.sourceId}</span>;
       })}
-      {refs.length > 3 && <details className="inline"><summary className="inline cursor-pointer text-accent">展开其余 {refs.length - 3} 条</summary>{refs.slice(3).map((r, i) => { const s = extra.find((x) => x.id === r.sourceId); return s?.url ? <a key={i} href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="lnk mr-2 block">{s.name}{s.version ? ` · ${s.version}` : ''}</a> : null; })}</details>}
+      {refs.length > 3 && <details className="inline"><summary className="inline cursor-pointer text-accent">展开其余 {refs.length - 3} 条</summary>{refs.slice(3).map((r, i) => { const s = extra.find((x) => x.id === r.sourceId); return s?.url ? <a key={i} href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="lnk mr-2 block">{s.name}{s.version ? ` · ${s.version}` : ''}</a> : <span key={i} className="mr-2 block">{s?.name ?? r.sourceId}</span>; })}</details>}
     </span>
   );
 }

@@ -62,9 +62,10 @@ function ScanCardView({ card, communityUrl }: { card: ScanCard; communityUrl: st
 }
 
 /** One ranked strategy (and, when rank=null, one of the 通用 score=0 strategies). */
-function StrategyCard({ r, rank, season, bondName, scan, communityUrl }: {
+function StrategyCard({ r, rank, tied = false, season, bondName, scan, communityUrl }: {
   r: RankedStrategy;
   rank: number | null;
+  tied?: boolean;
   season: string;
   bondName: Map<string, string>;
   scan: ScanCard[];
@@ -76,7 +77,7 @@ function StrategyCard({ r, rank, season, bondName, scan, communityUrl }: {
     <li className="frame cut">
       <div className="cut bg-panel p-3">
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          {rank !== null ? <span className="num text-lg text-accent">#{rank}</span> : <span className="tg">通用</span>}
+          {rank !== null ? <span className="num text-lg text-accent" data-rank={rank}>#{rank}{tied && <small className="ml-1 text-[11px] text-muted">并列</small>}</span> : <span className="tg">通用</span>}
           <a href={href.strat(season, s.strategyId)} className="lnk text-base font-medium">{s.name}</a>
           <span className="text-xs text-muted">发起：{s.initiator ?? '未知'}</span>
           <span className="tg">{s.bandType ? (BAND_TYPE_LABEL[s.bandType] ?? s.bandType) : '未知'}</span>
@@ -241,14 +242,16 @@ export default function BanPlanner({ season }: { season: string }) {
           {/* ② 指令亲和度排序 */}
           <section className="mb-4">
             <div className="sec-h mb-2"><h2 className="text-base font-semibold">② 指令亲和度排序</h2></div>
+            <p className="mb-2 text-xs text-muted">评分相同的指令并列同一名次，组内按名称排列，先后不代表优劣。</p>
             <div id="ban-ranking">
               {scored.length > 0 ? (
                 <ol className="space-y-3">
-                  {scored.map((r, i) => (
+                  {scored.map((r) => (
                     <StrategyCard
                       key={r.s.strategyId}
                       r={r}
-                      rank={i + 1}
+                      rank={1 + scored.filter((x) => x.score > r.score).length}
+                      tied={scored.filter((x) => x.score === r.score).length > 1}
                       season={season}
                       bondName={bondName}
                       scan={plan.scanByStrategy[r.s.strategyId] ?? []}

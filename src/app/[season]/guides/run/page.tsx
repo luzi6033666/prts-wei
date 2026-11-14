@@ -1,0 +1,53 @@
+import type { Metadata } from 'next';
+import { PageHead, Section, Missing } from '@/components/ui';
+import { names } from '@/components/analysis/common';
+import { AegirRules } from '@/components/analysis/research';
+import { EGIR_BOND, loadRunGuides, runHref } from '@/lib/research';
+import { seasonParams } from '@/lib/view';
+
+export const metadata: Metadata = { title: '道中运营' };
+export const dynamicParams = false;
+export const generateStaticParams = seasonParams;
+
+export default async function Page({ params }: { params: Promise<{ season: string }> }) {
+  const { season } = await params;
+  const f = loadRunGuides(season);
+  if (!f) return (<div><PageHead kicker="GUIDES" title="道中运营" /><Missing reason="该赛季没有收录社区语料" /></div>);
+  const { bond } = names(season);
+  const egir = bond.get(EGIR_BOND);
+  return (
+    <div>
+      <PageHead
+        kicker="GUIDES · 道中运营"
+        title="道中运营"
+        sub={<><span className="num mr-2 border border-conf-d px-1 text-conf-d" title="D 级：玩家经验，未经实测">D 级</span>每个流派四件事：几本停几回合、每阶段抓谁、最终阵容、最终站位。取自 {f.archetypes.length} 篇整理攻略，共 {f.quoteCount} 条逐字引文；语料没说的标未知</>}
+      />
+      <Section title="按流派查看" note="“节奏”列是各阶段的回合与本数，点流派名看每一阶段做什么">
+        <div className="overflow-x-auto">
+          <table className="tbl tbl-stack sm:min-w-[720px]" id="run-table">
+            <thead><tr><th>流派</th><th>节奏（回合 / 本）</th><th>最终阵容</th><th>缺失</th></tr></thead>
+            <tbody>
+              {f.archetypes.map((a) => {
+                const ops = a.finalLineup?.operators ?? [];
+                return (
+                  <tr key={a.archetypeId} data-run={a.archetypeId}>
+                    <td className="sm:whitespace-nowrap"><a className="lnk" href={runHref(season, a.archetypeId)}>{a.name}</a></td>
+                    <td data-label="节奏" className="text-xs text-muted">{a.stayRounds.length ? a.stayRounds.map((s) => s.when).join(' → ') : <Missing reason="未知" />}</td>
+                    <td data-label="最终阵容" className="text-xs">{ops.length ? ops.join('、') : <Missing reason="未知" />}</td>
+                    <td data-label="缺失" className="text-xs text-warn">{a.unknown.length ? a.unknown.map((u) => u.split('：')[0]).join('、') : <span className="text-dim">—</span>}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-[11px] text-dim">“最终阵容”是原文给出的名单，部分攻略列的是候选与替补（多于战场 8 格），详见各流派页的说明。</p>
+      </Section>
+      {f.aegirPositioning && (
+        <Section id="aegir-section" title="阿戈尔的最终站位" note="阿戈尔靠“吞噬身前一格”叠层，站位是它独有的课题">
+          <AegirRules season={season} ap={f.aegirPositioning} sources={f.sources} ruleText={egir?.effect.text ?? null} />
+        </Section>
+      )}
+    </div>
+  );
+}

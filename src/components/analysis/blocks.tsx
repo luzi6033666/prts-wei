@@ -11,6 +11,7 @@ import { loadDiy } from '@/lib/data';
 import OperationPlanner from '@/components/calculator/OperationPlanner';
 import { PlacementBoard } from '@/components/PlacementBoard';
 import { suggestPlacement } from '@/engine/placement';
+import { CoreStacksCommunity } from './research';
 
 const fmt = (n: number | null | undefined) => (n == null ? '无上限' : Number.isInteger(n) ? String(n) : n.toFixed(1));
 
@@ -71,7 +72,8 @@ export function BondAnalysis({ season, id, full = false }: { season: string; id:
       <Sub title="成型条件"><ul className="list-disc pl-4 text-sm text-muted">{g.formation.map((f, i) => <li key={i}>{f}</li>)}</ul></Sub>
       <CommunityBlock season={season} items={communityFor(season, (it) => it.bonds.some((x) => x.id === id))} />
       <CommunityPairing season={season} bondId={id} />
-      <Sub title="最佳附加盟约" note="只列出存在干员重合、交叉叠层或事件联动的组合">{comboList(g.bestAdditional)}</Sub>
+      <CoreStacksCommunity season={season} id={id} />
+      <Sub title="最佳附加盟约" note="引擎评分（D，可解释）；只列出存在干员重合、交叉叠层或事件联动的组合">{comboList(g.bestAdditional)}</Sub>
       <Sub title="最佳辅助核心盟约">{comboList(g.bestCore)}</Sub>
       <Sub title="叠层干员排行" note="按典型每回合层数（一次性层数折算 1/4）排序；典型值依赖可调假设">
         <StackerTable season={season} rows={g.stackers} />
@@ -96,6 +98,7 @@ export function BondAnalysis({ season, id, full = false }: { season: string; id:
           <Sub title="站位示例（理论最优阵容）" note={`${m!.code} ${m!.name} · 场地 1；示意，不考虑攻击范围`}>
             <PlacementBoard field={f} placements={res.placements} names={Object.fromEntries(t.opIds.map((id) => [id, op.get(id)!.name]))} cell={30} />
             {res.unsatisfied.length > 0 && <p className="mt-1 text-[11px] text-warn">未满足：{res.unsatisfied.map((p) => `${op.get(p.front)?.name} 在 ${op.get(p.back)?.name} 身前`).join('；')}</p>}
+            {t.opIds.some((x) => op.get(x)?.bondIds.includes('bond.egirShip')) && <p className="mt-1 text-[11px] text-warn">【阿戈尔】干员开战时会吞噬身前一格的干员（盟约效果原文）。本示意只避免把非阿戈尔干员排到阿戈尔干员身前，没有模拟阿戈尔之间的吞噬顺序，不能当作阿戈尔的实战站位；社区的站位规则见 <a className="lnk" href={`/${season}/guides/run/#aegir`}>道中运营 · 阿戈尔的最终站位</a>。</p>}
             <p className="mt-1 text-[11px] text-dim">{res.notes[0]} 更多战场与场地可在 <a className="lnk" href={`/${season}/calculator/?bonds=${encodeURIComponent([id, g.lineup.partnerId].filter(Boolean).join(','))}`}>阵容计算器</a> 中切换。</p>
           </Sub>
         );

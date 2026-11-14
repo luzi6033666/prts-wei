@@ -56,6 +56,24 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             <span className="lnk ml-auto text-xs">打开 →</span>
           </div>
         </a>
+        <div className="mb-3 grid gap-3 md:grid-cols-2" id="guide-research-entries">
+          <a href={`/${season}/guides/run/`} className="frame frame-hover cut block">
+            <div className="cut flex h-full flex-wrap items-center gap-x-3 gap-y-1 bg-panel p-3">
+              <span className="tg w" title="D 级：玩家经验，未经实测">D 级</span>
+              <span className="text-sm font-medium text-accent">道中运营</span>
+              <span className="text-xs text-muted">几本停几回合、每阶段抓谁、最终阵容与站位（含阿戈尔站位规则）</span>
+              <span className="lnk ml-auto text-xs">打开 →</span>
+            </div>
+          </a>
+          <a href={`/${season}/guides/core-stacks/`} className="frame frame-hover cut block">
+            <div className="cut flex h-full flex-wrap items-center gap-x-3 gap-y-1 bg-panel p-3">
+              <span className="tg w" title="D 级：玩家经验，未经实测">D 级</span>
+              <span className="text-sm font-medium text-accent">大盟约适合叠什么小盟约</span>
+              <span className="text-xs text-muted">10 个大盟约的社区共识一览，每条附原帖引文</span>
+              <span className="lnk ml-auto text-xs">打开 →</span>
+            </div>
+          </a>
+        </div>
         <div className="grid gap-3 md:grid-cols-3">
           <QuickCard n="01" title="我选了一个策略" desc="选出开局策略后，看首选/次选核心盟约、附加盟约、阵容路线与装备。">
             <Picker id="pick-strategy" options={stratOpts} placeholder={'选择策略（共 ' + d.strategies.length + ' 个）'} action="怎么玩 →" />
