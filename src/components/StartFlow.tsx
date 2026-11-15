@@ -54,7 +54,7 @@ export default function StartFlow({ season, data }: { season: string; data: Star
     const b = bond.get(id)!; const off = banned.has(id);
     return (
       <button key={id} type="button" data-ban={id} aria-pressed={off} onClick={() => toggle(id)}
-        className={'border px-2 py-1 text-sm transition-colors ' + (off ? 'border-warn/70 bg-warn/10 text-warn line-through' : 'border-line2 bg-panel2 text-ink hover:border-accent')}>
+        className={'border px-2 py-1 text-sm transition-colors ' + (off ? 'border-warn/70 bg-warn/10 text-warn line-through' : 'border-line2 bg-panel2 text-ink hover:border-ink')}>
         {b.name}
       </button>
     );
@@ -89,7 +89,7 @@ export default function StartFlow({ season, data }: { season: string; data: Star
           {outlook.map((o) => (
             <button key={o.b.id} type="button" data-core={o.b.id} aria-pressed={core === o.b.id} disabled={!o.available}
               onClick={() => setCore(core === o.b.id ? null : o.b.id)}
-              className={'flex min-w-0 flex-col gap-2 border p-3 text-left transition-colors ' + (!o.available ? 'cursor-not-allowed border-line opacity-40' : core === o.b.id ? 'border-accent bg-accent/10' : 'border-line bg-panel hover:border-accent')}>
+              className={'flex min-w-0 flex-col gap-2 border p-3 text-left transition-colors ' + (!o.available ? 'cursor-not-allowed border-line opacity-40' : core === o.b.id ? 'border-accent2 bg-accent2/10 shadow-[inset_0_3px_0_var(--color-accent2)]' : 'border-line bg-panel hover:border-ink')}>
               <span className="flex items-center justify-between gap-2">
                 <BondChip season={season} id={o.b.id} name={o.b.name} kind="core" link={false} />
                 <span className="num shrink-0 text-[11px] text-dim">{o.available ? o.n + ' 流派' : '已被 ban'}</span>

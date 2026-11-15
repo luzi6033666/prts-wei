@@ -60,20 +60,20 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
 
   const secondary = section === 'global' ? GLOBAL_LINKS.map(([to, label]) => ({ to, label, active: path === to || path + '/' === to }))
     : SECONDARY[section].map(([k, label]) => ({ to: `/${season}/${k}/`, label, active: sub === k }));
-  const primCls = (active: boolean) => 'block whitespace-nowrap px-3 py-2 text-[15px] font-medium transition-colors ' + (active ? 'text-accent' : 'text-muted hover:text-ink');
-  const secCls = (active: boolean) => 'block whitespace-nowrap px-2.5 py-1.5 text-sm transition-colors ' + (active ? 'text-accent bg-accent/10 border-b border-accent lg:border-b-2' : 'text-muted hover:text-ink');
+  const primCls = (active: boolean) => 'relative block whitespace-nowrap px-3 py-2 text-[15px] font-semibold tracking-wide transition-colors ' + (active ? 'text-ink after:absolute after:inset-x-0 after:-bottom-2 after:h-1 after:bg-accent2' : 'text-muted hover:text-ink');
+  const secCls = (active: boolean) => 'block whitespace-nowrap px-2.5 py-1.5 text-sm transition-colors ' + (active ? 'text-accent2 font-semibold' : 'text-muted hover:text-ink');
   const primaryLinks = PRIMARY.map((p) => (
     <Link key={p.key} href={p.to(season)} className={primCls(section === p.key)} aria-current={section === p.key ? 'true' : undefined} onClick={() => setOpen(false)}>{p.label}</Link>
   ));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line2 bg-bg/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2 md:px-6 lg:gap-4">
         <Link href="/" className="flex shrink-0 items-center gap-2" onClick={() => setOpen(false)}>
           <img src="/brand/logo.svg" alt="" aria-hidden="true" width={32} height={32} className="h-8 w-8 shrink-0" />
           <span className="leading-tight">
-            <span className="block text-sm font-semibold tracking-wider">卫戍协议研究所</span>
-            <span className="num block text-[10px] tracking-[0.18em] text-dim">PROTOCOL LAB</span>
+            <span className="block text-[15px] font-extrabold tracking-[0.06em]">卫戍协议研究所</span>
+            <span className="block text-[10px] font-medium uppercase tracking-[0.34em] text-muted" style={{ fontFamily: 'var(--font-display)' }}>Protocol Lab</span>
           </span>
         </Link>
         <div id="nav-primary" role="navigation" aria-label="主导航" className="hidden items-center lg:flex">{primaryLinks}</div>

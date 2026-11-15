@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Protocol Lab">
-  <title>Protocol Lab</title>
-  <path d="M8 2 H30 V24 L24 30 H2 V8 Z M9 5 H27 V23 L23 27 H5 V9 Z" fill="#2ad4c0" fill-rule="evenodd"/>
-  <path d="M9.4 5.4 H26.6 V22.6 L22.6 26.6 H5.4 V9.4 Z" fill="none" stroke="#2ad4c0" stroke-width="0.6" opacity="0.5" stroke-linejoin="miter"/>
-  <g fill="#2ad4c0">
-    <polygon points="12,11 16,7 20,11 20,13 16,9 12,13"/>
-    <polygon points="10,17 16,13 22,17 22,19 16,15 10,19"/>
-    <polygon points="8,23 16,19 24,23 24,25 16,21 8,25"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="卫戍协议研究所">
+  <title>卫戍协议研究所</title>
+  <rect width="32" height="32" fill="#ffd802"/>
+  <path d="M16 5 27 10.5 16 16 5 10.5Z" fill="#111315"/>
+  <path d="M5 15.2v3.1L16 23.8l11-5.5v-3.1L16 20.7Z" fill="#111315"/>
+  <path d="M5 20.4v3.1L16 29l11-5.5v-3.1L16 25.9Z" fill="#111315"/>
+  <rect x="0" y="0" width="5" height="2" fill="#111315"/>
 </svg>

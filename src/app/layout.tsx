@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import localFont from 'next/font/local';
 import './globals.css';
+
+// Self-hosted Latin faces (SIL OFL 1.1). Chinese text uses the reader's system font.
+const display = localFont({ src: [{ path: './fonts/oxanium-500.woff2', weight: '500' }, { path: './fonts/oxanium-700.woff2', weight: '700' }], variable: '--font-display-face', display: 'swap' });
+const mono = localFont({ src: [{ path: './fonts/jetbrains-mono-400.woff2', weight: '400' }, { path: './fonts/jetbrains-mono-600.woff2', weight: '600' }], variable: '--font-mono-face', display: 'swap' });
 import SiteNav from '@/components/SiteNav';
 import { BondColorStyle } from '@/components/BondChip';
 import { getIndex } from '@/lib/data';
@@ -11,13 +16,13 @@ export const metadata: Metadata = {
   description: '明日方舟「卫戍协议·规程」数据图鉴与攻略决策平台。数据取自客户端解包与 PRTS，标注来源与可信度。',
   icons: { icon: '/icon.svg' },
 };
-export const viewport: Viewport = { themeColor: '#0b0e10', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#111315', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const idx = getIndex();
   const seasons = idx.seasons.map((s) => ({ id: s.id, name: s.name, sequence: s.sequence, isCurrent: s.isCurrent, phase: s.phase }));
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" className={display.variable + ' ' + mono.variable}>
       <body>
         <BondColorStyle />
         <SiteNav seasons={seasons} current={idx.current} />

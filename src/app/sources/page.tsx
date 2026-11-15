@@ -40,6 +40,7 @@ export default function Page() {
         <div className="space-y-1 text-sm text-muted">
           <p>干员头像、策略发起人图标、敌人图标等游戏美术素材的版权归<b className="text-ink">上海鹰角网络科技有限公司</b>所有。本站为非商业同人资料站，仅以小尺寸缩略图（≤96px，本站转存为 webp）用于识别，不提供原图下载。</p>
           <p>获取途径：干员与敌人图标来自 <a className="lnk" href="https://github.com/yuanyan3060/ArknightsGameResource" target="_blank" rel="noreferrer noopener">yuanyan3060/ArknightsGameResource</a>（固定提交，游戏解包素材）；策略发起人图标来自 PRTS 文件页（“卫戍协议：盟约 策略发起人 …”）。每张图的原始地址记录在仓库 data/assets/&lt;赛季&gt;.json。</p>
+          <p className="mt-2">界面字体：标题中的拉丁字母与数字使用 Oxanium，数字与代码使用 JetBrains Mono（均为 SIL Open Font License 1.1，随站点自托管）；中文使用读者设备的系统字体。</p>
           <p>如权利方要求，本站将立即移除相关素材。</p>
         </div>
       </Section>

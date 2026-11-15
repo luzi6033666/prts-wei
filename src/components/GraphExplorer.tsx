@@ -9,7 +9,7 @@ export interface GGroup { label: string; ids: string[]; w?: number[] }
 export interface GraphData { nodes: Record<string, GNode>; adj: Record<string, GGroup[]>; defaultFocus: string }
 
 const TYPE_LABEL: Record<GType, string> = { bond: '盟约', op: '干员', strat: '策略', equip: '装备' };
-const TYPE_COLOR: Record<GType, string> = { bond: '#2ad4c0', op: '#d6dce1', strat: '#e6c34a', equip: '#ff8f5a' };
+const TYPE_COLOR: Record<GType, string> = { bond: '#ffd802', op: '#f3f4ef', strat: '#22bbff', equip: '#ff6a2b' };
 const nodeColor = (id: string, nd: GNode) => (nd.t === 'bond' ? bondColor(id, nd.k ?? 'additional') : TYPE_COLOR[nd.t]);
 const linkFor = (season: string, id: string, t: GType) => (t === 'bond' ? href.bond(season, id) : t === 'op' ? href.op(season, id) : t === 'strat' ? href.strat(season, id) : href.equip(season, id));
 
