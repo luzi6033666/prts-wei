@@ -22,9 +22,9 @@ export function PlacementBoard({ field, placements, names, cell = 34 }: { field:
         {(field.goals ?? []).map(([r, c], i) => <text key={'g' + i} x={c * cell + cell / 2} y={r * cell + cell / 2 + 4} fontSize={10} textAnchor="middle" fill="#7ab8ff">防</text>)}
         {placements.map((p) => (
           <g key={p.opId}>
-            <rect x={p.c * cell + 2} y={p.r * cell + 2} width={cell - 5} height={cell - 5} fill="#ffd80226" stroke="#ffd802" />
-            <text x={p.c * cell + cell / 2} y={p.r * cell + cell / 2 - 2} fontSize={9} textAnchor="middle" fill="#f3f4ef">{(names[p.opId] ?? '').slice(0, 3)}</text>
-            <text x={p.c * cell + cell / 2} y={p.r * cell + cell - 6} fontSize={10} textAnchor="middle" fill="#22bbff">{DIR_ARROW[p.dir]}</text>
+            <rect x={p.c * cell + 2} y={p.r * cell + 2} width={cell - 5} height={cell - 5} fill="#18d1ff26" stroke="#18d1ff" />
+            <text x={p.c * cell + cell / 2} y={p.r * cell + cell / 2 - 2} fontSize={9} textAnchor="middle" fill="#f5f5f3">{(names[p.opId] ?? '').slice(0, 3)}</text>
+            <text x={p.c * cell + cell / 2} y={p.r * cell + cell - 6} fontSize={10} textAnchor="middle" fill="#ffd802">{DIR_ARROW[p.dir]}</text>
           </g>
         ))}
       </svg>

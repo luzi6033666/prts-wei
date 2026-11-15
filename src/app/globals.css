@@ -1,27 +1,31 @@
 @import "tailwindcss";
 
 /*
- * Visual system (2026-11): modelled on the Hypergryph / Arknights interface language, studied through the MIT-licensed
- * fan projects YunYouJun/ak-ui (design tokens) and Yue-plus/hexo-theme-arknights. Nothing from the game itself is used.
- *  - near-black canvas, paper-white text, hairline borders; sharp corners (2px at most)
- *  - 罗德岛蓝 #22bbff = information and everything you can click
- *  - 警示黄 #ffd802 = "you are here": current tab, section markers, the brand tile (always with black text on it)
- *  - orange #ff6a2b = grade D content, red = real warnings / banned; the two are never the same colour
- *  - small uppercase monospace eyebrows, heavy headings with a 4px signal bar, selected state = inverted
- *  - Latin letters and digits: Oxanium (headings) and JetBrains Mono (numbers), both SIL OFL and self-hosted.
- *    Bender / Novecento, the faces the game itself uses, are proprietary and are deliberately NOT used.
+ * Visual system (2026-11, second pass): the Hypergryph look as seen on ak.hypergryph.com and prts.wiki.
+ *  dark  = the official site: pure-black canvas with a diamond lattice, white heavy condensed capitals, one cyan signal
+ *  light = PRTS: paper-white page, charcoal text, the same cyan a few steps darker
+ *  - cyan = links, the current tab / nav item, primary blocks (black text on it in the dark theme)
+ *  - orange = grade D, red = real warnings / banned; yellow survives only as the hazard-stripe trim
+ *  - bilingual stacked labels (ENGLISH above 中文), "//" separators, a huge ghost word behind every page title
+ *  - sharp corners, hairlines, a short bar on the top-left corner of every panel, selected = inverted
+ *  - Latin display face: Oswald; numbers: JetBrains Mono (both SIL OFL, self-hosted). The game's own Bender and
+ *    Novecento are proprietary and are not used.
+ *  - motion: staggered rise on load, a light sweep across hovered cards, a route bar under the header; everything
+ *    is switched off under prefers-reduced-motion
+ * Studied through the MIT-licensed fan projects YunYouJun/ak-ui and Yue-plus/hexo-theme-arknights; no game asset
+ * other than the small credited thumbnails is used.
  */
 @theme {
   --spacing: 4px;
-  --color-bg: #111315;
-  --color-panel: #191b1e;
-  --color-panel2: #232629;
-  --color-line: #2e3135;
-  --color-line2: #4b4f54;
-  --color-ink: #f3f4ef;
-  --color-muted: #b5b7b2;
-  --color-dim: #8b8e8a;
-  --color-accent: #22bbff;
+  --color-bg: #0b0b0c;
+  --color-panel: #151617;
+  --color-panel2: #202123;
+  --color-line: #2b2c2f;
+  --color-line2: #4a4c50;
+  --color-ink: #f5f5f3;
+  --color-muted: #b6b7b4;
+  --color-dim: #878986;
+  --color-accent: #18d1ff;
   --color-accent2: #ffd802;
   --color-warn: #ff4f4f;
   --color-conf-a: #46c47c;
@@ -33,54 +37,98 @@
   --font-mono: var(--font-mono-face), ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-/* height of the sticky SiteNav (one row below lg, two rows from lg) */
-:root { --nav-h: 50px; }
-@media (min-width: 64rem) { :root { --nav-h: 84px; } }
+:root { --nav-h: 50px; --on-signal: #0b0b0c; --lattice: rgba(255, 255, 255, 0.045); }
+@media (min-width: 64rem) { :root { --nav-h: 92px; } }
+
+/* light theme (PRTS-like). The @theme tokens are plain custom properties, so every utility follows. */
+html[data-theme="light"] {
+  --color-bg: #f0f0ee;
+  --color-panel: #ffffff;
+  --color-panel2: #e7e7e4;
+  --color-line: #d4d4d0;
+  --color-line2: #a4a6a2;
+  --color-ink: #17181a;
+  --color-muted: #47494b;
+  --color-dim: #686a6b;
+  --color-accent: #0079b8;
+  --color-accent2: #8a6700;
+  --color-warn: #cf2626;
+  --color-conf-a: #1c8f4f;
+  --color-conf-b: #1f73b3;
+  --color-conf-c: #6f6076;
+  --color-conf-d: #c9420b;
+  --on-signal: #ffffff;
+  --lattice: rgba(0, 0, 0, 0.05);
+  color-scheme: light;
+}
+
 html { font-size: 106.25%; scroll-padding-top: calc(var(--nav-h) + 8px); background: var(--color-bg); color: var(--color-ink); color-scheme: dark; scrollbar-color: var(--color-line2) var(--color-bg); }
 body {
   font-family: var(--font-sans);
   background-color: var(--color-bg);
-  /* faint diagonal hatch, the texture behind most in-game panels */
-  background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 7px);
+  /* the diamond lattice of the official site: two diagonals over a square grid */
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - 0.5px), var(--lattice) calc(50% - 0.5px), var(--lattice) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(-45deg, transparent calc(50% - 0.5px), var(--lattice) calc(50% - 0.5px), var(--lattice) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(var(--lattice) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lattice) 1px, transparent 1px);
+  background-size: 168px 168px;
+  background-attachment: fixed;
   min-height: 100vh;
   line-height: 1.7;
   letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-::selection { background: var(--color-accent2); color: #111315; }
+::selection { background: var(--color-accent); color: var(--on-signal); }
+html.theming, html.theming * { transition: background-color 0.25s, color 0.25s, border-color 0.25s !important; }
 
 @layer base {
-  /* in the base layer on purpose: an unlayered `a { color: inherit }` outranks every utility and component
-     class, which silently turned all text-accent / .lnk links white after the Next 16 upgrade */
+  /* in the base layer on purpose: an unlayered `a { color: inherit }` outranks every utility and component class */
   a { color: inherit; }
   h1, h2, h3 { font-family: var(--font-display); }
   h1 { font-weight: 800; letter-spacing: 0.01em; }
-  :where(main, header, footer) :where(.border, input, select, button, textarea) { border-radius: 2px; }
+  :where(main, header, footer) :where(.border, input, select, button, textarea) { border-radius: 0; }
   :where(input, select, textarea) { accent-color: var(--color-accent); }
+  :where(button, a.chip, .frame-hover) { transition: transform 0.12s, border-color 0.15s, background-color 0.15s, color 0.15s; }
+  :where(button:not(:disabled)):active { transform: scale(0.97); }
 }
 
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.disp { font-family: var(--font-display); }
 
-/* panel frame: hairline border, sharp corners, and a short signal bar on the top-left corner (class names are
-   kept from the earlier chamfered design so that no markup has to change) */
+/* ---- motion ---- */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes bar-in { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes ghost-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes route { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes sweep { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+main > div > .sec, main > div > .frame, main > div > .tabpanel, .rise { animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+main > div > .sec:nth-of-type(2) { animation-delay: 0.06s; }
+main > div > .sec:nth-of-type(3) { animation-delay: 0.12s; }
+main > div > .sec:nth-of-type(n+4) { animation-delay: 0.18s; }
+.route-bar { position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--color-accent); opacity: 0; transform-origin: left; animation: route 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* panel frame: hairline border, sharp corners, a short bar on the top-left corner; hovered cards get a light sweep */
 .cut, .cut-sm { border-radius: 0; }
 .frame { position: relative; background: var(--color-line); padding: 1px; min-width: 0; }
-.frame::before { content: ""; position: absolute; left: 0; top: 0; width: 22px; height: 3px; background: var(--color-ink); z-index: 1; transition: width 0.2s, background-color 0.2s; }
+.frame::before { content: ""; position: absolute; left: 0; top: 0; width: 22px; height: 3px; background: var(--color-ink); z-index: 1; transition: width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s; }
 main section, main aside, .grid > * { min-width: 0; }
-.frame.frame-hover { transition: background-color 0.15s; }
-.frame:hover.frame-hover { background: var(--color-accent2); }
-.frame:hover.frame-hover::before { width: 100%; background: var(--color-accent2); }
+.frame.frame-hover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 42%, color-mix(in srgb, var(--color-ink) 12%, transparent) 50%, transparent 58%) no-repeat 150% 0 / 250% 100%; }
+.frame:hover.frame-hover { background: var(--color-accent); transform: translateY(-2px); }
+.frame:hover.frame-hover::before { width: 100%; background: var(--color-accent); }
+.frame:hover.frame-hover::after { animation: sweep 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-/* in the components layer so that utilities on cells (text-right, whitespace-nowrap, w-*) win */
 @layer components {
   .tbl { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.6; }
   .tbl th { text-align: left; font-weight: 700; color: var(--color-ink); background: var(--color-panel2); border-bottom: 2px solid var(--color-ink); padding: 7px 10px; white-space: nowrap; font-size: 0.78rem; letter-spacing: 0.06em; }
   .tbl td { border-bottom: 1px solid var(--color-line); padding: 7px 10px; vertical-align: top; }
   .tbl .missing { white-space: nowrap; }
-  .tbl tr:target td { background: color-mix(in srgb, var(--color-accent2) 14%, transparent); }
+  .tbl tr:target td { background: color-mix(in srgb, var(--color-accent) 16%, transparent); }
   .tbl tr:hover td { background: color-mix(in srgb, var(--color-accent) 7%, transparent); }
-  /* .tbl-stack: below the sm breakpoint (40rem) every row becomes a card (cells stacked, header hidden); td[data-label] gets an inline label */
   @media (max-width: 39.99rem) {
     .tbl-stack, .tbl-stack tbody, .tbl-stack tr, .tbl-stack td { display: block; width: auto; }
     .tbl-stack thead { display: none; }
@@ -94,32 +142,39 @@ main section, main aside, .grid > * { min-width: 0; }
 .hl-bond { color: var(--color-accent); }
 .hl-cond { color: var(--color-accent2); }
 
-/* page header: a 4px signal bar on the left and a hazard-stripe tab on the far right */
-.scan { position: relative; margin-top: 1.25rem; padding-left: 0.9rem; border-left: 4px solid var(--color-accent2); }
-.scan::after { content: ""; position: absolute; right: 0; top: 0; width: 72px; height: 8px; background: repeating-linear-gradient(-45deg, var(--color-accent2) 0 5px, transparent 5px 10px); opacity: 0.85; }
+/* page header: cyan bar on the left, hazard-stripe trim on the right, and a ghost word behind the title */
+.scan { position: relative; margin-top: 1.25rem; padding-left: 0.9rem; overflow: hidden; }
+.scan::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--color-accent); transform-origin: top; animation: bar-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.scan::after { content: ""; position: absolute; right: 0; top: 0; width: 72px; height: 8px; background: repeating-linear-gradient(-45deg, var(--color-accent2) 0 5px, transparent 5px 10px); opacity: 0.8; }
+.scan > * { position: relative; z-index: 1; }
+@media (max-width: 39.99rem) { .scan > .ghost { display: none; } }
+.scan > .ghost { position: absolute; z-index: 0; right: -0.04em; bottom: -0.22em; font-family: var(--font-display); font-weight: 700; font-size: clamp(3.4rem, 11vw, 7.5rem); line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; color: color-mix(in srgb, var(--color-ink) 7%, transparent); pointer-events: none; user-select: none; animation: ghost-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
-/* Compact component classes: these repeat hundreds of times per page (HTML + RSC payload), so keep class lists short. */
 @layer components {
-  .chip { display: inline-flex; align-items: center; gap: 0.25rem; border: 1px solid var(--color-line2); border-radius: 2px; background: var(--color-panel2); padding: 0 0.4rem; font-size: 0.8125rem; line-height: 1.3rem; }
-  a.chip { transition: border-color 0.12s, color 0.12s, background-color 0.12s; }
+  .chip { display: inline-flex; align-items: center; gap: 0.25rem; border: 1px solid var(--color-line2); background: var(--color-panel2); padding: 0 0.4rem; font-size: 0.8125rem; line-height: 1.3rem; }
   a.chip:hover { border-color: var(--color-accent); color: var(--color-accent); }
   .th { width: 20px; height: 20px; flex-shrink: 0; background: var(--color-panel2); }
   .chip small { font-size: inherit; color: var(--color-muted); }
-  .lnk { color: var(--color-accent); }
-  .lnk:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .bchip { --c: #9c9c9c; display: inline-flex; align-items: stretch; overflow: hidden; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); border-radius: 2px; font-size: 0.8125rem; line-height: 1.3rem; white-space: nowrap; }
-  .bchip > i { font-style: normal; font-weight: 800; padding: 0 0.3rem; background: var(--c); color: #111315; }
-  .bchip > span { padding: 0 0.4rem; color: var(--color-ink); background: color-mix(in srgb, var(--c) 10%, transparent); }
+  .lnk { color: var(--color-accent); background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size 0.2s; }
+  .lnk:hover { background-size: 100% 1px; }
+  /* bond marker: the in-game bond icon (dark, masked) on the bond's colour block, then the name */
+  .bchip { --c: #9c9c9c; display: inline-flex; align-items: stretch; overflow: hidden; border: 1px solid color-mix(in srgb, var(--c) 60%, transparent); font-size: 0.8125rem; line-height: 1.4rem; white-space: nowrap; }
+  .bchip > i { font-style: normal; font-weight: 800; padding: 0 0.3rem; background: var(--c); color: #0b0b0c; }
+  .bchip > i.ic { position: relative; width: 1.5rem; padding: 0; }
+  .bchip > i.ic::before, .bblock.ic::before { content: ""; position: absolute; inset: 2px; background: #0b0b0c; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+  .bblock { position: relative; }
+  .bblock.ic::before { inset: 14%; }
+  .bchip > span { padding: 0 0.45rem; color: var(--color-ink); background: color-mix(in srgb, var(--c) 10%, transparent); }
   .bchip small { margin-left: 0.25rem; font-size: inherit; color: var(--color-muted); font-family: var(--font-mono); }
-  a.bchip:hover { filter: brightness(1.2); }
-  .tg { display: inline-flex; align-items: center; border: 1px solid var(--color-line2); border-radius: 2px; padding: 0 0.4rem; font-size: 12px; line-height: 1.25rem; color: var(--color-muted); }
+  a.bchip { transition: filter 0.15s, transform 0.12s; }
+  a.bchip:hover { filter: brightness(1.15); transform: translateY(-1px); }
+  .tg { display: inline-flex; align-items: center; border: 1px solid var(--color-line2); padding: 0 0.4rem; font-size: 12px; line-height: 1.25rem; color: var(--color-muted); }
   .tg.a { border-color: var(--color-accent); color: var(--color-accent); }
   .tg.w { border-color: var(--color-conf-d); color: var(--color-conf-d); }
   .tg.y { border-color: var(--color-accent2); color: var(--color-accent2); }
-  .tier { display: inline-flex; min-width: 1.75rem; justify-content: center; border: 1px solid var(--color-line2); border-radius: 2px; padding: 0 0.25rem; font-size: 12px; font-weight: 600; line-height: 1.25rem; color: var(--color-ink); font-family: var(--font-mono); }
-  .prof { display: inline-flex; border: 1px solid var(--color-line2); border-radius: 2px; background: var(--color-panel2); padding: 0 0.375rem; font-size: 12px; line-height: 1.25rem; color: var(--color-ink); }
-  /* grade badge: solid block with dark text, like the in-game rarity tabs */
-  .cb { display: inline-flex; align-items: center; border-radius: 2px; padding: 0 0.4rem; font-size: 12px; font-weight: 700; line-height: 1.3rem; font-family: var(--font-mono); color: #111315; background: var(--color-dim); }
+  .tier { display: inline-flex; min-width: 1.75rem; justify-content: center; border: 1px solid var(--color-line2); padding: 0 0.25rem; font-size: 12px; font-weight: 600; line-height: 1.25rem; color: var(--color-ink); font-family: var(--font-mono); }
+  .prof { display: inline-flex; border: 1px solid var(--color-line2); background: var(--color-panel2); padding: 0 0.375rem; font-size: 12px; line-height: 1.25rem; color: var(--color-ink); }
+  .cb { display: inline-flex; align-items: center; padding: 0 0.4rem; font-size: 12px; font-weight: 700; line-height: 1.3rem; font-family: var(--font-mono); color: var(--on-signal); background: var(--color-dim); }
   .cb.A { background: var(--color-conf-a); }
   .cb.B { background: var(--color-conf-b); }
   .cb.C { background: var(--color-conf-c); }
@@ -129,10 +184,12 @@ main section, main aside, .grid > * { min-width: 0; }
   .pnl { height: 100%; background: var(--color-panel); }
   .pnl-h { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; border-bottom: 1px solid var(--color-line); padding: 0.55rem 1rem; }
   .pnl-h > div { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 700; color: var(--color-ink); }
-  .pnl-h code { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: var(--color-accent2); }
+  .pnl-h code { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; color: var(--color-accent); }
+  .pnl-h code::after { content: " //"; color: var(--color-dim); font-weight: 500; }
   .sec { margin-top: 2.6rem; scroll-margin-top: calc(var(--nav-h) + 1rem); }
-  .sec-h { margin-bottom: 0.85rem; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; row-gap: 0.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-line2); }
-  .sec-h code { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #111315; background: var(--color-accent2); padding: 0 0.4rem; line-height: 1.3rem; align-self: center; }
+  .sec-h { margin-bottom: 0.85rem; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.6rem; row-gap: 0.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-line2); }
+  .sec-h code { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--color-accent); letter-spacing: 0.02em; }
+  .sec-h code::after { content: " //"; color: var(--color-dim); font-weight: 500; }
   .sec-h h2 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.02em; color: var(--color-ink); }
   .sec-h small { font-size: 0.78rem; color: var(--color-muted); }
   .kv { display: grid; grid-template-columns: minmax(6rem, auto) 1fr; column-gap: 1rem; row-gap: 0.375rem; font-size: 0.875rem; }
@@ -144,7 +201,5 @@ main section, main aside, .grid > * { min-width: 0; }
   .ref-note a { color: var(--color-accent); }
 }
 
-/* Detail page tabs */
 .tabpanel[hidden] { display: none; }
-
-:focus-visible { outline: 2px solid var(--color-accent2); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }

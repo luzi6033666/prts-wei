@@ -183,8 +183,9 @@ export default function BanPlanner({ season }: { season: string }) {
   return (
     <div id="ban-planner">
       <header className="scan mb-6 border-b border-line pb-4 pt-2">
-        <div className="num mt-2 text-[11px] uppercase tracking-[0.2em] text-accent">GUIDES · BAN</div>
-        <h1 className="mt-1 text-2xl font-semibold tracking-wide md:text-3xl">模拟 ban 位 · 指令决策</h1>
+        <span className="ghost" aria-hidden="true">Ban</span>
+        <div className="disp mt-2 text-xs font-bold uppercase tracking-[0.22em] text-accent">GUIDES // BAN</div>
+        <h1 className="mt-1 text-3xl font-extrabold tracking-wide md:text-4xl">模拟 ban 位 · 指令决策</h1>
         <p className="mt-2 text-sm text-muted">自选多个大盟约 + 小盟约模拟本局可用池 → 快速推荐指令 → 后续攻略速览</p>
       </header>
 

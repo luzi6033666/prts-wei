@@ -1,32 +1,40 @@
 import type { ReactNode } from 'react';
 import { CORE_BOND_COLORS, bondColor, href } from '@/lib/format';
+import ICONS from '@/lib/bond-icons.json';
 
 const slugOf = (id: string) => id.slice(id.indexOf('.') + 1);
+const HAS_ICON = new Set<string>(ICONS as string[]);
 
 /**
- * Bond marker: coloured first-character block + name. No official icons are used.
- * Uses a plain <a> and short CSS classes (.bchip, .c-<slug>) because it is repeated hundreds of times per page.
+ * Bond marker: the in-game bond icon on the bond's colour block + name. The icon is a small self-hosted
+ * thumbnail (scripts/build/fetch_bond_icons.mjs, credited on /sources/) drawn through a CSS mask, so its colour
+ * follows the theme; a bond without an icon falls back to the first character of its name.
+ * Uses a plain <a> and short CSS classes (.bchip, .c-<slug>, .bi-<slug>) because it is repeated hundreds of times per page.
  */
 export function BondChip({ season, id, name, kind, link = true, extra }: { season: string; id: string; name: string; kind: string; link?: boolean; extra?: string }) {
   const s = slugOf(id);
   const known = kind === 'core' && s in CORE_BOND_COLORS;
   const cls = 'bchip' + (known ? ' c-' + s : '');
   const style = kind === 'core' && !known ? ({ '--c': bondColor(id, kind) } as React.CSSProperties) : undefined;
-  const inner = <><i>{name.slice(0, 1)}</i><span>{name}{extra && <small>{extra}</small>}</span></>;
+  const mark = HAS_ICON.has(s) ? <i className={'ic bi-' + s} aria-hidden="true" /> : <i>{name.slice(0, 1)}</i>;
+  const inner = <>{mark}<span>{name}{extra && <small>{extra}</small>}</span></>;
   return link ? <a href={href.bond(season, id)} className={cls} style={style}>{inner}</a> : <span className={cls} style={style}>{inner}</span>;
 }
 
-/** CSS custom-property rules for core bond colours; rendered once in the root layout. */
+/** CSS custom-property rules for core bond colours and bond icons; rendered once in the root layout. */
 export function BondColorStyle() {
-  const css = Object.entries(CORE_BOND_COLORS).map(([k, c]) => '.c-' + k + '{--c:' + c + '}').join('');
+  const css = Object.entries(CORE_BOND_COLORS).map(([k, c]) => '.c-' + k + '{--c:' + c + '}').join('')
+    + (ICONS as string[]).map((s) => '.bi-' + s + '{--i:url(/img/bond/' + s + '.webp)}').join('');
   return <style dangerouslySetInnerHTML={{ __html: css }} />;
 }
 
 export function BondBlock({ id, name, kind, size = 40 }: { id: string; name: string; kind: string; size?: number }) {
   const c = bondColor(id, kind);
+  const s = slugOf(id);
+  const icon = HAS_ICON.has(s);
   return (
-    <span className="cut-sm inline-flex shrink-0 items-center justify-center font-bold" style={{ width: size, height: size, background: c + '26', color: c, border: '1px solid ' + c + '88', fontSize: size * 0.45 }}>
-      {name.slice(0, 1)}
+    <span className={'bblock inline-flex shrink-0 items-center justify-center font-bold' + (icon ? ' ic bi-' + s : '')} style={{ width: size, height: size, background: c, color: '#0b0b0c', fontSize: size * 0.45 }} aria-hidden={icon ? 'true' : undefined}>
+      {icon ? null : name.slice(0, 1)}
     </span>
   );
 }

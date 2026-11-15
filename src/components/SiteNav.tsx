@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
+import ThemeToggle from './ThemeToggle';
 
 export interface NavSeason { id: string; name: string; sequence: string | null; isCurrent: boolean; phase: string }
 
@@ -16,12 +17,12 @@ export interface NavSeason { id: string; name: string; sequence: string | null; 
  * second row while you are on one of them).
  */
 type Section = 'start' | 'guides' | 'wiki' | 'calculator' | 'global';
-const PRIMARY: { key: Section; label: string; to: (s: string) => string }[] = [
-  { key: 'start', label: '开局', to: (s) => `/${s}/` },
-  { key: 'guides', label: '攻略', to: (s) => `/${s}/guides/` },
-  { key: 'wiki', label: '图鉴', to: (s) => `/${s}/wiki/` },
-  { key: 'calculator', label: '计算器', to: (s) => `/${s}/calculator/` },
-  { key: 'global', label: '搜索', to: () => '/search/' },
+const PRIMARY: { key: Section; en: string; label: string; to: (s: string) => string }[] = [
+  { key: 'start', en: 'START', label: '开局', to: (s) => `/${s}/` },
+  { key: 'guides', en: 'GUIDES', label: '攻略', to: (s) => `/${s}/guides/` },
+  { key: 'wiki', en: 'ARCHIVE', label: '图鉴', to: (s) => `/${s}/wiki/` },
+  { key: 'calculator', en: 'CALC', label: '计算器', to: (s) => `/${s}/calculator/` },
+  { key: 'global', en: 'SEARCH', label: '搜索', to: () => '/search/' },
 ];
 /** [path under the season, label]; '' = the section's own landing page */
 const SECONDARY: Record<Section, [string, string][]> = {
@@ -60,10 +61,14 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
 
   const secondary = section === 'global' ? GLOBAL_LINKS.map(([to, label]) => ({ to, label, active: path === to || path + '/' === to }))
     : SECONDARY[section].map(([k, label]) => ({ to: `/${season}/${k}/`, label, active: sub === k }));
-  const primCls = (active: boolean) => 'relative block whitespace-nowrap px-3 py-2 text-[15px] font-semibold tracking-wide transition-colors ' + (active ? 'text-ink after:absolute after:inset-x-0 after:-bottom-2 after:h-1 after:bg-accent2' : 'text-muted hover:text-ink');
-  const secCls = (active: boolean) => 'block whitespace-nowrap px-2.5 py-1.5 text-sm transition-colors ' + (active ? 'text-accent2 font-semibold' : 'text-muted hover:text-ink');
+  const primCls = (active: boolean) => 'group relative block whitespace-nowrap px-3.5 py-1.5 leading-none transition-colors ' + (active ? 'text-accent' : 'text-ink hover:text-accent');
+  const secCls = (active: boolean) => 'block whitespace-nowrap px-2.5 py-1.5 text-sm transition-colors ' + (active ? 'text-accent font-semibold' : 'text-muted hover:text-ink');
+  // official-site idiom: ENGLISH in heavy capitals with the Chinese label underneath
   const primaryLinks = PRIMARY.map((p) => (
-    <Link key={p.key} href={p.to(season)} className={primCls(section === p.key)} aria-current={section === p.key ? 'true' : undefined} onClick={() => setOpen(false)}>{p.label}</Link>
+    <Link key={p.key} href={p.to(season)} className={primCls(section === p.key)} aria-current={section === p.key ? 'true' : undefined} onClick={() => setOpen(false)}>
+      <span className="disp block text-[17px] font-bold tracking-[0.04em]">{p.en}</span>
+      <span className="mt-1 block text-[11px] font-medium tracking-[0.2em]">{p.label}</span>
+    </Link>
   ));
 
   return (
@@ -72,18 +77,19 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
         <Link href="/" className="flex shrink-0 items-center gap-2" onClick={() => setOpen(false)}>
           <img src="/brand/logo.svg" alt="" aria-hidden="true" width={32} height={32} className="h-8 w-8 shrink-0" />
           <span className="leading-tight">
-            <span className="block text-[15px] font-extrabold tracking-[0.06em]">卫戍协议研究所</span>
-            <span className="block text-[10px] font-medium uppercase tracking-[0.34em] text-muted" style={{ fontFamily: 'var(--font-display)' }}>Protocol Lab</span>
+            <span className="disp block text-[15px] font-bold uppercase leading-none tracking-[0.1em] sm:text-[17px] sm:tracking-[0.12em]">Protocol Lab</span>
+            <span className="mt-1 block text-[10px] font-medium leading-none tracking-[0.2em] text-muted sm:text-[11px] sm:tracking-[0.32em]">卫戍协议研究所</span>
           </span>
         </Link>
         <div id="nav-primary" role="navigation" aria-label="主导航" className="hidden items-center lg:flex">{primaryLinks}</div>
-        <label className="ml-auto flex items-center gap-1 text-xs text-muted">
+        <span className="ml-auto hidden sm:block"><ThemeToggle /></span>
+        <label className="ml-auto flex items-center gap-1 text-xs text-muted sm:ml-0">
           <span className="hidden sm:inline">赛季</span>
           <select
             aria-label="切换赛季"
             value={season}
             onChange={(e) => switchTo(e.target.value)}
-            className={'max-w-[9.5rem] border bg-panel sm:max-w-[14rem] px-1.5 py-1 text-xs text-ink outline-none focus:border-accent ' + (sObj && !sObj.isCurrent ? 'border-warn text-warn' : 'border-line2')}
+            className={'max-w-[7.5rem] border bg-panel sm:max-w-[14rem] px-1.5 py-1 text-xs text-ink outline-none focus:border-accent ' + (sObj && !sObj.isCurrent ? 'border-warn text-warn' : 'border-line2')}
           >
             {seasons.map((s) => (
               <option key={s.id} value={s.id}>{s.name}{s.sequence ? ' 序列' + s.sequence : ''}{s.isCurrent ? '（当前）' : '（历史）'}</option>
@@ -97,12 +103,14 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
       {/* second row: pages of the current section (always present on desktop so the header height is constant) */}
       <nav aria-label="分区导航" className={(open ? 'block' : 'hidden') + ' border-t border-line lg:block'}>
         <div className="mx-auto max-w-7xl px-3 py-1 md:px-6 lg:flex lg:items-center lg:gap-0.5 lg:overflow-x-auto lg:py-0">
-          <div className="flex flex-wrap items-center border-b border-line pb-1 lg:hidden">{primaryLinks}</div>
+          <div className="flex flex-wrap items-center border-b border-line pb-1 lg:hidden">{primaryLinks}<span className="ml-auto sm:hidden"><ThemeToggle /></span></div>
           <div className="flex flex-wrap items-center pt-1 lg:pt-0">
             {secondary.map((l) => <Link key={l.to} href={l.to} className={secCls(l.active)} onClick={() => setOpen(false)}>{l.label}</Link>)}
           </div>
         </div>
       </nav>
+      {/* remounted on every navigation: a cyan line runs under the header, like the official site's loading bar */}
+      <span key={path} className="route-bar" aria-hidden="true" />
     </header>
   );
 }

@@ -98,9 +98,33 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     if ((await page.locator('#nav-primary a').count()) !== 5) fail(tag, 'nav', 'expected 5 primary links');
     const sec = await page.locator('header nav a:visible').allInnerTexts();
     if (sec.length > 8 || !sec.includes('盟约') || sec.includes('道中运营')) fail(tag, 'nav', 'second row should list only 图鉴 pages, got ' + sec.join('/'));
-    if ((await page.locator('#nav-primary a[aria-current="true"]').innerText()) !== '图鉴') fail(tag, 'nav', 'wrong primary section highlighted');
+    if (!(await page.locator('#nav-primary a[aria-current="true"]').innerText()).includes('图鉴')) fail(tag, 'nav', 'wrong primary section highlighted');
   }
   if ((await page.locator('#footer-links a').count()) < 3) fail(tag, 'nav', 'footer reference links missing');
+  // theme: dark by default; the toggle switches to light, the choice survives a reload, and switches back
+  {
+    const themeOf = () => page.evaluate(() => document.documentElement.dataset.theme || 'dark');
+    const bgOf = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    if (tag === 'mobile') await page.getByRole('button', { name: '展开导航' }).click();
+    const darkBg = await bgOf();
+    await page.locator('#theme-toggle:visible').click();
+    await page.waitForTimeout(450); // the colour change is a 0.25s transition
+    if ((await themeOf()) !== 'light' || (await bgOf()) === darkBg) fail(tag, 'theme', 'toggle did not switch to the light theme');
+    await page.reload({ waitUntil: 'networkidle' });
+    if ((await themeOf()) !== 'light') fail(tag, 'theme', 'light theme not restored after reload');
+    const ovL = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (ovL > 0) fail(tag, 'theme', 'overflow in light theme ' + ovL + 'px');
+    if (tag === 'mobile') await page.getByRole('button', { name: '展开导航' }).click();
+    await page.locator('#theme-toggle:visible').click();
+    if ((await themeOf()) !== 'dark') fail(tag, 'theme', 'toggle did not switch back to dark');
+    // bond markers use the real icon, not the first character
+    await page.goto(BASE + '/regulation-s1/guides/core-stacks/', { waitUntil: 'networkidle' });
+    const nChips = await page.locator('main .bchip').count();
+    const nIcons = await page.locator('main .bchip > i.ic').count();
+    if (nChips < 20 || nIcons !== nChips) fail(tag, 'bond-icons', `bond chips without an icon: ${nChips - nIcons} of ${nChips}`);
+    const masked = await page.locator('main .bchip > i.ic').first().evaluate((el) => getComputedStyle(el, '::before').maskImage || getComputedStyle(el, '::before').webkitMaskImage);
+    if (!/\/img\/bond\//.test(masked)) fail(tag, 'bond-icons', 'icon mask not applied: ' + masked);
+  }
   // 开局 flow on the season home: ban → 大盟约 → 流派, state mirrored into the URL
   await page.goto(BASE + '/regulation-s1/', { waitUntil: 'networkidle' });
   try {
@@ -251,7 +275,7 @@ for (const w of [640, 680, 768, 1024, 1080, 1088]) {
       };
     });
     const lgActive = m.navDisplay !== 'none';
-    const navHMatches = lgActive ? m.navH === 84 : m.navH === 50;
+    const navHMatches = lgActive ? m.navH === 92 : m.navH === 50;
     if (!navHMatches) fail('band' + w, p, `--nav-h=${m.navH}px out of sync with lg nav row (display=${m.navDisplay}); breakpoint misalignment`);
     if (m.overflow > 0) fail('band' + w, p, 'horizontal overflow ' + m.overflow + 'px');
     if (Math.abs(m.spt - (m.navH + 8)) > 1) fail('band' + w, p, `scroll-padding-top=${m.spt} not aligned with --nav-h=${m.navH}`);

@@ -37,13 +37,13 @@ export function MapGrid({ f, cell = 28, labels = true, units = true, className =
     <svg viewBox={-pad + ' ' + -pad + ' ' + W + ' ' + H} width={W * cell} height={H * cell} className={className} role="img" aria-label={title ?? '地图格子'} style={{ maxWidth: 'none' }}>
       {title && <title>{title}</title>}
       {[...paths.entries()].map(([k, d]) => <path key={k} d={d} fill={FILL.get(k)} />)}
-      <path d={Array.from({ length: f.width + 1 }, (_, c) => 'M' + c + ' 0V' + f.height).join('') + Array.from({ length: f.height + 1 }, (_, r) => 'M0 ' + r + 'H' + f.width).join('')} stroke="#111315" strokeWidth={0.04} fill="none" />
+      <path d={Array.from({ length: f.width + 1 }, (_, c) => 'M' + c + ' 0V' + f.height).join('') + Array.from({ length: f.height + 1 }, (_, r) => 'M0 ' + r + 'H' + f.width).join('')} stroke="#0b0b0c" strokeWidth={0.04} fill="none" />
       {labels && Array.from({ length: f.width }, (_, c) => <text key={'c' + c} x={c + 0.5} y={-0.25} fontSize={0.38} textAnchor="middle" fill="#7f8891" fontFamily="monospace">{c}</text>)}
       {labels && Array.from({ length: f.height }, (_, r) => <text key={'r' + r} x={-0.4} y={r + 0.62} fontSize={0.38} textAnchor="middle" fill="#7f8891" fontFamily="monospace">{r}</text>)}
       {shown.map((u, i) => (
         <g key={i}>
-          <rect x={u.c + 0.18} y={u.r + 0.18} width={0.64} height={0.64} fill="#ffd802" fillOpacity={0.85} stroke="#111315" strokeWidth={0.04} />
-          <text x={u.c + 0.5} y={u.r + 0.64} fontSize={0.42} textAnchor="middle" fill="#111315">{(u.name ?? '?').slice(0, 1)}</text>
+          <rect x={u.c + 0.18} y={u.r + 0.18} width={0.64} height={0.64} fill="#ffd802" fillOpacity={0.85} stroke="#0b0b0c" strokeWidth={0.04} />
+          <text x={u.c + 0.5} y={u.r + 0.64} fontSize={0.42} textAnchor="middle" fill="#0b0b0c">{(u.name ?? '?').slice(0, 1)}</text>
         </g>
       ))}
     </svg>

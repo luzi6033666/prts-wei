@@ -105,9 +105,10 @@ export function GameText({ text, className = '' }: { text: string | null | undef
 export function PageHead({ kicker, title, sub, right }: { kicker?: string; title: ReactNode; sub?: ReactNode; right?: ReactNode }) {
   return (
     <header className="scan mb-6 border-b border-line pb-4 pt-2">
-      {kicker && <div className="num mt-2 text-[11px] uppercase tracking-[0.2em] text-accent">{kicker}</div>}
+      {kicker && /[A-Za-z]{3,}/.test(kicker) && <span className="ghost" aria-hidden="true">{kicker.match(/[A-Za-z]{3,}(?: [A-Za-z]+)?/)![0]}</span>}
+      {kicker && <div className="disp mt-2 text-xs font-bold uppercase tracking-[0.22em] text-accent">{kicker.replace(/\s*·\s*/g, ' // ')}</div>}
       <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-wide md:text-3xl">{title}</h1>
+        <h1 className="text-3xl font-extrabold tracking-wide md:text-4xl">{title}</h1>
         {right}
       </div>
       {sub && <div className="mt-2 text-sm text-muted">{sub}</div>}

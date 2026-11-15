@@ -89,7 +89,7 @@ export default function StartFlow({ season, data }: { season: string; data: Star
           {outlook.map((o) => (
             <button key={o.b.id} type="button" data-core={o.b.id} aria-pressed={core === o.b.id} disabled={!o.available}
               onClick={() => setCore(core === o.b.id ? null : o.b.id)}
-              className={'flex min-w-0 flex-col gap-2 border p-3 text-left transition-colors ' + (!o.available ? 'cursor-not-allowed border-line opacity-40' : core === o.b.id ? 'border-accent2 bg-accent2/10 shadow-[inset_0_3px_0_var(--color-accent2)]' : 'border-line bg-panel hover:border-ink')}>
+              className={'flex min-w-0 flex-col gap-2 border p-3 text-left transition-colors ' + (!o.available ? 'cursor-not-allowed border-line opacity-40' : core === o.b.id ? 'border-accent bg-accent/10 shadow-[inset_0_3px_0_var(--color-accent)]' : 'border-line bg-panel hover:border-ink')}>
               <span className="flex items-center justify-between gap-2">
                 <BondChip season={season} id={o.b.id} name={o.b.name} kind="core" link={false} />
                 <span className="num shrink-0 text-[11px] text-dim">{o.available ? o.n + ' 流派' : '已被 ban'}</span>
@@ -110,7 +110,7 @@ export default function StartFlow({ season, data }: { season: string; data: Star
         {!sel ? (
           <p className="border border-dashed border-line2 p-4 text-sm text-muted">在上面选一个大盟约，这里会列出它的流派、几本停几回合、最终阵容和相关指令。</p>
         ) : (
-          <div className="space-y-4">
+          <div className="rise space-y-4" key={sel.b.id}>
             <div className="border border-line bg-panel p-3 text-sm">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="text-muted">一般叠：</span>

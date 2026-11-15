@@ -23,8 +23,9 @@ export default function SeasonHome({ season }: { season: string }) {
   return (
     <div>
       <header className="scan mb-2 border-b border-line pb-3 pt-4">
-        <div className="num text-[11px] uppercase tracking-[0.2em] text-accent">{s.subtitle}</div>
-        <h1 className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-2xl font-semibold tracking-wide md:text-3xl">
+        <span className="ghost" aria-hidden="true">Protocol</span>
+        <div className="disp text-xs font-bold uppercase tracking-[0.22em] text-accent">{(s.subtitle ?? '').replace(/:\s*/g, ' // ')}</div>
+        <h1 className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-3xl font-extrabold tracking-wide md:text-4xl">
           {s.name}{s.sequence && <span className="text-accent">序列{s.sequence}</span>}
           <span className="flex flex-wrap gap-2 text-sm font-normal"><Tag tone={s.phase === 'open' ? 'accent' : 'warn'}>{PHASE_LABEL[s.phase] ?? s.phase}</Tag>{s.isCurrent ? <Tag tone="accent">当前赛季</Tag> : <Tag tone="warn">历史赛季</Tag>}</span>
         </h1>
