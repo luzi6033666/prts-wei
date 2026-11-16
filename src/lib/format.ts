@@ -8,7 +8,7 @@ export const CONF_DESC: Record<Confidence, string> = {
   A: 'A 级：游戏内实测，或官方明确说明',
   B: 'B 级：多个可靠来源一致（解包表与 PRTS 一致；二者同源于客户端数据）',
   C: 'C 级：单一可靠来源',
-  D: 'D 级：玩家推测或未经验证（不进入正式推荐）',
+  D: 'D 级：玩家经验或本站推算，未经实测，仅供参考',
 };
 
 export const PROF_ORDER = ['PIONEER', 'WARRIOR', 'TANK', 'SNIPER', 'CASTER', 'MEDIC', 'SUPPORT', 'SPECIAL'];

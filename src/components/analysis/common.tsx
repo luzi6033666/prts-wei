@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { loadSeason } from '@/lib/data';
 import { href, tierLabel } from '@/lib/format';
 import { BondChip } from '@/components/BondChip';
-import { Tag } from '@/components/ui';
+import { Prov, Tag } from '@/components/ui';
 import type { LineupSummary, RouteKind } from '@/engine/guides';
 import { ROUTE_LABEL, ROUTE_DESC } from '@/engine/guides';
 import { ROLE_LABEL } from '@/engine/roles';
@@ -22,8 +22,8 @@ export function names(season: string) {
 export function EngineNote({ children }: { children?: ReactNode }) {
   return (
     <div className="mb-3 flex flex-wrap items-center gap-2 border-l-2 border-conf-d bg-conf-d/5 px-3 py-1.5 text-[11px] text-muted">
-      <span className="num border border-conf-d px-1 text-conf-d" title="D 级：引擎推导，未经游戏内实测">D</span>
-      <span>攻略引擎根据 B 级数据推导，未经游戏内实测；评分是攻略评价，不是游戏内属性。</span>
+      <Prov k="calc" />
+      <span>本站引擎根据游戏数据推算，未经游戏内实测；评分是攻略评价，不是游戏内属性。</span>
       <Link href="/methodology/" className="text-accent hover:underline">算法说明</Link>
       {children}
     </div>

@@ -33,7 +33,7 @@ export default function OperationPlanner({ levels, rounds, defaultDuet = false, 
       <div className="mt-2 text-xs text-muted">升级总花费 <b className="num text-ink">{res.totalUpgradeGold}</b> 资金；免费高阶干员：{Object.entries(res.picksByTier).sort().map(([t, n]) => `${tierLabel(Number(t))}阶 ×${n}`).join('，') || '无'}</div>
       <ul className="mt-1 list-disc pl-4 text-[11px] text-dim">{res.notes.map((n, i) => <li key={i}>{n}</li>)}<li>晋升次数取决于抽牌运气，属于你的输入；每回合资金收入与商店出卡概率不在客户端数据中，本表不判断资金是否足够。</li></ul>
       {economy.length > 0 && (
-        <details className="mt-2 text-[11px]"><summary className="cursor-pointer text-muted">社区关于资金的描述（D 级，玩家经验，{economy.length} 条）</summary>
+        <details className="mt-2 text-[11px]"><summary className="cursor-pointer text-muted">社区关于资金的描述（玩家经验，{economy.length} 条）</summary>
           <ul className="mt-1 space-y-0.5 text-dim">{economy.map((e, i) => <li key={i}><span className="text-ink/80">{e.statement}</span> “{e.quote}” —{e.url ? <a className="lnk" href={e.url} target="_blank" rel="noopener noreferrer nofollow">{e.who}</a> : e.who}</li>)}</ul>
         </details>
       )}

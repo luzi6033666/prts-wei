@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { MapGrid } from '@/components/MapGrid';
 import { SourceList } from '@/components/Sources';
-import { ConfidenceBadge, Missing, PageHead, Tag } from '@/components/ui';
+import { Missing, PageHead, Tag } from '@/components/ui';
 import { mapHref, modesText } from '@/lib/enemies';
 import { getView, seasonParams } from '@/lib/view';
 
@@ -18,7 +18,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   return (
     <div>
       <PageHead kicker="MAP INDEX" title="地图一览"
-        sub={<span>共 {maps.length} 张战场，每张含 {[...new Set(maps.map((m) => m.fields.length))].join('/')} 个场地。可出现模式与 PRTS 战场一览逐张比对{maps.every((m) => m.crossVerified) ? '一致' : '（有差异，见详情）'} <ConfidenceBadge c={maps.every((m) => m.crossVerified) ? 'B' : 'C'} crossVerified={maps.every((m) => m.crossVerified)} /></span>} />
+        sub={<span>共 {maps.length} 张战场，每张含 {[...new Set(maps.map((m) => m.fields.length))].join('/')} 个场地。可出现模式与 PRTS 战场一览逐张比对{maps.every((m) => m.crossVerified) ? '一致。' : '，有差异，见详情。'}</span>} />
       <div className="mb-4 text-xs"><SourceList refs={srcIds} /></div>
       <div className="grid gap-3 md:grid-cols-2">
         {maps.map((m) => (

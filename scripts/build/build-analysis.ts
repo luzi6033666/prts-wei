@@ -46,5 +46,5 @@ console.log('ban plan', banPlan.strategies.length, 'strategies', banPlan.communi
 w('operator-advice.json', Object.fromEntries(d.operators.map((o) => [o.id, operatorAdvice(d, o, pairs)])));
 w('equipment-advice.json', Object.fromEntries(d.equipment.map((e) => [e.id, equipmentAdvice(d, e)])));
 w('stacking.json', stackingOverview(d));
-w('meta.json', { seasonId: sid, dataVersion: d.season.dataVersion, generatedAt: new Date().toISOString(), assumptions: DEFAULT_ASSUMPTIONS, limitations: LIMITATIONS, grade: 'D', note: '本目录全部为攻略引擎根据 B 级数据推导的结果，非游戏内实测；评分不是游戏内属性。' });
+w('meta.json', { seasonId: sid, dataVersion: d.season.dataVersion, generatedAt: new Date().toISOString(), assumptions: DEFAULT_ASSUMPTIONS, limitations: LIMITATIONS, grade: 'D', note: '本目录全部为攻略引擎根据游戏数据推算的结果，非游戏内实测；评分不是游戏内属性。' });
 console.log('done', Date.now() - t0, 'ms →', out);

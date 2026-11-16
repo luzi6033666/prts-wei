@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { BondChip } from './BondChip';
+import { Prov } from './ui';
 import type { StartData, StartArchetype } from '@/lib/start';
 
 /**
@@ -84,7 +85,7 @@ export default function StartFlow({ season, data }: { season: string; data: Star
 
       {/* ② */}
       <section className="sec" aria-labelledby="sf-2">
-        <div className="sec-h"><code>②</code><h2 id="sf-2">选一个大盟约</h2><small><span className="tg w mr-1">D 级</span>每张卡列的是社区明确推荐搭配的小盟约；被 ban 掉的越少排越前，不是评分</small></div>
+        <div className="sec-h"><code>②</code><h2 id="sf-2">选一个大盟约</h2><small><Prov k="exp" className="mr-1" />每张卡列的是社区明确推荐搭配的小盟约；被 ban 掉的越少排越前，不是评分</small></div>
         <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5">
           {outlook.map((o) => (
             <button key={o.b.id} type="button" data-core={o.b.id} aria-pressed={core === o.b.id} disabled={!o.available}
@@ -106,7 +107,7 @@ export default function StartFlow({ season, data }: { season: string; data: Star
 
       {/* ③ */}
       <section className="sec" aria-labelledby="sf-3" id="sf-result">
-        <div className="sec-h"><code>③</code><h2 id="sf-3">{sel ? `【${sel.b.name}】怎么打` : '怎么打'}</h2>{sel && <small><span className="tg w mr-1">D 级</span>社区流派与原帖经验，未经实测</small>}</div>
+        <div className="sec-h"><code>③</code><h2 id="sf-3">{sel ? `【${sel.b.name}】怎么打` : '怎么打'}</h2>{sel && <small><Prov k="exp" className="mr-1" />社区流派与原帖经验，未经实测</small>}</div>
         {!sel ? (
           <p className="border border-dashed border-line2 p-4 text-sm text-muted">在上面选一个大盟约，这里会列出它的流派、几本停几回合、最终阵容和相关指令。</p>
         ) : (
@@ -133,7 +134,7 @@ export default function StartFlow({ season, data }: { season: string; data: Star
 
             <div className="grid gap-3 md:grid-cols-2">
               <div className="border border-line bg-panel p-3 text-sm">
-                <div className="mb-2 flex flex-wrap items-center gap-2 text-muted"><span className="cb B" title="B 级：解包数据 relateBondList">B</span>点名这个盟约的指令</div>
+                <div className="mb-2 flex flex-wrap items-center gap-2 text-muted"><Prov k="data" title="游戏数据：解包 relateBondList" />点名这个盟约的指令</div>
                 {(data.declared[sel.b.id] ?? []).length
                   ? <div className="flex flex-wrap gap-1">{data.declared[sel.b.id].map((s) => <a key={s.id} className="chip" href={`/${season}/strategies/${encodeURIComponent(s.slug)}/#analysis`}>{s.name}</a>)}</div>
                   : <span className="text-xs text-dim">没有指令在解包数据中点名它；流派行里列的是社区实际在用的指令。</span>}

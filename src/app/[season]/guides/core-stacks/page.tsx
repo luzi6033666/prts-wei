@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PageHead, Section, Missing } from '@/components/ui';
+import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { BondLink, names } from '@/components/analysis/common';
 import { LEVEL_TITLE } from '@/components/analysis/research';
 import { loadCoreBondStacks, orderedPairs } from '@/lib/research';
@@ -21,7 +21,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <PageHead
         kicker="GUIDES · 大盟约 × 小盟约"
         title="大盟约适合叠什么小盟约"
-        sub={<><span className="num mr-2 border border-conf-d px-1 text-conf-d" title="D 级：玩家经验，未经实测">D 级</span>社区共识，取自森空岛 / B 站玩家帖子，共 {f.quoteCount} 条逐字引文；不是引擎评分，也不是游戏内数据</>}
+        sub={<GuideZoneNote kinds={['exp']}>社区共识，取自森空岛 / B 站玩家帖子，共 {f.quoteCount} 条逐字引文；不是引擎评分。页内引用游戏数据的地方单独标出</GuideZoneNote>}
       />
       <Section title="总览" note="点击大盟约查看每个搭配的原帖引文">
         <div className="overflow-x-auto">

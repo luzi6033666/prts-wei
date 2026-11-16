@@ -221,7 +221,7 @@
     }
    ],
    "evidence": "全部 bond 模板只对派生数值设 _maxValueKey（如 slow_max、ex_atk_scale_max），没有对 bond_stack_cnt 设上限。",
-   "impact": "计算器：层数输入不设硬上限；超过 999 时提示“可能存在 999 上限（上赛季 D 级）”。"
+   "impact": "计算器：层数输入不设硬上限；超过 999 时提示“可能存在 999 上限（上赛季玩家经验）”。"
   },
   {
    "id": "mech.stack.per_battle_cap",

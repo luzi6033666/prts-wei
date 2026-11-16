@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { loadDerived } from '@/lib/derived';
 import { href, tierLabel } from '@/lib/format';
-import { Missing, Tag, TableWrap } from '@/components/ui';
+import { Missing, Prov, Tag, TableWrap } from '@/components/ui';
 import { RELIABILITY_LABEL, type Reliability } from '@/engine/stacking';
 import { ROLE_LABEL } from '@/engine/roles';
 import { names, EngineNote, OpLink, BondLink, GradeTag, Routes, Phases, LineupCard } from './common';
@@ -73,7 +73,7 @@ export function BondAnalysis({ season, id, full = false }: { season: string; id:
       <CommunityBlock season={season} items={communityFor(season, (it) => it.bonds.some((x) => x.id === id))} />
       <CommunityPairing season={season} bondId={id} />
       <CoreStacksCommunity season={season} id={id} />
-      <Sub title="最佳附加盟约" note="引擎评分（D，可解释）；只列出存在干员重合、交叉叠层或事件联动的组合">{comboList(g.bestAdditional)}</Sub>
+      <Sub title="最佳附加盟约" note="引擎评分（推算，可解释）；只列出存在干员重合、交叉叠层或事件联动的组合">{comboList(g.bestAdditional)}</Sub>
       <Sub title="最佳辅助核心盟约">{comboList(g.bestCore)}</Sub>
       <Sub title="叠层干员排行" note="按典型每回合层数（一次性层数折算 1/4）排序；典型值依赖可调假设">
         <StackerTable season={season} rows={g.stackers} />
@@ -140,7 +140,7 @@ function VariantCard({ season, strategyId, v, open, full }: { season: string; st
       <p className="mt-1 text-[11px] text-dim">{v.bondSource === 'playbook' ? '盟约组合：按整理攻略成型阵容的成员人数与原文写明的盟约人数推出' : v.bondSource === 'community' ? '盟约组合：整理攻略没有可用的成型阵容，取社区流派标注的盟约' : '整理攻略与社区标注都没有给出盟约组合，引擎无法计算'}</p>
       {pb ? (
         <div className="mt-2 border-l-2 border-conf-d/60 pl-2">
-          <div className="text-muted"><span className="cb D mr-1">D</span>原文成型阵容（{pb.stage}）</div>
+          <div className="text-muted"><Prov k="exp" className="mr-1" />原文成型阵容（{pb.stage}）</div>
           <div className="mt-1 flex flex-wrap gap-1">
             {pb.opIds.map((x) => op.has(x) ? <OpLink key={x} season={season} id={x} /> : <span key={x} className="chip">{nameOf(x)}<small>自选</small></span>)}
             {pb.extras.map((x, k) => <span key={'e' + k} className="chip text-dim" title="策略赠送单位或未能确认的昵称">{x}</span>)}
@@ -186,7 +186,7 @@ function OpinionsDeduped({ season, id }: { season: string; id: string }) {
   const li = (o: (typeof kept)[number], i: number) => <li key={i}>{o.opinion} <SourceLinks season={season} refs={o.sources} /></li>;
   return (
     <div className="mt-5">
-      <h3 className="mb-2 text-sm font-medium text-ink">社区评价<span className="ml-2 text-[11px] font-normal text-muted">D 级 · 同一来源只保留一条，近似说法已合并（{all.length} → {kept.length}）</span></h3>
+      <h3 className="mb-2 text-sm font-medium text-ink">社区评价<Prov k="exp" className="ml-2 align-middle" /><span className="ml-2 text-[11px] font-normal text-muted">同一来源只保留一条，近似说法已合并（{all.length} → {kept.length}）</span></h3>
       <ul className="space-y-1 text-xs text-muted">{kept.slice(0, 8).map(li)}</ul>
       {kept.length > 8 && <details className="mt-1 text-xs"><summary className="cursor-pointer text-muted">其余 {kept.length - 8} 条</summary><ul className="mt-1 space-y-1 text-muted">{kept.slice(8).map((o, i) => li(o, i + 8))}</ul></details>}
     </div>
@@ -208,7 +208,7 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
       <p className="mt-2 text-sm text-ink">{g.summary}</p>
       {g.consensus && (
         <div className={'mt-2 border-l-2 px-3 py-1.5 text-xs ' + (g.consensus.agrees ? 'border-line2 text-muted' : 'border-conf-d bg-conf-d/5 text-ink')}>
-          <span className="cb D mr-1">D</span>{g.consensus.text}
+          <Prov k="exp" className="mr-1" />{g.consensus.text}
           {g.consensus.top && <> <a className="lnk" href={communityHref(season, g.consensus.top.archetypeId)}>查看「{g.consensus.top.name}」→</a></>}
         </div>
       )}
@@ -219,7 +219,7 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
         return lv.length ? <Sub title="运营规划（升本时机与晋升奖励）" note="已知规则推演；晋升次数与升本时机可改；以规程等级10的升级价为例"><OperationPlanner levels={lv} rounds={14} defaultDuet={id === 'strat.band_bonus'} economy={economyClaims(season).slice(0, 12)} /></Sub> : null;
       })()}
       {(g.communityVariants?.length ?? 0) > 0 && (
-        <Sub title="社区打法变种" note="盟约组合取自各流派整理攻略的成型阵容（D）；先列原文阵容，再列引擎按同一盟约组合算出的阵容">
+        <Sub title="社区打法变种" note="盟约组合取自各流派整理攻略的成型阵容；先列原文阵容（玩家经验），再列引擎按同一盟约组合算出的阵容（推算）">
           <div className="space-y-2">{g.communityVariants!.map((v, i) => <VariantCard key={v.archetypeIds.join()} season={season} strategyId={id} v={v} open={i < 3} full={i === 0} />)}</div>
         </Sub>
       )}
@@ -230,7 +230,7 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
       {g.families.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{g.families.map((f) => <Tag key={f} tone="yellow">作用对象：{f}</Tag>)}</div>}
       {(names(season).strat.get(id)?.bondEffectReplacements ?? []).map((r) => (
         <div key={r.fromEffectId} className="mt-2 border-l-2 border-accent2 bg-accent2/5 px-3 py-1.5 text-xs text-muted">
-          <span className="text-accent2">效果替换（解包 auto_chess_effect_replace，B）：</span>
+          <span className="text-accent2">效果替换（解包 auto_chess_effect_replace）：</span>
           选择本策略后，{r.bondId ? <BondLink season={season} id={r.bondId} /> : '盟约'} 的效果由 <span className="num">{r.fromEffectId}</span> 换为 <span className="num">{r.toEffectId}</span>。
           替换版数值参数：<span className="num text-ink">{Object.entries(r.params).filter(([k]) => k !== 'key').slice(0, 8).map(([k, v]) => k + '=' + v).join('，') || '暂缺'}</span>。
           阵容计算器只处理激活与层数，不受替换影响；替换后的阶段效果文本见策略效果原文。

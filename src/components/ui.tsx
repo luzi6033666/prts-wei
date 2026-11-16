@@ -31,14 +31,50 @@ export function Section({ id, title, code, children, note }: { id?: string; titl
   );
 }
 
-export function ConfidenceBadge({ c, crossVerified }: { c: Confidence | null | undefined; crossVerified?: boolean }) {
-  if (!c) return <span className="cb" title="无可信度：数据未公布">—</span>;
-  const b = <span className={'cb ' + c} title={c + ' 级（等级定义见“来源”页）'}>{c}</span>;
-  return crossVerified ? <span className="inline-flex gap-1">{b}<span className="tg" title="解包表与 PRTS 逐条比对一致（二者同源于客户端数据）">已交叉核实</span></span> : b;
+/**
+ * Where a piece of content comes from, in words. The A–D grade letters are an audit label and appear only on
+ * the sources page (GradeLetter); everywhere else the default is silent and only exceptions get a label:
+ * the wiki is game data unless marked, the guides are player experience / engine output unless marked.
+ */
+export type ProvKind = 'data' | 'text' | 'single' | 'guess' | 'exp' | 'calc';
+export const PROV: Record<ProvKind, { label: string; tone: 'b' | 'c' | 'd'; title: string }> = {
+  data: { label: '游戏数据', tone: 'b', title: '游戏数据：解包客户端数据，与 PRTS 一致' },
+  text: { label: '游戏原文', tone: 'b', title: '游戏原文：游戏内 / PRTS 的规则原文' },
+  single: { label: '单一来源', tone: 'c', title: '单一来源：只有一个来源，未能交叉核对' },
+  guess: { label: '推测', tone: 'c', title: '推测：由字段名或文本推断，未经实测' },
+  exp: { label: '玩家经验', tone: 'd', title: '玩家经验：来自玩家攻略与帖子，未经实测' },
+  calc: { label: '推算', tone: 'd', title: '推算：本站引擎根据游戏数据计算，未经实测' },
+};
+
+export function Prov({ k, title, className }: { k: ProvKind; title?: string; className?: string }) {
+  const p = PROV[k];
+  return <span className={'pv ' + p.tone + (className ? ' ' + className : '')} data-prov={k} title={title ?? p.title}>{p.label}</span>;
 }
 
-export function GuessBadge({ title = '推测：由字段名与文本对照得出，未经实测' }: { title?: string }) {
-  return <span className="tg y ml-1" title={title}>推测</span>;
+/** Item-level marker: silent for the default (A/B game data, or no grade); C → 单一来源 (or 推测), D → 玩家经验. */
+export function ConfidenceBadge({ c, guess, title }: { c: Confidence | null | undefined; guess?: boolean; title?: string }) {
+  if (c === 'C') return <Prov k={guess ? 'guess' : 'single'} title={title} />;
+  if (c === 'D') return <Prov k="exp" title={title} />;
+  return null;
+}
+
+/** Says once what a whole guide area is, so blocks inside need no per-block label. */
+export function GuideZoneNote({ kinds = ['exp', 'calc'], children }: { kinds?: ProvKind[]; children?: ReactNode }) {
+  return (
+    <span className="zone-note" data-zone="guide">
+      <span className="inline-flex gap-1">{kinds.map((k) => <Prov key={k} k={k} />)}</span>
+      <span>{children ?? '攻略区的内容是玩家经验和本站推算，未经游戏内实测，仅供参考'}</span>
+    </span>
+  );
+}
+
+/** The raw audit letter. Only for the sources page, which explains the grades. */
+export function GradeLetter({ c }: { c: Confidence }) {
+  return <span className={'cb ' + c} title={c + ' 级'}>{c}</span>;
+}
+
+export function GuessBadge({ title }: { title?: string }) {
+  return <Prov k="guess" title={title} className="ml-1" />;
 }
 
 export function Missing({ reason = '未知' }: { reason?: string }) {

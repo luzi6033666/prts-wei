@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { BondChip } from '@/components/BondChip';
-import { ConfidenceBadge, GameText, PageHead, Section, TableWrap } from '@/components/ui';
+import { GameText, PageHead, Prov, Section, TableWrap } from '@/components/ui';
 import { SourceList } from '@/components/Sources';
 import { getView, seasonParams } from '@/lib/view';
 
@@ -14,19 +14,19 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const groups = new Map<string, typeof d.events>();
   for (const e of d.events) { const g = e.group ?? '未分组'; groups.set(g, [...(groups.get(g) ?? []), e]); }
   const srcIds = [...new Set(d.events.flatMap((e) => e.sources.map((s) => s.sourceId)))];
-  // per-row badges only where an entry differs from the most common grade (keeps the page small)
-  const gradeKey = (e: (typeof d.events)[number]) => e.confidence + (e.crossVerified ? '+' : '');
-  const tally = new Map<string, number>();
-  for (const e of d.events) tally.set(gradeKey(e), (tally.get(gradeKey(e)) ?? 0) + 1);
-  const ranked = [...tally.entries()].sort((a, b) => b[1] - a[1]);
-  const common = ranked[0]?.[0];
-  const byKey = new Map(d.events.map((e) => [gradeKey(e), e]));
+  // per-row labels only where an entry differs from the majority (keeps the page small)
+  const single = (e: (typeof d.events)[number]) => e.confidence === 'C';
+  const nSingle = d.events.filter(single).length;
+  const nCross = d.events.filter((e) => e.crossVerified).length;
+  const mostlySingle = nSingle * 2 > d.events.length;
+  const rowMark = (e: (typeof d.events)[number]) =>
+    mostlySingle ? (e.crossVerified ? <Prov k="data" title="与 PRTS 逐条比对一致" /> : null) : (single(e) ? <Prov k="single" /> : null);
   return (
     <div>
       <PageHead
         kicker="EVENT INDEX"
         title="机变阶段"
-        sub={<span className="flex flex-wrap items-center gap-x-3 gap-y-1">共 {d.events.length} 条：{ranked.map(([k, n]) => { const e = byKey.get(k)!; return <span key={k} className="inline-flex items-center gap-1"><ConfidenceBadge c={e.confidence} crossVerified={e.crossVerified} /> {n} 条</span>; })}{ranked.length > 1 && <span className="text-xs text-dim">（下表只在与多数不同的条目旁标注可信度）</span>}</span>}
+        sub={<span>共 {d.events.length} 条，{nCross} 条与 PRTS 逐条比对一致{nSingle > 0 && <>，{nSingle} 条只有一个来源</>}。{nSingle > 0 && <span className="text-xs text-dim">下表只标出与多数不同的条目。</span>}</span>}
       />
       <div className="mb-4 text-xs"><SourceList refs={srcIds} /></div>
       {[...groups.entries()].map(([g, list], gi) => (
@@ -37,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
               <tbody>
                 {list.map((e) => (
                   <tr key={e.id} id={e.id}>
-                    <td className="whitespace-nowrap">{e.name}{gradeKey(e) !== common && <div className="mt-1"><ConfidenceBadge c={e.confidence} crossVerified={e.crossVerified} /></div>}</td>
+                    <td className="whitespace-nowrap">{e.name}{rowMark(e) && <div className="mt-1">{rowMark(e)}</div>}</td>
                     <td className="text-xs text-muted">
                       <GameText text={e.effect} />
                       {e.bondIds.length > 0 && <div className="mt-1 flex flex-wrap gap-1">{e.bondIds.map((b) => { const bb = r.bond.get(b); return bb ? <BondChip key={b} season={season} id={b} name={bb.name} kind={bb.kind} /> : null; })}</div>}

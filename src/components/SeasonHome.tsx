@@ -4,7 +4,7 @@ import { getView } from '@/lib/view';
 import { PHASE_LABEL } from '@/lib/format';
 import { loadStartData } from '@/lib/start';
 import { loadUpdates } from '@/lib/research';
-import { Tag } from './ui';
+import { Prov, Tag } from './ui';
 import StartFlow from './StartFlow';
 
 /**
@@ -32,7 +32,7 @@ export default function SeasonHome({ season }: { season: string }) {
         {start && <p className="mt-2 text-sm text-muted">开一局：先标 ban，再选大盟约，然后照着流派打。</p>}
       </header>
 
-      {!hasGuides && <p className="mb-3 mt-3 border border-warn/60 bg-warn/10 p-2 text-xs text-warn">该赛季不提供攻略（D 级）；图鉴为可核实的 B/C 级解包数据。</p>}
+      {!hasGuides && <p className="mb-3 mt-3 border border-warn/60 bg-warn/10 p-2 text-xs text-warn">该赛季不提供攻略；图鉴为可核实的游戏数据。</p>}
 
       {start && <StartFlow season={season} data={start} />}
 
@@ -41,15 +41,15 @@ export default function SeasonHome({ season }: { season: string }) {
         <div className={'grid gap-3 ' + (hasGuides ? 'md:grid-cols-3' : '')}>
           <Link href={'/' + season + '/wiki/'} className="frame frame-hover cut block">
             <div className="cut flex h-full flex-col gap-1 bg-panel p-4">
-              <span className="flex items-center gap-2 text-base font-semibold"><span className="cb B">B/C</span>图鉴</span>
-              <span className="text-sm text-muted">解包数据与 PRTS 原文，逐字段标来源与可信度</span>
+              <span className="flex items-center gap-2 text-base font-semibold">图鉴<Prov k="data" /></span>
+              <span className="text-sm text-muted">解包数据与 PRTS 原文，每条都能查到来源</span>
               <span className="num mt-1 text-xs text-dim">{counts}</span>
             </div>
           </Link>
           {hasGuides && (
             <Link href={'/' + season + '/guides/'} className="frame frame-hover cut block">
               <div className="cut flex h-full flex-col gap-1 bg-panel p-4">
-                <span className="flex items-center gap-2 text-base font-semibold"><span className="cb D">D</span>攻略</span>
+                <span className="flex items-center gap-2 text-base font-semibold">攻略<Prov k="exp" /><Prov k="calc" /></span>
                 <span className="text-sm text-muted">引擎推导的阵容与叠层，加上社区流派、道中运营</span>
                 <span className="mt-1 text-xs text-dim">未经实测，与图鉴分开</span>
               </div>

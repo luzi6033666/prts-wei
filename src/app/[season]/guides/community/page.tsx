@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PageHead, Section, Missing } from '@/components/ui';
+import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { loadCommunity, GroundedList, communityHref } from '@/components/analysis/community';
 import { BondLink, names } from '@/components/analysis/common';
 import { loadCurated } from '@/lib/data';
@@ -29,7 +29,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const guides = new Map((loadCurated<{ items: Pick<Guide, 'archetypeId' | 'completeness'>[] } | null>(season, 'guides.json', null)?.items ?? []).map((g) => [g.archetypeId, g]));
   return (
     <div>
-      <PageHead kicker="COMMUNITY · 社区攻略" title="社区流派与运营路线" sub="D 级社区经验，未经实测；语料来源与核对口径见下方「语料与口径」。" />
+      <PageHead kicker="COMMUNITY · 社区攻略" title="社区流派与运营路线" sub={<GuideZoneNote kinds={['exp']}>玩家经验，未经实测；语料来源与核对口径见下方「语料与口径」</GuideZoneNote>} />
       {(() => { const u = loadUpdates(season); return u && u.posts.length > 0 ? (
         <a href={`/${season}/guides/updates/`} className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 border border-line bg-panel px-3 py-2 text-sm hover:border-accent">
           <span className="text-accent">攻略动态 →</span>
@@ -41,7 +41,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
           <p><b className="text-ink">语料来源。</b>B 站公开接口检索到的规程赛季（2026-11-08 起）攻略视频的标题、简介与置顶评论；森空岛帖子正文；森空岛帖子里的“一图流”等攻略图片（图片文字经 AI 转录，可能有识别错误）。视频画面与语音没有转录。</p>
           <p><b className="text-ink">抽取方式。</b>由 agy 只读本地语料抽取结论并整理攻略，每条都附原文引用。</p>
           <p><b className="text-ink">引用逐字核对口径。</b>引句已逐字核对，核对不通过的一律丢弃；结论与攻略正文为整理改写，可能有理解偏差。</p>
-          <p><b className="text-ink">D 级声明。</b>全部为 D 级：玩家经验，未经实测。</p>
+          <p><b className="text-ink">声明。</b>本页全部是玩家经验，未经实测。</p>
         </div>
       </Section>
       {!c ? <Missing reason="社区资料尚未收录" /> : (
@@ -83,7 +83,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             </ul>
           </Section>
           {(c.clues?.length ?? 0) > 0 && <Section title="其他打法线索" note="单一来源、尚不足以成为独立流派的社区结论（均附原文引用）"><GroundedList season={season} claims={c.clues!} max={20} /></Section>}
-          {c.strategyOpinions.length > 0 && <Section title="社区对策略的评价" note="D 级玩家观点，未经实测；策略页按去重后展示，完整列表单独成页以免本页过大"><p className="text-sm text-muted">共 {c.strategyOpinions.length} 条，涉及 {new Set(c.strategyOpinions.map((o) => o.strategy.id || o.strategy.raw)).size} 个策略。<a className="lnk ml-1" href={`/${season}/guides/community/opinions/`}>查看全部评价与出处 →</a></p></Section>}
+          {c.strategyOpinions.length > 0 && <Section title="社区对策略的评价" note="玩家观点，未经实测；策略页按去重后展示，完整列表单独成页以免本页过大"><p className="text-sm text-muted">共 {c.strategyOpinions.length} 条，涉及 {new Set(c.strategyOpinions.map((o) => o.strategy.id || o.strategy.raw)).size} 个策略。<a className="lnk ml-1" href={`/${season}/guides/community/opinions/`}>查看全部评价与出处 →</a></p></Section>}
           {c.tips.length > 0 && <Section title="通用心得"><ul className="list-disc space-y-1 pl-5 text-sm text-muted">{c.tips.map((t, i) => <li key={i}>{t.tip}</li>)}</ul></Section>}
           <Section title="检索说明">
             <ul className="list-disc space-y-1 pl-5 text-xs text-muted">

@@ -10,7 +10,7 @@ export interface MechItem {
 export interface MechFile { _meta?: { statusLegend?: Record<string, string>; basis?: string; generatedAt?: string }; items: MechItem[] }
 
 export const MECH_STATUS: Record<string, { label: string; tone: 'accent' | 'yellow' | 'warn' }> = {
-  confirmed: { label: '客户端模板确认（B，未实测）', tone: 'accent' },
+  confirmed: { label: '客户端模板确认（未实测）', tone: 'accent' },
   inferred: { label: '推断', tone: 'yellow' },
   unknown: { label: '未知', tone: 'warn' },
 };
@@ -69,7 +69,7 @@ export default function MechanicsBlock({ data, bondId }: { data: unknown | null;
   return (
     <div>
       <MechList items={items} legend={file._meta?.statusLegend} />
-      <p className="mt-2 text-[11px] text-dim">“客户端模板确认”指解包战斗模板/配置直接写明，仍为 B 级、未经游戏内实测。适用于所有盟约的通用规则见 <a href="/methodology/#mechanics" className="text-accent hover:underline">方法说明</a>。</p>
+      <p className="mt-2 text-[11px] text-dim">“客户端模板确认”指解包战斗模板/配置直接写明，仍未经游戏内实测。适用于所有盟约的通用规则见 <a href="/methodology/#mechanics" className="text-accent hover:underline">方法说明</a>。</p>
     </div>
   );
 }

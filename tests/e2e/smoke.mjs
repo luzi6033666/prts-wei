@@ -71,6 +71,15 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     if (status !== 200) fail(tag, p, 'HTTP ' + status);
     if (overflow > 0) fail(tag, p, 'horizontal overflow ' + overflow + 'px');
     if (errs.length) fail(tag, p, 'console errors: ' + errs.slice(0, 3).join(' | '));
+    // grade letters (A–D) are an audit label: only the sources page shows them; elsewhere provenance is in words
+    // ("D 级" never collides with the combo tiers S/A/B/C)
+    const grades = await page.evaluate(() => ({ cb: document.querySelectorAll('.cb').length, d: /D ?级/.test(document.body.innerText) }));
+    if (p !== '/sources/' && (grades.cb > 0 || grades.d)) fail(tag, p, 'grade letters outside /sources/ (' + grades.cb + ' badges' + (grades.d ? ', "D 级" text' : '') + ')');
+    const need = {
+      '/regulation-s1/wiki/': ['#zone-wiki'], '/regulation-s1/guides/': ['[data-zone="guide"]'], '/regulation-s1/guides/run/': ['[data-zone="guide"]', '[data-prov="text"]'],
+      '/sources/': ['tr[data-grade="D"] [data-prov="exp"]'], '/regulation-s1/bonds/sargonShip/': ['[data-check]'], '/regulation-s1/guides/core-stacks/': ['[data-zone="guide"]'],
+    }[p] ?? [];
+    for (const sel of need) if (!(await page.locator(sel).count())) fail(tag, p, 'missing ' + sel);
     if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, tag + p.replace(/[^a-z0-9]+/gi, '_') + '.png') }); }
     results.push({ tag, p, status, overflow, height, errors: errs.length });
     await page.close();
@@ -179,7 +188,7 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   // pinyin search
   await page.goto(BASE + '/search/?q=yinhui', { waitUntil: 'networkidle' });
   if (!(await page.getByText('凛御银灰').first().isVisible())) fail(tag, 'search', 'pinyin "yinhui" did not find 凛御银灰');
-  // community archetype search (D 级) when community.json exists
+  // community archetype search (玩家经验) when community.json exists
   await page.goto(BASE + '/search/?q=' + encodeURIComponent('精灵奥'), { waitUntil: 'networkidle' });
   if (!(await page.getByText('二本森蚺精灵奥').first().isVisible().catch(() => false))) fail(tag, 'search', '"精灵奥" did not return a community archetype');
   // ban 位决策器 (client-fetched /ban-data/<season>/strategy-affinity.json)

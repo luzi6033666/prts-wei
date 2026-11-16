@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { PageHead, Section, Missing } from '@/components/ui';
+import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { names } from '@/components/analysis/common';
 import { loadCommunity } from '@/components/analysis/community';
 import { AegirRules, QuotesFold, RunOps } from '@/components/analysis/research';
@@ -36,7 +36,7 @@ export default async function Page({ params }: P) {
       <PageHead
         kicker="GUIDES · 道中运营"
         title={a.name}
-        sub={<span className="flex flex-wrap items-center gap-x-3 gap-y-1"><span className="num border border-conf-d px-1 text-conf-d" title="D 级：玩家经验，未经实测">D 级</span><span className="text-xs">社区经验整理，每条附原帖原句；语料没说的标未知</span></span>}
+        sub={<GuideZoneNote kinds={['exp']}>玩家经验整理，未经实测；每条附原帖原句，语料没说的标未知</GuideZoneNote>}
       />
       <ArchetypeTabs season={season} id={a.archetypeId} active="run" />
       {a.unknown.length > 0 && (
@@ -45,7 +45,7 @@ export default async function Page({ params }: P) {
         </div>
       )}
 
-      <Section id="stay" code="01" title="几本停几回合" note="升本节奏；回合数为社区整理（D）">
+      <Section id="stay" code="01" title="几本停几回合" note="升本节奏；回合数为社区整理">
         {a.stayRounds.length ? (
           <div className="overflow-x-auto">
             <table className="tbl tbl-stack sm:min-w-[560px]">

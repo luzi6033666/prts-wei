@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { href, BAND_TYPE_LABEL } from '@/lib/format';
+import { Prov } from './ui';
 import { rankStrategies, coreOutlook, type BanPlanData, type RankedStrategy, type BondEvidence, type ScanCard } from '@/engine/banPlan';
 
 /** Evidence kind codes (from unpacked fields) -> short Chinese label. */
@@ -12,14 +13,14 @@ function Unknown() {
   return <span className="text-xs text-dim">未知</span>;
 }
 
-/** A single B/C evidence row: grade badge + kind + verbatim text. */
+/** A single evidence row: provenance (game data / text mention) + kind + verbatim text. */
 function EvidenceList({ ev }: { ev: BondEvidence[] }) {
   if (!ev.length) return null;
   return (
     <ul className="mt-1 space-y-0.5">
       {ev.map((e, i) => (
         <li key={i} className="flex flex-wrap items-start gap-1 text-[11px] text-muted">
-          <span className={'cb ' + e.grade} title={e.grade + ' 级：解包 / 文本证据'}>{e.grade}</span>
+          {e.grade === 'B' ? <Prov k="data" title="游戏数据：解包字段直接给出" /> : <Prov k="guess" title="推测：策略效果文本里提到了这个盟约名，由此推断相关" />}
           <span className="tg" title={e.kind}>{EVIDENCE_KIND_LABEL[e.kind] ?? e.kind}</span>
           <span className="min-w-0 break-words">{e.text}</span>
         </li>
@@ -35,9 +36,9 @@ function ScanCardView({ card, communityUrl, runUrl }: { card: ScanCard; communit
       <div className="mb-1 flex flex-wrap items-center gap-2">
         <a href={communityUrl} className="lnk text-xs">{card.guideName} → 社区流派</a>
         {runUrl && <a href={runUrl} className="lnk text-xs" data-run-link>道中运营（几本停几回合 / 抓谁）→</a>}
-        <span className="tg w">D 级</span>
+        <Prov k="exp" />
       </div>
-      <p className="mb-2 text-[11px] text-dim">D 级 · 纯摘录自社区攻略，未经核实；缺失项标未知</p>
+      <p className="mb-2 text-[11px] text-dim">纯摘录自社区攻略，未经核实；缺失项标未知</p>
       <div className="grid gap-2 sm:grid-cols-3">
         <div className="min-w-0">
           <div className="text-[11px] tracking-wider text-muted">重点抓位</div>
@@ -84,11 +85,11 @@ function StrategyCard({ r, rank, tied = false, season, bondName, scan, community
           <span className="text-xs text-muted">发起：{s.initiator ?? '未知'}</span>
           <span className="tg">{s.bandType ? (BAND_TYPE_LABEL[s.bandType] ?? s.bandType) : '未知'}</span>
           <span className="num ml-auto text-xs text-muted">评分 <b className="text-ink">{r.score}</b></span>
-          <span className="tg w">引擎推导（D）</span>
+          <Prov k="calc" />
         </div>
         {r.matched.length > 0 && (
           <div className="mt-2">
-            <div className="text-[11px] text-dim">B/C 证据链（与所勾选的本局可用盟约关联）</div>
+            <div className="text-[11px] text-dim">游戏数据证据（与所勾选的本局可用盟约关联）</div>
             <EvidenceList ev={r.matched} />
           </div>
         )}
@@ -207,16 +208,15 @@ export default function BanPlanner({ season }: { season: string }) {
             <div className="cut bg-panel p-3">
               <div className="mb-1 flex flex-wrap items-center gap-2">
                 <span className="tg w">数据准确性声明</span>
-                <span className="num text-[11px] text-dim">{plan.grade}</span>
               </div>
               <p className="text-xs leading-relaxed text-muted">{plan.disclaimer}</p>
             </div>
           </div>
 
-          {/* 排序依据（引擎推导 D 级） */}
+          {/* 排序依据（本站推算） */}
           <div className="mb-3 flex flex-wrap items-center gap-2 border-l-2 border-conf-d bg-conf-d/5 px-3 py-1.5 text-[11px] text-muted">
-            <span className="num border border-conf-d px-1 text-conf-d" title="D 级：引擎推导，未经游戏内实测">D</span>
-            <span>排序依据：B/C 解包数据 · 评分为引擎推导（D，可解释）{!plan.strategies.some((s) => s.evidence.some((e) => e.grade === 'C')) && '（本赛季的证据均为 B 级）'}</span>
+            <Prov k="calc" />
+            <span>排序依据只用游戏数据（解包字段{plan.strategies.some((s) => s.evidence.some((e) => e.grade === 'C')) ? '，以及策略文本里提到的盟约名' : ''}），评分是本站推算，可逐条展开看依据；玩家经验不参与排序</span>
           </div>
 
           {/* ① 设定本局可用盟约 */}
@@ -248,7 +248,7 @@ export default function BanPlanner({ season }: { season: string }) {
           {/* ② 大盟约可行性：D 级社区共识的集合对照，不是评分，不参与 ③ 的排序 */}
           {outlook.length > 0 && (
             <section className="mb-4" id="ban-core-outlook">
-              <div className="sec-h mb-2"><h2 className="text-base font-semibold">② 哪些大盟约还好打</h2><small><span className="tg w mr-1">D 级</span>社区共识：该大盟约常叠的小盟约还剩几个可用 · 不是评分，不参与下方指令排序</small></div>
+              <div className="sec-h mb-2"><h2 className="text-base font-semibold">② 哪些大盟约还好打</h2><small><Prov k="exp" className="mr-1" />社区共识：该大盟约常叠的小盟约还剩几个可用 · 不是评分，不参与下方指令排序</small></div>
               <div className="overflow-x-auto">
                 <table className="tbl tbl-stack sm:min-w-[560px]">
                   <thead><tr><th>大盟约</th><th>常叠的小盟约 · 可用</th><th>已被排除</th><th /></tr></thead>
@@ -290,13 +290,13 @@ export default function BanPlanner({ season }: { season: string }) {
                   ))}
                 </ol>
               ) : (
-                <p className="text-xs text-dim">当前勾选下没有与可用盟约有 B/C 关联的指令；全部指令见下方「通用」区（诚实列出，不隐藏）。</p>
+                <p className="text-xs text-dim">当前勾选下没有在游戏数据里与可用盟约关联的指令；全部指令见下方「通用」区（诚实列出，不隐藏）。</p>
               )}
 
               {/* score=0 单列「通用」区，不隐藏 */}
               <div className="mt-4 border border-dashed border-line2 p-3">
                 <h3 className="mb-2 border-b border-line pb-1 text-sm font-medium text-muted">
-                  通用 · 与所勾选盟约无 B/C 关联 <span className="num text-xs">（{generic.length}）</span>
+                  通用 · 游戏数据里与所勾选盟约无关联 <span className="num text-xs">（{generic.length}）</span>
                 </h3>
                 {generic.length > 0 ? (
                   <ul className="space-y-3">
@@ -321,7 +321,7 @@ export default function BanPlanner({ season }: { season: string }) {
           {/* 社区 ban 位说法（D 级，默认折叠，仅供参考，不参与排序） */}
           <details id="ban-community-notes" className="mb-6 border border-line bg-panel p-3">
             <summary className="cursor-pointer text-sm text-muted hover:text-ink">
-              社区里关于 ban 位的说法（D 级，仅供参考，不参与排序 · {plan.communityNotes.length} 条）
+              社区里关于 ban 位的说法（玩家经验，仅供参考，不参与排序 · {plan.communityNotes.length} 条）
             </summary>
             {plan.communityNotes.length > 0 ? (
               <ul className="mt-3 space-y-2">

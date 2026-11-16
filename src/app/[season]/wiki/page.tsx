@@ -6,7 +6,7 @@ import { getView, latestVerifiedAt, seasonParams, seasonUnpackSources } from '@/
 import { DATE_LABEL, DATE_ORDER, fmtDate, href } from '@/lib/format';
 import { BondBlock, BondChip } from '@/components/BondChip';
 import { SourceList } from '@/components/Sources';
-import { ConfidenceBadge, Missing, PageHead, Section, Tag } from '@/components/ui';
+import { ConfidenceBadge, Missing, PageHead, Prov, Section } from '@/components/ui';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
@@ -17,7 +17,7 @@ const COUNT_LABEL: Record<string, string> = {
   strategies: '策略', equipment: '装备', events: '机变条目', modes: '模式',
 };
 
-/** B/C 级解包数据图鉴；不依赖攻略引擎推导（D 级）。历史赛季 loadDerived===null 时只列数据链接。 */
+/** 游戏数据图鉴（B/C）；不依赖攻略引擎推导（D）。历史赛季 loadDerived===null 时只列数据链接。 */
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;
   const { d } = getView(season);
@@ -47,19 +47,18 @@ export default async function Page({ params }: { params: Promise<{ season: strin
     <PageHead
       kicker="WIKI · 图鉴"
       title="图鉴"
-      sub={<span className="flex flex-wrap items-center gap-2"><Tag tone="accent">B / C 级</Tag><span>解包数据 / PRTS 原文 · 逐字段标注来源与可信度 · 可核实</span></span>}
+      sub={<span className="zone-note" id="zone-wiki"><span>本区都是游戏数据：解包客户端数据与 PRTS 原文，能核对的都已逐条核对。只有一个来源，或属于推测的地方，会单独标出</span><span className="inline-flex gap-1"><Prov k="single" /><Prov k="guess" /></span></span>}
     />
   );
 
   const grid = (
-    <Section title="全部图鉴" code="01" note="B/C 级解包数据；点开可逐字段核对来源与可信度">
+    <Section title="全部图鉴" code="01" note="点开可查看每条数据的来源">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {areas.map(([label, key, count]) => (
           <Link key={key} href={'/' + season + '/' + key + '/'} className="frame frame-hover cut block">
             <div className="cut flex h-full flex-col gap-1 bg-panel p-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-medium">{label}</span>
-                <Tag tone="accent">B/C</Tag>
               </div>
               <div className="text-xs text-muted">{count != null ? <><span className="num text-ink">{count}</span> 项</> : <span className="text-dim">数据页</span>}</div>
             </div>
@@ -75,7 +74,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <div>
         {head}
         {grid}
-        <p className="mt-4 text-xs text-muted">该赛季仅列出可核实的 B/C 级解包数据图鉴；不提供攻略引擎分析（D 级）。</p>
+        <p className="mt-4 text-xs text-muted">该赛季仅列出可核实的游戏数据图鉴，不提供攻略分析。</p>
       </div>
     );
   }
@@ -90,7 +89,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       {grid}
 
       <section className="mt-8">
-        <div className="mb-3 flex flex-wrap items-baseline gap-x-3 border-b border-line pb-2"><span className="num text-xs text-accent">B</span><h2 className="text-base font-semibold">核心盟约</h2><span className="text-xs text-muted">{core.length} 核心 · {add.length} 附加 · 点击查看数据</span></div>
+        <div className="mb-3 flex flex-wrap items-baseline gap-x-3 border-b border-line pb-2"><span className="num text-xs text-accent">02</span><h2 className="text-base font-semibold">核心盟约</h2><span className="text-xs text-muted">{core.length} 核心 · {add.length} 附加 · 点击查看数据</span></div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {core.map((b) => (
             <a key={b.id} href={href.bond(season, b.id)} className="frame frame-hover cut block">
@@ -105,12 +104,12 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       </section>
 
       <section className="mt-8 border border-line bg-panel/60 p-3 text-xs">
-        <div className="mb-2 flex flex-wrap items-baseline gap-x-3 border-b border-line pb-2"><span className="num text-xs text-accent">B/C</span><h2 className="text-base font-semibold">数据状态与来源</h2><span className="text-xs text-muted">解包 / PRTS · 逐字段来源与可信度</span></div>
+        <div className="mb-2 flex flex-wrap items-baseline gap-x-3 border-b border-line pb-2"><span className="num text-xs text-accent">03</span><h2 className="text-base font-semibold">数据状态与来源</h2><span className="text-xs text-muted">解包 / PRTS · 每条的来源与核对情况</span></div>
         <details className="mt-2">
           <summary className="cursor-pointer text-muted hover:text-ink">开放时间表、数据规模、数据来源</summary>
           <div className="mt-3 grid gap-4 lg:grid-cols-2">
             <div>
-              <div className="mb-1 text-muted">开放时间（计划与实际分列；C 级仅单一非官方来源）</div>
+              <div className="mb-1 text-muted">开放时间（计划与实际分列；标「单一来源」的只有一个非官方来源）</div>
               <div className="overflow-x-auto">
                 <table className="tbl">
                   <tbody>

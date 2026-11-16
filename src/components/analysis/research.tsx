@@ -8,7 +8,7 @@
  */
 import { loadDerived } from '@/lib/derived';
 import { href } from '@/lib/format';
-import { Missing } from '@/components/ui';
+import { Missing, Prov } from '@/components/ui';
 import { names, OpLink, BondLink } from './common';
 import { loadCoreBondStacks, orderedPairs, type Cite, type RunOpRef, type Sources, type StackPair, type AegirPositioning } from '@/lib/research';
 
@@ -50,8 +50,8 @@ export function QuotesFold({ cites, sources }: { cites: Cite[]; sources: Sources
 
 export const LEVEL_LABEL: Record<StackPair['evidenceLevel'], string> = { strong: '明确推荐', weak: '仅提及' };
 export const LEVEL_TITLE: Record<StackPair['evidenceLevel'], string> = {
-  strong: '原帖把这个小盟约作为该大盟约的搭配 / 叠层 / 构筑组件来主张（D 级社区经验内部的证据强弱，不是 B/C 可信度）',
-  weak: '原帖只是同时提到两者，或出现在盟约清单 / 特质表中，没有搭配主张（D 级，仅供线索）',
+  strong: '原帖把这个小盟约作为该大盟约的搭配 / 叠层 / 构筑组件来主张（这是玩家经验内部的证据强弱，不是数据可信度）',
+  weak: '原帖只是同时提到两者，或出现在盟约清单 / 特质表中，没有搭配主张（仅供线索）',
 };
 
 function PairRow({ season, p, sources }: { season: string; p: StackPair; sources: Sources }) {
@@ -78,7 +78,7 @@ export function CoreStacksCommunity({ season, id }: { season: string; id: string
   return (
     <div id="core-stacks" className="mt-5 scroll-mt-20">
       <h3 className="mb-2 flex flex-wrap items-center gap-2 text-sm font-medium text-ink">
-        <span className="cb D" title="D 级：玩家经验，未经实测">D</span>大盟约适合叠什么小盟约（社区共识）
+        大盟约适合叠什么小盟约（社区共识）<Prov k="exp" />
         <span className="text-[11px] font-normal text-muted">每条都附原帖逐字引文；与下方引擎评分分开，互不影响</span>
       </h3>
       {strong.length > 0
@@ -128,10 +128,10 @@ export function CoreStacksMechanics({ season, id }: { season: string; id: string
         {rows.map((x) => (
           <div key={x.other} className="border border-line bg-panel p-2 text-xs" data-mech-pair={x.other}>
             <div className="mb-1"><BondLink season={season} id={x.other} /></div>
-            {x.shared.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><span className="cb B" title="B 级：解包数据中该干员同时属于两个盟约">B</span><span className="text-muted">同时属于两边：</span>{ops(x.shared)}</div>}
-            {x.feedOther.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><span className="cb C" title="C 级：由解包特质文本解析出的叠层对象">C</span><span className="text-muted">【{name}】成员，特质给它叠层：</span>{ops(x.feedOther)}</div>}
-            {x.feedCore.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><span className="cb C" title="C 级：由解包特质文本解析出的叠层对象">C</span><span className="text-muted">它的成员，特质给【{name}】叠层：</span>{ops(x.feedCore)}</div>}
-            {x.both.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><span className="cb C" title="C 级：由解包特质文本解析出的叠层对象">C</span><span className="text-muted">特质同时给两边叠层：</span>{ops(x.both)}</div>}
+            {x.shared.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><span className="text-muted">同时属于两边：</span>{ops(x.shared)}</div>}
+            {x.feedOther.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><Prov k="single" title="单一来源：由解包特质文本解析出的叠层对象，未与 PRTS 交叉核对" /><span className="text-muted">【{name}】成员，特质给它叠层：</span>{ops(x.feedOther)}</div>}
+            {x.feedCore.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><Prov k="single" title="单一来源：由解包特质文本解析出的叠层对象，未与 PRTS 交叉核对" /><span className="text-muted">它的成员，特质给【{name}】叠层：</span>{ops(x.feedCore)}</div>}
+            {x.both.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><Prov k="single" title="单一来源：由解包特质文本解析出的叠层对象，未与 PRTS 交叉核对" /><span className="text-muted">特质同时给两边叠层：</span>{ops(x.both)}</div>}
           </div>
         ))}
       </div>
@@ -163,11 +163,11 @@ export function AegirRules({ season, ap, sources, ruleText }: { season: string; 
     <div id="aegir" className="scroll-mt-20">
       {ruleText && (
         <div className="mb-3 border-l-2 border-conf-b bg-panel px-3 py-2 text-xs">
-          <div className="mb-1 flex flex-wrap items-center gap-2 text-muted"><span className="cb B" title="B 级：PRTS 盟约效果原文，数值与解包参数对应">B</span>游戏规则原文（<BondLink season={season} id="bond.egirShip" /> 盟约效果）</div>
+          <div className="mb-1 flex flex-wrap items-center gap-2 text-muted"><Prov k="text" title="游戏原文：PRTS 盟约效果原文，数值与解包参数对应" />游戏规则（<BondLink season={season} id="bond.egirShip" /> 盟约效果）</div>
           <p className="whitespace-pre-line text-ink">{ruleText}</p>
         </div>
       )}
-      <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted"><span className="cb D" title="D 级：玩家经验，未经实测">D</span>社区站位规则（{ap.rules.length} 条，逐字引文）</div>
+      <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted"><Prov k="exp" />社区站位规则（{ap.rules.length} 条，逐字引文）</div>
       <ol className="space-y-2">
         {ap.rules.map((r, i) => (
           <li key={i} className="border border-line bg-panel p-2 text-sm" data-aegir-rule>

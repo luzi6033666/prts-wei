@@ -362,7 +362,7 @@ def main():
          'sources': [src('src-gd-kengxxiao', 'character_table.mainPower/subPower'), src('src-gd-kengxxiao', 'bondInfoDict.powerIdList'),
                      src('src-prts-overview'), src('src-community-corpus', 'skland:6467449'), src('src-community-corpus', 'skland:6456357')]},
         {'id': 'bonds-evidence', 'title': '盟约推导的依据与存疑点', 'status': 'inferred', 'confidence': 'C', 'crossVerified': True,
-         'text': ('森空岛两张图片（转录，D 级）列出自选干员所属盟约：' + '、'.join(f"{p['short']}《{p['title']}》" for p in posts)
+         'text': ('森空岛两张图片（转录，玩家经验）列出自选干员所属盟约：' + '、'.join(f"{p['short']}《{p['title']}》" for p in posts)
                   + f"。与本站规则逐人比对：两图都一致 {comm_check['match']} 人，两图有分歧 {len(comm_check['split'])} 人，两图都不一致 {len(comm_check['mismatch'])} 人"
                   + ('（' + '；'.join(f"{m['name']}：{m['detail']}，本站 {'/'.join(m['derived']) or '协防干员'}" for m in comm_check['split'] + comm_check['mismatch']) + '）' if comm_check['split'] or comm_check['mismatch'] else '')
                   + '。6456357 多用昵称（火陈、水陈、大姨等），昵称是对照 6467449 的正式名对应的，因此两图并非完全独立；熊大/熊二分别指星熊还是斩业星熊不确定，按两人整体比对（两人都列于炎）'

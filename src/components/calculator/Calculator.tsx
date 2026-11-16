@@ -333,7 +333,7 @@ function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId
       {hits.length > 0 && <ul className="mt-2 text-xs text-muted">{hits.map((h, i) => <li key={i}>【{bondMap.get(h.bondId)?.name}】{h.label}：{h.round ? `第 ${h.round} 回合` : '本模式内达不到'}</li>)}</ul>}
       {shop.length > 0 && (
         <div className="mt-3">
-          <div className="mb-1 text-xs text-muted">调度中心升级（解包 shopLevelDataDict，B；“每回合 -1，升级后重置”来自 PRTS 帮助页，C）</div>
+          <div className="mb-1 text-xs text-muted">调度中心升级（解包 shopLevelDataDict；“每回合 -1，升级后重置”只见于 PRTS 帮助页，单一来源）</div>
           <div className="overflow-x-auto"><table className="tbl min-w-[480px] table-fixed"><thead><tr><th className="w-[6em] text-right">等级</th><th className="text-right">升到下一级所需资金（初始）</th><th className="w-[7em] text-right">刷新栏位</th><th className="w-[7em] text-right">装备栏位</th></tr></thead>
             <tbody>{shop.map((s) => <tr key={s.level}><td className="num text-right">{s.level}</td><td className="num text-right">{s.upgradePrice >= 99 ? '—（满级）' : s.upgradePrice}</td><td className="num text-right">{s.slots}</td><td className="num text-right">{s.items}</td></tr>)}</tbody></table></div>
           <p className="mt-1 text-[11px] text-dim">每回合基础资金收入未包含在客户端数据中，本站暂不推演资金曲线。</p>
@@ -398,7 +398,7 @@ function DiyBox({ d, diy, setDiy, locked, setLocked, q, setQ, bondMap }: { d: Ca
   };
   return (
     <Box title="②+ 自选干员（本局）" right={<span className="text-[11px] text-muted">{tiers.map((t) => `${tierLabel(t)} 阶 ${count(t)}/${rules.limitPerTier[t]}`).join(' · ')}</span>}>
-      <p className="mb-2 text-[11px] text-dim">每局开始时从每阶各选 0~{Math.max(...tiers.map((t) => rules.limitPerTier[t]))} 名已配置的自选干员（解包 diyCharLimitForLevels，B），点 {tiers.map((t) => tierLabel(t)).join('/')} 选择放入的阶。自选干员没有卫戍特质，只按阶级与盟约参与激活和评分，不产生叠层；所属盟约为本站按阵营推导（C），“存疑”项另有写法。</p>
+      <p className="mb-2 text-[11px] text-dim">每局开始时从每阶各选 0~{Math.max(...tiers.map((t) => rules.limitPerTier[t]))} 名已配置的自选干员（解包 diyCharLimitForLevels），点 {tiers.map((t) => tierLabel(t)).join('/')} 选择放入的阶。自选干员没有卫戍特质，只按阶级与盟约参与激活和评分，不产生叠层；所属盟约为本站按阵营推导（推测），“存疑”项另有写法。</p>
       <input aria-label="筛选自选干员" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="筛选：干员名、盟约名或职业" className="mb-2 w-full border border-line2 bg-panel2 px-2 py-1 text-sm" />
       {diy.length > 0 && <div className="mb-2 flex flex-wrap gap-1 text-xs">{diy.map((id) => <button key={id} type="button" onClick={() => { setDiy(diy.filter((x) => x !== id)); setLocked(locked.filter((x) => x !== id)); }} className="border border-accent2/60 px-1.5 text-accent2" title="点击移除">{tierLabel(byId.get(id)?.tier ?? 0)} {byId.get(id)?.name} ×</button>)}<button type="button" className="border border-line2 px-1.5 text-[11px] text-muted hover:text-warn" onClick={() => { setLocked(locked.filter((x) => !isDiyId(x))); setDiy([]); }}>清空自选</button></div>}
       <div className="max-h-[300px] space-y-2 overflow-y-auto pr-1">

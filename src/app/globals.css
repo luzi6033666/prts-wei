@@ -179,6 +179,13 @@ main section, main aside, .grid > * { min-width: 0; }
   .cb.B { background: var(--color-conf-b); }
   .cb.C { background: var(--color-conf-c); }
   .cb.D { background: var(--color-conf-d); }
+  /* provenance label in words (Prov): a coloured edge + tinted ground, quieter than a tag */
+  .pv { --c: var(--color-dim); display: inline-flex; align-items: center; white-space: nowrap; border-left: 3px solid var(--c); padding: 0 0.4rem; font-size: 12px; font-weight: 600; line-height: 1.25rem; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
+  .pv.b { --c: var(--color-conf-b); }
+  .pv.c { --c: var(--color-accent2); }
+  .pv.d { --c: var(--color-conf-d); }
+  /* section-level notice: says once what a whole area is, so blocks inside need no label */
+  .zone-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; font-size: 0.8rem; color: var(--color-muted); }
   .src { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-line2); text-underline-offset: 2px; }
   .src:hover { color: var(--color-accent); }
   .pnl { height: 100%; background: var(--color-panel); }

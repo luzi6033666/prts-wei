@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { ConfidenceBadge, PageHead, Section, TableWrap } from '@/components/ui';
+import type { ReactNode } from 'react';
+import { GradeLetter, PageHead, Prov, Section, TableWrap } from '@/components/ui';
 import { CONF_DESC } from '@/lib/format';
 import type { Confidence } from '@/lib/schema';
 import { allSources } from '@/lib/view';
@@ -13,6 +14,13 @@ const APPLIES: Record<Confidence, string> = {
   C: '仅 PRTS 有、或仅解包有的条目（如部分机变条目）',
   D: '媒体或玩家攻略、经验结论；本站引擎推导结论',
 };
+/** How each grade is shown elsewhere on the site: the letters live only on this page. */
+const SHOWN: Record<Confidence, ReactNode> = {
+  A: <span className="text-muted">不标</span>,
+  B: <span className="inline-flex flex-wrap items-center gap-1 text-muted">图鉴里不标；攻略里引用时标 <Prov k="data" /> <Prov k="text" /></span>,
+  C: <span className="inline-flex flex-wrap items-center gap-1"><Prov k="single" /><Prov k="guess" /></span>,
+  D: <span className="inline-flex flex-wrap items-center gap-1 text-muted"><Prov k="exp" /><Prov k="calc" /><span>攻略区页首说明一次，区内只在混排处标</span></span>,
+};
 
 export default function Page() {
   const all = allSources();
@@ -21,15 +29,16 @@ export default function Page() {
   const communityCount = all.length - src.length;
   return (
     <div>
-      <PageHead kicker="SOURCE REGISTRY" title="来源清单" sub="每条数据通过 sourceId 引用本表（含机制研究层登记的补充来源）。等级定义见下（来源：docs/research/source-list.md）。" />
+      <PageHead kicker="SOURCE REGISTRY" title="来源清单" sub="每条数据通过 sourceId 引用本表（含机制研究层登记的补充来源）。等级定义与站内的显示方式见下（来源：docs/research/source-list.md）。" />
       <Section title="可信度等级" code="L-01">
         <TableWrap>
           <table className="tbl">
-            <thead><tr><th>等级</th><th>定义</th><th>本站适用对象</th></tr></thead>
-            <tbody>{(['A', 'B', 'C', 'D'] as Confidence[]).map((c) => <tr key={c}><td><ConfidenceBadge c={c} /></td><td>{CONF_DESC[c].replace(/^.级：/, '')}</td><td className="text-xs text-muted">{APPLIES[c]}</td></tr>)}</tbody>
+            <thead><tr><th>等级</th><th>定义</th><th>本站适用对象</th><th>站内显示为</th></tr></thead>
+            <tbody>{(['A', 'B', 'C', 'D'] as Confidence[]).map((c) => <tr key={c} data-grade={c}><td><GradeLetter c={c} /></td><td>{CONF_DESC[c].replace(/^.级：/, '')}</td><td className="text-xs text-muted">{APPLIES[c]}</td><td className="text-xs">{SHOWN[c]}</td></tr>)}</tbody>
           </table>
         </TableWrap>
         <p className="mt-2 text-xs text-muted">独立性说明：PRTS 记录页与 SquadPool 的数据都来自同一份客户端数据（版本 26-11-06-12-56-09）。交叉一致能证明提取没有出错，但不能证明游戏实际运行行为，因此解包数据最高记为 B 级。</p>
+        <p className="mt-1 text-xs text-muted">字母只在本页用于核对。其它页面默认不标：图鉴里的内容默认是游戏数据，攻略区默认是玩家经验与本站推算；只有例外才用上表最后一列的文字标出。</p>
       </Section>
       {communityCount > 0 && (
         <Section title="社区来源" code="L-02">
@@ -66,7 +75,7 @@ export default function Page() {
             <tbody>
               {src.map((s) => (
                 <tr key={s.id}>
-                  <td><ConfidenceBadge c={s.grade} /></td>
+                  <td><GradeLetter c={s.grade} /></td>
                   <td>{s.url ? <a href={s.url} target="_blank" rel="noreferrer noopener" className="underline decoration-line2 underline-offset-2 hover:text-accent">{s.name}</a> : s.name}</td>
                   <td className="whitespace-nowrap text-xs">{TYPE_LABEL[s.type] ?? s.type}</td>
                   <td className="num text-xs text-muted">{s.version ?? '—'}</td>

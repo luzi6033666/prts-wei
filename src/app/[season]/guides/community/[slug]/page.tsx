@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { PageHead } from '@/components/ui';
+import { GuideZoneNote, PageHead } from '@/components/ui';
 import { loadCommunity, CommunityCard } from '@/components/analysis/community';
 import { GuideArticle, loadGuide, isPartial } from '@/components/analysis/GuideArticle';
 import { Section } from '@/components/ui';
@@ -24,7 +24,7 @@ export default async function Page({ params }: P) {
   if (!it) notFound();
   return (
     <div>
-      <PageHead kicker="COMMUNITY · 社区流派" title={it.name} sub={<span className="flex flex-wrap items-center gap-x-3 gap-y-1"><span className="num border border-conf-d px-1 text-conf-d" title="D 级：玩家经验，未经实测">D 级</span><span className="text-xs">据一图流等原作整理改写，未经实测</span></span>} />
+      <PageHead kicker="COMMUNITY · 社区流派" title={it.name} sub={<GuideZoneNote kinds={['exp']}>玩家经验，据一图流等原作整理改写，未经实测</GuideZoneNote>} />
       <ArchetypeTabs season={season} id={it.id} active="guide" />
       {(() => { const g = loadGuide(season, it.id); return !g ? <p className="text-sm text-muted">这个流派还没有整理成文的攻略，逐条结论见「逐条引文」。</p> : <Section title={isPartial(g) ? '打法线索（不完整）' : '玩法攻略'} note={(isPartial(g) ? '线索 / 不完整 · ' : '') + '据一图流等原作整理改写 · D'}><GuideArticle season={season} g={g} /></Section>; })()}
     </div>

@@ -77,7 +77,7 @@ export default async function Page({ params }: P) {
         </Section>
 
         {mech.length > 0 && (
-          <Section title="相关机制条目" code="05" note="来自机制研究层；“客户端模板确认”仍为 B 级、未实测">
+          <Section title="相关机制条目" code="05" note="来自机制研究层；“客户端模板确认”仍未经实测">
             <MechList items={mech} legend={mf?._meta?.statusLegend} />
           </Section>
         )}
@@ -119,8 +119,8 @@ export default async function Page({ params }: P) {
       </div>
       <DetailTabs
         defaultTab="data"
-        playNote="攻略（D）· 引擎推导"
-        dataNote="解包 / PRTS · B/C"
+        playNote="推算与玩家经验"
+        dataNote="解包 / PRTS"
         play={<Section id="analysis" title="适用分析" code="P"><AnalysisSlot season={season} kind="equipment" id={e.id} /></Section>}
         data={data}
       />

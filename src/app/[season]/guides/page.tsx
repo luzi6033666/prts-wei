@@ -6,7 +6,7 @@ import { getView } from '@/lib/view';
 import { BAND_TYPE_LABEL, href } from '@/lib/format';
 import { Picker, type PickOption } from '@/components/DecisionPickers';
 import { loadCommunity } from '@/components/analysis/community';
-import { PageHead, Section, TableWrap, Missing } from '@/components/ui';
+import { GuideZoneNote, Missing, PageHead, Section, TableWrap } from '@/components/ui';
 import { names, EngineNote, OpLink, BondLink, GradeTag } from '@/components/analysis/common';
 import { GRADE_LABEL } from '@/engine/synergy';
 
@@ -46,12 +46,11 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   for (const x of d.strategies) { const k = der.strategies[x.id]?.routes[0]?.coreId ?? ''; byCore.set(k, [...(byCore.get(k) ?? []), x]); }
   return (
     <div>
-      <PageHead kicker="GUIDES · 攻略中心" title="攻略中心" sub={<><span className="num mr-2 border border-conf-d px-1 text-conf-d" title="D 级：引擎推导，未经游戏内实测">D 级</span>攻略内容由引擎根据 B 级数据推导，未经实测 · 当前版本 {d.season.name}【序列{d.season.sequence}】· 数据版本 <span className="num">{d.season.dataVersion}</span> · 引擎生成于 <span className="num">{der.meta.generatedAt.slice(0, 10)}</span></>} />
+      <PageHead kicker="GUIDES · 攻略中心" title="攻略中心" sub={<><GuideZoneNote /><span className="mt-1 block text-xs text-dim">当前版本 {d.season.name}【序列{d.season.sequence}】· 数据版本 <span className="num">{d.season.dataVersion}</span> · 引擎生成于 <span className="num">{der.meta.generatedAt.slice(0, 10)}</span></span></>} />
 
-      <Section code="D" title="快捷决策 · 怎么玩（D）" note="D 级 · 引擎推导，未经实测；可核实的 B/C 级数据见「图鉴」区">
+      <Section code="00" title="快捷决策 · 怎么玩" note="可核实的游戏数据见「图鉴」区">
         <a href={`/${season}/guides/ban/`} className="frame frame-hover cut mb-3 block">
           <div className="cut flex flex-wrap items-center gap-x-3 gap-y-1 bg-panel p-3">
-            <span className="tg w" title="D 级：引擎推导 / 社区摘录，未经实测">D 级</span>
             <span className="text-sm font-medium text-accent">模拟 ban 位 · 自选可用盟约 → 快速推荐指令</span>
             <span className="text-xs text-muted">勾选本局可用盟约（大/小盟约），即时看指令亲和度排序与后续攻略速览</span>
             <span className="lnk ml-auto text-xs">打开 →</span>
@@ -60,7 +59,6 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         <div className="mb-3 grid gap-3 md:grid-cols-2" id="guide-research-entries">
           <a href={`/${season}/guides/run/`} className="frame frame-hover cut block">
             <div className="cut flex h-full flex-wrap items-center gap-x-3 gap-y-1 bg-panel p-3">
-              <span className="tg w" title="D 级：玩家经验，未经实测">D 级</span>
               <span className="text-sm font-medium text-accent">道中运营</span>
               <span className="text-xs text-muted">几本停几回合、每阶段抓谁、最终阵容与站位（含阿戈尔站位规则）</span>
               <span className="lnk ml-auto text-xs">打开 →</span>
@@ -68,7 +66,6 @@ export default async function Page({ params }: { params: Promise<{ season: strin
           </a>
           <a href={`/${season}/guides/core-stacks/`} className="frame frame-hover cut block">
             <div className="cut flex h-full flex-wrap items-center gap-x-3 gap-y-1 bg-panel p-3">
-              <span className="tg w" title="D 级：玩家经验，未经实测">D 级</span>
               <span className="text-sm font-medium text-accent">大盟约适合叠什么小盟约</span>
               <span className="text-xs text-muted">10 个大盟约的社区共识一览，每条附原帖引文</span>
               <span className="lnk ml-auto text-xs">打开 →</span>
@@ -87,7 +84,6 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             <Link href={'/' + season + '/calculator/'} className="block border border-accent bg-accent/10 px-3 py-2 text-center text-sm text-accent hover:bg-accent/20">打开阵容计算器 →</Link>
           </QuickCard>
         </div>
-        <p className="mt-2 text-[11px] text-dim">以上入口由攻略引擎根据 B 级数据推导（D 级），未经实测；可核实的数据见 <Link href={'/' + season + '/wiki/'} className="lnk">图鉴区 →</Link></p>
       </Section>
 
       <EngineNote>
@@ -96,7 +92,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
 
       <a href={`/${season}/guides/community/`} className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 border border-line bg-panel px-3 py-2 text-sm hover:border-accent">
         <span className="text-accent">社区流派 →</span>
-        <span className="text-xs text-muted">{community ? '已收录 ' + community.items.length + ' 个玩家流派与运营路线，' : '玩家流派与运营路线（资料收录中），'}D 级：玩家经验，未经实测，与引擎推荐分开展示</span>
+        <span className="text-xs text-muted">{community ? '已收录 ' + community.items.length + ' 个玩家流派与运营路线，' : '玩家流派与运营路线（资料收录中），'}均为玩家经验，与本站推算分开展示</span>
       </a>
 
       <Section code="01" title="当前版本推荐体系" note="每个核心盟约的「理论最优」阵容摘要；完整攻略含实战稳定 / 低成本 / 高上限路线">

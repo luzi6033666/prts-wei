@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PageHead, Section, Missing } from '@/components/ui';
+import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { names } from '@/components/analysis/common';
 import { AegirRules } from '@/components/analysis/research';
 import { EGIR_BOND, loadRunGuides, runHref } from '@/lib/research';
@@ -20,7 +20,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <PageHead
         kicker="GUIDES · 道中运营"
         title="道中运营"
-        sub={<><span className="num mr-2 border border-conf-d px-1 text-conf-d" title="D 级：玩家经验，未经实测">D 级</span>每个流派四件事：几本停几回合、每阶段抓谁、最终阵容、最终站位。取自 {f.archetypes.length} 篇整理攻略，共 {f.quoteCount} 条逐字引文；语料没说的标未知</>}
+        sub={<GuideZoneNote kinds={['exp']}>玩家经验，未经实测。每个流派四件事：几本停几回合、每阶段抓谁、最终阵容、最终站位。取自 {f.archetypes.length} 篇整理攻略，共 {f.quoteCount} 条逐字引文；语料没说的标未知</GuideZoneNote>}
       />
       <Section title="按流派查看" note="“节奏”列是各阶段的回合与本数，点流派名看每一阶段做什么">
         <div className="overflow-x-auto">

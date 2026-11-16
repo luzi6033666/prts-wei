@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PageHead, Section, Missing } from '@/components/ui';
+import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { communityHref, loadCommunity } from '@/components/analysis/community';
 import { loadUpdates } from '@/lib/research';
 import { seasonParams } from '@/lib/view';
@@ -21,7 +21,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <PageHead
         kicker="GUIDES · 攻略动态"
         title="攻略动态"
-        sub={<><span className="num mr-2 border border-conf-d px-1 text-conf-d" title="D 级：玩家经验，未经实测">D 级</span>定期检索森空岛与 B 站的新帖，自动抽取结论并逐字核对引文。<b className="text-warn">未经人工复查，尚未并入成套攻略</b>{f._meta.lastRun && <> · 最近检索 <span className="num">{f._meta.lastRun.slice(0, 16).replace('T', ' ')}</span></>}</>}
+        sub={<GuideZoneNote kinds={['exp']}>玩家经验。定期检索森空岛与 B 站的新帖，自动抽取结论并逐字核对引文。<b className="text-warn">未经人工复查，尚未并入成套攻略</b>{f._meta.lastRun && <> · 最近检索 <span className="num">{f._meta.lastRun.slice(0, 16).replace('T', ' ')}</span></>}</GuideZoneNote>}
       />
       <div className="mb-4 border-l-2 border-warn/60 bg-panel px-3 py-2 text-xs text-muted">
         每条先列原帖正文的原句，其下的小字是模型的概括，可能有理解偏差，以原句和原帖为准。引文对不上、或概括里出现引文没有的数字的结论已丢弃{last ? `（最近一次：抽取 ${last.claims} 条，丢弃 ${last.rejectedClaims} 条）` : ''}。视频只读标题与简介，不读画面和语音。

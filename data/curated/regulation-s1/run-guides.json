@@ -1,7 +1,7 @@
 {
  "_meta": {
   "grade": "D（社区道中运营经验，来自 33 篇整理攻略及其逐字引文）；B 仅用于解包回合/地图格子（maps.json、operators.json），本文件 stayRounds 的回合数为社区整理（D）",
-  "note": "每个事实附 postId + 逐字引文 quote；quote 必须是 raw/community/corpus/corpus_index.json[postId].text 的连续子串。when/do/note/operators/role/text 为 data/curated/regulation-s1/guides.json 的整理字段（已逐字校验其 cites），仅 cites[].quote 为原文连续子串。缺失信息标未知，不猜测填充。道中运营为 D 级社区经验。",
+  "note": "每个事实附 postId + 逐字引文 quote；quote 必须是 raw/community/corpus/corpus_index.json[postId].text 的连续子串。when/do/note/operators/role/text 为 data/curated/regulation-s1/guides.json 的整理字段（已逐字校验其 cites），仅 cites[].quote 为原文连续子串。缺失信息标未知，不猜测填充。道中运营为玩家经验。",
   "guides": 33,
   "verified": {
    "total": 1162,
@@ -12347,7 +12347,7 @@
      "operators": [
       "塞雷娅"
      ],
-     "why": "前排防线与法伤拐，前排承伤；社区攻略称「塞雷娅三技能提供大范围减速和法伤拐（配合灵巧/绝技）」（skland:6479900，D 级），但本赛季 operators.json 中塞雷娅默认携带技能为「急救」(skchr_demkni_1)，并无「钙质化」，该说法未收录、待确认/未知，不能作为赛季数据事实。配合坚守装备承伤。",
+     "why": "前排防线与法伤拐，前排承伤；社区攻略称「塞雷娅三技能提供大范围减速和法伤拐（配合灵巧/绝技）」（skland:6479900，玩家经验），但本赛季 operators.json 中塞雷娅默认携带技能为「急救」(skchr_demkni_1)，并无「钙质化」，该说法未收录、待确认/未知，不能作为赛季数据事实。配合坚守装备承伤。",
      "source": "key_operators",
      "cites": [
       {
@@ -12687,10 +12687,10 @@
    }
   },
   "mapRefs": [
-   "maps.json（B 级解包，data/seasons/regulation-s1/maps.json）：每图 fields[].grid / fields[].palette[].heightType(HIGHLAND|LOWLAND)、kind、terrainName、composite.placements、specialTerrain 为站位/地形的解包字段。",
+   "maps.json（解包，data/seasons/regulation-s1/maps.json）：每图 fields[].grid / fields[].palette[].heightType(HIGHLAND|LOWLAND)、kind、terrainName、composite.placements、specialTerrain 为站位/地形的解包字段。",
    "maps.json fields[].options.characterLimit=8（战场 8 格，10 张地图一致）；与多份攻略「成型阵容列 9~11 人、原文按本数给出候选/替补名单」的人数复核说明相呼应。",
    "maps.json specialTerrain 实测含：战场09 tile_duel_grassland「隐匿模块」、战场06 tile_mire「沼泽地段」、战场04 tile_infection「活性源石」、战场12 tile_speedup「优化模块」。社区帖提到「隐匿类图极不利于阿戈尔布局」「克莱门莎不能放坑里」；地形类型与具体站位禁忌的逐图对应关系语料未核实，此处只列解包字段，不作推断。",
-   "operators.json（B 级解包，data/seasons/regulation-s1/operators.json）：position(MELEE/RANGED)、profession、rangeIds(攻击范围)、bondIds 等字段与干员朝向/攻击范围相关；本文件未据此推断任何具体干员站位。"
+   "operators.json（解包，data/seasons/regulation-s1/operators.json）：position(MELEE/RANGED)、profession、rangeIds(攻击范围)、bondIds 等字段与干员朝向/攻击范围相关；本文件未据此推断任何具体干员站位。"
   ],
   "grade": "D（社区站位学，逐字引文）+ B（maps.json 战场格子/地形、operators.json 射程职业，仅列字段不推断）"
  },

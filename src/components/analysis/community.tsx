@@ -6,7 +6,7 @@ import { loadCurated } from '@/lib/data';
 import { loadDerived } from '@/lib/derived';
 import { href } from '@/lib/format';
 import { names, OpLink, BondLink } from './common';
-import { Tag } from '@/components/ui';
+import { Prov, Tag } from '@/components/ui';
 
 interface Ref { raw: string | null; id: string | null; role?: string | null }
 export interface GroundedClaim { type: string; archetype: string | null; subject: string | null; phase: string | null; statement: string; evidence: { sourceId: string; quote: string }[]; fromImage?: boolean; dbCheck?: { ok: boolean; mismatch: string[] } | null; branch?: string | null }
@@ -130,7 +130,6 @@ export function CommunityCard({ season, it, compact = false }: { season: string;
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium text-ink">{it.name}</span>
         {it.aliases.length > 0 && <span className="text-[11px] text-dim">又称 {it.aliases.join('、')}</span>}
-        <span className="cb D" title="D 级：玩家经验，未经实测">D</span>
         {it.status !== 'current' && <Tag tone="warn">发布日期未确认是规程赛季</Tag>}
         {it.agreement && <span className="text-[11px] text-muted">{it.agreement}</span>}
       </div>
@@ -162,7 +161,7 @@ export function CommunityBlock({ season, items, title = '社区流派（玩家�
   if (!items.length) return null;
   return (
     <div className="mt-5">
-      <h3 className="mb-2 text-sm font-medium text-ink">{title}<span className="ml-2 text-[11px] font-normal text-muted">D 级：B 站 / 森空岛玩家攻略，未经实测，仅供对照</span></h3>
+      <h3 className="mb-2 text-sm font-medium text-ink">{title}<Prov k="exp" className="ml-2 align-middle" /><span className="ml-2 text-[11px] font-normal text-muted">B 站 / 森空岛玩家攻略，未经实测，仅供对照</span></h3>
       <ul className="space-y-1 text-xs">{items.slice(0, 8).map((it) => (
         <li key={it.id}><a className="lnk" href={communityHref(season, it.id)}>{it.name}</a><span className="ml-2 text-dim">{(it.grounded?.length ?? 0) + it.timeline.length} 条结论 · {it.sources.length} 个来源{it.agreement ? ' · ' + it.agreement.slice(0, 24) : ''}</span></li>
       ))}</ul>
@@ -178,7 +177,7 @@ export function StrategyOpinions({ season, id }: { season: string; id: string })
   if (!ops.length) return null;
   return (
     <div className="mt-5">
-      <h3 className="mb-2 text-sm font-medium text-ink">社区评价<span className="ml-2 text-[11px] font-normal text-muted">D 级</span></h3>
+      <h3 className="mb-2 text-sm font-medium text-ink">社区评价<Prov k="exp" className="ml-2 align-middle" /></h3>
       <ul className="space-y-1 text-xs text-muted">{ops.map((o, i) => <li key={i}>{o.opinion} <SourceLinks season={season} refs={o.sources} /></li>)}</ul>
     </div>
   );
@@ -202,7 +201,7 @@ export function CommunityPairing({ season, strategyId, bondId }: { season: strin
   const { strat } = names(season);
   return (
     <div className="mt-4 border-l-2 border-conf-d/60 pl-3 text-xs">
-      <div className="mb-1 text-muted">社区常见搭配（D 级：{p.n} 个社区流派中的出现次数，与引擎推荐分开统计）</div>
+      <div className="mb-1 text-muted">社区常见搭配（{p.n} 个社区流派中的出现次数，与引擎推荐分开统计）</div>
       {p.bonds.length > 0 && <div className="flex flex-wrap items-center gap-1">{p.bonds.slice(0, 8).map(([b, n]) => <BondLink key={b} season={season} id={b} extra={'×' + n} />)}</div>}
       {p.strategies.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1 text-muted">策略：{p.strategies.slice(0, 6).map(([s, n]) => <a key={s} className="chip" href={href.strat(season, s)}>{strat.get(s)?.name}<small>×{n}</small></a>)}</div>}
     </div>

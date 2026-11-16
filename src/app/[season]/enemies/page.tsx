@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import BossHpTable, { type HpRow } from '@/components/BossHpTable';
 import { SourceList } from '@/components/Sources';
-import { ConfidenceBadge, Missing, PageHead, Section, Tag } from '@/components/ui';
+import { Missing, PageHead, Section, Tag } from '@/components/ui';
 import { assetPath } from '@/lib/assets';
 import { DAMAGE_LABEL, bossSlug, enemyHref, enemySlug, leaderRows } from '@/lib/enemies';
 import { href } from '@/lib/format';
@@ -52,7 +52,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   return (
     <div>
       <PageHead kicker="ENEMY INDEX" title="领袖与敌人"
-        sub={<span>领袖 {leaders.length} 名（另有 {bosses.length - leaders.length} 个“隐秘核心”形态）· 特训敌人 {enemies.length - bounty.length} 种 · 仅出现在悬赏中的敌人 {bounty.length} 种。{allCross && <span className="ml-1 inline-flex items-center gap-1"><ConfidenceBadge c="B" crossVerified /> 名单与生命值已与 PRTS 逐条比对</span>}</span>} />
+        sub={<span>领袖 {leaders.length} 名（另有 {bosses.length - leaders.length} 个“隐秘核心”形态）· 特训敌人 {enemies.length - bounty.length} 种 · 仅出现在悬赏中的敌人 {bounty.length} 种。{allCross && <span className="ml-1">名单与生命值已与 PRTS 逐条比对一致。</span>}</span>} />
       <div className="mb-4 text-xs"><SourceList refs={srcIds} /></div>
 
       <Section title="领袖生命值" code="L-01" note="解包 bossInfoDict.bloodDataDict；“隐秘核心”为解包 isHidingBoss 形态，只在隐秘核心回合出场">

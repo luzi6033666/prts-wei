@@ -153,7 +153,7 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
       <section id="credits" className="mt-5 border-t border-line pt-3 text-[11px] text-muted">
         <h3 className="font-medium text-ink">出处与整理说明（{g.credits.length} 篇原作）</h3>
         <p className="mt-1">本文由卫戍协议研究所依据下列作者公开发布的内容（以“一图流”攻略图片为主，图片文字经 AI 转录）理解后<b className="text-ink">整理改写</b>成套打法，不是原文转载。</p>
-        <p className="mt-1">正文 [n] 指向下列原作，每篇原作下列出正文引用的原文句子。引句已逐字核对；正文为整理改写，可能有理解偏差。玩法未经本站实测（D 级）。</p>
+        <p className="mt-1">正文 [n] 指向下列原作，每篇原作下列出正文引用的原文句子。引句已逐字核对；正文为整理改写，可能有理解偏差。玩法未经本站实测，属于玩家经验。</p>
         <p className="mt-1">原作版权归各作者所有；如作者不希望被收录，请联系删除。</p>
         <ol className="mt-2 space-y-1.5">{g.credits.map((c, i) => (
           <li key={c.postId} id={'cr-' + (i + 1)} className="scroll-mt-16 target:bg-line/40">[{i + 1}] {c.author ?? '佚名'} · <a href={c.url} target="_blank" rel="noopener noreferrer nofollow" className="lnk">{c.platform}《{c.title || '无标题'}》</a> · {c.date} · {c.kind}

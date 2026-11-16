@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: '数据状态' };
 const PENDING: { item: string; status: string }[] = [
   { item: '干员原本的技能与模组（character_table / skill_table / uniequip_table）', status: '已完成 — 143 名干员全部收录默认技能（普通/精锐态，gameSkill.base / elite），默认模组字段齐备（gameSkill.module）；其中 5 名干员（云迹、风絮、冻河、克莱门莎、塔露拉）在解包数据中本就没有模组，字段为空值，属正确记录。见干员页「干员原本技能」；不再是 P1 待办' },
   { item: '自选（DIY）可选干员名单', status: '已完成 — data/seasons/regulation-s1/diy.json 已生成（构建输出 diy: 12 slots、75 candidates，含 32 阵营候选、6 条归属存疑），/diy 页展示；不再是 P1 待办' },
-  { item: '机变阶段 PRTS 条目与解包事件的映射', status: '已完成 — 机变事件逐条与解包 effectInfoDataDict 文本比对（build_data.py），145/146 条一致为 B 级交叉核实，仅 1 条（圆仔·悬赏）为 C 级单一来源并记入 season.json buildIssues；「均为 C 级单一来源」已不成立' },
+  { item: '机变阶段 PRTS 条目与解包事件的映射', status: '已完成 — 机变事件逐条与解包 effectInfoDataDict 文本比对（build_data.py），145/146 条与 PRTS 一致（已交叉核对），仅 1 条（圆仔·悬赏）只有单一来源并记入 season.json buildIssues；「全部只有单一来源」已不成立' },
   { item: '领袖与特训敌人的完整数值', status: '已完成 — bosses.json 16、enemies.json 261、maps.json 10 均已收录，含 maxHp/atk/def/法抗等属性及领袖逐模式 hp（stats 字段）；不再是低优先级待办' },
   { item: '机制语义（加算/乘算、层数上限、触发优先级、同帧结算顺序）', status: '未知 — 配置表中不存在，保持未知、不猜测填充；不再列为 P3 研究待办。详见下方「未知项」表与方法论页' },
   { item: '修订期禁用的策略名单', status: '等待版本更新 — 官方称修订期会禁用部分策略，但具体名单需等修订期开启才能确认；当前配置表仅有 inactiveModeIds（按模式禁用），无修订期字段，保持监控' },
@@ -26,8 +26,8 @@ const PENDING: { item: string; status: string }[] = [
 
 /** 客户端数据 / 社区语料中无依据、保持未知、不猜测填充的项。 */
 const UNKNOWN: { item: string; detail: string }[] = [
-  { item: '站位推荐的范围与时序建模', detail: '基于 range_table 的静态攻击范围（B 级）给出位置/朝向建议；不建模技能改变的攻击范围（技能态），也不推演敌人路线与出现时序（见 src/engine/placement.ts）。' },
-  { item: '每回合金币收入曲线', detail: '不在客户端数据中；「电表倒转」等社区经济说法仅为 D 级推测，引擎不推演资金曲线（见社区攻略页「已知差异」）。' },
+  { item: '站位推荐的范围与时序建模', detail: '基于 range_table 的静态攻击范围（游戏数据）给出位置/朝向建议；不建模技能改变的攻击范围（技能态），也不推演敌人路线与出现时序（见 src/engine/placement.ts）。' },
+  { item: '每回合金币收入曲线', detail: '不在客户端数据中；「电表倒转」等社区经济说法只是玩家经验，引擎不推演资金曲线（见社区攻略页「已知差异」）。' },
   { item: '单机模式三块战场的用途与玩家区域归属', detail: '三个场地分别在何种情况下使用、哪一块属于玩家区域未在客户端数据中说明；引擎按「场地 1 含 1 个整备席 → 视为单人区域」假设（见 maps 页说明与 src/engine/placement.ts）。' },
   { item: '盟约阶段效果的实际结算顺序、层数上限、加算/乘算语义', detail: '配置表中不存在；methodology 页已记为未知，这里保持未知，不猜测填充。' },
   { item: '社区攻略中未能确认的昵称 / 黑话', detail: 'data/curated/regulation-s1/aliases.json 的 _meta.unresolved 约 20 条（如 冬将军、蒂蒂、源源、卡羊 等）保持「待确认」，不猜测映射。' },

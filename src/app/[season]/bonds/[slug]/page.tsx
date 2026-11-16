@@ -239,8 +239,8 @@ export default async function Page({ params }: P) {
       </Panel>
       <DetailTabs
         defaultTab="data"
-        playNote="攻略（D）· 引擎推导"
-        dataNote="解包 / PRTS · B/C"
+        playNote="推算与玩家经验"
+        dataNote="解包 / PRTS"
         play={<Section id="analysis" title="选择这个盟约之后怎么玩" code="P"><AnalysisSlot season={season} kind="bond" id={b.id} /></Section>}
         data={data}
       />
