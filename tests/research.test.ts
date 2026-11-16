@@ -1,9 +1,12 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { loadSeasonForTest } from './helpers';
 import { checksForGuide, loadCoreBondStacks, loadGuideChecks, loadRunGuides, orderedPairs, runHref, runSlug } from '@/lib/research';
 import { loadCurated } from '@/lib/data';
 import { scanCard, type PlaybookLike } from '@/engine/banPlan';
 import { suggestPlacement } from '@/engine/placement';
+import { EGIR_VIDEO_REFS } from '@/engine/bondEffects';
 
 const d = loadSeasonForTest();
 const S = 'regulation-s1';
@@ -211,4 +214,31 @@ describe('攻略与游戏数据核对（guide-checks）', () => {
     }
   });
 });
+
+describe('阿戈尔实测视频字幕核对', () => {
+  it('每个 EGIR_VIDEO_REFS 的 bvid 均有对应的 OCR 转写文件，且字幕包含指定时间戳（允许 ±2 秒）', () => {
+    for (const ref of EGIR_VIDEO_REFS) {
+      const filePath = path.join('raw/community/video_ocr', `${ref.bvid}.txt`);
+      expect(fs.existsSync(filePath), `OCR 转写文件不存在: ${filePath}`).toBe(true);
+
+      const content = fs.readFileSync(filePath, 'utf8');
+      const lines = content.split('\n');
+
+      const [m, s] = ref.t.split(':').map((x) => parseInt(x, 10));
+      const targetSec = m * 60 + s;
+      const allowedTimes = [-2, -1, 0, 1, 2]
+        .map((delta) => targetSec + delta)
+        .filter((sec) => sec >= 0)
+        .map((sec) => {
+          const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+          const ss = String(sec % 60).padStart(2, '0');
+          return `${mm}:${ss}`;
+        });
+
+      const found = lines.some((line) => allowedTimes.some((timePrefix) => line.startsWith(timePrefix)));
+      expect(found, `视频 ${ref.bvid} 在 ${ref.t}（±2s: ${allowedTimes.join(', ')}）未找到对应字幕行`).toBe(true);
+    }
+  });
+});
+
 

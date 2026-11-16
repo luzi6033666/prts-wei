@@ -3287,7 +3287,7 @@
   "version": "2026-11-12",
   "grade": "D",
   "accessedAt": "2026-11-12",
-  "note": "玩家经验，未经实测"
+  "note": "烧录字幕已 OCR 转录（raw/community/video_ocr/，2026-11-17），画面未逐帧核对"
  },
  {
   "id": "src-bili-BV1dLWy6VEwb",
@@ -3297,7 +3297,7 @@
   "version": "2026-11-11",
   "grade": "D",
   "accessedAt": "2026-11-12",
-  "note": "播放 39329；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  "note": "播放 39329；烧录字幕已 OCR 转录（raw/community/video_ocr/，2026-11-17），画面未逐帧核对"
  },
  {
   "id": "src-bili-BV1FnWn6XEA5",
@@ -4948,5 +4948,15 @@
   "grade": "D",
   "accessedAt": "2026-11-12",
   "note": "玩家经验，未经实测"
+ },
+ {
+  "id": "src-bili-BV1PvWy6hEut",
+  "name": "B站 · 适用于卫戍协议的阿戈尔站位模拟器 · __信使__",
+  "url": "https://www.bilibili.com/video/BV1PvWy6hEut",
+  "type": "player_video",
+  "version": "2026-11-11",
+  "grade": "D",
+  "accessedAt": "2026-11-17",
+  "note": "播放 5885；烧录字幕已 OCR 转录（raw/community/video_ocr/，2026-11-17），画面未逐帧核对"
  }
 ]

@@ -178,7 +178,7 @@ export function planPositions(board: Operator[], elite: Set<string>, ctx: StackC
   if (dv.active) {
     const eaten = pairs.filter((x) => devours(board.find((o) => o.id === x.back)!));
     notes.push(eaten.length
-      ? `【阿戈尔】安排了 ${eaten.length} 次“阿戈尔吞阿戈尔”：吞噬方按被吞者等阶叠层；场上 6 名不同阿戈尔时前 ${EGIR.reviveQuota} 名被击倒的阿戈尔立刻复活，所以被吞的一方不损失。吞来的攻击力与阻挡数不在本计算内；阿戈尔之间的吞噬先后与连锁未建模。被吞也算“被击倒”：这 ${eaten.length} 次吞噬会用掉 ${eaten.length} 次复活（每场共 ${EGIR.reviveQuota} 次），之后再被击倒的阿戈尔${eaten.length >= EGIR.reviveQuota ? '不会再复活' : `只剩 ${EGIR.reviveQuota - eaten.length} 次复活`}。被吞的阿戈尔会让吞噬沿它的朝向继续，链上的攻击力与阻挡按模板归链头（谁先吞未知）；【调和】干员在阿戈尔激活时也会吞身前的干员。`
+      ? `【阿戈尔】安排了 ${eaten.length} 次“阿戈尔吞阿戈尔”：吞噬方按被吞者等阶叠层；场上 6 名不同阿戈尔时前 ${EGIR.reviveQuota} 名被击倒的阿戈尔立刻复活，所以被吞的一方不损失。吞来的攻击力与阻挡数不在本计算内；阿戈尔之间的吞噬先后与连锁未建模。被吞也算“被击倒”：这 ${eaten.length} 次吞噬会用掉 ${eaten.length} 次复活（每场共 ${EGIR.reviveQuota} 次），之后再被击倒的阿戈尔${eaten.length >= EGIR.reviveQuota ? '不会再复活' : `只剩 ${EGIR.reviveQuota - eaten.length} 次复活`}。链头吞掉整条链，攻击力与阻挡都归链头（模板与玩家实测一致）；链上第 k 个被吞者承受 k×5000 点物理流失伤害；【调和】干员在阿戈尔激活时也会吞身前的干员。`
       : `【阿戈尔】本阵容没有安排吞噬（只在场上 6 名不同阿戈尔、被吞的阿戈尔能复活时安排）。站位时别让干员站在阿戈尔身前，除非你有意拿它换层数。【调和】干员身前同样不要站人。`);
     notes.push(`吞噬非阿戈尔干员（或没有复活保护的阿戈尔）也能按等阶叠层，但被吞者开战受 ${EGIR.damage} 物理伤害、这场基本无法作战；这是战斗上的取舍，本站不做战斗模拟，所以不替你安排。`);
   }

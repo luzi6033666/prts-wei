@@ -1,8 +1,16 @@
 import type { Operator } from '@/lib/schema';
 import { loadOpStats } from '@/lib/derived';
-import { devourRows, egirDistinct } from '@/engine/bondEffects';
+import { devourRows, egirDistinct, EGIR_VIDEO_REFS, biliUrl } from '@/engine/bondEffects';
 import { TableWrap, Prov } from '@/components/ui';
 import { names, OpLink } from './common';
+
+const HUNTER_VIDEO_REFS = [
+  { bvid: 'BV1dLWy6VEwb', t: '01:40' },
+  { bvid: 'BV1dLWy6VEwb', t: '03:17' },
+  { bvid: 'BV1dLWy6VEwb', t: '01:25' },
+  { bvid: 'BV1dLWy6VEwb', t: '01:10' },
+  { bvid: 'BV1BeWm6ZEX9', t: '07:20' },
+] as const;
 
 export interface DevourTableProps {
   season: string;
@@ -67,7 +75,7 @@ export function DevourTable({ season, opIds, pairs }: DevourTableProps) {
             const blockStr = c.block != null ? `+${c.block}` : '—';
             return (
               <li key={c.headId}>
-                链：{headName} ← {eatenNames}：共 +{c.layers} 层；若{headName}先吞，它拿到攻击力 {atkStr}、阻挡 {blockStr}
+                链：{headName} ← {eatenNames}：共 +{c.layers} 层；链头{headName}拿到攻击力 {atkStr}、阻挡 {blockStr}
               </li>
             );
           })}
@@ -79,6 +87,20 @@ export function DevourTable({ season, opIds, pairs }: DevourTableProps) {
           这 {revivesUsed} 次吞噬会用掉 {revivesUsed} 次复活（每场共 3 次），之后再被击倒的阿戈尔{revivesUsed >= 3 ? '不会再复活' : `只剩 ${3 - revivesUsed} 次复活`}。
         </p>
       )}
+
+      <p className="mt-1 text-[11px] text-dim">
+        选了「猎人战法」时：前 3 名被击倒的阿戈尔不复活，改为从整备区最右侧召唤一名可部署的阿戈尔到原位（策略原文）。玩家实测：替补会继承原位吃到的攻击力与阻挡；按位置（同一列靠上的先）而不是阵亡先后替补；整备区没有阿戈尔时被吃的就真的阵亡；高台位置不能由地面干员替补。
+      </p>
+      <p className="mt-1 text-[11px] text-dim">
+        视频：{HUNTER_VIDEO_REFS.map((r, i) => (
+          <span key={r.bvid + '-' + r.t}>
+            {i > 0 && ' · '}
+            <a className="lnk" href={biliUrl(r.bvid, r.t)} target="_blank" rel="noreferrer noopener">
+              {r.bvid} {r.t}
+            </a>
+          </span>
+        ))}
+      </p>
 
       {options.length > 0 && (
         <div className="mt-3">
@@ -105,15 +127,25 @@ export function DevourTable({ season, opIds, pairs }: DevourTableProps) {
               </tbody>
             </table>
           </TableWrap>
-          <p className="text-[11px] text-dim">被吞者开战受 5000 物理伤害，这场基本无法作战；值不值得是战斗上的取舍，本站不做战斗模拟。</p>
+          <p className="text-[11px] text-dim">被吞者开战受 5000 点物理流失伤害（链上越靠后越多），生命值不够就被击倒，这场基本无法作战；值不值得是战斗上的取舍，本站不做战斗模拟。</p>
         </div>
       )}
 
       <p className="mt-1 text-[11px] text-dim">
-        被吞的阿戈尔会让吞噬沿它的朝向继续，所以按模板，整条链的攻击力与阻挡都加到链头；多名阿戈尔谁先吞未知，链中间的阿戈尔若先吞，属性会落在它身上。层数不受影响。
+        玩家实测（B 站视频字幕）：吞噬队列的开头会吞掉后面所有干员，链头拿到全链的攻击力与阻挡；链上靠后的干员依次受到 5000、10000、15000… 点“物理流失”伤害，无视防御与闪避，生命值高于所受伤害就不会被击倒、不占复活名额。开战按最左一列从上到下部署，阿戈尔优先吃先部署的。
       </p>
       <p className="mt-1 text-[11px] text-dim">
-        攻击力与阻挡按卫戍协议初始养成（精英化与等级插值）计算，未计潜能、信赖、模组；多名阿戈尔谁先吞、连锁时的先后未知。
+        视频：{EGIR_VIDEO_REFS.map((r, i) => (
+          <span key={r.bvid + '-' + r.t}>
+            {i > 0 && ' · '}
+            <a className="lnk" href={biliUrl(r.bvid, r.t)} target="_blank" rel="noreferrer noopener" title={r.note}>
+              {r.bvid} {r.t}
+            </a>
+          </span>
+        ))}
+      </p>
+      <p className="mt-1 text-[11px] text-dim">
+        攻击力与阻挡按卫戍协议初始养成（精英化与等级插值）计算，未计潜能、信赖、模组。吞噬顺序与连锁伤害来自玩家视频，本站未实测。
       </p>
     </div>
   );
