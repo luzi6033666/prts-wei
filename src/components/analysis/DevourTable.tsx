@@ -18,7 +18,7 @@ export function DevourTable({ season, opIds, pairs }: DevourTableProps) {
   const stat = loadOpStats(season);
   if (!stat) return null;
 
-  const { planned, options, revivesUsed } = devourRows(board, pairs, new Set(), stat);
+  const { planned, options, revivesUsed, chains } = devourRows(board, pairs, new Set(), stat);
 
   return (
     <div className="mt-3" id="devour-table">
@@ -31,7 +31,7 @@ export function DevourTable({ season, opIds, pairs }: DevourTableProps) {
         <table className="tbl">
           <thead>
             <tr>
-              <th>吞噬方</th>
+              <th>谁吞</th>
               <th>被吞者</th>
               <th className="text-right">层数</th>
               <th className="text-right">攻击力</th>
@@ -57,6 +57,22 @@ export function DevourTable({ season, opIds, pairs }: DevourTableProps) {
           </tbody>
         </table>
       </TableWrap>
+
+      {chains.length > 0 && (
+        <ul className="mt-2 list-disc pl-4 text-xs text-muted">
+          {chains.map((c) => {
+            const headName = op.get(c.headId)?.name ?? c.headId;
+            const eatenNames = c.eatenIds.map((id) => op.get(id)?.name ?? id).join(' ← ');
+            const atkStr = c.atk != null ? `+${c.atk}` : '—';
+            const blockStr = c.block != null ? `+${c.block}` : '—';
+            return (
+              <li key={c.headId}>
+                链：{headName} ← {eatenNames}：共 +{c.layers} 层；若{headName}先吞，它拿到攻击力 {atkStr}、阻挡 {blockStr}
+              </li>
+            );
+          })}
+        </ul>
+      )}
 
       {revivesUsed > 0 && (
         <p className="mt-1 text-[11px] text-muted">
@@ -93,6 +109,9 @@ export function DevourTable({ season, opIds, pairs }: DevourTableProps) {
         </div>
       )}
 
+      <p className="mt-1 text-[11px] text-dim">
+        被吞的阿戈尔会让吞噬沿它的朝向继续，所以按模板，整条链的攻击力与阻挡都加到链头；多名阿戈尔谁先吞未知，链中间的阿戈尔若先吞，属性会落在它身上。层数不受影响。
+      </p>
       <p className="mt-1 text-[11px] text-dim">
         攻击力与阻挡按卫戍协议初始养成（精英化与等级插值）计算，未计潜能、信赖、模组；多名阿戈尔谁先吞、连锁时的先后未知。
       </p>

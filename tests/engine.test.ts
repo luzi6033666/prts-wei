@@ -539,6 +539,45 @@ describe('盟约自身效果带来的层数（助力 / 阿戈尔吞噬）', () =
     expect(res.revivesUsed).toBe(1);
   });
 
+  it('吞噬链：三干员连锁吞噬汇总至链头，层数与属性累加', () => {
+    const a = op('斯卡蒂');
+    const b = op('歌蕾蒂娅');
+    const c = op('克莱门莎');
+    const board = [a, b, c];
+    const pairs = [
+      { back: a.id, front: b.id },
+      { back: b.id, front: c.id },
+    ];
+    const fakeStat: StatLookup = (o) => {
+      if (o.id === b.id) return { atk: 500, blockCnt: 2 };
+      if (o.id === c.id) return { atk: 300, blockCnt: 1 };
+      return null;
+    };
+    const res = devourRows(board, pairs, new Set(), fakeStat);
+    expect(res.chains).toEqual([
+      {
+        headId: a.id,
+        eatenIds: [b.id, c.id],
+        layers: b.tier + c.tier,
+        atk: 800,
+        block: 3,
+      },
+    ]);
+  });
+
+  it('调和干员作为吞噬方身前为可复活阿戈尔时产生吞噬额外层数', () => {
+    const mani = d.operators.find((o) => o.bondIds.includes('bond.maniShip'))!;
+    expect(mani).toBeDefined();
+    const egirOp = op('斯卡蒂');
+    const ctx = defaultContext(d);
+    const w = (b: string) => (b === egir() ? 1 : 0);
+    const res = pairValue(mani, egirOp, new Set(), ctx, w, { active: true, revive: true });
+    expect(res.gain).toBeGreaterThan(0);
+    const extra = res.extra.find((x) => x.bondId === egir());
+    expect(extra).toBeDefined();
+    expect(extra?.typical).toBe(egirOp.tier);
+  });
+
   it('干员基础属性覆盖本赛季全部非特殊干员', () => {
     const raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'derived', 'regulation-s1', 'op-base-stats.json'), 'utf8'));
     const ops = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'seasons', 'regulation-s1', 'operators.json'), 'utf8')) as Operator[];

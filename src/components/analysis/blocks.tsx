@@ -94,7 +94,8 @@ export function BondAnalysis({ season, id, full = false }: { season: string; id:
         const t = g.lineup.routes.theory; const { d, op } = names(season); const m = d.maps?.[0]; const f = m?.fields[0];
         if (!t || !f) return null;
         if (!full) return <Sub title="站位示例"><a className="lnk text-xs" href={`/${season}/guides/bonds/${encodeURIComponent(id.slice(5))}/#analysis`}>在战场格子上查看理论最优阵容的站位示例 →</a></Sub>;
-        const res = suggestPlacement(f, t.opIds.map((id) => { const o = op.get(id)!; const rid = o.rangeIds?.base; return { id, name: o.name, position: o.position ?? null, profession: o.profession, isEgir: o.bondIds.includes('bond.egirShip'), range: rid ? (d.season.ranges?.[rid] ?? null) : null }; }), t.pairs ?? []);
+        const egirActive = t.activeBondIds?.includes('bond.egirShip');
+        const res = suggestPlacement(f, t.opIds.map((id) => { const o = op.get(id)!; const rid = o.rangeIds?.base; return { id, name: o.name, position: o.position ?? null, profession: o.profession, isEgir: o.bondIds.includes('bond.egirShip') || (egirActive && o.bondIds.includes('bond.maniShip')), range: rid ? (d.season.ranges?.[rid] ?? null) : null }; }), t.pairs ?? []);
         return (
           <>
             <Sub title="站位示例（理论最优阵容）" note={`${m!.code} ${m!.name} · 场地 1；示意，不考虑攻击范围`}>

@@ -64,3 +64,35 @@ export function loadUpdates(season: string): UpdatesFile | null {
   const f = loadCurated<UpdatesFile | null>(season, "updates.json", null);
   return f && Array.isArray(f.posts) ? f : null;
 }
+
+export type GuideCheckVerdict = '矛盾' | '无数据支持';
+
+export interface GuideCheck {
+  id: string;
+  guides: string[];
+  claims: string[];
+  verdict: GuideCheckVerdict;
+  data: string;
+  conclusion: string;
+  refs: string[];
+}
+
+export interface GuideChecksFile {
+  _meta?: {
+    note?: string;
+    checkedAt?: string;
+    verdicts?: Record<string, string>;
+  };
+  items?: GuideCheck[];
+}
+
+export function loadGuideChecks(season: string): GuideCheck[] {
+  const f = loadCurated<GuideChecksFile | null>(season, 'guide-checks.json', null);
+  return f && Array.isArray(f.items) ? f.items : [];
+}
+
+export function checksForGuide(season: string, no: string): GuideCheck[] {
+  const clean = no.replace(/^community\./, '').padStart(3, '0');
+  return loadGuideChecks(season).filter((c) => c.guides.includes(no) || c.guides.includes(clean));
+}
+

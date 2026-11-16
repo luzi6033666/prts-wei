@@ -24,7 +24,7 @@
  */
 import type { Operator, TraitComponent } from '@/lib/schema';
 import { estimateComponent, estimateSkillCasts, operatorStacking, type StackContext } from './stacking';
-import { EGIR, EGIR_BOND, egirDistinct, isEgir } from './bondEffects';
+import { EGIR, EGIR_BOND, egirDistinct, isEgir, isEgirOrMani } from './bondEffects';
 
 export type Weights = (bondId: string) => number;
 
@@ -117,9 +117,9 @@ export function pairValue(back: Operator, front: Operator, elite: Set<string>, c
       if (t > 0) extra.push({ bondId: e.bondId, typical: t, floor: 0, oneShot: 0, opId: back.id, inBattle: true, why: `${back.name} 使 ${front.name} 每场叠层上限 +${pct * 100}%` });
     }
   }
-  if (dv?.active && isEgir(back)) {
+  if (dv?.active && isEgirOrMani(back)) {
     // whoever stands here is devoured; unless it is a revived 阿戈尔 it is out of the fight → never arrange it
-    if (!(isEgir(front) && dv.revive)) return { gain: -Infinity, extra: [], why: [] };
+    if (!(isEgirOrMani(front) && dv.revive)) return { gain: -Infinity, extra: [], why: [] };
     const tier = front.tier;
     extra.push({ bondId: EGIR_BOND, typical: tier, floor: tier, oneShot: 0, opId: back.id, inBattle: true, why: `${back.name} 开战吞噬身前的 ${front.name}：【阿戈尔】+${tier} 层（按被吞者等阶）` });
     why.push(`${front.name} 也是阿戈尔：场上 6 名不同阿戈尔时，前 ${EGIR.reviveQuota} 名被击倒的阿戈尔立刻复活，被吞不损失`);
@@ -147,7 +147,7 @@ export function planPositions(board: Operator[], elite: Set<string>, ctx: StackC
   }
   const ctx2: StackContext = { ...ctx, capMod: (id) => capMod.get(id) };
   const dv: DevourCtx = { active: ctx.activeBondIds.has(EGIR_BOND), revive: ctx.activeBondIds.has(EGIR_BOND) && egirDistinct(board) >= EGIR.revivePhase };
-  const devours = (o: Operator) => dv.active && isEgir(o);
+  const devours = (o: Operator) => dv.active && isEgirOrMani(o);
   const cand: { back: Operator; front: Operator; v: ReturnType<typeof pairValue> }[] = [];
   for (const back of board) for (const front of board) {
     if (back.id === front.id) continue;
@@ -167,7 +167,7 @@ export function planPositions(board: Operator[], elite: Set<string>, ctx: StackC
     while (x) { if (x === c.back.id) { loop = true; break; } x = frontOf.get(x); }
     if (loop) continue;
     // an eaten 阿戈尔 is only safe while the revive quota lasts; past it the pair was valued wrongly → skip
-    const eatsEgir = devours(c.back) && isEgir(c.front) && dv.revive;
+    const eatsEgir = devours(c.back) && isEgirOrMani(c.front) && dv.revive;
     if (eatsEgir && revived >= EGIR.reviveQuota) continue;
     if (eatsEgir) revived++;
     frontOf.set(c.back.id, c.front.id); behindOf.set(c.front.id, c.back.id);
@@ -178,8 +178,8 @@ export function planPositions(board: Operator[], elite: Set<string>, ctx: StackC
   if (dv.active) {
     const eaten = pairs.filter((x) => devours(board.find((o) => o.id === x.back)!));
     notes.push(eaten.length
-      ? `【阿戈尔】安排了 ${eaten.length} 次“阿戈尔吞阿戈尔”：吞噬方按被吞者等阶叠层；场上 6 名不同阿戈尔时前 ${EGIR.reviveQuota} 名被击倒的阿戈尔立刻复活，所以被吞的一方不损失。吞来的攻击力与阻挡数不在本计算内；阿戈尔之间的吞噬先后与连锁未建模。被吞也算“被击倒”：这 ${eaten.length} 次吞噬会用掉 ${eaten.length} 次复活（每场共 ${EGIR.reviveQuota} 次），之后再被击倒的阿戈尔${eaten.length >= EGIR.reviveQuota ? '不会再复活' : `只剩 ${EGIR.reviveQuota - eaten.length} 次复活`}。`
-      : `【阿戈尔】本阵容没有安排吞噬（只在场上 6 名不同阿戈尔、被吞的阿戈尔能复活时安排）。站位时别让干员站在阿戈尔身前，除非你有意拿它换层数。`);
+      ? `【阿戈尔】安排了 ${eaten.length} 次“阿戈尔吞阿戈尔”：吞噬方按被吞者等阶叠层；场上 6 名不同阿戈尔时前 ${EGIR.reviveQuota} 名被击倒的阿戈尔立刻复活，所以被吞的一方不损失。吞来的攻击力与阻挡数不在本计算内；阿戈尔之间的吞噬先后与连锁未建模。被吞也算“被击倒”：这 ${eaten.length} 次吞噬会用掉 ${eaten.length} 次复活（每场共 ${EGIR.reviveQuota} 次），之后再被击倒的阿戈尔${eaten.length >= EGIR.reviveQuota ? '不会再复活' : `只剩 ${EGIR.reviveQuota - eaten.length} 次复活`}。被吞的阿戈尔会让吞噬沿它的朝向继续，链上的攻击力与阻挡按模板归链头（谁先吞未知）；【调和】干员在阿戈尔激活时也会吞身前的干员。`
+      : `【阿戈尔】本阵容没有安排吞噬（只在场上 6 名不同阿戈尔、被吞的阿戈尔能复活时安排）。站位时别让干员站在阿戈尔身前，除非你有意拿它换层数。【调和】干员身前同样不要站人。`);
     notes.push(`吞噬非阿戈尔干员（或没有复活保护的阿戈尔）也能按等阶叠层，但被吞者开战受 ${EGIR.damage} 物理伤害、这场基本无法作战；这是战斗上的取舍，本站不做战斗模拟，所以不替你安排。`);
   }
   if (board.some((o) => specialKinds(o).lily) && ctx.investorMultiplier > 1) notes.push('【投资人】×铃兰 是否叠乘未知，按不叠乘计');

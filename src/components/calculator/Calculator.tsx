@@ -354,7 +354,8 @@ function PlacementBox({ l, d, opName }: { l: Lineup; d: SeasonData; opName: Map<
   const field = m?.fields[fi];
   const res = useMemo(() => {
     if (!field) return null;
-    const units = l.opIds.map((id) => { const o = opName.get(id)!; const rid = o.rangeIds?.base; return { id, name: o.name, position: o.position ?? null, profession: o.profession, isEgir: o.bondIds.includes('bond.egirShip'), range: rid ? (d.season.ranges?.[rid] ?? (d as CalcData).diy?.ranges?.[rid] ?? null) : null, diy: isDiyId(id) }; });
+    const egirActive = l.metrics.activeBondIds?.includes('bond.egirShip');
+    const units = l.opIds.map((id) => { const o = opName.get(id)!; const rid = o.rangeIds?.base; return { id, name: o.name, position: o.position ?? null, profession: o.profession, isEgir: o.bondIds.includes('bond.egirShip') || (egirActive && o.bondIds.includes('bond.maniShip')), range: rid ? (d.season.ranges?.[rid] ?? (d as CalcData).diy?.ranges?.[rid] ?? null) : null, diy: isDiyId(id) }; });
     return suggestPlacement(field, units, (l.pairs ?? []).map((p) => ({ back: p.back, front: p.front })));
   }, [field, l, d, opName]);
   if (!maps.length) return null;

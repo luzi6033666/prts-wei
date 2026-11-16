@@ -11,6 +11,7 @@ import type { Bond, Operator } from '@/lib/schema';
 import type { BondState } from './activation';
 
 export const EGIR_BOND = 'bond.egirShip';
+export const MANI_BOND = 'bond.maniShip';
 
 /** “所有已激活的盟约层数+N”, with the “<在场K名不同【X】干员>改为层数+M” upgrade, parsed from the bond text. */
 export function allActiveLayerBonus(b: Bond): { base: number; boosted: number | null; boostAt: number | null } | null {
@@ -50,6 +51,11 @@ export const EGIR = {
 };
 
 export const isEgir = (o: Operator) => o.bondIds.includes(EGIR_BOND);
+export const isEgirOrMani = (o: Operator) => isEgir(o) || o.bondIds.includes(MANI_BOND);
+
+export function isDevourer(o: Operator, egirActive: boolean): boolean {
+  return egirActive && (isEgir(o) || o.bondIds.includes('bond.maniShip'));
+}
 
 /** Distinct 阿戈尔 units on the board (by name: “6名不同【阿戈尔】干员”). */
 export function egirDistinct(board: Operator[]) {
@@ -65,14 +71,19 @@ export function devourRows(
   pairs: { back: string; front: string }[],
   elite: Set<string>,
   stat: StatLookup
-): { planned: DevourRow[]; options: DevourRow[]; revivesUsed: number } {
+): {
+  planned: DevourRow[];
+  options: DevourRow[];
+  revivesUsed: number;
+  chains: { headId: string; eatenIds: string[]; layers: number; atk: number | null; block: number | null }[];
+} {
   const byId = new Map(board.map((o) => [o.id, o]));
   const planned: DevourRow[] = [];
 
   for (const p of pairs) {
     const back = byId.get(p.back);
     const front = byId.get(p.front);
-    if (!back || !front || !isEgir(back)) continue;
+    if (!back || !front || !isEgirOrMani(back)) continue;
     const s = stat ? stat(front, elite.has(front.id)) : null;
     planned.push({
       eaterId: p.back,
@@ -80,7 +91,7 @@ export function devourRows(
       layers: front.tier,
       atk: s != null ? s.atk : null,
       block: s != null ? s.blockCnt : null,
-      usesRevive: isEgir(front),
+      usesRevive: isEgirOrMani(front),
     });
   }
 
@@ -88,7 +99,7 @@ export function devourRows(
   const options: DevourRow[] = [];
 
   for (const o of board) {
-    if (isEgir(o) || plannedFronts.has(o.id)) continue;
+    if (isEgirOrMani(o) || plannedFronts.has(o.id)) continue;
     const s = stat ? stat(o, elite.has(o.id)) : null;
     options.push({
       eaterId: '',
@@ -101,6 +112,55 @@ export function devourRows(
   }
 
   const revivesUsed = planned.filter((r) => r.usesRevive).length;
-  return { planned, options, revivesUsed };
+
+  const allEaten = new Set(planned.map((r) => r.eatenId));
+  const headIds: string[] = [];
+  for (const r of planned) {
+    if (!allEaten.has(r.eaterId) && !headIds.includes(r.eaterId)) {
+      headIds.push(r.eaterId);
+    }
+  }
+
+  const eaterToRow = new Map<string, DevourRow>();
+  for (const r of planned) {
+    eaterToRow.set(r.eaterId, r);
+  }
+
+  const chains: { headId: string; eatenIds: string[]; layers: number; atk: number | null; block: number | null }[] = [];
+  for (const headId of headIds) {
+    const eatenIds: string[] = [];
+    let layers = 0;
+    let atkSum: number | null = 0;
+    let blockSum: number | null = 0;
+    let curr = headId;
+    const visited = new Set<string>([headId]);
+
+    while (eaterToRow.has(curr)) {
+      const row = eaterToRow.get(curr)!;
+      if (visited.has(row.eatenId)) break;
+      visited.add(row.eatenId);
+      eatenIds.push(row.eatenId);
+      layers += row.layers;
+      if (atkSum != null) {
+        if (row.atk != null) atkSum += row.atk;
+        else atkSum = null;
+      }
+      if (blockSum != null) {
+        if (row.block != null) blockSum += row.block;
+        else blockSum = null;
+      }
+      curr = row.eatenId;
+    }
+
+    chains.push({
+      headId,
+      eatenIds,
+      layers,
+      atk: atkSum,
+      block: blockSum,
+    });
+  }
+
+  return { planned, options, revivesUsed, chains };
 }
 

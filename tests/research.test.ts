@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { loadSeasonForTest } from './helpers';
-import { loadCoreBondStacks, loadRunGuides, orderedPairs, runHref, runSlug } from '@/lib/research';
+import { checksForGuide, loadCoreBondStacks, loadGuideChecks, loadRunGuides, orderedPairs, runHref, runSlug } from '@/lib/research';
+import { loadCurated } from '@/lib/data';
 import { scanCard, type PlaybookLike } from '@/engine/banPlan';
 import { suggestPlacement } from '@/engine/placement';
 
@@ -151,3 +152,63 @@ describe("开局流程数据（首页）", () => {
     expect(loadStartData("alliance-1")).toBeNull();
   });
 });
+
+function collectStrings(obj: unknown): string[] {
+  if (typeof obj === 'string') return [obj];
+  if (Array.isArray(obj)) return obj.flatMap(collectStrings);
+  if (obj && typeof obj === 'object') return Object.values(obj).flatMap(collectStrings);
+  return [];
+}
+
+describe('攻略与游戏数据核对（guide-checks）', () => {
+  const checks = loadGuideChecks(S);
+
+  it('每条 claim 字符串都在对应攻略中一字不差地出现', () => {
+    const guidesFile = loadCurated<{ items: any[] }>(S, 'guides.json', { items: [] });
+    expect(checks.length).toBeGreaterThan(0);
+    for (const item of checks) {
+      const matchingGuides = item.guides.map((gNo) =>
+        guidesFile.items.find((g) => g.id === `guide.${gNo}` || g.archetypeId === `community.${gNo}`)
+      );
+      expect(matchingGuides.every(Boolean)).toBe(true);
+      const allTexts = matchingGuides.map((g) => collectStrings(g).join(' '));
+      for (const claim of item.claims) {
+        const found = allTexts.some((text) => text.includes(claim));
+        expect(found, `${item.id} 的引文 "${claim}" 未在匹配攻略中一字不差出现`).toBe(true);
+      }
+    }
+  });
+
+  it('每项核对的结论都在 {矛盾, 无数据支持} 中，且数据与结论非空', () => {
+    expect(checks.length).toBeGreaterThan(0);
+    for (const item of checks) {
+      expect(['矛盾', '无数据支持']).toContain(item.verdict);
+      expect(item.data.trim().length).toBeGreaterThan(0);
+      expect(item.conclusion.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it('引用的条目（bond./op./strat./mech.）在游戏数据与机制库中真实存在', () => {
+    const mechs = loadCurated<{ items: { id: string }[] }>(S, 'mechanics.json', { items: [] });
+    const bondIds = new Set(d.bonds.map((b) => b.id));
+    const opIds = new Set(d.operators.map((o) => o.id));
+    const stratIds = new Set(d.strategies.map((s) => s.id));
+    const mechIds = new Set(mechs.items.map((m) => m.id));
+
+    expect(checks.length).toBeGreaterThan(0);
+    for (const item of checks) {
+      for (const ref of item.refs) {
+        if (ref.startsWith('bond.')) {
+          expect(bondIds.has(ref), `${item.id} 的盟约引用不存在: ${ref}`).toBe(true);
+        } else if (ref.startsWith('op.')) {
+          expect(opIds.has(ref), `${item.id} 的干员引用不存在: ${ref}`).toBe(true);
+        } else if (ref.startsWith('strat.')) {
+          expect(stratIds.has(ref), `${item.id} 的策略引用不存在: ${ref}`).toBe(true);
+        } else if (ref.startsWith('mech.')) {
+          expect(mechIds.has(ref), `${item.id} 的机制引用不存在: ${ref}`).toBe(true);
+        }
+      }
+    }
+  });
+});
+

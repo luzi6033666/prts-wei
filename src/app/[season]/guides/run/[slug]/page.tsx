@@ -7,6 +7,7 @@ import { AegirRules, QuotesFold, RunOps } from '@/components/analysis/research';
 import { EGIR_BOND, loadRunGuides, runSlug } from '@/lib/research';
 import { seasonIds } from '@/lib/view';
 import { ArchetypeTabs } from '@/components/analysis/ArchetypeTabs';
+import { GuideChecks } from '@/components/analysis/GuideChecks';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -38,6 +39,7 @@ export default async function Page({ params }: P) {
         title={a.name}
         sub={<GuideZoneNote kinds={['exp']}>玩家经验整理，未经实测；每条附原帖原句，语料没说的标未知</GuideZoneNote>}
       />
+      <GuideChecks season={season} no={decodeURIComponent(slug)} />
       <ArchetypeTabs season={season} id={a.archetypeId} active="run" />
       {a.unknown.length > 0 && (
         <div className="mb-4 border-l-2 border-warn/60 bg-panel px-3 py-2 text-xs text-muted" id="run-unknown">

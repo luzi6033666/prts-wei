@@ -1,0 +1,126 @@
+{
+  "_meta": {
+    "note": "社区攻略里能用游戏数据核对的说法：与数据不符、或数据里查不到的，列在这里。agy 初筛 33 篇整理攻略与道中运营，人工逐条复核原始数据后收录。",
+    "checkedAt": "2026-11-16",
+    "verdicts": {
+      "矛盾": "游戏数据与这句说法不符",
+      "无数据支持": "客户端数据与 PRTS 页面里查不到，无法核实"
+    }
+  },
+  "items": [
+    {
+      "id": "chk.indom-100",
+      "guides": [
+        "003"
+      ],
+      "claims": [
+        "叠高（达到150~200层）后即可100%自动复活"
+      ],
+      "verdict": "矛盾",
+      "data": "【不屈】盟约原文：地面干员被击倒时，有(18+0.4×层数)%概率立刻重新部署",
+      "conclusion": "按公式，150 层是 78%，200 层是 98%，要 205 层才到 100%。不屈用伪随机（连续失败会提高下一次的实际概率），所以 200 层时很少失败，但名义上不是 100%。",
+      "refs": [
+        "bond.indomShip",
+        "mech.other.prd"
+      ],
+      "confidence": "B",
+      "sources": [
+        {
+          "sourceId": "src-gd-kengxxiao",
+          "ref": "bond.indomShip"
+        },
+        {
+          "sourceId": "src-prts-record",
+          "ref": "bond.indomShip"
+        }
+      ]
+    },
+    {
+      "id": "chk.mira-325",
+      "guides": [
+        "005"
+      ],
+      "claims": [
+        "奇迹盟约层数达到325层后触发100%概率实现无限D牌"
+      ],
+      "verdict": "矛盾",
+      "data": "【奇迹】盟约原文：刷新调度中心时，有(18+0.25×层数)%概率使下次刷新不消耗资金（解包参数：基础 0.18，每层 0.0025，上限 1.0）",
+      "conclusion": "325 层是 99.25%，328 层才到 100%。差得不多，但 325 层不是 100%。",
+      "refs": [
+        "bond.miraShip"
+      ],
+      "confidence": "B",
+      "sources": [
+        {
+          "sourceId": "src-gd-kengxxiao",
+          "ref": "bond.miraShip"
+        },
+        {
+          "sourceId": "src-prts-record",
+          "ref": "bond.miraShip"
+        }
+      ]
+    },
+    {
+      "id": "chk.gold-99",
+      "guides": [
+        "005"
+      ],
+      "claims": [
+        "金币持有上限锁定为99"
+      ],
+      "verdict": "无数据支持",
+      "data": "客户端数据和 PRTS 页面里都没有资金上限的记录。PRTS 上的“COST上限：99”指战斗中的部署费用，不是资金。",
+      "conclusion": "可能是游戏界面里的实际限制，本站无法核实，按玩家经验看待。",
+      "refs": [],
+      "confidence": "C",
+      "sources": [
+        {
+          "sourceId": "src-gd-kengxxiao",
+          "ref": "autochess_current.json：未见资金上限字段"
+        },
+        {
+          "sourceId": "src-prts-help",
+          "ref": "“COST上限：99”指部署费用"
+        }
+      ]
+    },
+    {
+      "id": "chk.acrbot",
+      "guides": [
+        "002",
+        "027"
+      ],
+      "claims": [
+        "精锐化后阻挡数+1、攻击距离+2",
+        "阻挡与攻击距离+1"
+      ],
+      "verdict": "矛盾",
+      "data": "“暴躁铁皮”解包数据：普通与精锐状态的攻击范围都是 1-1，阻挡都是 3；装备格 4 → 6；特质：<战斗中>攻击力和生命上限+60%（精锐 +120%）。",
+      "conclusion": "装备格从 4 变 6 与数据一致；阻挡和攻击距离在数据里没有变化；精锐后的特质加成是 +120%。",
+      "refs": [
+        "op.char_618_acrbot",
+        "strat.band_mech"
+      ],
+      "confidence": "B",
+      "sources": [
+        {
+          "sourceId": "src-gd-kengxxiao",
+          "ref": "op.char_618_acrbot"
+        },
+        {
+          "sourceId": "src-prts-record",
+          "ref": "op.char_618_acrbot"
+        },
+        {
+          "sourceId": "src-gd-kengxxiao",
+          "ref": "strat.band_mech"
+        },
+        {
+          "sourceId": "src-prts-record",
+          "ref": "strat.band_mech"
+        }
+      ]
+    }
+  ]
+}

@@ -78,6 +78,7 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     const need = {
       '/regulation-s1/wiki/': ['#zone-wiki'], '/regulation-s1/guides/': ['[data-zone="guide"]'], '/regulation-s1/guides/run/': ['[data-zone="guide"]', '[data-prov="text"]'],
       '/sources/': ['tr[data-grade="D"] [data-prov="exp"]'], '/regulation-s1/bonds/sargonShip/': ['[data-check]'], '/regulation-s1/guides/core-stacks/': ['[data-zone="guide"]'],
+      '/regulation-s1/guides/community/027/': ['#guide-checks'],
     }[p] ?? [];
     for (const sel of need) if (!(await page.locator(sel).count())) fail(tag, p, 'missing ' + sel);
     if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, tag + p.replace(/[^a-z0-9]+/gi, '_') + '.png') }); }
