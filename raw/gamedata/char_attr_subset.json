@@ -1,0 +1,13371 @@
+{
+ "_meta": {
+  "source_commit": "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
+  "source_files": [
+   "character_table.json",
+   "char_patch_table.json"
+  ],
+  "generated_date": "2026-11-16",
+  "description": "Subset of character attributes (maxLevel, phases[*].attributesKeyFrames: level, data.atk, data.blockCnt) for operators in data/seasons/*/operators.json.",
+  "operator_count": 219
+ },
+ "char_002_amiya": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 186,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 306,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 306,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 425,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 425,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 532,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_017_huang": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 308,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 429,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 429,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 581,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 581,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 765,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1012_skadi2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 145,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 228,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 228,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 305,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 305,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 368,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1014_nearl2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 473,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 697,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 697,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 883,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 883,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 1064,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1016_agoat2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 148,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 244,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 244,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 339,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 339,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 424,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1019_siege2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 289,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 420,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 420,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 546,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 546,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 675,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1020_reed2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 192,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 316,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 316,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 440,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 440,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 550,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1021_kroos2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 169,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 283,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 283,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 411,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 411,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 502,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1023_ghost2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 335,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 459,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 459,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 604,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 604,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 737,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1026_gvial2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 309,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 430,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 430,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 582,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 582,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 766,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1027_greyy2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 311,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 421,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 421,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 533,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 533,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 628,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1028_texas2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 219,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 323,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 323,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 443,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 443,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 569,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_102_texas": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 203,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 299,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 299,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 410,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 410,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 500,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1031_slent2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 185,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 290,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 290,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 387,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 387,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 467,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1032_excu2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 298,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 439,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 439,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 586,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 586,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 707,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1033_swire2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 386,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 530,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 530,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 672,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 672,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 810,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1034_jesca2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 269,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 346,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 346,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 433,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 433,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 522,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1036_fang2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 243,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 358,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 358,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 478,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 478,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 570,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1038_whitw2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 158,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 223,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 223,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 287,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 287,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 342,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1039_thorn2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 221,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 307,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 307,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 405,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 405,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 501,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_103_angel": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 183,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 305,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 305,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 437,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 437,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 540,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1040_blaze2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 324,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 444,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 444,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 556,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 556,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 662,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1041_angel2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 249,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 416,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 416,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 587,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 587,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 708,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1042_phatm2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 233,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 324,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 324,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 411,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 411,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 490,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1045_svash2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 251,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 370,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 370,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 507,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 507,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 618,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1046_sbell2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 414,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 560,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 560,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 718,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 718,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 836,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1047_halo2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 225,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 331,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 331,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 442,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 442,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 533,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_1051_headb2": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 594,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 826,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 826,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 1060,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 1060,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 1262,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_107_liskam": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 219,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 281,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 281,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 352,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 352,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 425,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_108_silent": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 166,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 273,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 273,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 385,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 385,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 482,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_109_fmout": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 332,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 468,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 468,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 600,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 600,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 715,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_113_cqbw": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 397,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 568,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 568,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 711,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 711,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 912,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_126_shotst": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 159,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 266,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 266,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 381,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 381,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 465,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_127_estell": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 278,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 387,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 387,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 524,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 524,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 690,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_128_plosis": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 122,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 198,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 198,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 268,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 268,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 335,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_129_bluep": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 178,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 297,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 297,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 438,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 438,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 535,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_133_mm": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 163,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 273,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 273,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 391,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 391,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 478,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_134_ifrit": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 377,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 563,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 563,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 722,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 722,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 870,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_135_halo": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 293,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 407,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 407,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 522,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 522,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 630,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_136_hsguma": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 221,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 284,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 284,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 356,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 356,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 430,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_140_whitew": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 285,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 426,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 426,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 554,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 554,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 685,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_143_ghost": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 293,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 407,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 407,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 551,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 551,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 725,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_145_prove": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 332,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 456,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 456,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 601,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 601,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 781,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_150_snakek": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 193,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 248,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 248,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 310,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 310,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 365,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_171_bldsk": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 172,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 282,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 282,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 404,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 404,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 505,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_172_svrash": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 297,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 444,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 444,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 577,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 577,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 713,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_173_slchan": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 329,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 471,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 471,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 612,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 612,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 765,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_174_slbell": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 193,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 277,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 277,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 356,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 356,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 430,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_179_cgbird": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 132,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 210,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 210,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 280,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 280,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 350,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_180_amgoat": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 292,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 406,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 406,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 535,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 535,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 645,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_181_flower": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 117,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 189,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 189,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 256,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 256,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 320,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_183_skgoat": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 202,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 298,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 298,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 398,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 398,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 480,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_185_frncat": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 273,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 396,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 396,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 515,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 515,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 644,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_188_helage": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 340,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 486,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 486,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 632,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 632,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 762,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_193_frostl": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 272,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 400,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 400,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 534,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 534,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 660,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_194_leto": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 283,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 423,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 423,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 550,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 550,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 680,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_195_glassb": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 218,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 321,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 321,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 429,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 429,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 518,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_196_sunbr": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 179,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 257,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 257,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 348,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 348,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 435,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_198_blackd": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 170,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 254,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 254,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 348,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 348,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 435,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_199_yak": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 198,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 254,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 254,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 318,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 318,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 375,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_2012_typhon": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 498,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 693,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 693,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 867,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 867,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 1045,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_2015_dusk": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 426,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 601,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 601,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 771,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 771,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 918,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_2025_shu": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 203,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 290,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 290,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 392,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 392,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 479,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_2026_yu": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 303,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 421,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 421,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 548,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 548,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 685,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_202_demkni": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 200,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 287,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 287,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 388,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 388,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 485,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_206_gnosis": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 205,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 294,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 294,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 377,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 377,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 455,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_213_mostma": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 387,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 546,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 546,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 700,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 700,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 834,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_215_mantic": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 378,
+       "blockCnt": 0
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 511,
+       "blockCnt": 0
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 511,
+       "blockCnt": 0
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 656,
+       "blockCnt": 0
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 656,
+       "blockCnt": 0
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 811,
+       "blockCnt": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_218_cuttle": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 479,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 666,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 666,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 877,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 877,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 1070,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_219_meteo": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 377,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 539,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 539,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 674,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 674,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 865,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_222_bpipe": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 250,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 369,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 369,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 492,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 492,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 586,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_230_savage": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 284,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 395,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 395,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 535,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 535,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 705,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_237_gravel": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 176,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 256,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 256,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 352,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 352,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 452,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_243_waaifu": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 207,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 305,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 305,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 418,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 418,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 536,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_245_cello": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 231,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 321,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 321,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 407,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 407,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 485,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_249_mlyss": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 210,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 309,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 309,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 407,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 407,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 497,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_253_greyy": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 324,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 457,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 457,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 587,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 587,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 699,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_254_vodfox": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 184,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 263,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 263,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 338,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 338,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 408,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_258_podego": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 208,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 306,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 306,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 408,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 408,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 492,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_263_skadi": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 452,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 665,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 665,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 842,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 842,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 1015,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_264_f12yin": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 242,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 356,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 356,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 475,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 475,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 587,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_271_spikes": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 263,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 388,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 388,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 518,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 518,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 640,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_274_astesi": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 283,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 411,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 411,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 534,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 534,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 660,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_279_excu": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 327,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 468,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 468,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 604,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 604,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 720,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_290_vigna": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 248,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 355,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 355,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 468,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 468,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 558,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_291_aglina": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 228,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 336,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 336,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 449,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 449,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 542,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_293_thorns": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 296,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 442,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 442,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 575,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 575,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 711,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_294_ayer": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 279,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 417,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 417,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 542,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 542,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 670,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_300_phenxi": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 375,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 536,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 536,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 671,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 671,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 861,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_304_zebra": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 199,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 256,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 256,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 321,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 321,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 378,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_306_leizi": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 295,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 411,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 411,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 527,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 527,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 635,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_308_swire": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 289,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 413,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 413,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 551,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 551,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 656,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_311_mudrok": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 370,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 515,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 515,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 687,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 687,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 882,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_322_lmlee": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 376,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 516,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 516,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 654,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 654,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 789,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_325_bison": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 198,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 254,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 254,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 318,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 318,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 375,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_328_cammou": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 145,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 205,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 205,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 264,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 264,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 315,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_332_archet": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 178,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 298,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 298,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 427,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 427,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 528,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_333_sidero": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 266,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 386,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 386,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 502,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 502,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 620,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_337_utage": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 309,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 442,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 442,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 575,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 575,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 693,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_341_sntlla": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 357,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 503,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 503,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 646,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 646,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 770,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_344_beewax": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 378,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 505,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 505,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 632,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 632,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 735,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_345_folnic": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 163,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 268,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 268,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 383,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 383,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 479,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_346_aosta": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 314,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 449,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 449,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 580,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 580,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 691,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_347_jaksel": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 218,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 321,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 321,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 428,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 428,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 529,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_348_ceylon": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 164,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 269,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 269,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 374,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 374,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 468,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_350_surtr": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 288,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 418,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 418,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 544,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 544,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 672,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_355_ethan": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 346,
+       "blockCnt": 0
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 468,
+       "blockCnt": 0
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 468,
+       "blockCnt": 0
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 601,
+       "blockCnt": 0
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 601,
+       "blockCnt": 0
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 742,
+       "blockCnt": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_358_lisa": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 220,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 324,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 324,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 432,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 432,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 521,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_367_swllow": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 173,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 289,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 289,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 420,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 420,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 513,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_373_lionhd": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 359,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 506,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 506,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 649,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 649,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 773,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_377_gdglow": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 153,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 216,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 216,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 278,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 278,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 331,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_381_bubble": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 195,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 251,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 251,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 314,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 314,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 370,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_388_mint": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 377,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 503,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 503,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 629,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 629,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 732,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_391_rosmon": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 341,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 461,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 461,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 584,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 584,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 688,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4004_pudd": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 241,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 345,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 345,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 449,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 449,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 542,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4009_irene": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 249,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 367,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 367,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 484,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 484,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 621,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_400_weedy": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 295,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 411,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 411,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 548,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 548,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 677,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4010_etlchi": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 295,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 435,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 435,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 581,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 581,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 700,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4013_kjera": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 135,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 191,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 191,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 246,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 246,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 294,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4016_kazema": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 313,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 430,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 430,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 567,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 567,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 692,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4026_vulpis": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 231,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 335,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 335,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 460,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 460,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 562,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4027_heyak": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 287,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 399,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 399,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 525,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 525,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 633,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4031_liesel": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 364,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 514,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 514,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 659,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 659,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 785,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4036_forcer": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 285,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 396,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 396,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 528,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 528,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 653,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4037_demetr": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 249,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 367,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 367,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 490,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 490,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 605,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4039_horn": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 483,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 620,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 620,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 776,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 776,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 936,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4040_rockr": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 148,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 209,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 209,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 268,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 268,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 320,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4041_chnut": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 136,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 223,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 223,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 311,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 311,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 389,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4042_lumen": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 189,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 311,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 311,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 432,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 432,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 540,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4045_heidi": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 126,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 198,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 198,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 265,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 265,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 320,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4046_ebnhlz": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 611,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 873,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 873,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 1134,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 1134,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 1400,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4047_pianst": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 262,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 375,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 375,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 500,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 500,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 625,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4051_akkord": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 296,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 423,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 423,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 564,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 564,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 680,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4054_malist": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 148,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 209,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 209,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 268,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 268,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 320,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4055_bgsnow": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 373,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 512,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 512,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 674,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 674,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 876,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4056_titi": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 192,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 315,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 315,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 438,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 438,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 548,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4058_pepe": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 607,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 844,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 844,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 1083,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 1083,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 1290,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4064_mlynar": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 161,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 231,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 231,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 301,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 301,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 355,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4065_judge": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 368,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 512,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 512,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 683,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 683,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 876,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4066_highmo": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 306,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 438,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 438,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 569,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 569,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 670,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4072_ironmn": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 236,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 369,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 369,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 492,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 492,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 593,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4079_haini": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 198,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 284,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 284,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 365,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 365,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 440,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4080_lin": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 421,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 569,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 569,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 730,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 730,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 849,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4082_qiubai": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 299,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 447,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 447,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 581,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 581,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 718,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4087_ines": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 256,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 366,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 366,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 482,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 482,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 589,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4088_hodrer": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 742,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 1031,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 1031,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 1323,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 1323,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 1576,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4098_vvana": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 277,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 402,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 402,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 523,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 523,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 646,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4100_caper": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 206,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 344,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 344,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 492,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 492,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 600,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4114_harold": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 134,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 221,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 221,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 308,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 308,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 385,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4116_blkkgt": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 255,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 376,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 376,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 495,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 495,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 635,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4119_wanqin": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 228,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 327,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 327,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 431,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 431,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 514,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4121_zuole": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 348,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 498,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 498,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 647,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 647,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 780,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4122_grabds": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 221,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 326,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 326,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 435,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 435,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 525,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4133_logos": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 303,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 422,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 422,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 556,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 556,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 671,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4134_cetsyr": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 146,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 229,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 229,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 306,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 306,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 369,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4137_udflow": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 226,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 291,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 291,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 364,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 364,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 439,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4138_narant": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 229,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 382,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 382,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 546,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 546,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 675,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4139_papyrs": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 154,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 253,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 253,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 352,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 352,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 440,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4145_ulpia": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 739,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 1027,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 1027,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 1317,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 1317,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 1569,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4146_nymph": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 321,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 440,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 440,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 550,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 550,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 655,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4147_mitm": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 208,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 307,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 307,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 405,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 405,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 495,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4148_philae": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 252,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 361,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 361,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 482,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 482,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 603,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4151_tinman": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 207,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 288,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 288,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 379,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 379,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 469,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4162_cathy": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 232,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 342,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 342,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 456,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 456,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 550,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4163_rosesa": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 120,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 195,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 195,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 264,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 264,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 330,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4165_ctrail": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 289,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 414,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 414,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 546,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 546,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 692,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4166_varkis": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 306,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 426,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 426,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 577,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 577,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 760,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_416_zumama": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 462,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 651,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 651,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 835,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 835,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 1007,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4177_brigid": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 217,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 362,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 362,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 518,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 518,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 640,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4179_monstr": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 184,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 303,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 303,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 422,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 422,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 528,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4191_tippi": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 312,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 446,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 446,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 588,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 588,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 745,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4193_lemuen": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 537,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 747,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 747,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 984,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 984,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 1201,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4194_rmixer": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 260,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 334,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 334,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 418,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 418,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 504,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4196_reckpr": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 177,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 291,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 291,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 416,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 416,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 502,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4198_christ": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 281,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 386,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 386,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 483,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 483,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 575,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4202_haruka": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 190,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 298,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 298,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 398,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 398,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 480,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4203_kichi": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 330,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 472,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 472,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 610,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 610,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 727,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4204_mantra": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 340,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 466,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 466,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 583,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 583,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 695,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4207_branch": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 363,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 505,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 505,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 674,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 674,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 865,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_420_flamtl": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 216,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 314,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 314,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 431,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 431,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 526,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4211_snhunt": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 487,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 650,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 650,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 824,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 824,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 981,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4221_ju": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 443,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 616,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 616,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 811,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 811,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 990,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4222_taraxa": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 161,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 264,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 264,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 368,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 368,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 460,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4224_turdus": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 154,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 253,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 253,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 352,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 352,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 440,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4226_veen": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 615,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 879,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 879,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 1142,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 1142,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 1410,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4228_closur": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 202,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 298,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 298,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 393,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 393,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 480,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_422_aurora": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 413,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 582,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 582,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 747,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 747,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 901,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4230_mcnist": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 265,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 340,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 340,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 425,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 425,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 513,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4231_clemnt": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 410,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 587,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 587,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 763,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 763,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 920,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4232_hbound": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 203,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 283,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 283,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 373,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 373,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 461,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_423_blemsh": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 207,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 297,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 297,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 402,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 402,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 491,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4244_tocka": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 361,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 517,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 517,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 664,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 664,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 801,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4245_alga": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 281,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 402,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 402,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 537,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 537,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 640,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4247_oxi": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 400,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 572,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 572,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 743,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 743,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 875,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_426_billro": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 435,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 581,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 581,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 727,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 727,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 846,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_427_vigil": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 195,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 287,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 287,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 378,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 378,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 462,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_430_fartth": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 535,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 744,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 744,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 980,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 980,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 1196,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_431_ashlok": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 446,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 573,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 573,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 717,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 717,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 865,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_437_mizuki": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 372,
+       "blockCnt": 0
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 532,
+       "blockCnt": 0
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 532,
+       "blockCnt": 0
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 692,
+       "blockCnt": 0
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 692,
+       "blockCnt": 0
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 865,
+       "blockCnt": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_440_pinecn": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 303,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 434,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 434,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 560,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 560,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 667,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_446_aroma": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 343,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 484,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 484,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 638,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 638,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 760,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_449_glider": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 131,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 216,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 216,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 300,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 300,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 375,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_450_necras": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 309,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 424,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 424,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 531,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 531,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 633,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_455_nothin": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 346,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 474,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 474,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 601,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 601,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 725,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_469_indigo": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 486,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 695,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 695,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 903,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 903,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 1116,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_472_pasngr": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 311,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 433,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 433,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 571,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 571,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 689,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_473_mberry": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 136,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 223,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 223,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 310,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 310,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 388,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_474_glady": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 344,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 492,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 492,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 640,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 640,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 801,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_484_robrta": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 226,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 333,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 333,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 444,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 444,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 535,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_485_pallas": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 302,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 432,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 432,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 577,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 577,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 687,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_488_buildr": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 177,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 265,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 265,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 364,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 364,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 455,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_491_humus": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 275,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 393,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 393,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 511,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 511,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 616,
+       "blockCnt": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_492_quercu": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 209,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 299,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 299,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 384,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 384,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 463,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_494_vendla": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 192,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 316,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 316,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 440,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 440,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 550,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_496_wildmn": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 238,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 351,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 351,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 468,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 468,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 558,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_498_inside": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 177,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 295,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 295,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 428,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 428,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 522,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_499_kaitou": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 283,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 388,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 388,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 485,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 485,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 578,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_616_pithst": {
+  "phases": [
+   {
+    "maxLevel": 45,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 193,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 45,
+      "data": {
+       "atk": 276,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 60,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 276,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 60,
+      "data": {
+       "atk": 354,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 354,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 427,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_618_acrbot": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 372,
+       "blockCnt": 2
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 518,
+       "blockCnt": 2
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 518,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 691,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 90,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 691,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 90,
+      "data": {
+       "atk": 887,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

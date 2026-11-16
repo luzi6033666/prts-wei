@@ -14,7 +14,7 @@ import { buildRelations } from '@/lib/relations';
 import { planOperation } from '@/engine/promotion';
 import { suggestPlacement } from '@/engine/placement';
 import { resolveDiyPicks, normalizeDiy, type DiyCandidate, type DiyData, type CalcData } from '@/engine/diy';
-import { bondLevelLayers } from '@/engine/bondEffects';
+import { bondLevelLayers, devourRows, type StatLookup } from '@/engine/bondEffects';
 import { pairValue } from '@/engine/positional';
 import { layerTimeline } from '@/engine/timeline';
 import type { LineupMetrics } from '@/engine/lineup';
@@ -501,6 +501,56 @@ describe('盟约自身效果带来的层数（助力 / 阿戈尔吞噬）', () =
     expect(dv.length).toBeLessThanOrEqual(3);
     for (const p of dv) expect(isEgirId(p.front)).toBe(true);
     expect(l.notes.some((n) => n.includes('阿戈尔吞阿戈尔'))).toBe(true);
+  });
+
+  it('吞噬明细：计划吞噬、可选对象与用掉的复活次数', () => {
+    const eater = op('斯卡蒂');
+    const eaten = op('克莱门莎');
+    const nonAegir = op('鸿雪');
+    const board = [eater, eaten, nonAegir];
+    const pairs = [{ back: eater.id, front: eaten.id }];
+    const elite = new Set([eaten.id]);
+    const fakeStat: StatLookup = (o, isElite) => {
+      if (o.id === eaten.id) return { atk: isElite ? 600 : 450, blockCnt: 2 };
+      if (o.id === nonAegir.id) return { atk: isElite ? 700 : 520, blockCnt: 1 };
+      return null;
+    };
+    const res = devourRows(board, pairs, elite, fakeStat);
+    expect(res.planned).toEqual([
+      {
+        eaterId: eater.id,
+        eatenId: eaten.id,
+        layers: eaten.tier,
+        atk: 600,
+        block: 2,
+        usesRevive: true,
+      },
+    ]);
+    expect(res.options).toEqual([
+      {
+        eaterId: '',
+        eatenId: nonAegir.id,
+        layers: nonAegir.tier,
+        atk: 520,
+        block: 1,
+        usesRevive: false,
+      },
+    ]);
+    expect(res.revivesUsed).toBe(1);
+  });
+
+  it('干员基础属性覆盖本赛季全部非特殊干员', () => {
+    const raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'derived', 'regulation-s1', 'op-base-stats.json'), 'utf8'));
+    const ops = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'seasons', 'regulation-s1', 'operators.json'), 'utf8')) as Operator[];
+    const nonSpecial = ops.filter((o) => !o.isSpecial);
+    expect(nonSpecial.length).toBeGreaterThan(0);
+    for (const o of nonSpecial) {
+      expect(raw[o.charId], `Missing stat entry for ${o.name} (${o.charId})`).toBeDefined();
+      expect(raw[o.charId].base?.atk).toBeTypeOf('number');
+      expect(raw[o.charId].base?.blockCnt).toBeTypeOf('number');
+      expect(raw[o.charId].elite?.atk).toBeTypeOf('number');
+      expect(raw[o.charId].elite?.blockCnt).toBeTypeOf('number');
+    }
   });
 
   it('回合推演：最后一回合（领袖轮）只计休整期叠层', () => {

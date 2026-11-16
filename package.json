@@ -13,6 +13,7 @@
     "lint": "tsc --noEmit",
     "build:analysis": "tsx scripts/build/build-analysis.ts",
     "build:research": "python3 scripts/build/build_research.py",
+    "build:stats": "python3 scripts/build/op_base_stats.py",
     "prebuild": "npm run -s validate:data && npm run -s build:analysis",
     "deploy": "bash -c 'set -a; [ -f ~/.config/protocol-lab/secrets.env ] && . ~/.config/protocol-lab/secrets.env; set +a; wrangler deploy'",
     "test:py": "python3 -m unittest discover -s scripts/build -p 'test_*.py'",

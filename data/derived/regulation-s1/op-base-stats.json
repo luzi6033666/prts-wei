@@ -1,0 +1,2161 @@
+{
+ "_meta": {
+  "description": "Base ATK and block count for each operator at their 卫戍协议 states. Linear interpolation of attributesKeyFrames (phases[elite]), no bonuses applied.",
+  "season": "regulation-s1",
+  "source_operators": "data/seasons/regulation-s1/operators.json",
+  "source_char_attr_subset": "raw/gamedata/char_attr_subset.json",
+  "char_table_commit": "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
+  "ignored": [
+   "potential bonuses (potentialRanks) — stripped by auto-chess",
+   "trust/favor bonuses (favorKeyFrames) — not tracked in auto-chess",
+   "module/equipment attribute overrides (uniequip_table) — not applied to base stats"
+  ],
+  "interpolation": "linear between min and max keyframe; ATK rounded to nearest int; blockCnt floored",
+  "not_found": []
+ },
+ "char_127_estell": {
+  "name": "艾丝黛尔",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 512,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 642,
+   "blockCnt": 3
+  }
+ },
+ "char_140_whitew": {
+  "name": "拉普兰德",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 526,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 635,
+   "blockCnt": 2
+  }
+ },
+ "char_143_ghost": {
+  "name": "幽灵鲨",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 520,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 659,
+   "blockCnt": 3
+  }
+ },
+ "char_183_skgoat": {
+  "name": "地灵",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 390,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 456,
+   "blockCnt": 1
+  }
+ },
+ "char_185_frncat": {
+  "name": "慕斯",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 505,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 607,
+   "blockCnt": 1
+  }
+ },
+ "char_193_frostl": {
+  "name": "霜叶",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 523,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 623,
+   "blockCnt": 2
+  }
+ },
+ "char_194_leto": {
+  "name": "烈夏",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 522,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 631,
+   "blockCnt": 2
+  }
+ },
+ "char_199_yak": {
+  "name": "角峰",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 313,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 358,
+   "blockCnt": 3
+  }
+ },
+ "char_219_meteo": {
+  "name": "陨星",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 645,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 792,
+   "blockCnt": 1
+  }
+ },
+ "char_325_bison": {
+  "name": "拜松",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 304,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 353,
+   "blockCnt": 3
+  }
+ },
+ "char_328_cammou": {
+  "name": "卡达",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 259,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 300,
+   "blockCnt": 1
+  }
+ },
+ "char_347_jaksel": {
+  "name": "杰克",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 419,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 500,
+   "blockCnt": 1
+  }
+ },
+ "char_367_swllow": {
+  "name": "灰喉",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 392,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 478,
+   "blockCnt": 1
+  }
+ },
+ "char_4041_chnut": {
+  "name": "褐果",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 304,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 366,
+   "blockCnt": 1
+  }
+ },
+ "char_4166_varkis": {
+  "name": "摆渡人",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 544,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 691,
+   "blockCnt": 3
+  }
+ },
+ "char_4207_branch": {
+  "name": "折桠",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 637,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 792,
+   "blockCnt": 3
+  }
+ },
+ "char_469_indigo": {
+  "name": "深靛",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 885,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 1054,
+   "blockCnt": 1
+  }
+ },
+ "char_492_quercu": {
+  "name": "夏栎",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 366,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 433,
+   "blockCnt": 1
+  }
+ },
+ "char_496_wildmn": {
+  "name": "野鬃",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 443,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 524,
+   "blockCnt": 1
+  }
+ },
+ "char_1027_greyy2": {
+  "name": "承曦格雷伊",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 517,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 598,
+   "blockCnt": 1
+  }
+ },
+ "char_129_bluep": {
+  "name": "蓝毒",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 418,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 504,
+   "blockCnt": 1
+  }
+ },
+ "char_135_halo": {
+  "name": "星源",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 505,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 596,
+   "blockCnt": 1
+  }
+ },
+ "char_150_snakek": {
+  "name": "蛇屠箱",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 310,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 353,
+   "blockCnt": 3
+  }
+ },
+ "char_195_glassb": {
+  "name": "真理",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 413,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 490,
+   "blockCnt": 1
+  }
+ },
+ "char_218_cuttle": {
+  "name": "安哲拉",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 846,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 1009,
+   "blockCnt": 1
+  }
+ },
+ "char_237_gravel": {
+  "name": "砾",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 352,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 430,
+   "blockCnt": 1
+  }
+ },
+ "char_258_podego": {
+  "name": "波登可",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 408,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 474,
+   "blockCnt": 1
+  }
+ },
+ "char_274_astesi": {
+  "name": "星极",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 516,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 620,
+   "blockCnt": 1
+  }
+ },
+ "char_333_sidero": {
+  "name": "铸铁",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 485,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 583,
+   "blockCnt": 1
+  }
+ },
+ "char_337_utage": {
+  "name": "宴",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 575,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 667,
+   "blockCnt": 1
+  }
+ },
+ "char_346_aosta": {
+  "name": "奥斯塔",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 561,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 656,
+   "blockCnt": 1
+  }
+ },
+ "char_381_bubble": {
+  "name": "泡泡",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 314,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 358,
+   "blockCnt": 3
+  }
+ },
+ "char_4031_liesel": {
+  "name": "复奏",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 638,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 745,
+   "blockCnt": 1
+  }
+ },
+ "char_4114_harold": {
+  "name": "哈洛德",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 295,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 361,
+   "blockCnt": 1
+  }
+ },
+ "char_4139_papyrs": {
+  "name": "莎草",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 338,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 412,
+   "blockCnt": 1
+  }
+ },
+ "char_4147_mitm": {
+  "name": "渡桥",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 391,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 467,
+   "blockCnt": 1
+  }
+ },
+ "char_4151_tinman": {
+  "name": "锡人",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 366,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 441,
+   "blockCnt": 1
+  }
+ },
+ "char_4163_rosesa": {
+  "name": "瑰盐",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 254,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 309,
+   "blockCnt": 1
+  }
+ },
+ "char_4165_ctrail": {
+  "name": "云迹",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 546,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 660,
+   "blockCnt": 2
+  }
+ },
+ "char_4198_christ": {
+  "name": "Miss.Christine",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 469,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 546,
+   "blockCnt": 1
+  }
+ },
+ "char_4211_snhunt": {
+  "name": "雪猎",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 799,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 931,
+   "blockCnt": 1
+  }
+ },
+ "char_4221_ju": {
+  "name": "矩",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 783,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 933,
+   "blockCnt": 1
+  }
+ },
+ "char_499_kaitou": {
+  "name": "折光",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 471,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 549,
+   "blockCnt": 1
+  }
+ },
+ "char_1036_fang2": {
+  "name": "历阵锐枪芬",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 478,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 547,
+   "blockCnt": 1
+  }
+ },
+ "char_174_slbell": {
+  "name": "初雪",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 356,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 411,
+   "blockCnt": 1
+  }
+ },
+ "char_263_skadi": {
+  "name": "斯卡蒂",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 842,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 957,
+   "blockCnt": 1
+  }
+ },
+ "char_332_archet": {
+  "name": "空弦",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 427,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 494,
+   "blockCnt": 1
+  }
+ },
+ "char_355_ethan": {
+  "name": "伊桑",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 601,
+   "blockCnt": 0
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 722,
+   "blockCnt": 0
+  }
+ },
+ "char_4013_kjera": {
+  "name": "耶拉",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 246,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 282,
+   "blockCnt": 1
+  }
+ },
+ "char_4016_kazema": {
+  "name": "风丸",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 567,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 660,
+   "blockCnt": 2
+  }
+ },
+ "char_4026_vulpis": {
+  "name": "忍冬",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 460,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 528,
+   "blockCnt": 2
+  }
+ },
+ "char_4047_pianst": {
+  "name": "车尔尼",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 500,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 593,
+   "blockCnt": 3
+  }
+ },
+ "char_4054_malist": {
+  "name": "至简",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 268,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 307,
+   "blockCnt": 1
+  }
+ },
+ "char_4066_highmo": {
+  "name": "海沫",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 569,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 644,
+   "blockCnt": 2
+  }
+ },
+ "char_4137_udflow": {
+  "name": "深巡",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 364,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 420,
+   "blockCnt": 3
+  }
+ },
+ "char_4162_cathy": {
+  "name": "凯瑟琳",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 456,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 526,
+   "blockCnt": 2
+  }
+ },
+ "char_4177_brigid": {
+  "name": "水灯心",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 518,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 609,
+   "blockCnt": 1
+  }
+ },
+ "char_4203_kichi": {
+  "name": "吉星",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 610,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 697,
+   "blockCnt": 1
+  }
+ },
+ "char_4222_taraxa": {
+  "name": "风絮",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 368,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 437,
+   "blockCnt": 1
+  }
+ },
+ "char_4224_turdus": {
+  "name": "乌啾",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 352,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 418,
+   "blockCnt": 1
+  }
+ },
+ "char_422_aurora": {
+  "name": "极光",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 747,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 862,
+   "blockCnt": 1
+  }
+ },
+ "char_4232_hbound": {
+  "name": "旅骨",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 373,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 439,
+   "blockCnt": 1
+  }
+ },
+ "char_423_blemsh": {
+  "name": "瑕光",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 402,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 461,
+   "blockCnt": 3
+  }
+ },
+ "char_4245_alga": {
+  "name": "奥尔佳",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 537,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 614,
+   "blockCnt": 2
+  }
+ },
+ "char_426_billro": {
+  "name": "卡涅利安",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 727,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 806,
+   "blockCnt": 1
+  }
+ },
+ "char_427_vigil": {
+  "name": "伺夜",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 378,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 434,
+   "blockCnt": 1
+  }
+ },
+ "char_455_nothin": {
+  "name": "乌有",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 601,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 694,
+   "blockCnt": 1
+  }
+ },
+ "char_484_robrta": {
+  "name": "罗比菈塔",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 444,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 522,
+   "blockCnt": 2
+  }
+ },
+ "char_488_buildr": {
+  "name": "青枳",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 364,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 432,
+   "blockCnt": 2
+  }
+ },
+ "char_616_pithst": {
+  "name": "盟约·辅助干员",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 354,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 416,
+   "blockCnt": 1
+  }
+ },
+ "char_1023_ghost2": {
+  "name": "归溟幽灵鲨",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 604,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 692,
+   "blockCnt": 2
+  }
+ },
+ "char_1031_slent2": {
+  "name": "淬羽赫默",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 387,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 440,
+   "blockCnt": 1
+  }
+ },
+ "char_1034_jesca2": {
+  "name": "涤火杰西卡",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 433,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 492,
+   "blockCnt": 3
+  }
+ },
+ "char_113_cqbw": {
+  "name": "W",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 711,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 844,
+   "blockCnt": 1
+  }
+ },
+ "char_171_bldsk": {
+  "name": "华法琳",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 404,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 479,
+   "blockCnt": 1
+  }
+ },
+ "char_179_cgbird": {
+  "name": "夜莺",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 280,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 326,
+   "blockCnt": 1
+  }
+ },
+ "char_180_amgoat": {
+  "name": "艾雅法拉",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 535,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 608,
+   "blockCnt": 1
+  }
+ },
+ "char_188_helage": {
+  "name": "赫拉格",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 632,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 718,
+   "blockCnt": 1
+  }
+ },
+ "char_2026_yu": {
+  "name": "余",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 548,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 639,
+   "blockCnt": 3
+  }
+ },
+ "char_206_gnosis": {
+  "name": "灵知",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 377,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 429,
+   "blockCnt": 1
+  }
+ },
+ "char_264_f12yin": {
+  "name": "山",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 475,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 549,
+   "blockCnt": 1
+  }
+ },
+ "char_291_aglina": {
+  "name": "安洁莉娜",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 449,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 511,
+   "blockCnt": 1
+  }
+ },
+ "char_341_sntlla": {
+  "name": "寒檀",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 646,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 739,
+   "blockCnt": 1
+  }
+ },
+ "char_400_weedy": {
+  "name": "温蒂",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 548,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 634,
+   "blockCnt": 2
+  }
+ },
+ "char_4027_heyak": {
+  "name": "霍尔海雅",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 525,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 597,
+   "blockCnt": 1
+  }
+ },
+ "char_4042_lumen": {
+  "name": "流明",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 432,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 504,
+   "blockCnt": 1
+  }
+ },
+ "char_4046_ebnhlz": {
+  "name": "黑键",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 1134,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 1310,
+   "blockCnt": 1
+  }
+ },
+ "char_4064_mlynar": {
+  "name": "玛恩纳",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 301,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 337,
+   "blockCnt": 3
+  }
+ },
+ "char_4065_judge": {
+  "name": "斥罪",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 683,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 811,
+   "blockCnt": 3
+  }
+ },
+ "char_4072_ironmn": {
+  "name": "白铁",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 492,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 559,
+   "blockCnt": 2
+  }
+ },
+ "char_4082_qiubai": {
+  "name": "仇白",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 581,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 672,
+   "blockCnt": 2
+  }
+ },
+ "char_4088_hodrer": {
+  "name": "赫德雷",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 1323,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 1491,
+   "blockCnt": 2
+  }
+ },
+ "char_416_zumama": {
+  "name": "森蚺",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 835,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 949,
+   "blockCnt": 1
+  }
+ },
+ "char_4226_veen": {
+  "name": "维伊",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 1142,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 1320,
+   "blockCnt": 1
+  }
+ },
+ "char_430_fartth": {
+  "name": "远牙",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 980,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 1123,
+   "blockCnt": 1
+  }
+ },
+ "char_437_mizuki": {
+  "name": "水月",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 692,
+   "blockCnt": 0
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 807,
+   "blockCnt": 0
+  }
+ },
+ "char_472_pasngr": {
+  "name": "异客",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 571,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 649,
+   "blockCnt": 1
+  }
+ },
+ "char_1016_agoat2": {
+  "name": "纯烬艾雅法拉",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 339,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 395,
+   "blockCnt": 1
+  }
+ },
+ "char_1019_siege2": {
+  "name": "维娜·维多利亚",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 546,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 632,
+   "blockCnt": 1
+  }
+ },
+ "char_002_amiya": {
+  "name": "阿米娅",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 425,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 505,
+   "blockCnt": 1
+  }
+ },
+ "char_1045_svash2": {
+  "name": "凛御银灰",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 507,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 581,
+   "blockCnt": 2
+  }
+ },
+ "char_1046_sbell2": {
+  "name": "圣聆初雪",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 718,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 796,
+   "blockCnt": 1
+  }
+ },
+ "char_1047_halo2": {
+  "name": "溯光星源",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 442,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 502,
+   "blockCnt": 1
+  }
+ },
+ "char_1051_headb2": {
+  "name": "怒潮凛冬",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 1060,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 1194,
+   "blockCnt": 2
+  }
+ },
+ "char_2025_shu": {
+  "name": "黍",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 392,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 450,
+   "blockCnt": 3
+  }
+ },
+ "char_202_demkni": {
+  "name": "塞雷娅",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 388,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 452,
+   "blockCnt": 3
+  }
+ },
+ "char_293_thorns": {
+  "name": "棘刺",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 575,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 665,
+   "blockCnt": 2
+  }
+ },
+ "char_322_lmlee": {
+  "name": "老鲤",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 654,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 743,
+   "blockCnt": 1
+  }
+ },
+ "char_358_lisa": {
+  "name": "铃兰",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 432,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 491,
+   "blockCnt": 1
+  }
+ },
+ "char_391_rosmon": {
+  "name": "迷迭香",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 584,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 653,
+   "blockCnt": 1
+  }
+ },
+ "char_4009_irene": {
+  "name": "艾丽妮",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 484,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 575,
+   "blockCnt": 2
+  }
+ },
+ "char_4010_etlchi": {
+  "name": "隐德来希",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 581,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 660,
+   "blockCnt": 2
+  }
+ },
+ "char_4037_demetr": {
+  "name": "贝洛内",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 490,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 566,
+   "blockCnt": 1
+  }
+ },
+ "char_4055_bgsnow": {
+  "name": "鸿雪",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 674,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 808,
+   "blockCnt": 1
+  }
+ },
+ "char_4058_pepe": {
+  "name": "佩佩",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 1083,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 1220,
+   "blockCnt": 2
+  }
+ },
+ "char_4098_vvana": {
+  "name": "薇薇安娜",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 523,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 605,
+   "blockCnt": 1
+  }
+ },
+ "char_4145_ulpia": {
+  "name": "乌尔比安",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 1317,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 1484,
+   "blockCnt": 2
+  }
+ },
+ "char_4179_monstr": {
+  "name": "Mon3tr",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 422,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 492,
+   "blockCnt": 1
+  }
+ },
+ "char_420_flamtl": {
+  "name": "焰尾",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 431,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 494,
+   "blockCnt": 2
+  }
+ },
+ "char_4228_closur": {
+  "name": "可露希尔",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 393,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 451,
+   "blockCnt": 1
+  }
+ },
+ "char_4244_tocka": {
+  "name": "冻河",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 664,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 755,
+   "blockCnt": 1
+  }
+ },
+ "char_474_glady": {
+  "name": "歌蕾蒂娅",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 640,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 747,
+   "blockCnt": 2
+  }
+ },
+ "char_618_acrbot": {
+  "name": "“暴躁铁皮”",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 691,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 821,
+   "blockCnt": 3
+  }
+ },
+ "char_1012_skadi2": {
+  "name": "浊心斯卡蒂",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 305,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 347,
+   "blockCnt": 1
+  }
+ },
+ "char_1014_nearl2": {
+  "name": "耀骑士临光",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 883,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 1003,
+   "blockCnt": 1
+  }
+ },
+ "char_1038_whitw2": {
+  "name": "荒芜拉普兰德",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 287,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 323,
+   "blockCnt": 1
+  }
+ },
+ "char_1039_thorn2": {
+  "name": "引星棘刺",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 405,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 469,
+   "blockCnt": 1
+  }
+ },
+ "char_1040_blaze2": {
+  "name": "烛煌",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 556,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 626,
+   "blockCnt": 1
+  }
+ },
+ "char_1042_phatm2": {
+  "name": "酒神",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 411,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 463,
+   "blockCnt": 1
+  }
+ },
+ "char_2015_dusk": {
+  "name": "夕",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 771,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 868,
+   "blockCnt": 1
+  }
+ },
+ "char_249_mlyss": {
+  "name": "缪尔赛思",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 407,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 467,
+   "blockCnt": 1
+  }
+ },
+ "char_350_surtr": {
+  "name": "史尔特尔",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 544,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 629,
+   "blockCnt": 1
+  }
+ },
+ "char_4116_blkkgt": {
+  "name": "锏",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 495,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 588,
+   "blockCnt": 2
+  }
+ },
+ "char_4133_logos": {
+  "name": "逻各斯",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 556,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 632,
+   "blockCnt": 1
+  }
+ },
+ "char_4134_cetsyr": {
+  "name": "魔王",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 306,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 348,
+   "blockCnt": 1
+  }
+ },
+ "char_4146_nymph": {
+  "name": "妮芙",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 550,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 620,
+   "blockCnt": 1
+  }
+ },
+ "char_4193_lemuen": {
+  "name": "蕾缪安",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 984,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 1128,
+   "blockCnt": 1
+  }
+ },
+ "char_4202_haruka": {
+  "name": "遥",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 398,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 452,
+   "blockCnt": 1
+  }
+ },
+ "char_4204_mantra": {
+  "name": "真言",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 583,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 657,
+   "blockCnt": 1
+  }
+ },
+ "char_4230_mcnist": {
+  "name": "机械师",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 425,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 483,
+   "blockCnt": 3
+  }
+ },
+ "char_4231_clemnt": {
+  "name": "克莱门莎",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 763,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 867,
+   "blockCnt": 2
+  }
+ },
+ "char_4247_oxi": {
+  "name": "塔露拉",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 743,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 831,
+   "blockCnt": 2
+  }
+ },
+ "char_485_pallas": {
+  "name": "帕拉斯",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 577,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 650,
+   "blockCnt": 2
+  }
+ }
+}

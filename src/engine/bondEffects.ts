@@ -55,3 +55,52 @@ export const isEgir = (o: Operator) => o.bondIds.includes(EGIR_BOND);
 export function egirDistinct(board: Operator[]) {
   return new Set(board.filter(isEgir).map((o) => o.name)).size;
 }
+
+export interface OpStat { atk: number; blockCnt: number }
+export type StatLookup = (op: Operator, elite: boolean) => OpStat | null
+export interface DevourRow { eaterId: string; eatenId: string; layers: number; atk: number | null; block: number | null; usesRevive: boolean }
+
+export function devourRows(
+  board: Operator[],
+  pairs: { back: string; front: string }[],
+  elite: Set<string>,
+  stat: StatLookup
+): { planned: DevourRow[]; options: DevourRow[]; revivesUsed: number } {
+  const byId = new Map(board.map((o) => [o.id, o]));
+  const planned: DevourRow[] = [];
+
+  for (const p of pairs) {
+    const back = byId.get(p.back);
+    const front = byId.get(p.front);
+    if (!back || !front || !isEgir(back)) continue;
+    const s = stat ? stat(front, elite.has(front.id)) : null;
+    planned.push({
+      eaterId: p.back,
+      eatenId: p.front,
+      layers: front.tier,
+      atk: s != null ? s.atk : null,
+      block: s != null ? s.blockCnt : null,
+      usesRevive: isEgir(front),
+    });
+  }
+
+  const plannedFronts = new Set(planned.map((r) => r.eatenId));
+  const options: DevourRow[] = [];
+
+  for (const o of board) {
+    if (isEgir(o) || plannedFronts.has(o.id)) continue;
+    const s = stat ? stat(o, elite.has(o.id)) : null;
+    options.push({
+      eaterId: '',
+      eatenId: o.id,
+      layers: o.tier,
+      atk: s != null ? s.atk : null,
+      block: s != null ? s.blockCnt : null,
+      usesRevive: false,
+    });
+  }
+
+  const revivesUsed = planned.filter((r) => r.usesRevive).length;
+  return { planned, options, revivesUsed };
+}
+

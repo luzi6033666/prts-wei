@@ -12,6 +12,7 @@ import OperationPlanner from '@/components/calculator/OperationPlanner';
 import { PlacementBoard } from '@/components/PlacementBoard';
 import { suggestPlacement } from '@/engine/placement';
 import { CoreStacksCommunity } from './research';
+import { DevourTable } from './DevourTable';
 
 const fmt = (n: number | null | undefined) => (n == null ? '无上限' : Number.isInteger(n) ? String(n) : n.toFixed(1));
 
@@ -95,12 +96,15 @@ export function BondAnalysis({ season, id, full = false }: { season: string; id:
         if (!full) return <Sub title="站位示例"><a className="lnk text-xs" href={`/${season}/guides/bonds/${encodeURIComponent(id.slice(5))}/#analysis`}>在战场格子上查看理论最优阵容的站位示例 →</a></Sub>;
         const res = suggestPlacement(f, t.opIds.map((id) => { const o = op.get(id)!; const rid = o.rangeIds?.base; return { id, name: o.name, position: o.position ?? null, profession: o.profession, isEgir: o.bondIds.includes('bond.egirShip'), range: rid ? (d.season.ranges?.[rid] ?? null) : null }; }), t.pairs ?? []);
         return (
-          <Sub title="站位示例（理论最优阵容）" note={`${m!.code} ${m!.name} · 场地 1；示意，不考虑攻击范围`}>
-            <PlacementBoard field={f} placements={res.placements} names={Object.fromEntries(t.opIds.map((id) => [id, op.get(id)!.name]))} cell={30} />
-            {res.unsatisfied.length > 0 && <p className="mt-1 text-[11px] text-warn">未满足：{res.unsatisfied.map((p) => `${op.get(p.front)?.name} 在 ${op.get(p.back)?.name} 身前`).join('；')}</p>}
-            {t.opIds.some((x) => op.get(x)?.bondIds.includes('bond.egirShip')) && <p className="mt-1 text-[11px] text-warn">【阿戈尔】干员开战时会吞噬身前一格的干员（盟约效果原文）。本示意按阵容计算安排的吞噬排位（见上方“站位”），其余干员不放在阿戈尔身前；没有模拟阿戈尔之间的吞噬先后，也不考虑地形，不能直接当作实战站位；社区的站位规则见 <a className="lnk" href={`/${season}/guides/run/#aegir`}>道中运营 · 阿戈尔的最终站位</a>。</p>}
-            <p className="mt-1 text-[11px] text-dim">{res.notes[0]} 更多战场与场地可在 <a className="lnk" href={`/${season}/calculator/?bonds=${encodeURIComponent([id, g.lineup.partnerId].filter(Boolean).join(','))}`}>阵容计算器</a> 中切换。</p>
-          </Sub>
+          <>
+            <Sub title="站位示例（理论最优阵容）" note={`${m!.code} ${m!.name} · 场地 1；示意，不考虑攻击范围`}>
+              <PlacementBoard field={f} placements={res.placements} names={Object.fromEntries(t.opIds.map((id) => [id, op.get(id)!.name]))} cell={30} />
+              {res.unsatisfied.length > 0 && <p className="mt-1 text-[11px] text-warn">未满足：{res.unsatisfied.map((p) => `${op.get(p.front)?.name} 在 ${op.get(p.back)?.name} 身前`).join('；')}</p>}
+              {t.opIds.some((x) => op.get(x)?.bondIds.includes('bond.egirShip')) && <p className="mt-1 text-[11px] text-warn">【阿戈尔】干员开战时会吞噬身前一格的干员（盟约效果原文）。本示意按阵容计算安排的吞噬排位（见上方“站位”），其余干员不放在阿戈尔身前；没有模拟阿戈尔之间的吞噬先后，也不考虑地形，不能直接当作实战站位；社区的站位规则见 <a className="lnk" href={`/${season}/guides/run/#aegir`}>道中运营 · 阿戈尔的最终站位</a>。</p>}
+              <p className="mt-1 text-[11px] text-dim">{res.notes[0]} 更多战场与场地可在 <a className="lnk" href={`/${season}/calculator/?bonds=${encodeURIComponent([id, g.lineup.partnerId].filter(Boolean).join(','))}`}>阵容计算器</a> 中切换。</p>
+            </Sub>
+            {id === 'bond.egirShip' && <DevourTable season={season} opIds={t.opIds} pairs={t.pairs ?? []} />}
+          </>
         );
       })()}
       <Sub title="叠层路线（运营）"><Phases season={season} phases={g.phases} /></Sub>
