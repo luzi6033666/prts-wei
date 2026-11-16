@@ -4,12 +4,15 @@
  *  2. cross stackers (an operator's parsed trait adds layers to both, or a member of one stacks the other) — data relation
  *  3. event links: one side *produces* a battle/economy event that a trait on the other side *consumes*
  *     (keyword extraction from game text; shown with the evidence snippet; analysis grade D)
+ *  4. bond-effect layers: one bond's own effect adds layers to every active bond (【助力】 +2 / 3 人 +4 each prep
+ *     phase), so the other bond gets them whenever both are active — bond text, no operator needed
  * Generic boosters (most-layers, all-core…) are excluded from pair synergy and reported separately.
  * Scores are guide ratings, not in-game attributes.
  */
 import type { SeasonData, Bond, Operator } from '@/lib/schema';
 import { defaultContext, operatorStacking } from './stacking';
 import { isGenericStacker } from './roles';
+import { allActiveLayerBonus } from './bondEffects';
 
 export interface EventTag { id: string; label: string; producer: RegExp; consumerEvents: string[]; consumerText?: RegExp }
 
@@ -61,6 +64,8 @@ export interface PairAnalysis {
   minSlotsMilestone: number | null;
   crossStackers: { opId: string; direction: 'both' | 'a->b' | 'b->a'; typical: number }[];
   links: EventLink[];
+  /** 【助力】-type link: `from`'s effect gives `to` this many layers per round (boosted = with the bigger phase) */
+  bondEffect: { from: string; to: string; perRound: number; boosted: number | null; boostAt: number | null } | null;
   score: number;
   breakdown: { label: string; value: number; detail: string }[];
   grade: 'S' | 'A' | 'B' | 'C' | 'conditional' | 'not_recommended';
@@ -109,6 +114,8 @@ export function analyzePair(d: SeasonData, aId: string, bId: string, cache = new
       links.push({ tag, label: g.label, producer: { kind: p.kind, id: p.id, name: p.name }, consumer: { kind: c.kind, id: c.id, name: c.name }, evidence: c.raw });
     }
   }
+  const giver = [[A, B], [B, A]].map(([x, y]) => ({ x, y, bonus: allActiveLayerBonus(x) })).find((g) => g.bonus && !g.y.activation.noStack);
+  const bondEffect: PairAnalysis['bondEffect'] = giver ? { from: giver.x.id, to: giver.y.id, perRound: giver.bonus!.base, boosted: giver.bonus!.boosted, boostAt: giver.bonus!.boostAt } : null;
   const slots = minSlots(ca, cb, shared.length);
   const slotsM = mA ? minSlots(mA, cb, shared.length) : null;
   const crossBoth = cross.filter((c) => c.direction === 'both');
@@ -119,18 +126,21 @@ export function analyzePair(d: SeasonData, aId: string, bId: string, cache = new
     { label: '交叉叠层', value: Math.min(crossBoth.length, 3) * 2 + Math.min(cross.length - crossBoth.length, 4) * 0.75, detail: `${crossBoth.length} 名同时叠两边，${cross.length - crossBoth.length} 名单向叠层` },
     { label: '事件联动', value: Math.min(linkOps, 3) * 2, detail: `${links.length} 条产生→消费关系，涉及 ${linkOps} 个消费方` },
     { label: '叠层效率', value: Math.min(stackSum / 8, 3), detail: `前 4 名交叉叠层者典型每回合约 ${stackSum.toFixed(1)} 层（含一次性折算）` },
+    // same scale as 叠层效率 (layers per round / 8): the bond text gives these layers without any extra operator
+    ...(bondEffect ? [{ label: '盟约效果叠层', value: Math.min(bondEffect.perRound / 8, 3), detail: `【${bonds.get(bondEffect.from)!.name}】每回合给【${bonds.get(bondEffect.to)!.name}】+${bondEffect.perRound} 层${bondEffect.boosted ? `（${bondEffect.boostAt} 名时 +${bondEffect.boosted}）` : ''}` }] : []),
     { label: '成型难度', value: slots <= 4 ? 2 : slots <= 5 ? 1.5 : slots <= 6 ? 1 : 0, detail: `同时激活至少需 ${slots} 个战场位${slotsM ? `；${A.name}满 ${mA} 人时需 ${slotsM} 位` : ''}` },
   ];
   const cautions: string[] = [];
   if (bId === 'bond.soloShip' || aId === 'bond.soloShip') cautions.push('【独行】要求场上仅 1 名独行干员，会限制其它成员的上场');
   if (slotsM && slotsM > 8) cautions.push(`${A.name} 满编（${mA} 人）与 ${B.name} 无法在 8 个战场位内同时成立`);
-  if (!shared.length && !cross.length && !links.length) cautions.push('两盟约之间没有干员重合、叠层或事件联动，仅为“各自独立生效”的泛用搭配');
+  if (!shared.length && !cross.length && !links.length && !bondEffect) cautions.push('两盟约之间没有干员重合、叠层或事件联动，仅为“各自独立生效”的泛用搭配');
   const score = breakdown.reduce((s, x) => s + x.value, 0);
   const reasons: string[] = [];
   if (shared.length) reasons.push(`共享干员：${shared.map((o) => o.name).join('、')}`);
   if (crossBoth.length) reasons.push(`双向叠层：${crossBoth.map((c) => d.operators.find((o) => o.id === c.opId)!.name).join('、')}`);
+  if (bondEffect) reasons.push(`盟约效果叠层：【${bonds.get(bondEffect.from)!.name}】休整期结束时所有已激活盟约 +${bondEffect.perRound} 层${bondEffect.boosted ? `（${bondEffect.boostAt} 名不同成员时 +${bondEffect.boosted}）` : ''}，【${bonds.get(bondEffect.to)!.name}】每回合都能拿到`);
   for (const l of links.slice(0, 3)) reasons.push(`事件联动（${l.label}）：${l.producer.name} → ${l.consumer.name}`);
-  return { a: aId, b: bId, sharedOpIds: shared.map((o) => o.id), minSlots: slots, minSlotsMilestone: slotsM, crossStackers: cross, links, score, breakdown, grade: 'C', reasons, cautions };
+  return { a: aId, b: bId, sharedOpIds: shared.map((o) => o.id), minSlots: slots, minSlotsMilestone: slotsM, crossStackers: cross, links, bondEffect, score, breakdown, grade: 'C', reasons, cautions };
 }
 
 /** Analyse every (core, other) pair and assign grades by score percentile. */
@@ -144,10 +154,18 @@ export function analyzeAllPairs(d: SeasonData): PairAnalysis[] {
     res.push(analyzePair(d, a.id, b.id, cache));
   }
   const scored = res.filter((p) => p.score > 0).map((p) => p.score).sort((x, y) => y - x);
-  const q = (f: number) => scored[Math.min(scored.length - 1, Math.floor(scored.length * f))] ?? 0;
+  // score threshold for the top fraction f. A tie group straddling the cut goes to the side that holds most of it:
+  // a plain “score ≥ value at the cut index” put a whole 13-way tie into S (33 S instead of ~20) and flipped all of it
+  // whenever one pair's score moved by a fraction.
+  const q = (f: number) => {
+    if (!scored.length) return 0;
+    const k = Math.min(scored.length - 1, Math.floor(scored.length * f));
+    const v = scored[k], first = scored.indexOf(v), last = scored.lastIndexOf(v);
+    return k - first + 1 >= last - k || first === 0 ? v : scored[first - 1];
+  };
   const [qS, qA, qB] = [q(0.1), q(0.3), q(0.6)];
   for (const p of res) {
-    const hasData = p.sharedOpIds.length || p.crossStackers.length || p.links.length;
+    const hasData = p.sharedOpIds.length || p.crossStackers.length || p.links.length || p.bondEffect;
     if (!hasData) p.grade = 'not_recommended';
     else if (p.minSlotsMilestone && p.minSlotsMilestone > 8 && p.score >= qA) p.grade = 'conditional';
     else p.grade = p.score >= qS ? 'S' : p.score >= qA ? 'A' : p.score >= qB ? 'B' : 'C';

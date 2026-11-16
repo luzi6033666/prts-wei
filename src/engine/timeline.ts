@@ -2,6 +2,9 @@
  * Round timeline for a lineup: cumulative layers per target bond and the round each layer milestone is reached.
  * Model (stated in UI): from `formRound` on, the lineup produces its typical per-round layers; one-shot layers land at
  * formRound. Earlier partial lineups are ignored (conservative). Milestones come from bond text (每N层 / 达到N层).
+ * The last round is the 领袖轮: “领袖轮战斗中无法通过战斗内效果叠加层数” (PRTS 帮助页, C), so that round only gets the
+ * prep-phase part (typical − battle). 联防阶段 is a phase inside every round, not a round of its own: the 作战阶段 before
+ * it still stacks, so it does not remove a round here.
  */
 import type { Bond } from '@/lib/schema';
 import type { LineupMetrics } from './lineup';
@@ -9,13 +12,17 @@ import type { LineupMetrics } from './lineup';
 export interface TimelineRow { round: number; layers: Record<string, number> }
 export interface MilestoneHit { bondId: string; label: string; threshold: number; round: number | null }
 
-export function layerTimeline(m: LineupMetrics, bonds: Bond[], targets: string[], formRound: number, totalRounds: number) {
+export function layerTimeline(m: LineupMetrics, bonds: Bond[], targets: string[], formRound: number, totalRounds: number, bossRound: number | null = totalRounds) {
   const rows: TimelineRow[] = [];
+  const acc: Record<string, number> = {};
   for (let r = 1; r <= totalRounds; r++) {
     const layers: Record<string, number> = {};
     for (const b of targets) {
       const v = m.perBond[b];
-      layers[b] = r < formRound || !v ? 0 : Math.round(v.oneShot + v.typical * (r - formRound + 1));
+      if (r < formRound || !v) { layers[b] = 0; continue; }
+      if (r === formRound) acc[b] = v.oneShot;
+      acc[b] += r === bossRound ? Math.max(0, v.typical - (v.battle ?? 0)) : v.typical;
+      layers[b] = Math.round(acc[b]);
     }
     rows.push({ round: r, layers });
   }

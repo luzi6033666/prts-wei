@@ -320,7 +320,7 @@ function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId
   const mode = d.modes.find((m) => m.id === 'mode.' + modeId);
   const shop = shopTable(mode?.shopLevels as never);
   return (
-    <Box title="回合推演（当前方案）" right={<span className="text-[11px] text-muted">从“成型回合”起按典型叠层累计；成型前的部分阵容不计（保守）</span>}>
+    <Box title="回合推演（当前方案）" right={<span className="text-[11px] text-muted">从“成型回合”起按典型叠层累计；成型前的部分阵容不计（保守）；最后一回合是领袖轮，只计休整期叠层</span>}>
       <div className="mb-2 flex flex-wrap items-center gap-3 text-xs text-muted">
         <label>成型回合 <input type="number" min={1} max={rounds} value={formRound} onChange={(e) => setFormRound(Number(e.target.value))} className="w-12 border border-line2 bg-panel2 px-1 text-ink" /></label>
         <label>模式 <select value={modeId} onChange={(e) => setModeId(e.target.value)} className="border border-line2 bg-panel2 px-1 text-ink">
@@ -328,7 +328,7 @@ function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId
         </select></label>
         <span>总回合 {rounds}（PRTS：标准独立模拟 14 回合，极速模拟 9 回合）</span>
       </div>
-      <div className="overflow-x-auto"><table className="tbl min-w-[560px]"><thead><tr><th>盟约</th>{rows.map((r) => <th key={r.round} className="text-right">{r.round}</th>)}</tr></thead>
+      <div className="overflow-x-auto"><table className="tbl min-w-[560px]"><thead><tr><th>盟约</th>{rows.map((r) => <th key={r.round} className="text-right" title={r.round === rounds ? '领袖轮：战斗内效果不能叠层（PRTS 帮助页），只计休整期叠层' : undefined}>{r.round === rounds ? r.round + ' 领袖' : r.round}</th>)}</tr></thead>
         <tbody>{targets.map((b) => <tr key={b}><td className="whitespace-nowrap">{bondMap.get(b)?.name}</td>{rows.map((r) => <td key={r.round} className={'num text-right ' + (r.round < formRound ? 'text-dim' : '')}>{r.layers[b]}</td>)}</tr>)}</tbody></table></div>
       {hits.length > 0 && <ul className="mt-2 text-xs text-muted">{hits.map((h, i) => <li key={i}>【{bondMap.get(h.bondId)?.name}】{h.label}：{h.round ? `第 ${h.round} 回合` : '本模式内达不到'}</li>)}</ul>}
       {shop.length > 0 && (

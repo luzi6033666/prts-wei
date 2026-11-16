@@ -8,9 +8,10 @@
  *  - Enemies walk on road cells; ground units on road cells can block.
  * Heuristics (labelled in UI, not game data): blockers (重装/近卫/先锋/特种 melee) prefer road cells, ranged prefer
  * non-road cells within 2 tiles of a road; chains of “身前” pairs are laid out in a straight line along their facing.
- *  - 【阿戈尔】: at battle start each 阿戈尔 unit devours the unit in the cell it faces (盟约效果原文, B). Units outside a
- *    “身前” chain are therefore never put in front of an 阿戈尔 unit unless they are 阿戈尔 themselves, and an 阿戈尔 unit is
- *    turned away from non-阿戈尔 neighbours. The devour ORDER between 阿戈尔 units is not modelled.
+ *  - 【阿戈尔】: at battle start each 阿戈尔 unit devours the unit in the cell it faces (盟约效果原文, B). The devours the
+ *    lineup calculation chose arrive here as ordinary “身前” pairs (positional.ts) and are laid out like any chain;
+ *    every other unit — 阿戈尔 included — is kept out of an 阿戈尔's front cell, and an unpaired 阿戈尔 is turned away from
+ *    occupied cells, because an unplanned devour was not counted. The devour ORDER between 阿戈尔 units is not modelled.
  * Ranged units: attack range from range_table (B) — maximise road cells covered. Not modelled: skill range changes, enemy routing/timing, which field each mode uses (field 1 has one bench → assumed single player).
  */
 export type Dir = 'right' | 'left' | 'up' | 'down';
@@ -114,30 +115,27 @@ export function suggestPlacement(field: FieldLite, units: UnitLite[], pairs: { b
   const occupant = new Map<string, string>();
   const egirFront = new Set<string>();
   for (const p of placements) { occupant.set(p.r + ',' + p.c, p.opId); if (byId.get(p.opId)?.isEgir) egirFront.add(frontKey(p)); }
-  const devoursOutsider = (u: UnitLite, r: number, c: number, dir: Dir) => {
-    if (!u.isEgir) return false;
-    const o = occupant.get(frontKey({ r, c, dir }));
-    return !!o && !byId.get(o)?.isEgir;
-  };
+  // units placed from here on have no planned front: anyone in an 阿戈尔's front cell would be an uncounted devour
+  const devoursUnplanned = (u: UnitLite, r: number, c: number, dir: Dir) => !!u.isEgir && occupant.has(frontKey({ r, c, dir }));
   let egirConflicts = 0;
   for (const u of rest) {
     let best: { r: number; c: number; s: number } | null = null;
     for (let r = 0; r < field.height; r++) for (let c = 0; c < field.width; c++) {
       if (used.has(r + ',' + c) || !deployable(r, c, isRanged(u))) continue;
       const s = cellScore(u, r, c) - (goal ? (Math.abs(goal[0] - r) + Math.abs(goal[1] - c)) * 0.01 : 0)
-        - (!u.isEgir && egirFront.has(r + ',' + c) ? 10 : 0);
+        - (egirFront.has(r + ',' + c) ? 10 : 0);
       if (!best || s > best.s) best = { r, c, s };
     }
     if (!best) { unplaced.push(u.id); continue; }
     used.add(best.r + ',' + best.c);
-    if (!u.isEgir && egirFront.has(best.r + ',' + best.c)) egirConflicts++;
+    if (egirFront.has(best.r + ',' + best.c)) egirConflicts++;
     // facing: maximise road cells in attack range; without range data face the nearest road cell
     let dir: Dir = 'right', bd = Infinity;
     const bdir = bestDir(u, best.r, best.c);
     if (bdir.n != null) dir = bdir.dir;
     else for (const d of Object.keys(DV) as Dir[]) for (let k = 1; k <= 3; k++) { const [dr, dc] = DV[d]; if (road.has(best.r + dr * k + ',' + (best.c + dc * k)) && k < bd) { bd = k; dir = d; } }
-    if (devoursOutsider(u, best.r, best.c, dir)) {
-      const safe = (Object.keys(DV) as Dir[]).filter((d) => !devoursOutsider(u, best!.r, best!.c, d))
+    if (devoursUnplanned(u, best.r, best.c, dir)) {
+      const safe = (Object.keys(DV) as Dir[]).filter((d) => !devoursUnplanned(u, best!.r, best!.c, d))
         .sort((a, b) => (covered(u, best!.r, best!.c, b) ?? 0) - (covered(u, best!.r, best!.c, a) ?? 0));
       if (safe.length) dir = safe[0]; else egirConflicts++;
     }
@@ -152,7 +150,7 @@ export function suggestPlacement(field: FieldLite, units: UnitLite[], pairs: { b
   const unsatisfied: PlacementResult['unsatisfied'] = pairs.filter((p) => !holds(p)).map((p) => ({ back: p.back, front: p.front, why: why.get(key(p)) ?? '未能排成一列' }));
   const diyNotes = units.filter((u) => u.diy).map((u) => `自选干员 ${u.name}：按${u.position === 'RANGED' ? '远程' : u.position === 'MELEE' ? '近战' : '未知站位类型（按近战）'}${u.profession && BLOCKER.has(u.profession) && u.position !== 'RANGED' ? '阻挡型' : ''}放置${u.range?.length ? '，朝向按其攻击范围' : '，无攻击范围数据'}`);
   const satisfied = pairs.filter(holds).map((p) => ({ back: p.back, front: p.front }));
-  const egirNotes = units.some((u) => u.isEgir) ? ['【阿戈尔】干员开战时吞噬身前一格的干员（盟约效果原文）：本方案不把非阿戈尔干员排到阿戈尔干员身前（“身前”配对除外），未模拟阿戈尔之间的吞噬顺序。' + (egirConflicts ? `仍有 ${egirConflicts} 处无法避开，请手动调整。` : '')] : [];
+  const egirNotes = units.some((u) => u.isEgir) ? ['【阿戈尔】干员开战时吞噬身前一格的干员（盟约效果原文）：阵容计算安排的吞噬按“身前”配对排成一列；其余干员都不放在阿戈尔身前，未安排吞噬的阿戈尔朝向空格。阿戈尔之间的吞噬先后未模拟。' + (egirConflicts ? `仍有 ${egirConflicts} 处无法避开，请手动调整。` : '')] : [];
   return {
     placements, satisfied, unsatisfied, unplaced,
     notes: [

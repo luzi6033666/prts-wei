@@ -48,7 +48,7 @@ export function MechList({ items, legend }: { items: MechItem[]; legend?: Record
                 <summary className="cursor-pointer text-muted hover:text-ink">证据、影响与来源</summary>
                 <div className="mt-2 space-y-2 border-l border-line2 pl-3">
                   {e.evidence && <div><span className="text-dim">证据：</span><span className="text-muted">{e.evidence}</span></div>}
-                  {e.impact && <div><span className="text-dim">对攻略/计算器的影响：</span><span className="text-muted">{e.impact}</span></div>}
+                  {e.impact && <div><span className="text-dim" title="机制研究给出的建模方案；本站计算器只实现了其中与盟约激活、层数相关的部分">建模建议（研究笔记）：</span><span className="text-muted">{e.impact}</span></div>}
                   <SourceList refs={e.sources} />
                 </div>
               </details>
@@ -56,6 +56,7 @@ export function MechList({ items, legend }: { items: MechItem[]; legend?: Record
           </div>
         );
       })}
+      {items.some((e) => e.impact) && <p className="text-[11px] text-dim">“建模建议”是机制研究写给计算器的方案，不代表已经实现：本站计算器只实现了其中与盟约激活、层数有关的部分，属性、伤害与经济公式都没有实现。</p>}
     </div>
   );
 }

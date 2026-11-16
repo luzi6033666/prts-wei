@@ -15,14 +15,22 @@
  *  - 凛御银灰: front 谢拉格/灵巧 unit's per-battle cap +X%                     [stack_cap_modifier]
  *  - Mon3tr: units in the 8 surrounding tiles cap +X% (assumed: all others)    [stack_cap_modifier]
  *  - 薇薇安娜: other units sharing a bond: cap +N                              [stack_cap_modifier]
+ *  - 【阿戈尔】 devour (bond text): an active 阿戈尔 unit devours whoever stands in front of it at battle start and
+ *    gains layers equal to that unit's tier. The eaten unit takes 5000 physical damage. Only one case is a pure gain:
+ *    an 阿戈尔 eating another 阿戈尔 while the 6-人 revive covers it (“前3名…首次被击倒时立刻复活”). Eating anything else
+ *    takes a unit out of the fight for the whole battle — a combat trade this site cannot weigh (no battle
+ *    simulation) — so such a pair is never arranged; the notes say so instead.
  * Not modelled (shown as notes): 铃兰×投资人 multiplication (unknown → not multiplied), 投资人 ≥100 层 ×3.
  */
 import type { Operator, TraitComponent } from '@/lib/schema';
 import { estimateComponent, estimateSkillCasts, operatorStacking, type StackContext } from './stacking';
+import { EGIR, EGIR_BOND, egirDistinct, isEgir } from './bondEffects';
 
 export type Weights = (bondId: string) => number;
 
-export interface ExtraLayer { bondId: string; typical: number; floor: number; oneShot: number; opId: string; why: string }
+export interface ExtraLayer { bondId: string; typical: number; floor: number; oneShot: number; opId: string; why: string; inBattle: boolean }
+/** 【阿戈尔】 devour context for a lineup: is the bond active, and does the 6-人 revive cover eaten 阿戈尔 units. */
+export interface DevourCtx { active: boolean; revive: boolean }
 export interface Positional {
   pairs: { back: string; front: string; gain: number; why: string[] }[];
   frontOf: Map<string, string>;
@@ -58,7 +66,7 @@ function weighted(est: { bondId: string; typical: number; oneShot: number; tempo
 }
 
 /** value + extra layers produced when `front` stands directly in front of `back`. */
-export function pairValue(back: Operator, front: Operator, elite: Set<string>, ctx: StackContext, w: Weights): { gain: number; extra: ExtraLayer[]; why: string[] } {
+export function pairValue(back: Operator, front: Operator, elite: Set<string>, ctx: StackContext, w: Weights, dv?: DevourCtx): { gain: number; extra: ExtraLayer[]; why: string[] } {
   const eb = elite.has(back.id), ef = elite.has(front.id);
   const sb = specialKinds(back), sf = specialKinds(front);
   const extra: ExtraLayer[] = [];
@@ -82,7 +90,7 @@ export function pairValue(back: Operator, front: Operator, elite: Set<string>, c
     const add = num(back.trait[eb ? 'elite' : 'base'] ?? '', /额外\+(\d+)/, 1);
     for (const e of frontStack()) {
       const t = e.perRoundEvents * add;
-      if (t > 0) extra.push({ bondId: e.bondId, typical: t, floor: e.floor > 0 ? (e.floor / Math.max(e.amount, 1)) * add : 0, oneShot: e.oneShot > 0 ? add : 0, opId: back.id, why: `${back.name}：${front.name} 每次叠层额外 +${add}` });
+      if (t > 0) extra.push({ bondId: e.bondId, typical: t, floor: e.floor > 0 ? (e.floor / Math.max(e.amount, 1)) * add : 0, oneShot: e.oneShot > 0 ? add : 0, opId: back.id, inBattle: e.inBattle, why: `${back.name}：${front.name} 每次叠层额外 +${add}` });
     }
   }
   if (sb.warfarin) {
@@ -90,15 +98,15 @@ export function pairValue(back: Operator, front: Operator, elite: Set<string>, c
     const add = num(raw, /层数\+(\d+)/, 1), cap = num(raw, /至多叠加(\d+)层/, 7);
     const casts = estimateSkillCasts(front, ef, ctx.assumptions).casts;
     const t = Math.min(casts * add, cap);
-    if (t > 0) for (const b of front.bondIds) if (ctx.activeBondIds.has(b)) extra.push({ bondId: b, typical: t, floor: 0, oneShot: 0, opId: back.id, why: `${back.name} 赋予 ${front.name}“开启技能时叠层”（约 ${casts} 次技能，上限 ${cap}）` });
+    if (t > 0) for (const b of front.bondIds) if (ctx.activeBondIds.has(b)) extra.push({ bondId: b, typical: t, floor: 0, oneShot: 0, opId: back.id, inBattle: true, why: `${back.name} 赋予 ${front.name}“开启技能时叠层”（约 ${casts} 次技能，上限 ${cap}）` });
   }
   if (sb.lily) {
     const a = comps(front, ef).filter((c) => c.triggers.includes('on_gain')).flatMap((c) => estimateComponent(c, front, ef, ctx));
-    for (const e of a) if (e.oneShot > 0) extra.push({ bondId: e.bondId, typical: e.oneShot / Math.max(ctx.investorMultiplier, 1), floor: e.oneShot / Math.max(ctx.investorMultiplier, 1), oneShot: 0, opId: back.id, why: `${back.name} 每回合重新触发 ${front.name} 的“获得时”（与【投资人】是否叠乘未知，按不叠乘）` });
+    for (const e of a) if (e.oneShot > 0) extra.push({ bondId: e.bondId, typical: e.oneShot / Math.max(ctx.investorMultiplier, 1), floor: e.oneShot / Math.max(ctx.investorMultiplier, 1), oneShot: 0, opId: back.id, inBattle: false, why: `${back.name} 每回合重新触发 ${front.name} 的“获得时”（与【投资人】是否叠乘未知，按不叠乘）` });
   }
   if (sb.saria) {
     const prep = comps(front, ef).filter((c) => c.triggers.includes('prep_end') && (c.kind === 'add_layers'));
-    for (const c of prep) for (const e of estimateComponent(c, back, eb, ctx)) extra.push({ bondId: e.bondId, typical: e.typical, floor: e.floor, oneShot: 0, opId: back.id, why: `${back.name} 复制 ${front.name} 的“休整期结束时”特质` });
+    for (const c of prep) for (const e of estimateComponent(c, back, eb, ctx)) extra.push({ bondId: e.bondId, typical: e.typical, floor: e.floor, oneShot: 0, opId: back.id, inBattle: false, why: `${back.name} 复制 ${front.name} 的“休整期结束时”特质` });
   }
   if (sb.silverash && front.bondIds.some((b) => /kjerag|skillful/.test(b))) {
     const pct = num(back.trait[eb ? 'elite' : 'base'] ?? '', /\+(\d+)%/, 75) / 100;
@@ -106,11 +114,18 @@ export function pairValue(back: Operator, front: Operator, elite: Set<string>, c
       if (e.ceiling == null || e.reliability === 'fixed') continue;
       const more = Math.floor(e.ceiling * pct);
       const t = e.reliability === 'conditional' ? more * ctx.assumptions.conditionalCapShare : e.typical >= e.ceiling * 0.99 ? more : 0;
-      if (t > 0) extra.push({ bondId: e.bondId, typical: t, floor: 0, oneShot: 0, opId: back.id, why: `${back.name} 使 ${front.name} 每场叠层上限 +${pct * 100}%` });
+      if (t > 0) extra.push({ bondId: e.bondId, typical: t, floor: 0, oneShot: 0, opId: back.id, inBattle: true, why: `${back.name} 使 ${front.name} 每场叠层上限 +${pct * 100}%` });
     }
   }
+  if (dv?.active && isEgir(back)) {
+    // whoever stands here is devoured; unless it is a revived 阿戈尔 it is out of the fight → never arrange it
+    if (!(isEgir(front) && dv.revive)) return { gain: -Infinity, extra: [], why: [] };
+    const tier = front.tier;
+    extra.push({ bondId: EGIR_BOND, typical: tier, floor: tier, oneShot: 0, opId: back.id, inBattle: true, why: `${back.name} 开战吞噬身前的 ${front.name}：【阿戈尔】+${tier} 层（按被吞者等阶）` });
+    why.push(`${front.name} 也是阿戈尔：场上 6 名不同阿戈尔时，前 ${EGIR.reviveQuota} 名被击倒的阿戈尔立刻复活，被吞不损失`);
+  }
   gain += weighted(extra.map((x) => ({ ...x, temporary: false })), w);
-  return { gain, extra, why: [...why, ...extra.map((x) => x.why)] };
+  return { gain, extra, why: [...new Set([...why, ...extra.map((x) => x.why)])] };
 }
 
 export function planPositions(board: Operator[], elite: Set<string>, ctx: StackContext, w: Weights): Positional {
@@ -131,25 +146,42 @@ export function planPositions(board: Operator[], elite: Set<string>, ctx: StackC
     }
   }
   const ctx2: StackContext = { ...ctx, capMod: (id) => capMod.get(id) };
+  const dv: DevourCtx = { active: ctx.activeBondIds.has(EGIR_BOND), revive: ctx.activeBondIds.has(EGIR_BOND) && egirDistinct(board) >= EGIR.revivePhase };
+  const devours = (o: Operator) => dv.active && isEgir(o);
   const cand: { back: Operator; front: Operator; v: ReturnType<typeof pairValue> }[] = [];
   for (const back of board) for (const front of board) {
     if (back.id === front.id) continue;
-    if (!needsFront(back) && !specialKinds(front).behind) continue;
-    const v = pairValue(back, front, elite, ctx2, w);
+    if (!needsFront(back) && !specialKinds(front).behind && !devours(back)) continue;
+    const v = pairValue(back, front, elite, ctx2, w, dv);
     if (v.gain > 0) cand.push({ back, front, v });
   }
   cand.sort((a, b) => b.v.gain - a.v.gain);
   const frontOf = new Map<string, string>(), behindOf = new Map<string, string>();
   const pairs: Positional['pairs'] = [];
   const extra: ExtraLayer[] = [];
+  let revived = 0;
   for (const c of cand) {
     if (frontOf.has(c.back.id) || behindOf.has(c.front.id)) continue;
-    if (frontOf.get(c.front.id) === c.back.id) continue; // no 2-cycles
+    // no cycles: “身前” pairs are laid out as straight lines (placement.ts), a loop can never be satisfied
+    let x: string | undefined = c.front.id, loop = false;
+    while (x) { if (x === c.back.id) { loop = true; break; } x = frontOf.get(x); }
+    if (loop) continue;
+    // an eaten 阿戈尔 is only safe while the revive quota lasts; past it the pair was valued wrongly → skip
+    const eatsEgir = devours(c.back) && isEgir(c.front) && dv.revive;
+    if (eatsEgir && revived >= EGIR.reviveQuota) continue;
+    if (eatsEgir) revived++;
     frontOf.set(c.back.id, c.front.id); behindOf.set(c.front.id, c.back.id);
     pairs.push({ back: c.back.id, front: c.front.id, gain: +c.v.gain.toFixed(2), why: c.v.why });
     extra.push(...c.v.extra);
   }
   if (pairs.length) notes.push('站位配对（谁站在谁身前）为可行性假设：未考虑地形格子与高台/地面限制');
+  if (dv.active) {
+    const eaten = pairs.filter((x) => devours(board.find((o) => o.id === x.back)!));
+    notes.push(eaten.length
+      ? `【阿戈尔】安排了 ${eaten.length} 次“阿戈尔吞阿戈尔”：吞噬方按被吞者等阶叠层；场上 6 名不同阿戈尔时前 ${EGIR.reviveQuota} 名被击倒的阿戈尔立刻复活，所以被吞的一方不损失。吞来的攻击力与阻挡数不在本计算内；阿戈尔之间的吞噬先后与连锁未建模。`
+      : `【阿戈尔】本阵容没有安排吞噬（只在场上 6 名不同阿戈尔、被吞的阿戈尔能复活时安排）。站位时别让干员站在阿戈尔身前，除非你有意拿它换层数。`);
+    notes.push(`吞噬非阿戈尔干员（或没有复活保护的阿戈尔）也能按等阶叠层，但被吞者开战受 ${EGIR.damage} 物理伤害、这场基本无法作战；这是战斗上的取舍，本站不做战斗模拟，所以不替你安排。`);
+  }
   if (board.some((o) => specialKinds(o).lily) && ctx.investorMultiplier > 1) notes.push('【投资人】×铃兰 是否叠乘未知，按不叠乘计');
   return { pairs, frontOf, behindOf, capMod, extra, notes };
 }

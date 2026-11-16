@@ -14,6 +14,10 @@ import { buildRelations } from '@/lib/relations';
 import { planOperation } from '@/engine/promotion';
 import { suggestPlacement } from '@/engine/placement';
 import { resolveDiyPicks, normalizeDiy, type DiyCandidate, type DiyData, type CalcData } from '@/engine/diy';
+import { bondLevelLayers } from '@/engine/bondEffects';
+import { pairValue } from '@/engine/positional';
+import { layerTimeline } from '@/engine/timeline';
+import type { LineupMetrics } from '@/engine/lineup';
 
 let d: SeasonData;
 const op = (name: string): Operator => { const o = d.operators.find((x) => x.name === name); if (!o) throw new Error(name); return o; };
@@ -441,5 +445,100 @@ describe('策略赠送单位与装备类策略', () => {
     expect(bondAffinities(d, s).find((a) => a.bondId === bond('维多利亚'))).toBeUndefined();
     const jes = d.strategies.find((x) => x.name === '集结指示')!;
     expect(bondAffinities(d, jes).find((a) => a.bondId === bond('维多利亚'))?.evidence.some((e) => /携带装备/.test(e.text)) ?? false).toBe(false);
+  });
+});
+
+describe('盟约自身效果带来的层数（助力 / 阿戈尔吞噬）', () => {
+  const egir = () => bond('阿戈尔');
+  const isEgirId = (id: string) => d.operators.find((o) => o.id === id)!.bondIds.includes(egir());
+
+  it('【助力】激活时每个已激活且有层数的盟约 +2，3 名不同助力 +4；未激活不加', () => {
+    const sargon = ['鸿雪', '佩佩', '森蚺'].map(op);
+    const two = bondLevelLayers(computeActivation({ board: [...sargon, op('夏栎'), op('星源')], bonds: d.bonds }), d.bonds);
+    const s2 = two.find((x) => x.bondId === bond('萨尔贡'))!;
+    expect([s2.typical, s2.floor, s2.inBattle]).toEqual([2, 2, false]);
+    const three = bondLevelLayers(computeActivation({ board: [...sargon, op('夏栎'), op('星源'), op('淬羽赫默')], bonds: d.bonds }), d.bonds);
+    expect(three.find((x) => x.bondId === bond('萨尔贡'))!.typical).toBe(4);
+    expect(bondLevelLayers(computeActivation({ board: sargon, bonds: d.bonds }), d.bonds)).toHaveLength(0);
+    for (const x of three) expect(d.bonds.find((b) => b.id === x.bondId)!.activation.noStack).toBeFalsy();
+  });
+
+  it('阵容计算计入【助力】并写明', () => {
+    const board = ['鸿雪', '佩佩', '森蚺', '夏栎', '星源'].map((n) => op(n).id);
+    const l = evaluateLineup(d, { targetBondIds: [bond('萨尔贡')] }, board);
+    expect(l.notes.some((n) => n.startsWith('【助力】休整期结束时') && n.includes('已计入'))).toBe(true);
+    expect(l.metrics.perBond[bond('萨尔贡')].floor).toBeGreaterThanOrEqual(2);
+  });
+
+  it('吞噬：只安排有复活保护的“阿戈尔吞阿戈尔”，收益 = 被吞者等阶；吞其他干员不安排', () => {
+    const ctx = defaultContext(d);
+    const w = (b: string) => (b === egir() ? 1 : 0);
+    const eater = op('斯卡蒂'), food = op('鸿雪'), mate = op('克莱门莎');
+    const eat = pairValue(eater, mate, new Set(), ctx, w, { active: true, revive: true });
+    expect(eat.extra.find((x) => x.bondId === egir())?.typical).toBe(mate.tier);
+    expect(eat.gain).toBeGreaterThan(0);
+    expect(eat.why.some((x) => x.includes('复活'))).toBe(true);
+    // eaten unit would sit the battle out: never arranged
+    expect(pairValue(eater, food, new Set(), ctx, w, { active: true, revive: true }).gain).toBe(-Infinity);
+    expect(pairValue(eater, mate, new Set(), ctx, w, { active: true, revive: false }).gain).toBe(-Infinity);
+    // standalone views (no devour context) never add devour layers
+    expect(pairValue(eater, food, new Set(), ctx, w).extra.some((x) => x.bondId === egir())).toBe(false);
+  });
+
+  it('阵容计算：不足 6 名阿戈尔时不安排吞噬，也不再当作冲突', () => {
+    const board = ['斯卡蒂', '深巡', '乌尔比安', '鸿雪', '佩佩'].map((n) => op(n).id);
+    const l = evaluateLineup(d, { targetBondIds: [egir()] }, board);
+    expect((l.pairs ?? []).filter((p) => isEgirId(p.back))).toHaveLength(0);
+    expect(l.conflicts.some((c) => c.includes('吞噬'))).toBe(false);
+    expect(l.notes.some((n) => n.includes('没有安排吞噬'))).toBe(true);
+  });
+
+  it('6 名不同阿戈尔：安排“阿戈尔吞阿戈尔”，至多 3 次，并计入层数', () => {
+    const all = ['斯卡蒂', '深巡', '乌尔比安', '歌蕾蒂娅', '克莱门莎', '水月', '幽灵鲨', '归溟幽灵鲨'].map((n) => op(n).id);
+    const l = evaluateLineup(d, { targetBondIds: [egir()] }, all);
+    const dv = (l.pairs ?? []).filter((p) => isEgirId(p.back));
+    expect(dv.length).toBeGreaterThan(0);
+    expect(dv.length).toBeLessThanOrEqual(3);
+    for (const p of dv) expect(isEgirId(p.front)).toBe(true);
+    expect(l.notes.some((n) => n.includes('阿戈尔吞阿戈尔'))).toBe(true);
+  });
+
+  it('回合推演：最后一回合（领袖轮）只计休整期叠层', () => {
+    const m = { perBond: { x: { typical: 10, floor: 0, oneShot: 5, battle: 6 } } } as unknown as LineupMetrics;
+    expect(layerTimeline(m, [], ['x'], 1, 3).rows.map((r) => r.layers.x)).toEqual([15, 25, 29]);
+    expect(layerTimeline(m, [], ['x'], 2, 3).rows.map((r) => r.layers.x)).toEqual([0, 15, 19]);
+  });
+
+  it('组合评分：核心盟约 × 助力 计入“盟约效果叠层”，不再判为无联动', () => {
+    const p = analyzePair(d, bond('伊比利亚'), bond('助力'));
+    expect(p.bondEffect?.perRound).toBe(2);
+    expect(p.reasons.some((r) => r.startsWith('盟约效果叠层'))).toBe(true);
+    expect(p.cautions.some((c) => c.includes('没有干员重合'))).toBe(false);
+    for (const x of analyzeAllPairs(d).filter((x) => x.b === bond('助力'))) expect(x.grade).not.toBe('not_recommended');
+    expect(analyzePair(d, bond('伊比利亚'), bond('独行')).bondEffect).toBeNull();
+  });
+
+  it('组合分级：S 约占前 10%，同分组不会整组挤进 S', () => {
+    const all = analyzeAllPairs(d);
+    const n = all.filter((x) => x.score > 0).length;
+    expect(all.filter((x) => x.grade === 'S').length).toBeLessThanOrEqual(Math.ceil(n * 0.15));
+  });
+
+  it('站位：安排的吞噬对象在阿戈尔身前，其余干员（含阿戈尔）不在阿戈尔身前', () => {
+    const field = { width: 5, height: 3, grid: ['BBBBB', 'BCCCB', 'BBBBB'], palette: [{ ch: 'B', kind: 'fence', deploy: 'any' }, { ch: 'C', kind: 'road', deploy: 'any' }] };
+    const units = [
+      { id: 'e1', name: 'E1', position: 'MELEE', profession: 'WARRIOR', isEgir: true },
+      { id: 'e2', name: 'E2', position: 'MELEE', profession: 'WARRIOR', isEgir: true },
+      { id: 'f', name: 'F', position: 'RANGED', profession: 'CASTER' },
+      { id: 'x', name: 'X', position: 'MELEE', profession: 'TANK' },
+      { id: 'y', name: 'Y', position: 'MELEE', profession: 'TANK', isEgir: true },
+    ];
+    const r = suggestPlacement(field, units, [{ back: 'e1', front: 'f' }]);
+    const at = new Map(r.placements.map((p) => [p.opId, p]));
+    const DV = { right: [0, 1], left: [0, -1], up: [-1, 0], down: [1, 0] } as const;
+    const frontCell = (id: string) => { const p = at.get(id)!; const [dr, dc] = DV[p.dir]; return (p.r + dr) + ',' + (p.c + dc); };
+    expect(frontCell('e1')).toBe(at.get('f')!.r + ',' + at.get('f')!.c);
+    const occ = new Map(r.placements.map((p) => [p.r + ',' + p.c, p.opId]));
+    for (const id of ['e2', 'y']) expect(occ.get(frontCell(id)), id + ' 身前不应有人').toBeUndefined();
   });
 });

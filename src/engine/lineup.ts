@@ -18,6 +18,7 @@ import { defaultContext, operatorStacking, estimateComponent, type StackContext 
 import { operatorRoles, isGenericStacker, type Role } from './roles';
 import { planPositions, isInteractionUnit } from './positional';
 import { withDiy, isDiyId, type CalcData, type DiyCandidate } from './diy';
+import { bondLevelLayers } from './bondEffects';
 
 export type Objective = 'overall' | 'fastest_stacking' | 'lowest_cost' | 'easiest' | 'power' | 'multi_bond' | 'full_bond';
 export const OBJECTIVES: { id: Objective; label: string; desc: string }[] = [
@@ -63,7 +64,8 @@ export interface LineupMetrics {
   stackFloor: number;
   stackCeiling: number | null;
   oneShot: number;
-  perBond: Record<string, { typical: number; floor: number; oneShot: number }>;
+  /** battle = the part of typical gained inside the battle (none of it in the 领袖轮) */
+  perBond: Record<string, { typical: number; floor: number; oneShot: number; battle: number }>;
   roundsToTarget: Record<string, number | null>;
   cost: number;
   maxTier: number;
@@ -142,6 +144,7 @@ export const LIMITATIONS = [
   '技能类叠层按自然回复技力模型估算开启次数，攻击/受击回复技力的技能为近似值。',
   '加算/乘算等属性公式不参与本计算；本计算只处理盟约激活与层数。',
   '【调和】激活人数+1 的作用范围、投资人 100 层后的 3 次触发等按文本最直接的解释处理，详见机制研究页。',
+  '盟约自身效果带来的层数已计入：【助力】休整期结束时所有已激活盟约 +2（3 名助力 +4）；【阿戈尔】吞噬按被吞者等阶叠层，只安排 6 名阿戈尔时“阿戈尔吞阿戈尔”（前 3 名被击倒的阿戈尔复活，不损失）；吞其他干员会让它这场无法作战，本站不做战斗模拟，不安排。【乌萨斯】击倒得到的是临时层数，不计。',
 ];
 
 export const DIY_LIMITATION = '自选干员只按 diy.json 给出的阶级、价格与盟约参与激活和评分；自选干员没有卫戍特质组件，叠层按 0 计；技能未建模。';
@@ -210,23 +213,30 @@ export function evaluate(p: Prepared, opIds: string[]): Lineup {
   const baseCtx: StackContext = { ...defaultContext(p.d), activeBondIds: active, board: opIds, assumptions: p.a, investorMultiplier: investor, mostLayersBondId: p.primary };
   const pos = planPositions(board, p.elite, baseCtx, w);
   const ctx: StackContext = { ...baseCtx, frontOf: (id) => pos.frontOf.get(id), behindOf: (id) => pos.behindOf.get(id), capMod: (id) => pos.capMod.get(id) };
-  const perBond: LineupMetrics['perBond'] = Object.fromEntries(t.map((b) => [b, { typical: 0, floor: 0, oneShot: 0 }]));
+  const perBond: LineupMetrics['perBond'] = Object.fromEntries(t.map((b) => [b, { typical: 0, floor: 0, oneShot: 0, battle: 0 }]));
   let ceiling: number | null = 0;
   for (const o of board) {
     const s = operatorStacking(o, p.elite.has(o.id), ctx);
     for (const [b, v] of Object.entries(s.byBond)) {
       if (!perBond[b]) continue;
-      perBond[b].typical += v.typical; perBond[b].floor += v.floor; perBond[b].oneShot += v.oneShot;
+      perBond[b].typical += v.typical; perBond[b].floor += v.floor; perBond[b].oneShot += v.oneShot; perBond[b].battle += v.battle;
       ceiling = ceiling == null || v.ceiling == null ? null : ceiling + v.ceiling;
     }
   }
-  for (const x of pos.extra) if (perBond[x.bondId]) { perBond[x.bondId].typical += x.typical; perBond[x.bondId].floor += x.floor; perBond[x.bondId].oneShot += x.oneShot; }
+  // positional extras (incl. 【阿戈尔】 devour gains and the eaten unit's lost layers) and bond-level layers (【助力】)
+  const bondLayers = bondLevelLayers(bondStates, p.d.bonds);
+  for (const x of [...pos.extra, ...bondLayers]) if (perBond[x.bondId]) {
+    const v = perBond[x.bondId];
+    v.typical += x.typical; v.floor += x.floor; v.oneShot += x.oneShot; if (x.inBattle) v.battle += x.typical;
+  }
+  for (const v of Object.values(perBond)) { v.typical = Math.max(0, v.typical); v.floor = Math.max(0, v.floor); v.battle = Math.max(0, Math.min(v.battle, v.typical)); }
   // equipment carried by a member of the primary target (assumption)
   for (const e of p.equipment) for (const c of e.components.base) {
     const carrier = board.find((o) => p.primary && o.bondIds.includes(p.primary)) ?? board[0];
     if (!carrier) break;
-    for (const est of estimateComponent(c, carrier, false, ctx)) if (perBond[est.bondId]) {
+    for (const est of estimateComponent(c, carrier, false, ctx)) if (perBond[est.bondId] && !est.temporary) {
       perBond[est.bondId].typical += est.typical; perBond[est.bondId].oneShot += est.oneShot; perBond[est.bondId].floor += est.floor;
+      if (est.inBattle) perBond[est.bondId].battle += est.typical;
     }
   }
   const sum = (k: 'typical' | 'floor' | 'oneShot') => Object.values(perBond).reduce((s, v) => s + v[k], 0);
@@ -262,11 +272,11 @@ export function evaluate(p: Prepared, opIds: string[]): Lineup {
   const conflicts: string[] = [];
   const solo = bondStates.find((s) => s.bondId === 'bond.soloShip');
   if (solo && solo.count > 1) conflicts.push('多名【独行】干员同时在场，【独行】失效');
-  if (board.some((o) => o.bondIds.includes('bond.egirShip')) && active.has('bond.egirShip')) conflicts.push('【阿戈尔】战斗开始时会吞噬身前一格干员（5000 物理伤害），需安排站位');
   const notes: string[] = [...pos.notes];
   for (const o of board) if (isDiyId(o.id)) notes.push(`自选干员 ${o.name}：按 ${o.tier} 阶、盟约 ${o.bondIds.map((b) => p.d.bonds.find((x) => x.id === b)?.name ?? b).join('/') || '无'} 计入激活（自选盟约归属可信度 ${o.confidence}）；无卫戍特质，不产生叠层`);
   for (const pr of pos.pairs) notes.push(`站位：${p.ops.get(pr.front)!.name} 站在 ${p.ops.get(pr.back)!.name} 身前 — ${pr.why[0] ?? ''}`);
   if (investor > 1) notes.push('【投资人】已激活：“获得时”类特质按触发 2 次计算（≥100 层的 3 次未计入）');
+  for (const why of new Set(bondLayers.filter((x) => t.includes(x.bondId)).map((x) => x.why))) notes.push(why + '（已计入每回合叠层）');
   const mani = bondStates.find((s) => s.bondId === 'bond.maniShip');
   if (mani?.active) for (const s of bondStates) if (t.includes(s.bondId) && s.distinct < s.required && s.active) notes.push(`【${s.name}】仅 ${s.distinct} 名成员，靠【调和】+1 激活`);
   for (const s of p.strategies) for (const r of s.bondEffectReplacements ?? []) if (r.bondId && t.includes(r.bondId)) notes.push(`策略「${s.name}」会替换【${p.d.bonds.find((b) => b.id === r.bondId)?.name}】的效果（${r.fromEffectId} → ${r.toEffectId}）；激活与层数计算不受影响`);

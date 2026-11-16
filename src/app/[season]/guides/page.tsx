@@ -157,7 +157,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         </div>
       </Section>
 
-      <Section code="05" title="强度排行榜（叠层效率）" note="按典型每回合叠层排序；依赖可调假设，非实测">
+      <Section code="05" title="叠层速度排行" note="按典型每回合叠层排序，不是强度：不同盟约每层的价值不同（如炎每层攻击 +0.9%，坚守每层全体生命 +1.2%），不能跨盟约比较；依赖可调假设，非实测">
         <TableWrap>
           <table className="tbl"><thead><tr><th>#</th><th>干员</th><th>盟约</th><th className="text-right">典型/回合</th><th>可靠性</th></tr></thead>
             <tbody>{st.highEfficiency.map((x, i) => (<tr key={x.opId + x.bondId}><td className="num">{i + 1}</td><td><OpLink season={season} id={x.opId} /></td><td><BondLink season={season} id={x.bondId} /></td><td className="num text-right text-accent">{x.typical}</td><td className="text-xs text-muted">{RELIABILITY_LABEL[x.reliability as Reliability] ?? x.reliability}</td></tr>))}</tbody></table>

@@ -429,7 +429,7 @@
     }
    ],
    "evidence": "raw/help.wiki 第165、182行；raw/guicheng.wiki 第631行。",
-   "impact": "计算器：领袖轮和联防阶段的战斗内叠层计为 0。"
+   "impact": "计算器（已实现）：回合推演的最后一回合是领袖轮，只计休整期叠层。联防阶段是每回合作战阶段之后的一段，不单独占回合，不影响按回合的估算。"
   },
   {
    "id": "mech.stack.invest",
@@ -489,7 +489,7 @@
     }
    ],
    "evidence": "三者都写 event=SERVER_GAIN，倍数规则在服务器端。",
-   "impact": "计算器（保守假设）：铃兰和御守之力触发按 1 次计，不乘投资人倍数；界面提供“乘倍”开关并标注未知。"
+   "impact": "计算器（保守假设）：铃兰和御守之力触发按 1 次计，不乘投资人倍数；计算器没有提供切换开关，按未知处理。"
   },
   {
    "id": "mech.interaction.strategy_replace",
@@ -773,7 +773,7 @@
     }
    ],
    "evidence": "eat_mark：AssignAttributeRawDataIntoBlackboard(ATK/BLOCK_CNT) 写入吞噬者共享黑板 egir_bond_atk/egir_bond_block_cnt；FixedValueDamage(PHYSICAL, damage_value=5000)；FilterByCharacterSharedBlackboard(egir_band_equip_extra) 控制是否加 HP。",
-   "impact": "计算器：阿戈尔攻击力 = (自身基础×(1+Σ%)) + 被吞者原始攻击力；连锁时只传原始值（假设）；吞噬顺序按部署顺序（假设）。"
+   "impact": "计算器（已实现）：吞噬按“谁站在哪名阿戈尔身前”安排，吞噬方叠加被吞者等阶的层数。只安排场上 6 名不同阿戈尔时的“阿戈尔吞阿戈尔”（至多 3 次，被吞的一方复活）；吞其他干员会让它这场无法作战，属于战斗取舍，计算器不做战斗模拟，不安排。吞来的攻击力与阻挡数没有计算；阿戈尔之间的吞噬先后与连锁未建模。"
   },
   {
    "id": "mech.deploy.kazimierz_counter",
@@ -1358,7 +1358,7 @@
     }
    ],
    "evidence": "DEF MULTIPLIER；ON_OWNER_FINISH CreateCardBuff(UNTIL_NEXT_SPAWN, isRatio, respawn_time=-0.3)；bond_activated_add_layer{layer:2, more_layer:4, count:3}。",
-   "impact": "计算器：每回合给每个已激活盟约 +2/+4 层。"
+   "impact": "计算器（已实现）：每回合给每个已激活且有层数的盟约 +2 层（3 名不同【助力】干员时 +4）；盟约组合评分也计入这一项。"
   },
   {
    "id": "mech.bond.visi",

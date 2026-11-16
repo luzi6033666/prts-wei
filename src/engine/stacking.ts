@@ -32,6 +32,9 @@ export interface StackEstimate {
   perRoundEvents: number;
   /** layers per single event */
   amount: number;
+  /** gained during the battle itself (not in the prep phase / on gain). The 领袖轮 battle grants none of these
+   *  (PRTS 帮助页：领袖轮战斗中无法通过战斗内效果叠加层数). */
+  inBattle: boolean;
 }
 
 /** Context in which an operator's trait is evaluated. */
@@ -229,9 +232,10 @@ export function estimateComponent(c: TraitComponent, op: Operator | null, elite:
   if (c.worksInDeck) notes.push('在整备区也生效，不占战场位置');
   if (c.kind === 'convert_temp_layers') notes.push('将临时层数转化为固定层数，不新增层数总量');
   const perRoundEvents = typical > 0 ? (amount > 0 ? typical / amount : 0) : 0;
+  const inBattle = (['in_battle', 'battle_start', 'battle_end'] as const).some((t) => trig.includes(t));
   return targets.map((bondId) => ({
     bondId, oneShot, floor, typical, ceiling, temporary: !!c.temporary,
-    reliability: rel, requiresActive: !!c.requiresActive, usedAssumptions: [...used], notes, raw: c.raw, perRoundEvents, amount,
+    reliability: rel, requiresActive: !!c.requiresActive, usedAssumptions: [...used], notes, raw: c.raw, perRoundEvents, amount, inBattle,
   })).filter((e) => !e.requiresActive || ctx.activeBondIds.has(e.bondId) || ctx.activeBondIds.size === 0);
 }
 
@@ -240,7 +244,7 @@ export interface OperatorStacking {
   elite: boolean;
   estimates: StackEstimate[];
   /** per bond totals */
-  byBond: Record<string, { oneShot: number; floor: number; typical: number; ceiling: number | null; reliability: Reliability }>;
+  byBond: Record<string, { oneShot: number; floor: number; typical: number; ceiling: number | null; reliability: Reliability; battle: number }>;
   relativeTargets: boolean;
   worksInDeck: boolean;
 }
@@ -252,8 +256,9 @@ export function operatorStacking(op: Operator, elite: boolean, ctx: StackContext
   const order: Reliability[] = ['fixed', 'state', 'skill', 'conditional'];
   for (const e of estimates) {
     if (e.temporary) continue;
-    const b = (byBond[e.bondId] ??= { oneShot: 0, floor: 0, typical: 0, ceiling: 0, reliability: 'fixed' });
+    const b = (byBond[e.bondId] ??= { oneShot: 0, floor: 0, typical: 0, ceiling: 0, reliability: 'fixed', battle: 0 });
     b.oneShot += e.oneShot; b.floor += e.floor; b.typical += e.typical;
+    if (e.inBattle) b.battle += e.typical;
     b.ceiling = b.ceiling == null || e.ceiling == null ? null : b.ceiling + e.ceiling;
     if (order.indexOf(e.reliability) > order.indexOf(b.reliability)) b.reliability = e.reliability;
   }
