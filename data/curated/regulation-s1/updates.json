@@ -2,7 +2,7 @@
  "_meta": {
   "grade": "D",
   "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串，且概括里的数字都能在引文中找到（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
-  "lastRun": "2026-11-17T06:20+08:00",
+  "lastRun": "2026-11-18T06:20+08:00",
   "runs": [
    {
     "at": "2026-11-14T23:29+08:00",
@@ -58,10 +58,610 @@
     "models": [
      "gemini-3.8-flash-medium"
     ]
+   },
+   {
+    "at": "2026-11-18T06:20+08:00",
+    "newDocuments": 11,
+    "postsWithClaims": 10,
+    "claims": 36,
+    "rejectedClaims": 7,
+    "failedBatches": 0,
+    "models": [
+     "gemini-3.8-flash-medium"
+    ]
    }
   ]
  },
  "posts": [
+  {
+   "postId": "skland:6495844",
+   "url": "https://www.skland.com/article?id=6495844",
+   "title": "卫戍协议小刻也能看懂的二本大丑无主盟约轮椅攻略",
+   "author": "泠漠澪默",
+   "date": "2026-11-18",
+   "platform": "森空岛",
+   "addedAt": "2026-11-18",
+   "claims": [
+    {
+     "type": "operator_value",
+     "archetype": "二本精灵流大丑",
+     "subject": "简易通讯仪",
+     "phase": "前期/二本",
+     "statement": "简易通讯仪（大哥大）在大丑未升至精二前具有无限高的抓取权重。",
+     "quotes": [
+      {
+       "postId": "skland:6495844",
+       "quote": "首先简易通讯仪（后文简称大哥大）在大丑未精二前权重无限高"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "二本精灵流大丑",
+     "subject": null,
+     "phase": "2回合",
+     "statement": "第2回合买下1块钱装备后直接升级到达2本。",
+     "quotes": [
+      {
+       "postId": "skland:6495844",
+       "quote": "买下一块钱的装备然后直接升本到达二本"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "二本精灵流大丑",
+     "subject": "承曦格雷伊",
+     "phase": "5-6回合",
+     "statement": "第5至6回合是全力寻找核心干员承曦格雷伊与云迹的关键回合。",
+     "quotes": [
+      {
+       "postId": "skland:6495844",
+       "quote": "第五～六回合：这两个回合是疯狂寻找承曦格雷伊 和云迹的回合"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": "二本精灵流大丑",
+     "subject": "暴躁铁皮",
+     "phase": "后期",
+     "statement": "大丑自身惧怕神经损伤眩晕，后期需找遥与夜莺或华法琳凑出聚合盟约来防范眩晕。",
+     "quotes": [
+      {
+       "postId": "skland:6495844",
+       "quote": "大丑还是怕神经损伤眩晕的"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6495834",
+   "url": "https://www.skland.com/article?id=6495834",
+   "title": "卫戍协议运营节奏参考以及建议",
+   "author": "络绎喽",
+   "date": "2026-11-18",
+   "platform": "森空岛",
+   "addedAt": "2026-11-18",
+   "claims": [
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "聚合",
+     "phase": "3本",
+     "statement": "炎国与乌萨斯的核心卡是3本的两个聚合叠层手，可多在3本停留去对4本关键卡。",
+     "quotes": [
+      {
+       "postId": "skland:6495834",
+       "quote": "炎国和乌萨斯的关键卡是3本的两个聚合叠层手，3本也可以分别对4本的仇白、余（以及法华林）和维伊、老爷子"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": null,
+     "phase": null,
+     "statement": "当前版本强度环境下，小盟约的实用性与强度明显强于大阵营盟约。",
+     "quotes": [
+      {
+       "postId": "skland:6495834",
+       "quote": "当前版本明显小盟约强于大盟约"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "叙拉古",
+     "phase": null,
+     "statement": "普通叙拉古、普通萨尔贡、普通谢拉格强度极弱，尽量不要玩，尤其是普通叙拉古。",
+     "quotes": [
+      {
+       "postId": "skland:6495834",
+       "quote": "不推荐普通叙拉古，普通萨尔贡，普通谢拉格，千万别玩。尤其是普通叙拉古"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "职业队策略",
+     "phase": null,
+     "statement": "除歌蕾蒂娅分队表现强劲外，普通职业队策略在终极难度下普遍偏弱。",
+     "quotes": [
+      {
+       "postId": "skland:6495834",
+       "quote": "职业队策略真的好弱啊，感觉就是熟悉玩法用的，真打终极，一玩一个不吱声"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "黍",
+     "phase": null,
+     "statement": "黍的天赋「天有四时」仅需场上加备战席合计有4个岁阵营干员即可触发，无需全上场或名字相异。",
+     "quotes": [
+      {
+       "postId": "skland:6495834",
+       "quote": "黍的天有四时，只要场上和备战席有四个岁干员就行，不一定要上场，也不需要不同"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "economy",
+     "archetype": null,
+     "subject": null,
+     "phase": "2-3回合",
+     "statement": "第2、3回合可选择全部买干员填满战力，稳定击杀收下2-3块钱的怪物，延后至第4回合升本。",
+     "quotes": [
+      {
+       "postId": "skland:6495834",
+       "quote": "可以全部买卡，稳定收2-3块钱的怪，然后4回合再上本"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6495699",
+   "url": "https://www.skland.com/article?id=6495699",
+   "title": "最舒嫩的盟约之一—莱塔尼亚四本流攻略",
+   "author": "幻殇QAQ",
+   "date": "2026-11-18",
+   "platform": "森空岛",
+   "addedAt": "2026-11-18",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "四本莱塔尼亚",
+     "subject": "变形者集群",
+     "phase": null,
+     "statement": "四本莱塔尼亚搭配变形者集群策略，升本花费较少但较依赖发牌运气。",
+     "quotes": [
+      {
+       "postId": "skland:6495699",
+       "quote": "四本莱塔尼亚，变形者集群策略，升本花钱少但是更看发牌员脸色"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "四本莱塔尼亚",
+     "subject": null,
+     "phase": "前期/中期",
+     "statement": "四本莱塔尼亚的升本节奏为3回合升2本，5回合升3本，8回合升4本。",
+     "quotes": [
+      {
+       "postId": "skland:6495699",
+       "quote": "3回合升二本，5回合升三本，8回合升四本"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "四本莱塔尼亚",
+     "subject": "褐果",
+     "phase": null,
+     "statement": "褐果奶量低且基本无法有效治疗元素损伤，任何时期都不建议抓取。",
+     "quotes": [
+      {
+       "postId": "skland:6495699",
+       "quote": "不建议任何时期抓褐果，奶量低，损伤也基本奶不上"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "bili:BV1nusC6pEez",
+   "url": "https://www.bilibili.com/video/BV1nusC6pEez",
+   "title": "卫戍协议森蚺策略-灵巧不屈卡西米尔-十分钟学会，稳过n20，终极抢播报",
+   "author": "无垠深空EV",
+   "date": "2026-11-18",
+   "platform": "B 站",
+   "addedAt": "2026-11-18",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": "灵巧不屈卡西米尔",
+     "subject": "暴躁铁皮",
+     "phase": "BOSS阶段",
+     "statement": "森蚺灵巧不屈卡西米尔适合打大体型BOSS；小体型BOSS上限难追，建议玩正经突袭不屈卡西米尔。",
+     "quotes": [
+      {
+       "postId": "bili:BV1nusC6pEez",
+       "quote": "小体型还是建议玩正经的突袭不屈卡西米尔，这套打法追上限是难，但不追上限又不太好打小体型boss；大体型boss就可以一路创过去了"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6495286",
+   "url": "https://www.skland.com/article?id=6495286",
+   "title": "[卫戍协议：规程] 凛冬“灵巧聚和奇迹”乌萨斯，更多刷新更多机会",
+   "author": "终结之暗",
+   "date": "2026-11-17",
+   "platform": "森空岛",
+   "addedAt": "2026-11-18",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "灵巧聚和奇迹乌萨斯",
+     "subject": "凛冬策略",
+     "phase": null,
+     "statement": "以凛冬策略搭配灵巧、聚合、奇迹与乌萨斯，借助频繁刷新与乌萨斯临时层数提高中后期战斗力。",
+     "quotes": [
+      {
+       "postId": "skland:6495286",
+       "quote": "借助云迹叠灵巧的同时还可以顺便提升奇迹的层数，提供更多的刷新机会，在后期还能提升凛冬的技力回复速度，保证中后期战斗力"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": "灵巧聚和奇迹乌萨斯",
+     "subject": "乌萨斯",
+     "phase": null,
+     "statement": "乌萨斯具备临时层数机制，即使基础层数不高，战斗中也能持续增加攻击力和生命值。",
+     "quotes": [
+      {
+       "postId": "skland:6495286",
+       "quote": "因为乌萨斯有临时层数，即使实际的层数不高，战斗中攻击力和生命还能一直提高"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "灵巧聚和奇迹乌萨斯",
+     "subject": "云迹",
+     "phase": "2本/前期",
+     "statement": "前期可在2本稍作停留寻找核心干员云迹，拿到后立刻升本。",
+     "quotes": [
+      {
+       "postId": "skland:6495286",
+       "quote": "可以稍微在2本待一会找云迹（核心），找到后就立刻升本"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": "灵巧聚和奇迹乌萨斯",
+     "subject": "夜莺",
+     "phase": "BOSS阶段",
+     "statement": "夜莺与塔露拉上场可以激活协防buff，提供减伤与生存能力。",
+     "quotes": [
+      {
+       "postId": "skland:6495286",
+       "quote": "夜莺和塔露拉激活协防buff"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6495236",
+   "url": "https://www.skland.com/article?id=6495236",
+   "title": "卫戍协议终极十连胜留念",
+   "author": "柠檬味的枭",
+   "date": "2026-11-17",
+   "platform": "森空岛",
+   "addedAt": "2026-11-18",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": "复奏流",
+     "subject": "二重奏",
+     "phase": null,
+     "statement": "复奏策略兼具极高的上限提升与下限保障能力，适合速本打法。",
+     "quotes": [
+      {
+       "postId": "skland:6495236",
+       "quote": "复奏可以很高的提高上限，也有一定保证下限的能力"
+      }
+     ],
+     "archetypeId": "community.001"
+    }
+   ]
+  },
+  {
+   "postId": "skland:6494854",
+   "url": "https://www.skland.com/article?id=6494854",
+   "title": "【卫戍协议】我好像知道为啥阵营盟约这么区了",
+   "author": "烟萝离歌",
+   "date": "2026-11-17",
+   "platform": "森空岛",
+   "addedAt": "2026-11-18",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "泛用型策略",
+     "phase": null,
+     "statement": "仅就策略机制而言，泛用型策略提供的额外增益普遍强于盟约型策略。",
+     "quotes": [
+      {
+       "postId": "skland:6494854",
+       "quote": "仅就策略本身而言，毫无疑问是泛用型策略更强"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": null,
+     "phase": null,
+     "statement": "新赛季对老阵营核心盟约进行了削弱改动，玩家普遍反馈强度明显低于往期。",
+     "quotes": [
+      {
+       "postId": "skland:6494854",
+       "quote": "本期卫戍协议老阵营的核心盟约效果都进行了更改，玩家怨声载道，普遍认为改的比之前更弱了"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6494540",
+   "url": "https://www.skland.com/article?id=6494540",
+   "title": "卫戍协议：规程 大变卡西米尔 流派思路分享",
+   "author": "世一卡西米尔",
+   "date": "2026-11-17",
+   "platform": "森空岛",
+   "addedAt": "2026-11-18",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "大变卡西米尔",
+     "subject": "变形者集群",
+     "phase": null,
+     "statement": "大变卡西米尔以变形者集群为策略，分为精准、灵巧和常规三条路线，核心叠层手均为瑕光。",
+     "quotes": [
+      {
+       "postId": "skland:6494540",
+       "quote": "大变卡有三种路线：精准路线、灵巧路线和常规路线，核心叠层手均为瑕光"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "大变卡西米尔",
+     "subject": "玛恩纳",
+     "phase": "4本/后期",
+     "statement": "玛恩纳是卡西米尔本家的终端与绝对输出核心。",
+     "quotes": [
+      {
+       "postId": "skland:6494540",
+       "quote": "［卡西米尔·玛恩纳（4本）］本家终端，输出核心，老马，无需多言"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "大变卡西米尔",
+     "subject": "瑕光",
+     "phase": "3本/中期",
+     "statement": "瑕光是体系的叠层核心与底层逻辑，自身具有什么盟约就能叠对应盟约的层数。",
+     "quotes": [
+      {
+       "postId": "skland:6494540",
+       "quote": "［卡西米尔 突袭·瑕光（3本）］本家叠层核心，本流派真正的底层逻辑，自身有什么盟约就能叠什么盟约"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "大变卡西米尔",
+     "subject": null,
+     "phase": "T5",
+     "statement": "第5回合必须升3本，开始找砾、风丸、森蚺等不屈叠层手及瑕光，凑齐3个不屈叠层手。",
+     "quotes": [
+      {
+       "postId": "skland:6494540",
+       "quote": "无论有没有找到砾，T5都必须升3本，然后就开始找不屈叠层手（砾、风丸、森蚺）和瑕光"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "大变卡西米尔",
+     "subject": null,
+     "phase": "T9",
+     "statement": "无论是否找齐3个不屈叠层手与瑕光，第9回合都必须升4本寻找核心玛恩纳。",
+     "quotes": [
+      {
+       "postId": "skland:6494540",
+       "quote": "无论是否找到3个不屈叠层手+瑕光，第9回合都必须升4本"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": "大变卡西米尔",
+     "subject": "卡西米尔",
+     "phase": "后期",
+     "statement": "本期卡西米尔6盟约提供65%真实伤害，使得玛恩纳面对各类小怪和BOSS都能打出可观输出。",
+     "quotes": [
+      {
+       "postId": "skland:6494540",
+       "quote": "本期卡西米尔的6盟约效果带来了65%的真伤"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": "大变卡西米尔",
+     "subject": "不屈",
+     "phase": "后期",
+     "statement": "叠满204层不屈提供无限复活，3不屈提供全场充能，能助玛恩纳无视全场毒、减伤及高爆发。",
+     "quotes": [
+      {
+       "postId": "skland:6494540",
+       "quote": "204层不屈带来的无限复活甲、3不屈带来的全场充电使得玛恩纳只要正常发育就可以稳定砍飞任何隐秘BOSS"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "ban",
+     "archetype": "大变卡西米尔",
+     "subject": null,
+     "phase": null,
+     "statement": "大变卡西米尔最大的优势是不怕任何ban位，可根据ban位在精准、灵巧或常规路线间灵活切换。",
+     "quotes": [
+      {
+       "postId": "skland:6494540",
+       "quote": "大变卡最大的优势就是不怕任何ban位"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": "大变卡西米尔",
+     "subject": "焰尾策略",
+     "phase": null,
+     "statement": "焰尾策略会将6卡西米尔效果改回上一期老效果，强度非常差，不建议用该策略玩卡西米尔。",
+     "quotes": [
+      {
+       "postId": "skland:6494540",
+       "quote": "焰尾策略会把6卡的盟约效果改成上一期的老6卡，非常区"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6494231",
+   "url": "https://www.skland.com/article?id=6494231",
+   "title": "大变精灵谢，小众又变态",
+   "author": "quietus",
+   "date": "2026-11-17",
+   "platform": "森空岛",
+   "addedAt": "2026-11-18",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "大变精灵谢",
+     "subject": "变形者集群",
+     "phase": null,
+     "statement": "以变形者集群策略玩精准+灵巧+谢拉格盟约，通过佩佩和格雷伊等干员转职进行高额输出。",
+     "quotes": [
+      {
+       "postId": "skland:6494231",
+       "quote": "先讲ban位 谢拉格萨尔贡必须都在(佩佩必须有)，精准灵巧其中一个在就行(这样就有格雷伊"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "ban",
+     "archetype": "大变精灵谢",
+     "subject": "谢拉格",
+     "phase": null,
+     "statement": "大变精灵谢要求谢拉格与萨尔贡（必须有佩佩）都未被ban，且精准与灵巧至少保留其一。",
+     "quotes": [
+      {
+       "postId": "skland:6494231",
+       "quote": "谢拉格萨尔贡必须都在(佩佩必须有)，精准灵巧其中一个在就行(这样就有格雷伊"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "大变精灵谢",
+     "subject": null,
+     "phase": "前期/3回合",
+     "statement": "第3回合升2本并速升4本，通过碰对子获取佩佩、银灰、阿米娅、初雪、纯捷艾雅法拉等干员。",
+     "quotes": [
+      {
+       "postId": "skland:6494231",
+       "quote": "三回合二本，然后速四本。 通过碰对子去碰佩佩，银灰，阿米娅，大初雪，奶羊等卡"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "大变精灵谢",
+     "subject": "初雪",
+     "phase": null,
+     "statement": "小初雪与夜莺必抓，能激活谢拉格与聚合叠层，并触发协防提供20%减伤。",
+     "quotes": [
+      {
+       "postId": "skland:6494231",
+       "quote": "小初雪，夜莺，必抓(这俩能开出协防，提供20％的减伤，还能激活 谢，聚 并叠层"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "economy",
+     "archetype": "大变精灵谢",
+     "subject": "远见",
+     "phase": "中期",
+     "statement": "凑出远见盟约后，让空弦站位在佩佩身后可实现每回合稳定获得2块钱收益。",
+     "quotes": [
+      {
+       "postId": "skland:6494231",
+       "quote": "凑个远见让空弦站佩佩身后一回合拿两块钱了"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
   {
    "postId": "skland:6493469",
    "url": "https://www.skland.com/article?id=6493469",
@@ -123,6 +723,31 @@
       }
      ],
      "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "bili:BV1jEsu6EE54",
+   "url": "https://www.bilibili.com/video/BV1jEsu6EE54",
+   "title": "卫戍规程500杯纪念，目前最满意的一把森蚺",
+   "author": "琉曦年",
+   "date": "2026-11-17",
+   "platform": "B 站",
+   "addedAt": "2026-11-18",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "二本森蚺",
+     "subject": "暴躁铁皮",
+     "phase": null,
+     "statement": "二本森蚺策略表现极其稳定，前中期保底与兜底能力非常强。",
+     "quotes": [
+      {
+       "postId": "bili:BV1jEsu6EE54",
+       "quote": "大概从第四天开始接触二本森蚺，好稳定好爽，每把都在给队友兜底"
+      }
+     ],
+     "archetypeId": "community.002"
     }
    ]
   },
