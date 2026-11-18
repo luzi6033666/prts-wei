@@ -32,6 +32,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import agy_extract as ax  # noqa: E402  (docs(), norm(), extract_json(), PROMPT, BATCH_CHARS)
+import agy_run  # noqa: E402
 
 ROOT = ax.ROOT
 SEASON = 'regulation-s1'
@@ -149,20 +150,21 @@ def select(idx, seen, max_posts):
 
 
 def run_agy(batch_dir, name, model_first):
+    """Read-only agy turn (commands and file writes denied on agy's side, 503 / quota / print-timeout detected — see
+    agy_run.py); the next model is tried when one fails or returns no JSON."""
     prompt = ax.PROMPT.replace('{FILE}', name)
     for model in [model_first] + [m for m in MODELS if m != model_first]:
         try:
-            r = subprocess.run(['agy', '-p', prompt, '--model', model, '--output-format', 'text', '--dangerously-skip-permissions'],
-                               cwd=batch_dir, capture_output=True, text=True, timeout=1800)
-        except subprocess.TimeoutExpired:
-            print(f'[agy] {name} {model}: timeout', flush=True)
+            text, _ = agy_run.run(prompt, batch_dir, [model], timeout=1500, read_only=True, log=lambda m: print(m, flush=True))
+        except RuntimeError as e:      # QuotaExhausted / CapacityError are RuntimeErrors too
+            print(f'[agy] {name} {model}: {str(e)[:200]}', flush=True)
             continue
-        parsed = ax.extract_json(r.stdout)
         with open(os.path.join(batch_dir, name + '.' + model + '.out'), 'w', encoding='utf-8') as f:
-            f.write(r.stdout)
+            f.write(text)
+        parsed = ax.extract_json(text)
         if parsed is not None:
             return parsed, model
-        print(f'[agy] {name} {model}: no JSON ({r.stderr.strip()[-120:]})', flush=True)
+        print(f'[agy] {name} {model}: no JSON', flush=True)
     return None, None
 
 

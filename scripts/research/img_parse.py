@@ -28,6 +28,9 @@ from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import agy_run  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[2]
 SEASON = 'regulation-s1'
 OUT_DIR = REPO / 'raw' / 'community' / 'image_parse'
@@ -542,8 +545,11 @@ TILE_H = 1600        # 长图按这个高度（≤1600 宽的工作图像素）�
 TILE_OVERLAP = 120
 
 
-class QuotaExhausted(RuntimeError):
-    """模型额度用完：当晚停止，不把图片记为失败。"""
+# 模型额度用完 / 服务器没算力（503）：当晚停止或跳过，不把图片记为失败（见 agy_run.py 的说明）
+QuotaExhausted = agy_run.QuotaExhausted
+CapacityError = agy_run.CapacityError
+MIN_GEMINI_WEEKLY = 25      # Gemini 每周额度剩余低于这个百分比就不跑（留给每日更新）
+MIN_GEMINI_5H = 30          # 5 小时窗口剩余低于这个百分比就停
 
 
 def tile_files(annot_path: Path, work: Path) -> list[str]:
@@ -567,21 +573,18 @@ def run_model(work: Path, files: list[str], table: list[dict], lines: list[dict]
     split = '' if len(files) == 1 else f'，因为太长被从上到下切成了 {len(files)} 段（相邻两段有少量重叠，重叠处的内容只写一次）'
     prompt = (PROMPT.replace('{FILES}', '、'.join(files)).replace('{SPLIT}', split)
               .replace('{TABLE}', tab).replace('{OCR}', ocr))
-    quota = 0
-    for model in (MODEL, 'gemini-3.8-flash-high'):
-        try:
-            r = subprocess.run(['timeout', str(timeout), 'agy', '-p', prompt, '--model', model, '--output-format', 'text',
-                                '--dangerously-skip-permissions'], cwd=work, capture_output=True, text=True, timeout=timeout + 30)
-        except subprocess.TimeoutExpired:
-            continue
-        txt = r.stdout.strip()
-        if r.returncode == 0 and txt:
-            return txt, model
-        if re.search(r'RESOURCE_EXHAUSTED|quota', (r.stderr or '') + txt):
-            quota += 1
-    if quota == 2:
-        raise QuotaExhausted('agy 额度用完')
-    raise RuntimeError('agy 没有返回结果')
+    # 只读：agy 侧硬性禁止跑命令和写文件（不只靠提示词），503 连续出现就换模型，见 agy_run.py
+    return agy_run.run(prompt, work, [MODEL, 'gemini-3.8-flash-high'], timeout=timeout, read_only=True,
+                       log=lambda m: print(m, flush=True))
+
+
+def quota_ok() -> tuple[bool, str]:
+    """Gemini 额度是否够跑。查不到额度时按“够”处理（不因 /quota 本身出错而停掉整晚的任务），但写进日志。"""
+    q = agy_run.quota().get('gemini', {})
+    if not q:
+        return True, 'quota unknown'
+    ok = q.get('weekly', 100) >= MIN_GEMINI_WEEKLY and q.get('5h', 100) >= MIN_GEMINI_5H
+    return ok, f"gemini weekly={q.get('weekly')}% 5h={q.get('5h')}%"
 
 
 # ---------------------------------------------------------------------------
@@ -741,7 +744,7 @@ def main() -> None:
         queue = queue[: a.limit]
     ops, names = load_operators(), bond_names()
     t0 = time.time()
-    cnt = {'done': 0, 'failed': 0, 'skipped': 0}
+    cnt = {'done': 0, 'failed': 0, 'skipped': 0, 'deferred': 0, 'capacityStreak': 0}
     stop = threading.Event()
     lock = threading.Lock()
 
@@ -761,6 +764,14 @@ def main() -> None:
             stop.set()
             print(f"{now_iso()} agy 额度用完，停止本次解析（{q['key']} 未计为失败）", flush=True)
             return
+        except CapacityError:
+            with lock:
+                cnt['deferred'] += 1
+                cnt['capacityStreak'] += 1
+                if cnt['capacityStreak'] >= 3:
+                    stop.set()
+            print(f"{now_iso()} {q['key']} 模型没算力（503），留到下次" + ('；连续 3 次，停止本次解析' if stop.is_set() else ''), flush=True)
+            return
         except Exception as e:  # noqa: BLE001
             with lock:
                 cnt['failed'] += 1
@@ -774,15 +785,29 @@ def main() -> None:
                 cnt['skipped'] += 1
                 return
             cnt['done'] += 1
+            cnt['capacityStreak'] = 0
             state.get('failed', {}).pop(q['key'], None)
             save_state(state)
+            recheck = a.auto and cnt['done'] % 10 == 0
+        if recheck:
+            ok, msg = quota_ok()
+            print(f'{now_iso()} 额度复查：{msg}', flush=True)
+            if not ok:
+                stop.set()
+                print('Gemini 额度低于下限，停止本次解析（留给每日更新）', flush=True)
         print(f"{now_iso()} {q['key']} avatars={r['avatars']} ocr={r['lines']} pass={r['pass']} noGuide={r['noGuide']} parts={r['parts']} "
               f"cv={r['cv']}s total={r['sec']}s", flush=True)
 
+    if a.auto:
+        ok, msg = quota_ok()
+        print(f'{now_iso()} 额度：{msg}', flush=True)
+        if not ok:
+            print(f'Gemini 额度低于下限（每周 {MIN_GEMINI_WEEKLY}% / 5 小时 {MIN_GEMINI_5H}%），本次不跑', flush=True)
+            return
     # 头像识别 / OCR 在 CV_LOCK 里串行，只有模型调用（基本是在等网络）并行
     with ThreadPoolExecutor(max_workers=max(1, a.jobs)) as ex:
         list(ex.map(work, queue))
-    print(f"IMG done={cnt['done']} failed={cnt['failed']} skipped={cnt['skipped']} elapsed={round(time.time() - t0)}")
+    print(f"IMG done={cnt['done']} failed={cnt['failed']} deferred={cnt['deferred']} skipped={cnt['skipped']} elapsed={round(time.time() - t0)}")
     sys.exit(1 if cnt['failed'] and not cnt['done'] else 0)
 
 
