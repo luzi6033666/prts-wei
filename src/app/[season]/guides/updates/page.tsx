@@ -24,7 +24,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         sub={<GuideZoneNote kinds={['exp']}>玩家经验。定期检索森空岛与 B 站的新帖，自动抽取结论并逐字核对引文。<b className="text-warn">未经人工复查，尚未并入成套攻略</b>{f._meta.lastRun && <> · 最近检索 <span className="num">{f._meta.lastRun.slice(0, 16).replace('T', ' ')}</span></>}</GuideZoneNote>}
       />
       <div className="mb-4 border-l-2 border-warn/60 bg-panel px-3 py-2 text-xs text-muted">
-        每条先列原帖正文的原句，其下的小字是模型的概括，可能有理解偏差，以原句和原帖为准。引文对不上、或概括里出现引文没有的数字的结论已丢弃{last ? `（最近一次：抽取 ${last.claims} 条，丢弃 ${last.rejectedClaims} 条）` : ''}。视频只读标题与简介，不读画面和语音。
+        每条先列原帖正文的原句，其下的小字是模型的概括，可能有理解偏差，以原句和原帖为准。引文对不上、或概括里出现引文没有的数字的结论已丢弃{last ? `（最近一次：抽取 ${last.claims} 条，丢弃 ${last.rejectedClaims} 条）` : ''}。视频读标题、简介和语音的 AI 转写：来源标「视频语音 AI 转写」的，原句是转写稿里的句子，可能有同音错字或断句不准，以视频为准；视频画面不读。
       </div>
       {f.posts.length === 0 ? <Missing reason="暂无新帖" /> : (
         <Section title={`新帖（${f.posts.length}）`} note="按发帖日期从新到旧">

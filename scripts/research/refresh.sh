@@ -23,6 +23,17 @@ restore() {
   exit 1
 }
 
+# Speech transcripts written by the nightly scripts/research/asr.sh. They are inputs only (never restored or deleted
+# here); they are committed with whatever this run commits, or on their own when nothing else is.
+ASR_DIR=raw/community/video_asr
+add_asr() { [ -d "$ASR_DIR" ] && git add "$ASR_DIR"; return 0; }
+commit_asr() {
+  [ "${MODE:-}" = "--dry" ] && return 0
+  [ -n "$(git status --porcelain -- "$ASR_DIR" 2>/dev/null)" ] || return 0
+  add_asr && git commit -q -m "chore(asr): 视频语音转写 $(date +%F)" && git push -q origin main && echo "committed new speech transcripts"
+}
+MODE=${1:-}
+
 if [ -n "$(git status --porcelain -- src scripts tests package.json)" ]; then
   echo "!! working tree has uncommitted source changes; skipping this run"; exit 1
 fi
@@ -34,11 +45,12 @@ if [ "${NEW:-0}" = "0" ]; then
   if [ -z "$(git status --porcelain -- raw/community/updates/state.json data/curated/regulation-s1/updates.json)" ]; then
     # nothing was processed: drop the crawler's stat-only churn
     git checkout -- raw/community/skland_posts.json raw/community/bili_videos.json 2>/dev/null
+    commit_asr
     echo "no new documents; done"; exit 0
   fi
   # new documents were read but yielded no verifiable claim: record them as seen, nothing to deploy
   if [ "${1:-}" = "--dry" ]; then echo "dry run: new documents processed, no verified claims; not committing"; exit 0; fi
-  git add "${DATA[@]}" raw/community/updates && git commit -q -m "chore(updates): 增量检索 $(date +%F)（无可发布的新结论）" && git push -q origin main
+  git add "${DATA[@]}" raw/community/updates && add_asr && git commit -q -m "chore(updates): 增量检索 $(date +%F)（无可发布的新结论）" && git push -q origin main
   echo "new documents processed, no verified claims; recorded"; exit 0
 fi
 
@@ -51,5 +63,6 @@ if [ "${1:-}" = "--dry" ]; then echo "dry run: gates passed, $NEW new posts; not
 
 npm run -s deploy 2>&1 | tail -4 || restore "deploy failed"
 git add "${DATA[@]}" raw/community/updates data/derived reports/validation
+add_asr
 git commit -q -m "chore(updates): 攻略动态增量更新 $(date +%F)（$NEW 篇新帖，agy 抽取，引文逐字核对）" && git push -q origin main
 echo "===== $(date '+%F %T') published $NEW new posts"

@@ -8,7 +8,8 @@ research layer. Those went through manual review rounds and overrides; new mater
 
 Steps
   crawl    skland_crawl.py / bili_search.py in their incremental mode (existing posts are kept)
-  select   documents not yet in corpus_index.json and not seen by an earlier refresh
+  select   documents not yet in corpus_index.json and not seen by an earlier refresh (agy_extract.docs(): video title/desc,
+           Skland posts, AI transcripts of Skland images, and AI speech transcripts of videos written by the nightly asr.sh)
   index    append them to raw/community/corpus/corpus_index.json (additive only: existing entries are never touched,
            so every quote already published stays checkable)
   extract  agy reads ONLY the new batch files (no web search) with the same prompt as agy_extract.py
@@ -43,7 +44,7 @@ SKLAND_KW = ['卫戍协议', '卫戍协议 规程', '卫戍 攻略', '卫戍 阵
 BILI_KW = ['卫戍协议 规程', '卫戍协议 规程 攻略', '卫戍协议 规程 阵容', '卫戍协议 复奏', '卫戍协议 森蚺', '精灵奥', '卫戍协议 规程等级20', '卫戍协议 指令 推荐']
 GUIDE_HINT = re.compile(r'攻略|阵容|流派|运营|思路|教学|心得|叠层|升本|[一二三四五六1-6]本|分队|盟约|站位|ban|抓')
 MIN_CHARS = 200
-PLATFORM = {'skland': '森空岛', 'skimg': '森空岛（图片 AI 转录）', 'bili': 'B 站'}
+PLATFORM = {'skland': '森空岛', 'skimg': '森空岛（图片 AI 转录）', 'bili': 'B 站', 'biliasr': 'B 站（视频语音 AI 转写）'}
 TYPES = {'archetype', 'timeline', 'operator_value', 'strategy_opinion', 'bond_opinion', 'mechanic', 'ban', 'economy'}
 MAX_PUBLISHED = 300
 

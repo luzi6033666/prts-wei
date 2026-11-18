@@ -29,8 +29,9 @@ def docs():
     out = []
     p = os.path.join(COM, 'bili_videos.json')
     c = jl(os.path.join(COM, 'bili_comments.json')) if os.path.exists(os.path.join(COM, 'bili_comments.json')) else {}
-    if os.path.exists(p):
-        for v in jl(p)['videos']:
+    vids = {v['bvid']: v for v in jl(p)['videos']} if os.path.exists(p) else {}
+    if vids:
+        for v in vids.values():
             txt = '\n'.join(x for x in [v['title'], v.get('desc') or v.get('desc_search') or '', (c.get(v['bvid']) or {}).get('pinned') or ''] if x and x != '-')
             if len(txt) > 40:
                 out.append({'id': 'bili:' + v['bvid'], 'url': v['url'], 'title': v['title'], 'author': v['author'], 'date': v['date'], 'text': txt,
@@ -57,6 +58,20 @@ def docs():
             st = e.get('stats') or {}
             out.append({'id': 'skimg:' + fn[:-3], 'url': e['url'], 'title': (e.get('title') or '') + '（图片 AI 转录）', 'author': e.get('author'), 'date': e['date'],
                         'text': body, 'weight': int(st.get('liked') or 0) * 50 + int(st.get('collected') or 0) * 150})
+    # 视频语音 AI 转写（scripts/research/bili_asr.py）：按 segment 边界切成 ≤5000 字的段，每段一个文档，链接带起始秒
+    adir = os.path.join(COM, 'video_asr')
+    if os.path.isdir(adir):
+        from bili_asr import chunks
+        for fn in sorted(os.listdir(adir)):
+            if not (fn.startswith('BV') and fn.endswith('.json')): continue
+            a = jl(os.path.join(adir, fn))
+            parts = chunks(a.get('segments') or [])
+            v = vids.get(a['bvid']) or {}
+            for k, (start, txt) in enumerate(parts):
+                t = int(start)
+                seg = f'，第 {k + 1}/{len(parts)} 段' if len(parts) > 1 else ''
+                out.append({'id': f"biliasr:{a['bvid']}_{k}", 'url': a['url'] + (f'?t={t}' if t else ''), 'title': (a.get('title') or '') + f'（视频语音 AI 转写{seg}）',
+                            'author': a.get('author'), 'date': a.get('date'), 'text': txt, 'weight': int(v.get('play') or 0)})
     return out
 
 
