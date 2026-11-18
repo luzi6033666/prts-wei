@@ -58,6 +58,20 @@ def docs():
             st = e.get('stats') or {}
             out.append({'id': 'skimg:' + fn[:-3], 'url': e['url'], 'title': (e.get('title') or '') + '（图片 AI 转录）', 'author': e.get('author'), 'date': e['date'],
                         'text': body, 'weight': int(st.get('liked') or 0) * 50 + int(st.get('collected') or 0) * 150})
+    # 一图流解析（scripts/research/img_parse.py）：头像由程序与游戏立绘比对认出，文字逐行与 OCR 核对；旧的 skimg: 转录保留
+    # （已进语料索引的引文要能继续核对），同一张图的新解析用 skimg2: 作为另一份文档
+    idir = os.path.join(COM, 'image_parse')
+    if os.path.isdir(idir):
+        for fn in sorted(os.listdir(idir)):
+            if not fn.endswith('.md'): continue
+            txt = open(os.path.join(idir, fn), encoding='utf-8').read()
+            body = re.sub(r'^(<!--.*?-->\n)+', '', txt, flags=re.S).strip()
+            if body.startswith('NO_GUIDE_TEXT') or len(body) < 60: continue
+            e = posts.get(fn[:-3].rsplit('_', 1)[0])
+            if not e: continue
+            st = e.get('stats') or {}
+            out.append({'id': 'skimg2:' + fn[:-3], 'url': e['url'], 'title': (e.get('title') or '') + '（图片 AI 转录）', 'author': e.get('author'), 'date': e['date'],
+                        'text': body, 'weight': int(st.get('liked') or 0) * 50 + int(st.get('collected') or 0) * 150})
     # 视频语音 AI 转写（scripts/research/bili_asr.py）：按 segment 边界切成 ≤5000 字的段，每段一个文档，链接带起始秒
     adir = os.path.join(COM, 'video_asr')
     if os.path.isdir(adir):

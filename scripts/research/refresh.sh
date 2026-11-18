@@ -25,12 +25,14 @@ restore() {
 
 # Speech transcripts written by the nightly scripts/research/asr.sh. They are inputs only (never restored or deleted
 # here); they are committed with whatever this run commits, or on their own when nothing else is.
+# Image parses written by the nightly scripts/research/img_parse.sh are handled the same way.
 ASR_DIR=raw/community/video_asr
-add_asr() { [ -d "$ASR_DIR" ] && git add "$ASR_DIR"; return 0; }
+IMG_DIR=raw/community/image_parse
+add_asr() { for d in "$ASR_DIR" "$IMG_DIR"; do [ -d "$d" ] && git add "$d"; done; return 0; }
 commit_asr() {
   [ "${MODE:-}" = "--dry" ] && return 0
-  [ -n "$(git status --porcelain -- "$ASR_DIR" 2>/dev/null)" ] || return 0
-  add_asr && git commit -q -m "chore(asr): 视频语音转写 $(date +%F)" && git push -q origin main && echo "committed new speech transcripts"
+  [ -n "$(git status --porcelain -- "$ASR_DIR" "$IMG_DIR" 2>/dev/null)" ] || return 0
+  add_asr && git commit -q -m "chore(asr): 视频语音转写 / 一图流解析 $(date +%F)" && git push -q origin main && echo "committed new transcripts / image parses"
 }
 MODE=${1:-}
 
