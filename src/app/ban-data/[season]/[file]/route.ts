@@ -5,6 +5,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { assetPath } from '@/lib/assets';
 import { loadDerived } from '@/lib/derived';
 import { seasonIds } from '@/lib/view';
 
@@ -19,6 +20,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ season:
   const { season } = await params;
   const p = path.join(process.cwd(), 'data', 'derived', season, 'strategy-affinity.json');
   if (!fs.existsSync(p)) return new Response('strategy-affinity.json 尚未生成', { status: 404 });
-  const data: unknown = JSON.parse(fs.readFileSync(p, 'utf8'));
-  return Response.json(data);
+  const data = JSON.parse(fs.readFileSync(p, 'utf8')) as { strategies?: { strategyId: string }[] };
+  // 策略发起人图标路径（自托管缩略图，见 data/assets/<赛季>.json）
+  const stratImg = Object.fromEntries((data.strategies ?? []).flatMap((s) => { const im = assetPath(season, 'strat', s.strategyId); return im ? [[s.strategyId, im]] : []; }));
+  return Response.json({ ...data, stratImg });
 }

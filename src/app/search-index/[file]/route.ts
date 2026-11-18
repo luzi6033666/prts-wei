@@ -1,5 +1,6 @@
 import { pinyin } from 'pinyin-pro';
 import { buildSearchIndex } from '@/lib/search';
+import { assetPath } from '@/lib/assets';
 import { loadCurated, loadDiy } from '@/lib/data';
 import { aliasesByEntity } from '@/lib/nicknames';
 import type { AliasFile } from '@/lib/schema';
@@ -30,7 +31,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   const docs = buildSearchIndex(d).map((doc) => {
     const p = doc.t === 'event' ? null : py(nameOf.get(doc.id) ?? doc.n);
     const al = aliases.get(doc.id);
-    return { ...doc, ...(p ?? {}), ...(al ? { al } : {}) };
+    const KIND = { op: 'op', strat: 'strat', equip: 'equip' } as const;
+    const im = doc.t in KIND ? assetPath(season, KIND[doc.t as keyof typeof KIND], doc.id) : null;
+    return { ...doc, ...(p ?? {}), ...(al ? { al } : {}), ...(im ? { im } : {}) };
   });
   // 自选干员候选 (data/seasons/<season>/diy.json, C 级：盟约由阵营推导)
   const diy = loadDiy(season);

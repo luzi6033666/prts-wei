@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { Provenance } from '@/components/Sources';
+import { Thumb } from '@/components/Thumb';
 import { DevData, GameText, KV, Missing, PageHead, Section, TableWrap, Tag } from '@/components/ui';
 import { assetPath } from '@/lib/assets';
 import { APPLY_WAY_LABEL, DAMAGE_LABEL, ENEMY_LEVEL_LABEL, MOTION_LABEL, STAT_LABEL, bossSlug, enemyHref, enemyIndex, enemySlug, fmtInt, modesText } from '@/lib/enemies';
@@ -135,7 +136,7 @@ export default async function Page({ params }: P) {
 
   const e = enemy!;
   const evById = new Map(d.events.map((x) => [x.id, x]));
-  const link = (eid: string) => { const x = ix.enemy.get(eid); return x ? <a key={eid} className="lnk" href={enemyHref(season, enemySlug(x))}>{x.name}</a> : <span key={eid} className="num">{eid}</span>; };
+  const link = (eid: string) => { const x = ix.enemy.get(eid); return x ? <a key={eid} className="lnk inline-flex items-center gap-1 align-middle" href={enemyHref(season, enemySlug(x))}><Thumb season={season} kind="enemy" id={x.enemyId} />{x.name}</a> : <span key={eid} className="num">{eid}</span>; };
   const join = (ids: string[]) => ids.map((id, i) => <span key={id + i}>{i > 0 && '、'}{link(id)}</span>);
   return (
     <div>

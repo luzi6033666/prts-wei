@@ -60,6 +60,8 @@ export interface BanPlanData {
   bonds: { id: string; name: string; kind: 'core' | 'additional' }[];
   modes: { id: string; name: string; activeBondIds: string[] }[];
   strategies: StrategyAffinity[];
+  /** strategy id -> thumbnail path, added by the /ban-data route */
+  stratImg?: Record<string, string>;
   /** strategy -> 速览卡 (D, pure extraction). Empty when no linked playbook. */
   scanByStrategy: Record<string, ScanCard[]>;
   /** D-grade community ban notes (default-collapsed panel). */

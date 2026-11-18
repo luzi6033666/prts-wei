@@ -1,3 +1,4 @@
+import { Thumb } from '@/components/Thumb';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import BossHpTable, { type HpRow } from '@/components/BossHpTable';
@@ -39,7 +40,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const bounty = enemies.filter((e) => !e.categories.includes('special'));
   const srcIds = [...new Set([...bosses, ...enemies].flatMap((e) => e.sources.map((s) => s.sourceId)))];
   const allCross = [...bosses, ...enemies].every((e) => e.crossVerified);
-  const lnk = (e: Enemy) => <a href={enemyHref(season, enemySlug(e))} className="hover:text-accent">{e.name}</a>;
+  const lnk = (e: Enemy) => <a href={enemyHref(season, enemySlug(e))} className="inline-flex items-center gap-1 align-middle hover:text-accent"><Thumb season={season} kind="enemy" id={e.enemyId} />{e.name}</a>;
   const chip = (e: Enemy, extra?: ReactNode) => (
     <a key={e.id} href={enemyHref(season, enemySlug(e))} className="flex min-w-0 items-center gap-2 border border-line bg-panel px-2 py-1 hover:border-accent">
       <Icon src={assetPath(season, 'enemy', e.enemyId)} name={e.name} />

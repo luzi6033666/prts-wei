@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { MapGrid, TILE_STYLE } from '@/components/MapGrid';
 import { Provenance } from '@/components/Sources';
 import { DevData, KV, PageHead, Section, Tag } from '@/components/ui';
+import { assetEntry } from '@/lib/assets';
 import { mapSlug, modesText } from '@/lib/enemies';
 import type { GameMap, MapField } from '@/lib/schema';
 import { getView, seasonIds } from '@/lib/view';
@@ -22,15 +23,23 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 const DEPLOY_LABEL: Record<string, string> = { 'any:LOWLAND': '地面可部署格（近战/远程均可）', 'any:HIGHLAND': '高地可部署格（近战/远程均可）', 'ranged:HIGHLAND': '高台（仅远程）', 'melee:LOWLAND': '地面（仅近战）' };
 
-function Field({ f, m }: { f: MapField; m: GameMap }) {
+function Field({ f, m, season }: { f: MapField; m: GameMap; season: string }) {
   const kinds = new Set(f.palette.map((p) => p.kind));
   const terrain = f.palette.filter((p) => p.kind === 'terrain');
   const units = f.units.filter((u) => !u.hidden);
   const unitNames = [...new Set(units.map((u) => u.name ?? u.key))];
   const hiddenN = f.units.length - units.length;
+  const shot = assetEntry(season, 'map', m.id + '_' + f.index);
   return (
     <Section id={'field-' + f.index} title={'场地 ' + f.index} code={m.code + '-' + f.index} note={f.width + ' 列 × ' + f.height + ' 行 · ' + f.levelId}>
-      <div className="max-w-full overflow-x-auto border border-line bg-panel p-2" tabIndex={0} aria-label="地图（可横向滚动）">
+      {shot && (
+        <figure className="mb-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={shot.path} alt={'战场 ' + m.code + ' 场地 ' + f.index + ' 游戏内画面'} width={910} height={512} loading="lazy" decoding="async" className="block h-auto w-full max-w-[910px] border border-line bg-panel2" />
+          <figcaption className="mt-1 text-[11px] text-dim">游戏内画面，图片来自 PRTS 战场一览（<a className="lnk" href={shot.sourceUrl} target="_blank" rel="noopener noreferrer nofollow">原图</a>，版权归上海鹰角网络所有）。下面的格子图由关卡数据绘制，用来对照坐标、出发点和防守点。</figcaption>
+        </figure>
+      )}
+      <div className="max-w-full overflow-x-auto border border-line bg-panel p-2" tabIndex={0} aria-label="地图格子示意（可横向滚动）">
         <MapGrid f={f} cell={30} title={m.code + ' 场地' + f.index} />
       </div>
       <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted">
@@ -94,7 +103,7 @@ export default async function Page({ params }: P) {
             </Section>
           )}
           <p className="mb-2 mt-6 text-xs text-dim">坐标 (行,列)：行号从画面上方 0 开始，列号从左 0 开始。方向依据：关卡文件中每条敌人路线都从出发点走到防守点，且 PRTS 地图截图中整备区位于画面下方。三个场地各自的使用场景未知。</p>
-          {m.fields.map((f) => <Field key={f.index} f={f} m={m} />)}
+          {m.fields.map((f) => <Field key={f.index} f={f} m={m} season={season} />)}
         </div>
         <aside className="space-y-6">
           <Section title="来源" code="03"><Provenance p={m} /></Section>

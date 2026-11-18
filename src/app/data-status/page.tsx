@@ -21,7 +21,7 @@ const PENDING: { item: string; status: string }[] = [
   { item: '修订期禁用的策略名单', status: '等待版本更新 — 官方称修订期会禁用部分策略，但具体名单需等修订期开启才能确认；当前配置表仅有 inactiveModeIds（按模式禁用），无修订期字段，保持监控' },
   { item: '序列Ⅰ内容更新的内容与日期', status: '等待版本更新 — 当前赛季为序列Ⅰ，配置表未收录任何内容更新条目或日期；待官方后续更新后补录' },
   { item: '开服后热更新的数值变动', status: '监控中 — 以当前解包存档为基准尚无数值热更新证据；持续监控解包仓库提交，有变动再逐字段核对' },
-  { item: '图标与头像', status: '已处理 — 本站自托管小尺寸缩略图（≤96px webp，共 481 张：干员头像 143、策略发起人 61、敌人 277，见 public/img/{op,strat,enemy} 与 data/assets/regulation-s1.json）；干员/敌人图标取自 yuanyan3060/ArknightsGameResource 解包素材，策略发起人图标取自 PRTS 文件页；/sources 页署名「版权归上海鹰角网络（Hypergryph）所有，非商业同人识别用途」。未主张官方授权，不提供原图下载' },
+  { item: '图标与头像', status: '已处理 — 本站自托管小尺寸缩略图（≤96px webp，共 551 张：干员头像 143、策略发起人 61、敌人 277、装备 70）和地图游戏内画面 30 张（910×512，每张战场 3 个场地），见 public/img/{op,strat,enemy,equip,map} 与 data/assets/regulation-s1.json；干员/敌人图标取自 yuanyan3060/ArknightsGameResource 解包素材，策略发起人图标、装备图标与地图画面取自 PRTS 文件页；/sources 页署名「版权归上海鹰角网络（Hypergryph）所有，非商业同人识别用途」。未主张官方授权，不提供原图下载' },
 ];
 
 /** 客户端数据 / 社区语料中无依据、保持未知、不猜测填充的项。 */

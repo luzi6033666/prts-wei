@@ -1,3 +1,4 @@
+import { Thumb } from '@/components/Thumb';
 import type { Metadata } from 'next';
 import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { loadCommunity, GroundedList, communityHref } from '@/components/analysis/community';
@@ -55,7 +56,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
               <Section title="按策略（分队）查看打法变种" note="同一策略下的不同打法；带“攻略”标记的已整理成文，“线索 / 不完整”表示来源或章节不足">
                 <div className="grid gap-2 md:grid-cols-2">{[...by.entries()].sort((a, b) => b[1].length - a[1].length).map(([sid, its]) => (
                   <div key={sid} className="border border-line bg-panel p-2 text-xs">
-                    <a className="lnk font-medium" href={href.strat(season, sid) + '#analysis'}>{strat.get(sid)?.name}（{strat.get(sid)?.initiator}）</a>
+                    <a className="inline-flex items-center gap-1 align-middle lnk font-medium" href={href.strat(season, sid) + '#analysis'}><Thumb season={season} kind="strat" id={sid} />{strat.get(sid)?.name}（{strat.get(sid)?.initiator}）</a>
                     <ul className="mt-1 space-y-0.5">{its.map((it) => <li key={it.id}><a className="lnk" href={communityHref(season, it.id)}>{it.name}</a>{guideTag(it.id)}</li>)}</ul>
                   </div>
                 ))}</div>

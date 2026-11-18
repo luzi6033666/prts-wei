@@ -1,3 +1,4 @@
+import { assetPath } from '@/lib/assets';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -129,11 +130,11 @@ export default async function Page({ params }: P) {
       </Section>
 
       <Section title={'关联策略（' + strats.length + '）'} code="04" note="策略效果中点名该干员">
-        {strats.length ? <div className="flex flex-wrap gap-2">{strats.map((x) => <EntityLink key={x.id} to={href.strat(season, x.id)} sub={x.initiator ?? undefined}>{x.name}</EntityLink>)}</div> : <Missing reason="没有策略点名该干员" />}
+        {strats.length ? <div className="flex flex-wrap gap-2">{strats.map((x) => <EntityLink key={x.id} to={href.strat(season, x.id)} img={assetPath(season, 'strat', x.id)} sub={x.initiator ?? undefined}>{x.name}</EntityLink>)}</div> : <Missing reason="没有策略点名该干员" />}
       </Section>
 
       <Section title={'特质涉及的装备（' + equips.length + '）'} code="05">
-        {equips.length ? <div className="flex flex-wrap gap-2">{equips.map((e) => <EntityLink key={e.id} to={href.equip(season, e.id)} sub={tierLabel(e.tier) + '阶'}>{e.name}</EntityLink>)}</div> : <Missing reason="特质未涉及商店装备" />}
+        {equips.length ? <div className="flex flex-wrap gap-2">{equips.map((e) => <EntityLink key={e.id} to={href.equip(season, e.id)} img={assetPath(season, 'equip', e.id)} sub={tierLabel(e.tier) + '阶'}>{e.name}</EntityLink>)}</div> : <Missing reason="特质未涉及商店装备" />}
       </Section>
 
       {mech.length > 0 && (

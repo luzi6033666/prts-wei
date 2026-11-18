@@ -47,7 +47,7 @@ export interface DiyData {
   /** 自选候选用到的攻击范围（diy.json ranges，格式同 season.ranges；只含 season.ranges 中没有的） */
   ranges?: Record<string, [number, number][]>;
 }
-export type CalcData = SeasonData & { diy?: DiyData | null };
+export type CalcData = SeasonData & { diy?: DiyData | null; opImg?: Record<string, string> };
 
 export const isDiyId = (id: string) => id.startsWith('diy.');
 

@@ -1,3 +1,4 @@
+import { assetPath } from '@/lib/assets';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import AnalysisSlot from '@/components/AnalysisSlot';
@@ -46,8 +47,8 @@ export default async function Page({ params }: P) {
 
         <Section title="点名的干员 / 装备" code="02">
           <div className="flex flex-wrap gap-2">
-            {x.operatorRefIds.map((id) => { const o = r.op.get(id); return o ? <EntityLink key={id} to={href.op(season, id)} sub={tierLabel(o.tier) + '阶'}>{o.name}</EntityLink> : null; })}
-            {x.equipmentRefIds.map((id) => { const e = r.equip.get(id); return e ? <EntityLink key={id} to={href.equip(season, id)} sub="装备">{e.name}</EntityLink> : null; })}
+            {x.operatorRefIds.map((id) => { const o = r.op.get(id); return o ? <EntityLink key={id} to={href.op(season, id)} img={assetPath(season, 'op', id)} sub={tierLabel(o.tier) + '阶'}>{o.name}</EntityLink> : null; })}
+            {x.equipmentRefIds.map((id) => { const e = r.equip.get(id); return e ? <EntityLink key={id} to={href.equip(season, id)} img={assetPath(season, 'equip', id)} sub="装备">{e.name}</EntityLink> : null; })}
             {!x.operatorRefIds.length && !x.equipmentRefIds.length && <Missing reason="效果未点名干员或装备" />}
           </div>
         </Section>

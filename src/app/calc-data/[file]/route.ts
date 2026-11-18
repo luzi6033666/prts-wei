@@ -1,6 +1,7 @@
 /**
  * Slim season payload for the client-side calculator (only fields the engine reads + display names).
  */
+import { assetPath } from '@/lib/assets';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getView, seasonIds } from '@/lib/view';
@@ -32,6 +33,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
     equipment: d.equipment.map((e) => ({ id: e.id, name: e.name, tier: e.tier, effect: { base: e.effect.base }, components: e.components, themeBondId: e.themeBondId })),
     maps: (d.maps ?? []).map((m) => ({ id: m.id, code: m.code, name: m.name, fields: m.fields.map((f) => ({ index: f.index, width: f.width, height: f.height, grid: f.grid, palette: f.palette.map((p) => ({ ch: p.ch, kind: p.kind, deploy: p.deploy })), goals: f.goals, spawns: f.spawns, benchSegments: f.benchSegments })) })),
     events: [],
+    // 干员头像路径（自托管缩略图，见 data/assets/<赛季>.json）
+    opImg: Object.fromEntries(d.operators.flatMap((o) => { const p = assetPath(sid, 'op', o.id); return p ? [[o.id, p]] : []; })),
     // 精简：去掉 null/false 字段（客户端按可选字段读取）
     diy: diy && { ...diy, candidates: diy.candidates.map((c) => Object.fromEntries(Object.entries(c).filter(([, v]) => v != null && v !== false))) },
     modes: d.modes.map((m) => ({ id: m.id, name: m.name, code: m.code, type: m.type, difficulty: m.difficulty, unlockText: null, activeBondIds: m.activeBondIds, shopLevels: m.shopLevels })),

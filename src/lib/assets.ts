@@ -14,7 +14,12 @@ function manifest(season: string): Manifest | null {
   }
   return cache.get(season)!;
 }
-/** kind: 'op' | 'strat' | 'enemy'; id: entity id (op.xxx / strat.xxx) or enemyId */
-export function assetPath(season: string, kind: 'op' | 'strat' | 'enemy', id: string): string | null {
+export type AssetKind = 'op' | 'strat' | 'enemy' | 'equip' | 'map';
+/** kind + id: op/strat/equip use the entity id (op.xxx / strat.xxx / equip.xxx), enemy the enemyId, map `<mapId>_<fieldIndex>` (PRTS screenshot) */
+export function assetPath(season: string, kind: AssetKind, id: string): string | null {
   return manifest(season)?.items[kind + ':' + id]?.path ?? null;
+}
+/** Full manifest entry (self-hosted path + where the original came from), for captions that credit the source. */
+export function assetEntry(season: string, kind: AssetKind, id: string): { path: string; source: string; sourceUrl: string } | null {
+  return manifest(season)?.items[kind + ':' + id] ?? null;
 }

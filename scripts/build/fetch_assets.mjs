@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /**
- * Fetch game artwork thumbnails (operator avatars, strategy initiator icons, enemy icons) and self-host them as small webp.
+ * Fetch game artwork (operator avatars, strategy initiator icons, enemy icons, equipment icons as small thumbnails; battlefield
+ * screenshots at 910px) and self-host them as webp.
  * Sources (all artwork © 上海鹰角网络 / Hypergryph; fan, non-commercial use, credited on /sources/):
  *   - yuanyan3060/ArknightsGameResource (avatar/<charId>.png, enemy/<enemyId>.png), pinned to a commit
- *   - PRTS file pages for strategy initiator icons (文件:卫戍协议<season> 策略发起人 <name>.png)
- * Output: public/img/{op,strat,enemy}/<id>.webp + data/assets/<season>.json (id -> {path, source, sourceUrl})
+ *   - PRTS file pages for strategy initiator icons (文件:卫戍协议<season> 策略发起人 <name>.png), equipment icons
+ *     (文件:卫戍协议 道具 <名称>.png) and battlefield maps (文件:卫戍协议规程 战场NN 场地K 地图.png)
+ * Output: public/img/{op,strat,enemy,equip,map}/<id>.webp + data/assets/<season>.json (id -> {path, source, sourceUrl})
  * usage: node scripts/build/fetch_assets.mjs [season]
  */
 import fs from 'node:fs';
@@ -93,8 +95,44 @@ await pool([...new Set(enemyList)], 6, async (eid) => {
   if (b) { await save('enemy', eid, b, 'yuanyan3060/ArknightsGameResource', url, 80); okEn++; }
 });
 
-manifest._meta = { season: SEASON, note: '游戏美术素材版权归上海鹰角网络科技有限公司所有；本站为非商业同人资料站，仅作识别用途的小尺寸缩略图。', generatedAt: new Date().toISOString(),
+// equipment icons from PRTS (文件:卫戍协议 道具 <名称>.png, 164px originals) -> 96px thumbnails
+const equips = seasonFile('equipment.json') ?? [];
+const eqTitle = (e) => '文件:卫戍协议 道具 ' + e.name + '.png';
+const wantEq = equips.filter((e) => !manifest.items['equip:' + e.id]);
+const eqUrls = {};
+for (let i = 0; i < wantEq.length; i += 20) Object.assign(eqUrls, await prtsImage(wantEq.slice(i, i + 20).map(eqTitle)));
+let okEq = 0;
+await pool(equips, 4, async (e) => {
+  if (manifest.items['equip:' + e.id]) { okEq++; return; }
+  const u = eqUrls[eqTitle(e)];
+  if (u) { const b = await fetchBuf(u); if (b) { await save('equip', e.id, b, 'PRTS', u); okEq++; } }
+});
+
+// battlefield screenshots from the PRTS 战场一览 page (文件:<前缀> 战场NN 场地K 地图.png, 910×512), kept at that size
+const MAP_PREFIX = { 'regulation-s1': '卫戍协议规程' };
+const maps = MAP_PREFIX[SEASON] ? seasonFile('maps.json') ?? [] : [];
+const mapTitle = (m, k) => '文件:' + MAP_PREFIX[SEASON] + ' 战场' + m.code.replace('#', '') + ' 场地' + k + ' 地图.png';
+const mapJobs = maps.flatMap((m) => m.fields.map((f) => ({ m, k: f.index, key: 'map:' + m.id + '_' + f.index })));
+const mapUrls = {};
+const wantMap = mapJobs.filter((j) => !manifest.items[j.key]);
+for (let i = 0; i < wantMap.length; i += 20) Object.assign(mapUrls, await prtsImage(wantMap.slice(i, i + 20).map((j) => mapTitle(j.m, j.k))));
+let okMap = 0;
+await pool(mapJobs, 3, async (j) => {
+  if (manifest.items[j.key]) { okMap++; return; }
+  const u = mapUrls[mapTitle(j.m, j.k)];
+  if (!u) return;
+  const b = await fetchBuf(u);
+  if (!b) return;
+  const dir = path.join(ROOT, 'public', 'img', 'map');
+  fs.mkdirSync(dir, { recursive: true });
+  const file = (j.m.id + '_' + j.k).replace(/[^A-Za-z0-9_-]/g, '_') + '.webp';
+  await sharp(b).resize({ width: 910, withoutEnlargement: true }).webp({ quality: 80 }).toFile(path.join(dir, file));
+  manifest.items[j.key] = { path: '/img/map/' + file, source: 'PRTS', sourceUrl: u };
+  okMap++;
+});
+
+manifest._meta = { season: SEASON, note: '游戏美术素材版权归上海鹰角网络科技有限公司所有；本站为非商业同人资料站，干员/策略/装备/敌人图标为仅作识别用途的小尺寸缩略图，地图为 PRTS 战场一览的地图截图。', generatedAt: new Date().toISOString(),
   sources: { yuanyan: RES, prts: 'https://prts.wiki/' } };
 fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 1));
-console.log(`operators ${okOp}/${ops.length}, strategies ${okSt}/${strats.length}, enemies ${okEn}/${enemyList.length}`);
+console.log(`operators ${okOp}/${ops.length}, strategies ${okSt}/${strats.length}, enemies ${okEn}/${enemyList.length}, equipment ${okEq}/${equips.length}, map fields ${okMap}/${mapJobs.length}`);

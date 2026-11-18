@@ -24,6 +24,7 @@ export interface SearchDoc {
   h: string; // href
   py?: string; // full pinyin of the Chinese name (no tones), built at build time
   pi?: string; // pinyin initials
+  im?: string; // thumbnail path (added by the search-index route on the server)
   al?: string[]; // curated player aliases / nicknames (data/curated/<season>/aliases.json, see nicknames.ts)
 }
 

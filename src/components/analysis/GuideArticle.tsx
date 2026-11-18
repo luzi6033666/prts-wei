@@ -3,6 +3,7 @@
  * Layout: attribution line → the playbook itself → example videos (by play count) → credits with quoted sentences.
  * Credits are not collapsed so that [n] anchors work in every browser and the quotes are readable without hover.
  */
+import { Thumb } from '@/components/Thumb';
 import { loadCurated } from '@/lib/data';
 import { href } from '@/lib/format';
 import { OpLink } from './common';
@@ -85,7 +86,7 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
   };
   const Op = ({ o }: { o: OpRef }) => (o.id ? (o.original ? <span title={'原文写作“' + o.original + '”（昵称或图片识别/笔误，已对应到正式名）'}><OpLink season={season} id={o.id} /></span> : <OpLink season={season} id={o.id} />)
     : o.diy ? <a className="chip" href={`/${season}/diy/`} title="自选干员：玩家自带的 5/6 星干员，见自选干员页">{o.name}<small>自选</small></a>
-      : (o.kind === 'strategy' || o.kind === 'strategy-unit') && o.entityId?.startsWith('strat.') ? <a className="chip" href={href.strat(season, o.entityId)} title={o.note}>{o.name}<small>{o.kind === 'strategy' ? '策略' : '策略单位'}</small></a>
+      : (o.kind === 'strategy' || o.kind === 'strategy-unit') && o.entityId?.startsWith('strat.') ? <a className="chip pl-0" href={href.strat(season, o.entityId)} title={o.note}><Thumb season={season} kind="strat" id={o.entityId} />{o.name}<small>{o.kind === 'strategy' ? '策略' : '策略单位'}</small></a>
       : <span className="chip" title={o.note ?? '未能对应到本赛季干员（可能是昵称或识别错误）'}>{o.name}<small>{o.unresolved ? '未确认' : o.offRoster ? '非本赛季' : '？'}</small></span>);
   const OpNote = ({ o }: { o: OpRef }) => (o.note && !o.id ? <span className="text-[11px] text-dim">（{o.note}）</span> : null);
   const H = ({ children }: { children: React.ReactNode }) => <h3 className="mb-1 mt-5 font-medium text-accent">{children}</h3>;

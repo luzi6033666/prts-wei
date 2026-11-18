@@ -1,3 +1,5 @@
+import { Thumb } from '@/components/Thumb';
+import { assetPath } from '@/lib/assets';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import AnalysisSlot from '@/components/AnalysisSlot';
@@ -53,9 +55,9 @@ export default async function Page({ params }: P) {
         <Section title="合成" code="02">
           {fuseWith || fuseResult || fusedFrom.length ? (
             <div className="space-y-2 text-sm">
-              {fuseWith && <div><span className="text-muted">与 </span><EntityLink to={href.equip(season, fuseWith.id)}>{fuseWith.name}</EntityLink><span className="text-muted"> 同时持有</span>{fuseResult && <><span className="text-muted"> → 合成为 </span><EntityLink to={href.equip(season, fuseResult.id)}>{fuseResult.name}</EntityLink></>}</div>}
-              {!fuseWith && fuseResult && <div><span className="text-muted">合成结果 </span><EntityLink to={href.equip(season, fuseResult.id)}>{fuseResult.name}</EntityLink></div>}
-              {fusedFrom.length > 0 && <div><span className="text-muted">由以下装备合成而来：</span>{fusedFrom.map((x) => <EntityLink key={x.id} to={href.equip(season, x.id)}>{x.name}</EntityLink>)}</div>}
+              {fuseWith && <div><span className="text-muted">与 </span><EntityLink to={href.equip(season, fuseWith.id)} img={assetPath(season, 'equip', fuseWith.id)}>{fuseWith.name}</EntityLink><span className="text-muted"> 同时持有</span>{fuseResult && <><span className="text-muted"> → 合成为 </span><EntityLink to={href.equip(season, fuseResult.id)} img={assetPath(season, 'equip', fuseResult.id)}>{fuseResult.name}</EntityLink></>}</div>}
+              {!fuseWith && fuseResult && <div><span className="text-muted">合成结果 </span><EntityLink to={href.equip(season, fuseResult.id)} img={assetPath(season, 'equip', fuseResult.id)}>{fuseResult.name}</EntityLink></div>}
+              {fusedFrom.length > 0 && <div><span className="text-muted">由以下装备合成而来：</span>{fusedFrom.map((x) => <EntityLink key={x.id} to={href.equip(season, x.id)} img={assetPath(season, 'equip', x.id)}>{x.name}</EntityLink>)}</div>}
             </div>
           ) : <span className="text-sm text-muted">无组合合成规则{e.upgradeNum ? '；进阶态需 ' + e.upgradeNum + ' 件同名合成' : ''}</span>}
           {(fuseWith || fuseResult) && e.upgradeNum ? <p className="mt-1 text-xs text-muted">进阶态需 {e.upgradeNum} 件同名合成</p> : null}
@@ -66,14 +68,14 @@ export default async function Page({ params }: P) {
             <TableWrap>
               <table className="tbl">
                 <thead><tr><th>干员</th><th>阶级</th><th>特质原文</th></tr></thead>
-                <tbody>{ops.map((o) => <tr key={o.id}><td className="whitespace-nowrap"><EntityLink to={href.op(season, o.id)}>{o.name}</EntityLink></td><td className="num">{tierLabel(o.tier)}</td><td className="text-xs text-muted">{traitRaws(o.id).map((t, i) => <div key={i}><GameText text={t} /></div>)}</td></tr>)}</tbody>
+                <tbody>{ops.map((o) => <tr key={o.id}><td className="whitespace-nowrap"><EntityLink to={href.op(season, o.id)} img={assetPath(season, 'op', o.id)}>{o.name}</EntityLink></td><td className="num">{tierLabel(o.tier)}</td><td className="text-xs text-muted">{traitRaws(o.id).map((t, i) => <div key={i}><GameText text={t} /></div>)}</td></tr>)}</tbody>
               </table>
             </TableWrap>
           ) : <Missing reason="没有干员特质涉及该装备" />}
         </Section>
 
         <Section title={'关联策略（' + strats.length + '）'} code="04">
-          {strats.length ? <div className="flex flex-wrap gap-2">{strats.map((x) => <EntityLink key={x.id} to={href.strat(season, x.id)} sub={x.initiator ?? undefined}>{x.name}</EntityLink>)}</div> : <Missing reason="无关联策略" />}
+          {strats.length ? <div className="flex flex-wrap gap-2">{strats.map((x) => <EntityLink key={x.id} to={href.strat(season, x.id)} img={assetPath(season, 'strat', x.id)} sub={x.initiator ?? undefined}>{x.name}</EntityLink>)}</div> : <Missing reason="无关联策略" />}
         </Section>
 
         {mech.length > 0 && (
@@ -110,7 +112,7 @@ export default async function Page({ params }: P) {
     <div>
       <PageHead
         kicker="EQUIPMENT · 装备"
-        title={e.name}
+        title={<span className="flex items-center gap-3"><Thumb season={season} kind="equip" id={e.id} size={56} className="cut-sm border border-line2" /><span>{e.name}</span></span>}
         sub={<span className="flex flex-wrap gap-2"><Tag tone="accent">{tierLabel(e.tier)} 阶</Tag><Tag>售价 {e.price ?? '未知'}</Tag>{e.hideInShop && <Tag tone="yellow">商店隐藏</Tag>}{(fuseWith || fuseResult) && <Tag tone="accent">可合成</Tag>}</span>}
       />
       <div className="grid gap-3 md:grid-cols-2">

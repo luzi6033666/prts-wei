@@ -1,3 +1,4 @@
+import { Thumb } from '@/components/Thumb';
 import type { Metadata } from 'next';
 import { PageHead, Section, Missing } from '@/components/ui';
 import { loadCommunity, SourceLinks } from '@/components/analysis/community';
@@ -30,7 +31,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
           {[...by.entries()].sort((a, b) => b[1].length - a[1].length).map(([sid, rows]) => (
             <div key={sid} className="border border-line bg-panel p-3 text-sm">
               {strat.has(sid)
-                ? <a className="lnk font-medium" href={href.strat(season, sid) + '#analysis'}>{strat.get(sid)!.name}</a>
+                ? <a className="inline-flex items-center gap-1 align-middle lnk font-medium" href={href.strat(season, sid) + '#analysis'}><Thumb season={season} kind="strat" id={sid} />{strat.get(sid)!.name}</a>
                 : <span className="font-medium text-ink" title="原帖的叫法，未能对应到本赛季的某一个策略">{rows[0].strategy.raw ?? sid}<small className="ml-1 text-dim">未对应到策略</small></span>}
               <span className="ml-2 text-[11px] text-dim">{rows.length} 条</span>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-muted">{rows.map((o, i) => (

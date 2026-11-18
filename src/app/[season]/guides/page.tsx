@@ -1,3 +1,4 @@
+import { Thumb } from '@/components/Thumb';
 import type { Metadata } from 'next';
 import { RELIABILITY_LABEL, type Reliability } from '@/engine/stacking';
 import Link from 'next/link';
@@ -109,7 +110,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
                 </div>
                 {l ? (
                   <>
-                    <div className="mt-2 leading-6">{l.opIds.map((id, i) => <span key={id}>{i > 0 && <span className="text-dim"> · </span>}<a href={href.op(season, id)} className="hover:text-accent">{op.get(id)?.name ?? id}</a></span>)}</div>
+                    <div className="mt-2 leading-6">{l.opIds.map((id, i) => <span key={id}>{i > 0 && <span className="text-dim"> · </span>}<a href={href.op(season, id)} className="inline-flex items-center gap-1 align-middle hover:text-accent"><Thumb season={season} kind="op" id={id} />{op.get(id)?.name ?? id}</a></span>)}</div>
                     <div className="num mt-1 text-muted">典型叠层/回合 <b className="text-ink">{l.stackTypical}</b> · 购买资金 <b className="text-ink">{l.cost}</b> · 激活盟约 <b className="text-ink">{l.activeBondIds.length}</b>{!l.feasible && <span className="ml-2 text-warn">不可行</span>}</div>
                   </>
                 ) : <div className="mt-2"><Missing reason="无可行阵容" /></div>}
@@ -151,7 +152,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
           {[...byCore.entries()].map(([coreId, list]) => (
             <div key={coreId} className="border border-line bg-panel p-2 text-xs">
               <div className="mb-1 flex items-center gap-2">{coreId ? <BondLink season={season} id={coreId} /> : <span className="text-muted">无首选</span>}<span className="num text-muted">{list.length}</span></div>
-              <div className="leading-6">{list.map((x, i) => <span key={x.id}>{i > 0 && <span className="text-dim"> · </span>}<a href={href.strat(season, x.id) + '#analysis'} className="hover:text-accent">{x.name}</a></span>)}</div>
+              <div className="leading-6">{list.map((x, i) => <span key={x.id}>{i > 0 && <span className="text-dim"> · </span>}<a href={href.strat(season, x.id) + '#analysis'} className="inline-flex items-center gap-1 align-middle hover:text-accent"><Thumb season={season} kind="strat" id={x.id} />{x.name}</a></span>)}</div>
             </div>
           ))}
         </div>

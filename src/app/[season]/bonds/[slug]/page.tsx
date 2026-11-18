@@ -1,3 +1,5 @@
+import { assetPath } from '@/lib/assets';
+import { Thumb } from '@/components/Thumb';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -97,7 +99,7 @@ export default async function Page({ params }: P) {
                 <tbody>
                   {members.map((o) => (
                     <tr key={o.id}>
-                      <td className="whitespace-nowrap"><a href={href.op(season, o.id)} className="hover:text-accent">{o.name}</a>{o.isSpecial && <Tag tone="yellow" title="由策略或盟约生成的特殊单位">特殊</Tag>}</td>
+                      <td className="whitespace-nowrap"><a href={href.op(season, o.id)} className="inline-flex items-center gap-1 align-middle hover:text-accent"><Thumb season={season} kind="op" id={o.id} />{o.name}</a>{o.isSpecial && <Tag tone="yellow" title="由策略或盟约生成的特殊单位">特殊</Tag>}</td>
                       <td><TierBadge tier={o.tier} /></td>
                       <td><Rarity r={o.rarity} /></td>
                       <td><ProfBadge prof={o.profession} name={o.professionName} /></td>
@@ -121,7 +123,7 @@ export default async function Page({ params }: P) {
                 return (
                   <div key={ob} className="border border-line bg-panel p-2 text-xs">
                     <div className="mb-1 flex items-center justify-between"><BondChip season={season} id={ob} name={o2.name} kind={o2.kind} /><span className="num text-muted">共享 {ops.length}</span></div>
-                    <div className="flex flex-wrap gap-1">{ops.map((id) => { const o = r.op.get(id); return o ? <EntityLink key={id} to={href.op(season, id)} sub={tierLabel(o.tier)}>{o.name}</EntityLink> : null; })}</div>
+                    <div className="flex flex-wrap gap-1">{ops.map((id) => { const o = r.op.get(id); return o ? <EntityLink key={id} to={href.op(season, id)} img={assetPath(season, 'op', id)} sub={tierLabel(o.tier)}>{o.name}</EntityLink> : null; })}</div>
                   </div>
                 );
               })}
@@ -143,7 +145,7 @@ export default async function Page({ params }: P) {
                 <tbody>
                   {strats.map((x) => (
                     <tr key={x.id}>
-                      <td className="whitespace-nowrap"><a href={href.strat(season, x.id)} className="hover:text-accent">{x.name}</a></td>
+                      <td className="whitespace-nowrap"><a href={href.strat(season, x.id)} className="inline-flex items-center gap-1 align-middle hover:text-accent"><Thumb season={season} kind="strat" id={x.id} />{x.name}</a></td>
                       <td className="whitespace-nowrap text-xs text-muted">{x.bandType ? BAND_TYPE_LABEL[x.bandType] ?? x.bandType : '—'}</td>
                       <td className="whitespace-nowrap text-xs">{x.declaredBondIds.includes(b.id) ? <Tag tone="accent" title="解包 relateBondList">解包声明</Tag> : <Tag title="策略效果文本中点名该盟约">文本点名</Tag>}</td>
                       <td className="text-xs text-muted"><GameText text={x.effect} /></td>
@@ -158,7 +160,7 @@ export default async function Page({ params }: P) {
         <Section title={'关联装备（' + equips.length + '）'} code="07">
           {equips.length ? (
             <div className="flex flex-wrap gap-2">
-              {equips.map((e) => <EntityLink key={e.id} to={href.equip(season, e.id)} sub={tierLabel(e.tier) + '阶' + (e.themeBondId === b.id ? ' · 主题' : ' · 文本引用')}>{e.name}</EntityLink>)}
+              {equips.map((e) => <EntityLink key={e.id} to={href.equip(season, e.id)} img={assetPath(season, 'equip', e.id)} sub={tierLabel(e.tier) + '阶' + (e.themeBondId === b.id ? ' · 主题' : ' · 文本引用')}>{e.name}</EntityLink>)}
             </div>
           ) : <Missing reason="无关联装备" />}
           {equips.some((e) => e.themeBondId === b.id) && <p className="mt-2 text-[11px] text-dim">“主题”来自解包字段，语义为推测：装备的盟约归属<GuessBadge /></p>}

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { MapGrid } from '@/components/MapGrid';
 import { SourceList } from '@/components/Sources';
 import { Missing, PageHead, Tag } from '@/components/ui';
+import { assetPath } from '@/lib/assets';
 import { mapHref, modesText } from '@/lib/enemies';
 import { getView, seasonParams } from '@/lib/view';
 
@@ -15,6 +16,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const maps = d.maps ?? [];
   if (!maps.length) return <div><PageHead kicker="MAP INDEX" title="地图一览" /><Missing reason="该赛季未收录地图数据" /></div>;
   const srcIds = [...new Set(maps.flatMap((m) => m.sources.map((s) => s.sourceId)))];
+  const shots = new Map(maps.map((m) => [m.id, assetPath(season, 'map', m.id + '_' + m.fields[0].index)]));
   return (
     <div>
       <PageHead kicker="MAP INDEX" title="地图一览"
@@ -31,9 +33,12 @@ export default async function Page({ params }: { params: Promise<{ season: strin
               </div>
               <div className="mt-1 text-xs text-muted">{modesText(m.modeIds, d.modes)}</div>
               <div className="mt-2 max-w-full overflow-hidden">
-                <MapGrid f={m.fields[0]} cell={12} labels={false} title={m.code + ' 场地1'} />
+                {shots.get(m.id)
+                  // eslint-disable-next-line @next/next/no-img-element
+                  ? <img src={shots.get(m.id)!} alt={'战场 ' + m.code + ' 场地 ' + m.fields[0].index + ' 游戏内画面'} width={910} height={512} loading="lazy" decoding="async" className="block h-auto w-full bg-panel2" />
+                  : <MapGrid f={m.fields[0]} cell={12} labels={false} title={m.code + ' 场地1'} />}
               </div>
-              <div className="mt-1 text-[11px] text-dim">场地1 预览 · 权重 {m.weight}</div>
+              <div className="mt-1 text-[11px] text-dim">场地{m.fields[0].index} {shots.get(m.id) ? '游戏内画面（PRTS）' : '格子预览'} · 权重 {m.weight}</div>
             </div>
           </a>
         ))}

@@ -64,7 +64,8 @@ function ScanCardView({ card, communityUrl, runUrl }: { card: ScanCard; communit
 }
 
 /** One ranked strategy (and, when rank=null, one of the 通用 score=0 strategies). */
-function StrategyCard({ r, rank, tied = false, season, bondName, scan, communityUrl, runIds }: {
+function StrategyCard({ r, rank, tied = false, season, bondName, scan, communityUrl, runIds, img }: {
+  img?: string;
   r: RankedStrategy;
   rank: number | null;
   tied?: boolean;
@@ -81,7 +82,7 @@ function StrategyCard({ r, rank, tied = false, season, bondName, scan, community
       <div className="cut bg-panel p-3">
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
           {rank !== null ? <span className="num text-lg text-accent" data-rank={rank}>#{rank}{tied && <small className="ml-1 text-[11px] text-muted">并列</small>}</span> : <span className="tg">通用</span>}
-          <a href={href.strat(season, s.strategyId)} className="lnk text-base font-medium">{s.name}</a>
+          <a href={href.strat(season, s.strategyId)} className="lnk inline-flex items-center gap-1.5 self-center text-base font-medium">{/* eslint-disable-next-line @next/next/no-img-element */}{img && <img src={img} alt="" width={24} height={24} loading="lazy" className="th h-6 w-6" />}{s.name}</a>
           <span className="text-xs text-muted">发起：{s.initiator ?? '未知'}</span>
           <span className="tg">{s.bandType ? (BAND_TYPE_LABEL[s.bandType] ?? s.bandType) : '未知'}</span>
           <span className="num ml-auto text-xs text-muted">评分 <b className="text-ink">{r.score}</b></span>
@@ -284,6 +285,7 @@ export default function BanPlanner({ season }: { season: string }) {
                       season={season}
                       bondName={bondName}
                       scan={plan.scanByStrategy[r.s.strategyId] ?? []}
+                      img={plan.stratImg?.[r.s.strategyId]}
                       communityUrl={communityUrl}
                       runIds={runIds}
                     />
@@ -308,6 +310,7 @@ export default function BanPlanner({ season }: { season: string }) {
                         season={season}
                         bondName={bondName}
                         scan={plan.scanByStrategy[r.s.strategyId] ?? []}
+                      img={plan.stratImg?.[r.s.strategyId]}
                         communityUrl={communityUrl}
                       runIds={runIds}
                       />

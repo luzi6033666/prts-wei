@@ -6,6 +6,7 @@
  *    never engine scores or grades, and lives in the data tab, apart from the D blocks;
  *  - anything the corpus does not say is shown as 未知, never filled in.
  */
+import { Thumb } from '@/components/Thumb';
 import { loadDerived } from '@/lib/derived';
 import { href } from '@/lib/format';
 import { Missing, Prov } from '@/components/ui';
@@ -149,7 +150,7 @@ export function RunOps({ season, list, refs }: { season: string; list: string[];
         const r = refs[n];
         if (r?.id) return <OpLink key={i} season={season} id={r.id} />;
         if (r?.diy) return <a key={i} className="chip" href={`/${season}/diy/`} title="自选干员：玩家自带的 5/6 星干员">{n}<small>自选</small></a>;
-        if (r?.kind && r.entityId?.startsWith('strat.')) return <a key={i} className="chip" href={href.strat(season, r.entityId)}>{n}<small>{r.kind === 'strategy' ? '策略' : '策略单位'}</small></a>;
+        if (r?.kind && r.entityId?.startsWith('strat.')) return <a key={i} className="chip pl-0" href={href.strat(season, r.entityId)}><Thumb season={season} kind="strat" id={r.entityId} />{n}<small>{r.kind === 'strategy' ? '策略' : '策略单位'}</small></a>;
         return <span key={i} className="chip" title="未能对应到本赛季干员（可能是昵称或识别错误），保留原文写法">{n}<small>未确认</small></span>;
       })}
     </span>

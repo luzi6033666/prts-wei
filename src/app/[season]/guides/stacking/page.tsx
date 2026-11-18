@@ -1,3 +1,4 @@
+import { Thumb } from '@/components/Thumb';
 import type { Metadata } from 'next';
 import { loadDerived } from '@/lib/derived';
 import { getView } from '@/lib/view';
@@ -38,7 +39,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
                   <td><BondChip season={season} id={b.id} name={b.name} kind={b.kind} /></td>
                   <td className="num text-right">{rows.length}</td>
                   <td className="text-xs">
-                    {top.length ? top.map((x, i) => { const o = r.op.get(x.opId); return <span key={x.opId}>{i > 0 && <span className="text-dim"> · </span>}<span className="num text-accent">{tierLabel(x.tier)}</span> <a href={href.op(season, x.opId)} className="hover:text-accent">{o?.name ?? x.opId}</a> <span className="num text-muted">{x.typical ? fmt(x.typical) : '一次性 ' + fmt(x.oneShot)}</span>{!x.isMember && <span className="text-dim">（外部）</span>}</span>; }) : <span className="text-dim">没有干员为该盟约叠层</span>}
+                    {top.length ? top.map((x, i) => { const o = r.op.get(x.opId); return <span key={x.opId}>{i > 0 && <span className="text-dim"> · </span>}<span className="num text-accent">{tierLabel(x.tier)}</span> <a href={href.op(season, x.opId)} className="inline-flex items-center gap-1 align-middle hover:text-accent"><Thumb season={season} kind="op" id={x.opId} />{o?.name ?? x.opId}</a> <span className="num text-muted">{x.typical ? fmt(x.typical) : '一次性 ' + fmt(x.oneShot)}</span>{!x.isMember && <span className="text-dim">（外部）</span>}</span>; }) : <span className="text-dim">没有干员为该盟约叠层</span>}
                   </td>
                   <td className="whitespace-nowrap text-xs"><a href={href.bond(season, b.id) + '#analysis'} className="lnk">完整排行 →</a></td>
                 </tr>

@@ -2,6 +2,7 @@
  * Community guides (grade D): archetypes summarised from player videos/posts via agy web search.
  * Never mixed into engine recommendations; shown side by side with an explicit comparison.
  */
+import { Thumb } from '@/components/Thumb';
 import { loadCurated } from '@/lib/data';
 import { loadDerived } from '@/lib/derived';
 import { href } from '@/lib/format';
@@ -56,7 +57,7 @@ function RefList({ season, list, kind }: { season: string; list: Ref[]; kind: 'o
       {list.map((x, i) => x.id
         ? kind === 'op' ? <span key={i} className="inline-flex items-center gap-0.5"><OpLink season={season} id={x.id} />{x.role && <small className="text-dim">{x.role}</small>}</span>
           : kind === 'bond' ? <BondLink key={i} season={season} id={x.id} />
-            : <a key={i} className="chip" href={href.strat(season, x.id)}>{strat.get(x.id)?.name}</a>
+            : <a key={i} className="chip pl-0" href={href.strat(season, x.id)}><Thumb season={season} kind="strat" id={x.id} />{strat.get(x.id)?.name}</a>
         : <span key={i} className="chip" title="未能对应到数据库条目">{x.raw}？</span>)}
     </span>
   );
@@ -203,7 +204,7 @@ export function CommunityPairing({ season, strategyId, bondId }: { season: strin
     <div className="mt-4 border-l-2 border-conf-d/60 pl-3 text-xs">
       <div className="mb-1 text-muted">社区常见搭配（{p.n} 个社区流派中的出现次数，与引擎推荐分开统计）</div>
       {p.bonds.length > 0 && <div className="flex flex-wrap items-center gap-1">{p.bonds.slice(0, 8).map(([b, n]) => <BondLink key={b} season={season} id={b} extra={'×' + n} />)}</div>}
-      {p.strategies.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1 text-muted">策略：{p.strategies.slice(0, 6).map(([s, n]) => <a key={s} className="chip" href={href.strat(season, s)}>{strat.get(s)?.name}<small>×{n}</small></a>)}</div>}
+      {p.strategies.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1 text-muted">策略：{p.strategies.slice(0, 6).map(([s, n]) => <a key={s} className="chip pl-0" href={href.strat(season, s)}><Thumb season={season} kind="strat" id={s} />{strat.get(s)?.name}<small>×{n}</small></a>)}</div>}
     </div>
   );
 }

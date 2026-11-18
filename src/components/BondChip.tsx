@@ -39,6 +39,8 @@ export function BondBlock({ id, name, kind, size = 40 }: { id: string; name: str
   );
 }
 
-export function EntityLink({ to, children, sub }: { to: string; children: ReactNode; sub?: ReactNode }) {
-  return <a href={to} className="chip">{children}{sub && <small>{sub}</small>}</a>;
+/** img: thumbnail path from assetPath() (server side; this file is also used by client components, so it never reads the manifest itself) */
+export function EntityLink({ to, children, sub, img }: { to: string; children: ReactNode; sub?: ReactNode; img?: string | null }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <a href={to} className={img ? 'chip pl-0' : 'chip'}>{img && <img src={img} alt="" loading="lazy" className="th" />}{children}{sub && <small>{sub}</small>}</a>;
 }

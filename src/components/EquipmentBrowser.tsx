@@ -8,6 +8,7 @@ import type { BondLite } from './OperatorsBrowser';
 export interface EquipRow {
   id: string; name: string; tier: number; price: number | null; base: string | null; adv: string | null;
   theme: string | null; fuse: boolean; producers: number; hidden: boolean;
+  img: string | null; // thumbnail path from assetPath() on the server
 }
 
 export default function EquipmentBrowser({ season, rows, bonds }: { season: string; rows: EquipRow[]; bonds: BondLite[] }) {
@@ -37,7 +38,7 @@ export default function EquipmentBrowser({ season, rows, bonds }: { season: stri
           <tbody>
             {list.map((r) => (
               <tr key={r.id}>
-                <td className="whitespace-nowrap"><Link href={href.equip(season, r.id)} className="hover:text-accent">{r.name}</Link></td>
+                <td className="whitespace-nowrap"><Link href={href.equip(season, r.id)} className="inline-flex items-center gap-2 hover:text-accent">{/* eslint-disable-next-line @next/next/no-img-element */}{r.img ? <img src={r.img} alt="" width={28} height={28} loading="lazy" className="h-7 w-7 bg-panel2" /> : null}{r.name}</Link></td>
                 <td className="num text-accent">{tierLabel(r.tier)}</td>
                 <td className="num text-right">{r.price ?? '—'}</td>
                 <td className="max-w-xs text-xs text-muted">{r.base ?? '—'}</td>

@@ -1,3 +1,4 @@
+import { Thumb } from '@/components/Thumb';
 import Link from 'next/link';
 import { loadDerived } from '@/lib/derived';
 import { href, tierLabel } from '@/lib/format';
@@ -111,12 +112,12 @@ export function BondAnalysis({ season, id, full = false }: { season: string; id:
       <Sub title="叠层路线（运营）"><Phases season={season} phases={g.phases} /></Sub>
       <Sub title="联动策略">
         {g.strategies.length ? <ul className="space-y-1 text-xs">{g.strategies.map((s) => (
-          <li key={s.strategyId}><Link href={href.strat(season, s.strategyId)} className="text-accent hover:underline">{strat.get(s.strategyId)?.name}</Link><span className="text-muted">（{strat.get(s.strategyId)?.initiator}）：{s.evidence.join('；')}</span></li>
+          <li key={s.strategyId}><Link href={href.strat(season, s.strategyId)} className="inline-flex items-center gap-1 align-middle text-accent hover:underline"><Thumb season={season} kind="strat" id={s.strategyId} />{strat.get(s.strategyId)?.name}</Link><span className="text-muted">（{strat.get(s.strategyId)?.initiator}）：{s.evidence.join('；')}</span></li>
         ))}</ul> : <Missing reason="没有与该盟约存在机制联动的策略" />}
       </Sub>
       <Sub title="推荐装备">
         {g.equipment.length ? <ul className="space-y-1 text-xs">{g.equipment.map((e) => (
-          <li key={e.equipId}><Link href={href.equip(season, e.equipId)} className="text-accent hover:underline">{equip.get(e.equipId)?.name}</Link><span className="text-muted">：{e.why.join('；')}</span></li>
+          <li key={e.equipId}><Link href={href.equip(season, e.equipId)} className="inline-flex items-center gap-1 align-middle text-accent hover:underline"><Thumb season={season} kind="equip" id={e.equipId} />{equip.get(e.equipId)?.name}</Link><span className="text-muted">：{e.why.join('；')}</span></li>
         ))}</ul> : <Missing reason="无" />}
       </Sub>
     </div>
@@ -252,7 +253,7 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
           <div className="mt-3"><Routes season={season} routes={r.routes} lite={i > 0} /></div>
           <Sub title="运营方向"><Phases season={season} phases={r.phases} /></Sub>
           {r.equipment.length > 0 && <Sub title="装备推荐"><ul className="space-y-1 text-xs">{r.equipment.slice(0, 6).map((e) => (
-            <li key={e.equipId}><Link href={href.equip(season, e.equipId)} className="text-accent hover:underline">{equip.get(e.equipId)?.name}</Link><span className="text-muted">：{e.why.join('；')}</span></li>))}</ul></Sub>}
+            <li key={e.equipId}><Link href={href.equip(season, e.equipId)} className="inline-flex items-center gap-1 align-middle text-accent hover:underline"><Thumb season={season} kind="equip" id={e.equipId} />{equip.get(e.equipId)?.name}</Link><span className="text-muted">：{e.why.join('；')}</span></li>))}</ul></Sub>}
         </div>
       ))}
       {g.notRecommended.length > 0 && (
@@ -288,7 +289,7 @@ export function OperatorAnalysis({ season, id }: { season: string; id: string })
       </Sub>
       <Sub title="联动策略">
         {a.strategies.length ? <ul className="space-y-1 text-xs">{a.strategies.map((s) => (
-          <li key={s.strategyId}><Link href={href.strat(season, s.strategyId)} className="text-accent hover:underline">{strat.get(s.strategyId)?.name}</Link><span className="text-muted">：{s.why}</span></li>))}</ul> : <Missing reason="无" />}
+          <li key={s.strategyId}><Link href={href.strat(season, s.strategyId)} className="inline-flex items-center gap-1 align-middle text-accent hover:underline"><Thumb season={season} kind="strat" id={s.strategyId} />{strat.get(s.strategyId)?.name}</Link><span className="text-muted">：{s.why}</span></li>))}</ul> : <Missing reason="无" />}
       </Sub>
       {a.partners?.length > 0 && (
         <Sub title="站位搭档" note="该干员的效果作用于身前/身后一格；按单独站位估算的收益（层/回合）">
@@ -323,7 +324,7 @@ export function EquipmentAnalysis({ season, id }: { season: string; id: string }
         <div className="space-y-1 text-xs">
           <div>商店：按等阶出现在调度中心（售价见上）</div>
           {a.producers.length > 0 && <div className="flex flex-wrap items-center gap-1">干员特质产出：{a.producers.map((x) => <OpLink key={x} season={season} id={x} />)}</div>}
-          {a.strategies.length > 0 && <div>相关策略：{a.strategies.map((s) => <Link key={s} href={href.strat(season, s)} className="mr-2 text-accent hover:underline">{strat.get(s)?.name}</Link>)}</div>}
+          {a.strategies.length > 0 && <div>相关策略：{a.strategies.map((s) => <Link key={s} href={href.strat(season, s)} className="inline-flex items-center gap-1 align-middle mr-2 text-accent hover:underline"><Thumb season={season} kind="strat" id={s} />{strat.get(s)?.name}</Link>)}</div>}
         </div>
       </Sub>
     </div>
