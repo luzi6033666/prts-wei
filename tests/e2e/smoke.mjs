@@ -48,7 +48,7 @@ const PAGES = [
   '/regulation-s1/wiki/', '/alliance-2/wiki/', '/alliance-1/wiki/',
   '/regulation-s1/guides/ban/',
   '/regulation-s1/guides/run/', '/regulation-s1/guides/run/018/', '/regulation-s1/guides/run/010/', '/regulation-s1/guides/core-stacks/',
-  '/regulation-s1/bonds/egirShip/', '/regulation-s1/guides/bonds/egirShip/', '/regulation-s1/guides/bonds/kazimierzShip/', '/alliance-1/guides/run/', '/alliance-1/guides/core-stacks/', '/regulation-s1/guides/updates/', '/alliance-1/guides/updates/',
+  '/regulation-s1/bonds/egirShip/', '/regulation-s1/guides/bonds/egirShip/', '/regulation-s1/guides/bonds/kazimierzShip/', '/alliance-1/guides/run/', '/alliance-1/guides/core-stacks/', '/regulation-s1/guides/updates/', '/alliance-1/guides/updates/', '/regulation-s1/guides/multi/', '/alliance-1/guides/multi/', '/regulation-s1/equipment/trap_1073_acarm073/', '/regulation-s1/equipment/trap_1040_acarm040/',
 ];
 
 const { chromium } = await loadPlaywright();

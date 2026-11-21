@@ -27,7 +27,7 @@ const PRIMARY: { key: Section; en: string; label: string; to: (s: string) => str
 /** [path under the season, label]; '' = the section's own landing page */
 const SECONDARY: Record<Section, [string, string][]> = {
   start: [['guides/ban', '模拟 ban 位'], ['guides/run', '道中运营'], ['guides/core-stacks', '大盟约叠什么'], ['guides/updates', '攻略动态']],
-  guides: [['guides', '攻略中心'], ['guides/run', '道中运营'], ['guides/community', '社区流派'], ['guides/core-stacks', '大盟约叠什么'], ['guides/ban', '模拟 ban 位'], ['guides/updates', '攻略动态']],
+  guides: [['guides', '攻略中心'], ['guides/run', '道中运营'], ['guides/community', '社区流派'], ['guides/multi', '多盟约流派'], ['guides/core-stacks', '大盟约叠什么'], ['guides/ban', '模拟 ban 位'], ['guides/updates', '攻略动态']],
   wiki: [['wiki', '总览'], ['bonds', '盟约'], ['operators', '干员'], ['strategies', '策略'], ['equipment', '装备'], ['enemies', '敌人'], ['maps', '地图'], ['diy', '自选干员']],
   calculator: [['calculator', '阵容计算器'], ['guides/combos', '盟约组合'], ['guides/stacking', '叠层排行']],
   global: [],

@@ -168,6 +168,10 @@ export const Equipment = z.object({
   params: z.record(z.string(), z.any()),
   giveBondId: z.string().nullable(),
   themeBondId: z.string().nullable(),
+  /** carried together with 变形同构体, this equipment makes the carrier a member of this bond (from 变形同构体's talent) */
+  isomorphBondId: z.string().nullable().optional(),
+  /** only on 变形同构体: the talent text and its rows (equipment -> bond) */
+  isomorph: z.object({ talent: z.string(), rows: z.array(z.object({ equipIds: z.array(z.string()), bondId: z.string().nullable(), raw: z.string() })) }).optional(),
   upgradeNum: z.number().nullable().optional(),
   fuse: z.object({ with: z.string().nullable().optional(), result: z.string().nullable().optional() }).nullable(),
   components: z.object({ base: z.array(TraitComponent), advanced: z.array(TraitComponent) }),

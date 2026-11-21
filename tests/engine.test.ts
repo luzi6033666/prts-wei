@@ -4,7 +4,7 @@ import type { SeasonData, Operator } from '@/lib/schema';
 import { computeActivation } from '@/engine/activation';
 import { defaultContext, operatorStacking, estimateSkillCasts } from '@/engine/stacking';
 import { DEFAULT_ASSUMPTIONS } from '@/engine/assumptions';
-import { calculate, evaluateLineup, isGenericFor } from '@/engine/lineup';
+import { calculate, evaluateLineup, isGenericFor, isomorphEquipFor, ISOMORPH_LIMITATION } from '@/engine/lineup';
 import { strategyGuide, analyzeAllPairs, archetypeBonds, communityVariants, explicitBondCounts, type CommunityInput, type PlaybookInput } from '@/engine/guides';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -629,5 +629,37 @@ describe('盟约自身效果带来的层数（助力 / 阿戈尔吞噬）', () =
     expect(frontCell('e1')).toBe(at.get('f')!.r + ',' + at.get('f')!.c);
     const occ = new Map(r.placements.map((p) => [p.r + ',' + p.c, p.opId]));
     for (const id of ['e2', 'y']) expect(occ.get(frontCell(id)), id + ' 身前不应有人').toBeUndefined();
+  });
+});
+
+describe('变形同构体转职', () => {
+  const d = loadSeasonForTest('regulation-s1');
+  const bondId = (n: string) => d.bonds.find((b) => b.name === n)!.id;
+
+  it('parses every row of the 变形同构体 talent (equipment -> bond)', () => {
+    const iso = d.equipment.find((e) => e.isomorph)!;
+    expect(iso.name).toBe('变形同构体');
+    expect(iso.isomorph!.rows).toHaveLength(18);
+    expect(iso.isomorph!.rows.every((r) => r.bondId && r.equipIds.length > 0)).toBe(true);
+    expect(isomorphEquipFor(d, bondId('炎'))?.name).toBe('炎国短刀');
+    expect(d.equipment.filter((e) => e.isomorphBondId === bondId('维多利亚')).map((e) => e.name)).toContain('战栗维式重锤');
+  });
+
+  it('a converted unit stays on board and counts as a member of the bond', () => {
+    const yan = bondId('炎');
+    const op = d.operators.find((o) => o.name === '帕拉斯')!;
+    expect(op.bondIds).not.toContain(yan);
+    const r = calculate(d, { targetBondIds: [yan], beamWidth: 8, conversions: [{ opId: op.id, bondId: yan }] });
+    const l = r.best.overall!;
+    expect(l.opIds).toContain(op.id);
+    expect(r.conversions).toEqual([{ opId: op.id, bondId: yan, equipId: isomorphEquipFor(d, yan)!.id }]);
+    expect(r.limitations).toContain(ISOMORPH_LIMITATION);
+    const real = l.opIds.filter((id) => d.operators.find((o) => o.id === id)!.bondIds.includes(yan)).length;
+    expect(l.bondStates.find((s) => s.bondId === yan)!.count).toBeGreaterThanOrEqual(real + 1);
+  });
+
+  it('ended seasons get no conversion table (the talent text is from the current client)', () => {
+    const a = loadSeasonForTest('alliance-1');
+    expect(a.equipment.some((e) => e.isomorph || e.isomorphBondId)).toBe(false);
   });
 });

@@ -37,7 +37,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1047_acarm047",
@@ -77,7 +78,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1066_acarm066",
@@ -135,7 +137,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1124_acarm124",
@@ -218,7 +221,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1125_acarm125",
@@ -259,7 +263,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1045_acarm045",
@@ -302,7 +307,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1050_acarm050",
@@ -360,7 +366,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1056_acarm056",
@@ -419,7 +426,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1113_acarm113",
@@ -476,7 +484,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1114_acarm114",
@@ -524,7 +533,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1115_acarm115",
@@ -581,7 +591,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1116_acarm116",
@@ -638,7 +649,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1040_acarm040",
@@ -680,7 +692,8 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1043_acarm043",
@@ -722,7 +735,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1044_acarm044",
@@ -764,7 +778,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1046_acarm046",
@@ -805,7 +820,8 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1048_acarm048",
@@ -846,7 +862,8 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1049_acarm049",
@@ -887,7 +904,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1051_acarm051",
@@ -945,7 +963,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1053_acarm053",
@@ -985,7 +1004,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1063_acarm063",
@@ -1026,7 +1046,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1064_acarm064",
@@ -1067,7 +1088,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1121_acarm121",
@@ -1108,7 +1130,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1123_acarm123",
@@ -1166,7 +1189,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1042_acarm042",
@@ -1208,7 +1232,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1052_acarm052",
@@ -1250,7 +1275,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1054_acarm054",
@@ -1291,7 +1317,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1055_acarm055",
@@ -1331,7 +1358,8 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1057_acarm057",
@@ -1373,7 +1401,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1059_acarm059",
@@ -1413,7 +1442,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1060_acarm060",
@@ -1453,7 +1483,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1061_acarm061",
@@ -1494,7 +1525,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1065_acarm065",
@@ -1534,7 +1566,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1068_acarm068",
@@ -1574,7 +1607,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1075_acarm075",
@@ -1632,7 +1666,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1119_acarm119",
@@ -1675,7 +1710,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1058_acarm058",
@@ -1715,7 +1751,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1062_acarm062",
@@ -1774,7 +1811,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1067_acarm067",
@@ -1832,7 +1870,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1069_acarm069",
@@ -1887,7 +1926,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1071_acarm071",
@@ -1924,7 +1964,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1072_acarm072",
@@ -1961,7 +2002,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1074_acarm074",
@@ -2018,7 +2060,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1109_acarm109",
@@ -2076,7 +2119,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1118_acarm118",
@@ -2118,7 +2162,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1070_acarm070",
@@ -2175,7 +2220,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1073_acarm073",
@@ -2212,7 +2258,8 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1076_acarm076",
@@ -2256,7 +2303,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1077_acarm077",
@@ -2327,7 +2375,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1078_acarm078",
@@ -2370,7 +2419,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1079_acarm079",
@@ -2419,7 +2469,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1102_acarm102",
@@ -2509,7 +2560,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1103_acarm103",
@@ -2600,7 +2652,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1108_acdisney",
@@ -2646,7 +2699,8 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1110_accopy",
@@ -2683,7 +2737,8 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1111_acchal",
@@ -2722,7 +2777,8 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1117_acarm117",
@@ -2764,7 +2820,8 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1120_acarm120",
@@ -2834,7 +2891,8 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  },
  {
   "id": "equip.trap_1122_acarm122",
@@ -2902,6 +2960,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-11-12",
+  "isomorphBondId": null
  }
 ]

@@ -1,0 +1,165 @@
+{
+ "_meta": {
+  "repo": "https://github.com/Kengxxiao/ArknightsGameData",
+  "commit": "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
+  "file": "zh_CN/gamedata/excel/character_table.json",
+  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/6f63c14e27b847ef74b53b00fe51fc322b3cd7ff/zh_CN/gamedata/excel/character_table.json",
+  "full_file_sha256": "eb6fff6fb3ce605bd60db2206a644625a3d145b4c46fa126f218cd51df4f1f1d",
+  "full_file_bytes": 15587673,
+  "subset_rule": "talents[*].candidates[*].{name,description} of every trapId listed in data/seasons/*/equipment.json",
+  "equipment_checked": 91,
+  "with_talents": 25
+ },
+ "talents": {
+  "trap_1069_acarm069": [
+   {
+    "name": "拟态物质",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1070_acarm070": [
+   {
+    "name": "人事部文档",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1072_acarm072": [
+   {
+    "name": "拟态物质",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1073_acarm073": [
+   {
+    "name": "变形同构体",
+    "description": "“炎国短刀”→【炎】盟约\\n“维式重锤”系列装备→【维多利亚】盟约\\n“阿戈尔重刃”→【阿戈尔】盟约\\n“萨尔贡浓茶”→【萨尔贡】盟约\\n“伊比利亚骨刺刀”→【伊比利亚】盟约\\n“莱塔尼亚小鼓”→【莱塔尼亚】盟约\\n“谢拉格不融冰”→【谢拉格】盟约\\n“乌萨斯呼吸器”→【乌萨斯】盟约\\n“卡西米尔竞技旗”→【卡西米尔】盟约\\n“叙拉古正装”→【叙拉古】盟约\\n“精准狙击镜”→【精准】盟约\\n“突袭手雷”→【突袭】盟约\\n“坚守盾牌”→【坚守】盟约\\n“不屈弹射器”→【不屈】盟约\\n“迅捷作战粮”→【迅捷】盟约\\n“灵巧涡轮手套”→【灵巧】盟约\\n“奥术法阵”→【奥术】盟约\\n“聚合急救箱”→【聚合】盟约"
+   }
+  ],
+  "trap_1075_acarm075": [
+   {
+    "name": "寻呼模块",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1109_acarm109": [
+   {
+    "name": "信标",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1117_acarm117": [
+   {
+    "name": "天马之枪",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1118_acarm118": [
+   {
+    "name": "天马之盔",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1129_acarm129": [
+   {
+    "name": "定期存折",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1139_acarm139": [
+   {
+    "name": "投机骰子",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1142_acarm142": [
+   {
+    "name": "人事部记录",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1143_acarm143": [
+   {
+    "name": "驱逐者瓦斯",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1144_acarm144": [
+   {
+    "name": "驱逐者警棍",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1145_acarm145": [
+   {
+    "name": "驱逐者防暴装备",
+    "description": "本装备视为进阶品质"
+   }
+  ],
+  "trap_1146_acarm146": [
+   {
+    "name": "不退者之盾",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1147_acarm147": [
+   {
+    "name": "不退者力场",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1148_acarm148": [
+   {
+    "name": "不退者卫护系统",
+    "description": "本装备视为进阶品质"
+   }
+  ],
+  "trap_1149_acarm149": [
+   {
+    "name": "动能加速器",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1150_acarm150": [
+   {
+    "name": "动能单手弩",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1151_acarm151": [
+   {
+    "name": "动能轰击弩",
+    "description": "本装备视为进阶品质"
+   }
+  ],
+  "trap_1152_acarm152": [
+   {
+    "name": "汲取者之喙",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1153_acarm153": [
+   {
+    "name": "汲取者之心",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1154_acarm154": [
+   {
+    "name": "汲取者之镰",
+    "description": "本装备视为进阶品质"
+   }
+  ],
+  "trap_1155_acarm155": [
+   {
+    "name": "终极维式重锤",
+    "description": "本装备不会合并为进阶品质"
+   }
+  ],
+  "trap_1156_acarm156": [
+   {
+    "name": "天马之耀",
+    "description": "本装备视为进阶品质"
+   }
+  ]
+ }
+}

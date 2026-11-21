@@ -52,7 +52,11 @@ export interface CalcInput {
   maxGeneric?: number;
   /** 自选（DIY）干员 id（'diy.*'，见 diy.ts）；按 diy 规则每阶截断，选中即视为可用 */
   diyIds?: string[];
+  /** 变形同构体 转职: the operator carries 变形同构体 + the bond's equipment and counts as a member of bondId (locks it on board) */
+  conversions?: Conversion[];
 }
+
+export interface Conversion { opId: string; bondId: string }
 
 export interface LineupMetrics {
   feasible: boolean;
@@ -118,6 +122,8 @@ export interface CalcResult {
   infeasibleReason?: string;
   /** 自选干员：实际计入的与因规则被丢弃的 */
   diy?: { used: string[]; dropped: { id: string; reason: string }[] };
+  /** 变形同构体 conversions applied, with the equipment that has to be carried together with it */
+  conversions?: (Conversion & { equipId: string | null })[];
 }
 
 interface Prepared {
@@ -152,8 +158,30 @@ export const DIY_LIMITATION = '自选干员只按 diy.json 给出的阶级、价
 /** Strategies that hand the player a special unit at round 1 (strategy text: “第1回合获得1名…特殊干员”). */
 export const STRATEGY_UNITS: Record<string, string> = { 'strat.band_mech': '“暴躁铁皮”', 'strat.band_pith': '盟约·辅助干员' };
 
-function prepare(d0: CalcData, input: CalcInput): Prepared {
-  const { d, kept, dropped } = withDiy(d0, input.diyIds);
+export const ISOMORPH_LIMITATION = '变形同构体转职按装备天赋原文“携带变形同构体 + 对应装备 → 视为该盟约成员”计入激活人数；转职干员的特质若写“自身所属盟约”，也按新增的盟约计（推断，未实测）。所需装备假设能买到，装备栏占用未建模。';
+
+/** Equipment that, carried with 变形同构体, turns the carrier into a member of bondId (cheapest first). */
+export function isomorphEquipFor(d: SeasonData, bondId: string): Equipment | undefined {
+  return d.equipment.filter((e) => e.isomorphBondId === bondId).sort((a, b) => a.tier - b.tier || (a.price ?? 99) - (b.price ?? 99))[0];
+}
+
+function applyConversions(d: SeasonData, input: CalcInput): { d: SeasonData; input: CalcInput } {
+  const conv = input.conversions ?? [];
+  if (!conv.length) return { d, input };
+  const extra = new Map<string, string[]>();
+  for (const c of conv) extra.set(c.opId, [...(extra.get(c.opId) ?? []), c.bondId]);
+  return {
+    d: { ...d, operators: d.operators.map((o) => (extra.has(o.id) ? { ...o, bondIds: [...new Set([...o.bondIds, ...extra.get(o.id)!])] } : o)) },
+    input: { ...input, locked: [...new Set([...(input.locked ?? []), ...extra.keys()])] },
+  };
+}
+
+function prepare(d0: CalcData, input0: CalcInput): Prepared {
+  const w = withDiy(d0, input0.diyIds);
+  const { kept, dropped } = w;
+  const conv = applyConversions(w.d, input0);
+  const d = conv.d;
+  let input = conv.input;
   const granted = (input.strategyIds ?? []).map((s) => STRATEGY_UNITS[s]).filter(Boolean)
     .map((n) => d.operators.find((o) => o.name === n)?.id).filter((x): x is string => !!x);
   if (granted.length) input = { ...input, locked: [...new Set([...(input.locked ?? []), ...granted])] };
@@ -434,7 +462,7 @@ export function explain(p: Prepared, l: Lineup, cands: string[], obj: Objective)
 export function calculate(d0: CalcData, input: CalcInput): CalcResult {
   const p = prepare(d0, input);
   const d = p.d;
-  const cands = candidatesIn(d, input, p.diyKept.map((c) => c.id));
+  const cands = candidatesIn(d, p.input, p.diyKept.map((c) => c.id));
   const width = input.beamWidth ?? 40;
   const seen = new Map<string, Lineup>();
   const finals = new Map<string, Lineup>();
@@ -461,6 +489,53 @@ export function calculate(d0: CalcData, input: CalcInput): CalcResult {
     infeasibleReason = '在当前可用干员与战场位下无法同时激活全部目标盟约：' + m.map((x) => `${d.bonds.find((b) => b.id === x.bondId)?.name} 还差 ${x.missing} 名`).join('，');
   }
   if (!cands.length) infeasibleReason = '没有可用的候选干员（检查已拥有干员与目标盟约）';
-  return { input: { targetBondIds: p.targets, boardSize: p.board, assumptions: p.a }, candidates: cands, best, pareto, evaluated: seen.size, limitations: p.diyKept.length ? [...LIMITATIONS, DIY_LIMITATION] : LIMITATIONS, extraSources, infeasibleReason,
-    diy: input.diyIds?.length ? { used: p.diyKept.map((c) => c.id), dropped: p.diyDropped } : undefined };
+  const conversions = (input.conversions ?? []).map((c) => ({ ...c, equipId: isomorphEquipFor(d, c.bondId)?.id ?? null }));
+  const limitations = [...LIMITATIONS, ...(p.diyKept.length ? [DIY_LIMITATION] : []), ...(conversions.length ? [ISOMORPH_LIMITATION] : [])];
+  return { input: { targetBondIds: p.targets, boardSize: p.board, assumptions: p.a }, candidates: cands, best, pareto, evaluated: seen.size, limitations, extraSources, infeasibleReason,
+    diy: input.diyIds?.length ? { used: p.diyKept.map((c) => c.id), dropped: p.diyDropped } : undefined, conversions: conversions.length ? conversions : undefined };
+}
+
+/** Rank of a result for one objective: feasible lineups first, then the objective's score. */
+function rankOf(r: CalcResult, obj: Objective): [number, number] {
+  const l = r.best[obj];
+  return l ? [l.metrics.feasible ? 1 : 0, l.scores[obj]] : [-1, -Infinity];
+}
+const better = (a: [number, number], b: [number, number]) => a[0] > b[0] || (a[0] === b[0] && a[1] > b[1] + 1e-6);
+
+/**
+ * Greedy use of up to `max` 变形同构体: each step tries converting every unit of the current best lineup into each target bond
+ * it does not belong to (and that has a conversion equipment), keeps the single best improvement, and stops when nothing improves.
+ * One conversion per unit (变形同构体 + the bond equipment take two equipment slots); strategy units with four slots
+ * (STRATEGY_UNITS, e.g. “暴躁铁皮”) may take two.
+ */
+export function suggestConversions(d0: CalcData, input: CalcInput, max: number, obj: Objective = 'overall', trialWidth = 10): CalcResult {
+  const conv: Conversion[] = [...(input.conversions ?? [])];
+  // trials use a narrow beam (each step evaluates up to board size x targets candidates); the final answer uses the full width
+  const trial = { ...input, beamWidth: Math.min(trialWidth, input.beamWidth ?? 40) };
+  let res = calculate(d0, { ...trial, conversions: conv });
+  const opById = new Map(d0.operators.map((o) => [o.id, o]));
+  const fourSlots = new Set(Object.values(STRATEGY_UNITS));
+  while (conv.length < max) {
+    const cur = res.best[obj];
+    if (!cur) break;
+    let bestR: CalcResult | null = null, bestC: Conversion | null = null, bestRank = rankOf(res, obj);
+    for (const opId of cur.opIds) {
+      const o = opById.get(opId);
+      if (!o || conv.filter((c) => c.opId === opId).length >= (fourSlots.has(o.name) ? 2 : 1)) continue;
+      for (const b of input.targetBondIds) {
+        if (o.bondIds.includes(b) || !isomorphEquipFor(d0, b)) continue;
+        const c = { opId, bondId: b };
+        const r = calculate(d0, { ...trial, conversions: [...conv, c] });
+        const rk = rankOf(r, obj);
+        if (better(rk, bestRank)) { bestR = r; bestC = c; bestRank = rk; }
+      }
+    }
+    if (!bestC || !bestR) break;
+    conv.push(bestC);
+    res = bestR;
+  }
+  if (conv.length === (input.conversions ?? []).length) return calculate(d0, input);
+  // the narrow-beam trials can mislead: keep the conversions only if they also win at the full beam width
+  const base = calculate(d0, input), withConv = calculate(d0, { ...input, conversions: conv });
+  return better(rankOf(withConv, obj), rankOf(base, obj)) ? withConv : base;
 }

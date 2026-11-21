@@ -126,6 +126,10 @@ SEASONS = [
     },
 ]
 
+_ET = os.path.join(RAW, 'gamedata', 'equip_talent_subset.json')  # equipment talents (raw/gamedata/_tools/make_equip_talent_subset.py)
+EQ_TALENTS = jload(_ET)['talents'] if os.path.exists(_ET) else {}
+ISO_RE = re.compile(r'“([^”]+)”(系列装备)?→【([^】]+)】盟约')
+
 _SUB = os.path.join(RAW, 'gamedata', 'tables_subset.json')
 if os.path.exists(_SUB):  # pinned subset committed with the repo (see _meta inside)
     _t = jload(_SUB)
@@ -455,6 +459,26 @@ def build_season(S):
     for e_ in equipment.values():
         resolve(e_['components']['base'], e_['name']); resolve(e_['components']['advanced'], e_['name'])
     eq_by_name = {e['name']: k for k, e in equipment.items()}
+    # 变形同构体: its talent maps bond-themed equipment -> extra bond for the carrier (raw/gamedata/equip_talent_subset.json)
+    for e_ in equipment.values():
+        e_['isomorphBondId'] = None
+    for e_ in equipment.values():
+        rows = []
+        # the talent text comes from the current client: apply it to the current season only (ended seasons may have had other rules)
+        for tal in (EQ_TALENTS.get(e_['trapId'], []) if S['isCurrent'] else []):
+            for m in ISO_RE.finditer(tal['description'] or ''):
+                nm, series, bname = m.groups()
+                ids = sorted(k for k, x in equipment.items() if x['name'] and (nm in x['name'] if series else x['name'] == nm))
+                bid = bond_by_name.get(bname)
+                if not ids or not bid:
+                    print(f'WARN {sid} isomorph row not resolved: {m.group(0)} -> equip {ids} bond {bid}', file=sys.stderr)
+                rows.append({'equipIds': ids, 'bondId': bid, 'raw': m.group(0)})
+                for i in ids:
+                    if bid:
+                        equipment[i]['isomorphBondId'] = bid
+        if rows:
+            e_['isomorph'] = {'talent': '；'.join(t['description'] for t in EQ_TALENTS[e_['trapId']]), 'rows': rows}
+            e_['sources'].append(src(GD, f'character_table.{e_["trapId"]}.talents'))
     # equipment referenced by name in traits / bonds / strategies
     def eq_refs(text):
         return sorted({eq_by_name[n] for n in eq_by_name if n and text and n in text})

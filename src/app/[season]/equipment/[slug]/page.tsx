@@ -7,7 +7,7 @@ import DetailTabs from '@/components/DetailTabs';
 import { MechList, asMechFile, mechFor } from '@/components/MechanicsBlock';
 import { BondChip, EntityLink } from '@/components/BondChip';
 import { Provenance } from '@/components/Sources';
-import { DevData, GameText, GuessBadge, KV, Missing, PageHead, Panel, RawKV, Section, TableWrap, Tag } from '@/components/ui';
+import { DevData, GameText, GuessBadge, KV, Missing, PageHead, Panel, Prov, RawKV, Section, TableWrap, Tag } from '@/components/ui';
 import { href, tierLabel } from '@/lib/format';
 import { idFrom, slug } from '@/lib/relations';
 import { getView, seasonIds, loadMechanics } from '@/lib/view';
@@ -62,6 +62,33 @@ export default async function Page({ params }: P) {
           ) : <span className="text-sm text-muted">无组合合成规则{e.upgradeNum ? '；进阶态需 ' + e.upgradeNum + ' 件同名合成' : ''}</span>}
           {(fuseWith || fuseResult) && e.upgradeNum ? <p className="mt-1 text-xs text-muted">进阶态需 {e.upgradeNum} 件同名合成</p> : null}
         </Section>
+
+        {(e.isomorph || e.isomorphBondId) && (
+          <Section title="变形同构体转职" code="02b">
+            {e.isomorph ? (
+              <div className="space-y-1 text-sm">
+                <p className="text-muted">装备天赋原文：同时携带下列装备，携带者视为对应盟约的成员。<Prov k="data" /></p>
+                {e.isomorph.rows.map((r) => (
+                  <div key={r.raw} className="flex flex-wrap items-center gap-1">
+                    {r.equipIds.map((id) => { const x = d.equipment.find((q) => q.id === id); return x ? <EntityLink key={id} to={href.equip(season, id)} img={assetPath(season, 'equip', id)}>{x.name}</EntityLink> : null; })}
+                    <span className="text-dim">→</span>
+                    {r.bondId ? <BondChip season={season} id={r.bondId} name={d.bonds.find((b) => b.id === r.bondId)?.name ?? r.bondId} kind={d.bonds.find((b) => b.id === r.bondId)?.kind ?? 'core'} /> : <span className="text-warn">{r.raw}</span>}
+                  </div>
+                ))}
+              </div>
+            ) : (() => {
+              const iso = d.equipment.find((x) => x.isomorph);
+              const b = d.bonds.find((x) => x.id === e.isomorphBondId);
+              return (
+                <p className="text-sm">
+                  与 {iso ? <EntityLink to={href.equip(season, iso.id)} img={assetPath(season, 'equip', iso.id)}>{iso.name}</EntityLink> : '变形同构体'} 同时携带时，携带者视为
+                  {b ? <BondChip season={season} id={b.id} name={b.name} kind={b.kind} /> : e.isomorphBondId} 的成员（变形同构体的装备天赋原文）。<Prov k="data" />
+                </p>
+              );
+            })()}
+            <p className="mt-2 text-xs text-dim">玩家用它组多盟约阵容，见<a className="lnk" href={'/' + season + '/guides/multi/'}>多盟约流派</a>。</p>
+          </Section>
+        )}
 
         <Section title={'产出 / 引用该装备的干员特质（' + ops.length + '）'} code="03">
           {ops.length ? (
