@@ -257,7 +257,7 @@ def save_state(state: dict) -> None:
 RATE_LIMIT = re.compile(r"HTTP Error (567|412|429|403)\b|Too Many Requests")
 MAX_FAILS = 3            # 其它失败（无音轨、解码失败……）满 3 次不再排队
 MAX_RATE_LIMITED = 10    # 限流失败另设上限，防止无限重试
-COOLDOWN_SEC = 120       # 被限流后，下一个视频前先停一会儿
+COOLDOWN_SEC = 60        # 被限流后，下一个视频前先停一会儿（2026-11-22 前为 120）
 BREAKER = 3              # 连续这么多个视频被限流：本次运行停止下载，留到下一晚
 
 
@@ -327,8 +327,9 @@ def build_queue(out_dir: Path, state: dict) -> list[dict]:
 
 
 def download_audio(url: str, tmp_dir: str) -> Path:
-    """用 yt-dlp 下载音频，失败重试 3 次（间隔 20/60/180s）。
-    B 站连续请求后会临时返回 HTTP 567/412，换个音频码率、隔一会儿通常就好，所以重试时在最高/最低码率之间交替。
+    """用 yt-dlp 下载音频，失败重试 3 次（间隔 20/60/180s），重试时在最高/最低码率之间交替。
+    B 站限流（HTTP 567/412…）时只换码率再试一次就放弃：实测 2026-11-22 一晚 19 次限流，长重试加冷却每次 5–7 分钟，
+    耗掉近一半时间预算；限流失败不计入放弃上限，下一晚会再排队。
     """
     formats = ["ba/bestaudio/worst", "wa/worstaudio/worst"]
     delays = [20, 60, 180]
@@ -355,9 +356,11 @@ def download_audio(url: str, tmp_dir: str) -> Path:
             last_err = result.stderr.strip() or result.stdout.strip()
         except subprocess.TimeoutExpired as e:
             last_err = str(e)
+        if attempt >= 1 and is_rate_limited(last_err or ""):
+            break
         if attempt < 3:
             time.sleep(delays[attempt])
-    raise RuntimeError(f"yt-dlp failed after 3 retries: {last_err}")
+    raise RuntimeError(f"yt-dlp failed after {attempt + 1} attempts: {last_err}")
 
 
 def decode_audio(audio_file: Path):

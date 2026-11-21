@@ -3,6 +3,8 @@
   python3 -m unittest discover -s scripts/build -p 'test_bili_asr.py'
 """
 
+import contextlib
+import io
 import json
 import os
 import sys
@@ -408,9 +410,41 @@ class TestRateLimit(unittest.TestCase):
         ba.BILI_VIDEOS, ba.transcribe_video, ba.save_state, ba.time.sleep = tmp / "v.json", boom, lambda s: None, lambda s: None
         try:
             st = {"failed": {}}
-            done, failed, _ = ba.run_auto(tmp / "out", "m", 1, 240, None, {"prompt": "", "replace": {}}, {}, st)
+            with contextlib.redirect_stdout(io.StringIO()):   # run_auto prints a summary line; keep test output clean
+                done, failed, _ = ba.run_auto(tmp / "out", "m", 1, 240, None, {"prompt": "", "replace": {}}, {}, st)
         finally:
             ba.BILI_VIDEOS, ba.transcribe_video, ba.save_state, ba.time.sleep = saved
         self.assertEqual((done, failed), (0, ba.BREAKER))
         self.assertEqual(calls, ["BV0", "BV1", "BV2"])
         self.assertTrue(all(st["failed"][b]["rateLimited"] == 1 and st["failed"][b]["n"] == 0 for b in calls))
+
+
+class TestDownloadFailFast(unittest.TestCase):
+    def _run(self, stderr):
+        calls = []
+
+        class R:
+            returncode, stdout = 1, ""
+
+        def fake_run(cmd, **k):
+            calls.append(cmd)
+            r = R(); r.stderr = stderr
+            return r
+
+        saved = (ba.subprocess.run, ba.time.sleep)
+        ba.subprocess.run, ba.time.sleep = fake_run, lambda s: None
+        try:
+            with self.assertRaises(RuntimeError) as cm:
+                ba.download_audio("https://www.bilibili.com/video/BV1x", tempfile.mkdtemp())
+        finally:
+            ba.subprocess.run, ba.time.sleep = saved
+        return len(calls), str(cm.exception)
+
+    def test_rate_limit_gives_up_after_two_attempts(self):
+        n, msg = self._run("ERROR: \n[download] Got error: HTTP Error 567: Unknown Status")
+        self.assertEqual(n, 2)
+        self.assertIn("after 2 attempts", msg)
+
+    def test_other_errors_keep_retrying(self):
+        n, _ = self._run("ERROR: Unable to extract initial state")
+        self.assertEqual(n, 4)
