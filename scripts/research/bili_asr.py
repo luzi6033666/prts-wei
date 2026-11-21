@@ -253,11 +253,29 @@ def save_state(state: dict) -> None:
     os.replace(tmp, STATE_FILE)
 
 
+# B 站限流 / 反爬（下载时返回 567、412、429、403）：不是视频本身的问题，单独计数，不计入 MAX_FAILS。
+RATE_LIMIT = re.compile(r"HTTP Error (567|412|429|403)\b|Too Many Requests")
+MAX_FAILS = 3            # 其它失败（无音轨、解码失败……）满 3 次不再排队
+MAX_RATE_LIMITED = 10    # 限流失败另设上限，防止无限重试
+COOLDOWN_SEC = 120       # 被限流后，下一个视频前先停一会儿
+BREAKER = 3              # 连续这么多个视频被限流：本次运行停止下载，留到下一晚
+
+
+def is_rate_limited(err: str) -> bool:
+    return bool(RATE_LIMIT.search(err or ""))
+
+
+def queue_blocked(entry: dict) -> bool:
+    return entry.get("n", 0) >= MAX_FAILS or entry.get("rateLimited", 0) >= MAX_RATE_LIMITED
+
+
 def mark_failed(state: dict, bvid: str, err: str) -> None:
     if "failed" not in state:
         state["failed"] = {}
     entry = state["failed"].get(bvid, {"n": 0})
-    entry["n"] = entry.get("n", 0) + 1
+    key = "rateLimited" if is_rate_limited(err) else "n"
+    entry["n"] = entry.get("n", 0)
+    entry[key] = entry.get(key, 0) + 1
     entry["last"] = datetime.now(BEIJING).strftime("%Y-%m-%dT%H:%M")
     entry["err"] = str(err)[:300]
     state["failed"][bvid] = entry
@@ -294,8 +312,8 @@ def build_queue(out_dir: Path, state: dict) -> list[dict]:
         # 已有输出
         if (out_dir / f"{bvid}.json").exists():
             continue
-        # 失败次数
-        if failed.get(bvid, {}).get("n", 0) >= 3:
+        # 失败次数（限流单独计数，见 queue_blocked）
+        if queue_blocked(failed.get(bvid, {})):
             continue
         result.append(v)
 
@@ -657,6 +675,7 @@ def run_auto(
     budget_sec = budget_min * 60
     t0 = time.time()
     done = failed = skipped = 0
+    streak = 0   # consecutive rate-limited videos
 
     for v in queue:
         bvid = v.get("bvid", "")
@@ -679,6 +698,7 @@ def run_auto(
                 mark_success(state, bvid)
                 save_state(state)
                 done += 1
+                streak = 0
                 ts = datetime.now(BEIJING).strftime("%Y-%m-%d %H:%M")
                 el = r["elapsed"]
                 speed = round(r["dur_sec"] / el, 2) if el > 0 else 0
@@ -691,7 +711,16 @@ def run_auto(
             mark_failed(state, bvid, str(e))
             save_state(state)
             ts = datetime.now(BEIJING).strftime("%Y-%m-%d %H:%M")
-            logging.info(f"{ts} {bvid} FAIL {str(e)[:200]}")
+            limited = is_rate_limited(str(e))
+            logging.info(f"{ts} {bvid} FAIL{' (rate limited)' if limited else ''} {str(e)[:200]}")
+            if limited:
+                streak += 1
+                if streak >= BREAKER:
+                    logging.info(f"{ts} {streak} videos in a row rate limited by bilibili: stopping downloads for this run")
+                    break
+                time.sleep(COOLDOWN_SEC)
+            else:
+                streak = 0
 
     total_elapsed = round(time.time() - t0)
     print(f"ASR done={done} failed={failed} skipped={skipped} elapsed={total_elapsed}")

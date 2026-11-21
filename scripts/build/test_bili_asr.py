@@ -377,3 +377,40 @@ class TestFmtTimestamp(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRateLimit(unittest.TestCase):
+    MSG = "yt-dlp failed after 3 retries: ERROR: \n[download] Got error: HTTP Error 567: Unknown Status. Giving up after 3 retries"
+
+    def test_rate_limit_counted_apart(self):
+        st = {"failed": {}}
+        ba.mark_failed(st, "BV1", self.MSG)
+        ba.mark_failed(st, "BV1", "ffmpeg failed: Output file does not contain any stream")
+        self.assertEqual((st["failed"]["BV1"]["rateLimited"], st["failed"]["BV1"]["n"]), (1, 1))
+
+    def test_queue_blocked(self):
+        self.assertFalse(ba.queue_blocked({"n": 2, "rateLimited": 9}))
+        self.assertTrue(ba.queue_blocked({"n": 3}))
+        self.assertTrue(ba.queue_blocked({"n": 0, "rateLimited": 10}))
+
+    def test_breaker_stops_the_run(self):
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "out").mkdir()
+        vids = [{"bvid": f"BV{i}", "title": "攻略", "duration": "5:00", "play": 100 - i} for i in range(6)]
+        (tmp / "v.json").write_text(json.dumps({"videos": vids}, ensure_ascii=False), encoding="utf-8")
+        calls = []
+
+        def boom(bvid, *a, **k):
+            calls.append(bvid)
+            raise RuntimeError(self.MSG)
+
+        saved = (ba.BILI_VIDEOS, ba.transcribe_video, ba.save_state, ba.time.sleep)
+        ba.BILI_VIDEOS, ba.transcribe_video, ba.save_state, ba.time.sleep = tmp / "v.json", boom, lambda s: None, lambda s: None
+        try:
+            st = {"failed": {}}
+            done, failed, _ = ba.run_auto(tmp / "out", "m", 1, 240, None, {"prompt": "", "replace": {}}, {}, st)
+        finally:
+            ba.BILI_VIDEOS, ba.transcribe_video, ba.save_state, ba.time.sleep = saved
+        self.assertEqual((done, failed), (0, ba.BREAKER))
+        self.assertEqual(calls, ["BV0", "BV1", "BV2"])
+        self.assertTrue(all(st["failed"][b]["rateLimited"] == 1 and st["failed"][b]["n"] == 0 for b in calls))

@@ -142,11 +142,21 @@ def crawl():
             print(r.stderr[-400:], file=sys.stderr)
 
 
+FRESH_DAYS = 2   # documents dated within this many days are read first, so 攻略动态 shows new posts the day they appear
+
+
+def order(cand, today=None):
+    """Fresh documents (dated within FRESH_DAYS) first, then by weight (plays / likes): with a backlog of old transcripts and
+    image parses, sorting by weight alone kept new posts waiting behind high-play videos."""
+    today = today or datetime.date.today()
+    cutoff = (today - datetime.timedelta(days=FRESH_DAYS)).isoformat()
+    return sorted(cand, key=lambda d: ((d.get('date') or '') < cutoff, -d['weight'], d['id']))
+
+
 def select(idx, seen, max_posts):
     cand = [d for d in ax.docs() if d['id'] not in idx and d['id'] not in seen and len(d['text']) >= MIN_CHARS
             and GUIDE_HINT.search((d.get('title') or '') + d['text'][:400])]
-    cand.sort(key=lambda d: (-d['weight'], d['id']))
-    return cand[:max_posts]
+    return order(cand)[:max_posts]
 
 
 def run_agy(batch_dir, name, model_first):
@@ -171,7 +181,7 @@ def run_agy(batch_dir, name, model_first):
 def main():
     a = sys.argv[1:]
     opt = lambda k, d: a[a.index(k) + 1] if k in a else d  # noqa: E731
-    max_posts, model = int(opt('--max-posts', 40)), opt('--model', MODELS[0])
+    max_posts, model = int(opt('--max-posts', 100)), opt('--model', MODELS[0])   # 40 until 2026-11-21: the backlog grew (226 unread)
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
     stamp = now.strftime('%Y%m%d-%H%M')
     if '--no-crawl' not in a:

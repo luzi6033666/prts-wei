@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Missing, PageHead, Panel, Section, Stat, TableWrap, Tag } from '@/components/ui';
@@ -38,6 +40,40 @@ const CHECK_LABEL: Record<string, string> = {
   'trait-unparsed': '叠层特质未解析出叠层组件',
   'unlisted-item': '特质提及的物品不在商店装备表',
 };
+
+type UpstreamCheck = {
+  checkedAt: string; pinned: string; scope: string; needsResync: boolean;
+  latest: { sha: string; date: string; message: string };
+  differences: { path: string; kind: string; old?: string; new?: string; reviewed: string | null }[];
+};
+
+/** raw/gamedata/upstream_check.json, written by scripts/research/gamedata_watch.py (daily) */
+function UpstreamCheckSection() {
+  const p = path.join(process.cwd(), 'raw', 'gamedata', 'upstream_check.json');
+  const u = fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')) as UpstreamCheck) : null;
+  if (!u) return null;
+  const same = u.latest.sha === u.pinned;
+  const open = u.differences.filter((x) => !x.reviewed);
+  return (
+    <Section title="上游游戏数据核对" code="SYNC" note={'每天检查 Kengxxiao/ArknightsGameData 是否有新版本；有新版本时只比对本站用到的部分：' + u.scope}>
+      <div className={'border-l-2 px-3 py-2 text-sm ' + (u.needsResync ? 'border-warn bg-warn/10' : 'border-line2 bg-panel')}>
+        <div>本站数据：<span className="num">{u.pinned.slice(0, 10)}</span> · 上游最新：<span className="num">{u.latest.sha.slice(0, 10)}</span>（{u.latest.date.slice(0, 10)}，{u.latest.message}） · 最近核对 <span className="num">{u.checkedAt.slice(0, 16).replace('T', ' ')}</span></div>
+        <div className="mt-1">
+          {same ? '本站已是最新版本。'
+            : u.needsResync ? <b className="text-warn">上游有 {open.length} 处与本站相关的改动尚未同步，相关页面可能已过时。</b>
+              : u.differences.length ? `与本站相关的 ${u.differences.length} 处改动已人工核对，无需同步（见下）。` : '新版本里本站用到的部分没有改动，无需同步。'}
+        </div>
+      </div>
+      {u.differences.length > 0 && (
+        <ul className="mt-2 space-y-1 text-xs text-muted">
+          {u.differences.slice(0, 30).map((x, i) => (
+            <li key={i}><span className="num text-dim">{x.path}</span> · {x.kind === 'changed' ? '改动' : x.kind === 'added' ? '新增' : '删除'}{x.reviewed ? <span>：已核对 — {x.reviewed}</span> : <span className="text-warn">：未核对</span>}</li>
+          ))}
+        </ul>
+      )}
+    </Section>
+  );
+}
 
 export default function Page() {
   const idx = getIndex();
@@ -86,6 +122,7 @@ export default function Page() {
         );
       })}
 
+      <UpstreamCheckSection />
       <Section title="待办清单 · 当前状态" code="TODO" note="对照当前构建逐条核对（构建脚本生成、npm run validate:data 校验），持续维护；原清单出处 docs/research/data-completeness.md 第 3 节，不再是 2026-11-12 的静态快照。">
         <TableWrap>
           <table className="tbl">

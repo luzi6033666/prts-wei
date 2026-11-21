@@ -506,7 +506,8 @@ const better = (a: [number, number], b: [number, number]) => a[0] > b[0] || (a[0
  * Greedy use of up to `max` 变形同构体: each step tries converting every unit of the current best lineup into each target bond
  * it does not belong to (and that has a conversion equipment), keeps the single best improvement, and stops when nothing improves.
  * One conversion per unit (变形同构体 + the bond equipment take two equipment slots); strategy units with four slots
- * (STRATEGY_UNITS, e.g. “暴躁铁皮”) may take two.
+ * (STRATEGY_UNITS, e.g. “暴躁铁皮”: “卫戍协议中可以穿戴4件装备，精锐状态…可以额外穿戴2件装备”, its talent) may take two,
+ * three when elite (input.eliteIds).
  */
 export function suggestConversions(d0: CalcData, input: CalcInput, max: number, obj: Objective = 'overall', trialWidth = 10): CalcResult {
   const conv: Conversion[] = [...(input.conversions ?? [])];
@@ -521,7 +522,8 @@ export function suggestConversions(d0: CalcData, input: CalcInput, max: number, 
     let bestR: CalcResult | null = null, bestC: Conversion | null = null, bestRank = rankOf(res, obj);
     for (const opId of cur.opIds) {
       const o = opById.get(opId);
-      if (!o || conv.filter((c) => c.opId === opId).length >= (fourSlots.has(o.name) ? 2 : 1)) continue;
+      const cap = fourSlots.has(o?.name ?? '') ? ((input.eliteIds ?? []).includes(opId) ? 3 : 2) : 1;
+      if (!o || conv.filter((c) => c.opId === opId).length >= cap) continue;
       for (const b of input.targetBondIds) {
         if (o.bondIds.includes(b) || !isomorphEquipFor(d0, b)) continue;
         const c = { opId, bondId: b };
