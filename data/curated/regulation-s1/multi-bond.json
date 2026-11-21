@@ -4,11 +4,189 @@
   "from": "updates.json claims + raw/community/multi_bond/agy_archetypes.json (claude-sonnet-4-6, 2026-11-21)",
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
-   "bond": 5,
-   "strategy": 2
+   "bond": 6,
+   "strategy": 2,
+   "conversion": 1
   }
  },
  "items": [
+  {
+   "id": "multi.egir_skillful",
+   "name": "Peace灵巧阿戈尔",
+   "aliases": [],
+   "bondIds": [
+    "bond.egirShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1AYsA6yEwy_1",
+     "url": "https://www.bilibili.com/video/BV1AYsA6yEwy?t=931",
+     "title": "超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 2/2 段）",
+     "author": "抱小老虎的伯爵",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "economy",
+     "statement": "第1、2回合不要升本，第3回合一般选择2块或3块的悬赏选项作为前期的启动资金来源。",
+     "quote": "我们一般选择两块陷阱三块的选项。这是我们前击启动资金的来源。一、二回合不要生本。前击凑点对子也方便后面去碰进阶"
+    },
+    {
+     "postId": "biliasr:BV1AYsA6yEwy_1",
+     "url": "https://www.bilibili.com/video/BV1AYsA6yEwy?t=931",
+     "title": "超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 2/2 段）",
+     "author": "抱小老虎的伯爵",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "第3回合打完选项后D牌找阿戈尔牌，第4回合升3本，目标是凑齐3阿戈尔并尽量精简阵容防漏怪。",
+     "quote": "第三回合打完选项后,将二刷新找阿戈尔牌。如果感觉自己阵容质量很低,没开出三阿戈尔,可以抓一些助力坚守聚合的干员。四回合生三按照三回合的脚牌思路抓牌"
+    },
+    {
+     "postId": "biliasr:BV1AYsA6yEwy_1",
+     "url": "https://www.bilibili.com/video/BV1AYsA6yEwy?t=931",
+     "title": "超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 2/2 段）",
+     "author": "抱小老虎的伯爵",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "通常在第6或7回合升4本，目标是搜寻华法琳与跃跃开出灵巧盟约，并尝试碰对子出佩佩。",
+     "quote": "一般选择六副七回合向四。这时候的目标为脚一记划法灵和血月,就是把我们的灵桥开出来。有佩佩的话,就细着碰对子看看能不能出佩佩"
+    },
+    {
+     "postId": "biliasr:BV1AYsA6yEwy_0",
+     "url": "https://www.bilibili.com/video/BV1AYsA6yEwy",
+     "title": "超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 1/2 段）",
+     "author": "抱小老虎的伯爵",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "Peace灵巧阿戈尔发力极早且战力高、兜底能力极强，打BOSS与播报能力优秀，能从头强到尾。",
+     "quote": "快用Peace灵巧阿戈尔帮他兜住。Peace阿戈尔是一套发力器及早,战力极高。斗底能力极强阵容上线打Boss输强播报能力优秀可以说是从头强到尾"
+    },
+    {
+     "postId": "biliasr:BV1AYsA6yEwy_0",
+     "url": "https://www.bilibili.com/video/BV1AYsA6yEwy",
+     "title": "超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 1/2 段）",
+     "author": "抱小老虎的伯爵",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "比起森蚺策略，灵巧阿戈尔稳定性更足且不易在道中暴毙，但发育完善后的大丑队输出上限更高。",
+     "quote": "比起同样适合兜底的森然策略,灵巧阿戈尔的优势在于稳定性更足。不用担心大球找不到电话,很容易在7-12回合开始化身型区。但比起发育起来的大球队,输出上线会低一些"
+    },
+    {
+     "postId": "biliasr:BV1AYsA6yEwy_0",
+     "url": "https://www.bilibili.com/video/BV1AYsA6yEwy",
+     "title": "超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 1/2 段）",
+     "author": "抱小老虎的伯爵",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "bond_opinion",
+     "statement": "阿戈尔干员攻击高但攻速慢，灵巧提供的高攻速能极大提升输出，配合阿戈尔的高阻挡可快速爆条兜底。",
+     "quote": "灵巧带来的高攻速对阿戈尔这种攻击力很高,但大部分连攻速慢得要死的盟约提升很大。让Peace更快爆调对面配合阿戈尔的高阻挡就是我们兜底的自信所在"
+    },
+    {
+     "postId": "biliasr:BV1AYsA6yEwy_0",
+     "url": "https://www.bilibili.com/video/BV1AYsA6yEwy",
+     "title": "超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 1/2 段）",
+     "author": "抱小老虎的伯爵",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "bond_opinion",
+     "statement": "阿戈尔无远箭户口也不依赖精准，强凑远箭容易导致战力与经济崩盘，除特定干员追着来外不建议强凑。",
+     "quote": "特别值得一提的是,一般局不建议强行凑远箭。阿戈尔无远箭,也不咋吃空闲的精准。强行找远箭容易让自己的战力和经济崩排"
+    },
+    {
+     "postId": "biliasr:BV1AYsA6yEwy_0",
+     "url": "https://www.bilibili.com/video/BV1AYsA6yEwy",
+     "title": "超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 1/2 段）",
+     "author": "抱小老虎的伯爵",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "bond_opinion",
+     "statement": "阵容强烈推荐开启2聚合，配合阿戈尔的高生命面板能提供极强的全员生存与满血通关能力。",
+     "quote": "强烈推荐要开聚合。成修不叠也无所谓。二聚合就可以提供超强的生存能力。配合阿戈尔的高生命面板基本可以保持全员满血通关"
+    },
+    {
+     "postId": "biliasr:BV1AYsA6yEwy_0",
+     "url": "https://www.bilibili.com/video/BV1AYsA6yEwy",
+     "title": "超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 1/2 段）",
+     "author": "抱小老虎的伯爵",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "四合院叠层是指将多个叠层干员同时面向同一名干员（如跃跃），以此最大化获取盟约叠层效率。",
+     "quote": "可以围绕雪月形成一个小四合院。四合院就是把几个叠层干员都对着一个干员,来最大化叠层"
+    },
+    {
+     "postId": "biliasr:BV1AYsA6yEwy_0",
+     "url": "https://www.bilibili.com/video/BV1AYsA6yEwy",
+     "title": "超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 1/2 段）",
+     "author": "抱小老虎的伯爵",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "打BOSS阶段Peace会与克莱门汀抢爆条，因此打BOSS时需下掉Peace换上输出更高的克莱门汀。",
+     "quote": "等到后期,因为Peace会和克莱门虾抢爆条。我们会在打Boss的时候下掉Peace用输出更高的克莱门虾"
+    },
+    {
+     "postId": "biliasr:BV1AYsA6yEwy_0",
+     "url": "https://www.bilibili.com/video/BV1AYsA6yEwy",
+     "title": "超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 1/2 段）",
+     "author": "抱小老虎的伯爵",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "ban",
+     "statement": "开局需重点观察华法琳、佩佩、帕拉斯是否被ban，若这三位关键叠层手全被ban则不建议玩阿戈尔。",
+     "quote": "重点关注华法琳佩佩帕拉斯,如果这三位都倒了,那即使有阿戈尔也不介意玩了。因为我们阿戈尔要追上线,使得找六阶卡克来门虾的"
+    },
+    {
+     "postId": "biliasr:BV1AYsA6yEwy_0",
+     "url": "https://www.bilibili.com/video/BV1AYsA6yEwy",
+     "title": "超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 1/2 段）",
+     "author": "抱小老虎的伯爵",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "跃跃（雪月）建议带1技能，可增加输出并与华法琳配合叠灵巧；不建议带2技能，容易内鬼坑害Peace。",
+     "quote": "控制效果已经足够因此不介意带2。2还容易内鬼PS。反而带1能增加输出还可以和华法琳配合"
+    },
+    {
+     "postId": "biliasr:BV1AYsA6yEwy_0",
+     "url": "https://www.bilibili.com/video/BV1AYsA6yEwy",
+     "title": "超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 1/2 段）",
+     "author": "抱小老虎的伯爵",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "魔王因调和可算作阿戈尔本家，务必带2技能加攻；但上魔王会不易凑出聚合盟约。",
+     "quote": "魔王一定要带2,可以cost红帝给全队加攻。但是带魔王就不好凑聚合了,有时候没有严肃损伤的Buff,上不了聚合也就算了"
+    },
+    {
+     "postId": "biliasr:BV1AYsA6yEwy_0",
+     "url": "https://www.bilibili.com/video/BV1AYsA6yEwy",
+     "title": "超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 1/2 段）",
+     "author": "抱小老虎的伯爵",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "Peace策略可以放心拿投机骰子，不仅不会消除Peace干员，还很有可能选到其他强力策略。",
+     "quote": "我们Peace策略可以大大方方拿投机骰子,并不会把Peace没消,还很有可能选到别的强力策略"
+    }
+   ],
+   "evidence": [
+    "Peace灵巧阿戈尔：流派名直接含「灵巧」「阿戈尔」；[biliasr:BV1AYsA6yEwy_0] 原文「灵巧带来的高攻速对阿戈尔这种攻击力很高但攻速慢的盟约提升很大」印证两盟约。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1AYsA6yEwy",
+     "ref": "biliasr:BV1AYsA6yEwy_1"
+    }
+   ]
+  },
   {
    "id": "multi.arcane_kazimierz_lethania_preci_sargon.band_bonus",
    "name": "卡莱萨三盟约三奥术三精准",
@@ -468,6 +646,128 @@
    ]
   },
   {
+   "id": "multi.mira_skillful.band_mech",
+   "name": "暴躁铁皮大丑流",
+   "aliases": [],
+   "bondIds": [
+    "bond.skillfulShip",
+    "bond.miraShip"
+   ],
+   "strategyId": "strat.band_mech",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "bond_opinion",
+     "statement": "大丑流的核心盟约是灵巧与奇迹，奇迹越早叠到100层，后续D牌效率越高。",
+     "quote": "奇迹越早到100,你后边b牌的效率就越高"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "大丑自身无法接受直接治疗，但聚合盟约的回血效果对其生效，能避免大丑被磨血致死。",
+     "quote": "大丑虽然不能被奶,但是聚合可以奶的。一点点回血,可以避免大丑被磨血"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "ban",
+     "statement": "玩大丑流开局需观察截云与跃跃是否被ban，若核心牌被ban则不推荐玩该流派。",
+     "quote": "第一个指标是,云记电狗是不是被办了?如果没被办,那这局就能玩。如果办了的话,我们的核心排被办了,那就不推荐这么玩了"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "尽早上高本找佩佩、帕拉斯或华法琳，单回合叠灵巧层数的效率远高于截云。",
+     "quote": "因为不论是佩佩,还是帕拉斯,甚至包括华法琳。他一回合能叠的灵巧数是比云记高很多的"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "二本协防呼叫（电话/大哥大）只会提供给大丑，是暴躁铁皮流派的核心装备。",
+     "quote": "我们的核心装备就是大哥大,这个电话。二本携防呼叫大丑是只会给大丑的,所以也是我们大丑流的核心打法"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "天马套附带真实伤害，是庞贝（宠处）的克星，穿上天马套能轻松击破庞贝。",
+     "quote": "添马套,是吧?这个附加真伤是宠处的爹,兄弟。平常有人说这个玩二本大丑,是吧?精准大丑被宠处借过,穿上添马套,直接就把宠处打爆了"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "大丑前期破甲线不高，遇到高甲Boss难以破甲且无法直接受治疗，因此前期需要挂攻击力装备。",
+     "quote": "因为大丑,特别是在Maijin2的时候,大丑的破甲线是不高的。在前期遇到大盾的波刺的时候,是很难破甲的。不破甲,然后大丑又不能被奶,就很容易被肘飞"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "复活甲提供第二条命和大丑技能眩晕，能帮助暖出第二轮技能，非常适合帮队友兜底漏怪。",
+     "quote": "复活甲顺手拿的时候也很强。两条命,然后大丑自己还有一个晕,可以帮你第二轮技能暖出来。它一般是用在什么时候呢?一般是用在你帮队友兜底的时候"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "暴躁铁皮流派必拿灌铅骰子，有机会换出阿米娅或罗素等强力策略。",
+     "quote": "然后再一个就是头子。这个是大丑策略必拿的兄弟。还是按照这句话嘛。这要是来个阿米娅或者罗素,那不是无敌了兄弟"
+    }
+   ],
+   "evidence": [
+    "暴躁铁皮大丑流：[biliasr:BV1g7sA6REfQ_0] 原文「大丑流的核心盟约是灵巧与奇迹」；流派名「暴躁铁皮」即策略名（发起人：森蚺）。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1g7sA6REfQ",
+     "ref": "biliasr:BV1g7sA6REfQ_0"
+    }
+   ]
+  },
+  {
    "id": "multi.doc_preci_skillful.band_weakness",
    "name": "无核心精灵",
    "aliases": [],
@@ -858,6 +1158,95 @@
    ]
   },
   {
+   "id": "multi.kazimierz_visi",
+   "name": "远见卡西米尔",
+   "aliases": [],
+   "bondIds": [
+    "bond.kazimierzShip",
+    "bond.visiShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1w8Wb6UE2A_0",
+     "url": "https://www.bilibili.com/video/BV1w8Wb6UE2A",
+     "title": "【卫戍协议：规程】超强阵容-远见马西米尔全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "远见卡西米尔体系的核心优势是资金充裕，配合玛恩纳运营节奏极快。",
+     "quote": "关于远界马西米尔的话,说句实在话,这个阵容的话呢,它唯一的好处是什么?钱多。只要说你配合琴玛娜的话呢,你的运营会非常的快"
+    },
+    {
+     "postId": "biliasr:BV1w8Wb6UE2A_0",
+     "url": "https://www.bilibili.com/video/BV1w8Wb6UE2A",
+     "title": "【卫戍协议：规程】超强阵容-远见马西米尔全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "bond_opinion",
+     "statement": "远见盟约长于防空但极缺前排，前期容易漏怪，搭配卡西米尔盟约可实现优势互补。",
+     "quote": "远近的话呢,就是缺前排,远近啥前排都没有。那这边话呢,你前期漏怪就整漏怪了,跟那个拉斯兰差不多。但人家的防空好啊,所以这边我们就把它优势互补"
+    },
+    {
+     "postId": "biliasr:BV1w8Wb6UE2A_0",
+     "url": "https://www.bilibili.com/video/BV1w8Wb6UE2A",
+     "title": "【卫戍协议：规程】超强阵容-远见马西米尔全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "技能调整建议：璐蔻儿带3技能，玛恩纳带3技能，焰尾带2技能，远牙带3技能。",
+     "quote": "首先陆克斯要调三技能的,然后呢马安娜是要调三,啊,不要调成二了,马安娜只有三技能一个是能用的。然后其他的燕尾是要调二,啊,当然这边还有我们的远牙也是要调三"
+    },
+    {
+     "postId": "biliasr:BV1w8Wb6UE2A_0",
+     "url": "https://www.bilibili.com/video/BV1w8Wb6UE2A",
+     "title": "【卫戍协议：规程】超强阵容-远见马西米尔全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "远见卡西米尔前期速跳三本：第1回合买两干员升2本，第2回合卖一人直接升3本。",
+     "quote": "前期建议大家直接跳本,调到三本,那么一级的话呢,我们就直接买两个干员,然后这边就升二,然后升完二级之后,咱们这边卖一个人,直接升三"
+    },
+    {
+     "postId": "biliasr:BV1w8Wb6UE2A_0",
+     "url": "https://www.bilibili.com/video/BV1w8Wb6UE2A",
+     "title": "【卫戍协议：规程】超强阵容-远见马西米尔全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "远见体系优先拿空弦与寒檀，两者配合能直接叠出远见层数并获得10块钱。",
+     "quote": "因为远见和寒张,他们两个加起来,就可以直接叠远见的这个层数,直接就可以叠出来了,你的话可以获得10块"
+    },
+    {
+     "postId": "biliasr:BV1w8Wb6UE2A_0",
+     "url": "https://www.bilibili.com/video/BV1w8Wb6UE2A",
+     "title": "【卫戍协议：规程】超强阵容-远见马西米尔全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "帕拉斯是强力外援叠层干员，能帮助快速将远见盟约叠到100至200多层，提供大量资金盈余。",
+     "quote": "帕拉斯是一个特殊叠成单位,可以帮助你更快的叠远见,那如果说运气好的朋友,可能这一把的远见可以叠到100多200多,不是问题的"
+    }
+   ],
+   "evidence": [
+    "远见卡西米尔：流派名直接含「远见」「卡西米尔」；[biliasr:BV1w8Wb6UE2A_0] 原文「远近（远见）缺前排，卡西米尔优势互补」「关于远界马西米尔（远见卡西米尔）」印证。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1w8Wb6UE2A",
+     "ref": "biliasr:BV1w8Wb6UE2A_0"
+    }
+   ]
+  },
+  {
    "id": "multi.doc_kjerag_preci_sargon_skillful.band_damaztic",
    "name": "大变精灵谢",
    "aliases": [],
@@ -1100,6 +1489,252 @@
    ]
   },
   {
+   "id": "multi.skillful_yan.band_closeout",
+   "name": "灵巧炎",
+   "aliases": [],
+   "bondIds": [
+    "bond.yanShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": "strat.band_closeout",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6501057",
+     "url": "https://www.skland.com/article?id=6501057",
+     "title": "卫戍望攻略，高下限，保底400+炎，150+聚合，100+坚守，boss+兜底",
+     "author": "清茶一湖",
+     "date": "2026-11-20",
+     "platform": "森空岛",
+     "type": "mechanic",
+     "statement": "六炎召唤物炎佑继承所有炎干员30%攻击与生命，法伤可观且配合聚合回血与坚守抗线。",
+     "quote": "炎佑（炎区）作为六炎的召唤物继承所有炎干员30%攻击和生命值，可以打出不俗的法伤"
+    },
+    {
+     "postId": "skimg2:6490933_3",
+     "url": "https://www.skland.com/article?id=6490933",
+     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
+     "author": "在修铁钳号",
+     "date": "2026-11-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "mechanic",
+     "statement": "华法琳对准仇白以加速灵巧叠层，塞雷娅对准风絮以提供额外盟约叠层。",
+     "quote": "「华法琳」对着「仇白」 「塞雷娅」对着「风絮」"
+    },
+    {
+     "postId": "skimg2:6490933_2",
+     "url": "https://www.skland.com/article?id=6490933",
+     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
+     "author": "在修铁钳号",
+     "date": "2026-11-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "economy",
+     "statement": "第5回合按收1元悬赏算有9元资金，此时拜松消耗降为5元，可买1人刷1-2次再使用。",
+     "quote": "按收了1块钱悬赏来算 本回合为9块钱资金  \n此时拜松策略的消耗降低到5  \n\n此时买1个干员 刷1/2次 再使用策略"
+    },
+    {
+     "postId": "skimg2:6490933_0",
+     "url": "https://www.skland.com/article?id=6490933",
+     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
+     "author": "在修铁钳号",
+     "date": "2026-11-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "灵巧炎通过拜松策略大量获取干员吃满风絮叠层，华法琳与仇白叠灵巧，余保证道中战力。",
+     "quote": "通过大量获得干员吃满『风絮』叠层"
+    },
+    {
+     "postId": "skimg2:6490933_0",
+     "url": "https://www.skland.com/article?id=6490933",
+     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
+     "author": "在修铁钳号",
+     "date": "2026-11-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "strategy_opinion",
+     "statement": "拜松策略消耗每回合减1，可获得调度中心全部干员且用后重置，简单无脑超高层数。",
+     "quote": "点击使用（消耗9）\n  获得当前调度中心中的所有干员\n  每回合休整期结束时指令消耗资金-1\n  使用后指令重置并可再次使用"
+    }
+   ],
+   "evidence": [
+    "灵巧炎：流派名「灵巧」+「炎」。[skimg2:6490933_0]：\"通过拜松策略大量获取干员吃满风絮叠层\"→发起人拜松→「打包速递」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6501057",
+     "ref": "skland:6501057"
+    },
+    {
+     "sourceId": "src-skland-6490933",
+     "ref": "skimg2:6490933_3"
+    }
+   ]
+  },
+  {
+   "id": "multi.indom_kazimierz.band_mech",
+   "name": "二本不屈森蚺流",
+   "aliases": [
+    "森蚺大丑卡西米尔"
+   ],
+   "bondIds": [
+    "bond.kazimierzShip",
+    "bond.indomShip"
+   ],
+   "strategyId": "strat.band_mech",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1eCWm6QEvd_0",
+     "url": "https://www.bilibili.com/video/BV1eCWm6QEvd",
+     "title": "二本不屈森蚺！最无脑的流派！萌新看完也能一件扫荡绝境模拟！（视频语音 AI 转写）",
+     "author": "取之_有道",
+     "date": "2026-11-12",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "ban",
+     "statement": "二本不屈森蚺流不依赖远见、精准、奥术、灵巧等盟约，只需卡西米尔和不屈未被ban即可成型。",
+     "quote": "二本步驱虽然不要求远见精准奥术灵巧这些羁绊,只要卡西米尔和步驱本被ban即可"
+    },
+    {
+     "postId": "biliasr:BV1eCWm6QEvd_0",
+     "url": "https://www.bilibili.com/video/BV1eCWm6QEvd",
+     "title": "二本不屈森蚺！最无脑的流派！萌新看完也能一件扫荡绝境模拟！（视频语音 AI 转写）",
+     "author": "取之_有道",
+     "date": "2026-11-12",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "bond_opinion",
+     "statement": "3不屈盟约提供的倒地回技力效果对玛恩纳的技能回转至关重要，实战中必须开启。",
+     "quote": "三步驱弹倒地回击力对马恩娜的回转至关重要,一定要开"
+    },
+    {
+     "postId": "biliasr:BV1eCWm6QEvd_0",
+     "url": "https://www.bilibili.com/video/BV1eCWm6QEvd",
+     "title": "二本不屈森蚺！最无脑的流派！萌新看完也能一件扫荡绝境模拟！（视频语音 AI 转写）",
+     "author": "取之_有道",
+     "date": "2026-11-12",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "bond_opinion",
+     "statement": "决战Boss时建议开出6卡西米尔加2突袭，大丑可转职卡西米尔，切忌给大丑转职突袭以免乱飞坑害队友。",
+     "quote": "在打boss的时候建议开出6卡西米尔加2突袭。条件允许可以给大桥转机卡西米尔。注意不要给大桥转机突袭,会乱飞虾队友的"
+    },
+    {
+     "postId": "biliasr:BV1U5WS6JEZJ_0",
+     "url": "https://www.bilibili.com/video/BV1U5WS6JEZJ",
+     "title": "【卫】一站式攻略 十大盟约叠层&amp;小盟约搭配（一图流）II（谢拉格|萨尔贡|阿戈尔|卡西米尔|维多利亚|炎|叙拉古）（视频语音 AI 转写）",
+     "author": "-录音机-",
+     "date": "2026-11-12",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "森蚺策略第1回合获得五阶大丑，通过大丑炮击前方的砾，可高效反复叠卡西米尔与不屈盟约。",
+     "quote": "开极选森然策略。第一回合获得一个五界斜防Tag单位大球。大球可以装四个装备。且可以同时炮击前方的敌我单位。所以通过大球炮竭力。可以高效反复叠卡和补区"
+    },
+    {
+     "postId": "biliasr:BV1U5WS6JEZJ_0",
+     "url": "https://www.bilibili.com/video/BV1U5WS6JEZJ",
+     "title": "【卫】一站式攻略 十大盟约叠层&amp;小盟约搭配（一图流）II（谢拉格|萨尔贡|阿戈尔|卡西米尔|维多利亚|炎|叙拉古）（视频语音 AI 转写）",
+     "author": "-录音机-",
+     "date": "2026-11-12",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "森蚺大丑卡西米尔需要在二本停留到第7回合左右，期间打两次电话将大丑进阶。",
+     "quote": "所以我们需要在二本停留到七回合左右。这期间大球会帮你把怪基本上杀干净。包括详境怪也都可以选三块的。你需要做的是抓力放在大球前面。打两次电话把大球惊略"
+    }
+   ],
+   "evidence": [
+    "森蚺大丑卡西米尔：流派名「森蚺」→策略「暴躁铁皮」（发起人森蚺）；「卡西米尔」。[biliasr:BV1U5WS6JEZJ_0]：\"高效反复叠卡和补区\"（卡西米尔+不屈）。",
+    "二本不屈森蚺流：流派名「森蚺流」=策略暴躁铁皮；[biliasr:BV1eCWm6QEvd_0] 原文「只要卡西米尔和不屈未被ban即可成型」直接点明两盟约。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1U5WS6JEZJ",
+     "ref": "biliasr:BV1U5WS6JEZJ_0"
+    },
+    {
+     "sourceId": "src-bili-BV1eCWm6QEvd",
+     "ref": "biliasr:BV1eCWm6QEvd_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_preci_skillful",
+   "name": "精灵奥",
+   "aliases": [],
+   "bondIds": [
+    "bond.preciShip",
+    "bond.skillfulShip",
+    "bond.arcaneShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "前期拿高质牌过渡，升三本后追精准、灵巧、奥术并抓聚合，靠合对子凑四本干员再升四本。",
+     "quote": "前期抓高质牌过度，升三本之后开始追精准灵巧奥术，顺便抓一些聚合 至少开出二精准二奥术，且靠合对子合出四本的精准或者奥术干员再考虑上四本"
+    },
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "霍尔海雅是精灵奥核心枢纽，有她才能同时凑齐三精准三奥术三聚合，被ban则不建议玩。",
+     "quote": "霍尔海雅很关键，被搬了不建议玩。有她才能开出三精准三奥术三聚合，除非你有转职"
+    },
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "艾雅法拉佩戴两个精准镜后伤害完全溢出；空弦在精准体系中伤害表现尚可。",
+     "quote": "带两个精准镜的话，小羊伤害就已经完全溢出了，空弦伤害也还可以看"
+    },
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "bond_opinion",
+     "statement": "打高伤害BOSS时道中可放弃的三聚合必不可少，否则容易被秒；有瑶或夜莺协防时二聚合也够。",
+     "quote": "道中完全可以舍弃三聚合，但是BOSS大概不行，在遇到高伤害BOSS的时候，没有三聚合很容易被BOSS直接一下秒。（但是如果有瑶可以只开二聚合，瑶神还是太权威了"
+    },
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "ban",
+     "statement": "只要霍尔海雅在，且精准和奥术没有同时被ban，精灵奥体系就可以玩。",
+     "quote": "一般来说，只要霍尔海雅在，且精准奥术有一个没被搬就可以玩"
+    }
+   ],
+   "evidence": [
+    "精灵奥：流派名「精灵奥」=精（精准）+灵（灵巧）+奥（奥术）；[skland:6502830] 原文「追精准灵巧奥术」「开出三精准三奥术」印证。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6502830",
+     "ref": "skland:6502830"
+    }
+   ]
+  },
+  {
    "id": "multi.doc_preci_skillful.band_mech",
    "name": "二本精灵流大丑",
    "aliases": [],
@@ -1233,73 +1868,6 @@
     {
      "sourceId": "src-skland-6495286",
      "ref": "skland:6495286"
-    }
-   ]
-  },
-  {
-   "id": "multi.skillful_yan.band_closeout",
-   "name": "灵巧炎",
-   "aliases": [],
-   "bondIds": [
-    "bond.yanShip",
-    "bond.skillfulShip"
-   ],
-   "strategyId": "strat.band_closeout",
-   "conversions": [],
-   "claims": [
-    {
-     "postId": "skimg2:6490933_3",
-     "url": "https://www.skland.com/article?id=6490933",
-     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
-     "author": "在修铁钳号",
-     "date": "2026-11-16",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "mechanic",
-     "statement": "华法琳对准仇白以加速灵巧叠层，塞雷娅对准风絮以提供额外盟约叠层。",
-     "quote": "「华法琳」对着「仇白」 「塞雷娅」对着「风絮」"
-    },
-    {
-     "postId": "skimg2:6490933_2",
-     "url": "https://www.skland.com/article?id=6490933",
-     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
-     "author": "在修铁钳号",
-     "date": "2026-11-16",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "economy",
-     "statement": "第5回合按收1元悬赏算有9元资金，此时拜松消耗降为5元，可买1人刷1-2次再使用。",
-     "quote": "按收了1块钱悬赏来算 本回合为9块钱资金  \n此时拜松策略的消耗降低到5  \n\n此时买1个干员 刷1/2次 再使用策略"
-    },
-    {
-     "postId": "skimg2:6490933_0",
-     "url": "https://www.skland.com/article?id=6490933",
-     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
-     "author": "在修铁钳号",
-     "date": "2026-11-16",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "archetype",
-     "statement": "灵巧炎通过拜松策略大量获取干员吃满风絮叠层，华法琳与仇白叠灵巧，余保证道中战力。",
-     "quote": "通过大量获得干员吃满『风絮』叠层"
-    },
-    {
-     "postId": "skimg2:6490933_0",
-     "url": "https://www.skland.com/article?id=6490933",
-     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
-     "author": "在修铁钳号",
-     "date": "2026-11-16",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "strategy_opinion",
-     "statement": "拜松策略消耗每回合减1，可获得调度中心全部干员且用后重置，简单无脑超高层数。",
-     "quote": "点击使用（消耗9）\n  获得当前调度中心中的所有干员\n  每回合休整期结束时指令消耗资金-1\n  使用后指令重置并可再次使用"
-    }
-   ],
-   "evidence": [
-    "灵巧炎：流派名「灵巧」+「炎」。[skimg2:6490933_0]：\"通过拜松策略大量获取干员吃满风絮叠层\"→发起人拜松→「打包速递」。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-skland-6490933",
-     "ref": "skimg2:6490933_3"
     }
    ]
   },
@@ -1438,6 +2006,223 @@
     {
      "sourceId": "src-bili-BV1J4WV6vERL",
      "ref": "biliasr:BV1J4WV6vERL_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.skillful_victoria.band_damaztic",
+   "name": "变形者维多利亚灵巧流",
+   "aliases": [],
+   "bondIds": [
+    "bond.victoriaShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": "strat.band_damaztic",
+   "conversions": [
+    {
+     "op": "云迹",
+     "opId": "op.char_4165_ctrail",
+     "bondId": "bond.victoriaShip",
+     "quote": "灵巧盟约，前期核心角色为云迹（推荐第一批转职维多利亚）",
+     "postId": "skimg2:6478319_1"
+    },
+    {
+     "op": "霍尔海雅",
+     "opId": "op.char_4027_heyak",
+     "bondId": "bond.victoriaShip",
+     "quote": "四级调度中心直接抓取霍尔海雅（转职维多利亚）可以快速叠加核心盟约以及奥数/精准",
+     "postId": "skimg2:6478319_1"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skimg2:6478319_1",
+     "url": "https://www.skland.com/article?id=6478319",
+     "title": "【卫戍协议】变形者维多利亚详解（图片 AI 转录）",
+     "author": "梦弈笑",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "前期不宜在低本久留，应尽快升到4本获取维多利亚的核心叠层干员涤火杰西卡。",
+     "quote": "前期不建议长时间停留在低级调度中心，需要尽快升到四级调度中心获取叠层核心杰西卡"
+    },
+    {
+     "postId": "skimg2:6478319_1",
+     "url": "https://www.skland.com/article?id=6478319",
+     "title": "【卫戍协议】变形者维多利亚详解（图片 AI 转录）",
+     "author": "梦弈笑",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "bond_opinion",
+     "statement": "维多利亚前期推荐叠加坚守盟约，核心为罗比菈塔加任意坚守干员，可有效防翻车。",
+     "quote": "前期推荐叠加坚守，核心角色为罗比塔+任意坚守角色，坚守层数上升可以避免不必要的翻车"
+    },
+    {
+     "postId": "skimg2:6478319_1",
+     "url": "https://www.skland.com/article?id=6478319",
+     "title": "【卫戍协议】变形者维多利亚详解（图片 AI 转录）",
+     "author": "梦弈笑",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "云迹是前期叠灵巧的核心干员，推荐第一批转职维多利亚以协助叠加核心盟约。",
+     "quote": "灵巧盟约，前期核心角色为云迹（推荐第一批转职维多利亚），在转职后还可以帮助叠加核心盟约"
+    },
+    {
+     "postId": "skimg2:6478319_1",
+     "url": "https://www.skland.com/article?id=6478319",
+     "title": "【卫戍协议】变形者维多利亚详解（图片 AI 转录）",
+     "author": "梦弈笑",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "4本直接抓取霍尔海雅转职维多利亚，能快速叠加维多利亚盟约及奥术/精准层数。",
+     "quote": "四级调度中心直接抓取霍尔海雅（转职维多利亚）可以快速叠加核心盟约以及奥数/精准"
+    }
+   ],
+   "evidence": [
+    "变形者维多利亚灵巧流：流派名含「维多利亚」「灵巧」「变形者」；[skimg2:6478319_1] 两条转职明确；变形者=策略「变形同构」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6478319",
+     "ref": "skimg2:6478319_1"
+    }
+   ]
+  },
+  {
+   "id": "multi.iberia_preci",
+   "name": "精准伊比利亚",
+   "aliases": [],
+   "bondIds": [
+    "bond.iberiaShip",
+    "bond.preciShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV19MsG6QEYu_0",
+     "url": "https://www.bilibili.com/video/BV19MsG6QEYu?t=1",
+     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（视频语音 AI 转写）",
+     "author": "澈澈Fault",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "伊比利亚前期战斗力极弱，玩精准伊比利亚策略推荐选择阿米娅或罗素来弥补前期战力不足。",
+     "quote": "这次的精准伊比利亚也是一个非常神秘的玩法了。策略的话,推荐阿米娅跟罗素,因为伊比利亚的前期战力真的一言难尽"
+    },
+    {
+     "postId": "biliasr:BV19MsG6QEYu_0",
+     "url": "https://www.bilibili.com/video/BV19MsG6QEYu?t=1",
+     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（视频语音 AI 转写）",
+     "author": "澈澈Fault",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "在开启6伊比利亚之前，推荐先凑出3精准或3坚守来强化前期战力，避免前期暴毙。",
+     "quote": "所以在6E开启之前,我推荐先开一个三精准或者三坚守,来强化下前期的战力,避免自己前期的暴毙吧"
+    },
+    {
+     "postId": "biliasr:BV19MsG6QEYu_0",
+     "url": "https://www.bilibili.com/video/BV19MsG6QEYu?t=1",
+     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（视频语音 AI 转写）",
+     "author": "澈澈Fault",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "中期抓截云与车尔尼，将车尔尼的莱塔尼亚小鼓给驴骨装备，能极大提升开出6伊比利亚时的守线能力。",
+     "quote": "中期的话,抓空闲的远键,还有这个车尼尔,车尼尔的骨是给驴骨装的。这个莱塔尼亚小骨给驴骨装的话,能很大程度上提升驴骨的首线能力,在开出6伊比利亚的时候非常明显"
+    },
+    {
+     "postId": "biliasr:BV19MsG6QEYu_0",
+     "url": "https://www.bilibili.com/video/BV19MsG6QEYu?t=1",
+     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（视频语音 AI 转写）",
+     "author": "澈澈Fault",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "精准伊比利亚中后期以蓝毒为主C，最好开出2聚合及上两只蓝毒，可大幅提高伊比利亚阵容伤害。",
+     "quote": "中后期的理想阵容的话是以一个蓝多为主C,然后开出两聚合。嗯,然后是一个雅雅来开出精准"
+    }
+   ],
+   "evidence": [
+    "精准伊比利亚：流派名直接含「精准」「伊比利亚」；[biliasr:BV19MsG6QEYu_0] 原文「先开三精准或三坚守」「开出6E（6伊比利亚）」印证两盟约。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV19MsG6QEYu",
+     "ref": "biliasr:BV19MsG6QEYu_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.deput_egir_stead.band_amiya",
+   "name": "阿米娅阿戈尔坚守助力",
+   "aliases": [],
+   "bondIds": [
+    "bond.egirShip",
+    "bond.steadShip",
+    "bond.deputShip"
+   ],
+   "strategyId": "strat.band_amiya",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6503687",
+     "url": "https://www.skland.com/article?id=6503687",
+     "title": "基于阿米娅策略的阿戈尔坚守助力——不吃资源的抽象阵容",
+     "author": "子龙在1453",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "阿米娅策略下的阿戈尔坚守助力流派偏向娱乐，优点在于稳定、不抢资源且无升本压力。",
+     "quote": "阵容强度偏低，可供娱乐，但优点是稳定且不吃资源，也没有很重的升本压力"
+    },
+    {
+     "postId": "skland:6503687",
+     "url": "https://www.skland.com/article?id=6503687",
+     "title": "基于阿米娅策略的阿戈尔坚守助力——不吃资源的抽象阵容",
+     "author": "子龙在1453",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "升到3本后开始刷新寻找罗比菈塔，并优先收集摆渡人等低费坚守与助力干员。",
+     "quote": "三级开D罗比菈塔顺便收集低费坚守助力（摆渡人优先"
+    },
+    {
+     "postId": "skland:6503687",
+     "url": "https://www.skland.com/article?id=6503687",
+     "title": "基于阿米娅策略的阿戈尔坚守助力——不吃资源的抽象阵容",
+     "author": "子龙在1453",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "罗比菈塔拥有强大的叠层能力，且装置加盾加防，是坚守助力体系的核心卡。",
+     "quote": "罗比菈塔（核心卡，强大的叠层能力，特定地图直接一字长蛇阵排开，装置加盾加防御也很实用"
+    },
+    {
+     "postId": "skland:6503687",
+     "url": "https://www.skland.com/article?id=6503687",
+     "title": "基于阿米娅策略的阿戈尔坚守助力——不吃资源的抽象阵容",
+     "author": "子龙在1453",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "摆渡人是低费核心战力，技能可有效对策低质量怪海，并能享受脆弱增伤与翻倍回血。",
+     "quote": "摆渡人（低费战神这一块，技能对策低质量怪海，还能吃上脆弱的加伤，回血翻番"
+    }
+   ],
+   "evidence": [
+    "阿米娅阿戈尔坚守助力：流派名含「阿米娅」（=策略发起人，对应策略「众志合一」）「阿戈尔」「坚守」「助力」；[skland:6503687] 原文「开D罗比菈塔顺便收集低费坚守助力」印证三盟约。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6503687",
+     "ref": "skland:6503687"
     }
    ]
   },
@@ -1801,6 +2586,64 @@
    ]
   },
   {
+   "id": "multi.arcane_preci_sargon_skillful.band_support",
+   "name": "精灵萨奇奥",
+   "aliases": [],
+   "bondIds": [
+    "bond.sargonShip",
+    "bond.preciShip",
+    "bond.skillfulShip",
+    "bond.arcaneShip"
+   ],
+   "strategyId": "strat.band_support",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1VNWB6oECu_0",
+     "url": "https://www.bilibili.com/video/BV1VNWB6oECu",
+     "title": "【卫戍协议】雅拉速本抓佩佩，通关只叠副盟约，生存输出全都有，千层精灵萨聚奥（视频语音 AI 转写）",
+     "author": "冻月QWQ",
+     "date": "2026-11-13",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "“精灵萨奇奥”同时开出五个盟约，兼备生存与输出，可通关隐秘核心。",
+     "quote": "能同时开出五个萌烟,简称精灵萨奇奥,生存输出两手抓,轻松打通隐匿核心"
+    },
+    {
+     "postId": "biliasr:BV1VNWB6oECu_0",
+     "url": "https://www.bilibili.com/video/BV1VNWB6oECu",
+     "title": "【卫戍协议】雅拉速本抓佩佩，通关只叠副盟约，生存输出全都有，千层精灵萨聚奥（视频语音 AI 转写）",
+     "author": "冻月QWQ",
+     "date": "2026-11-13",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "选择耶拉策略，前六回合卖血速升4本，利用特殊刷新快速寻找五阶核心叠层牌。",
+     "quote": "策略选择雅拉,六回合前卖血速稳到四级,支流体系内的低本牌,方便后面凑萌烟,四本后利用雅拉的特殊刷新,快速获取五阶核心叠层牌"
+    },
+    {
+     "postId": "biliasr:BV1VNWB6oECu_0",
+     "url": "https://www.bilibili.com/video/BV1VNWB6oECu",
+     "title": "【卫戍协议】雅拉速本抓佩佩，通关只叠副盟约，生存输出全都有，千层精灵萨聚奥（视频语音 AI 转写）",
+     "author": "冻月QWQ",
+     "date": "2026-11-13",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "体系围绕佩佩与霍尔海雅构筑，将佩佩背对需叠层的干员，利用其特质快速叠层。",
+     "quote": "整个体系围绕着佩佩和霍尔海雅构筑,把佩佩背对着销叠层的干员,利用佩佩的特质快速叠加盟约层数"
+    }
+   ],
+   "evidence": [
+    "精灵萨奇奥：流派名「精灵萨奇奥」=精（精准）+灵（灵巧）+萨（萨尔贡）+奇（奇迹）+奥（奥术）；[biliasr:BV1VNWB6oECu_0] 原文「能同时开出五个萌烟（盟约）」「策略选择雅拉」，雅拉=策略发起人，对应策略「人才锁定」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1VNWB6oECu",
+     "ref": "biliasr:BV1VNWB6oECu_0"
+    }
+   ]
+  },
+  {
    "id": "multi.preci_skillful_stead.band_damaztic",
    "name": "大变精灵坚",
    "aliases": [],
@@ -1851,51 +2694,6 @@
     {
      "sourceId": "src-skland-6482984",
      "ref": "skland:6482984"
-    }
-   ]
-  },
-  {
-   "id": "multi.indom_kazimierz.band_mech",
-   "name": "森蚺大丑卡西米尔",
-   "aliases": [],
-   "bondIds": [
-    "bond.kazimierzShip",
-    "bond.indomShip"
-   ],
-   "strategyId": "strat.band_mech",
-   "conversions": [],
-   "claims": [
-    {
-     "postId": "biliasr:BV1U5WS6JEZJ_0",
-     "url": "https://www.bilibili.com/video/BV1U5WS6JEZJ",
-     "title": "【卫】一站式攻略 十大盟约叠层&amp;小盟约搭配（一图流）II（谢拉格|萨尔贡|阿戈尔|卡西米尔|维多利亚|炎|叙拉古）（视频语音 AI 转写）",
-     "author": "-录音机-",
-     "date": "2026-11-12",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "archetype",
-     "statement": "森蚺策略第1回合获得五阶大丑，通过大丑炮击前方的砾，可高效反复叠卡西米尔与不屈盟约。",
-     "quote": "开极选森然策略。第一回合获得一个五界斜防Tag单位大球。大球可以装四个装备。且可以同时炮击前方的敌我单位。所以通过大球炮竭力。可以高效反复叠卡和补区"
-    },
-    {
-     "postId": "biliasr:BV1U5WS6JEZJ_0",
-     "url": "https://www.bilibili.com/video/BV1U5WS6JEZJ",
-     "title": "【卫】一站式攻略 十大盟约叠层&amp;小盟约搭配（一图流）II（谢拉格|萨尔贡|阿戈尔|卡西米尔|维多利亚|炎|叙拉古）（视频语音 AI 转写）",
-     "author": "-录音机-",
-     "date": "2026-11-12",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "timeline",
-     "statement": "森蚺大丑卡西米尔需要在二本停留到第7回合左右，期间打两次电话将大丑进阶。",
-     "quote": "所以我们需要在二本停留到七回合左右。这期间大球会帮你把怪基本上杀干净。包括详境怪也都可以选三块的。你需要做的是抓力放在大球前面。打两次电话把大球惊略"
-    }
-   ],
-   "evidence": [
-    "森蚺大丑卡西米尔：流派名「森蚺」→策略「暴躁铁皮」（发起人森蚺）；「卡西米尔」。[biliasr:BV1U5WS6JEZJ_0]：\"高效反复叠卡和补区\"（卡西米尔+不屈）。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-bili-BV1U5WS6JEZJ",
-     "ref": "biliasr:BV1U5WS6JEZJ_0"
     }
    ]
   },
@@ -1990,6 +2788,52 @@
     {
      "sourceId": "src-bili-BV1X3WK6aE7u",
      "ref": "biliasr:BV1X3WK6aE7u_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.indom_kazimierz_raid.band_survive",
+   "name": "百炼嘉维尔不屈突袭卡西米尔",
+   "aliases": [],
+   "bondIds": [
+    "bond.kazimierzShip",
+    "bond.indomShip",
+    "bond.raidShip"
+   ],
+   "strategyId": "strat.band_survive",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1nqsv6wE7o_0",
+     "url": "https://www.bilibili.com/video/BV1nqsv6wE7o",
+     "title": "【卫戍协议：规程】百炼嘉维尔分队不屈突袭卡西米尔思路分享一图流（视频语音 AI 转写）",
+     "author": "墨痕mai灬",
+     "date": "2026-11-20",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "百炼嘉维尔分队存在bug：若卖掉赋予分队效果的干员，当回合全场干员均获得该效果。",
+     "quote": "百家分队目前有个bug,就是我们给了分队效果的干员如果被我们卖掉了。这回合我们上场的所有干员都会获得分队效果"
+    },
+    {
+     "postId": "biliasr:BV1nqsv6wE7o_0",
+     "url": "https://www.bilibili.com/video/BV1nqsv6wE7o",
+     "title": "【卫戍协议：规程】百炼嘉维尔分队不屈突袭卡西米尔思路分享一图流（视频语音 AI 转写）",
+     "author": "墨痕mai灬",
+     "date": "2026-11-20",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "百炼嘉维尔分队开局利用战力过渡，中期叠不屈与突袭，后期转卡西米尔玛恩纳终端。",
+     "quote": "给大家带来一期百炼加维尔分队的不屈突袭卡西米尔思路"
+    }
+   ],
+   "evidence": [
+    "百炼嘉维尔不屈突袭卡西米尔：流派名含「百炼嘉维尔」（=策略发起人，对应策略「意志鼓舞」）「不屈」「突袭」「卡西米尔」；[biliasr:BV1nqsv6wE7o_0] 原文「不屈突袭卡西米尔思路」印证三盟约。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1nqsv6wE7o",
+     "ref": "biliasr:BV1nqsv6wE7o_0"
     }
    ]
   }
