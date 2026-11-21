@@ -14,11 +14,15 @@ exec >> "$LOG" 2>&1
 echo "===== $(date '+%F %T') refresh start (${1:-live})"
 
 DATA=(data/curated/regulation-s1/updates.json raw/community/corpus/corpus_index.json raw/community/skland_posts.json raw/community/bili_videos.json raw/community/updates/state.json)
+# 多盟约流派 (scripts/research/multi_refresh.py + scripts/build/build-multi-bond.ts --incremental), all tracked files
+MULTI=(raw/community/multi_bond data/curated/regulation-s1/multi-bond.json data/curated/regulation-s1/sources-extra.json data/derived/regulation-s1/multi-bond-lineups.json)
+restore_multi() { git checkout -- "${MULTI[@]}" 2>/dev/null; rm -f raw/community/multi_bond/*.tmp; }
 restore() {
   echo "!! $1 — restoring data files, nothing deployed"
   for f in "${DATA[@]}"; do
     if git ls-files --error-unmatch "$f" >/dev/null 2>&1; then git checkout -- "$f"; else rm -f "$f"; fi
   done
+  restore_multi
   git checkout -- data/derived reports/validation 2>/dev/null
   exit 1
 }
@@ -56,6 +60,14 @@ if [ "${NEW:-0}" = "0" ]; then
   echo "new documents processed, no verified claims; recorded"; exit 0
 fi
 
+# 多盟约流派: classify newly seen archetype names (agy, read-only), re-check and merge, engine lineups for new archetypes.
+# Not a gate for the 攻略动态 update: on failure only the multi-bond files go back to their committed version.
+if python3 scripts/research/multi_refresh.py && npx tsx scripts/build/build-multi-bond.ts --incremental | tail -2; then
+  echo "multi-bond refreshed"
+else
+  restore_multi; echo "!! multi-bond refresh failed; keeping the previous version"
+fi
+
 npm run -s test:py   || restore "python tests failed"
 npx vitest run >/dev/null 2>&1 || restore "vitest failed"
 npm run -s build >/dev/null 2>&1 || restore "build failed"
@@ -64,7 +76,7 @@ npm run -s build >/dev/null 2>&1 || restore "build failed"
 if [ "${1:-}" = "--dry" ]; then echo "dry run: gates passed, $NEW new posts; not deploying"; exit 0; fi
 
 npm run -s deploy 2>&1 | tail -4 || restore "deploy failed"
-git add "${DATA[@]}" raw/community/updates data/derived reports/validation
+git add "${DATA[@]}" "${MULTI[@]}" raw/community/updates data/derived reports/validation
 add_asr
 git commit -q -m "chore(updates): 攻略动态增量更新 $(date +%F)（$NEW 篇新帖，agy 抽取，引文逐字核对）" && git push -q origin main
 echo "===== $(date '+%F %T') published $NEW new posts"
