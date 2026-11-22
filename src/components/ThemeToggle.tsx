@@ -1,11 +1,14 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-/** Dark (official-site look) / light (PRTS look). The choice is stored locally and applied before first paint by the
- *  inline script in the root layout, so there is no flash. */
+/** Light / dark switch. With nothing stored the site follows the system setting (see globals.css); a click stores an
+ *  explicit choice, applied before first paint by the inline script in the root layout, so there is no flash. */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-  useEffect(() => { setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'); }, []);
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  useEffect(() => {
+    const t = document.documentElement.dataset.theme;
+    setTheme(t === 'dark' || t === 'light' ? t : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }, []);
   const flip = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
     const el = document.documentElement;
@@ -13,13 +16,22 @@ export default function ThemeToggle() {
     el.dataset.theme = next;
     try { localStorage.setItem('pl-theme', next); } catch { /* private mode */ }
     setTheme(next);
-    window.setTimeout(() => el.classList.remove('theming'), 300);
+    window.setTimeout(() => el.classList.remove('theming'), 250);
   };
+  const label = theme === 'dark' ? '切换到浅色主题' : '切换到深色主题';
   return (
-    <button type="button" id="theme-toggle" onClick={flip} aria-label={theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'} title={theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
-      className="disp flex shrink-0 items-center border border-line2 text-[11px] font-bold leading-none tracking-[0.12em] hover:border-ink">
-      <span className={'px-1.5 py-1.5 ' + (theme === 'dark' ? 'bg-ink text-bg' : 'text-dim')}>DARK</span>
-      <span className={'px-1.5 py-1.5 ' + (theme === 'light' ? 'bg-ink text-bg' : 'text-dim')}>LIGHT</span>
+    <button type="button" id="theme-toggle" onClick={flip} aria-label={label} title={label}
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--r-md)] text-muted hover:bg-panel2 hover:text-ink">
+      {theme === 'dark' ? (
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+          <circle cx="10" cy="10" r="3.6" />
+          <path d="M10 2.2v1.7M10 16.1v1.7M2.2 10h1.7M16.1 10h1.7M4.5 4.5l1.2 1.2M14.3 14.3l1.2 1.2M4.5 15.5l1.2-1.2M14.3 5.7l1.2-1.2" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+          <path d="M16.2 12.4A6.6 6.6 0 0 1 7.6 3.8a6.6 6.6 0 1 0 8.6 8.6Z" />
+        </svg>
+      )}
     </button>
   );
 }

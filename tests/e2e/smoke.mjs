@@ -111,22 +111,23 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     if (!(await page.locator('#nav-primary a[aria-current="true"]').innerText()).includes('图鉴')) fail(tag, 'nav', 'wrong primary section highlighted');
   }
   if ((await page.locator('#footer-links a').count()) < 3) fail(tag, 'nav', 'footer reference links missing');
-  // theme: dark by default; the toggle switches to light, the choice survives a reload, and switches back
+  // theme (v3): follows the system until chosen; the toggle switches to the other theme, the choice survives a
+  // reload, and a second click switches back
   {
-    const themeOf = () => page.evaluate(() => document.documentElement.dataset.theme || 'dark');
+    const themeOf = () => page.evaluate(() => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     const bgOf = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    if (tag === 'mobile') await page.getByRole('button', { name: '展开导航' }).click();
-    const darkBg = await bgOf();
+    const first = await themeOf();
+    const other = first === 'dark' ? 'light' : 'dark';
+    const firstBg = await bgOf();
     await page.locator('#theme-toggle:visible').click();
-    await page.waitForTimeout(450); // the colour change is a 0.25s transition
-    if ((await themeOf()) !== 'light' || (await bgOf()) === darkBg) fail(tag, 'theme', 'toggle did not switch to the light theme');
+    await page.waitForTimeout(400); // the colour change is a 0.2s transition
+    if ((await themeOf()) !== other || (await bgOf()) === firstBg) fail(tag, 'theme', 'toggle did not switch to the ' + other + ' theme');
     await page.reload({ waitUntil: 'networkidle' });
-    if ((await themeOf()) !== 'light') fail(tag, 'theme', 'light theme not restored after reload');
+    if ((await themeOf()) !== other) fail(tag, 'theme', other + ' theme not restored after reload');
     const ovL = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    if (ovL > 0) fail(tag, 'theme', 'overflow in light theme ' + ovL + 'px');
-    if (tag === 'mobile') await page.getByRole('button', { name: '展开导航' }).click();
+    if (ovL > 0) fail(tag, 'theme', 'overflow in ' + other + ' theme ' + ovL + 'px');
     await page.locator('#theme-toggle:visible').click();
-    if ((await themeOf()) !== 'dark') fail(tag, 'theme', 'toggle did not switch back to dark');
+    if ((await themeOf()) !== first) fail(tag, 'theme', 'toggle did not switch back to ' + first);
     // bond markers use the real icon, not the first character
     await page.goto(BASE + '/regulation-s1/guides/core-stacks/', { waitUntil: 'networkidle' });
     const nChips = await page.locator('main .bchip').count();
@@ -279,16 +280,18 @@ for (const w of [640, 680, 768, 1024, 1080, 1088]) {
       const spt = parseFloat(root.getPropertyValue('scroll-padding-top'));
       const nav = document.querySelector('header nav');
       const navDisplay = nav ? getComputedStyle(nav).display : 'none';
+      const headerH = document.querySelector('body > header')?.getBoundingClientRect().height ?? 0;
       return {
-        navH, spt, navDisplay,
+        navH, spt, navDisplay, headerH,
         overflow: document.documentElement.scrollWidth - window.innerWidth,
       };
     });
     const lgActive = m.navDisplay !== 'none';
-    const navHMatches = lgActive ? m.navH === 92 : m.navH === 50;
-    if (!navHMatches) fail('band' + w, p, `--nav-h=${m.navH}px out of sync with lg nav row (display=${m.navDisplay}); breakpoint misalignment`);
+    // v3: --nav-h must equal the real sticky header height (with or without the lg second row)
+    const navHMatches = Math.abs(m.navH - m.headerH) <= 1;
+    if (!navHMatches) fail('band' + w, p, `--nav-h=${m.navH}px but the header is ${m.headerH}px (lg row display=${m.navDisplay}); breakpoint misalignment`);
     if (m.overflow > 0) fail('band' + w, p, 'horizontal overflow ' + m.overflow + 'px');
-    if (Math.abs(m.spt - (m.navH + 8)) > 1) fail('band' + w, p, `scroll-padding-top=${m.spt} not aligned with --nav-h=${m.navH}`);
+    if (Math.abs(m.spt - (m.navH + 12)) > 1) fail('band' + w, p, `scroll-padding-top=${m.spt} not aligned with --nav-h=${m.navH}`);
     if (errs.length) fail('band' + w, p, 'console errors: ' + errs.slice(0, 2).join(' | '));
     if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, 'band' + w + p.replace(/[^a-z0-9]+/gi, '_') + '.png') }); }
     results.push({ tag: 'band' + w, p, status: 200, overflow: m.overflow, height: 0, errors: errs.length });

@@ -41,19 +41,19 @@ function ScanCardView({ card, communityUrl, runUrl }: { card: ScanCard; communit
       <p className="mb-2 text-[11px] text-dim">纯摘录自社区攻略，未经核实；缺失项标未知</p>
       <div className="grid gap-2 sm:grid-cols-3">
         <div className="min-w-0">
-          <div className="text-[11px] tracking-wider text-muted">重点抓位</div>
+          <div className="text-xs text-dim">重点抓位</div>
           {card.grabs.length
             ? <ul className="mt-0.5 space-y-0.5">{card.grabs.map((g, i) => <li key={i} className="break-words">{g.name}<span className="text-dim"> · {g.role}</span></li>)}</ul>
             : <Unknown />}
         </div>
         <div className="min-w-0">
-          <div className="text-[11px] tracking-wider text-muted">多少回合升什么本</div>
+          <div className="text-xs text-dim">多少回合升什么本</div>
           {card.tempo.length
             ? <ul className="mt-0.5 space-y-0.5">{card.tempo.map((t, i) => <li key={i} className="break-words"><span className="num text-muted">{t.when}</span> {t.do}</li>)}</ul>
             : <Unknown />}
         </div>
         <div className="min-w-0">
-          <div className="text-[11px] tracking-wider text-muted">靠谁核心叠层</div>
+          <div className="text-xs text-dim">靠谁核心叠层</div>
           {card.stackers.length
             ? <ul className="mt-0.5 space-y-0.5">{card.stackers.map((s, i) => <li key={i} className="break-words">{s.name}<span className="text-dim"> · {s.role}</span></li>)}</ul>
             : <Unknown />}
@@ -184,11 +184,10 @@ export default function BanPlanner({ season }: { season: string }) {
 
   return (
     <div id="ban-planner">
-      <header className="scan mb-6 border-b border-line pb-4 pt-2">
-        <span className="ghost" aria-hidden="true">Ban</span>
-        <div className="disp mt-2 text-xs font-bold uppercase tracking-[0.22em] text-accent">GUIDES // BAN</div>
-        <h1 className="mt-1 text-3xl font-extrabold tracking-wide md:text-4xl">模拟 ban 位 · 指令决策</h1>
-        <p className="mt-2 text-sm text-muted">自选多个大盟约 + 小盟约模拟本局可用池 → 快速推荐指令 → 后续攻略速览</p>
+      <header className="scan mb-8 mt-8 md:mt-10">
+        <div className="eyebrow">攻略 / 模拟 ban 位</div>
+        <h1 className="mt-2 text-[26px] leading-tight md:text-[28px]">模拟 ban 位 · 指令决策</h1>
+        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted">自选多个大盟约 + 小盟约模拟本局可用池 → 快速推荐指令 → 后续攻略速览</p>
       </header>
 
       {err && (

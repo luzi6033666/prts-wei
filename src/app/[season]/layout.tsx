@@ -21,10 +21,10 @@ export default async function SeasonLayout({ children, params }: { children: Rea
   return (
     <>
       {!s.isCurrent && (
-        <div className="cut mt-4 border border-warn/70 bg-warn/10 px-4 py-3 text-sm" role="note">
+        <div className="mt-6 rounded-[var(--r-lg)] border border-warn/40 bg-warn/[0.06] px-4 py-3 text-sm" role="note">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="num border border-warn px-1.5 text-[11px] text-warn">HISTORICAL</span>
-            <strong className="text-warn">历史版本：{s.name}</strong>
+            <span className="tg w">历史赛季</span>
+            <strong className="text-warn">{s.name}</strong>
             <span className="text-muted">（{PHASE_LABEL[s.phase] ?? s.phase} · 数据版本 <span className="num">{s.dataVersion}</span>）</span>
           </div>
           {s.note && <p className="mt-1 text-xs text-ink/80">{s.note}</p>}

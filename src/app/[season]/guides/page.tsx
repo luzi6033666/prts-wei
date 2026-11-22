@@ -18,7 +18,6 @@ function QuickCard({ n, title, desc, children }: { n: string; title: string; des
     <div className="frame cut">
       <div className="cut flex h-full flex-col gap-3 bg-panel p-4">
         <div>
-          <div className="num text-[11px] tracking-[0.2em] text-accent">{n}</div>
           <h3 className="mt-1 text-base font-semibold">{title}</h3>
           <p className="mt-1 text-xs text-muted">{desc}</p>
         </div>

@@ -2,13 +2,13 @@ import type { ReactNode } from 'react';
 import type { Confidence } from '@/lib/schema';
 import { PROF_NAME, tierLabel } from '@/lib/format';
 
-export function Panel({ children, className = '', inner = '', title, code, right }: { children: ReactNode; className?: string; inner?: string; title?: ReactNode; code?: string; right?: ReactNode }) {
+export function Panel({ children, className = '', inner = '', title, right }: { children: ReactNode; className?: string; inner?: string; title?: ReactNode; code?: string; right?: ReactNode }) {
   return (
-    <div className={'frame cut' + (className ? ' ' + className : '')}>
-      <div className={'cut pnl' + (inner ? ' ' + inner : '')}>
+    <div className={'frame' + (className ? ' ' + className : '')}>
+      <div className={'pnl' + (inner ? ' ' + inner : '')}>
         {title !== undefined && (
           <div className="pnl-h">
-            <div>{code && <code>{code}</code>}{title}</div>
+            <div>{title}</div>
             {right}
           </div>
         )}
@@ -18,11 +18,11 @@ export function Panel({ children, className = '', inner = '', title, code, right
   );
 }
 
-export function Section({ id, title, code, children, note }: { id?: string; title: string; code?: string; children: ReactNode; note?: ReactNode }) {
+/** `code` (the v2 “01 //” section numbers) is accepted but no longer shown. */
+export function Section({ id, title, children, note }: { id?: string; title: string; code?: string; children: ReactNode; note?: ReactNode }) {
   return (
     <section id={id} className="sec">
       <div className="sec-h">
-        {code && <code>{code}</code>}
         <h2>{title}</h2>
         {note && <small>{note}</small>}
       </div>
@@ -103,10 +103,10 @@ export function Tag({ children, title, tone = 'muted' }: { children: ReactNode; 
 
 export function Stat({ label, value, sub }: { label: string; value: ReactNode; sub?: ReactNode }) {
   return (
-    <div className="border-l-2 border-line2 pl-3">
-      <div className="text-[11px] tracking-wider text-muted">{label}</div>
-      <div className="num text-xl text-ink">{value}</div>
-      {sub && <div className="text-[11px] text-dim">{sub}</div>}
+    <div className="rounded-[var(--r-lg)] border border-line bg-panel px-4 py-3">
+      <div className="text-xs text-dim">{label}</div>
+      <div className="num mt-0.5 text-[22px] font-semibold leading-tight text-ink">{value}</div>
+      {sub && <div className="mt-0.5 text-xs text-dim">{sub}</div>}
     </div>
   );
 }
@@ -120,7 +120,7 @@ export function KV({ rows }: { rows: [ReactNode, ReactNode][] }) {
 }
 
 export function TableWrap({ children }: { children: ReactNode }) {
-  return <div className="max-w-full overflow-x-auto border border-line bg-panel [&_.tbl]:min-w-[560px]">{children}</div>;
+  return <div className="max-w-full overflow-x-auto rounded-[var(--r-lg)] border border-line bg-panel [&_.tbl]:min-w-[560px]">{children}</div>;
 }
 
 /** Renders game text: line breaks kept, 【盟约】 and <条件> highlighted. */
@@ -138,23 +138,40 @@ export function GameText({ text, className = '' }: { text: string | null | undef
   );
 }
 
+/** English section words of the v2 kickers → the Chinese eyebrow shown in v3 (unknown words are dropped). */
+const KICKER_ZH: Record<string, string> = {
+  START: '开局', GUIDES: '攻略', 'BOND GUIDE': '攻略', COMMUNITY: '攻略', COMBOS: '计算器', STACKING: '计算器', CALCULATOR: '计算器',
+  WIKI: '图鉴', 'BOND INDEX': '图鉴', BOND: '图鉴', 'OPERATOR INDEX': '图鉴', OPERATOR: '图鉴', 'STRATEGY INDEX': '图鉴', STRATEGY: '图鉴',
+  'EQUIPMENT INDEX': '图鉴', EQUIPMENT: '图鉴', 'ENEMY INDEX': '图鉴', 'MAP INDEX': '图鉴', BATTLEFIELD: '图鉴', 'MODE INDEX': '图鉴',
+  'EVENT INDEX': '图鉴', 'DIY OPERATORS': '图鉴', 'RELATION GRAPH': '图鉴', SEARCH: '搜索', 'SOURCE REGISTRY': '参考', METHODOLOGY: '参考', 'DATA STATUS': '参考',
+};
+export function eyebrowOf(kicker?: string): string | null {
+  if (!kicker) return null;
+  const out: string[] = [];
+  for (const t of kicker.split(/\s*[·/]+\s*/)) {
+    const z = /[\u4e00-\u9fff]/.test(t) ? t : KICKER_ZH[t.trim().toUpperCase()];
+    if (z && !out.includes(z)) out.push(z);
+  }
+  return out.length ? out.join(' / ') : null;
+}
+
 export function PageHead({ kicker, title, sub, right }: { kicker?: string; title: ReactNode; sub?: ReactNode; right?: ReactNode }) {
+  const eyebrow = eyebrowOf(kicker);
   return (
-    <header className="scan mb-6 border-b border-line pb-4 pt-2">
-      {kicker && /[A-Za-z]{3,}/.test(kicker) && <span className="ghost" aria-hidden="true">{kicker.match(/[A-Za-z]{3,}(?: [A-Za-z]+)?/)![0]}</span>}
-      {kicker && <div className="disp mt-2 text-xs font-bold uppercase tracking-[0.22em] text-accent">{kicker.replace(/\s*·\s*/g, ' // ')}</div>}
-      <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
-        <h1 className="text-3xl font-extrabold tracking-wide md:text-4xl">{title}</h1>
+    <header className="scan mb-8 mt-8 md:mt-10">
+      {eyebrow && <div className="eyebrow mb-2">{eyebrow}</div>}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h1 className="text-[26px] leading-tight md:text-[28px]">{title}</h1>
         {right}
       </div>
-      {sub && <div className="mt-2 text-sm text-muted">{sub}</div>}
+      {sub && <div className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted">{sub}</div>}
     </header>
   );
 }
 /** Raw unpacked fields (keys, codes, IDs) folded away from players. */
 export function DevData({ rows, children, title = '开发者数据' }: { rows?: [string, ReactNode][]; children?: ReactNode; title?: string }) {
   return (
-    <details className="mt-8 border border-dashed border-line2 p-3 text-xs">
+    <details className="mt-10 rounded-[var(--r-lg)] border border-dashed border-line2 p-3 text-xs">
       <summary className="cursor-pointer text-muted hover:text-ink">{title}<span className="ml-2 text-[11px] text-dim">解包原始键名、代码与 ID，供核对使用</span></summary>
       {rows && rows.length > 0 && (
         <dl className="mt-2 grid grid-cols-[minmax(7rem,auto)_1fr] gap-x-4 gap-y-1">
@@ -168,6 +185,6 @@ export function DevData({ rows, children, title = '开发者数据' }: { rows?: 
 /** Raw key = value dump as one text node (tiny markup; for developer sections only). */
 export function RawKV({ obj }: { obj: Record<string, unknown> }) {
   const lines = Object.entries(obj).map(([k, v]) => k + ' = ' + (typeof v === 'number' ? fmtRaw(v) : typeof v === 'string' ? v : JSON.stringify(v)));
-  return <pre className="num max-h-96 overflow-auto whitespace-pre-wrap break-all border border-line bg-panel p-2 text-[11px] text-muted">{lines.join('\n')}</pre>;
+  return <pre className="dev max-h-96 overflow-auto whitespace-pre-wrap break-all rounded-[var(--r-md)] border border-line bg-panel p-2 text-[11px] text-muted">{lines.join('\n')}</pre>;
 }
 const fmtRaw = (v: number) => (Number.isInteger(v) ? String(v) : String(Math.round(v * 1e6) / 1e6));

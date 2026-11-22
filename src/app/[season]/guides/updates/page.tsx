@@ -30,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         <Section title={`新帖（${f.posts.length}）`} note="按发帖日期从新到旧">
           <div className="space-y-3">
             {f.posts.map((p) => (
-              <article key={p.postId} className="border border-line bg-panel p-3" data-update-post={p.postId}>
+              <article key={p.postId} id={p.postId} className="scroll-mt-28 rounded-[var(--r-lg)] border border-line bg-panel p-4" data-update-post={p.postId}>
                 <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <a className="lnk text-sm font-medium" href={p.url ?? undefined} target="_blank" rel="noopener noreferrer nofollow">{p.title || '（无标题）'}</a>
                   <span className="text-xs text-dim">{p.platform}{p.author ? ' · ' + p.author : ''} · <span className="num">{p.date}</span></span>

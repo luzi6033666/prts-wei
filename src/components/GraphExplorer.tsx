@@ -9,7 +9,7 @@ export interface GGroup { label: string; ids: string[]; w?: number[] }
 export interface GraphData { nodes: Record<string, GNode>; adj: Record<string, GGroup[]>; defaultFocus: string }
 
 const TYPE_LABEL: Record<GType, string> = { bond: '盟约', op: '干员', strat: '策略', equip: '装备' };
-const TYPE_COLOR: Record<GType, string> = { bond: '#18d1ff', op: '#b6b7b4', strat: '#ffd802', equip: '#ff6a2b' };
+const TYPE_COLOR: Record<GType, string> = { bond: 'var(--color-accent)', op: 'var(--color-dim)', strat: 'var(--color-accent2)', equip: 'var(--color-conf-d)' };
 const nodeColor = (id: string, nd: GNode) => (nd.t === 'bond' ? bondColor(id, nd.k ?? 'additional') : TYPE_COLOR[nd.t]);
 const linkFor = (season: string, id: string, t: GType) => (t === 'bond' ? href.bond(season, id) : t === 'op' ? href.op(season, id) : t === 'strat' ? href.strat(season, id) : href.equip(season, id));
 
@@ -81,21 +81,21 @@ export default function GraphExplorer({ season, data }: { season: string; data: 
 
       {center && (
         <div className="grid gap-4 xl:grid-cols-[1fr_20rem]">
-          <div className="overflow-x-auto border border-line bg-panel">
+          <div className="overflow-x-auto rounded-[var(--r-lg)] border border-line bg-panel">
             <svg viewBox={'0 0 ' + W + ' ' + H} className="block h-auto w-full min-w-[640px]" role="img" aria-label={'以' + center.n + '为中心的关系图'}>
               <defs>
-                <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b2126" strokeWidth="1" /></pattern>
+                <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="var(--color-line)" strokeOpacity="0.55" strokeWidth="1" /></pattern>
               </defs>
               <rect width={W} height={H} fill="url(#g)" />
-              <ellipse cx={CX} cy={CY} rx={175 * 1.3} ry={175} fill="none" stroke="#262d34" strokeDasharray="3 6" />
-              <ellipse cx={CX} cy={CY} rx={335 * 1.3} ry={335} fill="none" stroke="#1d2328" strokeDasharray="3 6" />
+              <ellipse cx={CX} cy={CY} rx={175 * 1.3} ry={175} fill="none" stroke="var(--color-line2)" strokeDasharray="3 6" />
+              <ellipse cx={CX} cy={CY} rx={335 * 1.3} ry={335} fill="none" stroke="var(--color-line)" strokeDasharray="3 6" />
               {layout.placed.map((p) => {
                 const nd = data.nodes[p.id];
                 const active = hover === p.id;
-                return <line key={'l' + p.gi + p.id} x1={CX} y1={CY} x2={p.x} y2={p.y} stroke={active ? nodeColor(p.id, nd) : '#2f373f'} strokeWidth={active ? 1.6 : 1} />;
+                return <line key={'l' + p.gi + p.id} x1={CX} y1={CY} x2={p.x} y2={p.y} stroke={active ? nodeColor(p.id, nd) : 'var(--color-line2)'} strokeWidth={active ? 1.6 : 1} />;
               })}
               {layout.labels.map((l) => (
-                <text key={'gl' + l.gi} x={l.x} y={l.y} textAnchor="middle" fontSize="12" fill="#8a949d" style={{ letterSpacing: 1 }}>{l.text}</text>
+                <text key={'gl' + l.gi} x={l.x} y={l.y} textAnchor="middle" fontSize="12" fill="var(--color-dim)">{l.text}</text>
               ))}
               {layout.placed.map((p) => {
                 const nd = data.nodes[p.id];
@@ -104,14 +104,14 @@ export default function GraphExplorer({ season, data }: { season: string; data: 
                 return (
                   <g key={'n' + p.gi + p.id} className="cursor-pointer" onClick={() => go(p.id)} onMouseEnter={() => setHover(p.id)} onMouseLeave={() => setHover(null)}>
                     <title>{TYPE_LABEL[nd.t] + '：' + nd.n + (p.w ? '（共享 ' + p.w + '）' : '')}</title>
-                    {nd.t === 'bond' ? <rect x={p.x - 7} y={p.y - 7} width={14} height={14} fill={c + '44'} stroke={c} /> : nd.t === 'op' ? <circle cx={p.x} cy={p.y} r={6} fill="#12161a" stroke={c} strokeWidth={1.5} /> : <polygon points={(p.x) + ',' + (p.y - 7) + ' ' + (p.x + 7) + ',' + p.y + ' ' + p.x + ',' + (p.y + 7) + ' ' + (p.x - 7) + ',' + p.y} fill="#12161a" stroke={c} strokeWidth={1.5} />}
-                    <text x={p.x + (right ? 11 : -11)} y={p.y + 4} textAnchor={right ? 'start' : 'end'} fontSize="13" fill={hover === p.id ? c : '#d6dce1'}>{nd.n}{p.w ? ' ×' + p.w : ''}</text>
+                    {nd.t === 'bond' ? <rect x={p.x - 7} y={p.y - 7} width={14} height={14} rx={3} fill={c} fillOpacity={0.28} stroke={c} /> : nd.t === 'op' ? <circle cx={p.x} cy={p.y} r={6} fill="var(--color-panel)" stroke={c} strokeWidth={1.5} /> : <polygon points={(p.x) + ',' + (p.y - 7) + ' ' + (p.x + 7) + ',' + p.y + ' ' + p.x + ',' + (p.y + 7) + ' ' + (p.x - 7) + ',' + p.y} fill="var(--color-panel)" stroke={c} strokeWidth={1.5} />}
+                    <text x={p.x + (right ? 11 : -11)} y={p.y + 4} textAnchor={right ? 'start' : 'end'} fontSize="13" fill={hover === p.id ? c : 'var(--color-ink)'}>{nd.n}{p.w ? ' ×' + p.w : ''}</text>
                   </g>
                 );
               })}
               <g>
-                <polygon points={(CX - 70) + ',' + (CY - 26) + ' ' + (CX + 62) + ',' + (CY - 26) + ' ' + (CX + 70) + ',' + (CY - 18) + ' ' + (CX + 70) + ',' + (CY + 26) + ' ' + (CX - 62) + ',' + (CY + 26) + ' ' + (CX - 70) + ',' + (CY + 18)} fill="#0b0e10" stroke={nodeColor(focus, center)} strokeWidth={1.5} />
-                <text x={CX} y={CY - 6} textAnchor="middle" fontSize="11" fill="#8a949d">{TYPE_LABEL[center.t]}</text>
+                <polygon points={(CX - 70) + ',' + (CY - 26) + ' ' + (CX + 62) + ',' + (CY - 26) + ' ' + (CX + 70) + ',' + (CY - 18) + ' ' + (CX + 70) + ',' + (CY + 26) + ' ' + (CX - 62) + ',' + (CY + 26) + ' ' + (CX - 70) + ',' + (CY + 18)} fill="var(--color-panel)" stroke={nodeColor(focus, center)} strokeWidth={1.5} />
+                <text x={CX} y={CY - 6} textAnchor="middle" fontSize="11" fill="var(--color-dim)">{TYPE_LABEL[center.t]}</text>
                 <text x={CX} y={CY + 14} textAnchor="middle" fontSize="16" fontWeight={600} fill={nodeColor(focus, center)}>{center.n}</text>
               </g>
             </svg>

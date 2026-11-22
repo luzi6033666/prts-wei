@@ -89,7 +89,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       {grid}
 
       <section className="mt-8">
-        <div className="mb-3 flex flex-wrap items-baseline gap-x-3 border-b border-line pb-2"><span className="num text-xs text-accent">02</span><h2 className="text-base font-semibold">核心盟约</h2><span className="text-xs text-muted">{core.length} 核心 · {add.length} 附加 · 点击查看数据</span></div>
+        <div className="mb-3 flex flex-wrap items-baseline gap-x-3"><h2 className="text-[1.1875rem] font-semibold">核心盟约</h2><span className="text-xs text-muted">{core.length} 核心 · {add.length} 附加 · 点击查看数据</span></div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {core.map((b) => (
             <a key={b.id} href={href.bond(season, b.id)} className="frame frame-hover cut block">
@@ -104,7 +104,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       </section>
 
       <section className="mt-8 border border-line bg-panel/60 p-3 text-xs">
-        <div className="mb-2 flex flex-wrap items-baseline gap-x-3 border-b border-line pb-2"><span className="num text-xs text-accent">03</span><h2 className="text-base font-semibold">数据状态与来源</h2><span className="text-xs text-muted">解包 / PRTS · 每条的来源与核对情况</span></div>
+        <div className="mb-2 flex flex-wrap items-baseline gap-x-3"><h2 className="text-[1.1875rem] font-semibold">数据状态与来源</h2><span className="text-xs text-muted">解包 / PRTS · 每条的来源与核对情况</span></div>
         <details className="mt-2">
           <summary className="cursor-pointer text-muted hover:text-ink">开放时间表、数据规模、数据来源</summary>
           <div className="mt-3 grid gap-4 lg:grid-cols-2">

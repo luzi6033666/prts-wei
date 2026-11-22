@@ -50,7 +50,7 @@ export default function DetailTabs({ play, data, playNote, dataNote, defaultTab 
       aria-selected={tab === t}
       aria-controls={'panel-' + t}
       onClick={() => select(t)}
-      className={'px-4 py-2 text-sm transition-colors ' + (tab === t ? 'bg-ink text-bg font-bold shadow-[inset_0_-3px_0_var(--color-accent)]' : 'text-muted hover:bg-ink/10 hover:text-ink')}
+      className={'px-4 py-2 text-sm transition-colors ' + (tab === t ? 'font-medium text-ink shadow-[inset_0_-2px_0_var(--color-accent)]' : 'text-muted hover:text-ink')}
     >
       {label}{note && <span className="ml-1.5 hidden text-[11px] opacity-60 sm:inline">{note}</span>}
     </button>

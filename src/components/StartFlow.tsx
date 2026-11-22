@@ -55,7 +55,7 @@ export default function StartFlow({ season, data }: { season: string; data: Star
     const b = bond.get(id)!; const off = banned.has(id);
     return (
       <button key={id} type="button" data-ban={id} aria-pressed={off} onClick={() => toggle(id)}
-        className={'border px-2 py-1 text-sm transition-colors ' + (off ? 'border-warn/70 bg-warn/10 text-warn line-through' : 'border-line2 bg-panel2 text-ink hover:border-ink')}>
+        className={'border px-2 py-1 text-sm transition-colors ' + (off ? 'border-warn/50 bg-warn/[0.08] text-warn line-through' : 'border-line bg-panel text-ink hover:border-line2 hover:bg-panel2')}>
         {b.name}
       </button>
     );
