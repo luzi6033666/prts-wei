@@ -399,7 +399,7 @@ function DiyBox({ d, diy, setDiy, locked, setLocked, q, setQ, bondMap }: { d: Ca
   };
   return (
     <Box title="②+ 自选干员（本局）" right={<span className="text-[11px] text-muted">{tiers.map((t) => `${tierLabel(t)} 阶 ${count(t)}/${rules.limitPerTier[t]}`).join(' · ')}</span>}>
-      <p className="mb-2 text-[11px] text-dim">每局开始时从每阶各选 0~{Math.max(...tiers.map((t) => rules.limitPerTier[t]))} 名已配置的自选干员（解包 diyCharLimitForLevels），点 {tiers.map((t) => tierLabel(t)).join('/')} 选择放入的阶。自选干员没有卫戍特质，只按阶级与盟约参与激活和评分，不产生叠层；所属盟约为本站按阵营推导（推测），“存疑”项另有写法。</p>
+      <p className="mb-2 text-[11px] text-dim">每局开始时从每阶各选 0~{Math.max(...tiers.map((t) => rules.limitPerTier[t]))} 名已配置的自选干员（解包 diyCharLimitForLevels），点 {tiers.map((t) => tierLabel(t)).join('/')} 选择放入的阶。自选干员没有卫戍特质，只按阶级与盟约参与激活和评分，不产生叠层；所属盟约是按阵营推导的（推测），标“存疑”的换一种匹配规则结果会不同。</p>
       <input aria-label="筛选自选干员" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="筛选：干员名、盟约名或职业" className="mb-2 w-full border border-line2 bg-panel2 px-2 py-1 text-sm" />
       {diy.length > 0 && <div className="mb-2 flex flex-wrap gap-1 text-xs">{diy.map((id) => <button key={id} type="button" onClick={() => { setDiy(diy.filter((x) => x !== id)); setLocked(locked.filter((x) => x !== id)); }} className="border border-accent2/60 px-1.5 text-accent2" title="点击移除">{tierLabel(byId.get(id)?.tier ?? 0)} {byId.get(id)?.name} ×</button>)}<button type="button" className="border border-line2 px-1.5 text-[11px] text-muted hover:text-warn" onClick={() => { setLocked(locked.filter((x) => !isDiyId(x))); setDiy([]); }}>清空自选</button></div>}
       <div className="max-h-[300px] space-y-2 overflow-y-auto pr-1">

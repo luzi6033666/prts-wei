@@ -105,7 +105,7 @@ export default async function Page({ params }: P) {
         ) : <Missing reason="未知：语料没有列出成型阵容的具体干员" />}
       </Section>
 
-      <Section id="placement" code="04" title="最终站位" note="文字规则；本站不据此画坐标图">
+      <Section id="placement" code="04" title="最终站位" note="只有文字规则，不画坐标图">
         {a.finalPlacement.length ? (
           <ul className="space-y-2">{a.finalPlacement.map((p, i) => (
             <li key={i} className="border border-line bg-panel p-3 text-sm" data-placement-row>

@@ -213,10 +213,10 @@ export default function BanPlanner({ season }: { season: string }) {
             </div>
           </div>
 
-          {/* 排序依据（本站推算） */}
+          {/* 排序依据（推算） */}
           <div className="mb-3 flex flex-wrap items-center gap-2 border-l-2 border-conf-d bg-conf-d/5 px-3 py-1.5 text-[11px] text-muted">
             <Prov k="calc" />
-            <span>排序依据只用游戏数据（解包字段{plan.strategies.some((s) => s.evidence.some((e) => e.grade === 'C')) ? '，以及策略文本里提到的盟约名' : ''}），评分是本站推算，可逐条展开看依据；玩家经验不参与排序</span>
+            <span>排序依据只用游戏数据（解包字段{plan.strategies.some((s) => s.evidence.some((e) => e.grade === 'C')) ? '，以及策略文本里提到的盟约名' : ''}）。评分是推算的，可以逐条展开看依据，玩家经验不参与排序</span>
           </div>
 
           {/* ① 设定本局可用盟约 */}
@@ -320,10 +320,10 @@ export default function BanPlanner({ season }: { season: string }) {
             </div>
           </section>
 
-          {/* 社区 ban 位说法（D 级，默认折叠，仅供参考，不参与排序） */}
+          {/* 社区 ban 位说法（D 级，默认折叠，不参与排序） */}
           <details id="ban-community-notes" className="mb-6 border border-line bg-panel p-3">
             <summary className="cursor-pointer text-sm text-muted hover:text-ink">
-              社区里关于 ban 位的说法（玩家经验，仅供参考，不参与排序 · {plan.communityNotes.length} 条）
+              社区里关于 ban 位的说法（玩家经验，不参与排序 · {plan.communityNotes.length} 条）
             </summary>
             {plan.communityNotes.length > 0 ? (
               <ul className="mt-3 space-y-2">

@@ -48,7 +48,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   return (
     <div>
       <PageHead kicker="DIY OPERATORS" title="自选干员（自选六星）"
-        sub={<>第Ⅴ、Ⅵ阶各有自选槽位，玩家把自己持有的 6★ 干员放进去，每局开局时每阶最多带 {Object.values(lim)[0] ?? '?'} 名。下面的候选名单是“可能被自选的全部 6★”（{diy.counts.candidates} 名，含 {diy.counts.system} 名系统特派干员），实际可选取决于你的持有情况。盟约归属为本站推导（推测），{diy.counts.disputed} 名存疑。</>} />
+        sub={<>第Ⅴ、Ⅵ阶各有自选槽位，玩家把自己持有的 6★ 干员放进去，每局开局时每阶最多带 {Object.values(lim)[0] ?? '?'} 名。下面的候选名单是“可能被自选的全部 6★”（{diy.counts.candidates} 名，含 {diy.counts.system} 名系统特派干员），实际可选取决于你的持有情况。盟约归属是推导的（推测），{diy.counts.disputed} 名存疑。</>} />
 
       <Section title="规则" code="R" note="确认 = 解包或 PRTS 原文直接给出；推导 = 推断；未知 = 无来源">
         <div className="space-y-3">
@@ -98,9 +98,9 @@ export default async function Page({ params }: { params: Promise<{ season: strin
 
       <Section title="盟约推导核对" code="V" note="社区名单是玩家经验，只作交叉参考">
         <ul className="list-disc space-y-1 pl-5 text-sm">
-          <li>森空岛 {br.community.posts.map((x) => x.postId.replace('skland:', '') + '《' + x.title + '》').join('、')}（图片转录）：两图都与本站推导一致 {br.community.match} 人，两图有分歧 {br.community.split.length} 人，两图都不一致 {br.community.mismatch.length} 人{[...br.community.split, ...br.community.mismatch].length > 0 && '：' + [...br.community.split, ...br.community.mismatch].map((m) => m.name + '（' + m.detail + '；本站 ' + (m.derived.join('/') || '协防干员') + '）').join('；')}。</li>
+          <li>森空岛 {br.community.posts.map((x) => x.postId.replace('skland:', '') + '《' + x.title + '》').join('、')}（图片转录）：两图都与这里的推导一致 {br.community.match} 人，两图有分歧 {br.community.split.length} 人，两图都不一致 {br.community.mismatch.length} 人{[...br.community.split, ...br.community.mismatch].length > 0 && '：' + [...br.community.split, ...br.community.mismatch].map((m) => m.name + '（' + m.detail + '；这里推导为 ' + (m.derived.join('/') || '协防干员') + '）').join('；')}。</li>
           <li>固定名单中的 {br.calibration.fixedSixStars} 名 6★（盟约由设计者指定）用同一规则复算：不一致 {br.calibration.mismatchSpecific.length} 人{br.calibration.mismatchSpecific.length > 0 && '（' + br.calibration.mismatchSpecific.map((m) => m.name + '：表内 ' + m.table.map(bname).join('/') + '，推导 ' + m.derived.map(bname).join('/')).join('；') + '）'}。</li>
-          <li>{diy.counts.disputed} 名候选在“只取最具体一级阵营字段”与“各级字段都参与匹配”两种写法下结果不同，表中标“存疑”；本站采用前者，因为它与社区名单一致。</li>
+          <li>{diy.counts.disputed} 名候选在“只取最具体一级阵营字段”与“各级字段都参与匹配”两种写法下结果不同，表中标“存疑”。这里用前者，因为它和社区名单一致。</li>
         </ul>
       </Section>
     </div>

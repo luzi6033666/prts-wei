@@ -56,7 +56,7 @@ export const PLAN_PRESETS: { id: string; label: string; source: string; duet: bo
   },
   {
     id: 'l2_hold', label: '二本运营：二本停到中期再升本', duet: false,
-    source: '社区：二本森蚺精灵奥（BV1poWu6bENz 等，玩家经验）；回合数为本站假设',
+    source: '社区：二本森蚺精灵奥（BV1poWu6bENz 等，玩家经验）；回合数是假设的',
     path: (n) => Array.from({ length: n }, (_, i) => ({ round: i + 1, shopLevel: i < 1 ? 1 : i < 6 ? 2 : Math.min(6, 2 + (i - 5)), promotions: i >= 1 ? 1 : 0 })),
   },
 ];

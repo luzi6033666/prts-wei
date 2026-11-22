@@ -7,7 +7,7 @@ import { allSources } from '@/lib/view';
 
 export const metadata: Metadata = { title: '来源清单' };
 
-const TYPE_LABEL: Record<string, string> = { official: '官方公告', unpacked: '客户端解包', wiki: 'Wiki', third_party_tool: '第三方工具', media: '媒体', player: '玩家', analysis: '本站推导' };
+const TYPE_LABEL: Record<string, string> = { official: '官方公告', unpacked: '客户端解包', wiki: 'Wiki', third_party_tool: '第三方工具', media: '媒体', player: '玩家', analysis: '推算' };
 const APPLIES: Record<Confidence, string> = {
   A: '官方公告原文，以及实测确认的条目',
   B: '解包表内文本与数值，且与 PRTS 记录一致',
@@ -29,11 +29,11 @@ export default function Page() {
   const communityCount = all.length - src.length;
   return (
     <div>
-      <PageHead kicker="SOURCE REGISTRY" title="来源清单" sub="各数据通过 sourceId 引用此表。等级定义见下（出处：docs/research/source-list.md）。" />
+      <PageHead kicker="SOURCE REGISTRY" title="来源清单" sub="站内每条数据都指向这里的一个来源。等级定义见下。" />
       <Section title="可信度等级" code="L-01">
         <TableWrap>
           <table className="tbl">
-            <thead><tr><th>等级</th><th>定义</th><th>本站适用对象</th><th>站内显示为</th></tr></thead>
+            <thead><tr><th>等级</th><th>定义</th><th>适用对象</th><th>站内显示为</th></tr></thead>
             <tbody>{(['A', 'B', 'C', 'D'] as Confidence[]).map((c) => <tr key={c} data-grade={c}><td><GradeLetter c={c} /></td><td>{CONF_DESC[c].replace(/^.级：/, '')}</td><td className="text-xs text-muted">{APPLIES[c]}</td><td className="text-xs">{SHOWN[c]}</td></tr>)}</tbody>
           </table>
         </TableWrap>
@@ -42,7 +42,7 @@ export default function Page() {
       </Section>
       {communityCount > 0 && (
         <Section title="社区来源" code="L-02">
-          <p className="text-sm text-muted">社区流派引用了 {communityCount} 个 B 站视频 / 森空岛帖子（D 级）。为控制页面体积，不在此逐条列出：每条社区结论旁都附原文引用与链接，见 <a className="lnk" href="/regulation-s1/guides/community/">社区流派</a>；完整清单在仓库 data/curated/&lt;赛季&gt;/sources-extra.json。</p>
+          <p className="text-sm text-muted">社区流派引用了 {communityCount} 个 B 站视频和森空岛帖子（D 级），这里不逐条列。每条社区结论旁都有原文和链接，见 <a className="lnk" href="/regulation-s1/guides/community/">社区流派</a>。</p>
         </Section>
       )}
       <Section id="artwork" title="美术素材" code="L-01">
@@ -56,7 +56,7 @@ export default function Page() {
       <Section id="license" title="内容许可与署名" code="L-00">
         <div className="space-y-2 border border-line bg-panel p-4 text-sm">
           <p>
-            本站部分文本来自 <a href="https://prts.wiki/" target="_blank" rel="noreferrer noopener" className="lnk">PRTS（明日方舟中文 Wiki）</a>，按其许可
+            部分文本来自 <a href="https://prts.wiki/" target="_blank" rel="noreferrer noopener" className="lnk">PRTS（明日方舟中文 Wiki）</a>，按其许可
             {' '}<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noreferrer noopener license" className="lnk">知识共享 署名-非商业性使用-相同方式共享 4.0 国际（CC BY-NC-SA 4.0）</a>{' '}
             使用。
           </p>

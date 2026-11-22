@@ -16,30 +16,44 @@ export const metadata: Metadata = { title: '数据状态' };
  */
 const PENDING: { item: string; status: string }[] = [
   { item: '干员原本的技能与模组（character_table / skill_table / uniequip_table）', status: '已完成。143 名干员都有默认技能（普通 / 精锐，gameSkill.base / elite）和模组字段（gameSkill.module）；云迹、风絮、冻河、克莱门莎、塔露拉在解包数据里本来就没有模组。见干员页「干员原本技能」。' },
-  { item: '自选（DIY）可选干员名单', status: '已完成。已生成 data/seasons/regulation-s1/diy.json（12 slots、75 candidates，含 32 阵营候选、6 条存疑），见 /diy 页。' },
-  { item: '机变阶段 PRTS 条目与解包事件的映射', status: '已完成。机变事件逐条与解包 effectInfoDataDict 文本比对（build_data.py），145/146 条与 PRTS 一致；仅 1 条（圆仔·悬赏）只有单一来源，记入 season.json buildIssues。' },
-  { item: '领袖与特训敌人的完整数值', status: '已完成。bosses.json 16 条、enemies.json 261 条、maps.json 10 条，含 maxHp/atk/def/法抗等属性及领袖逐模式 hp（stats 字段）。' },
-  { item: '机制语义（加算/乘算、层数上限、触发优先级、同帧结算顺序）', status: '未知。配置表中不存在，不猜测填充。见下方「未知项」表与方法论页。' },
+  { item: '自选（DIY）可选干员名单', status: '已完成。12 个槽位、75 名候选，其中 32 名按阵营推出、6 名存疑，见「自选干员」页。' },
+  { item: '机变阶段 PRTS 条目与解包事件的映射', status: '已完成。机变事件逐条和解包 effectInfoDataDict 的文本对过，145/146 条与 PRTS 一致。只有圆仔·悬赏一条是单一来源，列在上方的“构建问题”里。' },
+  { item: '领袖与特训敌人的完整数值', status: '已完成。领袖 16 个、敌人 261 个、地图 10 张，含生命、攻击、防御、法抗等属性，领袖每个模式的生命值也有。' },
+  { item: '机制语义（加算/乘算、层数上限、触发优先级、同帧结算顺序）', status: '未知。配置表中不存在，不去猜。见下方「未知项」表与方法论页。' },
   { item: '修订期禁用的策略名单', status: '等待版本更新。官方称修订期会禁用部分策略，名单待开启后确认。当前配置表只有 inactiveModeIds（按模式禁用），无修订期字段。' },
   { item: '序列Ⅰ内容更新的内容与日期', status: '等待版本更新。当前为序列Ⅰ，配置表未收录更新条目或日期，待官方更新后补录。' },
   { item: '开服后热更新的数值变动', status: '监控中。当前解包尚无数值热更证据，有变动会核对解包仓库提交。' },
-  { item: '图标与头像', status: '已处理。自托管的小尺寸缩略图共 551 张（≤96px webp：干员头像 143、策略发起人 61、敌人 277、装备 70），另有地图游戏内画面 30 张（910×512，每张战场 3 个场地）。文件在 public/img/{op,strat,enemy,equip,map}，清单在 data/assets/regulation-s1.json。干员和敌人图标取自 yuanyan3060/ArknightsGameResource 解包素材，策略发起人、装备图标和地图画面取自 PRTS 文件页。/sources 页署名「版权归上海鹰角网络（Hypergryph）所有，非商业同人识别用途」。没有主张官方授权，不提供原图下载' },
+  { item: '图标与头像', status: '已处理。自托管的小尺寸缩略图共 551 张（≤96px webp：干员头像 143、策略发起人 61、敌人 277、装备 70），另有地图游戏内画面 30 张（910×512，每张战场 3 个场地）。干员和敌人图标取自 yuanyan3060/ArknightsGameResource 解包素材，策略发起人、装备图标和地图画面取自 PRTS 文件页。/sources 页署名「版权归上海鹰角网络（Hypergryph）所有，非商业同人识别用途」。没有主张官方授权，不提供原图下载' },
 ];
 
-/** 客户端数据 / 社区语料中无依据、保持未知、不猜测填充的项。 */
+/** 客户端数据 / 社区语料中无依据、保持未知、不去猜的项。 */
 const UNKNOWN: { item: string; detail: string }[] = [
-  { item: '站位推荐的范围与时序建模', detail: '根据 range_table 静态范围给站位与朝向建议。不推演技能范围、出怪时序和路线（见 src/engine/placement.ts）。' },
+  { item: '站位推荐的范围与时序建模', detail: '按游戏数据里的静态攻击范围给站位和朝向建议，不推演技能范围、出怪时序和路线。' },
   { item: '每回合金币收入曲线', detail: '不在客户端数据中。「电表倒转」属于玩家经验，这里不推演资金曲线（见社区攻略页「已知差异」）。' },
-  { item: '单机模式三块战场的用途与玩家区域归属', detail: '三个场地分别在何种情况下使用、哪一块属于玩家区域未在客户端数据中说明；引擎按「场地 1 含 1 个整备席 → 视为单人区域」假设（见 maps 页说明与 src/engine/placement.ts）。' },
-  { item: '盟约阶段效果的实际结算顺序、层数上限、加算/乘算语义', detail: '配置表中不存在，标为未知，不猜测填充。见 methodology 页。' },
-  { item: '社区攻略中未能确认的昵称 / 黑话', detail: 'data/curated/regulation-s1/aliases.json 的 _meta.unresolved 约 20 条（如冬将军、蒂蒂、源源、卡羊）保持待确认，不猜测映射。' },
+  { item: '单机模式三块战场的用途与玩家区域归属', detail: '三个场地各在什么情况下用、哪一块是玩家区域，客户端数据里没写。引擎假设「场地 1 有 1 个整备席 → 单人区域」（见地图页说明）。' },
+  { item: '盟约阶段效果的实际结算顺序、层数上限、加算/乘算语义', detail: '配置表中不存在，标为未知，不去猜。见 methodology 页。' },
+  { item: '社区攻略中未能确认的昵称 / 黑话', detail: '约 20 个（如冬将军、蒂蒂、源源、卡羊）还没确认指谁，先不对应到干员。' },
 ];
 
 const CHECK_LABEL: Record<string, string> = {
   'not-cross-verified': '未交叉核实（单一来源）',
   'trait-unparsed': '叠层特质未解析出叠层组件',
   'unlisted-item': '特质提及的物品不在商店装备表',
+  'diy-disputed': '自选干员的盟约存疑',
+  'diy-community-split': '社区两张图对自选干员说法不一',
+  'phase-unknown': '修订期日期未公布',
 };
+const LEVEL_ZH: Record<string, string> = { error: '错误', warn: '警告', info: '提示' };
+
+/** The build scripts log these in English; show them in Chinese. Unknown patterns stay as written. */
+const ISSUE_ZH: [RegExp, string][] = [
+  [/^operator (.+) not in PRTS$/, '干员 $1：PRTS 数据里没找到'],
+  [/^trait text differs PRTS vs gamedata: (.+)$/, '$1：特质文字 PRTS 与解包不一致'],
+  [/^bond (.+): PRTS formula numbers not all matched blackboard \((\d+)\/(\d+)\)$/, '盟约 $1：PRTS 公式里的数字只有 $2/$3 个对上解包参数'],
+  [/^(.+): component references unknown bond (.+)$/, '$1：叠层组件引用了未知盟约 $2'],
+  [/^event (.+): PRTS text differs from gamedata$/, '事件 $1：PRTS 文字与解包不一致'],
+];
+const issueZh = (s: string) => { for (const [re, t] of ISSUE_ZH) if (re.test(s)) return s.replace(re, t); return s; };
 
 type UpstreamCheck = {
   checkedAt: string; pinned: string; scope: string; needsResync: boolean;
@@ -57,10 +71,10 @@ function UpstreamCheckSection() {
   return (
     <Section title="上游游戏数据核对" code="SYNC" note={'每天检查 Kengxxiao/ArknightsGameData 是否有新版本，只比对用到的部分：' + u.scope}>
       <div className={'border-l-2 px-3 py-2 text-sm ' + (u.needsResync ? 'border-warn bg-warn/10' : 'border-line2 bg-panel')}>
-        <div>本站数据：<span className="num">{u.pinned.slice(0, 10)}</span> · 上游最新：<span className="num">{u.latest.sha.slice(0, 10)}</span>（{u.latest.date.slice(0, 10)}，{u.latest.message}） · 最近核对 <span className="num">{u.checkedAt.slice(0, 16).replace('T', ' ')}</span></div>
+        <div>当前数据：<span className="num">{u.pinned.slice(0, 10)}</span> · 上游最新：<span className="num">{u.latest.sha.slice(0, 10)}</span>（{u.latest.date.slice(0, 10)}，{u.latest.message}） · 最近核对 <span className="num">{u.checkedAt.slice(0, 16).replace('T', ' ')}</span></div>
         <div className="mt-1">
           {same ? '这里已是最新版本。'
-            : u.needsResync ? <b className="text-warn">上游有 {open.length} 处与本站相关的改动尚未同步，相关页面可能已过时。</b>
+            : u.needsResync ? <b className="text-warn">上游有 {open.length} 处用到的数据改了，还没同步，相关页面可能过时。</b>
               : u.differences.length ? `${u.differences.length} 处相关改动已人工核对，无需同步（见下）。` : '新版本里用到的部分没有改动，无需同步。'}
         </div>
       </div>
@@ -80,7 +94,7 @@ export default function Page() {
   const rep = loadValidation();
   return (
     <div>
-      <PageHead kicker="DATA STATUS" title="数据状态" sub={rep ? <>校验报告生成于 <span className="num">{rep.generatedAt}</span>（npm run validate:data）</> : <Missing reason="校验报告未生成" />} />
+      <PageHead kicker="DATA STATUS" title="数据状态" sub={rep ? <>数据校验于 <span className="num">{rep.generatedAt.slice(0, 16).replace('T', ' ')}</span>（UTC）</> : <Missing reason="校验报告未生成" />} />
       {rep && (
         <Panel>
           <div className="flex flex-wrap gap-6 p-4">
@@ -103,13 +117,13 @@ export default function Page() {
                   <thead><tr><th>级别</th><th>检查项</th><th className="text-right">条数</th></tr></thead>
                   <tbody>
                     {v && Object.keys(v.byCheck).length ? Object.entries(v.byCheck).sort().map(([k, x]) => (
-                      <tr key={k}><td><Tag tone={x.level === 'error' ? 'warn' : x.level === 'warn' ? 'yellow' : 'muted'}>{x.level}</Tag></td><td>{CHECK_LABEL[k.split(':')[1]] ?? k.split(':')[1]}<span className="num ml-1 text-[10px] text-dim">{k.split(':')[1]}</span></td><td className="num text-right">{x.n}</td></tr>
+                      <tr key={k}><td><Tag tone={x.level === 'error' ? 'warn' : x.level === 'warn' ? 'yellow' : 'muted'}>{LEVEL_ZH[x.level] ?? x.level}</Tag></td><td title={k.split(':')[1]}>{CHECK_LABEL[k.split(':')[1]] ?? k.split(':')[1]}</td><td className="num text-right">{x.n}</td></tr>
                     )) : <tr><td colSpan={3}><Missing reason="无校验记录" /></td></tr>}
                   </tbody>
                 </table>
               </TableWrap>
               <div className="space-y-2 text-sm">
-                <div><span className="text-muted">构建问题：</span>{d.season.buildIssues.length ? <ul className="list-disc pl-5 text-warn">{d.season.buildIssues.map((x, i) => <li key={i}>{x}</li>)}</ul> : '无'}</div>
+                <div><span className="text-muted">构建问题：</span>{d.season.buildIssues.length ? <ul className="list-disc pl-5 text-warn">{[...new Set(d.season.buildIssues)].map((x) => <li key={x}>{issueZh(x)}</li>)}</ul> : '无'}</div>
                 {unparsed.length > 0 && (
                   <div>
                     <div className="text-muted">叠层特质未解析的干员（{unparsed.length}）：</div>
@@ -123,7 +137,7 @@ export default function Page() {
       })}
 
       <UpstreamCheckSection />
-      <Section title="待办清单 · 当前状态" code="TODO" note="已对照当前构建逐条核对（npm run validate:data 校验）。原清单见 docs/research/data-completeness.md 第 3 节。">
+      <Section title="待办清单 · 当前状态" code="TODO" note="逐条对照当前数据核对过。">
         <TableWrap>
           <table className="tbl">
             <thead><tr><th>#</th><th>条目</th><th>状态</th></tr></thead>
@@ -133,7 +147,7 @@ export default function Page() {
         <p className="mt-2 text-xs text-muted">「已完成 / 已处理」表示已经收录。「等待版本更新 / 监控中」表示要等官方更新，或者还没有依据。「未知」表示解包和社区里都没有依据，不去猜。机制语义、资金曲线、站位这些未知项见下表，攻略推荐不在这里。</p>
       </Section>
 
-      <Section title="未知项（不猜测填充）" code="未知" note="解包和社区均无依据的标为未知，不做推演。出处：docs/reports/P11-review5-guide-corrections.md §5，已核对仓库。">
+      <Section title="未知项" code="未知" note="解包和社区里都没有依据的，标未知，不去推。">
         <TableWrap>
           <table className="tbl">
             <thead><tr><th>#</th><th>条目</th><th>现状</th></tr></thead>

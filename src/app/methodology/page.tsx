@@ -36,7 +36,7 @@ export default function Page() {
           </div>
         </Panel>
       </Section>
-      <Section title="攻略引擎算法" code="M-03b" note="完整版本见仓库 docs/algorithm.md">
+      <Section title="攻略引擎算法" code="M-03b">
         <div className="space-y-5 text-sm leading-relaxed text-muted">
           <div className="space-y-2">
             <h3 className="text-sm font-medium text-ink">① 特质组件解析</h3>
