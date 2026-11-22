@@ -69,7 +69,7 @@ export default function DiyBrowser({ season, rows, bonds }: { season: string; ro
                       {r.system && <span className="tg a mr-1" title="系统提供，无需持有">系统特派</span>}
                       {r.altBondIds && <span className="tg y mr-1" title={'另一种匹配写法（各级阵营字段都参与）的结果：' + r.altBondIds.map((x) => bmap.get(x)?.name ?? x).join('/')}>存疑：另一写法为 {r.altBondIds.map((x) => bmap.get(x)?.name ?? x).join('/')}</span>}
                       {r.community === 'match' && <span className="tg mr-1" title="与森空岛两张一图流（6467449、6456357）的名单一致（玩家经验）">社区名单一致</span>}
-                      {r.community === 'split' && <span className="tg y mr-1" title="两张社区一图流说法不一，本站推导与其中一张一致（玩家经验）">{r.communityNote ?? '社区两图有分歧'}</span>}
+                      {r.community === 'split' && <span className="tg y mr-1" title="两张社区一图流说法不一，推导与其中一张一致（玩家经验）">{r.communityNote ?? '社区两图有分歧'}</span>}
                       {r.community === 'mismatch' && <span className="tg w mr-1" title="与两张社区一图流的名单都不一致（玩家经验）">{r.communityNote ?? '社区名单不一致'}</span>}
                       {!r.prts && !r.system && <span className="tg w" title="PRTS 无干员页面，可能未在国服实装">PRTS 无页面</span>}
                     </td>

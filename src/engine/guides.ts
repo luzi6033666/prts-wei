@@ -1,7 +1,7 @@
 /**
  * Guide generation (P4): bond guides, strategy routes, operator/equipment reverse lookups, stacking summaries.
  * Everything is derived from the database through the engine; outputs carry evidence strings and are graded D
- * ("引擎推导，未经实测") in the UI.
+ * ("引擎推导，没实测过") in the UI.
  */
 import type { SeasonData, Operator, Bond, Strategy, Equipment } from '@/lib/schema';
 import { analyzeAllPairs, type PairAnalysis, producerTags, consumerTags, EVENT_TAGS } from './synergy';

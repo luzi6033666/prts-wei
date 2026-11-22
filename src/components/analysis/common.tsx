@@ -23,7 +23,7 @@ export function EngineNote({ children }: { children?: ReactNode }) {
   return (
     <div className="mb-3 flex flex-wrap items-center gap-2 border-l-2 border-conf-d bg-conf-d/5 px-3 py-1.5 text-[11px] text-muted">
       <Prov k="calc" />
-      <span>本站引擎根据游戏数据推算，未经游戏内实测；评分是攻略评价，不是游戏内属性。</span>
+      <span>引擎根据游戏数据推算，没实测过；评分是攻略评价，不是游戏内属性。</span>
       <Link href="/methodology/" className="text-accent hover:underline">算法说明</Link>
       {children}
     </div>

@@ -127,7 +127,7 @@ export function DevourTable({ season, opIds, pairs }: DevourTableProps) {
               </tbody>
             </table>
           </TableWrap>
-          <p className="text-[11px] text-dim">被吞者开战受 5000 点物理流失伤害（链上越靠后越多），生命值不够就被击倒，这场基本无法作战；值不值得是战斗上的取舍，本站不做战斗模拟。</p>
+          <p className="text-[11px] text-dim">被吞者开战受 5000 点物理流失伤害（链上越靠后越多），生命值不够就被击倒，这场基本无法作战；是否值得是战斗上的取舍，不做战斗模拟。</p>
         </div>
       )}
 
@@ -145,7 +145,7 @@ export function DevourTable({ season, opIds, pairs }: DevourTableProps) {
         ))}
       </p>
       <p className="mt-1 text-[11px] text-dim">
-        攻击力与阻挡按卫戍协议初始养成（精英化与等级插值）计算，未计潜能、信赖、模组。吞噬顺序与连锁伤害来自玩家视频，本站未实测。
+        攻击力与阻挡按卫戍协议初始养成（精英化与等级插值）计算，未计潜能、信赖、模组。吞噬顺序与连锁伤害来自玩家视频，未实测。
       </p>
     </div>
   );

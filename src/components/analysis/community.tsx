@@ -117,7 +117,7 @@ export function GroundedList({ season, claims, max = 99 }: { season: string; cla
       <ul className="space-y-1">{main.map(row)}</ul>
       <details className="mt-2 border-l-2 border-line2 pl-2">
         <summary className="cursor-pointer text-muted">分支结论（{branch.length}）· {branchLabel}</summary>
-        <p className="mt-1 text-[11px] text-dim">下列结论来自另一套打法的语料，因语料抽取整体挂载到本流派名下。此处单独列出，避免与主线混淆；不代表本流派主线的运营。</p>
+        <p className="mt-1 text-[11px] text-dim">下列结论来自另一套打法的语料，整体挂载到本流派名下。此处单独列出，避免与主线混淆；不代表本流派主线的运营。</p>
         <ul className="mt-1 space-y-1">{branch.map(row)}</ul>
       </details>
       {claims.length > max && <p className="mt-1 text-dim">另有 {claims.length - max} 条…</p>}
@@ -162,7 +162,7 @@ export function CommunityBlock({ season, items, title = '社区流派（玩家�
   if (!items.length) return null;
   return (
     <div className="mt-5">
-      <h3 className="mb-2 text-sm font-medium text-ink">{title}<Prov k="exp" className="ml-2 align-middle" /><span className="ml-2 text-[11px] font-normal text-muted">B 站 / 森空岛玩家攻略，未经实测，仅供对照</span></h3>
+      <h3 className="mb-2 text-sm font-medium text-ink">{title}<Prov k="exp" className="ml-2 align-middle" /><span className="ml-2 text-[11px] font-normal text-muted">B 站 / 森空岛玩家攻略，没实测过</span></h3>
       <ul className="space-y-1 text-xs">{items.slice(0, 8).map((it) => (
         <li key={it.id}><a className="lnk" href={communityHref(season, it.id)}>{it.name}</a><span className="ml-2 text-dim">{(it.grounded?.length ?? 0) + it.timeline.length} 条结论 · {it.sources.length} 个来源{it.agreement ? ' · ' + it.agreement.slice(0, 24) : ''}</span></li>
       ))}</ul>

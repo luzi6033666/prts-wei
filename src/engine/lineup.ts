@@ -26,7 +26,7 @@ export const OBJECTIVES: { id: Objective; label: string; desc: string }[] = [
   { id: 'fastest_stacking', label: '叠层最快', desc: '目标盟约每回合典型叠层 + 一次性层数折算' },
   { id: 'lowest_cost', label: '成本最低', desc: '购买总资金最少（满足目标盟约激活）' },
   { id: 'easiest', label: '最容易成型', desc: '高阶（≥5 阶）干员最少、最高阶最低' },
-  { id: 'power', label: '战斗力最高（代理）', desc: '代理指标：阶级总和 + 达成的盟约阶段数 + 激活盟约数；不是伤害计算' },
+  { id: 'power', label: '战斗力最高（代理）', desc: '按阶级总和 + 达成的盟约阶段数 + 激活盟约数估算，不计伤害' },
   { id: 'multi_bond', label: '多盟约联动最强', desc: '激活盟约数量、多盟约干员数量' },
   { id: 'full_bond', label: '满编阶段优先', desc: '优先达成目标盟约的高阶段效果（如 6 名不同成员），其次叠层' },
 ];
@@ -144,21 +144,21 @@ interface Prepared {
 }
 
 export const LIMITATIONS = [
-  '不进行伤害或战斗模拟；“战斗力”为代理指标（阶级、阶段效果、激活盟约数），只用于排序。',
+  '不做伤害或战斗模拟。“战斗力”只按阶级、阶段效果和激活盟约数估算，用来排序。',
   '位置类特质（身前/身后一格）按“一对一站位配对”求解，未考虑地形格子与高台/地面限制；同一行人数按假设值。',
   '条件触发类叠层（击倒、冻结、恐惧、元素爆发等）按“上限 × 达成比例”估算，比例为可调假设。',
-  '技能类叠层按自然回复技力模型估算开启次数，攻击/受击回复技力的技能为近似值。',
-  '加算/乘算等属性公式不参与本计算；本计算只处理盟约激活与层数。',
-  '【调和】激活人数+1 的作用范围、投资人 100 层后的 3 次触发等按文本最直接的解释处理，详见机制研究页。',
-  '盟约自身效果带来的层数已计入：【助力】休整期结束时所有已激活盟约 +2（3 名助力 +4）；【阿戈尔】吞噬按被吞者等阶叠层，只安排 6 名阿戈尔时“阿戈尔吞阿戈尔”（前 3 名被击倒的阿戈尔复活，不损失）；吞其他干员会让它这场无法作战，本站不做战斗模拟，不安排。【乌萨斯】击倒得到的是临时层数，不计。',
+  '技能叠层按自然回复技力估算释放次数，攻击/受击回复技能按近似值算。',
+  '这里只算盟约激活与层数，不计算加算/乘算等属性公式。',
+  '【调和】激活人数+1 范围、投资人 100 层后的 3 次触发等按字面描述算，详见机制研究页。',
+  '盟约效果带来的层数已算进去。【助力】休整期结束时给所有已激活盟约 +2（3 名助力 +4）。【阿戈尔】吞噬按被吞者等阶叠层，只在场上有 6 名阿戈尔时安排“阿戈尔吞阿戈尔”（前 3 名被击倒的会复活）；吞别的干员会让它这场打不了，不安排。【乌萨斯】击倒给的是临时层数，不算。',
 ];
 
-export const DIY_LIMITATION = '自选干员只按 diy.json 给出的阶级、价格与盟约参与激活和评分；自选干员没有卫戍特质组件，叠层按 0 计；技能未建模。';
+export const DIY_LIMITATION = '自选干员按 diy.json 的阶级、价格与盟约参与激活和评分。没有卫戍特质组件，叠层按 0 计，技能不参与计算。';
 
 /** Strategies that hand the player a special unit at round 1 (strategy text: “第1回合获得1名…特殊干员”). */
 export const STRATEGY_UNITS: Record<string, string> = { 'strat.band_mech': '“暴躁铁皮”', 'strat.band_pith': '盟约·辅助干员' };
 
-export const ISOMORPH_LIMITATION = '变形同构体转职按装备天赋原文“携带变形同构体 + 对应装备 → 视为该盟约成员”计入激活人数；转职干员的特质若写“自身所属盟约”，也按新增的盟约计（推断，未实测）。所需装备假设能买到，装备栏占用未建模。';
+export const ISOMORPH_LIMITATION = '转职按变形同构体的天赋原文算：带上它和对应装备，就算作那个盟约的成员。特质写“自身所属盟约”的，也给新盟约叠层（推断，没实测过）。默认需要的装备都买得到，没算装备栏。';
 
 /** Equipment that, carried with 变形同构体, turns the carrier into a member of bondId (cheapest first). */
 export function isomorphEquipFor(d: SeasonData, bondId: string): Equipment | undefined {
@@ -309,7 +309,7 @@ export function evaluate(p: Prepared, opIds: string[]): Lineup {
   if (mani?.active) for (const s of bondStates) if (t.includes(s.bondId) && s.distinct < s.required && s.active) notes.push(`【${s.name}】仅 ${s.distinct} 名成员，靠【调和】+1 激活`);
   for (const s of p.strategies) for (const r of s.bondEffectReplacements ?? []) if (r.bondId && t.includes(r.bondId)) {
     notes.push(r.bondId === 'bond.egirShip'
-      ? `策略「${s.name}」把【阿戈尔】6 人效果换成“前 3 名被击倒的阿戈尔改由整备区最右侧一名可部署的阿戈尔替补到原位”：整备区要留阿戈尔；玩家实测替补会继承原位吃到的攻击力与阻挡。激活与层数计算不受影响。`
+      ? `策略「${s.name}」把【阿戈尔】6 人效果换成“前 3 名被击倒的阿戈尔改由整备区最右侧一名可部署的阿戈尔替补到原位”。整备区要留阿戈尔；玩家实测替补会继承原位吃到的攻击力与阻挡，激活与层数计算不受影响。`
       : `策略「${s.name}」会替换【${p.d.bonds.find((b) => b.id === r.bondId)?.name}】的效果（${r.fromEffectId} → ${r.toEffectId}）；激活与层数计算不受影响`);
   }
   return { key: [...opIds].sort().join(','), opIds, metrics, bondStates, scores: scoreAll(metrics, p), conflicts, notes, pairs: pos.pairs };
@@ -449,7 +449,7 @@ export function explain(p: Prepared, l: Lineup, cands: string[], obj: Objective)
       if (delta > best.delta) best = { out: m, delta };
     }
     const o = p.ops.get(c)!;
-    const reason = best.out == null ? `非目标盟约成员，超出“非成员组件 ≤ ${p.input.maxGeneric}”的约束` : best.delta > 0 ? '换入后得分更高（局部搜索未覆盖的组合）' :
+    const reason = best.out == null ? `非目标盟约成员，超出非成员上限（≤ ${p.input.maxGeneric} 名）` : best.delta > 0 ? '换入后得分更高' :
       best.delta >= -0.05 ? `与现有成员等价，可互换（最佳替换对象：${p.ops.get(best.out)?.name ?? best.out}）` :
       isGenericStacker(o) && best.delta > -500 ? `泛用叠层干员，但在此阵容中收益低于现有成员（最好情况 ${best.delta.toFixed(1)}）` :
       !o.bondIds.some((b) => p.targets.includes(b)) && !p.targets.some((t) => operatorStacking(o, false, defaultContext(p.d)).byBond[t]) ? '不属于目标盟约，也不为目标盟约叠层' :

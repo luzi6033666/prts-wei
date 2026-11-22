@@ -20,7 +20,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <PageHead
         kicker="GUIDES · 道中运营"
         title="道中运营"
-        sub={<GuideZoneNote kinds={['exp']}>玩家经验，未经实测。每个流派四件事：几本停几回合、每阶段抓谁、最终阵容、最终站位。取自 {f.archetypes.length} 篇整理攻略，共 {f.quoteCount} 条逐字引文；语料没说的标未知</GuideZoneNote>}
+        sub={<GuideZoneNote kinds={['exp']}>玩家经验，没实测过。每个流派四件事：几本停几回合、每阶段抓谁、最终阵容、最终站位。取自 {f.archetypes.length} 篇整理攻略，共 {f.quoteCount} 条逐字引文；语料没说的标未知</GuideZoneNote>}
       />
       <Section title="按流派查看" note="“节奏”列是各阶段的回合与本数，点流派名看每一阶段做什么">
         <div className="overflow-x-auto">
@@ -41,7 +41,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-[11px] text-dim">“最终阵容”是原文给出的名单，部分攻略列的是候选与替补（多于战场 8 格），详见各流派页的说明。</p>
+        <p className="mt-2 text-[11px] text-dim">「最终阵容」是原文给出的名单，部分攻略列的是候选与替补（多于战场 8 格），详见各流派页的说明。</p>
       </Section>
       {f.aegirPositioning && (
         <Section id="aegir-section" title="阿戈尔的最终站位" note="阿戈尔靠“吞噬身前一格”叠层，站位是它独有的课题">

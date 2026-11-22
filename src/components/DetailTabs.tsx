@@ -64,7 +64,7 @@ export default function DetailTabs({ play, data, playNote, dataNote, defaultTab 
       </div>
       <div ref={playRef} id="panel-play" role="tabpanel" aria-labelledby="tab-play" className="tabpanel" hidden={tab !== 'play'}>
         <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-l-2 border-conf-d bg-conf-d/5 px-3 py-2" id="play-zone-note">
-          <GuideZoneNote>这里是攻略：本站推算和玩家经验，未经实测，不是游戏数据；游戏数据见「数据」标签</GuideZoneNote>
+          <GuideZoneNote>这里是攻略：推算和玩家经验，没实测过。游戏数据见「数据」标签。</GuideZoneNote>
           <a href={'/' + season + '/guides/'} className="lnk text-xs">到攻略区查看 →</a>
         </div>
         {play}

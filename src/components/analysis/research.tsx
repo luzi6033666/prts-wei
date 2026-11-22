@@ -178,7 +178,7 @@ export function AegirRules({ season, ap, sources, ruleText }: { season: string; 
         ))}
       </ol>
       <p className="mt-3 border-l-2 border-warn/60 pl-2 text-xs text-muted">
-        <b className="text-ink">本站不绘制阿戈尔的逐格站位图。</b>语料只有文字规则与原帖图片，没有可核对的逐格坐标与朝向；吞噬的先后还取决于地图地形，照规则臆造一张坐标图会误导。各地图的格子与地形见 <a className="lnk" href={`/${season}/maps/`}>战场地图</a>；带图的站位请看下列原帖。
+        <b className="text-ink">不绘制阿戈尔的逐格站位图。</b>语料只有文字规则与原帖图片，没有逐格坐标与朝向；吞噬先后还取决于地图地形，照规则臆造坐标图会误导。各地图的格子与地形见 <a className="lnk" href={`/${season}/maps/`}>战场地图</a>；带图的站位请看下列原帖。
       </p>
       {special.length > 0 && (
         <ul className="mt-2 space-y-1 text-xs">

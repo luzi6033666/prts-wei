@@ -58,7 +58,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
 
       <Section title="领袖生命值" code="L-01" note="解包 bossInfoDict.bloodDataDict；“隐秘核心”为解包 isHidingBoss 形态，只在隐秘核心回合出场">
         <BossHpTable modes={hpModes.map((m) => ({ id: m.id, name: m.name }))} rows={rows} initial={init} />
-        <p className="mt-2 text-xs text-dim">“—”表示该领袖不在该模式出场（表内虽有数值）。入门协议的领袖生命值不在 bloodDataDict 中，未收录。攻击、防御等属性见各领袖详情页。</p>
+        <p className="mt-2 text-xs text-dim">「—」表示该领袖不在该模式出场（表内虽有数值）。入门协议的领袖生命值不在 bloodDataDict 中，未收录。攻击、防御等属性见各领袖详情页。</p>
       </Section>
 
       <Section title="特训敌人" code="L-02" note={'按类型分组（global.enemyTypeDatas）。“主”为 specialEnemyInfoDict 中可被随机抽中的敌人，“随行”为随主敌人一同出现的普通/精英敌人'}>
@@ -83,7 +83,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             );
           })}
         </div>
-        <p className="mt-3 text-xs text-dim">“前半/后半”为解包字段 isInFirstHalf 的直译（推测指模拟的前半段/后半段回合），具体回合划分未核实。count / countSingle 为 specialEnemyRandomTypeDict 原值（含义未核实）。</p>
+        <p className="mt-3 text-xs text-dim">「前半/后半」为解包字段 isInFirstHalf 的直译（推测指前半段/后半段回合），具体回合划分未核实。count / countSingle 为 specialEnemyRandomTypeDict 原值（含义未核实）。</p>
       </Section>
 
       <Section title="仅在悬赏中出现的敌人" code="L-03" note="机变阶段“敌人轮选”中由悬赏效果加入的敌人（effectBuffInfoDataDict 的 enemy_id）">

@@ -22,7 +22,7 @@ function ConversionTable({ season, d }: { season: string; d: V }) {
     <div>
       <p className="mb-2 text-sm text-muted">
         <a className="inline-flex items-center gap-1 align-middle lnk" href={href.equip(season, iso.id)}><Thumb season={season} kind="equip" id={iso.id} />变形同构体</a>
-        ：“携带者获得额外盟约（由另一件携带装备而定）”。下表是它的装备天赋原文：同时携带左列装备，携带者视为右列盟约的成员。<Prov k="data" />
+        ：「携带者获得额外盟约（由另一件携带装备而定）」。下表是它的装备天赋原文：同时携带左列装备，携带者视为右列盟约的成员。<Prov k="data" />
       </p>
       <div className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
         {iso.isomorph.rows.map((r) => {
@@ -37,7 +37,7 @@ function ConversionTable({ season, d }: { season: string; d: V }) {
           );
         })}
       </div>
-      <p className="mt-2 text-xs text-dim">来源：变形同构体的“变形同构”策略（发起人“变形者集群”，每 5 回合给 1 件），以及缪尔赛思（获得时 1 件，精锐时 2 件）。</p>
+      <p className="mt-2 text-xs text-dim">怎么拿到：选策略“变形同构”（变形者集群），每 5 回合给 1 件；缪尔赛思获得时给 1 件，精锐给 2 件。</p>
     </div>
   );
 }
@@ -76,7 +76,7 @@ function Archetype({ season, d, it, lu }: { season: string; d: V; it: MultiArche
         </ul>
       </details>
       <div className="mt-3">
-        {!lu ? <Missing reason="还没有生成引擎阵容（npm run build:multi）" /> : !l ? <Missing reason={lu.baseInfeasible ?? '引擎没有找到阵容'} /> : (
+        {!lu ? <Missing reason="引擎阵容还没算出来" /> : !l ? <Missing reason={lu.baseInfeasible ?? '引擎没有找到阵容'} /> : (
           <>
             <LineupCard season={season} l={l} title={lu.converted ? '引擎阵容（含变形同构体转职）' : '引擎阵容'} />
             {lu.converted && lu.conversions.length > 0 && (
@@ -106,11 +106,11 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   return (
     <div>
       <PageHead kicker="GUIDES · 多盟约" title="多盟约流派"
-        sub={<GuideZoneNote kinds={['exp', 'calc']}>玩家经验 + 引擎推算。从攻略动态里找出由多个盟约组成的流派，按盟约组合与策略归并，每个流派附玩家原文与引擎阵容。<b className="text-warn">自动整理，未经人工复查</b>。</GuideZoneNote>} />
+        sub={<GuideZoneNote kinds={['exp', 'calc']}>从攻略动态里挑出多盟约的打法，按盟约组合和策略归类，附玩家原话和引擎算的阵容。<b className="text-warn">自动整理，未经人工复查</b>。</GuideZoneNote>} />
       <div className="mb-4 border-l-2 border-warn/60 bg-panel px-3 py-2 text-xs text-muted">
-        流派的盟约组合和策略由 agy 从流派名与结论原文读出，再逐项核对：盟约必须出现在流派名（含玩家缩写，如“精灵奥”= 精准 + 灵巧 + 奥术）或结论原文里，策略必须以名称、发起人或昵称（“大变”= 变形同构，“大丑”= 森蚺给的暴躁铁皮）出现，否则丢弃。
-        只收两类：流派名本身包含两个以上盟约的，以及用变形同构、森蚺这类靠转职改变阵容的策略的；单一主盟约的流派见<a className="lnk" href={'/' + season + '/guides/'}>攻略中心</a>。
-        引擎阵容只算激活与叠层，不做战斗模拟。{lu?._meta.isomorphLimitation}
+        盟约和策略由 AI 从流派名和原帖里读出，再对照原文逐项核对，对不上的已丢掉。常见缩写：「精灵奥」= 精准 + 灵巧 + 奥术，「大变」= 变形同构，「大丑」= 森蚺的暴躁铁皮。
+        这里只收名字里就有多个盟约的流派，和靠转职的大变、森蚺流派；单一大盟约的流派见<a className="lnk" href={'/' + season + '/guides/'}>攻略中心</a>。
+        引擎阵容只算盟约激活和叠层，不模拟战斗。{lu?._meta.isomorphLimitation}
       </div>
       <Section title="变形同构体转职对照" code="00"><ConversionTable season={season} d={d} /></Section>
       <Section title={`转职流派（${conv.length}）`} code="01" note="变形同构（大变）与森蚺（大丑）">

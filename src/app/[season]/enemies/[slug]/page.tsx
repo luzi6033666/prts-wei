@@ -117,7 +117,7 @@ export default async function Page({ params }: P) {
           </div>
           <aside className="space-y-6">
             <Section title="属性" code="05">
-              {boss.stats ? <Stats s={boss.stats} hideHp note="enemy_database 等级 0 的数据库值（数据库生命值不适用，生命值见各模式表）。卫戍协议是否再按模式缩放攻击、防御等未核实（modeFactorInfo / difficultyFactorInfo 为空表）。" /> : <Missing reason="数据库无记录" />}
+              {boss.stats ? <Stats s={boss.stats} hideHp note="enemy_database 等级 0 的数据库值（数据库生命值不适用，生命值见各模式表）。卫戍协议是否按模式缩放攻击、防御等未核实（modeFactorInfo / difficultyFactorInfo 为空表）。" /> : <Missing reason="数据库无记录" />}
               {boss.stats && boss.stats.levelOverrides.length > 0 && (
                 <div className="mt-3 text-xs">
                   <div className="mb-1 text-muted">关卡文件覆写</div>

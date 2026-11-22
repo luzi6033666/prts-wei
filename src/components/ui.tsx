@@ -41,9 +41,9 @@ export const PROV: Record<ProvKind, { label: string; tone: 'b' | 'c' | 'd'; titl
   data: { label: '游戏数据', tone: 'b', title: '游戏数据：解包客户端数据，与 PRTS 一致' },
   text: { label: '游戏原文', tone: 'b', title: '游戏原文：游戏内 / PRTS 的规则原文' },
   single: { label: '单一来源', tone: 'c', title: '单一来源：只有一个来源，未能交叉核对' },
-  guess: { label: '推测', tone: 'c', title: '推测：由字段名或文本推断，未经实测' },
-  exp: { label: '玩家经验', tone: 'd', title: '玩家经验：来自玩家攻略与帖子，未经实测' },
-  calc: { label: '推算', tone: 'd', title: '推算：本站引擎根据游戏数据计算，未经实测' },
+  guess: { label: '推测', tone: 'c', title: '推测：从字段名或文本推断的，没实测过' },
+  exp: { label: '玩家经验', tone: 'd', title: '玩家经验：来自玩家攻略和帖子，没实测过' },
+  calc: { label: '推算', tone: 'd', title: '推算：引擎按游戏数据算的，没实测过' },
 };
 
 export function Prov({ k, title, className }: { k: ProvKind; title?: string; className?: string }) {
@@ -63,7 +63,7 @@ export function GuideZoneNote({ kinds = ['exp', 'calc'], children }: { kinds?: P
   return (
     <span className="zone-note" data-zone="guide">
       <span className="inline-flex gap-1">{kinds.map((k) => <Prov key={k} k={k} />)}</span>
-      <span>{children ?? '攻略区的内容是玩家经验和本站推算，未经游戏内实测，仅供参考'}</span>
+      <span>{children ?? '攻略区是玩家经验和推算，没实测过。'}</span>
     </span>
   );
 }

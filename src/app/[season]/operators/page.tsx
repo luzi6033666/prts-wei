@@ -21,7 +21,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const special = d.operators.filter((o) => o.isSpecial).length;
   return (
     <div>
-      <PageHead kicker="OPERATOR INDEX" title="干员图鉴" sub={<>共 {d.operators.length} 名（含 {special} 名特殊单位）。<b className="text-ink">卫戍阶级</b>（Ⅰ–Ⅵ）决定商店出现与价格，与干员原本<b className="text-ink">星级</b>（★）无关，两者分别筛选。“叠层→”后为特质组件中明确点名的叠层目标盟约；“泛指”表示目标为自身所属盟约等非固定对象。</>} />
+      <PageHead kicker="OPERATOR INDEX" title="干员图鉴" sub={<>共 {d.operators.length} 名（含 {special} 名特殊单位）。<b className="text-ink">卫戍阶级</b>（Ⅰ–Ⅵ）决定商店出现与价格，与干员原本<b className="text-ink">星级</b>（★）无关，两者分别筛选。「叠层→」后为特质组件中明确点名的叠层目标盟约；「泛指」表示目标为自身所属盟约等非固定对象。</>} />
       <OperatorsBrowser season={season} rows={rows} bonds={bonds} />
     </div>
   );

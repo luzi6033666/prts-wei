@@ -336,7 +336,7 @@ function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId
           <div className="mb-1 text-xs text-muted">调度中心升级（解包 shopLevelDataDict；“每回合 -1，升级后重置”只见于 PRTS 帮助页，单一来源）</div>
           <div className="overflow-x-auto"><table className="tbl min-w-[480px] table-fixed"><thead><tr><th className="w-[6em] text-right">等级</th><th className="text-right">升到下一级所需资金（初始）</th><th className="w-[7em] text-right">刷新栏位</th><th className="w-[7em] text-right">装备栏位</th></tr></thead>
             <tbody>{shop.map((s) => <tr key={s.level}><td className="num text-right">{s.level}</td><td className="num text-right">{s.upgradePrice >= 99 ? '—（满级）' : s.upgradePrice}</td><td className="num text-right">{s.slots}</td><td className="num text-right">{s.items}</td></tr>)}</tbody></table></div>
-          <p className="mt-1 text-[11px] text-dim">每回合基础资金收入未包含在客户端数据中，本站暂不推演资金曲线。</p>
+          <p className="mt-1 text-[11px] text-dim">每回合基础资金收入不在客户端数据中，暂不推演资金曲线。</p>
           <div className="mt-3 border-t border-line pt-3">
             <div className="mb-1 text-sm text-ink">运营规划：升本时机与晋升奖励</div>
             <OperationPlanner levels={shop.map((s) => ({ level: s.level, upgradePrice: s.upgradePrice }))} rounds={rounds} defaultDuet={duet} />

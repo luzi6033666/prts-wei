@@ -30,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const guides = new Map((loadCurated<{ items: Pick<Guide, 'archetypeId' | 'completeness'>[] } | null>(season, 'guides.json', null)?.items ?? []).map((g) => [g.archetypeId, g]));
   return (
     <div>
-      <PageHead kicker="COMMUNITY · 社区攻略" title="社区流派与运营路线" sub={<GuideZoneNote kinds={['exp']}>玩家经验，未经实测；语料来源与核对口径见下方「语料与口径」</GuideZoneNote>} />
+      <PageHead kicker="COMMUNITY · 社区攻略" title="社区流派与运营路线" sub={<GuideZoneNote kinds={['exp']}>玩家经验，没实测过。资料从哪来见页面底部。</GuideZoneNote>} />
       {(() => { const u = loadUpdates(season); return u && u.posts.length > 0 ? (
         <a href={`/${season}/guides/updates/`} className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 border border-line bg-panel px-3 py-2 text-sm hover:border-accent">
           <span className="text-accent">攻略动态 →</span>
@@ -39,10 +39,10 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       ) : null; })()}
       <Section title="语料与口径">
         <div className="space-y-2 text-sm leading-relaxed text-muted">
-          <p><b className="text-ink">语料来源。</b>B 站公开接口检索到的规程赛季（2026-11-08 起）攻略视频的标题、简介与置顶评论；森空岛帖子正文；森空岛帖子里的“一图流”等攻略图片（图片文字经 AI 转录，可能有识别错误）。视频画面与语音没有转录。</p>
-          <p><b className="text-ink">抽取方式。</b>由 agy 只读本地语料抽取结论并整理攻略，每条都附原文引用。</p>
-          <p><b className="text-ink">引用逐字核对口径。</b>引句已逐字核对，核对不通过的一律丢弃；结论与攻略正文为整理改写，可能有理解偏差。</p>
-          <p><b className="text-ink">声明。</b>本页全部是玩家经验，未经实测。</p>
+          <p><b className="text-ink">语料来源。</b>规程赛季（2026-11-08 起）B 站攻略视频的标题、简介和置顶评论，森空岛帖子正文，以及帖子里的一图流（图片文字由 AI 转录，可能有错字）。视频画面和语音没有用到。</p>
+          <p><b className="text-ink">抽取方式。</b>结论和攻略由 AI 从这些资料里整理，每条都附原帖引文。</p>
+          <p><b className="text-ink">引用逐字核对口径。</b>引文都逐字对过原帖，对不上的已删掉；正文是转述，可能有理解偏差。</p>
+          <p><b className="text-ink">声明。</b>本页全部是玩家经验，没实测过。</p>
         </div>
       </Section>
       {!c ? <Missing reason="社区资料尚未收录" /> : (
@@ -53,7 +53,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             const by = new Map<string, typeof c.items>();
             for (const it of c.items) for (const s of it.strategies) if (s.id) by.set(s.id, [...(by.get(s.id) ?? []), it]);
             return (
-              <Section title="按策略（分队）查看打法变种" note="同一策略下的不同打法；带“攻略”标记的已整理成文，“线索 / 不完整”表示来源或章节不足">
+              <Section title="按策略（分队）查看打法变种" note="同一个策略的不同打法。标“攻略”的已整理成文，标“线索 / 不完整”的资料还不全">
                 <div className="grid gap-2 md:grid-cols-2">{[...by.entries()].sort((a, b) => b[1].length - a[1].length).map(([sid, its]) => (
                   <div key={sid} className="border border-line bg-panel p-2 text-xs">
                     <a className="inline-flex items-center gap-1 align-middle lnk font-medium" href={href.strat(season, sid) + '#analysis'}><Thumb season={season} kind="strat" id={sid} />{strat.get(sid)?.name}（{strat.get(sid)?.initiator}）</a>
@@ -75,16 +75,16 @@ export default async function Page({ params }: { params: Promise<{ season: strin
                 </tr>))}
             </tbody></table></div>
           </Section>
-          <Section title="社区打法与攻略引擎的已知差异" note="引擎没有建模、因此推荐里看不到的东西">
+          <Section title="引擎和社区打法对不上的地方" note="引擎算不到、推荐里也看不到的东西">
             <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
-              <li>“复奏分队”（策略二重奏）靠<b className="text-ink">三连晋升奖励</b>滚出高阶干员（一本流、碰四碰五）。引擎不模拟商店抽牌与三连经济，因此无法推导这类运营。</li>
-              <li>“森蚺分队”的<b className="text-ink">“暴躁铁皮”</b>（大丑）靠 4 个装备位和转职（变形同构体）发挥作用。引擎会在选择该策略时把它加入阵容，但不计算装备和转职带来的战力。</li>
-              <li>“电表倒转”是以远见等经济盟约为核心的资金滚雪球打法。每回合资金收入不在客户端数据中，引擎不推演资金曲线。</li>
-              <li>森空岛的“一图流”攻略图片经 AI 转录成文字后才被使用：表格、箭头、图标的含义可能被识别或理解错（例如把按阶级排列的阵容表当成站位），图片原意以原帖为准。视频画面与语音、B 站评论区图片没有转录，视频只依据标题、简介和置顶评论。</li>
+              <li>“复奏分队”（策略二重奏）靠<b className="text-ink">三连晋升奖励</b>滚出高阶干员（一本流、碰四碰五）。引擎不模拟商店抽牌和三连，算不出这类运营。</li>
+              <li>“森蚺分队”的<b className="text-ink">“暴躁铁皮”</b>（大丑）靠 4 个装备位和转职（变形同构体）出力。选这个策略时引擎会把它放进阵容，但装备和转职带来的战力不算。</li>
+              <li>「电表倒转」靠远见等经济盟约滚钱。游戏数据里没有每回合收入，引擎算不了资金曲线。</li>
+              <li>森空岛的一图流是先用 AI 转成文字再用的，表格、箭头、图标可能被认错（比如把按阶级排的阵容表当成站位），以原帖为准。视频画面、语音和 B 站评论区的图片都没用到，视频只看了标题、简介和置顶评论。</li>
             </ul>
           </Section>
-          {(c.clues?.length ?? 0) > 0 && <Section title="其他打法线索" note="单一来源、尚不足以成为独立流派的社区结论（均附原文引用）"><GroundedList season={season} claims={c.clues!} max={20} /></Section>}
-          {c.strategyOpinions.length > 0 && <Section title="社区对策略的评价" note="玩家观点，未经实测；策略页按去重后展示，完整列表单独成页以免本页过大"><p className="text-sm text-muted">共 {c.strategyOpinions.length} 条，涉及 {new Set(c.strategyOpinions.map((o) => o.strategy.id || o.strategy.raw)).size} 个策略。<a className="lnk ml-1" href={`/${season}/guides/community/opinions/`}>查看全部评价与出处 →</a></p></Section>}
+          {(c.clues?.length ?? 0) > 0 && <Section title="其他打法线索" note="只有一个来源、还算不上独立流派的结论（都附引文）"><GroundedList season={season} claims={c.clues!} max={20} /></Section>}
+          {c.strategyOpinions.length > 0 && <Section title="社区对策略的评价" note="玩家观点，没实测过。完整列表在单独一页。"><p className="text-sm text-muted">共 {c.strategyOpinions.length} 条，涉及 {new Set(c.strategyOpinions.map((o) => o.strategy.id || o.strategy.raw)).size} 个策略。<a className="lnk ml-1" href={`/${season}/guides/community/opinions/`}>查看全部评价与出处 →</a></p></Section>}
           {c.tips.length > 0 && <Section title="通用心得"><ul className="list-disc space-y-1 pl-5 text-sm text-muted">{c.tips.map((t, i) => <li key={i}>{t.tip}</li>)}</ul></Section>}
           <Section title="检索说明">
             <ul className="list-disc space-y-1 pl-5 text-xs text-muted">

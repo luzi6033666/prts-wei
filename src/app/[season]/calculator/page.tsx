@@ -9,7 +9,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const { season } = await params;
   return (
     <div>
-      <PageHead kicker="CALCULATOR · 阵容计算" title="阵容计算器" sub="选择目标盟约与已拥有的干员，引擎在你的条件下搜索可行阵容，并按不同目标给出方案与取舍。全部计算在浏览器本地完成。" />
+      <PageHead kicker="CALCULATOR · 阵容计算" title="阵容计算器" sub="选好想玩的盟约和手上的干员，算出能凑成的阵容，按不同侧重给几套方案。计算都在你的浏览器里完成。" />
       <Suspense fallback={<div className="text-sm text-muted">加载中…</div>}><Calculator season={season} /></Suspense>
     </div>
   );

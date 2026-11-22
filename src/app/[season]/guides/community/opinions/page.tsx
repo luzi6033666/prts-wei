@@ -25,7 +25,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   return (
     <div>
       <PageHead kicker="COMMUNITY · 策略评价" title="社区对策略的评价"
-        sub={<span>共 {c.strategyOpinions.length} 条，按策略分组；玩家观点，未经实测，原文出处见每条末尾。<a className="lnk ml-2" href={`/${season}/guides/community/`}>← 返回社区流派</a></span>} />
+        sub={<span>共 {c.strategyOpinions.length} 条，按策略分组；玩家观点，没实测过，原文出处见每条末尾。<a className="lnk ml-2" href={`/${season}/guides/community/`}>← 返回社区流派</a></span>} />
       <Section title="按策略分组" note="同一策略下的不同评价可能有重复或互相矛盾的说法，均按原文保留">
         <div className="space-y-4">
           {[...by.entries()].sort((a, b) => b[1].length - a[1].length).map(([sid, rows]) => (

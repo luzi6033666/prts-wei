@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: '自选干员' };
 
 const STATUS: Record<DiyRule['status'], { label: string; cls: string; title: string }> = {
   confirmed: { label: '确认', cls: 'tg a', title: '解包字段或 PRTS 原文直接给出' },
-  inferred: { label: '推导', cls: 'tg y', title: '本站由解包字段推导，未经游戏内实测' },
+  inferred: { label: '推导', cls: 'tg y', title: '由解包字段推导，没实测过' },
   unknown: { label: '未知', cls: 'tg w', title: '没有可用来源' },
 };
 
@@ -50,7 +50,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <PageHead kicker="DIY OPERATORS" title="自选干员（自选六星）"
         sub={<>第Ⅴ、Ⅵ阶各有自选槽位，玩家把自己持有的 6★ 干员放进去，每局开局时每阶最多带 {Object.values(lim)[0] ?? '?'} 名。下面的候选名单是“可能被自选的全部 6★”（{diy.counts.candidates} 名，含 {diy.counts.system} 名系统特派干员），实际可选取决于你的持有情况。盟约归属为本站推导（推测），{diy.counts.disputed} 名存疑。</>} />
 
-      <Section title="规则" code="R" note="确认 = 解包或 PRTS 原文直接给出；推导 = 本站推断；未知 = 无来源">
+      <Section title="规则" code="R" note="确认 = 解包或 PRTS 原文直接给出；推导 = 推断；未知 = 无来源">
         <div className="space-y-3">
           {diy.rules.map((r) => (
             <div key={r.id} id={'rule-' + r.id} className="border-l-2 border-line2 pl-3">

@@ -47,12 +47,12 @@ export default async function Page({ params }: { params: Promise<{ season: strin
     <PageHead
       kicker="WIKI · 图鉴"
       title="图鉴"
-      sub={<span className="zone-note" id="zone-wiki"><span>本区都是游戏数据：解包客户端数据与 PRTS 原文，能核对的都已逐条核对。只有一个来源，或属于推测的地方，会单独标出</span><span className="inline-flex gap-1"><Prov k="single" /><Prov k="guess" /></span></span>}
+      sub={<span className="zone-note" id="zone-wiki"><span>这里都是游戏数据，来自客户端解包和 PRTS，能对照的都逐条对过。只有一个来源或属于推测的会单独标出</span><span className="inline-flex gap-1"><Prov k="single" /><Prov k="guess" /></span></span>}
     />
   );
 
   const grid = (
-    <Section title="全部图鉴" code="01" note="点开可查看每条数据的来源">
+    <Section title="全部图鉴" code="01" note="点开看每条的来源">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {areas.map(([label, key, count]) => (
           <Link key={key} href={'/' + season + '/' + key + '/'} className="frame frame-hover cut block">
@@ -104,7 +104,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       </section>
 
       <section className="mt-8 border border-line bg-panel/60 p-3 text-xs">
-        <div className="mb-2 flex flex-wrap items-baseline gap-x-3"><h2 className="text-[1.1875rem] font-semibold">数据状态与来源</h2><span className="text-xs text-muted">解包 / PRTS · 每条的来源与核对情况</span></div>
+        <div className="mb-2 flex flex-wrap items-baseline gap-x-3"><h2 className="text-[1.1875rem] font-semibold">数据状态与来源</h2><span className="text-xs text-muted">每条数据的来源</span></div>
         <details className="mt-2">
           <summary className="cursor-pointer text-muted hover:text-ink">开放时间表、数据规模、数据来源</summary>
           <div className="mt-3 grid gap-4 lg:grid-cols-2">

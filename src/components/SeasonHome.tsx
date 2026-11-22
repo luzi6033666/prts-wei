@@ -45,7 +45,7 @@ export default function SeasonHome({ season }: { season: string }) {
           {s.name}{s.sequence && <span className="ml-2 font-medium text-dim">序列{s.sequence}</span>}
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
-          {start ? '开一局之前先想清楚三件事：哪些盟约被 ban 了、主玩哪个大盟约、照哪个流派打。下面一步步来；所有数据都标明来自游戏还是来自推算与玩家经验。'
+          {start ? '先标 ban，再挑大盟约，最后看这个盟约的流派怎么打。'
             : '该赛季的可核实游戏数据。'}
         </p>
         <dl className="mt-6 grid max-w-xl grid-cols-4 gap-2">
@@ -63,11 +63,11 @@ export default function SeasonHome({ season }: { season: string }) {
       {start && <StartFlow season={season} data={start} />}
 
       <section className="sec" id="home-areas">
-        <div className="sec-h"><h2>查资料</h2><small>游戏数据与攻略分开存放，来源都可追溯</small></div>
+        <div className="sec-h"><h2>查资料</h2><small>游戏数据和攻略分开放，出处都能查</small></div>
         <div className={'grid gap-3 ' + (hasGuides ? 'md:grid-cols-3' : 'md:grid-cols-2')}>
-          {area('/' + season + '/wiki/', <>图鉴<Prov k="data" /></>, '解包数据与 PRTS 原文：盟约、干员、策略、装备、敌人、地图，每条都能查到来源。',
+          {area('/' + season + '/wiki/', <>图鉴<Prov k="data" /></>, '盟约、干员、策略、装备、敌人、地图的游戏数据，每条都有出处。',
             <span className="num">{stats.map(([k, v]) => v + ' ' + k).join(' · ')}</span>)}
-          {hasGuides && area('/' + season + '/guides/', <>攻略<Prov k="exp" /><Prov k="calc" /></>, '引擎推导的阵容与叠层，加上社区流派、多盟约流派和道中运营。', '未经实测，与图鉴分开')}
+          {hasGuides && area('/' + season + '/guides/', <>攻略<Prov k="exp" /><Prov k="calc" /></>, '引擎算的阵容和叠层，加上社区流派和道中运营。', '没实测过')}
           {hasGuides && area('/' + season + '/calculator/', '阵容计算器', '勾选手上的干员，算能激活的盟约、每回合叠层和推荐阵容。', '可锁定核心、指定盟约')}
         </div>
       </section>
@@ -76,7 +76,7 @@ export default function SeasonHome({ season }: { season: string }) {
         <section className="sec" id="home-updates">
           <div className="sec-h">
             <h2>攻略动态</h2>
-            <small>定期检索森空岛与 B 站新帖，自动抽取结论，未经人工复查 · 已收录 <span className="num">{updates.posts.length}</span> 篇{updates._meta.lastRun ? '，最近检索 ' + updates._meta.lastRun.slice(0, 10) : ''}</small>
+            <small>每天从森空岛和 B 站新帖里自动摘录，没人工复查 · 已收录 <span className="num">{updates.posts.length}</span> 篇{updates._meta.lastRun ? '，最近检索 ' + updates._meta.lastRun.slice(0, 10) : ''}</small>
             <Link href={'/' + season + '/guides/updates/'} className="lnk ml-auto text-sm">全部动态 →</Link>
           </div>
           <div className="grid gap-3 md:grid-cols-3">

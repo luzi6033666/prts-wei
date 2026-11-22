@@ -133,7 +133,7 @@ export function analyzePair(d: SeasonData, aId: string, bId: string, cache = new
   const cautions: string[] = [];
   if (bId === 'bond.soloShip' || aId === 'bond.soloShip') cautions.push('【独行】要求场上仅 1 名独行干员，会限制其它成员的上场');
   if (slotsM && slotsM > 8) cautions.push(`${A.name} 满编（${mA} 人）与 ${B.name} 无法在 8 个战场位内同时成立`);
-  if (!shared.length && !cross.length && !links.length && !bondEffect) cautions.push('两盟约之间没有干员重合、叠层或事件联动，仅为“各自独立生效”的泛用搭配');
+  if (!shared.length && !cross.length && !links.length && !bondEffect) cautions.push('两盟约无重合干员、叠层或事件联动，属于各自生效的泛用搭配');
   const score = breakdown.reduce((s, x) => s + x.value, 0);
   const reasons: string[] = [];
   if (shared.length) reasons.push(`共享干员：${shared.map((o) => o.name).join('、')}`);

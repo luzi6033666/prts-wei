@@ -40,7 +40,7 @@ export function Provenance({ p }: { p: { sources: SourceRef[]; crossVerified: bo
       : p.confidence === 'C'
         ? <span className="inline-flex items-center gap-2"><Prov k="single" /><span className="text-muted">只有一个来源，未能交叉核对</span></span>
         : p.confidence === 'D'
-          ? <span className="inline-flex items-center gap-2"><Prov k="exp" /><span className="text-muted">未经实测</span></span>
+          ? <span className="inline-flex items-center gap-2"><Prov k="exp" /><span className="text-muted">没实测过</span></span>
           : <span className="text-ink">解包数据</span>;
   return (
     <div className="space-y-2 text-sm">
@@ -49,7 +49,7 @@ export function Provenance({ p }: { p: { sources: SourceRef[]; crossVerified: bo
         <span className="text-muted">核实日期</span><span className="num">{p.verifiedAt}</span>
       </div>
       <SourceList refs={p.sources} />
-      <p className="text-[11px] text-dim">解包表与 PRTS 同源于客户端数据：两者一致说明提取无误，但不等于游戏内实测。机制语义（加算/乘算等）未经实测一律视为未知。各来源的可靠程度见 <a href="/sources/" className="text-accent hover:underline">来源</a> 页。</p>
+      <p className="text-[11px] text-dim">解包表与 PRTS 同源于客户端数据：两者一致说明提取无误，但不等于游戏内实测。机制语义（加算/乘算等）没实测过一律视为未知。各来源的可靠程度见 <a href="/sources/" className="text-accent hover:underline">来源</a> 页。</p>
     </div>
   );
 }

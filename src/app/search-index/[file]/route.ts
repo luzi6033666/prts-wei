@@ -52,7 +52,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   const community: SearchDoc[] = (loadCommunity(season)?.items ?? []).map((it) => {
     const p = py(it.name);
     return {
-      t: 'community', id: it.id, n: it.name, s: '社区流派 · 玩家经验，未经实测',
+      t: 'community', id: it.id, n: it.name, s: '社区流派 · 玩家经验，没实测过',
       x: [it.winCondition, ...(it.claims ?? [])].filter(Boolean).join('\n'), g: [],
       h: '/' + season + '/guides/community/#' + encodeURIComponent(it.id),
       ...(p ?? {}), ...(it.aliases?.length ? { al: it.aliases } : {}),

@@ -102,7 +102,7 @@ function scaledAmount(by: string, op: Operator, elite: boolean, ctx: StackContex
   if (/调度中心等级/.test(by)) return { value: a.shopLevel * mult, used: ['shopLevel'], note: `调度中心等级 ${a.shopLevel}${mult > 1 ? '×2' : ''}` };
   if (/场上所有干员售出价格/.test(by)) {
     const n = ctx.board.length || 8;
-    return { value: n * 1 * mult, used: [], note: `场上 ${n} 名干员 × 售价 1（解包售价表：各阶售出价格均为 1；特质改价未计）${mult > 1 ? '×2' : ''}` };
+    return { value: n * 1 * mult, used: [], note: `场上 ${n} 名干员 × 售价 1（解包各阶售价均为 1，不计特质改价）${mult > 1 ? '×2' : ''}` };
   }
   if (/售出价格/.test(by)) {
     const sell = (elite ? op.states.elite.price?.sell : op.states.base.price?.sell) ?? 1;
@@ -191,7 +191,7 @@ export function estimateComponent(c: TraitComponent, op: Operator | null, elite:
   if (trig.includes('on_gain') || trig.includes('on_equip')) {
     oneShot = amount * (trig.includes('on_gain') ? ctx.investorMultiplier : 1);
     if (trig.includes('on_gain') && ctx.investorMultiplier > 1) notes.push(`【投资人】使“获得时”触发 ${ctx.investorMultiplier} 次`);
-    if (/每次触发后升级/.test(c.raw)) notes.push('文本注明“每次触发后升级”，实际层数随触发次数增长，此处按首次计');
+    if (/每次触发后升级/.test(c.raw)) notes.push('特质注明“每次触发后升级”，层数随触发递增，这里按首次算');
   } else if (trig.includes('prep_end') || trig.includes('prep_start') || trig.includes('battle_start') || trig.includes('battle_end') || trig.includes('on_refresh') || trig.includes('in_battle')) {
     const perTrigger = trig.filter((t) => ['prep_end', 'prep_start'].includes(t)).length || 1; // 寒檀: both prep start & end
     if (c.perEvent) {

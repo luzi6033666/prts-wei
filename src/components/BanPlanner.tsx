@@ -222,7 +222,7 @@ export default function BanPlanner({ season }: { season: string }) {
           {/* ① 设定本局可用盟约 */}
           <section className="mb-4">
             <div className="sec-h mb-2"><h2 className="text-base font-semibold">① 设定本局可用盟约</h2></div>
-            <p className="mb-2 text-xs text-muted">语义：勾选 = <b className="text-ink">本局可用盟约</b>，不是「被 ban 的盟约」。本站不模拟 ban 规则，由你声明本局可用池。</p>
+            <p className="mb-2 text-xs text-muted">语义：勾选 = <b className="text-ink">本局可用盟约</b>，不是「被 ban 的盟约」。这里不模拟 ban 规则，由你声明本局可用池。</p>
             <div className="flex flex-wrap items-center gap-2">
               <label htmlFor="ban-mode" className="text-xs text-muted">模式预设</label>
               <select
@@ -291,7 +291,7 @@ export default function BanPlanner({ season }: { season: string }) {
                   ))}
                 </ol>
               ) : (
-                <p className="text-xs text-dim">当前勾选下没有在游戏数据里与可用盟约关联的指令；全部指令见下方「通用」区（诚实列出，不隐藏）。</p>
+                <p className="text-xs text-dim">当前勾选下没有在游戏数据里与可用盟约关联的指令，见下方「通用」区。</p>
               )}
 
               {/* score=0 单列「通用」区，不隐藏 */}

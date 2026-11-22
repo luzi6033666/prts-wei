@@ -48,11 +48,11 @@ export default async function Page({ params }: { params: Promise<{ season: strin
     <div>
       <PageHead kicker="GUIDES · 攻略中心" title="攻略中心" sub={<><GuideZoneNote /><span className="mt-1 block text-xs text-dim">当前版本 {d.season.name}【序列{d.season.sequence}】· 数据版本 <span className="num">{d.season.dataVersion}</span> · 引擎生成于 <span className="num">{der.meta.generatedAt.slice(0, 10)}</span></span></>} />
 
-      <Section code="00" title="快捷决策 · 怎么玩" note="可核实的游戏数据见「图鉴」区">
+      <Section code="00" title="从哪开始" note="游戏数据在「图鉴」">
         <a href={`/${season}/guides/ban/`} className="frame frame-hover cut mb-3 block">
           <div className="cut flex flex-wrap items-center gap-x-3 gap-y-1 bg-panel p-3">
-            <span className="text-sm font-medium text-accent">模拟 ban 位 · 自选可用盟约 → 快速推荐指令</span>
-            <span className="text-xs text-muted">勾选本局可用盟约（大/小盟约），即时看指令亲和度排序与后续攻略速览</span>
+            <span className="text-sm font-medium text-accent">模拟 ban 位，挑指令</span>
+            <span className="text-xs text-muted">勾上这局能用的盟约，看哪些指令合适</span>
             <span className="lnk ml-auto text-xs">打开 →</span>
           </div>
         </a>
@@ -60,27 +60,27 @@ export default async function Page({ params }: { params: Promise<{ season: strin
           <a href={`/${season}/guides/run/`} className="frame frame-hover cut block">
             <div className="cut flex h-full flex-wrap items-center gap-x-3 gap-y-1 bg-panel p-3">
               <span className="text-sm font-medium text-accent">道中运营</span>
-              <span className="text-xs text-muted">几本停几回合、每阶段抓谁、最终阵容与站位（含阿戈尔站位规则）</span>
+              <span className="text-xs text-muted">几本停几回合、每阶段抓谁、最后怎么站</span>
               <span className="lnk ml-auto text-xs">打开 →</span>
             </div>
           </a>
           <a href={`/${season}/guides/core-stacks/`} className="frame frame-hover cut block">
             <div className="cut flex h-full flex-wrap items-center gap-x-3 gap-y-1 bg-panel p-3">
               <span className="text-sm font-medium text-accent">大盟约适合叠什么小盟约</span>
-              <span className="text-xs text-muted">10 个大盟约的社区共识一览，每条附原帖引文</span>
+              <span className="text-xs text-muted">10 个大盟约的社区说法，附原帖引文</span>
               <span className="lnk ml-auto text-xs">打开 →</span>
             </div>
           </a>
         </div>
         <div className="grid gap-3 md:grid-cols-3">
-          <QuickCard n="01" title="我选了一个策略" desc="选出开局策略后，看首选/次选核心盟约、附加盟约、阵容路线与装备。">
+          <QuickCard n="01" title="我选了一个策略" desc="选了开局策略后，看该玩哪个大盟约、配什么小盟约、阵容和装备。">
             <Picker id="pick-strategy" options={stratOpts} placeholder={'选择策略（共 ' + d.strategies.length + ' 个）'} action="怎么玩 →" />
           </QuickCard>
-          <QuickCard n="02" title="我想玩某个盟约" desc="看这个盟约的成型条件、叠层干员排行、推荐阵容、联动策略与装备。">
+          <QuickCard n="02" title="我想玩某个盟约" desc="看这个盟约怎么成型、谁叠层快、推荐阵容和搭配的策略、装备。">
             <Picker id="pick-bond" options={bondOpts} placeholder={'选择盟约（共 ' + d.bonds.length + ' 个）'} action="怎么玩 →" />
             <div className="mt-2 flex flex-wrap gap-1">{core.map((b) => <a key={b.id} href={bondUrl(b.id)} className="chip">{b.name}</a>)}</div>
           </QuickCard>
-          <QuickCard n="03" title="我手上有这些干员" desc="勾选已有干员（可锁定核心、指定盟约），计算可激活的盟约与层数，给出阵容方案。">
+          <QuickCard n="03" title="我手上有这些干员" desc="勾上手里的干员，算能开哪些盟约、叠多少层，给出阵容。">
             <Link href={'/' + season + '/calculator/'} className="block border border-accent bg-accent/10 px-3 py-2 text-center text-sm text-accent hover:bg-accent/20">打开阵容计算器 →</Link>
           </QuickCard>
         </div>
@@ -92,10 +92,10 @@ export default async function Page({ params }: { params: Promise<{ season: strin
 
       <a href={`/${season}/guides/community/`} className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 border border-line bg-panel px-3 py-2 text-sm hover:border-accent">
         <span className="text-accent">社区流派 →</span>
-        <span className="text-xs text-muted">{community ? '已收录 ' + community.items.length + ' 个玩家流派与运营路线，' : '玩家流派与运营路线（资料收录中），'}均为玩家经验，与本站推算分开展示</span>
+        <span className="text-xs text-muted">{community ? '已收录 ' + community.items.length + ' 个玩家流派与运营路线，' : '玩家流派与运营路线（资料收录中），'}都是玩家经验</span>
       </a>
 
-      <Section code="01" title="当前版本推荐体系" note="每个核心盟约的「理论最优」阵容摘要；完整攻略含实战稳定 / 低成本 / 高上限路线">
+      <Section code="01" title="当前版本推荐体系" note="每个大盟约的理论最优阵容。完整攻略里还有稳妥、低成本、高上限三条路线">
         <div className="grid gap-2 lg:grid-cols-2">
           {core.map((b) => {
             const gd = der.bonds[b.id];
@@ -144,9 +144,9 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         </div>
       </Section>
 
-      <Section code="04" title="策略专属攻略" note="选择策略后应该怎么玩：首选/次选核心盟约、附加盟约、四种路线">
+      <Section code="04" title="策略专属攻略" note="选了这个策略该怎么玩">
         <div className="max-w-xl"><Picker id="guides-pick-strategy" options={stratOpts} placeholder={'选择策略（共 ' + d.strategies.length + ' 个）'} action="怎么玩 →" /></div>
-        <div className="mt-3 text-xs text-muted">按引擎给出的首选核心盟约分组：</div>
+        <div className="mt-3 text-xs text-muted">按引擎推荐的大盟约分组：</div>
         <div className="mt-1 grid gap-2 md:grid-cols-2">
           {[...byCore.entries()].map(([coreId, list]) => (
             <div key={coreId} className="border border-line bg-panel p-2 text-xs">
@@ -157,7 +157,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         </div>
       </Section>
 
-      <Section code="05" title="叠层速度排行" note="按典型每回合叠层排序，不是强度：不同盟约每层的价值不同（如炎每层攻击 +0.9%，坚守每层全体生命 +1.2%），不能跨盟约比较；依赖可调假设，非实测">
+      <Section code="05" title="叠层速度排行" note="按每回合典型叠层排序，不代表强度：每层的价值因盟约而异（炎每层攻击 +0.9%，坚守每层全体生命 +1.2%），不能跨盟约比。用了可调的假设，没实测过">
         <TableWrap>
           <table className="tbl"><thead><tr><th>#</th><th>干员</th><th>盟约</th><th className="text-right">典型/回合</th><th>可靠性</th></tr></thead>
             <tbody>{st.highEfficiency.map((x, i) => (<tr key={x.opId + x.bondId}><td className="num">{i + 1}</td><td><OpLink season={season} id={x.opId} /></td><td><BondLink season={season} id={x.bondId} /></td><td className="num text-right text-accent">{x.typical}</td><td className="text-xs text-muted">{RELIABILITY_LABEL[x.reliability as Reliability] ?? x.reliability}</td></tr>))}</tbody></table>

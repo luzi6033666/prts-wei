@@ -147,14 +147,14 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
           <ul className="space-y-1 text-xs">{g.videos.map((v) => (
             <li key={v.bvid}>{v.branch && <span className="tg y mr-1" title={v.branch}>分支</span>}{v.variant && <span className="tg mr-1" title="该视频演示的是本打法的变种，不是主线">变种：{v.variant}</span>}{v.cited && <span className="tg a mr-1" title="正文引用过该视频的简介或置顶评论">正文引用</span>}<a className="lnk" href={v.url} target="_blank" rel="noopener noreferrer nofollow">{v.title}</a> <span className="text-dim">· {v.author} · {v.date} · 播放 {plays(v.play)}</span></li>
           ))}</ul>
-          <p className="mt-1 text-[11px] text-dim">视频为原作者在 B 站发布的内容，本站仅提供链接。</p>
+          <p className="mt-1 text-[11px] text-dim">视频为原作者在 B 站发布的内容，这里仅提供链接。</p>
         </>
       )}
 
       <section id="credits" className="mt-5 border-t border-line pt-3 text-[11px] text-muted">
         <h3 className="font-medium text-ink">出处与整理说明（{g.credits.length} 篇原作）</h3>
         <p className="mt-1">本文由卫戍协议研究所依据下列作者公开发布的内容（以“一图流”攻略图片为主，图片文字经 AI 转录）理解后<b className="text-ink">整理改写</b>成套打法，不是原文转载。</p>
-        <p className="mt-1">正文 [n] 指向下列原作，每篇原作下列出正文引用的原文句子。引句已逐字核对；正文为整理改写，可能有理解偏差。玩法未经本站实测，属于玩家经验。</p>
+        <p className="mt-1">正文 [n] 指向下列原作，每篇原作下列出正文引用的原文句子。引句已逐字核对；正文为整理改写，可能有理解偏差。玩法没实测过，属于玩家经验。</p>
         <p className="mt-1">原作版权归各作者所有；如作者不希望被收录，请联系删除。</p>
         <ol className="mt-2 space-y-1.5">{g.credits.map((c, i) => (
           <li key={c.postId} id={'cr-' + (i + 1)} className="scroll-mt-16 target:bg-line/40">[{i + 1}] {c.author ?? '佚名'} · <a href={c.url} target="_blank" rel="noopener noreferrer nofollow" className="lnk">{c.platform}《{c.title || '无标题'}》</a> · {c.date} · {c.kind}

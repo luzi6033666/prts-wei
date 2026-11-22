@@ -48,7 +48,7 @@ export function MechList({ items, legend }: { items: MechItem[]; legend?: Record
                 <summary className="cursor-pointer text-muted hover:text-ink">证据、影响与来源</summary>
                 <div className="mt-2 space-y-2 border-l border-line2 pl-3">
                   {e.evidence && <div><span className="text-dim">证据：</span><span className="text-muted">{e.evidence}</span></div>}
-                  {e.impact && <div><span className="text-dim" title="机制研究给出的建模方案；本站计算器只实现了其中与盟约激活、层数相关的部分">建模建议（研究笔记）：</span><span className="text-muted">{e.impact}</span></div>}
+                  {e.impact && <div><span className="text-dim" title="机制研究给出的建模方案；计算器只实现了其中与盟约激活、层数相关的部分">建模建议（研究笔记）：</span><span className="text-muted">{e.impact}</span></div>}
                   <SourceList refs={e.sources} />
                 </div>
               </details>
@@ -56,7 +56,7 @@ export function MechList({ items, legend }: { items: MechItem[]; legend?: Record
           </div>
         );
       })}
-      {items.some((e) => e.impact) && <p className="text-[11px] text-dim">“建模建议”是机制研究写给计算器的方案，不代表已经实现：本站计算器只实现了其中与盟约激活、层数有关的部分，属性、伤害与经济公式都没有实现。</p>}
+      {items.some((e) => e.impact) && <p className="text-[11px] text-dim">“建模建议”是机制研究写给计算器的方案，不代表已实现：计算器只实现了激活与层数，属性、伤害、经济公式都没有实现。</p>}
     </div>
   );
 }
@@ -70,7 +70,7 @@ export default function MechanicsBlock({ data, bondId }: { data: unknown | null;
   return (
     <div>
       <MechList items={items} legend={file._meta?.statusLegend} />
-      <p className="mt-2 text-[11px] text-dim">“客户端模板确认”指解包战斗模板/配置直接写明，仍未经游戏内实测。适用于所有盟约的通用规则见 <a href="/methodology/#mechanics" className="text-accent hover:underline">方法说明</a>。</p>
+      <p className="mt-2 text-[11px] text-dim">“客户端模板确认”指解包战斗模板/配置直接写明，也没实测过。适用于所有盟约的通用规则见 <a href="/methodology/#mechanics" className="text-accent hover:underline">方法说明</a>。</p>
     </div>
   );
 }

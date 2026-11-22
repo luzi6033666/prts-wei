@@ -37,7 +37,7 @@ export default async function Page({ params }: P) {
       <PageHead
         kicker="GUIDES · 道中运营"
         title={a.name}
-        sub={<GuideZoneNote kinds={['exp']}>玩家经验整理，未经实测；每条附原帖原句，语料没说的标未知</GuideZoneNote>}
+        sub={<GuideZoneNote kinds={['exp']}>玩家经验整理，没实测过；每条附原帖原句，语料没说的标未知</GuideZoneNote>}
       />
       <GuideChecks season={season} no={decodeURIComponent(slug)} />
       <ArchetypeTabs season={season} id={a.archetypeId} active="run" />
