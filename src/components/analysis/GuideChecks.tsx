@@ -11,7 +11,7 @@ export function GuideChecks({ season, no }: { season: string; no: string }) {
         <h3 className="font-medium text-ink">与游戏数据对照（{checks.length} 条）</h3>
         <Prov k="data" title="用解包数据与 PRTS 原文核对攻略里的说法" />
       </div>
-      <p className="mt-0.5 text-[11px] text-muted">攻略里能用游戏数据核对的说法中，以下几条与数据不符或查不到。攻略其余部分仍是玩家经验。</p>
+      <p className="mt-0.5 text-[11px] text-muted">攻略中与解包数据不符或查不到的说法见下，其余内容仍为玩家经验。</p>
       {checks.map((item) => (
         <div key={item.id} className="mt-2" data-check-id={item.id}>
           <div>

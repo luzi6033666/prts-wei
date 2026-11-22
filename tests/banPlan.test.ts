@@ -107,7 +107,7 @@ describe('buildBanPlan — 契约形状', () => {
   it('真实数据生成完整载荷且分级/免责声明正确', () => {
     const plan = buildBanPlan(d, {}, null, null);
     expect(plan.grade).toBe('B/C evidence · D inference');
-    expect(plan.disclaimer).toContain('不模拟 ban 规则');
+    expect(plan.disclaimer).toMatch(/不模拟 ban/);
     expect(plan.bonds.length).toBe(d.bonds.length);
     expect(plan.modes.every((m) => Array.isArray(m.activeBondIds))).toBe(true);
     expect(plan.strategies.length).toBe(d.strategies.length);

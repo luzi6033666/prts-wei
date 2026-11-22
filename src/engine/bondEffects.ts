@@ -55,7 +55,7 @@ export const EGIR_VIDEO_REFS = [
   { bvid: 'BV1BeWm6ZEX9', t: '07:56', note: '被吃伤害从头到尾 5000、10000、15000' },
   { bvid: 'BV1dLWy6VEwb', t: '03:29', note: '吞噬伤害是物理流失，无视防御、减伤、闪避' },
   { bvid: 'BV1BeWm6ZEX9', t: '06:50', note: '开战按最左一列从上到下部署，阿戈尔优先吃先部署的' },
-  { bvid: 'BV1PvWy6hEut', t: '03:07', note: '环形站位：左吃右、上吃下；2×2 成环左上角吃所有人（模拟器作者说法）' },
+  { bvid: 'BV1PvWy6hEut', t: '03:07', note: '环形站位：左吃右、上吃下，2×2 成环左上角吃所有人（来自模拟器作者）。' },
 ] as const;
 
 export function biliUrl(bvid: string, t: string): string {

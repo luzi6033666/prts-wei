@@ -99,10 +99,10 @@ function phasesFor(d: SeasonData, targets: string[], late: string[] | undefined)
   const perRound = rows.filter((r) => r.tier <= 2 && (r.base?.typical ?? 0) > 0).map((r) => r.name);
   const oneShot = rows.filter((r) => r.tier <= 2 && (r.base?.oneShot ?? 0) > 0).map((r) => r.name);
   const notes: string[] = [];
-  if (perRound.length) notes.push(`每回合叠层类（${[...new Set(perRound)].slice(0, 4).join('、')}）越早上场累计层数越多：总层数≈每回合层数×剩余回合数。`);
-  if (oneShot.length) notes.push(`“获得时”类（${[...new Set(oneShot)].slice(0, 4).join('、')}）层数与获取时机无关，但晚拿则前期享受不到层数加成。`);
+  if (perRound.length) notes.push(`每回合叠层类（${[...new Set(perRound)].slice(0, 4).join('、')}）越早上场层数越多，总层数≈每回合层数×剩余回合数。`);
+  if (oneShot.length) notes.push(`“获得时”类（${[...new Set(oneShot)].slice(0, 4).join('、')}）层数固定，但晚拿前期吃不到加成。`);
   const pb = d.bonds.find((b) => b.id === primary);
-  if (pb && pb.activation.phaseCounts.length > 1) notes.push(`中期目标：凑齐 ${pb.activation.count} 人激活【${pb.name}】，后期向 ${pb.activation.phaseCounts.at(-1)} 名不同成员的阶段效果过渡。`);
+  if (pb && pb.activation.phaseCounts.length > 1) notes.push(`中期目标：凑齐 ${pb.activation.count} 人激活【${pb.name}】，后期向 ${pb.activation.phaseCounts.at(-1)} 人的阶段效果过渡。`);
   return { early: byTier(1, 2), mid: byTier(3, 4), late: late ?? [], notes };
 }
 
@@ -263,14 +263,14 @@ export interface StrategyGuide {
 }
 
 const FAMILY_TIPS: Record<string, string> = {
-  economy: '资金类效果：可以更早升级调度中心或多刷新，把节省的资金换成更早成型。',
-  refresh: '刷新类效果：配合需要找特定干员凑人数的体系（核心盟约 6 人阶段）价值更高。',
-  equipment: '装备类效果：得到的装备优先给体系内的输出组件携带；【维多利亚】只对携带装备的【维多利亚】干员增益。',
-  gain_unit: '获得干员类效果：免费补充干员（同盟约或同阶），帮助凑齐体系人数；对所有盟约同样有效，本身不决定体系选择。',
-  elite: '精锐类效果：精锐干员会激活【绝技】，并让特质数值翻倍。',
-  redeploy: '部署/复活类效果：与“部署时叠层”“被击倒时叠层/召唤”的特质联动。',
-  stack_cap: '叠层上限类效果：对“每回合/每场至多叠加”的战斗内叠层干员有效。',
-  active_count: '按激活盟约数量增益：倾向多盟约同时激活的阵容（见计算器“多盟约联动”目标）。',
+  economy: '资金类效果：能提前升级调度中心或多刷新，用省下的钱加速成型。',
+  refresh: '刷新类效果：适合要找特定干员凑人数的体系（如核心盟约 6 人阶段）。',
+  equipment: '装备类效果：拿到的装备优先给体系输出位；【维多利亚】只给带装备的本盟约干员加成。',
+  gain_unit: '获得干员类效果：免费送同盟约或同阶干员来凑人数，各盟约通用，不影响体系选择。',
+  elite: '精锐类效果：精锐干员激活【绝技】，特质数值翻倍。',
+  redeploy: '部署/复活类效果：联动“部署时叠层”或“被击倒时叠层/召唤”特质。',
+  stack_cap: '叠层上限类效果：对有“每回合/每场至多叠加”限制的干员生效。',
+  active_count: '按激活盟约数量增益：适合多盟约同时激活的阵容（见计算器「多盟约联动」）。',
 };
 
 const CN_NUM: Record<string, number> = { 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
@@ -403,7 +403,7 @@ function consensusFor(d: SeasonData, plan: { coreId: string; partnerId: string |
   let text: string;
   if (!plan[0]) text = '引擎：该策略与盟约没有机制联动，不据此推荐体系；' + comm + '。';
   else if (agrees) text = '引擎首选与社区一致：' + comm + '。';
-  else text = (linkLevel === 'additional' && plan[0].partnerId ? '策略只与附加盟约【' + name(plan[0].partnerId) + '】联动，引擎按与它的组合评分首选核心【' + name(plan[0].coreId) + '】' : '引擎按机制联动首选【' + name(plan[0].coreId) + '】') + '；' + comm + '。两者依据不同：引擎只看策略文本与盟约、特质之间的联动，社区的选择还考虑了伤害、经济、实战容错等引擎没有建模的因素。';
+  else text = (linkLevel === 'additional' && plan[0].partnerId ? '策略只与附加盟约【' + name(plan[0].partnerId) + '】联动，引擎按与它的组合评分首选核心【' + name(plan[0].coreId) + '】' : '引擎按机制联动首选【' + name(plan[0].coreId) + '】') + '；' + comm + '。两者参考依据不同：引擎只看策略与盟约、特质的机制联动，社区打法还考虑了伤害、经济、容错等未建模因素。';
   return { engineBondIds, top: t, agrees, text };
 }
 
@@ -418,7 +418,7 @@ export function strategyGuide(d: SeasonData, s: Strategy, pairs: PairAnalysis[],
   const carrier = grantedCarrier(s);
   if (carrier) {
     const u = d.operators.find((o) => o.name === carrier);
-    tips.push(carrier + '是策略赠送的特殊干员' + (u ? '，本身属于' + u.bondIds.map((b) => '【' + (d.bonds.find((x) => x.id === b)?.name ?? b) + '】').join('') : '') + '；它的装备栏只让它自己变强。按“携带装备的成员”增益的盟约（如【维多利亚】）需要先给它转职（如变形同构体）才能吃到这些装备。');
+    tips.push(carrier + '是策略赠送的特殊干员' + (u ? '，本身属于' + u.bondIds.map((b) => '【' + (d.bonds.find((x) => x.id === b)?.name ?? b) + '】').join('') : '') + '；装备只对它自己生效。按“携带装备的成员”增益的盟约（如【维多利亚】），要先转职（如变形同构体）才能吃到这些装备。');
   }
   const pairOf = (a: string, b: string) => pairs.find((p) => (p.a === a && p.b === b) || (p.a === b && p.b === a));
   let plan: { coreId: string; partnerId: string | null; affinity: number; evidence: Evidence[] }[] = [];
@@ -447,7 +447,7 @@ export function strategyGuide(d: SeasonData, s: Strategy, pairs: PairAnalysis[],
     summary = `与核心盟约无直接联动；与附加盟约【${name(a.bondId)}】联动：${a.evidence.map((e) => e.text).join('；')}。`;
   } else {
     linkLevel = 'generic';
-    summary = '无盟约联动：该策略与任何盟约都没有机制联动，不改变体系选择。按“当前版本推荐体系”或下方社区打法选择核心盟约即可。';
+    summary = '无盟约联动：该策略与盟约没有机制联动，不影响体系选择。参考推荐体系或下方社区打法选核心盟约即可。';
   }
   const routes: StrategyRoute[] = plan.map((c) => {
     const targets = c.partnerId ? [c.coreId, c.partnerId] : [c.coreId];

@@ -150,13 +150,13 @@ export function suggestPlacement(field: FieldLite, units: UnitLite[], pairs: { b
   const unsatisfied: PlacementResult['unsatisfied'] = pairs.filter((p) => !holds(p)).map((p) => ({ back: p.back, front: p.front, why: why.get(key(p)) ?? '未能排成一列' }));
   const diyNotes = units.filter((u) => u.diy).map((u) => `自选干员 ${u.name}：按${u.position === 'RANGED' ? '远程' : u.position === 'MELEE' ? '近战' : '未知站位类型（按近战）'}${u.profession && BLOCKER.has(u.profession) && u.position !== 'RANGED' ? '阻挡型' : ''}放置${u.range?.length ? '，朝向按其攻击范围' : '，无攻击范围数据'}`);
   const satisfied = pairs.filter(holds).map((p) => ({ back: p.back, front: p.front }));
-  const egirNotes = units.some((u) => u.isEgir) ? ['【阿戈尔】干员开战时吞噬身前一格的干员（盟约效果原文）：阵容计算安排的吞噬按“身前”配对排成一列；其余干员都不放在阿戈尔（以及阿戈尔激活时的调和干员）身前，未安排吞噬的阿戈尔朝向空格。阿戈尔之间的吞噬先后未模拟。' + (egirConflicts ? `仍有 ${egirConflicts} 处无法避开，请手动调整。` : '')] : [];
+  const egirNotes = units.some((u) => u.isEgir) ? ['【阿戈尔】干员开战时吞噬身前一格的干员（盟约效果原文）。安排的吞噬按“身前”配对排成一列，其余干员都不放在阿戈尔（以及阿戈尔激活时的调和干员）身前，没安排吞噬的阿戈尔朝向空格。阿戈尔之间谁先吞没有模拟。' + (egirConflicts ? `仍有 ${egirConflicts} 处无法避开，请手动调整。` : '')] : [];
   return {
     placements, satisfied, unsatisfied, unplaced,
     notes: [
-      '“身前一格”按部署朝向判定（PRTS 帮助页），站位已将身前配对顺着朝向排成一列。',
-      '阻挡近战优先放敌人路线（road）格。远程按攻击范围（range_table）覆盖的路线格数选位置与朝向，不计技能改变攻击范围的情况。',
-      '单人模式使用哪个场地未确认；默认场地 1（只有 1 段整备区，推断为单人场地）。多人模式右侧玩家左右镜像。',
+      '“身前一格”按部署朝向判定（PRTS 帮助页），站位已把身前配对顺着朝向排成一列。',
+      '近战阻挡优先放路线格（road）。远程按攻击范围（range_table）覆盖路线格数定位置和朝向，不计技能改变攻击范围。',
+      '单人模式场地未确认，默认使用场地 1（仅 1 段整备区，推测为单人）。多人模式右侧玩家左右镜像。',
       ...egirNotes,
       ...diyNotes,
     ],

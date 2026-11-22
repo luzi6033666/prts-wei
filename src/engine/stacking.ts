@@ -190,7 +190,7 @@ export function estimateComponent(c: TraitComponent, op: Operator | null, elite:
   let rel: Reliability = 'fixed';
   if (trig.includes('on_gain') || trig.includes('on_equip')) {
     oneShot = amount * (trig.includes('on_gain') ? ctx.investorMultiplier : 1);
-    if (trig.includes('on_gain') && ctx.investorMultiplier > 1) notes.push(`【投资人】使“获得时”触发 ${ctx.investorMultiplier} 次`);
+    if (trig.includes('on_gain') && ctx.investorMultiplier > 1) notes.push(`【投资人】让“获得时”触发 ${ctx.investorMultiplier} 次`);
     if (/每次触发后升级/.test(c.raw)) notes.push('特质注明“每次触发后升级”，层数随触发递增，这里按首次算');
   } else if (trig.includes('prep_end') || trig.includes('prep_start') || trig.includes('battle_start') || trig.includes('battle_end') || trig.includes('on_refresh') || trig.includes('in_battle')) {
     const perTrigger = trig.filter((t) => ['prep_end', 'prep_start'].includes(t)).length || 1; // 寒檀: both prep start & end
@@ -228,7 +228,7 @@ export function estimateComponent(c: TraitComponent, op: Operator | null, elite:
     oneShot = amount;
     notes.push('策略/装备的主动或一次性效果，按单次计入');
   }
-  if (c.temporary) notes.push('临时层数：仅当场战斗有效（需经特质转化为固定层数，见乌萨斯相关干员）');
+  if (c.temporary) notes.push('临时层数：只在当场战斗有效（要靠特质转成固定层数，见乌萨斯相关干员）');
   if (c.worksInDeck) notes.push('在整备区也生效，不占战场位置');
   if (c.kind === 'convert_temp_layers') notes.push('将临时层数转化为固定层数，不新增层数总量');
   const perRoundEvents = typical > 0 ? (amount > 0 ? typical / amount : 0) : 0;

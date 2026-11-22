@@ -160,7 +160,7 @@ export default function Calculator({ season }: { season: string }) {
         </Box>
 
         <Box title="② 可用干员" right={<div className="flex gap-1"><Chip on={poolMode === 'all'} onClick={() => setPoolMode('all')}>全部（理论）</Chip><Chip on={poolMode === 'owned'} onClick={() => setPoolMode('owned')}>仅已拥有 {owned.length}</Chip></div>}>
-          <p className="mb-2 text-[11px] text-dim">点击干员名切换“已拥有”；点“场”锁定为当前在场（必须出现在方案中）；点“精”视为精锐状态。已拥有列表保存在本机浏览器。</p>
+          <p className="mb-2 text-[11px] text-dim">点干员名标记“已拥有”，点“场”锁定在场（方案里一定会有），点“精”算作精锐。已拥有的列表存在你的浏览器里。</p>
           <input aria-label="筛选干员" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="筛选：干员名或盟约名" className="mb-2 w-full border border-line2 bg-panel2 px-2 py-1 text-sm" />
           <div className="mb-2 flex flex-wrap gap-1">
             {targets.map((t) => <button key={t} type="button" className="border border-line2 px-1.5 text-[11px] text-muted hover:text-accent" onClick={() => setOwned([...new Set([...owned, ...ops.filter((o) => o.bondIds.includes(t)).map((o) => o.id)])])}>+ 全部【{bondMap.get(t)?.name}】成员</button>)}
@@ -320,7 +320,7 @@ function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId
   const mode = d.modes.find((m) => m.id === 'mode.' + modeId);
   const shop = shopTable(mode?.shopLevels as never);
   return (
-    <Box title="回合推演（当前方案）" right={<span className="text-[11px] text-muted">从“成型回合”起按典型叠层累计；成型前的部分阵容不计（保守）；最后一回合是领袖轮，只计休整期叠层</span>}>
+    <Box title="回合推演（当前方案）" right={<span className="text-[11px] text-muted">从“成型回合”起按典型叠层累计，成型前不算（偏保守）。最后一回合是领袖轮，只算休整期叠层</span>}>
       <div className="mb-2 flex flex-wrap items-center gap-3 text-xs text-muted">
         <label>成型回合 <input type="number" min={1} max={rounds} value={formRound} onChange={(e) => setFormRound(Number(e.target.value))} className="w-12 border border-line2 bg-panel2 px-1 text-ink" /></label>
         <label>模式 <select value={modeId} onChange={(e) => setModeId(e.target.value)} className="border border-line2 bg-panel2 px-1 text-ink">

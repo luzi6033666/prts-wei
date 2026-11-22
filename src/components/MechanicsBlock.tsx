@@ -48,7 +48,7 @@ export function MechList({ items, legend }: { items: MechItem[]; legend?: Record
                 <summary className="cursor-pointer text-muted hover:text-ink">证据、影响与来源</summary>
                 <div className="mt-2 space-y-2 border-l border-line2 pl-3">
                   {e.evidence && <div><span className="text-dim">证据：</span><span className="text-muted">{e.evidence}</span></div>}
-                  {e.impact && <div><span className="text-dim" title="机制研究给出的建模方案；计算器只实现了其中与盟约激活、层数相关的部分">建模建议（研究笔记）：</span><span className="text-muted">{e.impact}</span></div>}
+                  {e.impact && <div><span className="text-dim" title="机制建模方案：计算器目前只实现了盟约激活与叠层部分">建模建议（研究笔记）：</span><span className="text-muted">{e.impact}</span></div>}
                   <SourceList refs={e.sources} />
                 </div>
               </details>
@@ -56,7 +56,7 @@ export function MechList({ items, legend }: { items: MechItem[]; legend?: Record
           </div>
         );
       })}
-      {items.some((e) => e.impact) && <p className="text-[11px] text-dim">“建模建议”是机制研究写给计算器的方案，不代表已实现：计算器只实现了激活与层数，属性、伤害、经济公式都没有实现。</p>}
+      {items.some((e) => e.impact) && <p className="text-[11px] text-dim">“建模建议”是机制研究方案。计算器只实现了激活与叠层，暂未实现属性、伤害和经济公式。</p>}
     </div>
   );
 }
@@ -64,13 +64,13 @@ export function MechList({ items, legend }: { items: MechItem[]; legend?: Record
 /** Bond detail block. Never invents content: absent file -> "研究进行中". */
 export default function MechanicsBlock({ data, bondId }: { data: unknown | null; bondId: string }) {
   const file = asMechFile(data);
-  if (!file) return <div className="border border-dashed border-line2 p-4 text-sm text-muted">机制语义研究进行中。加算/乘算、基础值或最终值、层数上限、结算顺序等在研究完成前一律视为<strong className="text-accent2">未知</strong>。</div>;
+  if (!file) return <div className="border border-dashed border-line2 p-4 text-sm text-muted">机制研究中。加算乘算、基础或最终值、层数上限、结算顺序等暂按<strong className="text-accent2">未知</strong>。</div>;
   const items = mechFor(file, bondId);
-  if (!items.length) return <div className="border border-dashed border-line2 p-4 text-sm text-muted">机制研究中暂无该盟约的条目；相关语义仍为<strong className="text-accent2">未知</strong>。通用规则见 <a href="/methodology/#mechanics" className="text-accent hover:underline">方法说明</a>。</div>;
+  if (!items.length) return <div className="border border-dashed border-line2 p-4 text-sm text-muted">暂无该盟约的机制研究条目，相关语义仍为<strong className="text-accent2">未知</strong>。通用规则见 <a href="/methodology/#mechanics" className="text-accent hover:underline">方法说明</a>。</div>;
   return (
     <div>
       <MechList items={items} legend={file._meta?.statusLegend} />
-      <p className="mt-2 text-[11px] text-dim">“客户端模板确认”指解包战斗模板/配置直接写明，也没实测过。适用于所有盟约的通用规则见 <a href="/methodology/#mechanics" className="text-accent hover:underline">方法说明</a>。</p>
+      <p className="mt-2 text-[11px] text-dim">“客户端模板确认”指解包模板直接写明，没实测过。通用规则见 <a href="/methodology/#mechanics" className="text-accent hover:underline">方法说明</a>。</p>
     </div>
   );
 }

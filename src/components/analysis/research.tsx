@@ -80,7 +80,7 @@ export function CoreStacksCommunity({ season, id }: { season: string; id: string
     <div id="core-stacks" className="mt-5 scroll-mt-20">
       <h3 className="mb-2 flex flex-wrap items-center gap-2 text-sm font-medium text-ink">
         大盟约适合叠什么小盟约（社区共识）<Prov k="exp" />
-        <span className="text-[11px] font-normal text-muted">每条都附原帖逐字引文；与下方引擎评分分开，互不影响</span>
+        <span className="text-[11px] font-normal text-muted">每条都附原帖逐字引文，和下方的引擎评分互不影响</span>
       </h3>
       {strong.length > 0
         ? <div className="grid gap-2 md:grid-cols-2">{strong.map((p) => <PairRow key={p.additionalBondId} season={season} p={p} sources={f.sources} />)}</div>
@@ -91,7 +91,7 @@ export function CoreStacksCommunity({ season, id }: { season: string; id: string
           <div className="mt-2 grid gap-2 md:grid-cols-2">{weak.map((p) => <PairRow key={p.additionalBondId} season={season} p={p} sources={f.sources} />)}</div>
         </details>
       )}
-      <p className="mt-2 text-[11px] text-dim">没有出现在这里的小盟约 = 语料里没有可逐字引用的说法，不代表不能搭配。全部大盟约的对照见 <a className="lnk" href={`/${season}/guides/core-stacks/`}>大盟约 × 小盟约总览 →</a></p>
+      <p className="mt-2 text-[11px] text-dim">没列出的小盟约只是语料里没提到，不代表不能搭配。全部大盟约的对照见 <a className="lnk" href={`/${season}/guides/core-stacks/`}>大盟约 × 小盟约总览 →</a></p>
     </div>
   );
 }
@@ -130,9 +130,9 @@ export function CoreStacksMechanics({ season, id }: { season: string; id: string
           <div key={x.other} className="border border-line bg-panel p-2 text-xs" data-mech-pair={x.other}>
             <div className="mb-1"><BondLink season={season} id={x.other} /></div>
             {x.shared.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><span className="text-muted">同时属于两边：</span>{ops(x.shared)}</div>}
-            {x.feedOther.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><Prov k="single" title="单一来源：由解包特质文本解析出的叠层对象，未与 PRTS 交叉核对" /><span className="text-muted">【{name}】成员，特质给它叠层：</span>{ops(x.feedOther)}</div>}
-            {x.feedCore.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><Prov k="single" title="单一来源：由解包特质文本解析出的叠层对象，未与 PRTS 交叉核对" /><span className="text-muted">它的成员，特质给【{name}】叠层：</span>{ops(x.feedCore)}</div>}
-            {x.both.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><Prov k="single" title="单一来源：由解包特质文本解析出的叠层对象，未与 PRTS 交叉核对" /><span className="text-muted">特质同时给两边叠层：</span>{ops(x.both)}</div>}
+            {x.feedOther.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><Prov k="single" title="单一来源：由解包特质文本解析，未与 PRTS 交叉核对。" /><span className="text-muted">【{name}】成员，特质给它叠层：</span>{ops(x.feedOther)}</div>}
+            {x.feedCore.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><Prov k="single" title="单一来源：由解包特质文本解析，未与 PRTS 交叉核对。" /><span className="text-muted">它的成员，特质给【{name}】叠层：</span>{ops(x.feedCore)}</div>}
+            {x.both.length > 0 && <div className="mt-1 flex flex-wrap items-center gap-1"><Prov k="single" title="单一来源：由解包特质文本解析，未与 PRTS 交叉核对。" /><span className="text-muted">特质同时给两边叠层：</span>{ops(x.both)}</div>}
           </div>
         ))}
       </div>
@@ -164,7 +164,7 @@ export function AegirRules({ season, ap, sources, ruleText }: { season: string; 
     <div id="aegir" className="scroll-mt-20">
       {ruleText && (
         <div className="mb-3 border-l-2 border-conf-b bg-panel px-3 py-2 text-xs">
-          <div className="mb-1 flex flex-wrap items-center gap-2 text-muted"><Prov k="text" title="游戏原文：PRTS 盟约效果原文，数值与解包参数对应" />游戏规则（<BondLink season={season} id="bond.egirShip" /> 盟约效果）</div>
+          <div className="mb-1 flex flex-wrap items-center gap-2 text-muted"><Prov k="text" title="游戏原文：PRTS 盟约效果原文，数值对应解包参数。" />游戏规则（<BondLink season={season} id="bond.egirShip" /> 盟约效果）</div>
           <p className="whitespace-pre-line text-ink">{ruleText}</p>
         </div>
       )}
@@ -178,7 +178,7 @@ export function AegirRules({ season, ap, sources, ruleText }: { season: string; 
         ))}
       </ol>
       <p className="mt-3 border-l-2 border-warn/60 pl-2 text-xs text-muted">
-        <b className="text-ink">不绘制阿戈尔的逐格站位图。</b>语料只有文字规则与原帖图片，没有逐格坐标与朝向；吞噬先后还取决于地图地形，照规则臆造坐标图会误导。各地图的格子与地形见 <a className="lnk" href={`/${season}/maps/`}>战场地图</a>；带图的站位请看下列原帖。
+        <b className="text-ink">不绘制阿戈尔的逐格站位图。</b>原帖只有文字规则和图片，没有具体坐标与朝向，吞噬先后还取决于地形，这里不画坐标图。各地图格子和地形见 <a className="lnk" href={`/${season}/maps/`}>战场地图</a>带图的站位见下列原帖。
       </p>
       {special.length > 0 && (
         <ul className="mt-2 space-y-1 text-xs">

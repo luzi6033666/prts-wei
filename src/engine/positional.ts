@@ -102,7 +102,7 @@ export function pairValue(back: Operator, front: Operator, elite: Set<string>, c
   }
   if (sb.lily) {
     const a = comps(front, ef).filter((c) => c.triggers.includes('on_gain')).flatMap((c) => estimateComponent(c, front, ef, ctx));
-    for (const e of a) if (e.oneShot > 0) extra.push({ bondId: e.bondId, typical: e.oneShot / Math.max(ctx.investorMultiplier, 1), floor: e.oneShot / Math.max(ctx.investorMultiplier, 1), oneShot: 0, opId: back.id, inBattle: false, why: `${back.name} 每回合重新触发 ${front.name} 的“获得时”（与【投资人】是否叠乘未知，按不叠乘）` });
+    for (const e of a) if (e.oneShot > 0) extra.push({ bondId: e.bondId, typical: e.oneShot / Math.max(ctx.investorMultiplier, 1), floor: e.oneShot / Math.max(ctx.investorMultiplier, 1), oneShot: 0, opId: back.id, inBattle: false, why: `${back.name} 每回合重新触发 ${front.name} 的“获得时”（与【投资人】是否叠乘未知，按不叠乘算）` });
   }
   if (sb.saria) {
     const prep = comps(front, ef).filter((c) => c.triggers.includes('prep_end') && (c.kind === 'add_layers'));
@@ -122,7 +122,7 @@ export function pairValue(back: Operator, front: Operator, elite: Set<string>, c
     if (!(isEgirOrMani(front) && dv.revive)) return { gain: -Infinity, extra: [], why: [] };
     const tier = front.tier;
     extra.push({ bondId: EGIR_BOND, typical: tier, floor: tier, oneShot: 0, opId: back.id, inBattle: true, why: `${back.name} 开战吞噬身前的 ${front.name}：【阿戈尔】+${tier} 层（按被吞者等阶）` });
-    why.push(`${front.name} 也是阿戈尔：场上 6 名不同阿戈尔时，前 ${EGIR.reviveQuota} 名被击倒的阿戈尔立刻复活，被吞不损失`);
+    why.push(`${front.name} 也是阿戈尔：场上有 6 名不同阿戈尔时，前 ${EGIR.reviveQuota} 名被击倒会立刻复活，被吞不亏。`);
   }
   gain += weighted(extra.map((x) => ({ ...x, temporary: false })), w);
   return { gain, extra, why: [...new Set([...why, ...extra.map((x) => x.why)])] };
@@ -137,7 +137,7 @@ export function planPositions(board: Operator[], elite: Set<string>, ctx: StackC
     if (s.monster) {
       const pct = num(raw, /\+(\d+)%/, 30) / 100;
       for (const x of board) if (x.id !== o.id) bump(x.id, pct, 0);
-      notes.push(`${o.name}：周围八格干员每场叠层上限 +${pct * 100}%（假设全部友方都在其周围八格）`);
+      notes.push(`${o.name}：周围八格干员每场叠层上限 +${pct * 100}%（假设全员都在周围八格）`);
     }
     if (s.viviana) {
       const add = num(raw, /上限\+(\d+)/, 7);
@@ -178,9 +178,9 @@ export function planPositions(board: Operator[], elite: Set<string>, ctx: StackC
   if (dv.active) {
     const eaten = pairs.filter((x) => devours(board.find((o) => o.id === x.back)!));
     notes.push(eaten.length
-      ? `【阿戈尔】安排了 ${eaten.length} 次“阿戈尔吞阿戈尔”：吞噬方按被吞者等阶叠层；场上 6 名不同阿戈尔时前 ${EGIR.reviveQuota} 名被击倒的阿戈尔立刻复活，所以被吞的一方不损失。吞来的攻击力与阻挡数不在本计算内；阿戈尔之间的吞噬先后与连锁未建模。被吞也算“被击倒”：这 ${eaten.length} 次吞噬会用掉 ${eaten.length} 次复活（每场共 ${EGIR.reviveQuota} 次），之后再被击倒的阿戈尔${eaten.length >= EGIR.reviveQuota ? '不会再复活' : `只剩 ${EGIR.reviveQuota - eaten.length} 次复活`}。链头吞掉整条链，攻击力与阻挡都归链头（模板与玩家实测一致）；链上第 k 个被吞者承受 k×5000 点物理流失伤害；【调和】干员在阿戈尔激活时也会吞身前的干员。`
-      : `【阿戈尔】本阵容没有安排吞噬（只在场上 6 名不同阿戈尔、被吞的阿戈尔能复活时安排）。站位时别让干员站在阿戈尔身前，除非你有意拿它换层数。【调和】干员身前同样不要站人。`);
-    notes.push(`吞非阿戈尔干员（或无复活保护的阿戈尔）也能按等阶叠层，但被吞者开战受 ${EGIR.damage} 物理伤害，这场基本打不了。这里不做战斗模拟，不替你安排。`);
+      ? `【阿戈尔】安排了 ${eaten.length} 次“阿戈尔吞阿戈尔”，吞噬方按被吞者等阶叠层。场上有 6 名不同阿戈尔时，前 ${EGIR.reviveQuota} 名被击倒的会立刻复活，所以被吞的一方不亏。吞来的攻击力和阻挡数没算进来，阿戈尔之间谁先吞、怎么连锁也没模拟。被吞也算“被击倒”：这 ${eaten.length} 次吞噬会用掉 ${eaten.length} 次复活（每场共 ${EGIR.reviveQuota} 次），之后再被击倒的阿戈尔${eaten.length >= EGIR.reviveQuota ? '不会再复活' : `只剩 ${EGIR.reviveQuota - eaten.length} 次复活`}。链头吞掉整条链，攻击力和阻挡都归链头（模板与玩家实测一致）。链上第 k 个被吞者受 k×5000 点物理流失伤害。阿戈尔激活时，【调和】干员也会吞身前的干员。`
+      : `【阿戈尔】这套阵容没安排吞噬（只在满 6 阿戈尔且能复活时才安排）。站位别把干员放阿戈尔身前，除非想换层数。【调和】干员身前也不要站人。`);
+    notes.push(`吞非阿戈尔干员（或没复活保护的阿戈尔）也能按阶叠层，但被吞者开战受 ${EGIR.damage} 物理伤害，这场基本打不了，所以不作安排。`);
   }
   if (board.some((o) => specialKinds(o).lily) && ctx.investorMultiplier > 1) notes.push('【投资人】×铃兰 是否叠乘未知，按不叠乘计');
   return { pairs, frontOf, behindOf, capMod, extra, notes };

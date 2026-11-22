@@ -75,7 +75,7 @@ export function BondAnalysis({ season, id, full = false }: { season: string; id:
       <CommunityBlock season={season} items={communityFor(season, (it) => it.bonds.some((x) => x.id === id))} />
       <CommunityPairing season={season} bondId={id} />
       <CoreStacksCommunity season={season} id={id} />
-      <Sub title="最佳附加盟约" note="引擎评分（推算，可解释）；只列出存在干员重合、交叉叠层或事件联动的组合">{comboList(g.bestAdditional)}</Sub>
+      <Sub title="最佳附加盟约" note="组合评分（数据推算），仅列出有干员重合、交叉叠层或事件联动的组合">{comboList(g.bestAdditional)}</Sub>
       <Sub title="最佳辅助核心盟约">{comboList(g.bestCore)}</Sub>
       <Sub title="叠层干员排行" note="按典型每回合层数（一次性层数折算 1/4）排序；典型值依赖可调假设">
         <StackerTable season={season} rows={g.stackers} />
@@ -99,10 +99,10 @@ export function BondAnalysis({ season, id, full = false }: { season: string; id:
         const res = suggestPlacement(f, t.opIds.map((id) => { const o = op.get(id)!; const rid = o.rangeIds?.base; return { id, name: o.name, position: o.position ?? null, profession: o.profession, isEgir: o.bondIds.includes('bond.egirShip') || (egirActive && o.bondIds.includes('bond.maniShip')), range: rid ? (d.season.ranges?.[rid] ?? null) : null }; }), t.pairs ?? []);
         return (
           <>
-            <Sub title="站位示例（理论最优阵容）" note={`${m!.code} ${m!.name} · 场地 1；示意，不考虑攻击范围`}>
+            <Sub title="站位示例（理论最优阵容）" note={`${m!.code} ${m!.name} · 场地 1（站位示意，不含攻击范围）`}>
               <PlacementBoard field={f} placements={res.placements} names={Object.fromEntries(t.opIds.map((id) => [id, op.get(id)!.name]))} cell={30} />
               {res.unsatisfied.length > 0 && <p className="mt-1 text-[11px] text-warn">未满足：{res.unsatisfied.map((p) => `${op.get(p.front)?.name} 在 ${op.get(p.back)?.name} 身前`).join('；')}</p>}
-              {t.opIds.some((x) => op.get(x)?.bondIds.includes('bond.egirShip')) && <p className="mt-1 text-[11px] text-warn">【阿戈尔】干员开战时会吞噬身前一格的干员（盟约效果原文）。示意按阵容计算安排的吞噬排位（见上方“站位”），其余干员不放在阿戈尔身前；没有模拟阿戈尔之间的吞噬先后，也不考虑地形，不能直接当作实战站位；社区的站位规则见 <a className="lnk" href={`/${season}/guides/run/#aegir`}>道中运营 · 阿戈尔的最终站位</a>。</p>}
+              {t.opIds.some((x) => op.get(x)?.bondIds.includes('bond.egirShip')) && <p className="mt-1 text-[11px] text-warn">【阿戈尔】干员开战时会吞噬身前一格的干员（盟约效果原文）。图里按阵容计算排好吞噬顺序（见上方“站位”），其余干员不放在阿戈尔身前。阿戈尔之间谁先吞没有模拟，也没考虑地形，别直接照着摆。社区的站位规则见 <a className="lnk" href={`/${season}/guides/run/#aegir`}>道中运营 · 阿戈尔的最终站位</a>。</p>}
               <p className="mt-1 text-[11px] text-dim">{res.notes[0]} 更多战场与场地可在 <a className="lnk" href={`/${season}/calculator/?bonds=${encodeURIComponent([id, g.lineup.partnerId].filter(Boolean).join(','))}`}>阵容计算器</a> 中切换。</p>
             </Sub>
             {id === 'bond.egirShip' && <DevourTable season={season} opIds={t.opIds} pairs={t.pairs ?? []} />}
@@ -143,7 +143,7 @@ function VariantCard({ season, strategyId, v, open, full }: { season: string; st
         <span className="ml-1 inline-flex flex-wrap gap-1 align-middle">{v.bondIds.map((b) => <BondLink key={b} season={season} id={b} />)}</span>
         <span className="text-dim"> · {v.sources} 个来源{v.overlap ? ' · 引擎阵容与原文重合 ' + v.overlap.shared.length + '/' + v.overlap.playbookSize : ''}</span>
       </summary>
-      <p className="mt-1 text-[11px] text-dim">{v.bondSource === 'playbook' ? '盟约组合：按整理攻略成型阵容的成员人数与原文写明的盟约人数推出' : v.bondSource === 'community' ? '盟约组合：整理攻略没有可用的成型阵容，取社区流派标注的盟约' : '整理攻略与社区标注都没有给出盟约组合，引擎无法计算'}</p>
+      <p className="mt-1 text-[11px] text-dim">{v.bondSource === 'playbook' ? '盟约组合：根据攻略成型阵容与原文盟约人数推算' : v.bondSource === 'community' ? '盟约组合：原攻略无成型阵容，取流派标注的盟约' : '整理攻略与社区标注都没有给出盟约组合，引擎无法计算'}</p>
       {pb ? (
         <div className="mt-2 border-l-2 border-conf-d/60 pl-2">
           <div className="text-muted"><Prov k="exp" className="mr-1" />原文成型阵容（{pb.stage}）</div>
@@ -222,10 +222,10 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
       {/二本|晋升|升级调度中心|调度中心升级/.test(names(season).strat.get(id)?.effect ?? '') && (() => {
         const mode = names(season).d.modes.find((m) => m.id === 'mode.mode_single_10');
         const lv = Object.values(mode?.shopLevels ?? {}).map((x) => ({ level: x.shopLevel, upgradePrice: x.initialUpgradePrice }));
-        return lv.length ? <Sub title="运营规划（升本时机与晋升奖励）" note="已知规则推演；晋升次数与升本时机可改；以规程等级10的升级价为例"><OperationPlanner levels={lv} rounds={14} defaultDuet={id === 'strat.band_bonus'} economy={economyClaims(season).slice(0, 12)} /></Sub> : null;
+        return lv.length ? <Sub title="运营规划（升本时机与晋升奖励）" note="按已知规则推演，以规程等级 10 的升级价为例；晋升次数和升本时机可以改"><OperationPlanner levels={lv} rounds={14} defaultDuet={id === 'strat.band_bonus'} economy={economyClaims(season).slice(0, 12)} /></Sub> : null;
       })()}
       {(g.communityVariants?.length ?? 0) > 0 && (
-        <Sub title="社区打法变种" note="盟约组合取自各流派整理攻略的成型阵容；先列原文阵容（玩家经验），再列引擎按同一盟约组合算出的阵容（推算）">
+        <Sub title="社区打法变种" note="盟约取自各流派成型阵容。先列原文阵容（玩家经验），再列相同盟约下的计算器推荐阵容（推算）。">
           <div className="space-y-2">{g.communityVariants!.map((v, i) => <VariantCard key={v.archetypeIds.join()} season={season} strategyId={id} v={v} open={i < 3} full={i === 0} />)}</div>
         </Sub>
       )}
@@ -238,8 +238,7 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
         <div key={r.fromEffectId} className="mt-2 border-l-2 border-accent2 bg-accent2/5 px-3 py-1.5 text-xs text-muted">
           <span className="text-accent2">效果替换（解包 auto_chess_effect_replace）：</span>
           选择本策略后，{r.bondId ? <BondLink season={season} id={r.bondId} /> : '盟约'} 的效果由 <span className="num">{r.fromEffectId}</span> 换为 <span className="num">{r.toEffectId}</span>。
-          替换版数值参数：<span className="num text-ink">{Object.entries(r.params).filter(([k]) => k !== 'key').slice(0, 8).map(([k, v]) => k + '=' + v).join('，') || '暂缺'}</span>。
-          阵容计算器只处理激活与层数，不受替换影响；替换后的阶段效果文本见策略效果原文。
+          替换版数值参数：<span className="num text-ink">{Object.entries(r.params).filter(([k]) => k !== 'key').slice(0, 8).map(([k, v]) => k + '=' + v).join('，') || '暂缺'}</span>计算器只算激活和叠层，不受替换影响。替换后的效果文本见策略原文。
         </div>
       ))}
       {g.routes.map((r, i) => (
@@ -276,7 +275,7 @@ export function OperatorAnalysis({ season, id }: { season: string; id: string })
     <div>
       <EngineNote />
       <div className="flex flex-wrap gap-1">{a.roles.map((r) => <Tag key={r} tone="accent">{ROLE_LABEL[r]}</Tag>)}</div>
-      <Sub title="能推进的叠层体系" note="普通状态；精锐数值见右列">
+      <Sub title="能推进的叠层体系" note="普通状态，精锐数值见右列">
         {a.stacks.length ? (
           <TableWrap><table className="tbl"><thead><tr><th>盟约</th><th className="text-right">典型/回合</th><th className="text-right">保底</th><th className="text-right">上限</th><th className="text-right">一次性</th><th className="text-right">精锐 典型/一次性</th><th>可靠性</th></tr></thead>
             <tbody>{a.stacks.map((s) => { const e = a.stacksElite.find((x) => x.bondId === s.bondId); return (
@@ -292,7 +291,7 @@ export function OperatorAnalysis({ season, id }: { season: string; id: string })
           <li key={s.strategyId}><Link href={href.strat(season, s.strategyId)} className="inline-flex items-center gap-1 align-middle text-accent hover:underline"><Thumb season={season} kind="strat" id={s.strategyId} />{strat.get(s.strategyId)?.name}</Link><span className="text-muted">：{s.why}</span></li>))}</ul> : <Missing reason="无" />}
       </Sub>
       {a.partners?.length > 0 && (
-        <Sub title="站位搭档" note="该干员的效果作用于身前/身后一格；按单独站位估算的收益（层/回合）">
+        <Sub title="站位搭档" note="作用于身前/身后一格，按单人站位预估的收益（层/回合）">
           <ul className="space-y-0.5 text-xs">{a.partners.map((x) => <li key={x.opId + x.role} className="flex flex-wrap items-center gap-1"><span className="text-muted">{x.role === 'front' ? '放在其身前：' : '放在其身后：'}</span><OpLink season={season} id={x.opId} /><span className="num text-accent">+{x.gain}</span><span className="text-muted">{x.why}</span></li>)}</ul>
         </Sub>
       )}
@@ -322,7 +321,7 @@ export function EquipmentAnalysis({ season, id }: { season: string; id: string }
       <Sub title="适用阵容">{routes.length ? <ul className="space-y-1 text-xs">{routes.map((g) => <li key={g.bondId}><Link href={`/${season}/guides/bonds/${encodeURIComponent(g.bondId.slice(5))}/`} className="text-accent hover:underline">【{names(season).bond.get(g.bondId)?.name}】推荐阵容</Link></li>)}</ul> : <Missing reason="无" />}</Sub>
       <Sub title="获取途径（数据关联）">
         <div className="space-y-1 text-xs">
-          <div>商店：按等阶出现在调度中心（售价见上）</div>
+          <div>按等阶刷新在调度中心（价格见上）</div>
           {a.producers.length > 0 && <div className="flex flex-wrap items-center gap-1">干员特质产出：{a.producers.map((x) => <OpLink key={x} season={season} id={x} />)}</div>}
           {a.strategies.length > 0 && <div>相关策略：{a.strategies.map((s) => <Link key={s} href={href.strat(season, s)} className="inline-flex items-center gap-1 align-middle mr-2 text-accent hover:underline"><Thumb season={season} kind="strat" id={s} />{strat.get(s)?.name}</Link>)}</div>}
         </div>

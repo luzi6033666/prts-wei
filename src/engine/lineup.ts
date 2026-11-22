@@ -145,7 +145,7 @@ interface Prepared {
 
 export const LIMITATIONS = [
   '不做伤害或战斗模拟。“战斗力”只按阶级、阶段效果和激活盟约数估算，用来排序。',
-  '位置类特质（身前/身后一格）按“一对一站位配对”求解，未考虑地形格子与高台/地面限制；同一行人数按假设值。',
+  '位置类特质（身前/身后一格）按一对一站位配对求解，未考虑地形与高台地面限制，同一行人数为假设值。',
   '条件触发类叠层（击倒、冻结、恐惧、元素爆发等）按“上限 × 达成比例”估算，比例为可调假设。',
   '技能叠层按自然回复技力估算释放次数，攻击/受击回复技能按近似值算。',
   '这里只算盟约激活与层数，不计算加算/乘算等属性公式。',
@@ -153,7 +153,7 @@ export const LIMITATIONS = [
   '盟约效果带来的层数已算进去。【助力】休整期结束时给所有已激活盟约 +2（3 名助力 +4）。【阿戈尔】吞噬按被吞者等阶叠层，只在场上有 6 名阿戈尔时安排“阿戈尔吞阿戈尔”（前 3 名被击倒的会复活）；吞别的干员会让它这场打不了，不安排。【乌萨斯】击倒给的是临时层数，不算。',
 ];
 
-export const DIY_LIMITATION = '自选干员按 diy.json 的阶级、价格与盟约参与激活和评分。没有卫戍特质组件，叠层按 0 计，技能不参与计算。';
+export const DIY_LIMITATION = '自选干员按 diy.json 的阶级、价格与盟约参与激活和评分。由于没有卫戍特质，叠层按 0 算，技能不参与计算。';
 
 /** Strategies that hand the player a special unit at round 1 (strategy text: “第1回合获得1名…特殊干员”). */
 export const STRATEGY_UNITS: Record<string, string> = { 'strat.band_mech': '“暴躁铁皮”', 'strat.band_pith': '盟约·辅助干员' };
@@ -302,8 +302,8 @@ export function evaluate(p: Prepared, opIds: string[]): Lineup {
   if (solo && solo.count > 1) conflicts.push('多名【独行】干员同时在场，【独行】失效');
   const notes: string[] = [...pos.notes];
   for (const o of board) if (isDiyId(o.id)) notes.push(`自选干员 ${o.name}：按 ${o.tier} 阶、盟约 ${o.bondIds.map((b) => p.d.bonds.find((x) => x.id === b)?.name ?? b).join('/') || '无'} 计入激活（自选盟约归属可信度 ${o.confidence}）；无卫戍特质，不产生叠层`);
-  for (const pr of pos.pairs) notes.push(`站位：${p.ops.get(pr.front)!.name} 站在 ${p.ops.get(pr.back)!.name} 身前 — ${pr.why[0] ?? ''}`);
-  if (investor > 1) notes.push('【投资人】已激活：“获得时”类特质按触发 2 次计算（≥100 层的 3 次未计入）');
+  for (const pr of pos.pairs) notes.push(`站位：${p.ops.get(pr.front)!.name} 站在 ${p.ops.get(pr.back)!.name} 身前，${pr.why[0] ?? ''}`);
+  if (investor > 1) notes.push('【投资人】已激活：“获得时”特质按触发 2 次算（≥100 层的 3 次未计入）。');
   for (const why of new Set(bondLayers.filter((x) => t.includes(x.bondId)).map((x) => x.why))) notes.push(why + '（已计入每回合叠层）');
   const mani = bondStates.find((s) => s.bondId === 'bond.maniShip');
   if (mani?.active) for (const s of bondStates) if (t.includes(s.bondId) && s.distinct < s.required && s.active) notes.push(`【${s.name}】仅 ${s.distinct} 名成员，靠【调和】+1 激活`);
@@ -451,7 +451,7 @@ export function explain(p: Prepared, l: Lineup, cands: string[], obj: Objective)
     const o = p.ops.get(c)!;
     const reason = best.out == null ? `非目标盟约成员，超出非成员上限（≤ ${p.input.maxGeneric} 名）` : best.delta > 0 ? '换入后得分更高' :
       best.delta >= -0.05 ? `与现有成员等价，可互换（最佳替换对象：${p.ops.get(best.out)?.name ?? best.out}）` :
-      isGenericStacker(o) && best.delta > -500 ? `泛用叠层干员，但在此阵容中收益低于现有成员（最好情况 ${best.delta.toFixed(1)}）` :
+      isGenericStacker(o) && best.delta > -500 ? `泛用叠层干员，但在此阵容中收益低于现有成员（最好情况 ${best.delta.toFixed(1)}）。` :
       !o.bondIds.some((b) => p.targets.includes(b)) && !p.targets.some((t) => operatorStacking(o, false, defaultContext(p.d)).byBond[t]) ? '不属于目标盟约，也不为目标盟约叠层' :
       best.delta < -500 ? '换入会导致目标盟约无法激活' : `替换任一成员都会降低得分（最好情况 ${best.delta.toFixed(1)}）`;
     return { opId: c, bestSwapOut: best.out, delta: +best.delta.toFixed(2), reason };
@@ -486,7 +486,7 @@ export function calculate(d0: CalcData, input: CalcInput): CalcResult {
   let infeasibleReason: string | undefined;
   if (!feas.length && all.length) {
     const m = all.sort((x, y) => y.scores.overall - x.scores.overall)[0].metrics.missing;
-    infeasibleReason = '在当前可用干员与战场位下无法同时激活全部目标盟约：' + m.map((x) => `${d.bonds.find((b) => b.id === x.bondId)?.name} 还差 ${x.missing} 名`).join('，');
+    infeasibleReason = '当前干员与战场位下无法同时激活全部目标盟约：' + m.map((x) => `${d.bonds.find((b) => b.id === x.bondId)?.name} 还差 ${x.missing} 名`).join('，');
   }
   if (!cands.length) infeasibleReason = '没有可用的候选干员（检查已拥有干员与目标盟约）';
   const conversions = (input.conversions ?? []).map((c) => ({ ...c, equipId: isomorphEquipFor(d, c.bondId)?.id ?? null }));

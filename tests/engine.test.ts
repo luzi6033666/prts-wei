@@ -490,7 +490,7 @@ describe('盟约自身效果带来的层数（助力 / 阿戈尔吞噬）', () =
     const l = evaluateLineup(d, { targetBondIds: [egir()] }, board);
     expect((l.pairs ?? []).filter((p) => isEgirId(p.back))).toHaveLength(0);
     expect(l.conflicts.some((c) => c.includes('吞噬'))).toBe(false);
-    expect(l.notes.some((n) => n.includes('没有安排吞噬'))).toBe(true);
+    expect(l.notes.some((n) => /没有?安排吞噬/.test(n))).toBe(true);
   });
 
   it('6 名不同阿戈尔：安排“阿戈尔吞阿戈尔”，至多 3 次，并计入层数', () => {

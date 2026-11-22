@@ -96,7 +96,7 @@ export function GroundedList({ season, claims, max = 99 }: { season: string; cla
       {cl.branch && <span className="tg y mr-1" title={cl.branch}>分支</span>}
       <span className="text-ink">{cl.statement}</span>
       {cl.fromImage && <span className="ml-1 text-[10px] text-accent2" title="引文出自帖子图片的 AI 转录，可能有识别错误">图片转录</span>}
-      {cl.dbCheck?.ok && <span className="ml-1 text-[10px] text-accent" title="引文中的数值与本站数据库中该干员特质一致">数值已核对</span>}
+      {cl.dbCheck?.ok && <span className="ml-1 text-[10px] text-accent" title="引文数值与数据库中的干员特质一致。">数值已核对</span>}
       {cl.evidence.slice(0, 2).map((e, j) => {
         const s = extra.find((x) => x.id === e.sourceId);
         return <div key={j} className="ml-4 text-[11px] text-dim">“{e.quote}” —{s?.url ? <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="lnk">{s.name}</a> : e.sourceId}</div>;
@@ -117,7 +117,7 @@ export function GroundedList({ season, claims, max = 99 }: { season: string; cla
       <ul className="space-y-1">{main.map(row)}</ul>
       <details className="mt-2 border-l-2 border-line2 pl-2">
         <summary className="cursor-pointer text-muted">分支结论（{branch.length}）· {branchLabel}</summary>
-        <p className="mt-1 text-[11px] text-dim">下列结论来自另一套打法的语料，整体挂载到本流派名下。此处单独列出，避免与主线混淆；不代表本流派主线的运营。</p>
+        <p className="mt-1 text-[11px] text-dim">这是另一套打法的结论，挂在本流派名下单独列出，避免和主线混淆，不代表主线运营。</p>
         <ul className="mt-1 space-y-1">{branch.map(row)}</ul>
       </details>
       {claims.length > max && <p className="mt-1 text-dim">另有 {claims.length - max} 条…</p>}

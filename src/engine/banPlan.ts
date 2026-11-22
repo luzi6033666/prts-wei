@@ -202,7 +202,7 @@ export function buildBanPlan(
 
   return {
     grade: 'B/C evidence · D inference',
-    disclaimer: '解包数据里没有每局随机禁用哪些盟约的信息（只有各模式固定的盟约池 activeBondIds），不模拟 ban 规则。按这局实际能用的盟约勾选，下面的排序只看这些盟约和策略数据的关联，不代表游戏推荐。每回合资金、ban 位数量等未知项不猜测填充。',
+    disclaimer: '解包数据里没有每局 ban 哪些盟约的规则（只有各模式固定的盟约池 activeBondIds），所以这里不模拟 ban。按这局实际能用的盟约勾选，下面的排序只看盟约与策略的关联，不代表游戏推荐。每回合资金和 ban 位等未知项不作预测。',
     bonds, modes, strategies, scanByStrategy, communityNotes,
     coreStacks: bonds.filter((b) => b.kind === 'core').flatMap((b) => {
       const pairs = (research?.coreStacks?.[b.id] as { pairs?: { additionalBondId: string; evidenceLevel: string }[] } | undefined)?.pairs;

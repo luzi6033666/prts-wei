@@ -32,7 +32,7 @@ export function DevourTable({ season, opIds, pairs }: DevourTableProps) {
     <div className="mt-3" id="devour-table">
       <div className="flex items-center gap-2">
         <h4 className="text-sm font-medium text-ink">吞噬明细</h4>
-        <Prov k="data" title="游戏数据：吞噬转移被吞者的原始攻击力（最终加算）与阻挡数，并叠加等于其等阶的层数（解包模板 act1autochess_bond_eff_egir）" />
+        <Prov k="data" title="游戏数据：吞噬转移被吞者的原始攻击力（最终加算）与阻挡数，并叠加等阶层数（解包模板 act1autochess_bond_eff_egir）" />
       </div>
 
       <TableWrap>
@@ -89,7 +89,7 @@ export function DevourTable({ season, opIds, pairs }: DevourTableProps) {
       )}
 
       <p className="mt-1 text-[11px] text-dim">
-        选了「猎人战法」时：前 3 名被击倒的阿戈尔不复活，改为从整备区最右侧召唤一名可部署的阿戈尔到原位（策略原文）。玩家实测：替补会继承原位吃到的攻击力与阻挡；按位置（同一列靠上的先）而不是阵亡先后替补；整备区没有阿戈尔时被吃的就真的阵亡；高台位置不能由地面干员替补。
+        选了「猎人战法」时，前 3 名被击倒的阿戈尔不复活，改为从整备区最右侧召唤一名可部署的阿戈尔到原位（策略原文）。玩家实测：替补会继承原位吃到的攻击力和阻挡，按位置替补（同一列靠上的先），跟阵亡先后无关。整备区没有阿戈尔时，被吃的就真的阵亡了。高台位置不能由地面干员替补。
       </p>
       <p className="mt-1 text-[11px] text-dim">
         视频：{HUNTER_VIDEO_REFS.map((r, i) => (
@@ -104,7 +104,7 @@ export function DevourTable({ season, opIds, pairs }: DevourTableProps) {
 
       {options.length > 0 && (
         <div className="mt-3">
-          <h5 className="mb-1 text-xs font-medium text-ink">也可以吞（本站不替你安排）</h5>
+          <h5 className="mb-1 text-xs font-medium text-ink">也可以吞（这里不作安排）</h5>
           <TableWrap>
             <table className="tbl">
               <thead>
@@ -132,7 +132,7 @@ export function DevourTable({ season, opIds, pairs }: DevourTableProps) {
       )}
 
       <p className="mt-1 text-[11px] text-dim">
-        玩家实测（B 站视频字幕）：吞噬队列的开头会吞掉后面所有干员，链头拿到全链的攻击力与阻挡；链上靠后的干员依次受到 5000、10000、15000… 点“物理流失”伤害，无视防御与闪避，生命值高于所受伤害就不会被击倒、不占复活名额。开战按最左一列从上到下部署，阿戈尔优先吃先部署的。
+        玩家实测（B 站视频字幕）：队列开头的阿戈尔会吞掉后面所有干员，链头拿到全链的攻击力和阻挡。链上靠后的干员依次受到 5000、10000、15000… 点“物理流失”伤害，无视防御与闪避；生命值比伤害高就不会被击倒，也不占复活名额。开战按最左一列从上到下部署，阿戈尔先吃先部署的。
       </p>
       <p className="mt-1 text-[11px] text-dim">
         视频：{EGIR_VIDEO_REFS.map((r, i) => (
@@ -145,7 +145,7 @@ export function DevourTable({ season, opIds, pairs }: DevourTableProps) {
         ))}
       </p>
       <p className="mt-1 text-[11px] text-dim">
-        攻击力与阻挡按卫戍协议初始养成（精英化与等级插值）计算，未计潜能、信赖、模组。吞噬顺序与连锁伤害来自玩家视频，未实测。
+        攻击力与阻挡按卫戍协议的初始养成（精英化与等级插值）算，不含潜能、信赖、模组。吞噬顺序和连锁伤害来自玩家视频，没实测过。
       </p>
     </div>
   );

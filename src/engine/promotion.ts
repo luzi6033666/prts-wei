@@ -37,7 +37,7 @@ export function planOperation(levels: ShopLevelRow[], path: PlanRound[], opts: {
     waited += 1;
   }
   if (opts.duet) notes.push('二重奏：每回合首次晋升额外获得 1 次晋升奖励（策略原文）');
-  notes.push('晋升奖励：刷出 3 名“调度中心等级 + 1 阶”（最高 6 阶）的干员，免费 3 选 1（PRTS 帮助页，单一来源）');
+  notes.push('晋升奖励：刷出 3 名“调度中心等级 + 1 阶”（最高 6 阶）干员免费 3 选 1（来自 PRTS，单一来源）。');
   notes.push('同一回合内先升级再晋升时，按升级后的等级计算奖励阶级；本表假设晋升发生在当回合升级之后');
   return { rounds, totalUpgradeGold: rounds.reduce((s, r) => s + r.upgradeGold, 0), picksByTier, notes };
 }
@@ -46,12 +46,12 @@ export function planOperation(levels: ShopLevelRow[], path: PlanRound[], opts: {
 export const PLAN_PRESETS: { id: string; label: string; source: string; duet: boolean; path: (n: number) => PlanRound[] }[] = [
   {
     id: 'duet_l1', label: '复奏一本流：一本停 3 回合后直升四本', duet: true,
-    source: '社区：BV1qEWt6TELq “1本待3回合然后跳4本碰5本”；BV1eDWM6CEGF（玩家经验）',
+    source: '社区参考：BV1qEWt6TELq「1本待3回合然后跳4本碰5本」，BV1eDWM6CEGF（玩家经验）。',
     path: (n) => Array.from({ length: n }, (_, i) => ({ round: i + 1, shopLevel: i < 3 ? 1 : i < 6 ? 4 : i < 9 ? 5 : 6, promotions: 1 })),
   },
   {
     id: 'steady', label: '常规升本：约每 2 回合升 1 级', duet: false,
-    source: '本站假设（非社区数据）',
+    source: '这里的假设（非社区数据）',
     path: (n) => Array.from({ length: n }, (_, i) => ({ round: i + 1, shopLevel: Math.min(6, 1 + Math.floor(i / 2)), promotions: i >= 2 ? 1 : 0 })),
   },
   {

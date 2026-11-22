@@ -63,7 +63,7 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
   );
   const noteLines = (x: Base): React.ReactNode[] => {
     const out: React.ReactNode[] = [];
-    if (x.oldSeasonNames?.length) out.push('含非本赛季干员名（可能是旧赛季内容或图片识别错误）：' + x.oldSeasonNames.join('、'));
+    if (x.oldSeasonNames?.length) out.push('含非本赛季干员（可能是旧赛季遗留或识别错误）：' + x.oldSeasonNames.join('、'));
     if (x.unresolvedNames?.length) out.push('原文昵称未确认对应干员：' + x.unresolvedNames.join('、'));
     if (x.corrected) out.push(<a href="#corrections" className="lnk">本条在复查后人工更正过，见文末更正记录</a>);
     for (const s of x.issues ?? []) out.push('注意：' + (s.note ?? s.check) + (s.short?.length ? '（' + s.short.map((b) => b.bond + ' 写 ' + b.claimed + ' 人，列出的只有 ' + b.counted + ' 人').join('；') + '）' : ''));
@@ -154,8 +154,8 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
       <section id="credits" className="mt-5 border-t border-line pt-3 text-[11px] text-muted">
         <h3 className="font-medium text-ink">出处与整理说明（{g.credits.length} 篇原作）</h3>
         <p className="mt-1">本文由卫戍协议研究所依据下列作者公开发布的内容（以“一图流”攻略图片为主，图片文字经 AI 转录）理解后<b className="text-ink">整理改写</b>成套打法，不是原文转载。</p>
-        <p className="mt-1">正文 [n] 指向下列原作，每篇原作下列出正文引用的原文句子。引句已逐字核对；正文为整理改写，可能有理解偏差。玩法没实测过，属于玩家经验。</p>
-        <p className="mt-1">原作版权归各作者所有；如作者不希望被收录，请联系删除。</p>
+        <p className="mt-1">正文 [n] 指向对应原作，引句已核对。整理改写可能有偏差，玩法没实测过，属于玩家经验。</p>
+        <p className="mt-1">攻略版权归原作者所有，如不便收录请联系删除。</p>
         <ol className="mt-2 space-y-1.5">{g.credits.map((c, i) => (
           <li key={c.postId} id={'cr-' + (i + 1)} className="scroll-mt-16 target:bg-line/40">[{i + 1}] {c.author ?? '佚名'} · <a href={c.url} target="_blank" rel="noopener noreferrer nofollow" className="lnk">{c.platform}《{c.title || '无标题'}》</a> · {c.date} · {c.kind}
             {(quotes.get(c.postId)?.length ?? 0) > 0 && <ul className="mt-0.5 space-y-0.5 pl-5 text-dim">{quotes.get(c.postId)!.map((q, j) => <li key={j}>“{q}”</li>)}</ul>}

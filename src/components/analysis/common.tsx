@@ -75,7 +75,7 @@ export function LineupCard({ season, kind, l, title, sameAs }: { season: string;
               <span key={id} className="inline-flex flex-col">
                 <OpLink season={season} id={id} />
                 {gifted.includes(id) ? <span className="text-[10px] text-accent" title="所选策略免费给予的单位，不计入购买资金">策略赠送</span>
-                  : m && <span className="text-[10px] text-dim">{l.genericIds?.includes(id) ? <span className="text-accent2" title="不属于目标盟约，因叠层/联动价值入选；可按需替换">非成员组件</span> : m.roles.map((r) => ROLE_LABEL[r]).join('/') || '—'}{m.breaksActivation ? ' · 关键' : ''}</span>}
+                  : m && <span className="text-[10px] text-dim">{l.genericIds?.includes(id) ? <span className="text-accent2" title="非目标盟约成员，因叠层或联动入选，可按需替换">非成员组件</span> : m.roles.map((r) => ROLE_LABEL[r]).join('/') || '—'}{m.breaksActivation ? ' · 关键' : ''}</span>}
               </span>
             );
           })}

@@ -96,9 +96,9 @@ export function bondAffinities(d: SeasonData, s: Strategy): BondAffinity[] {
         const unit = grantedCarrier(s);
         const unitOp = unit ? d.operators.find((o) => o.name === unit) : undefined;
         if (unit && !(unitOp?.bondIds.includes(b.id))) continue;
-        if (unit) ev.push({ kind: 'trigger_family', text: `【${b.name}】效果作用于携带装备的成员，${unit}本身属于【${b.name}】`, weight: 5 });
-        else if (producesEquipment(s)) ev.push({ kind: 'trigger_family', text: `【${b.name}】效果作用于携带装备的【${b.name}】干员；本策略额外提供装备（前提：把装备交给【${b.name}】成员携带）`, weight: 5 });
-        else ev.push({ kind: 'trigger_family', text: `【${b.name}】效果作用于携带装备的【${b.name}】干员；本策略只改变装备的价格/复制，不直接产出装备`, weight: 2 });
+        if (unit) ev.push({ kind: 'trigger_family', text: `【${b.name}】效果只对带装备的成员生效，${unit}本身属于【${b.name}】。`, weight: 5 });
+        else if (producesEquipment(s)) ev.push({ kind: 'trigger_family', text: `【${b.name}】效果只对带装备的【${b.name}】干员生效。该策略能额外给装备，记得分给【${b.name}】成员。`, weight: 5 });
+        else ev.push({ kind: 'trigger_family', text: `【${b.name}】效果只对带装备的【${b.name}】干员生效。该策略只调整装备价格或复制，不直接产出装备。`, weight: 2 });
       }
       if (f.id === 'elite' && b.id === 'bond.suntShip') ev.push({ kind: 'partner', text: '【绝技】按精锐干员数激活', weight: 4 });
     }
