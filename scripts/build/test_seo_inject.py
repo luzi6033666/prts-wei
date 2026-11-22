@@ -25,6 +25,8 @@ class SeoInjectTest(unittest.TestCase):
             "regulation-s1/operators/index.html": page(f"干员 · {SITE}", "数据图鉴与攻略"),
             "alliance-1/index.html": page(f"盟约 · {SITE}"),
             "alliance-1/bonds/index.html": page(f"盟约图鉴 · 盟约（历史） · {SITE}"),
+            "alliance-1/bonds/ship/index.html": page(f"【调和】攻略 · 盟约（历史） · {SITE}").replace(
+                "<title>", '<link rel="canonical" href="https://prts.luzi66.de/alliance-1/bonds/ship/"/><title>'),
             "regulation-s1/operators/amiya/index.html": page(f"阿米娅 &amp; &lt;b&gt; · {SITE}", "职业：术师"),
             "404/index.html": page("404"),
             "guides/draft/index.html": page(f"草稿 · {SITE}").replace("<title>", '<meta name="robots" content="noindex"/><title>'),
@@ -52,6 +54,20 @@ class SeoInjectTest(unittest.TestCase):
         crumbs = self.graph("regulation-s1/operators/amiya/index.html")["BreadcrumbList"]["itemListElement"]
         self.assertEqual([c["name"] for c in crumbs], [SITE, "规程", "干员", "阿米娅 & <b>"])
         self.assertEqual(crumbs[2]["item"], "https://prts.luzi66.de/regulation-s1/operators/")
+
+    def test_crumbs_drop_the_season_the_trail_already_shows(self):
+        crumbs = self.graph("alliance-1/bonds/ship/index.html")["BreadcrumbList"]["itemListElement"]
+        self.assertEqual([c["name"] for c in crumbs], [SITE, "盟约", "盟约图鉴", "【调和】攻略"])
+        self.assertEqual(self.graph("alliance-1/bonds/ship/index.html")["WebPage"]["name"], "【调和】攻略 · 盟约（历史）")
+
+    def test_a_page_with_its_own_canonical_keeps_it_and_gets_the_rest(self):
+        head = self.head("alliance-1/bonds/ship/index.html")
+        self.assertEqual(head.count('rel="canonical"'), 1)
+        self.assertIn('<meta property="og:url" content="https://prts.luzi66.de/alliance-1/bonds/ship/"/>', head)
+        self.assertIn('og:title', head)
+        before = (self.out / "alliance-1/bonds/ship/index.html").read_text(encoding="utf-8")
+        seo_inject.main(self.out)
+        self.assertEqual(before, (self.out / "alliance-1/bonds/ship/index.html").read_text(encoding="utf-8"))
 
     def test_titles_are_escaped_in_tags_and_cannot_close_the_script(self):
         head = self.head("regulation-s1/operators/amiya/index.html")
