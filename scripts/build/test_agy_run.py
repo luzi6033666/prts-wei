@@ -68,6 +68,15 @@ class TestRun(unittest.TestCase):
     def test_success(self):
         self.assertEqual(self.run_(['ok']), ('hello', 'ok'))
 
+    def test_no_descriptor_leak(self):
+        if not os.path.isdir('/proc/self/fd'):
+            self.skipTest('needs /proc')
+        self.run_(['ok'])
+        before = len(os.listdir('/proc/self/fd'))
+        for _ in range(5):
+            self.run_(['ok'])
+        self.assertEqual(len(os.listdir('/proc/self/fd')), before)
+
     def test_read_only_settings_passed(self):
         text, _ = self.run_(['settings'])
         self.assertEqual(json.loads(text), agy_run.READ_ONLY)

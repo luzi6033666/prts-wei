@@ -46,5 +46,25 @@ class TestReviews(unittest.TestCase):
         self.assertNotEqual(a['sig'], b['sig'])
 
 
+class TestCompare(unittest.TestCase):
+    def tables(self, act):
+        files = {gw.FILES[0]: act, gw.FILES[1]: {'char_1': {'name': 'x'}}, gw.FILES[2]: {}}
+        return lambda commit, rel: files[rel]
+
+    def test_dropped_season_block_is_reported(self):
+        old = {'activity': {'AUTOCHESS': {'act3autochess': {'data': {'charShopChessDatas': {'a': {'charId': 'char_1'}}}}}}}
+        new = {'activity': {'AUTOCHESS': {}}}
+        files_old, files_new = self.tables(old), self.tables(new)
+        d, n = gw.compare('old', 'new', loader=lambda commit, rel: (files_old if commit == 'old' else files_new)(commit, rel))
+        self.assertEqual([(x['path'], x['kind']) for x in d], [('activity.AUTOCHESS.act3autochess', 'removed')])
+        self.assertEqual(n, 1)
+        self.assertTrue(gw.apply_reviews(d, [], 'newsha'))
+
+    def test_same_block_has_no_difference(self):
+        act = {'activity': {'AUTOCHESS': {'act3autochess': {'data': {'charShopChessDatas': {'a': {'charId': 'char_1'}}}}}}}
+        d, _ = gw.compare('old', 'new', loader=self.tables(act))
+        self.assertEqual(d, [])
+
+
 if __name__ == '__main__':
     unittest.main()

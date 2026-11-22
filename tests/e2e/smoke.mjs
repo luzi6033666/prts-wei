@@ -128,6 +128,9 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     if (ovL > 0) fail(tag, 'theme', 'overflow in ' + other + ' theme ' + ovL + 'px');
     await page.locator('#theme-toggle:visible').click();
     if ((await themeOf()) !== first) fail(tag, 'theme', 'toggle did not switch back to ' + first);
+    // switching back to the system's theme clears the stored choice, so the site follows the system again
+    const back = await page.evaluate(() => ({ stored: localStorage.getItem('pl-theme'), attr: document.documentElement.dataset.theme ?? null }));
+    if (back.stored !== null || back.attr !== null) fail(tag, 'theme', 'switching back did not return to following the system (' + JSON.stringify(back) + ')');
     // bond markers use the real icon, not the first character
     await page.goto(BASE + '/regulation-s1/guides/core-stacks/', { waitUntil: 'networkidle' });
     const nChips = await page.locator('main .bchip').count();
@@ -244,6 +247,11 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   try {
     await page.waitForSelector('text=回合推演', { timeout: 60000 });
     if (!page.url().includes('board=')) fail(tag, 'calculator', 'share URL not written');
+    if (/(^|[^A-Za-z0-9])[A-D] · /.test(await page.locator('main').innerText())) fail(tag, 'calculator', 'grade letter shown in results');
+    // number fields are clamped: board 99 → 10, emptied field keeps its value
+    const boardIn = page.getByLabel('战场位');
+    await boardIn.fill('99');
+    if ((await boardIn.inputValue()) !== '10') fail(tag, 'calculator', 'board not clamped: ' + (await boardIn.inputValue()));
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (ov > 0) fail(tag, 'calculator', 'overflow ' + ov + 'px');
   } catch { fail(tag, 'calculator', 'no result within 60s'); }

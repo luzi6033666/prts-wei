@@ -80,7 +80,9 @@ def run(prompt: str, cwd: str | Path, models: list[str], timeout: int = 900, rea
     quota or capacity, RuntimeError otherwise."""
     quota_fails, cap_fails, reasons = 0, 0, []
     for model in models:
-        logf = Path(tempfile.mkstemp(prefix='agy_', suffix='.log')[1])
+        fd, name = tempfile.mkstemp(prefix='agy_', suffix='.log')
+        os.close(fd)   # agy writes the file itself; keeping the descriptor leaked one per attempt in long batch jobs
+        logf = Path(name)
         cmd = [AGY, '-p', prompt, '--model', model, '--output-format', 'json', '--dangerously-skip-permissions',
                '--print-timeout', f'{timeout}s', '--log-file', str(logf)]
         if read_only:

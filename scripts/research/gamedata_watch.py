@@ -120,14 +120,31 @@ def season_ids(act):
     return ids
 
 
-def compare(old, new):
-    ao, an = load(old, FILES[0]), load(new, FILES[0])
-    d = diff(ao['activity']['AUTOCHESS']['act3autochess'], an['activity']['AUTOCHESS']['act3autochess'], 'activity.AUTOCHESS.act3autochess', [])
-    ids = season_ids(an['activity']['AUTOCHESS']['act3autochess']) | season_ids(ao['activity']['AUTOCHESS']['act3autochess'])
-    co, cn = load(old, FILES[1]), load(new, FILES[1])
+SEASON_PATH = 'activity.AUTOCHESS.act3autochess'
+
+
+def season_block(act):
+    """activity.AUTOCHESS.act3autochess of an activity_table, or None when that version does not have it."""
+    block = ((act or {}).get('activity') or {}).get('AUTOCHESS') or {}
+    return block.get('act3autochess') if isinstance(block, dict) else None
+
+
+def compare(old, new, loader=None):
+    loader = loader or load
+    ao, an = loader(old, FILES[0]), loader(new, FILES[0])
+    so, sn = season_block(ao), season_block(an)
+    if so is None or sn is None:
+        # upstream moved or dropped the season block (e.g. after the season): report it so the page asks for a look,
+        # instead of a KeyError that kept the last successful check on the page as if it were current
+        kind = 'removed' if sn is None else 'added'
+        d = [{'path': SEASON_PATH, 'kind': kind, 'sig': signature(SEASON_PATH, kind, so, sn)}]
+    else:
+        d = diff(so, sn, SEASON_PATH, [])
+    ids = season_ids(so or {}) | season_ids(sn or {})
+    co, cn = loader(old, FILES[1]), loader(new, FILES[1])
     for i in sorted(ids):
         diff(co.get(i), cn.get(i), 'character_table.' + i, d)
-    bo, bn = load(old, FILES[2]), load(new, FILES[2])
+    bo, bn = loader(old, FILES[2]), loader(new, FILES[2])
     for k in sorted(k for k in set(bo) | set(bn) if 'autochess' in k.lower() or 'acarm' in k.lower()):
         diff(bo.get(k), bn.get(k), 'buff_template_data.' + k, d)
     return d, len(ids)
@@ -159,8 +176,8 @@ def main():
         rel = os.path.relpath(STATE, ROOT)
         subprocess.run(['git', 'add', rel], cwd=ROOT, check=True)
         r = subprocess.run(['git', 'commit', '-q', '-m', f'chore(gamedata): 上游数据核对 {sha[:10]}（{len(diffs)} 处差异）', '--', rel], cwd=ROOT)
-        if r.returncode == 0:
-            subprocess.run(['git', 'push', '-q', 'origin', 'main'], cwd=ROOT)
+        if r.returncode == 0 and subprocess.run(['git', 'push', '-q', 'origin', 'main'], cwd=ROOT).returncode != 0:
+            print('!! git push failed; the commit stays local until a later push succeeds')
 
 
 if __name__ == '__main__':

@@ -36,9 +36,21 @@ add_asr() { for d in "$ASR_DIR" "$IMG_DIR"; do [ -d "$d" ] && git add "$d"; done
 commit_asr() {
   [ "${MODE:-}" = "--dry" ] && return 0
   [ -n "$(git status --porcelain -- "$ASR_DIR" "$IMG_DIR" 2>/dev/null)" ] || return 0
-  add_asr && git commit -q -m "chore(asr): 视频语音转写 / 一图流解析 $(date +%F)" && git push -q origin main && echo "committed new transcripts / image parses"
+  add_asr && git commit -q -m "chore(asr): 视频语音转写 / 一图流解析 $(date +%F)" && push && echo "committed new transcripts / image parses"
 }
 MODE=${1:-}
+
+# The site is deployed before the commit is pushed, so a failed push would otherwise go unnoticed, and once the remote
+# has moved ahead every later push fails the same way. Say so in the log, and retry unpushed commits at the next run.
+push() {
+  git push -q origin main && return 0
+  echo "!! git push failed; $(git rev-list --count origin/main..HEAD 2>/dev/null || echo '?') commit(s) stay local until a push succeeds"
+  return 1
+}
+AHEAD=$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)
+if [ "$MODE" != "--dry" ] && [ "${AHEAD:-0}" != "0" ]; then
+  echo "!! $AHEAD local commit(s) not on origin/main from an earlier run; pushing"; push
+fi
 
 if [ -n "$(git status --porcelain -- src scripts tests package.json)" ]; then
   echo "!! working tree has uncommitted source changes; skipping this run"; exit 1
@@ -56,7 +68,7 @@ if [ "${NEW:-0}" = "0" ]; then
   fi
   # new documents were read but yielded no verifiable claim: record them as seen, nothing to deploy
   if [ "${1:-}" = "--dry" ]; then echo "dry run: new documents processed, no verified claims; not committing"; exit 0; fi
-  git add "${DATA[@]}" raw/community/updates && add_asr && git commit -q -m "chore(updates): 增量检索 $(date +%F)（无可发布的新结论）" && git push -q origin main
+  git add "${DATA[@]}" raw/community/updates && add_asr && git commit -q -m "chore(updates): 增量检索 $(date +%F)（无可发布的新结论）" && push
   echo "new documents processed, no verified claims; recorded"; exit 0
 fi
 
@@ -78,5 +90,5 @@ if [ "${1:-}" = "--dry" ]; then echo "dry run: gates passed, $NEW new posts; not
 npm run -s deploy 2>&1 | tail -4 || restore "deploy failed"
 git add "${DATA[@]}" "${MULTI[@]}" raw/community/updates data/derived reports/validation
 add_asr
-git commit -q -m "chore(updates): 攻略动态增量更新 $(date +%F)（$NEW 篇新帖，agy 抽取，引文逐字核对）" && git push -q origin main
+git commit -q -m "chore(updates): 攻略动态增量更新 $(date +%F)（$NEW 篇新帖，agy 抽取，引文逐字核对）" && push
 echo "===== $(date '+%F %T') published $NEW new posts"

@@ -1,20 +1,36 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-/** Light / dark switch. With nothing stored the site follows the system setting (see globals.css); a click stores an
- *  explicit choice, applied before first paint by the inline script in the root layout, so there is no flash. */
+const KEY = 'pl-theme';
+const systemTheme = (): 'dark' | 'light' => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+/** Light / dark switch. With nothing stored the site follows the system setting (see globals.css), and so does the
+ *  icon, also when the system switches while the page is open. A click switches to the other theme. Picking the theme
+ *  the system already uses clears the stored choice, so the site follows the system again. A stored choice is applied
+ *  before first paint by the inline script in the root layout, so there is no flash. */
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
   useEffect(() => {
-    const t = document.documentElement.dataset.theme;
-    setTheme(t === 'dark' || t === 'light' ? t : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const read = () => {
+      const t = document.documentElement.dataset.theme;
+      setTheme(t === 'dark' || t === 'light' ? t : systemTheme());
+    };
+    read();
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener('change', read);
+    return () => mq.removeEventListener('change', read);
   }, []);
   const flip = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
     const el = document.documentElement;
+    const follow = next === systemTheme();
     el.classList.add('theming');
-    el.dataset.theme = next;
-    try { localStorage.setItem('pl-theme', next); } catch { /* private mode */ }
+    if (follow) delete el.dataset.theme;
+    else el.dataset.theme = next;
+    try {
+      if (follow) localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, next);
+    } catch { /* private mode */ }
     setTheme(next);
     window.setTimeout(() => el.classList.remove('theming'), 250);
   };

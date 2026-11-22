@@ -15,8 +15,17 @@ import { PlacementBoard } from '@/components/PlacementBoard';
 import { DEFAULT_ASSUMPTIONS, ASSUMPTION_LABELS, type Assumptions } from '@/engine/assumptions';
 import { ROLE_LABEL } from '@/engine/roles';
 import { href, tierLabel, bondColor } from '@/lib/format';
+import { Prov } from '@/components/ui';
 
 const LS = 'protocol-lab.calc.v1';
+
+/** onChange for an integer field: clamps to [lo, hi]; an emptied field keeps the previous value instead of becoming 0
+ *  (board 0 returned no lineup, a large board made the worker search for a very long time). */
+const intIn = (lo: number, hi: number, set: (v: number) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
+  if (e.target.value === '') return;
+  const v = Number(e.target.value);
+  if (Number.isFinite(v)) set(Math.min(hi, Math.max(lo, Math.round(v))));
+};
 
 function Chip({ on, onClick, children, color, title }: { on: boolean; onClick: () => void; children: React.ReactNode; color?: string; title?: string }) {
   return (
@@ -188,7 +197,7 @@ export default function Calculator({ season }: { season: string }) {
               ))}
             </div>
           ))}
-          <label className="mt-1 flex items-center gap-2 text-xs text-muted">主目标盟约目标层数 <input type="number" min={0} value={goal} onChange={(e) => setGoal(e.target.value === '' ? '' : Number(e.target.value))} className="w-20 border border-line2 bg-panel2 px-1 text-ink" /></label>
+          <label className="mt-1 flex items-center gap-2 text-xs text-muted">主目标盟约目标层数 <input type="number" min={0} value={goal} onChange={(e) => setGoal(e.target.value === '' ? '' : Math.max(0, Math.round(Number(e.target.value)) || 0))} className="w-20 border border-line2 bg-panel2 px-1 text-ink" /></label>
         </Box>
 
         <Box title="② 可用干员" right={<div className="flex gap-1"><Chip on={poolMode === 'all'} onClick={() => setPoolMode('all')}>全部（理论）</Chip><Chip on={poolMode === 'owned'} onClick={() => setPoolMode('owned')}>仅已拥有 {owned.length}</Chip></div>}>
@@ -238,11 +247,11 @@ export default function Calculator({ season }: { season: string }) {
             <div className="mt-1 flex max-h-40 flex-wrap gap-1 overflow-y-auto">{d.equipment.map((e) => <Chip key={e.id} on={equips.includes(e.id)} onClick={() => toggle(equips, setEquips, e.id)} title={e.effect.base ?? ''}>{e.name}</Chip>)}</div>
           </details>
           <div className="grid grid-cols-2 gap-2 text-xs text-muted">
-            <label>战场位 <input type="number" min={1} max={10} value={board} onChange={(e) => setBoard(Number(e.target.value))} className="w-14 border border-line2 bg-panel2 px-1 text-ink" /></label>
-            <label>调度中心最高阶 <input type="number" min={1} max={6} value={maxTier} onChange={(e) => setMaxTier(Number(e.target.value))} className="w-14 border border-line2 bg-panel2 px-1 text-ink" /></label>
+            <label>战场位 <input type="number" min={1} max={10} value={board} onChange={intIn(1, 10, setBoard)} className="w-14 border border-line2 bg-panel2 px-1 text-ink" /></label>
+            <label>调度中心最高阶 <input type="number" min={1} max={6} value={maxTier} onChange={intIn(1, 6, setMaxTier)} className="w-14 border border-line2 bg-panel2 px-1 text-ink" /></label>
           </div>
           <label className="mt-2 flex items-center gap-2 text-xs text-muted"><input type="checkbox" checked={real} onChange={(e) => setReal(e.target.checked)} />目标盟约必须由真实成员激活（不靠【调和】凑人数）</label>
-          <label className="mt-1 flex items-center gap-2 text-xs text-muted">非目标成员的叠层/联动组件最多 <input type="number" min={0} max={10} value={maxGen} onChange={(e) => setMaxGen(Number(e.target.value))} className="w-12 border border-line2 bg-panel2 px-1 text-ink" /> 名</label>
+          <label className="mt-1 flex items-center gap-2 text-xs text-muted">非目标成员的叠层/联动组件最多 <input type="number" min={0} max={10} value={maxGen} onChange={intIn(0, 10, setMaxGen)} className="w-12 border border-line2 bg-panel2 px-1 text-ink" /> 名</label>
           <label className="mt-1 flex items-center gap-2 text-xs text-muted"><input type="checkbox" checked={mani} onChange={(e) => setMani(e.target.checked)} />【调和】的+1 也计入 6 人阶段（未确认，默认关闭）</label>
           <details className="mt-2 text-xs"><summary className="cursor-pointer text-muted">模型假设（非游戏数据）</summary>
             <div className="mt-2 grid grid-cols-1 gap-1">
@@ -268,7 +277,7 @@ export default function Calculator({ season }: { season: string }) {
               <span>Pareto 方案 <b className="num text-ink">{res.pareto.length}</b></span>
               {ms != null && <span>耗时 <b className="num text-ink">{ms}</b> ms</span>}
               <button type="button" className="border border-line2 px-1.5 text-accent hover:border-accent" onClick={() => navigator.clipboard?.writeText(window.location.href)}>复制分享链接</button>
-              <span className="border border-conf-d px-1 text-conf-d" title="引擎推导，非实测">D · 引擎推导</span>
+              <Prov k="calc" />
             </div>
             {res.diy && res.diy.dropped.length > 0 && <div className="border border-warn/60 bg-warn/10 p-2 text-xs text-warn">自选未计入：{res.diy.dropped.map((x) => `${opName.get(x.id)?.name ?? x.id}（${x.reason}）`).join('；')}</div>}
             {res.infeasibleReason && <div className="border border-warn/60 bg-warn/10 p-3 text-sm text-warn">{res.infeasibleReason}</div>}
@@ -363,7 +372,7 @@ function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId
   return (
     <Box title="回合推演（当前方案）" right={<span className="text-[11px] text-muted">从“成型回合”起按典型叠层累计，成型前不算（偏保守）。最后一回合是领袖轮，只算休整期叠层</span>}>
       <div className="mb-2 flex flex-wrap items-center gap-3 text-xs text-muted">
-        <label>成型回合 <input type="number" min={1} max={rounds} value={formRound} onChange={(e) => setFormRound(Number(e.target.value))} className="w-12 border border-line2 bg-panel2 px-1 text-ink" /></label>
+        <label>成型回合 <input type="number" min={1} max={rounds} value={formRound} onChange={intIn(1, rounds, setFormRound)} className="w-12 border border-line2 bg-panel2 px-1 text-ink" /></label>
         <label>模式 <select value={modeId} onChange={(e) => setModeId(e.target.value)} className="border border-line2 bg-panel2 px-1 text-ink">
           {d.modes.filter((m) => m.type === 'SINGLE').map((m) => <option key={m.id} value={m.id.slice(5)}>{m.name}</option>)}
         </select></label>
