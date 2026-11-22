@@ -247,6 +247,29 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (ov > 0) fail(tag, 'calculator', 'overflow ' + ov + 'px');
   } catch { fail(tag, 'calculator', 'no result within 60s'); }
+  // share link: a link's owned list must not replace the visitor's saved list, and every input must survive the round trip
+  if (tag === 'desktop') {
+    try {
+      const key = 'protocol-lab.calc.v1.regulation-s1';
+      const cd = await page.evaluate(() => fetch('/calc-data/regulation-s1.json').then((r) => r.json()));
+      const mine = cd.operators.filter((o) => !o.isSpecial && o.bondIds.includes('bond.sargonShip')).map((o) => o.id.slice(3));
+      const eq = cd.equipment[0].id;
+      await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ owned: ['op.saved_marker'] })), key);
+      await page.goto(BASE + `/regulation-s1/calculator/?bonds=bond.sargonShip&owned=${mine.join(',')}&equip=${eq}&goal=30&mani=1&ass=battleSeconds:90&mode=mode_single_funny`, { waitUntil: 'networkidle' });
+      await page.waitForSelector('#calc-shared-owned', { timeout: 15000 });
+      const stored = await page.evaluate((k) => localStorage.getItem(k), key);
+      if (!stored || !stored.includes('op.saved_marker')) fail(tag, 'calculator', 'shared owned list overwrote the saved one: ' + stored);
+      await page.getByRole('button', { name: '计算阵容' }).click();
+      await page.waitForSelector('text=回合推演', { timeout: 60000 });
+      const u = new URL(page.url());
+      for (const [k, v] of [['equip', eq], ['goal', '30'], ['mani', '1'], ['ass', 'battleSeconds:90'], ['mode', 'mode_single_funny'], ['owned', mine.join(',')]]) {
+        if (u.searchParams.get(k) !== v) fail(tag, 'calculator', `share link ${k}=${u.searchParams.get(k)} (expected ${v})`);
+      }
+      if (!(await page.evaluate((k) => localStorage.getItem(k), key) || '').includes('op.saved_marker')) fail(tag, 'calculator', 'running a shared link overwrote the saved owned list');
+      await page.getByRole('button', { name: /换回我的列表/ }).click();
+      if (await page.locator('#calc-shared-owned').count()) fail(tag, 'calculator', 'shared-owned notice still shown after switching back');
+    } catch (e) { fail(tag, 'calculator', 'share link check: ' + e.message); }
+  }
   await page.close();
   await ctx.close();
 }

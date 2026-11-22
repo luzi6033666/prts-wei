@@ -7,10 +7,16 @@ autochess buff templates. The result goes to raw/gamedata/upstream_check.json (c
 shown on /data-status/. Differences listed under "reviewed" in that file (path prefix + upstream commit + note) were
 looked at by a person and do not need a resync; anything else sets needsResync = true.
 
+A review entry is matched by its upstream commit the first time; the script then stores the signatures of the
+differences it covered ("signatures": path, kind and full old/new values). From then on the entry matches those exact
+differences whatever upstream's latest commit is, so an unrelated upstream commit does not bring them back. If
+upstream changes the same field again, the signature differs and it needs a new review.
+
 usage: gamedata_watch.py [--no-commit] [--force]   (--force: re-evaluate the same upstream commit, e.g. after editing "reviewed")
 last line: GAMEDATA latest=<sha> needsResync=<bool> diffs=<n>
 """
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -53,23 +59,53 @@ def load(commit, rel):
     return jl(p)
 
 
+def signature(path, kind, old, new):
+    """Identity of one difference: path, kind and the FULL old/new values (the stored old/new are cut to 160 chars)."""
+    raw = json.dumps([path, kind, old, new], ensure_ascii=False, sort_keys=True)
+    return hashlib.sha1(raw.encode('utf-8')).hexdigest()[:16]
+
+
 def diff(a, b, path, out, limit=200):
     if len(out) >= limit:
         return out
     if isinstance(a, dict) and isinstance(b, dict):
         for k in sorted(set(a) | set(b)):
             if k not in a:
-                out.append({'path': f'{path}/{k}', 'kind': 'added'})
+                out.append({'path': f'{path}/{k}', 'kind': 'added', 'sig': signature(f'{path}/{k}', 'added', None, b[k])})
             elif k not in b:
-                out.append({'path': f'{path}/{k}', 'kind': 'removed'})
+                out.append({'path': f'{path}/{k}', 'kind': 'removed', 'sig': signature(f'{path}/{k}', 'removed', a[k], None)})
             else:
                 diff(a[k], b[k], f'{path}/{k}', out, limit)
     elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
         for i, (x, y) in enumerate(zip(a, b)):
             diff(x, y, f'{path}[{i}]', out, limit)
     elif a != b:
-        out.append({'path': path, 'kind': 'changed', 'old': json.dumps(a, ensure_ascii=False)[:160], 'new': json.dumps(b, ensure_ascii=False)[:160]})
+        out.append({'path': path, 'kind': 'changed', 'old': json.dumps(a, ensure_ascii=False)[:160], 'new': json.dumps(b, ensure_ascii=False)[:160],
+                    'sig': signature(path, 'changed', a, b)})
     return out
+
+
+def apply_reviews(diffs, reviewed, sha):
+    """Set x['reviewed'] (the note, or None) on every difference; return needsResync.
+
+    An entry covers a difference under its pathPrefix when the difference's signature is one it recorded, or, for an
+    entry written for the current upstream commit, on first sight; the signatures it covers are then recorded on it.
+    """
+    for x in diffs:
+        hit = None
+        for r in reviewed:
+            if not x['path'].startswith(r['pathPrefix']):
+                continue
+            if x.get('sig') in (r.get('signatures') or []):
+                hit = r
+                break
+            if r.get('upstream') == sha[:10]:
+                hit = r
+                if x.get('sig'):
+                    r['signatures'] = sorted(set(r.get('signatures') or []) | {x['sig']})
+                break
+        x['reviewed'] = hit['note'] if hit else None
+    return any(not x['reviewed'] for x in diffs)
 
 
 def season_ids(act):
@@ -107,15 +143,12 @@ def main():
         print(f"GAMEDATA latest={sha[:10]} needsResync={state.get('needsResync')} diffs={len(state.get('differences', []))} (already checked)")
         return
     diffs, n_ids = ([], 0) if sha == pinned else compare(pinned, sha)
-    rev = [r for r in state.get('reviewed', []) if r.get('upstream') == sha[:10]]
-    for x in diffs:
-        hit = next((r for r in rev if x['path'].startswith(r['pathPrefix'])), None)
-        x['reviewed'] = hit['note'] if hit else None
+    needs = apply_reviews(diffs, state.setdefault('reviewed', []), sha)
     state.update({
         'checkedAt': now, 'pinned': pinned,
         'latest': {'sha': sha, 'date': latest['commit']['committer']['date'], 'message': latest['commit']['message'].splitlines()[0]},
         'scope': f'act3autochess + {n_ids} 名本赛季干员/装备的 character_table 条目 + autochess 相关 buff 模板',
-        'differences': diffs, 'needsResync': any(not x['reviewed'] for x in diffs),
+        'differences': diffs, 'needsResync': needs,
     })
     state['history'] = (state.get('history') or [])[-19:] + [{'at': now, 'latest': sha[:10], 'diffs': len(diffs), 'needsResync': state['needsResync']}]
     with open(STATE + '.tmp', 'w', encoding='utf-8') as f:

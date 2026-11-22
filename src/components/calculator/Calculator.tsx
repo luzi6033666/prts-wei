@@ -58,6 +58,11 @@ export default function Calculator({ season }: { season: string }) {
   const [maxGen, setMaxGen] = useState(2);
   const [formRound, setFormRound] = useState(6);
   const [modeId, setModeId] = useState('mode_single_10');
+  /** owned list came from a share link: shown and used, but not written over the visitor's saved list */
+  const [sharedOwned, setSharedOwned] = useState(false);
+  const savedOwned = useRef<string[]>([]);
+  /** share-link query of the last run (inputs only); timeline display options are added when written */
+  const runQuery = useRef<URLSearchParams | null>(null);
   const [ms, setMs] = useState<number | null>(null);
   const workerRef = useRef<Worker | null>(null);
   const reqId = useRef(0);
@@ -71,19 +76,29 @@ export default function Calculator({ season }: { season: string }) {
       setD(x);
       setBoard(x.season.constants.maxBoard ?? 8);
       const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(LS + '.' + season) : null;
-      if (saved) { try { const s = JSON.parse(saved); setOwned(s.owned ?? []); if (s.owned?.length) setPoolMode('owned'); } catch { /* ignore */ } }
+      if (saved) { try { const s = JSON.parse(saved); savedOwned.current = Array.isArray(s.owned) ? s.owned : []; setOwned(savedOwned.current); if (savedOwned.current.length) setPoolMode('owned'); } catch { /* ignore */ } }
       const bonds = sp.get('bonds')?.split(',').filter((b) => x.bonds.some((y) => y.id === b));
       if (bonds?.length) setTargets(bonds);
       const has = (id: string) => x.operators.some((o) => o.id === id) || !!x.diy?.candidates.some((c) => c.id === id);
       const list = (k: string) => (sp.get(k)?.split(',').map((s) => (s.startsWith('diy.') ? s : 'op.' + s)).filter(has) ?? null);
       const dy = sp.get('diy')?.split(',').map((s) => 'diy.' + s).filter(has); if (dy?.length) setDiy(resolveDiyPicks(x.diy, dy).kept.map((c) => c.id));
-      const ow = list('owned'); if (ow) { setOwned(ow); setPoolMode('owned'); }
+      const ow = list('owned'); if (ow) { setOwned(ow); setPoolMode('owned'); setSharedOwned(true); }
       const lks = list('locked'); if (lks) setLocked(lks);
       const el = list('elite'); if (el) setElite(el);
       const num = (k: string, f: (v: number) => void) => { const v = sp.get(k); if (v != null && !Number.isNaN(Number(v))) f(Number(v)); };
       const clamp = (lo: number, hi: number, f: (v: number) => void) => (v: number) => f(Math.min(hi, Math.max(lo, Math.round(v))));
       num('board', clamp(1, 10, setBoard)); num('tier', clamp(1, 6, setMaxTier)); num('gen', clamp(0, 10, setMaxGen)); num('form', clamp(1, 30, setFormRound));
       if (sp.get('real') === '0') setReal(false);
+      if (sp.get('mani') === '1') setMani(true);
+      num('goal', (v) => { if (v > 0) setGoal(Math.round(v)); });
+      const eq = sp.get('equip')?.split(',').filter((id) => x.equipment.some((e) => e.id === id)); if (eq?.length) setEquips(eq);
+      const asp = sp.get('ass');
+      if (asp) {
+        const next: Record<string, number> = { ...DEFAULT_ASSUMPTIONS };
+        for (const kv of asp.split(',')) { const [k, v] = kv.split(':'); if (k in DEFAULT_ASSUMPTIONS && v && Number.isFinite(Number(v))) next[k] = Number(v); }
+        setAss(next as unknown as Assumptions);
+      }
+      const md = sp.get('mode'); if (md && x.modes.some((m) => m.type === 'SINGLE' && m.id === 'mode.' + md)) setModeId(md);
       const w = new Worker(new URL('./calc.worker.ts', import.meta.url));
       w.postMessage({ type: 'init', data: x });
       w.onerror = (ev) => { setBusy(false); setCalcErr('计算线程出错：' + (ev.message || 'unknown')); };
@@ -103,7 +118,17 @@ export default function Calculator({ season }: { season: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [season]); // URL params are read once; later replaceState (share link) must not re-init the worker
 
-  useEffect(() => { if (d) localStorage.setItem(LS + '.' + season, JSON.stringify({ owned })); }, [owned, d, season]);
+  useEffect(() => {
+    if (!d || sharedOwned) return;
+    try { localStorage.setItem(LS + '.' + season, JSON.stringify({ owned })); } catch { /* private mode / quota */ }
+  }, [owned, d, season, sharedOwned]);
+  // timeline options (成型回合 / 模式) can change after a run: keep the share link in step with what is shown
+  useEffect(() => {
+    if (!runQuery.current) return;
+    const q = new URLSearchParams(runQuery.current);
+    q.set('form', String(formRound)); q.set('mode', modeId);
+    window.history.replaceState(null, '', '?' + q.toString());
+  }, [formRound, modeId, res]);
   useEffect(() => () => workerRef.current?.terminate(), []);
 
   const ops = useMemo(() => (d ? d.operators.filter((o) => !o.isSpecial) : []), [d]);
@@ -134,9 +159,16 @@ export default function Calculator({ season }: { season: string }) {
     if (elite.length) q.set('elite', s(elite));
     if (diy.length) q.set('diy', diy.map((x) => x.slice(4)).join(','));
     if (strategy) q.set('strategy', strategy);
-    q.set('board', String(board)); q.set('tier', String(maxTier)); q.set('gen', String(maxGen)); q.set('form', String(formRound));
+    q.set('board', String(board)); q.set('tier', String(maxTier)); q.set('gen', String(maxGen));
     if (!real) q.set('real', '0');
-    window.history.replaceState(null, '', '?' + q.toString());
+    if (mani) q.set('mani', '1');
+    if (goal && targets[0]) q.set('goal', String(goal));
+    if (equips.length) q.set('equip', equips.join(','));
+    const changed = (Object.keys(DEFAULT_ASSUMPTIONS) as (keyof Assumptions)[]).filter((k) => ass[k] !== DEFAULT_ASSUMPTIONS[k]);
+    if (changed.length) q.set('ass', changed.map((k) => k + ':' + ass[k]).join(','));
+    runQuery.current = q;
+    const full = new URLSearchParams(q); full.set('form', String(formRound)); full.set('mode', modeId);
+    window.history.replaceState(null, '', '?' + full.toString());
   };
   const shown = ops.filter((o) => !q || o.name.includes(q) || o.bondIds.some((b) => bondMap.get(b)?.name.includes(q)));
   const byTier = [1, 2, 3, 4, 5, 6].map((t) => shown.filter((o) => o.tier === t));
@@ -161,6 +193,15 @@ export default function Calculator({ season }: { season: string }) {
 
         <Box title="② 可用干员" right={<div className="flex gap-1"><Chip on={poolMode === 'all'} onClick={() => setPoolMode('all')}>全部（理论）</Chip><Chip on={poolMode === 'owned'} onClick={() => setPoolMode('owned')}>仅已拥有 {owned.length}</Chip></div>}>
           <p className="mb-2 text-[11px] text-dim">点干员名标记“已拥有”，点“场”锁定在场（方案里一定会有），点“精”算作精锐。已拥有的列表存在你的浏览器里。</p>
+          {sharedOwned && (
+            <div id="calc-shared-owned" className="mb-2 rounded-[var(--r-sm)] border border-line2 bg-panel2 px-2 py-1.5 text-[11px] text-muted">
+              这是分享链接里的已拥有列表（{owned.length} 名），在这里改不会存到你的浏览器。
+              <span className="mt-1 flex flex-wrap gap-2">
+                <button type="button" className="text-accent hover:underline" onClick={() => setSharedOwned(false)}>存为我的列表</button>
+                <button type="button" className="text-accent hover:underline" onClick={() => { setOwned(savedOwned.current); setPoolMode(savedOwned.current.length ? 'owned' : 'all'); setSharedOwned(false); }}>换回我的列表（{savedOwned.current.length} 名）</button>
+              </span>
+            </div>
+          )}
           <input aria-label="筛选干员" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="筛选：干员名或盟约名" className="mb-2 w-full border border-line2 bg-panel2 px-2 py-1 text-sm" />
           <div className="mb-2 flex flex-wrap gap-1">
             {targets.map((t) => <button key={t} type="button" className="border border-line2 px-1.5 text-[11px] text-muted hover:text-accent" onClick={() => setOwned([...new Set([...owned, ...ops.filter((o) => o.bondIds.includes(t)).map((o) => o.id)])])}>+ 全部【{bondMap.get(t)?.name}】成员</button>)}

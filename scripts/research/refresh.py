@@ -178,6 +178,34 @@ def run_agy(batch_dir, name, model_first):
     return None, None
 
 
+def extract_batches(batches, docs_by_id, idx, seen, batch_dir, model, runner=None):
+    """Run agy on each batch and verify its claims. Returns (claims, rejected, models used, failed batch count).
+
+    Only batches agy answered go into the corpus index (additive: existing ids are never touched) and into `seen`.
+    A failed batch stays out of both, so the next run selects its documents again. select() skips anything already in
+    the index, so indexing every selected document up front lost all posts of a batch that failed on every model.
+    """
+    runner = runner or run_agy
+    claims, rejected, used, failed = [], 0, set(), 0
+    for i, b in enumerate(batches):
+        name = f'batch_{i:02d}.txt'
+        with open(os.path.join(batch_dir, name), 'w', encoding='utf-8') as f:
+            f.write(''.join(x for _, x in b))
+        parsed, m = runner(batch_dir, name, model)
+        if parsed is None:
+            failed += 1
+            continue
+        used.add(m)
+        for pid, _ in b:
+            idx.setdefault(pid, {k: docs_by_id[pid][k] for k in ('url', 'title', 'author', 'date', 'text')})
+        ok, bad = verify_claims(parsed, idx, {pid for pid, _ in b})
+        claims += ok
+        rejected += bad
+        seen.update(pid for pid, _ in b)
+        print(f'[agy] {name}: {len(ok)} verified, {bad} rejected ({m})', flush=True)
+    return claims, rejected, used, failed
+
+
 def main():
     a = sys.argv[1:]
     opt = lambda k, d: a[a.index(k) + 1] if k in a else d  # noqa: E731
@@ -195,9 +223,6 @@ def main():
         print(f'REFRESH new_posts={len(new)} new_claims=0')
         return
 
-    # additive index update: only ids that are not there yet
-    for d in new:
-        idx.setdefault(d['id'], {k: d[k] for k in ('url', 'title', 'author', 'date', 'text')})
     batch_dir = os.path.join(UPD, stamp)
     os.makedirs(batch_dir, exist_ok=True)
     batches, cur, size = [], [], 0
@@ -209,20 +234,7 @@ def main():
     if cur:
         batches.append(cur)
 
-    claims, rejected, used, failed = [], 0, set(), 0
-    for i, b in enumerate(batches):
-        name = f'batch_{i:02d}.txt'
-        with open(os.path.join(batch_dir, name), 'w', encoding='utf-8') as f:
-            f.write(''.join(x for _, x in b))
-        parsed, m = run_agy(batch_dir, name, model)
-        if parsed is None:
-            failed += 1
-            continue
-        used.add(m)
-        ok, bad = verify_claims(parsed, idx, {pid for pid, _ in b})
-        claims += ok; rejected += bad
-        seen.update(pid for pid, _ in b)   # only batches that produced an answer count as processed
-        print(f'[agy] {name}: {len(ok)} verified, {bad} rejected ({m})', flush=True)
+    claims, rejected, used, failed = extract_batches(batches, {d['id']: d for d in new}, idx, seen, batch_dir, model)
     if failed == len(batches):
         raise SystemExit('agy 没有返回任何可解析的结果，本次不发布')
 
