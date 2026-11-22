@@ -7,6 +7,7 @@
     "validate:data": "tsx scripts/validate/validate-data.ts",
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "python3 scripts/build/seo_inject.py out",
     "start": "npx serve out",
     "test": "vitest run && npm run -s test:py",
     "typecheck": "tsc --noEmit",
