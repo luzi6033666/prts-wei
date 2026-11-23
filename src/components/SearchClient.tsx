@@ -55,24 +55,24 @@ export default function SearchClient({ seasons, current, tags }: { seasons: { id
 
   return (
     <div>
-      <div className="flex flex-col gap-3 border border-line bg-panel p-3">
+      <div className="flex flex-col gap-3 rounded-[var(--r-lg)] border border-line bg-panel p-3 sm:p-4">
         <div className="flex flex-col gap-2 md:flex-row md:items-center">
-          <input autoFocus aria-label="全站搜索" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="输入名称、效果或机制关键词（空格分隔多个词）" className="w-full flex-1 border border-line2 bg-bg px-3 py-2 text-base outline-none placeholder:text-dim focus:border-accent" />
-          <select aria-label="搜索范围：赛季" value={season} onChange={(e) => setSeason(e.target.value)} className="border border-line2 bg-bg px-2 py-2 text-sm outline-none focus:border-accent">
+          <input autoFocus aria-label="全站搜索" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="输入名称、效果或机制关键词（空格分隔多个词）" className="h-10 w-full flex-1 rounded-[var(--r-md)] border border-line2 bg-panel px-3 py-2 text-base outline-none placeholder:text-dim focus:border-accent" />
+          <select aria-label="搜索范围：赛季" value={season} onChange={(e) => setSeason(e.target.value)} className="h-10 rounded-[var(--r-md)] border border-line2 bg-panel px-2 text-sm outline-none focus:border-accent">
             {seasons.map((s) => <option key={s.id} value={s.id}>{s.name}{s.isCurrent ? '（当前）' : '（历史）'}</option>)}
           </select>
         </div>
         <div className="flex flex-wrap items-center gap-1">
           <span className="mr-1 text-[11px] text-muted">机制标签</span>
           {tags.map((t) => (
-            <button key={t.tag} type="button" title={t.desc} onClick={() => toggle(t.tag)} className={'border px-2 py-0.5 text-xs ' + (sel.includes(t.tag) ? 'border-accent bg-accent/10 text-accent' : 'border-line2 text-muted hover:text-ink')}>{t.tag}</button>
+            <button key={t.tag} type="button" title={t.desc} onClick={() => toggle(t.tag)} aria-pressed={sel.includes(t.tag)} className={'rounded-[var(--r-sm)] border px-2 py-0.5 text-xs ' + (sel.includes(t.tag) ? 'border-accent/50 bg-accent/10 text-ink' : 'border-line bg-panel2 text-muted hover:text-ink')}>{t.tag}</button>
           ))}
           {sel.length > 0 && <button type="button" onClick={() => setSel([])} className="ml-2 text-[11px] text-warn">清除标签</button>}
         </div>
         <div className="flex flex-wrap items-center gap-1">
           <span className="mr-1 text-[11px] text-muted">类型</span>
-          <button type="button" onClick={() => setType('')} className={'border px-2 py-0.5 text-xs ' + (!type ? 'border-accent text-accent' : 'border-line2 text-muted')}>全部 {hits.length}</button>
-          {DOC_TYPE_ORDER.map((t) => <button key={t} type="button" onClick={() => setType(t)} className={'border px-2 py-0.5 text-xs ' + (type === t ? 'border-accent text-accent' : 'border-line2 text-muted')}>{DOC_TYPE_LABEL[t]} {counts[t] ?? 0}</button>)}
+          <button type="button" aria-pressed={!type} onClick={() => setType('')} className={'rounded-[var(--r-sm)] border px-2 py-0.5 text-xs ' + (!type ? 'border-accent/50 bg-accent/10 text-ink' : 'border-line bg-panel2 text-muted hover:text-ink')}>全部 {hits.length}</button>
+          {DOC_TYPE_ORDER.map((t) => <button key={t} type="button" onClick={() => setType(t)} aria-pressed={type === t} className={'rounded-[var(--r-sm)] border px-2 py-0.5 text-xs ' + (type === t ? 'border-accent/50 bg-accent/10 text-ink' : 'border-line bg-panel2 text-muted hover:text-ink')}>{DOC_TYPE_LABEL[t]} {counts[t] ?? 0}</button>)}
         </div>
       </div>
 
@@ -82,23 +82,23 @@ export default function SearchClient({ seasons, current, tags }: { seasons: { id
         {docs && !active && (
           <div className="text-sm text-muted">
             已载入 <span className="num text-ink">{docs.length}</span> 条记录。试试：
-            {EXAMPLES.map((e) => <button key={e} type="button" onClick={() => setQ(e)} className="ml-2 border border-line2 px-2 text-xs hover:border-accent hover:text-accent">{e}</button>)}
+            {EXAMPLES.map((e) => <button key={e} type="button" onClick={() => setQ(e)} className="chip ml-2 hover:border-line2 hover:text-accent">{e}</button>)}
             <p className="mt-2 text-xs text-dim">名称支持拼音全拼与首字母（如 yinhui、yh），以及常见简称。排序：名称命中 &gt; 标签命中 &gt; 效果文本命中。机制标签对干员按特质解析组件打标，对盟约/策略/装备/机变按效果文本规则打标（规则见标签悬停说明）。</p>
           </div>
         )}
         {docs && active && !hits.length && <p className="text-sm text-muted">没有匹配结果。</p>}
         {grouped.map(([t, list]) => (
           <section key={t} className="mb-6">
-            <h2 className="mb-2 border-b border-line pb-1 text-sm font-semibold">{DOC_TYPE_LABEL[t]} <span className="num text-xs text-muted">{list.length}</span></h2>
-            <ul className="divide-y divide-line border border-line bg-panel">
+            <h2 className="mb-2 text-sm font-semibold">{DOC_TYPE_LABEL[t]} <span className="num text-xs text-muted">{list.length}</span></h2>
+            <ul className="divide-y divide-line overflow-hidden rounded-[var(--r-lg)] border border-line bg-panel">
               {list.slice(0, 200).map((h) => (
                 <li key={h.doc.id}>
-                  <Link href={h.doc.h} className="block px-3 py-2 hover:bg-accent/5">
+                  <Link href={h.doc.h} className="block px-3 py-2.5 hover:bg-panel2">
                     <div className="flex flex-wrap items-baseline gap-2">
                       {/* eslint-disable-next-line @next/next/no-img-element */}{h.doc.im && <img src={h.doc.im} alt="" loading="lazy" className="th self-center" />}<span className="font-medium text-ink">{h.doc.n}</span>
                       <span className="text-[11px] text-muted">{h.doc.s}</span>
                       {h.doc.al && <span className="text-[11px] text-dim">别名 {h.doc.al.join('、')}</span>}
-                      {h.doc.g.map((g) => <span key={g} className={'border px-1 text-[10px] ' + (sel.includes(g) ? 'border-accent text-accent' : 'border-line2 text-dim')}>{g}</span>)}
+                      {h.doc.g.map((g) => <span key={g} className={'tg ' + (sel.includes(g) ? 'a' : '')}>{g}</span>)}
                     </div>
                     {h.doc.x && <div className="mt-0.5 text-xs text-muted"><Highlight text={h.doc.x.replace(/\n/g, ' ')} q={q} /></div>}
                   </Link>

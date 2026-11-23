@@ -19,7 +19,7 @@ export default function BossHpTable({ modes, rows, initial = 0 }: { modes: { id:
       </label>
       <div className="max-w-full overflow-x-auto border border-line bg-panel">
         <table className="tbl">
-          <thead><tr><th>领袖</th><th className="text-right">生命值</th><th className="text-right"><span className="text-[#ff9a9a]">隐秘核心</span> 生命值</th></tr></thead>
+          <thead><tr><th>领袖</th><th className="text-right">生命值</th><th className="text-right"><span className="text-accent2">隐秘核心</span> 生命值</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.href}>
@@ -31,7 +31,7 @@ export default function BossHpTable({ modes, rows, initial = 0 }: { modes: { id:
                   </a>
                 </td>
                 <td className="num text-right">{fmt(r.hp[i])}</td>
-                <td className="num text-right">{r.hidden ? <a href={r.hidden.href} className="text-[#ff9a9a] hover:underline">{fmt(r.hidden.hp[i])}</a> : <span className="text-dim">无</span>}</td>
+                <td className="num text-right">{r.hidden ? <a href={r.hidden.href} className="text-accent2 hover:underline">{fmt(r.hidden.hp[i])}</a> : <span className="text-dim">无</span>}</td>
               </tr>
             ))}
           </tbody>

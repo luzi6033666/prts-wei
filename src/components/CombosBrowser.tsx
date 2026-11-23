@@ -7,7 +7,7 @@ import { FilterBar, Seg, Select } from './filters';
 
 const ORDER = ['S', 'A', 'conditional', 'B', 'C', 'not_recommended'];
 const TONE: Record<string, string> = { S: 'tg a', A: 'tg a', B: 'tg y', C: 'tg', conditional: 'tg y', not_recommended: 'tg w' };
-const PAGE = 30;
+const PAGE = 12;
 
 /** Pair list loaded from /derived-data/<season>/pairs.json; renders PAGE rows per grade until expanded. */
 export default function CombosBrowser({ season }: { season: string }) {
@@ -46,11 +46,11 @@ export default function CombosBrowser({ season }: { season: string }) {
         if (!rows.length) return null;
         const shown = open[g] ? rows : rows.slice(0, PAGE);
         return (
-          <section key={g} className="mt-6">
-            <h2 className="mb-2 border-b border-line pb-1 text-base font-semibold">{data.grades[g]} <span className="num text-xs text-muted">{rows.length} 组</span></h2>
-            <ul className="space-y-2">
+          <section key={g} className="mt-8">
+            <h2 className="mb-3 text-base font-semibold">{data.grades[g]} <span className="num text-xs font-normal text-dim">{rows.length} 组</span></h2>
+            <ul className="grid items-start gap-2 lg:grid-cols-2">
               {shown.map((p) => (
-                <li key={p.a + p.b} id={(p.a + '-' + p.b).replace(/\./g, '_')} className="border border-line bg-panel p-3 text-xs">
+                <li key={p.a + p.b} id={(p.a + '-' + p.b).replace(/\./g, '_')} className="rounded-[var(--r-lg)] border border-line bg-panel p-3 text-xs">
                   <div className="flex flex-wrap items-center gap-2">
                     {chip(p.a)}<span className="text-muted">+</span>{chip(p.b)}
                     <span className={TONE[p.g] ?? 'tg'}>{data.grades[p.g]}</span>
@@ -74,7 +74,7 @@ export default function CombosBrowser({ season }: { season: string }) {
               ))}
             </ul>
             {rows.length > PAGE && (
-              <button type="button" onClick={() => setOpen((o) => ({ ...o, [g]: !o[g] }))} className="mt-2 border border-line2 px-3 py-1 text-xs text-accent hover:border-accent">
+              <button type="button" onClick={() => setOpen((o) => ({ ...o, [g]: !o[g] }))} className="btn mt-3 w-full text-sm">
                 {open[g] ? '收起' : '展开全部 ' + rows.length + ' 组'}
               </button>
             )}

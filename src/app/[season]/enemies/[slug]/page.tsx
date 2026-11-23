@@ -33,7 +33,7 @@ function Abilities({ list }: { list: { text: string; title: boolean }[] }) {
   return (
     <ul className="space-y-1.5 text-sm">
       {list.map((a, i) => a.title
-        ? <li key={i} className="pt-2 font-semibold text-[#ff9a9a]">{a.text}</li>
+        ? <li key={i} className="pt-2 font-semibold text-accent2">{a.text}</li>
         : <li key={i} className="border-l-2 border-line2 pl-2"><GameText text={a.text} /></li>)}
     </ul>
   );
@@ -64,10 +64,10 @@ export default async function Page({ params }: P) {
   const modeName = new Map(d.modes.map((m) => [m.id, m.name]));
   const ix = enemyIndex(d);
   const icon = assetPath(season, 'enemy', (boss ?? enemy)!.enemyId);
-  const head = (name: string, sub: ReactNode, kicker: string) => (
+  const head = (name: string, sub: ReactNode, kicker = 'ENEMY · 敌人') => (
     <PageHead kicker={kicker} title={<span className="flex items-center gap-3">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {icon ? <img src={icon} alt="" width={56} height={56} className="bg-panel2" /> : <span className="grid h-14 w-14 place-items-center bg-panel2 text-dim">{name.slice(0, 1)}</span>}
+      {icon ? <img src={icon} alt="" width={56} height={56} className="rounded-[var(--r-md)] border border-line bg-panel2" /> : <span className="grid h-14 w-14 place-items-center rounded-[var(--r-md)] bg-panel2 text-dim">{name.slice(0, 1)}</span>}
       <span>{name}</span></span>} sub={sub} />
   );
 
@@ -80,19 +80,19 @@ export default async function Page({ params }: P) {
       <div>
         {head(boss.name, <span className="flex flex-wrap items-center gap-2">
           <Tag tone="accent">领袖</Tag>
-          {boss.isHidingBoss && <span className="tg" style={{ color: '#ff9a9a', borderColor: '#ff9a9a99' }}>隐秘核心形态</span>}
+          {boss.isHidingBoss && <span className="tg y">隐秘核心形态</span>}
           {boss.damageType.map((x) => <Tag key={x}>{DAMAGE_LABEL[x] ?? x}伤害</Tag>)}
           {pair && <a className="lnk text-xs" href={enemyHref(season, bossSlug(pair))}>{boss.isHidingBoss ? '→ 常规形态' : '→ 隐秘核心形态'}</a>}
           <a className="lnk text-xs" href={'/' + season + '/enemies/'}>← 领袖与敌人</a>
-        </span>, boss.isHidingBoss ? 'LEADER · HIDDEN CORE' : 'LEADER')}
+        </span>, 'ENEMY · 领袖')}
         <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
           <div>
-            <Section title="能力" code="01" note="解包敌人图鉴 abilityList（本模式专用条目）"><Abilities list={boss.abilities} /></Section>
+            <Section title="能力" code="01" note="游戏内敌人图鉴的能力条目（这个模式专用的版本）"><Abilities list={boss.abilities} /></Section>
             {boss.description && <Section title="图鉴描述" code="02"><p className="whitespace-pre-line text-sm text-muted">{boss.description}</p></Section>}
-            <Section title="出场" code="03" note="battleDataDict：该回合从候选领袖中选出一名（各候选 weight 均为 10，抽取规则未核实）">
+            <Section title="出场" code="03" note="这一回合从候选领袖里抽一名，每名权重都是 10，抽法没核实">
               {byRound.size ? <ul className="space-y-2 text-sm">{[...byRound.entries()].map(([k, ids]) => <li key={k}><span className="text-ink">{k}</span><div className="text-xs text-muted">{modesText(ids, d.modes)}</div></li>)}</ul> : <Missing reason="battleDataDict 中未出场" />}
             </Section>
-            <Section title="各模式生命值" code="04" note={'bloodDataDict；与 PRTS 比对 ' + boss.hpCheck.matched + '/' + boss.hpCheck.compared + ' 一致'}>
+            <Section title="各模式生命值" code="04" note={'与 PRTS 比对 ' + boss.hpCheck.matched + '/' + boss.hpCheck.compared + ' 一致'}>
               <TableWrap>
                 <table className="tbl">
                   <thead><tr><th>模式</th><th className="text-right">生命值</th>{pair && <th className="text-right">{boss.isHidingBoss ? '常规形态' : '隐秘核心'}</th>}<th>备注</th></tr></thead>
@@ -104,7 +104,7 @@ export default async function Page({ params }: P) {
                         <tr key={m.id} className={unused ? 'text-dim' : ''}>
                           <td className="whitespace-nowrap">{m.name}</td>
                           <td className="num text-right">{fmtInt(boss.hp[m.id])}</td>
-                          {pair && <td className="num text-right" style={!boss.isHidingBoss && ph !== null ? { color: '#ff9a9a' } : undefined}>{ph === null ? '—' : fmtInt(ph)}</td>}
+                          {pair && <td className="num text-right" style={!boss.isHidingBoss && ph !== null ? { color: 'var(--color-accent2)' } : undefined}>{ph === null ? '—' : fmtInt(ph)}</td>}
                           <td className="text-xs">{unused ? '表内有值，但该模式不出场' : ''}</td>
                         </tr>
                       );
@@ -112,17 +112,17 @@ export default async function Page({ params }: P) {
                   </tbody>
                 </table>
               </TableWrap>
-              {boss.appearances.some((a) => !(a.modeId in boss.hp)) && <p className="mt-2 text-xs text-dim">{modesText(boss.appearances.filter((a) => !(a.modeId in boss.hp)).map((a) => a.modeId), d.modes)}：出场但 bloodDataDict 无该模式数值，生命值未知。</p>}
+              {boss.appearances.some((a) => !(a.modeId in boss.hp)) && <p className="mt-2 text-xs text-dim">{modesText(boss.appearances.filter((a) => !(a.modeId in boss.hp)).map((a) => a.modeId), d.modes)}：会出场，但游戏数据里没有这个模式的生命值，未知。</p>}
             </Section>
           </div>
           <aside className="space-y-6">
             <Section title="属性" code="05">
-              {boss.stats ? <Stats s={boss.stats} hideHp note="enemy_database 等级 0 的数据库值（数据库生命值不适用，生命值见各模式表）。卫戍协议是否按模式缩放攻击、防御等未核实（modeFactorInfo / difficultyFactorInfo 为空表）。" /> : <Missing reason="数据库无记录" />}
+              {boss.stats ? <Stats s={boss.stats} hideHp note="敌人数据库 0 级的数值（数据库的生命值不适用，生命值看左边各模式表）。卫戍协议是否按模式调整攻击、防御等，没核实，相关的缩放表是空的。" /> : <Missing reason="数据库无记录" />}
               {boss.stats && boss.stats.levelOverrides.length > 0 && (
                 <div className="mt-3 text-xs">
                   <div className="mb-1 text-muted">关卡文件覆写</div>
                   <ul className="space-y-1">{boss.stats.levelOverrides.map((o) => <li key={o.levelId}><span className="num text-dim">{o.levelId}</span>：{Object.entries(o.attrs).map(([k, v]) => (STAT_LABEL[k] ?? k) + ' ' + v).join('，')}</li>)}</ul>
-                  <p className="mt-1 text-dim">_s 结尾为个人模拟使用的关卡，无后缀为联合模拟使用的关卡（按 battleDataDict 引用关系）。</p>
+                  <p className="mt-1 text-dim">_s 结尾的是个人模拟用的关卡，没有后缀的是联合模拟用的（从游戏数据的引用关系看出）。</p>
                 </div>
               )}
             </Section>
@@ -146,18 +146,18 @@ export default async function Page({ params }: P) {
         {e.enemyLevel && <Tag>{ENEMY_LEVEL_LABEL[e.enemyLevel] ?? e.enemyLevel}</Tag>}
         {e.damageType.map((x) => <Tag key={x}>{DAMAGE_LABEL[x] ?? x}伤害</Tag>)}
         <a className="lnk text-xs" href={'/' + season + '/enemies/'}>← 领袖与敌人</a>
-      </span>, 'ENEMY')}
+      </span>, 'ENEMY · 敌人')}
       <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
         <div>
-          <Section title="能力" code="01" note="解包敌人图鉴 abilityList"><Abilities list={e.abilities} /></Section>
+          <Section title="能力" code="01" note="游戏内敌人图鉴的能力条目"><Abilities list={e.abilities} /></Section>
           {e.description && <Section title="图鉴描述" code="02"><p className="whitespace-pre-line text-sm text-muted">{e.description}</p></Section>}
           {e.special.length > 0 && (
-            <Section title="特训敌人" code="03" note="enemyInfoDict / specialEnemyInfoDict">
+            <Section title="特训敌人" code="03">
               <ul className="space-y-3 text-sm">
                 {e.special.map((x) => (
                   <li key={x.type} className="border-l-2 border-line2 pl-3">
                     <div><a className="lnk" href={'/' + season + '/enemies/#type-' + x.type}>{x.typeName}</a> · {x.role === 'main' ? '主敌人' : '随行敌人'}</div>
-                    {x.role === 'main' && <div className="text-xs text-muted">随机权重 <span className="num">{x.randomWeight}</span> · isInFirstHalf <span className="num">{String(x.isInFirstHalf)}</span>（{x.isInFirstHalf ? '前半' : '后半'}，含义推测）</div>}
+                    {x.role === 'main' && <div className="text-xs text-muted">随机权重 <span className="num">{x.randomWeight}</span> · 出现在{x.isInFirstHalf ? '前半' : '后半'}<span className="text-dim" title={'isInFirstHalf = ' + String(x.isInFirstHalf)}>（字段含义是推测的）</span></div>}
                     {!!x.attachedNormal?.length && <div className="text-xs">随行普通敌人：{join(x.attachedNormal)}</div>}
                     {!!x.attachedElite?.length && <div className="text-xs">随行精英敌人：{join(x.attachedElite)}</div>}
                     {x.attachedTo.length > 0 && <div className="text-xs">作为随行出现于：{x.attachedTo.map((a, i) => <span key={a.enemyId + a.as}>{i > 0 && '、'}{link(a.enemyId)}<span className="text-dim">（{a.as === 'normal' ? '普通' : '精英'}）</span></span>)}</div>}
@@ -167,13 +167,13 @@ export default async function Page({ params }: P) {
             </Section>
           )}
           {e.bounty.length > 0 && (
-            <Section title="悬赏" code="04" note="机变阶段·敌人轮选：效果 ID 的 effectBuffInfoDataDict 中 enemy_id 指向本敌人">
+            <Section title="悬赏" code="04" note="机变阶段·敌人轮选里指向这个敌人的悬赏">
               <ul className="space-y-1 text-sm">
                 {e.bounty.map((b) => { const ev = evById.get(b.eventId); return (
                   <li key={b.effectId}>
                     <a className="lnk" href={'/' + season + '/events/#' + encodeURIComponent(b.eventId)}>{ev?.name ?? b.eventId}</a>
                     {b.coin != null && <span className="text-xs text-muted"> · 击倒奖励 <span className="num">{b.coin}</span> 资金</span>}
-                    {b.variant && <span className="text-xs text-dim"> · 变体 <span className="num">{b.effectId}</span>（_e 后缀效果，该悬赏文本未提及本敌人；用途未知）</span>}
+                    {b.variant && <span className="text-xs text-dim"> · 变体 <span className="num">{b.effectId}</span>（另一版本的效果，悬赏文本里没提这个敌人，用途未知）</span>}
                   </li>); })}
               </ul>
             </Section>
@@ -181,9 +181,9 @@ export default async function Page({ params }: P) {
         </div>
         <aside className="space-y-6">
           <Section title="属性" code="05">
-            {e.stats ? <Stats s={e.stats} note={'enemy_database 等级 0 的数据库值，单一来源（PRTS 敌方资料未列属性）。卫戍协议中是否按模式/回合缩放未核实。' + (e.stats.autochessOverride ? '' : '')} /> : <Missing reason="数据库无记录" />}
-            {e.stats?.autochessOverride && <p className="mt-2 text-xs">卫戍协议敌人数据覆写（level_autochess_enemy_data）：{Object.entries(e.stats.autochessOverride).map(([k, v]) => (STAT_LABEL[k] ?? k) + ' ' + v).join('，')}</p>}
-            {e.randomAttr && <div className="mt-3"><KV rows={[['飞行单位（随机表）', e.randomAttr.isFlyEnemy ? '是' : '否'], ['enemyBattleEffectivenessFactor', <span key="f" className="num">{e.randomAttr.enemyBattleEffectivenessFactor}</span>], ['附带敌人', e.randomAttr.extraEnemyKeyList?.length ? join(e.randomAttr.extraEnemyKeyList) : '—']]} /><p className="mt-1 text-xs text-dim">randomEnemyAttributeDict 原值，factor 的用途未核实。</p></div>}
+            {e.stats ? <Stats s={e.stats} note="敌人数据库 0 级的数值，只有这一个来源（PRTS 敌方资料没列属性）。卫戍协议里是否按模式或回合调整，没核实。" /> : <Missing reason="数据库无记录" />}
+            {e.stats?.autochessOverride && <p className="mt-2 text-xs">卫戍协议里的覆写值：{Object.entries(e.stats.autochessOverride).map(([k, v]) => (STAT_LABEL[k] ?? k) + ' ' + v).join('，')}</p>}
+            {e.randomAttr && <div className="mt-3"><KV rows={[['飞行单位（随机表）', e.randomAttr.isFlyEnemy ? '是' : '否'], ['战力系数', <span key="f" className="num" title="enemyBattleEffectivenessFactor">{e.randomAttr.enemyBattleEffectivenessFactor}</span>], ['附带敌人', e.randomAttr.extraEnemyKeyList?.length ? join(e.randomAttr.extraEnemyKeyList) : '—']]} /><p className="mt-1 text-xs text-dim">随机敌人表里的原值，战力系数的用途没核实。</p></div>}
           </Section>
           <Section title="来源" code="06"><Provenance p={e} /></Section>
         </aside>

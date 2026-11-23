@@ -21,7 +21,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const bonds = d.bonds.map((b) => ({ id: b.id, name: b.name, kind: b.kind }));
   return (
     <div>
-      <PageHead kicker="STRATEGY INDEX" title="策略图鉴" sub={'共 ' + d.strategies.length + ' 个。“限”表示在部分模式中禁用（解包 inactiveModeIdList）。修订期禁用名单官方尚未公布。'} />
+      <PageHead kicker="STRATEGY INDEX" title="策略图鉴" sub={'共 ' + d.strategies.length + ' 个。标“限”的在部分模式里禁用（按游戏数据）。修订期会禁哪些，官方还没公布。'} />
       <StrategiesBrowser season={season} rows={rows} bonds={bonds} />
     </div>
   );

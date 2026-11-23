@@ -101,9 +101,11 @@ export default async function Page({ params }: P) {
           ) : <Missing reason="没有干员特质涉及该装备" />}
         </Section>
 
-        <Section title={'关联策略（' + strats.length + '）'} code="04">
-          {strats.length ? <div className="flex flex-wrap gap-2">{strats.map((x) => <EntityLink key={x.id} to={href.strat(season, x.id)} img={assetPath(season, 'strat', x.id)} sub={x.initiator ?? undefined}>{x.name}</EntityLink>)}</div> : <Missing reason="无关联策略" />}
-        </Section>
+        {strats.length > 0 ? (
+          <Section title={'关联策略（' + strats.length + '）'} code="04">
+            <div className="flex flex-wrap gap-2">{strats.map((x) => <EntityLink key={x.id} to={href.strat(season, x.id)} img={assetPath(season, 'strat', x.id)} sub={x.initiator ?? undefined}>{x.name}</EntityLink>)}</div>
+          </Section>
+        ) : <p className="mt-10 text-sm text-dim">没有策略提到这件装备。</p>}
 
         {mech.length > 0 && (
           <Section title="相关机制条目" code="05" note="来自机制研究层；“客户端模板确认”也没实测过">

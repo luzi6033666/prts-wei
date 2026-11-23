@@ -50,7 +50,7 @@ function Archetype({ season, d, it, lu }: { season: string; d: V; it: MultiArche
   const st = it.strategyId ? d.strategies.find((s) => s.id === it.strategyId) : undefined;
   const l = lu?.converted ?? lu?.base ?? null;
   return (
-    <article id={it.id} className="scroll-mt-16 border border-line bg-panel p-3">
+    <article id={it.id} className="scroll-mt-16 rounded-[var(--r-lg)] border border-line bg-panel p-4">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h3 className="text-base font-semibold">{it.name}</h3>
         {it.aliases.length > 0 && <span className="text-xs text-dim">又名 {it.aliases.join('、')}</span>}
@@ -65,6 +65,32 @@ function Archetype({ season, d, it, lu }: { season: string; d: V; it: MultiArche
           <span key={i}>{i > 0 && '；'}{c.opId ? <a className="inline-flex items-center gap-1 align-middle lnk" href={href.op(season, c.opId)}><Thumb season={season} kind="op" id={c.opId} />{c.op}</a> : c.op} → 【{bond.get(c.bondId)?.name}】</span>
         ))}</div>
       )}
+      <div className="mt-3">
+        {!lu ? <Missing reason="引擎阵容还没算出来" /> : !l ? <Missing reason={lu.baseInfeasible ?? '引擎没有找到阵容'} /> : (
+          <>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-[var(--r-md)] bg-panel2 px-3 py-2 text-xs text-muted" data-multi-summary>
+              <span className="text-dim">{lu.converted ? '引擎阵容（含转职）' : '引擎阵容'}</span>
+              <span className="flex flex-wrap items-center gap-1">{l.opIds.map((id) => <a key={id} href={href.op(season, id)} title={op.get(id)?.name}><Thumb season={season} kind="op" id={id} /></a>)}</span>
+              <span>典型叠层 <b className="num text-ink">{l.stackTypical}</b>/回合 · 资金 <b className="num text-ink">{l.cost}</b> · 激活 <b className="num text-ink">{l.activeBondIds.length}</b> 个盟约</span>
+            </div>
+            <details className="mt-2">
+              <summary className="text-sm text-accent">阵容详情和转职安排</summary>
+              <div className="mt-2">
+            <LineupCard season={season} l={l} title={lu.converted ? '引擎阵容（含变形同构体转职）' : '引擎阵容'} />
+            {lu.converted && lu.conversions.length > 0 && (
+              <div className="mt-2 text-xs text-muted">
+                <div>转职安排：{lu.conversions.map((c, i) => (
+                  <span key={i}>{i > 0 && '；'}<a className="inline-flex items-center gap-1 align-middle lnk" href={href.op(season, c.opId)}><Thumb season={season} kind="op" id={c.opId} />{op.get(c.opId)?.name}</a> 携带 变形同构体 + {c.equipId ? <a className="inline-flex items-center gap-1 align-middle lnk" href={href.equip(season, c.equipId)}><Thumb season={season} kind="equip" id={c.equipId} />{eq.get(c.equipId)?.name}</a> : '对应装备'} → 视为【{bond.get(c.bondId)?.name}】</span>
+                ))}</div>
+                {lu.isomorphs && <div className="mt-1 text-dim">变形同构体按 {lu.isomorphs.assumed} 件计（假设：{lu.isomorphs.why}）。不转职时的阵容：{lu.base ? `典型叠层 ${lu.base.stackTypical}/回合，${lu.base.feasible ? '可激活全部目标盟约' : '无法激活全部目标盟约'}` : '无'}。</div>}
+              </div>
+            )}
+            {!lu.converted && lu.isomorphs && <p className="mt-2 text-xs text-dim">变形同构体按 {lu.isomorphs.assumed} 件试过，转职没有让阵容更好，所以不安排。</p>}
+              </div>
+            </details>
+          </>
+        )}
+      </div>
       <details className="mt-2">
         <summary className="cursor-pointer text-sm text-accent">玩家结论原文（{it.claims.length}）</summary>
         <ul className="mt-2 space-y-2">
@@ -76,22 +102,6 @@ function Archetype({ season, d, it, lu }: { season: string; d: V; it: MultiArche
           ))}
         </ul>
       </details>
-      <div className="mt-3">
-        {!lu ? <Missing reason="引擎阵容还没算出来" /> : !l ? <Missing reason={lu.baseInfeasible ?? '引擎没有找到阵容'} /> : (
-          <>
-            <LineupCard season={season} l={l} title={lu.converted ? '引擎阵容（含变形同构体转职）' : '引擎阵容'} />
-            {lu.converted && lu.conversions.length > 0 && (
-              <div className="mt-2 text-xs text-muted">
-                <div>转职安排：{lu.conversions.map((c, i) => (
-                  <span key={i}>{i > 0 && '；'}<a className="inline-flex items-center gap-1 align-middle lnk" href={href.op(season, c.opId)}><Thumb season={season} kind="op" id={c.opId} />{op.get(c.opId)?.name}</a> 携带 变形同构体 + {c.equipId ? <a className="inline-flex items-center gap-1 align-middle lnk" href={href.equip(season, c.equipId)}><Thumb season={season} kind="equip" id={c.equipId} />{eq.get(c.equipId)?.name}</a> : '对应装备'} → 视为【{bond.get(c.bondId)?.name}】</span>
-                ))}</div>
-                {lu.isomorphs && <div className="mt-1 text-dim">变形同构体按 {lu.isomorphs.assumed} 件计（假设：{lu.isomorphs.why}）。不转职时的阵容：{lu.base ? `典型叠层 ${lu.base.stackTypical}/回合，${lu.base.feasible ? '可激活全部目标盟约' : '无法激活全部目标盟约'}` : '无'}。</div>}
-              </div>
-            )}
-            {!lu.converted && lu.isomorphs && <p className="mt-2 text-xs text-dim">变形同构体按 {lu.isomorphs.assumed} 件试过，转职没有让阵容更好，所以不安排。</p>}
-          </>
-        )}
-      </div>
     </article>
   );
 }
@@ -115,10 +125,10 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       </div>
       <Section title="变形同构体转职对照" code="00"><ConversionTable season={season} d={d} /></Section>
       <Section title={`转职流派（${conv.length}）`} code="01" note="变形同构（大变）与森蚺（大丑）">
-        <div className="space-y-3">{conv.map((it) => <Archetype key={it.id} season={season} d={d} it={it} lu={lu?.items[it.id]} />)}</div>
+        <div className="grid items-start gap-3 lg:grid-cols-2">{conv.map((it) => <Archetype key={it.id} season={season} d={d} it={it} lu={lu?.items[it.id]} />)}</div>
       </Section>
       <Section title={`其他多盟约流派（${rest.length}）`} code="02" note="按结论条数从多到少">
-        <div className="space-y-3">{rest.map((it) => <Archetype key={it.id} season={season} d={d} it={it} lu={lu?.items[it.id]} />)}</div>
+        <div className="grid items-start gap-3 lg:grid-cols-2">{rest.map((it) => <Archetype key={it.id} season={season} d={d} it={it} lu={lu?.items[it.id]} />)}</div>
       </Section>
       <p className="mt-4 text-xs text-dim">{f._meta.note} 生成：{f._meta.from}{lu ? '；引擎阵容 ' + lu._meta.generatedAt.slice(0, 10) : ''}。</p>
     </div>

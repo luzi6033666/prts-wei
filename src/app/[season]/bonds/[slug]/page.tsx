@@ -174,7 +174,7 @@ export default async function Page({ params }: P) {
       <aside className="lg:pt-8">
         <Panel title="激活条件" code="ACT">
           <KV rows={[
-            ['激活人数', <span key="c" className="num text-lg text-accent">{b.activation.count}</span>],
+            ['激活人数', <span key="c" className="num font-medium">{b.activation.count}</span>],
             ['阶段人数', b.activation.phaseCounts.length ? <span key="p" className="num">{b.activation.phaseCounts.join(' / ')}</span> : <Missing key="p" reason="表内为空" />],
             ['判定范围', cond ? <span key="d">{CONDITION_LABEL[cond] ?? '含义未知'}<GuessBadge title="含义由字段名与效果文本对照推测，没实测过" /></span> : <Missing key="d" reason="未收录" />],
             ['整备区计入', b.activation.activeInDeck === null || b.activation.activeInDeck === undefined ? <Missing key="i" /> : <span key="i">{b.activation.activeInDeck ? '是' : '否'}</span>],
