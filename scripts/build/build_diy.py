@@ -328,19 +328,19 @@ def main():
 
     rules = [
         {'id': 'slots', 'title': '槽位', 'status': 'confirmed', 'confidence': 'B', 'crossVerified': True,
-         'text': f"第Ⅴ阶、第Ⅵ阶各 {sum(1 for s in slots if s['tier'] == 5)} / {sum(1 for s in slots if s['tier'] == 6)} 个自选槽位（charShopChessDatas 中 chessType=DIY 的 chess_char_5_diy*/chess_char_6_diy*），共 {len(slots)} 个。",
+         'text': f"第Ⅴ阶 {sum(1 for s in slots if s['tier'] == 5)} 个、第Ⅵ阶 {sum(1 for s in slots if s['tier'] == 6)} 个自选槽位，共 {len(slots)} 个。",
          'sources': [src('src-gd-kengxxiao', 'charShopChessDatas (chessType=DIY)'), src('src-prts-overview')]},
         {'id': 'per-run-limit', 'title': '每局可带人数', 'status': 'confirmed', 'confidence': 'B', 'crossVerified': True,
-         'text': '每局开始时从每阶各选 0~2 名已配置的自选干员，至多 4 名；未选择的不会出现在本局（constData.diyCharLimitForLevels = {"5": 2, "6": 2}）。选择时机在选完开局策略之后。',
+         'text': '每局开始时从每阶各选 0~2 名已配置的自选干员，最多 4 名，没选的这局不会出现。在选完开局策略之后选。',
          'sources': [src('src-gd-kengxxiao', 'constData.diyCharLimitForLevels'), src('src-prts-overview'), src('src-prts-main')]},
         {'id': 'eligibility', 'title': '谁可以被自选', 'status': 'confirmed', 'confidence': 'B', 'crossVerified': True,
-         'text': '玩家自身持有的 6★ 干员（不是固定名单，按持有情况决定）。两阶槽位都只收 6★：diyChessDict 中 12 个槽位的值均为 TIER_6；PRTS 原文“玩家可以选择自身持有的6★干员加入自选编队”。',
+         'text': '玩家自己持有的 6★ 干员，不是固定名单，看持有情况。两阶的槽位都只收 6★（游戏数据里 12 个槽位都限定 6★），PRTS 原文“玩家可以选择自身持有的6★干员加入自选编队”。',
          'sources': [src('src-gd-kengxxiao', 'diyChessDict'), src('src-prts-overview')]},
         {'id': 'exclude-fixed', 'title': '已在固定名单中的干员不可自选', 'status': 'confirmed', 'confidence': 'C', 'crossVerified': False,
-         'text': f"不可自选加入已在本赛季固定名单中的干员（本赛季固定名单含 {n6_fixed} 名 6★，已从候选中排除）。",
+         'text': f"已经在本赛季固定名单里的干员不能自选（固定名单里有 {n6_fixed} 名 6★，已从候选中去掉）。",
          'sources': [src('src-prts-overview')]},
         {'id': 'system-chars', 'title': '罗德岛特派高级资深干员', 'status': 'confirmed', 'confidence': 'B', 'crossVerified': True,
-         'text': f"系统提供的 {len(system)} 名“罗德岛特派高级资深干员”（constData.systemCustomChar）也可自选，无需持有；其技能携带规则与系统补位时一致（PRTS 原文，具体规则见 PRTS）。",
+         'text': f"系统提供的 {len(system)} 名“罗德岛特派高级资深干员”也能自选，不用持有。技能的携带规则和系统补位时一样（PRTS 原文，细节见 PRTS）。",
          'sources': [src('src-gd-kengxxiao', 'constData.systemCustomChar'), src('src-prts-overview')]},
         {'id': 'states', 'title': '养成状态', 'status': 'confirmed', 'confidence': 'B', 'crossVerified': True,
          'text': '初始：精英2 Lv.1，技能 4 级，无模组；精锐（三合一）：精英2 Lv.60，技能 7 级，模组 Stg.1（Ⅴ阶）/ Stg.3（Ⅵ阶）。与同阶固定干员相同。装备栏 2。',
@@ -349,22 +349,23 @@ def main():
          'text': 'PRTS 写明“自身已持有的干员”会按实际养成状态获得额外属性加成（精英1 Lv.1：攻/防 +5%；精英2 Lv.1：攻 +10%、防 +5%、生命 +5%；精英2 Lv.60：三项各 +10%），潜能按自身持有状态。自选干员必然为自持有（系统干员除外），推断同样适用；未见单独说明。',
          'sources': [src('src-prts-main'), src('src-prts-overview')]},
         {'id': 'price', 'title': '价格', 'status': 'inferred', 'confidence': 'B', 'crossVerified': False,
-         'text': '解包没有自选干员单独的价格字段；shopCharChessInfoData 按阶给价，Ⅴ/Ⅵ阶均为购买 4、出售 1，推断自选槽位同样适用。',
+         'text': '游戏数据里没有自选干员单独的价格，商店按阶定价，Ⅴ/Ⅵ阶都是买 4、卖 1，推断自选槽位一样。',
          'sources': [src('src-gd-kengxxiao', 'shopCharChessInfoData')]},
         {'id': 'trait', 'title': '特质', 'status': 'confirmed', 'confidence': 'B', 'crossVerified': True,
-         'text': '自选干员没有卫戍协议特质：解包中自选棋子的 desc 为占位值 "error"（精锐为 null），PRTS 原文“甄选加入的干员不会拥有任何特质”。',
+         'text': '自选干员没有卫戍协议特质：游戏数据里自选棋子的特质描述是占位值 "error"（精锐态为空），PRTS 原文“甄选加入的干员不会拥有任何特质”。',
          'sources': [src('src-gd-kengxxiao', 'charChessDataDict.chess_char_*_diy*_a.desc'), src('src-prts-overview')]},
         {'id': 'bonds', 'title': '盟约归属', 'status': 'inferred', 'confidence': 'C', 'crossVerified': True,
-         'text': ('只分配核心盟约（阵营），不分配附加盟约；没有可匹配的核心盟约时分配【协防干员】（PRTS 原文；解包 constData.fallbackBondId = ' + str(fallback) + '）。'
-                  '阵营匹配方式为本站推导：对 character_table 的 mainPower 与每个 subPower，取最具体的一级（teamId > groupId > nationId），'
-                  '在 bondInfoDict.powerIdList 中查找本赛季启用的核心盟约，可得到多个盟约。例：炎 = yan/sui/lungmen/lee/lgd；'
-                  '陈（lungmen/lgd）→ 炎；能天使（lungmen/penguin）→ 无匹配 → 协防干员。'),
+         'text': ('只分配核心盟约（阵营），不分配附加盟约。对不上任何核心盟约时分配【协防干员】（PRTS 原文'
+                  + ('，游戏数据里的兜底盟约也是它' if fallback == 'emptyShip' else '；游戏数据里的兜底盟约是 ' + str(fallback)) + '）。'
+                  '阵营怎么对上盟约是这里推导的：干员的主阵营和每个副阵营各取最具体的一级（小队 > 组织 > 国家/地区），'
+                  '去本赛季启用的核心盟约的阵营列表里找，可能对上多个盟约。例：炎 = yan/sui/lungmen/lee/lgd；'
+                  '陈（lungmen/lgd）→ 炎；能天使（lungmen/penguin）→ 对不上 → 协防干员。'),
          'sources': [src('src-gd-kengxxiao', 'character_table.mainPower/subPower'), src('src-gd-kengxxiao', 'bondInfoDict.powerIdList'),
                      src('src-prts-overview'), src('src-community-corpus', 'skland:6467449'), src('src-community-corpus', 'skland:6456357')]},
         {'id': 'bonds-evidence', 'title': '盟约推导的依据与存疑点', 'status': 'inferred', 'confidence': 'C', 'crossVerified': True,
          'text': ('森空岛两张图片（转录，玩家经验）列出自选干员所属盟约：' + '、'.join(f"{p['short']}《{p['title']}》" for p in posts)
-                  + f"。与本站规则逐人比对：两图都一致 {comm_check['match']} 人，两图有分歧 {len(comm_check['split'])} 人，两图都不一致 {len(comm_check['mismatch'])} 人"
-                  + ('（' + '；'.join(f"{m['name']}：{m['detail']}，本站 {'/'.join(m['derived']) or '协防干员'}" for m in comm_check['split'] + comm_check['mismatch']) + '）' if comm_check['split'] or comm_check['mismatch'] else '')
+                  + f"。和这里的规则逐人比对：两图都一致 {comm_check['match']} 人，两图有分歧 {len(comm_check['split'])} 人，两图都不一致 {len(comm_check['mismatch'])} 人"
+                  + ('（' + '；'.join(f"{m['name']}：{m['detail']}，这里推导为 {'/'.join(m['derived']) or '协防干员'}" for m in comm_check['split'] + comm_check['mismatch']) + '）' if comm_check['split'] or comm_check['mismatch'] else '')
                   + '。6456357 多用昵称（火陈、水陈、大姨等），昵称是对照 6467449 的正式名对应的，因此两图并非完全独立；熊大/熊二分别指星熊还是斩业星熊不确定，按两人整体比对（两人都列于炎）'
                   + '；6467449 末尾称“其余均为协防”，6456357 对阿戈尔/卡西米尔/伊比利亚写“无外援”，两图未列出的干员按协防干员比对。若改用“阵营各级字段都参与匹配”的写法，企鹅物流（penguin）与塔拉（tara）成员会被算作炎/维多利亚，与帖子不符，因此未采用；这些干员在名单中标为“存疑”并给出另一种写法的结果。'
                   + f"固定名单中的 6★ 干员盟约由设计者指定，用本规则复算有 {len(calib['specific'])} 人不一致，仅作参考。"),
@@ -373,7 +374,7 @@ def main():
          'text': '若自选干员所属核心盟约在本局被禁用（缺席），则无法选择该干员。拥有两个核心盟约的干员在其中一个被禁用时能否选择：未知。',
          'sources': [src('src-prts-overview'), src('src-prts-main')]},
         {'id': 'skill', 'title': '技能与模组', 'status': 'unknown', 'confidence': 'D', 'crossVerified': False,
-         'text': '玩家自有干员在自选编队中带哪个技能、模组如何选择：解包 diyChessInfoDict 为空（服务器下发），PRTS 未写明。训练关卡的预设（trainingDiyChessDict）均为 2 技能、潜能 6、带模组，仅说明训练关卡。未知。',
+         'text': '玩家自己的干员在自选编队里带哪个技能、模组怎么选：游戏数据里对应的表是空的（由服务器下发），PRTS 也没写。训练关卡的预设都是 2 技能、潜能 6、带模组，但只说明训练关卡。未知。',
          'sources': [src('src-gd-kengxxiao', 'diyChessInfoDict / trainingData.trainingDiyChessDict')]},
     ]
 
