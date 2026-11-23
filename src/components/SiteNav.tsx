@@ -6,6 +6,9 @@ import ThemeToggle from './ThemeToggle';
 
 export interface NavSeason { id: string; name: string; sequence: string | null; isCurrent: boolean; phase: string }
 
+/** Every season is 卫戍协议: the picker drops that prefix so the part that differs fits a phone header. */
+const shortSeason = (name: string) => name.replace(/^卫戍协议\s*[·：:]\s*/, '');
+
 /**
  * Header (DESIGN.md §5): 56px bar — mark + site name, five primary destinations, season picker and theme switch —
  * and a second row with the pages of the current section as underline tabs.
@@ -88,7 +91,7 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
                 + (sObj && !sObj.isCurrent ? 'border-warn text-warn' : 'border-line2 hover:border-field')}
             >
               {seasons.map((s) => (
-                <option key={s.id} value={s.id}>{s.name}{s.sequence ? ' 序列' + s.sequence : ''}{s.isCurrent ? '（当前）' : '（历史）'}</option>
+                <option key={s.id} value={s.id}>{shortSeason(s.name)}{s.sequence ? ' 序列' + s.sequence : ''}{s.isCurrent ? '' : '（历史）'}</option>
               ))}
             </select>
           </label>

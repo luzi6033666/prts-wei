@@ -229,5 +229,12 @@ main section, main aside, .grid > * { min-width: 0; }
 .tabpanel[hidden] { display: none; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
 
-/* callouts written in page markup as “border-l-2 + tinted ground” (v2): a rounded note with a coloured left edge */
-:where(main) [class*="border-l-2"][class*="bg-"] { border-radius: var(--r-md); border-width: 1px 1px 1px 3px; border-top-color: var(--color-line); border-right-color: var(--color-line); border-bottom-color: var(--color-line); }
+/* callouts written in page markup as “border-l-2 + tinted ground” (v2). Most are provenance notes that repeat what the
+   Prov pill already says, so they render as a quiet grey note (no coloured edge, no tint); only warnings keep colour. */
+:where(main) [class*="border-l-2"][class*="bg-"] { border: 0; border-radius: var(--r-md); background: var(--color-panel2); }
+:where(main) [class*="border-l-2"][class*="bg-"][class*="border-warn"] { background: color-mix(in srgb, var(--color-warn) 7%, var(--color-panel)); box-shadow: inset 3px 0 0 color-mix(in srgb, var(--color-warn) 60%, transparent); }
+
+/* long verbatim quotes: three lines, then “展开” (ClampQuote) */
+.qclamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.qmore { margin-left: 0.25rem; color: var(--color-accent); font-size: 0.75rem; white-space: nowrap; }
+.qmore:hover { text-decoration: underline; text-underline-offset: 3px; }

@@ -13,7 +13,7 @@ export function Picker({ options, placeholder, action, id }: { options: PickOpti
       onSubmit={(e) => { e.preventDefault(); if (v) window.location.assign(v); }}
     >
       <label htmlFor={id} className="sr-only">{placeholder}</label>
-      <select id={id} value={v} onChange={(e) => setV(e.target.value)} className="min-w-0 flex-1 border border-line2 bg-bg px-2 py-2 text-sm text-ink outline-none focus:border-accent">
+      <select id={id} value={v} onChange={(e) => setV(e.target.value)} className="h-9 min-w-0 flex-1 border border-line2 bg-panel px-2 text-sm text-ink outline-none focus:border-accent">
         <option value="">{placeholder}</option>
         {groups.map((g) => (
           <optgroup key={g} label={g}>
@@ -21,7 +21,7 @@ export function Picker({ options, placeholder, action, id }: { options: PickOpti
           </optgroup>
         ))}
       </select>
-      <button type="submit" disabled={!v} className="shrink-0 border border-accent bg-accent/10 px-3 py-2 text-sm text-accent disabled:border-line2 disabled:bg-transparent disabled:text-dim">{action}</button>
+      <button type="submit" disabled={!v} className="btn h-9 shrink-0 disabled:cursor-not-allowed disabled:text-dim">{action}</button>
     </form>
   );
 }

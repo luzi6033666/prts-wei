@@ -12,6 +12,8 @@ import StartFlow from './StartFlow';
  * (ban → 大盟约 → 流派) — the question a player actually arrives with — then the reference areas and the latest
  * community posts. Historical seasons have no guide layer and show the reference entry only.
  */
+const STAT_PATH: Record<string, string> = { 盟约: 'bonds', 干员: 'operators', 策略: 'strategies', 装备: 'equipment' };
+
 export default function SeasonHome({ season }: { season: string }) {
   const { d } = getView(season);
   const s = d.season;
@@ -36,26 +38,34 @@ export default function SeasonHome({ season }: { season: string }) {
 
   return (
     <div>
-      <header className="scan mt-10 md:mt-14">
-        <div className="flex flex-wrap items-center gap-2">
-          <Tag tone={s.isCurrent ? 'accent' : 'warn'}>{s.isCurrent ? '当前赛季' : '历史赛季'}</Tag>
-          <Tag>{PHASE_LABEL[s.phase] ?? s.phase}</Tag>
-        </div>
-        <h1 className="mt-3 text-[32px] leading-tight md:text-[36px]">
-          {s.name}{s.sequence && <span className="ml-2 font-medium text-dim">序列{s.sequence}</span>}
-        </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
-          {start ? '先标 ban，再挑大盟约，最后看这个盟约的流派怎么打。'
-            : '该赛季的可核实游戏数据。'}
-        </p>
-        <dl className="mt-6 grid max-w-xl grid-cols-4 gap-2">
-          {stats.map(([k, v]) => (
-            <div key={k} className="rounded-[var(--r-lg)] border border-line bg-panel px-3 py-2.5">
-              <dt className="text-xs text-dim">{k}</dt>
-              <dd className="num text-xl font-semibold leading-tight text-ink">{v}</dd>
+      <header className="scan mt-6 grid gap-6 md:mt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Tag tone={s.isCurrent ? 'accent' : 'warn'}>{s.isCurrent ? '当前赛季' : '历史赛季'}</Tag>
+            <Tag>{PHASE_LABEL[s.phase] ?? s.phase}</Tag>
+          </div>
+          <h1 className="mt-3 text-[30px] leading-tight md:text-[36px]">
+            {s.name}{s.sequence && <span className="ml-2 font-medium text-dim">序列{s.sequence}</span>}
+          </h1>
+          <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
+            {start ? '先标 ban，再挑大盟约，最后看这个盟约的流派怎么打。'
+              : '该赛季的可核实游戏数据。'}
+          </p>
+          {start && (
+            <div className="mt-5 flex flex-wrap gap-2">
+              <a href="#sf-1" className="btn btn-primary">从标 ban 开始</a>
+              <Link href={'/' + season + '/calculator/'} className="btn">打开阵容计算器</Link>
             </div>
+          )}
+        </div>
+        <div className="grid grid-cols-4 gap-2 md:w-[22rem] md:grid-cols-2" aria-label="本赛季数据量">
+          {stats.map(([k, v]) => (
+            <Link key={k} href={'/' + season + '/' + STAT_PATH[k] + '/'} className="block rounded-[var(--r-lg)] border border-line bg-panel px-3 py-2.5 hover:border-line2">
+              <span className="block text-xs text-dim">{k}</span>
+              <span className="num block text-xl font-semibold leading-tight text-ink">{v}</span>
+            </Link>
           ))}
-        </dl>
+        </div>
       </header>
 
       {!hasGuides && <p className="mt-6 rounded-[var(--r-lg)] border border-warn/40 bg-warn/[0.06] px-4 py-3 text-sm text-warn">该赛季不提供攻略；图鉴为可核实的游戏数据。</p>}

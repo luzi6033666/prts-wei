@@ -65,13 +65,13 @@ export default function StartFlow({ season, data }: { season: string; data: Star
     <div id="start-flow">
       {/* ① */}
       <section className="sec" aria-labelledby="sf-1">
-        <div className="sec-h"><code>①</code><h2 id="sf-1">这一局 ban 了什么</h2><small>点一下标记为被 ban；没有 ban 或不确定就跳过</small></div>
+        <div className="sec-h"><code>1</code><h2 id="sf-1">这一局 ban 了什么</h2><small>点一下标记为被 ban；没有 ban 或不确定就跳过</small></div>
         <div className="grid gap-3 md:grid-cols-[2fr_3fr]">
-          <div className="border border-line bg-panel p-3">
+          <div className="rounded-[var(--r-lg)] border border-line bg-panel p-3">
             <div className="mb-2 text-xs text-muted">大盟约</div>
             <div className="flex flex-wrap gap-1.5">{cores.map((b) => chipBtn(b.id))}</div>
           </div>
-          <div className="border border-line bg-panel p-3">
+          <div className="rounded-[var(--r-lg)] border border-line bg-panel p-3">
             <div className="mb-2 text-xs text-muted">小盟约</div>
             <div className="flex flex-wrap gap-1.5">{adds.map((b) => chipBtn(b.id))}</div>
           </div>
@@ -85,12 +85,12 @@ export default function StartFlow({ season, data }: { season: string; data: Star
 
       {/* ② */}
       <section className="sec" aria-labelledby="sf-2">
-        <div className="sec-h"><code>②</code><h2 id="sf-2">选一个大盟约</h2><small><Prov k="exp" className="mr-1" />卡片上是社区常配的小盟约，被 ban 的越少越靠前</small></div>
+        <div className="sec-h"><code>2</code><h2 id="sf-2">选一个大盟约</h2><small><Prov k="exp" className="mr-1" />卡片上是社区常配的小盟约，被 ban 的越少越靠前</small></div>
         <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5">
           {outlook.map((o) => (
             <button key={o.b.id} type="button" data-core={o.b.id} aria-pressed={core === o.b.id} disabled={!o.available}
               onClick={() => setCore(core === o.b.id ? null : o.b.id)}
-              className={'flex min-w-0 flex-col gap-2 border p-3 text-left transition-colors ' + (!o.available ? 'cursor-not-allowed border-line opacity-40' : core === o.b.id ? 'border-accent bg-accent/10 shadow-[inset_0_3px_0_var(--color-accent)]' : 'border-line bg-panel hover:border-ink')}>
+              className={'flex min-w-0 flex-col gap-2 rounded-[var(--r-lg)] border p-3 text-left transition-colors ' + (!o.available ? 'cursor-not-allowed border-line opacity-40' : core === o.b.id ? 'border-accent bg-accent/10 shadow-[inset_0_3px_0_var(--color-accent)]' : 'border-line bg-panel hover:border-ink')}>
               <span className="flex items-center justify-between gap-2">
                 <BondChip season={season} id={o.b.id} name={o.b.name} kind="core" link={false} />
                 <span className="num shrink-0 text-[11px] text-dim">{o.available ? o.n + ' 流派' : '已被 ban'}</span>
@@ -107,12 +107,12 @@ export default function StartFlow({ season, data }: { season: string; data: Star
 
       {/* ③ */}
       <section className="sec" aria-labelledby="sf-3" id="sf-result">
-        <div className="sec-h"><code>③</code><h2 id="sf-3">{sel ? `【${sel.b.name}】怎么打` : '怎么打'}</h2>{sel && <small><Prov k="exp" className="mr-1" />社区流派，没实测过</small>}</div>
+        <div className="sec-h"><code>3</code><h2 id="sf-3">{sel ? `【${sel.b.name}】怎么打` : '怎么打'}</h2>{sel && <small><Prov k="exp" className="mr-1" />社区流派，没实测过</small>}</div>
         {!sel ? (
-          <p className="border border-dashed border-line2 p-4 text-sm text-muted">在上面选一个大盟约，这里会列出它的流派、几本停几回合、最终阵容和相关指令。</p>
+          <p className="rounded-[var(--r-lg)] bg-panel2 px-4 py-3 text-sm text-muted">选好大盟约后，这里列出它的流派、几本停几回合、最终阵容和相关指令。</p>
         ) : (
           <div className="rise space-y-4" key={sel.b.id}>
-            <div className="border border-line bg-panel p-3 text-sm">
+            <div className="rounded-[var(--r-lg)] border border-line bg-panel p-3 text-sm">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="text-muted">一般叠：</span>
                 {sel.strong.length === 0 && <span className="text-dim">语料中没有明确推荐</span>}
@@ -133,13 +133,13 @@ export default function StartFlow({ season, data }: { season: string; data: Star
             </div>
 
             <div className="grid gap-3 md:grid-cols-2">
-              <div className="border border-line bg-panel p-3 text-sm">
+              <div className="rounded-[var(--r-lg)] border border-line bg-panel p-3 text-sm">
                 <div className="mb-2 flex flex-wrap items-center gap-2 text-muted"><Prov k="data" title="游戏数据：解包 relateBondList" />点名这个盟约的指令</div>
                 {(data.declared[sel.b.id] ?? []).length
                   ? <div className="flex flex-wrap gap-1">{data.declared[sel.b.id].map((s) => <a key={s.id} className="chip" href={`/${season}/strategies/${encodeURIComponent(s.slug)}/#analysis`}>{s.name}</a>)}</div>
                   : <span className="text-xs text-dim">游戏数据里没有指令点名它；上面流派里列的是玩家实际在用的指令。</span>}
               </div>
-              <div className="border border-line bg-panel p-3 text-sm">
+              <div className="rounded-[var(--r-lg)] border border-line bg-panel p-3 text-sm">
                 <div className="mb-2 text-muted">继续</div>
                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                   <a className="lnk" href={bondHref(sel.b.id)}>引擎攻略与阵容 →</a>

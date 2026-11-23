@@ -13,17 +13,30 @@ import { GRADE_LABEL } from '@/engine/synergy';
 
 export const metadata: Metadata = { title: '攻略中心 · GUIDES' };
 
-function QuickCard({ n, title, desc, children }: { n: string; title: string; desc: string; children: React.ReactNode }) {
+function QuickCard({ title, desc, extra, children }: { n?: string; title: string; desc: string; extra?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="frame cut">
-      <div className="cut flex h-full flex-col gap-3 bg-panel p-4">
+    <div className="frame">
+      <div className="flex h-full flex-col gap-3 p-4">
         <div>
-          <h3 className="mt-1 text-base font-semibold">{title}</h3>
-          <p className="mt-1 text-xs text-muted">{desc}</p>
+          <h3 className="text-base font-semibold">{title}</h3>
+          <p className="mt-1 text-[13px] leading-relaxed text-muted">{desc}</p>
+          {extra}
         </div>
         <div className="mt-auto">{children}</div>
       </div>
     </div>
+  );
+}
+
+/** One entry in the 从哪开始 grid: title, one line, arrow. */
+function Entry({ to, title, desc }: { to: string; title: string; desc: string }) {
+  return (
+    <a href={to} className="frame frame-hover group block">
+      <span className="flex h-full flex-col p-4">
+        <span className="flex items-center justify-between gap-2 text-[15px] font-medium text-ink group-hover:text-accent">{title}<span aria-hidden="true" className="text-dim group-hover:text-accent">→</span></span>
+        <span className="mt-1 text-[13px] leading-relaxed text-muted">{desc}</span>
+      </span>
+    </a>
   );
 }
 
@@ -49,39 +62,22 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <PageHead kicker="GUIDES · 攻略中心" title="攻略中心" sub={<><GuideZoneNote /><span className="mt-1 block text-xs text-dim">当前版本 {d.season.name}【序列{d.season.sequence}】· 数据版本 <span className="num">{d.season.dataVersion}</span> · 引擎生成于 <span className="num">{der.meta.generatedAt.slice(0, 10)}</span></span></>} />
 
       <Section code="00" title="从哪开始" note="游戏数据在「图鉴」">
-        <a href={`/${season}/guides/ban/`} className="frame frame-hover cut mb-3 block">
-          <div className="cut flex flex-wrap items-center gap-x-3 gap-y-1 bg-panel p-3">
-            <span className="text-sm font-medium text-accent">模拟 ban 位，挑指令</span>
-            <span className="text-xs text-muted">勾上这局能用的盟约，看哪些指令合适</span>
-            <span className="lnk ml-auto text-xs">打开 →</span>
-          </div>
-        </a>
-        <div className="mb-3 grid gap-3 md:grid-cols-2" id="guide-research-entries">
-          <a href={`/${season}/guides/run/`} className="frame frame-hover cut block">
-            <div className="cut flex h-full flex-wrap items-center gap-x-3 gap-y-1 bg-panel p-3">
-              <span className="text-sm font-medium text-accent">道中运营</span>
-              <span className="text-xs text-muted">几本停几回合、每阶段抓谁、最后怎么站</span>
-              <span className="lnk ml-auto text-xs">打开 →</span>
-            </div>
-          </a>
-          <a href={`/${season}/guides/core-stacks/`} className="frame frame-hover cut block">
-            <div className="cut flex h-full flex-wrap items-center gap-x-3 gap-y-1 bg-panel p-3">
-              <span className="text-sm font-medium text-accent">大盟约适合叠什么小盟约</span>
-              <span className="text-xs text-muted">10 个大盟约的社区说法，附原帖引文</span>
-              <span className="lnk ml-auto text-xs">打开 →</span>
-            </div>
-          </a>
+        <div className="mb-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" id="guide-research-entries">
+          <Entry to={`/${season}/guides/ban/`} title="模拟 ban 位，挑指令" desc="勾上这局能用的盟约，看哪些指令合适" />
+          <Entry to={`/${season}/guides/run/`} title="道中运营" desc="几本停几回合、每阶段抓谁、最后怎么站" />
+          <Entry to={`/${season}/guides/core-stacks/`} title="大盟约叠什么小盟约" desc="10 个大盟约的社区说法，附原帖引文" />
+          <Entry to={`/${season}/guides/community/`} title="社区流派" desc={community ? '已收录 ' + community.items.length + ' 个玩家流派和运营路线' : '玩家流派和运营路线（还在收录）'} />
         </div>
         <div className="grid gap-3 md:grid-cols-3">
           <QuickCard n="01" title="我选了一个策略" desc="选了开局策略后，看该玩哪个大盟约、配什么小盟约、阵容和装备。">
             <Picker id="pick-strategy" options={stratOpts} placeholder={'选择策略（共 ' + d.strategies.length + ' 个）'} action="怎么玩 →" />
           </QuickCard>
-          <QuickCard n="02" title="我想玩某个盟约" desc="看这个盟约怎么成型、谁叠层快、推荐阵容和搭配的策略、装备。">
+          <QuickCard n="02" title="我想玩某个盟约" desc="看这个盟约怎么成型、谁叠层快、推荐阵容和搭配的策略、装备。"
+            extra={<div className="mt-2 flex flex-wrap gap-1">{core.map((b) => <a key={b.id} href={bondUrl(b.id)} className="chip">{b.name}</a>)}</div>}>
             <Picker id="pick-bond" options={bondOpts} placeholder={'选择盟约（共 ' + d.bonds.length + ' 个）'} action="怎么玩 →" />
-            <div className="mt-2 flex flex-wrap gap-1">{core.map((b) => <a key={b.id} href={bondUrl(b.id)} className="chip">{b.name}</a>)}</div>
           </QuickCard>
           <QuickCard n="03" title="我手上有这些干员" desc="勾上手里的干员，算能开哪些盟约、叠多少层，给出阵容。">
-            <Link href={'/' + season + '/calculator/'} className="block border border-accent bg-accent/10 px-3 py-2 text-center text-sm text-accent hover:bg-accent/20">打开阵容计算器 →</Link>
+            <Link href={'/' + season + '/calculator/'} className="btn btn-primary w-full">打开阵容计算器 →</Link>
           </QuickCard>
         </div>
       </Section>
@@ -90,10 +86,6 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         <Link href={`/${season}/calculator/`} className="text-accent hover:underline">阵容计算器</Link>
       </EngineNote>
 
-      <a href={`/${season}/guides/community/`} className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 border border-line bg-panel px-3 py-2 text-sm hover:border-accent">
-        <span className="text-accent">社区流派 →</span>
-        <span className="text-xs text-muted">{community ? '已收录 ' + community.items.length + ' 个玩家流派与运营路线，' : '玩家流派与运营路线（资料收录中），'}都是玩家经验</span>
-      </a>
 
       <Section code="01" title="当前版本推荐体系" note="每个大盟约的理论最优阵容。完整攻略里还有稳妥、低成本、高上限三条路线">
         <div className="grid gap-2 lg:grid-cols-2">
@@ -104,7 +96,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
               <div key={b.id} className="border border-line bg-panel p-3 text-xs">
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                   <BondLink season={season} id={b.id} />
-                  {gd?.lineup.partnerId && <>+<BondLink season={season} id={gd.lineup.partnerId} /></>}
+                  {gd?.lineup.partnerId && <><span className="text-dim">+</span><BondLink season={season} id={gd.lineup.partnerId} /></>}
                   <a href={`/${season}/guides/bonds/${encodeURIComponent(b.id.slice(5))}/`} className="lnk ml-auto text-xs">完整攻略 →</a>
                 </div>
                 {l ? (
@@ -125,7 +117,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             <thead><tr><th>组合</th><th>分级</th><th className="text-right">评分</th><th>理由</th><th className="text-right">最少战场位</th></tr></thead>
             <tbody>{top.map((p) => (
               <tr key={p.a + p.b}>
-                <td className="whitespace-nowrap"><BondLink season={season} id={p.a} /> + <BondLink season={season} id={p.b} /></td>
+                <td className="whitespace-nowrap"><span className="inline-flex items-center gap-1.5"><BondLink season={season} id={p.a} /><span className="text-dim">+</span><BondLink season={season} id={p.b} /></span></td>
                 <td><GradeTag g={p.grade} /></td>
                 <td className="num text-right">{p.score.toFixed(1)}</td>
                 <td className="text-xs text-muted">{p.reasons.slice(0, 2).join('；')}</td>

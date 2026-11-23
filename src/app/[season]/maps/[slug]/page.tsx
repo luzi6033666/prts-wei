@@ -31,7 +31,7 @@ function Field({ f, m, season }: { f: MapField; m: GameMap; season: string }) {
   const hiddenN = f.units.length - units.length;
   const shot = assetEntry(season, 'map', m.id + '_' + f.index);
   return (
-    <Section id={'field-' + f.index} title={'场地 ' + f.index} code={m.code + '-' + f.index} note={f.width + ' 列 × ' + f.height + ' 行 · ' + f.levelId}>
+    <Section id={'field-' + f.index} title={'场地 ' + f.index} code={m.code + '-' + f.index} note={f.width + ' 列 × ' + f.height + ' 行'}>
       {shot && (
         <figure className="mb-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -58,9 +58,9 @@ function Field({ f, m, season }: { f: MapField; m: GameMap; season: string }) {
         <KV rows={[
           ['整备区段', <span key="b">{f.benchSegments.length} 段（{f.benchSegments.map((s) => s.size).join(' + ')} 格）</span>],
           ['装备区段', <span key="e">{f.equipSegments.length ? f.equipSegments.length + ' 段（' + f.equipSegments.map((s) => s.size).join(' + ') + ' 格）' : '无'}</span>],
-          ['玩家分区', <span key="p" className="text-xs">整备区段数推断为该场地的玩家数（每段 10 格 = 整备区上限 10）；各玩家可部署格的归属未在关卡文件中标注（playerSideMask 全为 {f.playerSideMasks.join('/')}），<b>未知</b></span>],
+          ['玩家分区', <span key="p" className="text-xs" title={'关卡文件的 playerSideMask 全为 ' + f.playerSideMasks.join('/')}>整备区段数大概就是这个场地的玩家数（每段 10 格，整备区上限 10）。每名玩家能部署哪些格，关卡文件里没标，<b>未知</b></span>],
           ['预置装置', unitNames.length ? unitNames.join('、') + '（' + units.length + ' 个）' : '无'],
-          ...(hiddenN ? [['隐藏装置', hiddenN + ' 个（hidden=true，未绘制）']] as [string, ReactNode][] : []),
+          ...(hiddenN ? [['隐藏装置', hiddenN + ' 个（图上不画）']] as [string, ReactNode][] : []),
           ['部署上限 / 初始生命', (f.options.characterLimit ?? '—') + ' / ' + (f.options.maxLifePoint ?? '—')],
         ]} />
       </div>
@@ -88,7 +88,7 @@ export default async function Page({ params }: P) {
         </span>} />
       <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0">
-          <Section title="可出现的模式" code="01" note="stageDatasDict.mode；百分比 = 本图 weight / 该模式全部候选战场 weight 之和（假设按权重随机抽取，未实测）">
+          <Section title="可出现的模式" code="01" note="百分比是本图在该模式候选战场里的权重占比，假设按权重随机抽，没实测过">
             <ul className="space-y-1 text-sm">
               {shareGroups.map(([share, ids]) => <li key={share}><span className="num text-accent">{share}%</span><span className="text-muted"> · </span>{modesText(ids, d.modes)}</li>)}
             </ul>
@@ -102,19 +102,19 @@ export default async function Page({ params }: P) {
               </ul>
             </Section>
           )}
-          <p className="mb-2 mt-6 text-xs text-dim">坐标 (行,列)：行号从画面上方 0 开始，列号从左 0 开始。方向依据：关卡文件中每条敌人路线都从出发点走到防守点，且 PRTS 地图截图中整备区位于画面下方。三个场地各自的使用场景未知。</p>
+          <p className="mb-2 mt-6 text-xs text-dim">坐标写作 (行,列)，从左上角 0 开始数，整备区在画面下方。三个场地各在什么情况下用，目前未知。</p>
           {m.fields.map((f) => <Field key={f.index} f={f} m={m} season={season} />)}
         </div>
         <aside className="space-y-6">
           <Section title="来源" code="03"><Provenance p={m} /></Section>
           <Section title="合成关卡" code="04" note="用途未知">
-            <p className="text-xs text-muted">解包另有一张 {m.composite.width}×{m.composite.height} 的合成关卡 <span className="num">{m.composite.levelId}</span>，按格子逐一比对，其中包含：</p>
+            <p className="text-xs text-muted">解包里另有一张 {m.composite.width}×{m.composite.height} 的拼合地图，逐格比对后，里面有：</p>
             <ul className="mt-1 text-xs">{[...new Set(m.composite.placements.map((p) => p.field))].map((fi) => <li key={fi}>场地 {fi} × {m.composite.placements.filter((p) => p.field === fi).length}（左上角 {m.composite.placements.filter((p) => p.field === fi).map((p) => '(' + p.r + ',' + p.c + ')').join(' ')}）</li>)}</ul>
             <p className="mt-1 text-xs text-dim">推测与联合模拟中多名玩家的场地拼合有关，未核实。</p>
           </Section>
         </aside>
       </div>
-      <DevData rows={[['stageId', m.stageId], ['weight', String(m.weight)], ['modes', m.modeIds.map((x) => modeName.get(x) ?? x).join('、')], ['fields', m.fields.map((f) => f.levelId).join(' ')]]} />
+      <DevData rows={[['stageId', m.stageId], ['weight', String(m.weight)], ['modes', m.modeIds.map((x) => modeName.get(x) ?? x).join('、')], ['fields', m.fields.map((f) => f.levelId).join(' ')], ['composite', m.composite.levelId]]} />
     </div>
   );
 }

@@ -62,9 +62,9 @@ export function BondAnalysis({ season, id, full = false }: { season: string; id:
   const { op, strat, equip } = names(season);
   if (!g) return <Missing reason="无分析" />;
   const comboList = (list: typeof g.bestAdditional) => list.length ? (
-    <div className="space-y-2">{list.map((c) => (
-      <div key={c.bondId} className="border border-line bg-panel p-2">
-        <div className="flex flex-wrap items-center gap-2"><BondLink season={season} id={c.bondId} /><GradeTag g={c.grade} /><span className="num text-[11px] text-muted">评分 {c.score}</span></div>
+    <div className="grid gap-2 md:grid-cols-2">{list.map((c) => (
+      <div key={c.bondId} className="rounded-[var(--r-lg)] border border-line bg-panel p-3">
+        <div className="flex flex-wrap items-center gap-2"><BondLink season={season} id={c.bondId} /><GradeTag g={c.grade} /><span className="num ml-auto text-[11px] text-dim">评分 {c.score}</span></div>
         <ul className="mt-1 list-disc pl-4 text-xs text-muted">{c.reasons.map((r, i) => <li key={i}>{r}</li>)}{c.cautions.map((r, i) => <li key={'w' + i} className="text-warn">{r}</li>)}</ul>
       </div>))}</div>
   ) : <Missing reason="无机制联动的搭配" />;
@@ -246,7 +246,7 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
           <div className="flex flex-wrap items-center gap-2">
             <span className="num text-xs text-accent">{i === 0 ? '首选' : '次选'}</span>
             <BondLink season={season} id={r.coreId} />
-            {r.partnerId && <>+<BondLink season={season} id={r.partnerId} /></>}
+            {r.partnerId && <><span className="text-dim">+</span><BondLink season={season} id={r.partnerId} /></>}
           </div>
           <ul className="mt-2 space-y-0.5 text-xs text-muted">{r.evidence.map((e, j) => <li key={j} className="flex flex-wrap items-center gap-1">{e.bondId && <BondLink season={season} id={e.bondId} />}<span>{e.text}</span></li>)}</ul>
           <div className="mt-3"><Routes season={season} routes={r.routes} lite={i > 0} /></div>
@@ -284,7 +284,7 @@ export function OperatorAnalysis({ season, id }: { season: string; id: string })
       </Sub>
       <Sub title="适合的盟约组合">
         {a.combos.length ? <ul className="space-y-1 text-xs">{a.combos.map((c) => (
-          <li key={c.a + c.b} className="flex flex-wrap items-center gap-1"><BondLink season={season} id={c.a} />+<BondLink season={season} id={c.b} /><GradeTag g={c.grade} /><span className="text-muted">{c.how}</span></li>))}</ul> : <Missing reason="未参与任何有联动的组合" />}
+          <li key={c.a + c.b} className="flex flex-wrap items-center gap-1"><BondLink season={season} id={c.a} /><span className="text-dim">+</span><BondLink season={season} id={c.b} /><GradeTag g={c.grade} /><span className="text-muted">{c.how}</span></li>))}</ul> : <Missing reason="未参与任何有联动的组合" />}
       </Sub>
       <Sub title="联动策略">
         {a.strategies.length ? <ul className="space-y-1 text-xs">{a.strategies.map((s) => (

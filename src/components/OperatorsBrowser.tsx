@@ -58,11 +58,11 @@ export default function OperatorsBrowser({ season, rows, bonds }: { season: stri
 
       <div
         id="op-filters"
-        className={(drawer ? 'fixed inset-x-0 bottom-0 top-[var(--nav-h)] z-50 flex flex-col overflow-y-auto bg-bg p-3' : 'hidden') + ' md:static md:z-auto md:mt-3 md:flex md:flex-row md:flex-wrap md:items-center md:gap-x-5 md:gap-y-2 md:overflow-visible md:border md:border-line md:bg-panel/80 md:p-3'}
+        className={(drawer ? 'fixed inset-x-0 bottom-0 top-[var(--nav-h)] z-50 flex flex-col overflow-y-auto bg-bg p-3' : 'hidden') + ' md:static md:z-auto md:mt-3 md:flex md:flex-row md:flex-wrap md:items-center md:gap-x-5 md:gap-y-2 md:overflow-visible md:rounded-[var(--r-lg)] md:border md:border-line md:bg-panel md:p-3'}
       >
         <div className="mb-3 flex items-center justify-between md:hidden">
           <span className="text-sm font-medium">筛选</span>
-          <button type="button" onClick={() => setDrawer(false)} className="border border-accent px-3 py-1 text-sm text-accent">完成（{list.length}）</button>
+          <button type="button" onClick={() => setDrawer(false)} className="btn btn-primary">完成（{list.length}）</button>
         </div>
         <div className="flex flex-col gap-3 md:contents">
           <Seg label="职业" value={prof} onChange={setProf} options={[{ v: '', label: '全部' }, ...profs.map((p) => ({ v: p, label: PROF_NAME[p] ?? p }))]} />
@@ -76,14 +76,17 @@ export default function OperatorsBrowser({ season, rows, bonds }: { season: stri
       </div>
 
       <div className="mt-3 md:hidden"><ResultCount n={list.length} total={rows.length} /></div>
-      <ul className="mt-1 divide-y divide-line border border-line bg-panel md:mt-3">
+      <ul className="mt-1 divide-y divide-line overflow-hidden rounded-[var(--r-lg)] border border-line bg-panel md:mt-3">
+        <li aria-hidden="true" className="hidden grid-cols-[2.5rem_10rem_3.5rem_2.5rem_13rem_1fr] items-center gap-x-2 bg-panel2 px-3 py-2 text-xs font-medium text-muted md:grid">
+          <span>阶级</span><span>干员</span><span>职业</span><span>星级</span><span>盟约 · 叠层</span><span>卫戍特质</span>
+        </li>
         {list.map((r) => (
           <li key={r.id}>
-            <a href={href.op(season, r.id)} className="grid grid-cols-[2.25rem_1fr_auto] items-center gap-x-2 px-3 py-2 hover:bg-accent/5 md:grid-cols-[2.25rem_10rem_3.5rem_2.5rem_13rem_1fr]">
-              <span className="num text-accent">{tierLabel(r.tier)}</span>
+            <a href={href.op(season, r.id)} className="grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-2 px-3 py-2 hover:bg-panel2 md:grid-cols-[2.5rem_10rem_3.5rem_2.5rem_13rem_1fr]">
+              <span className="tier justify-self-start">{tierLabel(r.tier)}</span>
               <span className="flex min-w-0 items-center gap-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {r.img ? <img src={r.img} alt="" width={24} height={24} loading="lazy" className="h-6 w-6 shrink-0 bg-panel2" /> : <span className="h-6 w-6 shrink-0 bg-panel2" />}
+                {r.img ? <img src={r.img} alt="" width={24} height={24} loading="lazy" className="th h-6 w-6" /> : <span className="th h-6 w-6" />}
                 <span className="truncate text-ink">{r.name}{r.special && <span className="ml-1 text-[10px] text-accent2">特殊</span>}</span>
               </span>
               <span className="text-xs text-muted md:order-none">{r.profName ?? '—'}</span>
@@ -92,7 +95,7 @@ export default function OperatorsBrowser({ season, rows, bonds }: { season: stri
                 {r.bondIds.map(bname).join(' / ')}
                 {r.hasStack && <span className="text-accent2"> · 叠层→{r.stack.length ? r.stack.map(bname).join('/') : '泛指'}</span>}
               </span>
-              <span className="hidden truncate text-xs text-dim md:block">{r.trait}</span>
+              <span className="hidden truncate text-xs text-muted md:block" title={r.trait}>{r.trait}</span>
             </a>
           </li>
         ))}

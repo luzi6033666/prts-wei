@@ -3,6 +3,7 @@
  * Layout: attribution line → the playbook itself → example videos (by play count) → credits with quoted sentences.
  * Credits are not collapsed so that [n] anchors work in every browser and the quotes are readable without hover.
  */
+import ClampQuote from '@/components/ClampQuote';
 import { Thumb } from '@/components/Thumb';
 import { loadCurated } from '@/lib/data';
 import { href } from '@/lib/format';
@@ -158,7 +159,7 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
         <p className="mt-1">攻略版权归原作者所有，如不便收录请联系删除。</p>
         <ol className="mt-2 space-y-1.5">{g.credits.map((c, i) => (
           <li key={c.postId} id={'cr-' + (i + 1)} className="scroll-mt-16 target:bg-line/40">[{i + 1}] {c.author ?? '佚名'} · <a href={c.url} target="_blank" rel="noopener noreferrer nofollow" className="lnk">{c.platform}《{c.title || '无标题'}》</a> · {c.date} · {c.kind}
-            {(quotes.get(c.postId)?.length ?? 0) > 0 && <ul className="mt-0.5 space-y-0.5 pl-5 text-dim">{quotes.get(c.postId)!.map((q, j) => <li key={j}>“{q}”</li>)}</ul>}
+            {(quotes.get(c.postId)?.length ?? 0) > 0 && <ul className="mt-0.5 space-y-0.5 pl-5 text-dim">{quotes.get(c.postId)!.map((q, j) => <li key={j}><ClampQuote text={q} /></li>)}</ul>}
           </li>
         ))}</ol>
         {(g.corrections?.length ?? 0) > 0 && (

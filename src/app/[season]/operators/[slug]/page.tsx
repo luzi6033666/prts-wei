@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 }
 
 /** One card per parsed trait component; cards (not a wide table) so that 390px screens are not clipped. */
-function CompCards({ season, cs, r }: { season: string; cs: TraitComponent[]; r: Relations }) {
+function CompCards({ season, cs, r, full }: { season: string; cs: TraitComponent[]; r: Relations; full?: string | null }) {
   if (!cs.length) return <Missing reason="该态特质未解析出组件" />;
   return (
     <div className="grid gap-2 md:grid-cols-2">
@@ -34,7 +34,7 @@ function CompCards({ season, cs, r }: { season: string; cs: TraitComponent[]; r:
         const bids = componentBondIds(c);
         const flags = [c.requiresActive && '需盟约已激活', c.temporary && '临时', c.perEvent && '每次事件触发', c.worksInDeck && '整备区生效'].filter(Boolean) as string[];
         return (
-          <div key={i} className="border border-line bg-panel p-3 text-xs">
+          <div key={i} className="rounded-[var(--r-lg)] border border-line bg-panel p-3 text-xs">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-sm text-ink">{KIND_LABEL[c.kind] ?? c.kind}</span>
               {c.triggers.map((t) => <Tag key={t}>{TRIGGER_LABEL[t] ?? t}</Tag>)}
@@ -45,7 +45,8 @@ function CompCards({ season, cs, r }: { season: string; cs: TraitComponent[]; r:
               {(c.target || bids.length > 0) && <><dt className="text-muted">目标</dt><dd className="flex flex-wrap items-center gap-1">{c.target && <span>{TARGET_MODE_LABEL[c.target.mode] ?? c.target.mode}</span>}{bids.map((b) => { const bb = r.bond.get(b); return bb ? <BondChip key={b} season={season} id={b} name={bb.name} kind={bb.kind} /> : <span key={b} className="num">{b}</span>; })}</dd></>}
               {c.amount && <><dt className="text-muted">数量</dt><dd className="num">{c.amount.kind === 'fixed' ? '+' + fmtVal(c.amount.value) : '= ' + c.amount.by}{c.perLayers ? '（每 ' + c.perLayers + ' 层）' : ''}</dd></>}
               {c.cap && <><dt className="text-muted">上限</dt><dd className="num">{(CAP_SCOPE_LABEL[c.cap.scope] ?? c.cap.scope) + ' ' + c.cap.value}</dd></>}
-              <dt className="text-muted">原文</dt><dd className="text-muted"><GameText text={c.raw} /></dd>
+              {/* the whole trait is already shown above the tabs: repeat only a fragment that differs from it */}
+              {c.raw && c.raw.trim() !== (full ?? '').trim() && <><dt className="text-muted">原文</dt><dd className="text-muted"><GameText text={c.raw} /></dd></>}
             </dl>
           </div>
         );
@@ -107,8 +108,8 @@ export default async function Page({ params }: P) {
         {unparsed && <div className="mb-2 border border-warn/60 bg-warn/10 p-2 text-xs text-warn">校验提示：该干员特质含叠层描述，但未解析出叠层组件。以页首原文为准。</div>}
         {hasComps ? (
           <div className="space-y-3">
-            <div><div className="mb-1 text-[11px] text-muted">普通态</div><CompCards season={season} cs={o.trait.components.base} r={r} /></div>
-            <div><div className="mb-1 text-[11px] text-muted">精锐态</div><CompCards season={season} cs={o.trait.components.elite} r={r} /></div>
+            <div><div className="mb-1 text-[11px] text-muted">普通态</div><CompCards season={season} cs={o.trait.components.base} r={r} full={o.trait.base} /></div>
+            <div><div className="mb-1 text-[11px] text-muted">精锐态</div><CompCards season={season} cs={o.trait.components.elite} r={r} full={o.trait.elite ?? o.trait.base} /></div>
           </div>
         ) : <Missing reason="该赛季此干员特质未结构化解析，请以原文为准" />}
       </Section>
@@ -129,13 +130,24 @@ export default async function Page({ params }: P) {
         {o.prototype && <p className="mt-2 text-xs text-muted">原型（玩家未持有时的补位）：{o.prototype}</p>}
       </Section>
 
-      <Section title={'关联策略（' + strats.length + '）'} code="04" note="策略效果中点名该干员">
-        {strats.length ? <div className="flex flex-wrap gap-2">{strats.map((x) => <EntityLink key={x.id} to={href.strat(season, x.id)} img={assetPath(season, 'strat', x.id)} sub={x.initiator ?? undefined}>{x.name}</EntityLink>)}</div> : <Missing reason="没有策略点名该干员" />}
-      </Section>
-
-      <Section title={'特质涉及的装备（' + equips.length + '）'} code="05">
-        {equips.length ? <div className="flex flex-wrap gap-2">{equips.map((e) => <EntityLink key={e.id} to={href.equip(season, e.id)} img={assetPath(season, 'equip', e.id)} sub={tierLabel(e.tier) + '阶'}>{e.name}</EntityLink>)}</div> : <Missing reason="特质未涉及商店装备" />}
-      </Section>
+      {strats.length + equips.length > 0 ? (
+        <Section title="关联策略与装备" code="04" note="效果里点名该干员的策略，和特质提到的商店装备">
+          {strats.length > 0 && (
+            <div>
+              <div className="mb-1.5 text-xs text-dim">策略 <span className="num">{strats.length}</span></div>
+              <div className="flex flex-wrap gap-2">{strats.map((x) => <EntityLink key={x.id} to={href.strat(season, x.id)} img={assetPath(season, 'strat', x.id)} sub={x.initiator ?? undefined}>{x.name}</EntityLink>)}</div>
+            </div>
+          )}
+          {equips.length > 0 && (
+            <div className={strats.length ? 'mt-4' : ''}>
+              <div className="mb-1.5 text-xs text-dim">装备 <span className="num">{equips.length}</span></div>
+              <div className="flex flex-wrap gap-2">{equips.map((e) => <EntityLink key={e.id} to={href.equip(season, e.id)} img={assetPath(season, 'equip', e.id)} sub={tierLabel(e.tier) + '阶'}>{e.name}</EntityLink>)}</div>
+            </div>
+          )}
+        </Section>
+      ) : (
+        <p className="mt-10 text-sm text-dim" id="op-no-links">没有策略点名该干员，特质也不涉及商店装备。</p>
+      )}
 
       {mech.length > 0 && (
         <Section title="相关机制条目" code="06" note="来自机制研究层；“客户端模板确认”也没实测过">

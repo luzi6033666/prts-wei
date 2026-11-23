@@ -7,6 +7,7 @@
  *  - anything the corpus does not say is shown as 未知, never filled in.
  */
 import { Thumb } from '@/components/Thumb';
+import ClampQuote from '@/components/ClampQuote';
 import { loadDerived } from '@/lib/derived';
 import { href } from '@/lib/format';
 import { Missing, Prov } from '@/components/ui';
@@ -27,7 +28,7 @@ export function SrcLink({ postId, sources }: { postId: string; sources: Sources 
 /** Verbatim quotes with their sources. `fold` = how many to show before folding the rest. */
 export function Quotes({ cites, sources, fold = 99 }: { cites: Cite[]; sources: Sources; fold?: number }) {
   if (!cites.length) return null;
-  const row = (c: Cite, i: number) => <li key={i} className="break-words">“{showQuote(c.quote)}” —<SrcLink postId={c.postId} sources={sources} /></li>;
+  const row = (c: Cite, i: number) => <li key={i} className="break-words"><ClampQuote text={showQuote(c.quote)}> —<SrcLink postId={c.postId} sources={sources} /></ClampQuote></li>;
   return (
     <div className="ref-note text-dim">
       <ul className="space-y-0.5">{cites.slice(0, fold).map(row)}</ul>
@@ -44,7 +45,7 @@ export function QuotesFold({ cites, sources }: { cites: Cite[]; sources: Sources
   return (
     <details className="ref-note text-dim">
       <summary className="cursor-pointer text-muted">原文引用 {cites.length} 条</summary>
-      <ul className="mt-0.5 space-y-0.5">{cites.map((c, i) => <li key={i} className="break-words">“{showQuote(c.quote)}” —<SrcLink postId={c.postId} sources={sources} /></li>)}</ul>
+      <ul className="mt-0.5 space-y-0.5">{cites.map((c, i) => <li key={i} className="break-words"><ClampQuote text={showQuote(c.quote)}> —<SrcLink postId={c.postId} sources={sources} /></ClampQuote></li>)}</ul>
     </details>
   );
 }

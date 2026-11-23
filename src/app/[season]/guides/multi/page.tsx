@@ -1,3 +1,4 @@
+import ClampQuote from '@/components/ClampQuote';
 import type { Metadata } from 'next';
 import { BondChip } from '@/components/BondChip';
 import { Thumb } from '@/components/Thumb';
@@ -69,7 +70,7 @@ function Archetype({ season, d, it, lu }: { season: string; d: V; it: MultiArche
         <ul className="mt-2 space-y-2">
           {it.claims.map((c, i) => (
             <li key={i} className="text-sm">
-              <div>“{c.quote}”</div>
+              <div><ClampQuote text={c.quote} /></div>
               <div className="text-xs text-dim">{c.statement} · {c.url ? <a className="lnk" href={c.url} target="_blank" rel="noopener noreferrer nofollow">{c.platform}{c.author ? ' · ' + c.author : ''}</a> : c.platform} · <span className="num">{c.date}</span></div>
             </li>
           ))}
@@ -107,7 +108,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
     <div>
       <PageHead kicker="GUIDES · 多盟约" title="多盟约流派"
         sub={<GuideZoneNote kinds={['exp', 'calc']}>从攻略动态里挑出多盟约的打法，按盟约组合和策略归类，附玩家原话和引擎算的阵容。<b className="text-warn">自动整理，未经人工复查</b>。</GuideZoneNote>} />
-      <div className="mb-4 border-l-2 border-warn/60 bg-panel px-3 py-2 text-xs text-muted">
+      <div className="mb-4 border-l-2 border-line2 bg-panel2 px-3 py-2 text-xs leading-relaxed text-muted">
         盟约和策略由 AI 从流派名和原帖里读出，再对照原文逐项核对，对不上的已丢掉。常见缩写：「精灵奥」= 精准 + 灵巧 + 奥术，「大变」= 变形同构，「大丑」= 森蚺的暴躁铁皮。
         这里只收名字里就有多个盟约的流派，和靠转职的大变、森蚺流派；单一大盟约的流派见<a className="lnk" href={'/' + season + '/guides/'}>攻略中心</a>。
         引擎阵容只算盟约激活和叠层，不模拟战斗。{lu?._meta.isomorphLimitation}

@@ -30,14 +30,15 @@ const intIn = (lo: number, hi: number, set: (v: number) => void) => (e: React.Ch
 function Chip({ on, onClick, children, color, title }: { on: boolean; onClick: () => void; children: React.ReactNode; color?: string; title?: string }) {
   return (
     <button type="button" title={title} onClick={onClick}
-      className={'border px-2 py-0.5 text-xs ' + (on ? 'border-accent bg-accent/10 text-accent' : 'border-line2 text-muted hover:text-ink')}
-      style={on && color ? { borderColor: color, color, background: color + '1a' } : undefined}>{children}</button>
+      aria-pressed={on}
+      className={'rounded-[var(--r-sm)] border px-2.5 py-1 text-xs leading-4 ' + (on ? 'border-accent bg-accent/10 font-medium text-ink' : 'border-line bg-panel2 text-muted hover:border-line2 hover:text-ink')}
+      style={on && color ? { borderColor: color, background: color + '24' } : undefined}>{children}</button>
   );
 }
 
 function Box({ title, children, right }: { title: string; children: React.ReactNode; right?: React.ReactNode }) {
   return (
-    <div className="frame cut"><div className="cut h-full bg-panel p-3">
+    <div className="frame"><div className="h-full p-3 sm:p-4">
       <div className="mb-2 flex items-center justify-between gap-2"><h3 className="text-sm font-medium">{title}</h3>{right}</div>
       {children}
     </div></div>
@@ -197,7 +198,7 @@ export default function Calculator({ season }: { season: string }) {
               ))}
             </div>
           ))}
-          <label className="mt-1 flex items-center gap-2 text-xs text-muted">主目标盟约目标层数 <input type="number" min={0} value={goal} onChange={(e) => setGoal(e.target.value === '' ? '' : Math.max(0, Math.round(Number(e.target.value)) || 0))} className="w-20 border border-line2 bg-panel2 px-1 text-ink" /></label>
+          <label className="mt-1 flex items-center gap-2 text-xs text-muted">主目标盟约目标层数 <input type="number" min={0} value={goal} onChange={(e) => setGoal(e.target.value === '' ? '' : Math.max(0, Math.round(Number(e.target.value)) || 0))} className="w-20 h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink" /></label>
         </Box>
 
         <Box title="② 可用干员" right={<div className="flex gap-1"><Chip on={poolMode === 'all'} onClick={() => setPoolMode('all')}>全部（理论）</Chip><Chip on={poolMode === 'owned'} onClick={() => setPoolMode('owned')}>仅已拥有 {owned.length}</Chip></div>}>
@@ -211,7 +212,7 @@ export default function Calculator({ season }: { season: string }) {
               </span>
             </div>
           )}
-          <input aria-label="筛选干员" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="筛选：干员名或盟约名" className="mb-2 w-full border border-line2 bg-panel2 px-2 py-1 text-sm" />
+          <input aria-label="筛选干员" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="筛选：干员名或盟约名" className="mb-2 w-full h-9 rounded-[var(--r-md)] border border-line2 bg-panel px-2.5 text-sm" />
           <div className="mb-2 flex flex-wrap gap-1">
             {targets.map((t) => <button key={t} type="button" className="border border-line2 px-1.5 text-[11px] text-muted hover:text-accent" onClick={() => setOwned([...new Set([...owned, ...ops.filter((o) => o.bondIds.includes(t)).map((o) => o.id)])])}>+ 全部【{bondMap.get(t)?.name}】成员</button>)}
             <button type="button" className="border border-line2 px-1.5 text-[11px] text-muted hover:text-warn" onClick={() => setOwned([])}>清空已拥有</button>
@@ -238,7 +239,7 @@ export default function Calculator({ season }: { season: string }) {
 
         <Box title="③ 策略 / 装备 / 条件">
           <label className="mb-2 block text-xs text-muted">策略
-            <select aria-label="选择策略" value={strategy} onChange={(e) => setStrategy(e.target.value)} className="mt-1 w-full border border-line2 bg-panel2 px-1 py-1 text-ink">
+            <select aria-label="选择策略" value={strategy} onChange={(e) => setStrategy(e.target.value)} className="mt-1 w-full h-9 rounded-[var(--r-md)] border border-line2 bg-panel px-2 text-ink">
               <option value="">不指定</option>
               {d.strategies.map((s) => <option key={s.id} value={s.id}>{s.name}（{s.initiator}）</option>)}
             </select>
@@ -247,28 +248,28 @@ export default function Calculator({ season }: { season: string }) {
             <div className="mt-1 flex max-h-40 flex-wrap gap-1 overflow-y-auto">{d.equipment.map((e) => <Chip key={e.id} on={equips.includes(e.id)} onClick={() => toggle(equips, setEquips, e.id)} title={e.effect.base ?? ''}>{e.name}</Chip>)}</div>
           </details>
           <div className="grid grid-cols-2 gap-2 text-xs text-muted">
-            <label>战场位 <input type="number" min={1} max={10} value={board} onChange={intIn(1, 10, setBoard)} className="w-14 border border-line2 bg-panel2 px-1 text-ink" /></label>
-            <label>调度中心最高阶 <input type="number" min={1} max={6} value={maxTier} onChange={intIn(1, 6, setMaxTier)} className="w-14 border border-line2 bg-panel2 px-1 text-ink" /></label>
+            <label>战场位 <input type="number" min={1} max={10} value={board} onChange={intIn(1, 10, setBoard)} className="w-14 h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink" /></label>
+            <label>调度中心最高阶 <input type="number" min={1} max={6} value={maxTier} onChange={intIn(1, 6, setMaxTier)} className="w-14 h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink" /></label>
           </div>
           <label className="mt-2 flex items-center gap-2 text-xs text-muted"><input type="checkbox" checked={real} onChange={(e) => setReal(e.target.checked)} />目标盟约必须由真实成员激活（不靠【调和】凑人数）</label>
-          <label className="mt-1 flex items-center gap-2 text-xs text-muted">非目标成员的叠层/联动组件最多 <input type="number" min={0} max={10} value={maxGen} onChange={intIn(0, 10, setMaxGen)} className="w-12 border border-line2 bg-panel2 px-1 text-ink" /> 名</label>
+          <label className="mt-1 flex items-center gap-2 text-xs text-muted">非目标成员的叠层/联动组件最多 <input type="number" min={0} max={10} value={maxGen} onChange={intIn(0, 10, setMaxGen)} className="w-12 h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink" /> 名</label>
           <label className="mt-1 flex items-center gap-2 text-xs text-muted"><input type="checkbox" checked={mani} onChange={(e) => setMani(e.target.checked)} />【调和】的+1 也计入 6 人阶段（未确认，默认关闭）</label>
           <details className="mt-2 text-xs"><summary className="cursor-pointer text-muted">模型假设（非游戏数据）</summary>
             <div className="mt-2 grid grid-cols-1 gap-1">
               {(Object.keys(ass) as (keyof Assumptions)[]).map((k) => (
                 <label key={k} className="flex items-center justify-between gap-2"><span>{ASSUMPTION_LABELS[k]}</span>
-                  <input type="number" step={k === 'conditionalCapShare' ? 0.1 : 1} value={ass[k]} onChange={(e) => setAss({ ...ass, [k]: Number(e.target.value) })} className="w-20 border border-line2 bg-panel2 px-1 text-right text-ink" /></label>
+                  <input type="number" step={k === 'conditionalCapShare' ? 0.1 : 1} value={ass[k]} onChange={(e) => setAss({ ...ass, [k]: Number(e.target.value) })} className="w-20 h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-right text-ink" /></label>
               ))}
               <button type="button" className="mt-1 justify-self-start text-accent" onClick={() => setAss(DEFAULT_ASSUMPTIONS)}>恢复默认</button>
             </div>
           </details>
         </Box>
         {calcErr && <p role="alert" className="mb-2 border border-warn/60 bg-warn/10 p-2 text-xs text-warn">{calcErr}。已填的条件都还在，可以调整后重新计算。</p>}
-        <button type="button" disabled={!targets.length || busy} onClick={run} className="cut w-full bg-accent px-4 py-2 text-sm font-semibold text-bg disabled:opacity-40">{busy ? '计算中…' : !targets.length ? '请先选择目标盟约' : '计算阵容'}</button>
+        <button type="button" disabled={!targets.length || busy} onClick={run} className="btn btn-primary h-10 w-full text-sm font-semibold disabled:opacity-40">{busy ? '计算中…' : !targets.length ? '请先选择目标盟约' : '计算阵容'}</button>
       </div>
 
       <div className="min-w-0 space-y-3">
-        {!res && <div className="border border-dashed border-line2 p-6 text-sm text-muted">选择目标盟约后点击“计算阵容”。算法说明见 <Link href="/methodology/" className="text-accent">方法论</Link>。</div>}
+        {!res && <div className="rounded-[var(--r-lg)] bg-panel2 p-6 text-sm leading-relaxed text-muted"><p className="font-medium text-ink">还没算</p><p className="mt-1">左边选好目标盟约（第一个是主目标），需要的话勾上手里的干员，再点“计算阵容”。算法见 <Link href="/methodology/" className="lnk">方法说明</Link>。</p></div>}
         {res && (
           <>
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
@@ -317,12 +318,11 @@ function LineupView({ l, d, opName, bondMap, targets, season }: { l: Lineup; d: 
           <span>非成员组件 <b className="text-ink">{m.genericCount}</b></span>
         </div>
         {Object.entries(m.roundsToTarget).map(([b, r]) => <div key={b} className="text-xs text-accent2">【{bondMap.get(b)?.name}】达到目标层数约需 {r == null ? '—（无每回合叠层）' : r + ' 回合'}（按典型值）</div>)}
-        <div className="overflow-x-auto"><table className="tbl mt-2 min-w-[720px]">
-          <thead><tr><th>干员</th><th>角色</th><th>激活盟约</th><th>目标盟约叠层</th><th className="text-right">边际贡献</th><th>可替代为</th></tr></thead>
+        <div className="overflow-x-auto"><table className="tbl mt-2 min-w-[600px]">
+          <thead><tr><th>干员</th><th>激活盟约</th><th>目标盟约叠层</th><th className="text-right">边际贡献</th><th>可替代为</th></tr></thead>
           <tbody>{(l.members ?? []).map((x) => { const o = opName.get(x.opId)!; return (
             <tr key={x.opId}>
-              <td className="whitespace-nowrap">{isDiyId(x.opId) ? <span><span className="num mr-1 text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}<span className="ml-1 border border-accent2/60 px-1 text-[10px] text-accent2" title="自选干员：按 diy 数据的阶级/盟约计入激活；无卫戍特质，不产生叠层">自选</span></span> : <Link href={href.op(season, x.opId)} className="inline-flex items-center gap-1 align-middle hover:text-accent">{(d as CalcData).opImg?.[x.opId] && <img src={(d as CalcData).opImg![x.opId]} alt="" loading="lazy" className="th" />}<span className="num text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}</Link>}{granted.includes(x.opId) && <span className="ml-1 border border-accent/60 px-1 text-[10px] text-accent" title="所选策略第 1 回合免费给予，不计入购买资金">策略赠送</span>}{x.breaksActivation && <span className="ml-1 border border-warn/60 px-1 text-[10px] text-warn" title="移除后目标盟约失效">关键</span>}{x.irreplaceable && <span className="ml-1 border border-warn px-1 text-[10px] text-warn">不可替代</span>}</td>
-              <td className="text-xs text-muted">{x.roles.map((r) => ROLE_LABEL[r]).join('、')}</td>
+              <td className="whitespace-nowrap">{isDiyId(x.opId) ? <span><span className="num mr-1 text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}<span className="ml-1 border border-accent2/60 px-1 text-[10px] text-accent2" title="自选干员：按 diy 数据的阶级/盟约计入激活；无卫戍特质，不产生叠层">自选</span></span> : <Link href={href.op(season, x.opId)} className="inline-flex items-center gap-1 align-middle hover:text-accent">{(d as CalcData).opImg?.[x.opId] && <img src={(d as CalcData).opImg![x.opId]} alt="" loading="lazy" className="th" />}<span className="num text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}</Link>}{granted.includes(x.opId) && <span className="ml-1 border border-accent/60 px-1 text-[10px] text-accent" title="所选策略第 1 回合免费给予，不计入购买资金">策略赠送</span>}{x.breaksActivation && <span className="ml-1 border border-warn/60 px-1 text-[10px] text-warn" title="移除后目标盟约失效">关键</span>}{x.irreplaceable && <span className="ml-1 border border-warn px-1 text-[10px] text-warn">不可替代</span>}<div className="mt-0.5 whitespace-normal text-[11px] text-dim">{x.roles.map((r) => ROLE_LABEL[r]).join('、')}</div></td>
               <td className="text-xs">{x.activates.map((b) => bondMap.get(b)?.name).join('、')}</td>
               <td className="num text-xs">{Object.entries(x.stack).map(([b, v]) => `${bondMap.get(b)?.name} ${v}`).join('，') || '—'}{x.notes.length > 0 && <div className="text-[10px] text-dim">{x.notes.join('；')}</div>}</td>
               <td className="num text-right">{x.breaksActivation ? '激活必需' : x.marginal.toFixed(1)}</td>
@@ -372,8 +372,8 @@ function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId
   return (
     <Box title="回合推演（当前方案）" right={<span className="text-[11px] text-muted">从“成型回合”起按典型叠层累计，成型前不算（偏保守）。最后一回合是领袖轮，只算休整期叠层</span>}>
       <div className="mb-2 flex flex-wrap items-center gap-3 text-xs text-muted">
-        <label>成型回合 <input type="number" min={1} max={rounds} value={formRound} onChange={intIn(1, rounds, setFormRound)} className="w-12 border border-line2 bg-panel2 px-1 text-ink" /></label>
-        <label>模式 <select value={modeId} onChange={(e) => setModeId(e.target.value)} className="border border-line2 bg-panel2 px-1 text-ink">
+        <label>成型回合 <input type="number" min={1} max={rounds} value={formRound} onChange={intIn(1, rounds, setFormRound)} className="w-12 h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink" /></label>
+        <label>模式 <select value={modeId} onChange={(e) => setModeId(e.target.value)} className="h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink">
           {d.modes.filter((m) => m.type === 'SINGLE').map((m) => <option key={m.id} value={m.id.slice(5)}>{m.name}</option>)}
         </select></label>
         <span>总回合 {rounds}（PRTS：标准独立模拟 14 回合，极速模拟 9 回合）</span>
@@ -413,8 +413,8 @@ function PlacementBox({ l, d, opName }: { l: Lineup; d: SeasonData; opName: Map<
   return (
     <Box title="站位推荐（示意）" right={<span className="text-[11px] text-muted">满足“身前一格”配对 + 阻挡/远程位置启发式</span>}>
       <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted">
-        <label>战场 <select value={mapId} onChange={(e) => { setMapId(e.target.value); setFi(0); }} className="border border-line2 bg-panel2 px-1 text-ink">{maps.map((x) => <option key={x.id} value={x.id}>{x.code} {x.name}</option>)}</select></label>
-        <label>场地 <select value={fi} onChange={(e) => setFi(Number(e.target.value))} className="border border-line2 bg-panel2 px-1 text-ink">{m?.fields.map((f, i) => <option key={i} value={i}>场地 {f.index}</option>)}</select></label>
+        <label>战场 <select value={mapId} onChange={(e) => { setMapId(e.target.value); setFi(0); }} className="h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink">{maps.map((x) => <option key={x.id} value={x.id}>{x.code} {x.name}</option>)}</select></label>
+        <label>场地 <select value={fi} onChange={(e) => setFi(Number(e.target.value))} className="h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink">{m?.fields.map((f, i) => <option key={i} value={i}>场地 {f.index}</option>)}</select></label>
       </div>
       {field && res && <PlacementBoard field={field} placements={res.placements} names={names} />}
       {res && (
@@ -449,8 +449,8 @@ function DiyBox({ d, diy, setDiy, locked, setLocked, q, setQ, bondMap }: { d: Ca
   };
   return (
     <Box title="②+ 自选干员（本局）" right={<span className="text-[11px] text-muted">{tiers.map((t) => `${tierLabel(t)} 阶 ${count(t)}/${rules.limitPerTier[t]}`).join(' · ')}</span>}>
-      <p className="mb-2 text-[11px] text-dim">每局开始时从每阶各选 0~{Math.max(...tiers.map((t) => rules.limitPerTier[t]))} 名已配置的自选干员（解包 diyCharLimitForLevels），点 {tiers.map((t) => tierLabel(t)).join('/')} 选择放入的阶。自选干员没有卫戍特质，只按阶级与盟约参与激活和评分，不产生叠层；所属盟约是按阵营推导的（推测），标“存疑”的换一种匹配规则结果会不同。</p>
-      <input aria-label="筛选自选干员" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="筛选：干员名、盟约名或职业" className="mb-2 w-full border border-line2 bg-panel2 px-2 py-1 text-sm" />
+      <p className="mb-2 text-[11px] text-dim">每局开始时从每阶各选 0~{Math.max(...tiers.map((t) => rules.limitPerTier[t]))} 名已配置的自选干员，点 {tiers.map((t) => tierLabel(t)).join('/')} 选择放入的阶。自选干员没有卫戍特质，只按阶级与盟约参与激活和评分，不产生叠层；所属盟约是按阵营推导的（推测），标“存疑”的换一种匹配规则结果会不同。</p>
+      <input aria-label="筛选自选干员" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="筛选：干员名、盟约名或职业" className="mb-2 w-full h-9 rounded-[var(--r-md)] border border-line2 bg-panel px-2.5 text-sm" />
       {diy.length > 0 && <div className="mb-2 flex flex-wrap gap-1 text-xs">{diy.map((id) => <button key={id} type="button" onClick={() => { setDiy(diy.filter((x) => x !== id)); setLocked(locked.filter((x) => x !== id)); }} className="border border-accent2/60 px-1.5 text-accent2" title="点击移除">{tierLabel(byId.get(id)?.tier ?? 0)} {byId.get(id)?.name} ×</button>)}<button type="button" className="border border-line2 px-1.5 text-[11px] text-muted hover:text-warn" onClick={() => { setLocked(locked.filter((x) => !isDiyId(x))); setDiy([]); }}>清空自选</button></div>}
       <div className="max-h-[300px] space-y-2 overflow-y-auto pr-1">
         {groups.map((g) => (
