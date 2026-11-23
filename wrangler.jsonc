@@ -7,6 +7,10 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  "routes": [{ "pattern": "prts.luzi66.de", "custom_domain": true }],
+  // 域名不在这里绑定（2026-11-23）：prts.luzi66.de 改为 Cloudflare for SaaS 自定义主机名（SaaS 区 187187.xyz），
+  // 国内经 DNSPod 三网分线路的优选 IP 接入；路由 prts.luzi66.de/* → protocol-lab 建在 SaaS 区（部署 token 没有路由权限）。
+  // 不要改回 custom_domain：那会和 SaaS 主机名的 DNS 冲突。详见 Mac 上的 SERVICES-MAP.md「Cloudflare SaaS 优选」。
+  "workers_dev": false,
+  "preview_urls": false,
   "observability": { "enabled": false }
 }
