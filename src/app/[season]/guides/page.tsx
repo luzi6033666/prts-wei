@@ -1,3 +1,4 @@
+import { BondChip } from '@/components/BondChip';
 import { Thumb } from '@/components/Thumb';
 import type { Metadata } from 'next';
 import { RELIABILITY_LABEL, type Reliability } from '@/engine/stacking';
@@ -73,7 +74,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             <Picker id="pick-strategy" options={stratOpts} placeholder={'选择策略（共 ' + d.strategies.length + ' 个）'} action="怎么玩 →" />
           </QuickCard>
           <QuickCard n="02" title="我想玩某个盟约" desc="看这个盟约怎么成型、谁叠层快、推荐阵容和搭配的策略、装备。"
-            extra={<div className="mt-2 flex flex-wrap gap-1">{core.map((b) => <a key={b.id} href={bondUrl(b.id)} className="chip">{b.name}</a>)}</div>}>
+            extra={<div className="mt-2 flex flex-wrap gap-1">{core.map((b) => <a key={b.id} href={bondUrl(b.id)} className="inline-flex hover:opacity-80"><BondChip season={season} id={b.id} name={b.name} kind={b.kind} link={false} small /></a>)}</div>}>
             <Picker id="pick-bond" options={bondOpts} placeholder={'选择盟约（共 ' + d.bonds.length + ' 个）'} action="怎么玩 →" />
           </QuickCard>
           <QuickCard n="03" title="我手上有这些干员" desc="勾上手里的干员，算能开哪些盟约、叠多少层，给出阵容。">

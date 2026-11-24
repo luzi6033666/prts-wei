@@ -1,8 +1,9 @@
 'use client';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { bondColor, href } from '@/lib/format';
+import { href } from '@/lib/format';
 import { FilterBar, ResultCount, Seg, SearchBox, includesCI } from './filters';
+import { BondBlock } from './BondChip';
 
 export interface BondRow {
   id: string; name: string; kind: string; count: number; phaseCounts: number[]; condition: string | null;
@@ -29,13 +30,12 @@ export default function BondsBrowser({ season, rows }: { season: string; rows: B
       <ResultCount n={list.length} total={rows.length} />
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {list.map((b) => {
-          const c = bondColor(b.id, b.kind);
           return (
-            <Link key={b.id} href={href.bond(season, b.id)} className="frame frame-hover cut block">
-              <div className="cut h-full bg-panel p-3" style={{ boxShadow: 'inset 3px 0 0 ' + c }}>
+            <Link key={b.id} href={href.bond(season, b.id)} className="frame frame-hover block">
+              <div className="h-full p-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="cut-sm grid h-8 w-8 place-items-center text-sm font-bold" style={{ background: c + '26', color: c, border: '1px solid ' + c + '88' }}>{b.name.slice(0, 1)}</span>
+                    <BondBlock id={b.id} name={b.name} kind={b.kind} size={32} />
                     <div>
                       <div className="font-medium">{b.name}</div>
                       <div className="text-[11px] text-muted">{b.kind === 'core' ? '核心盟约' : '附加盟约'}</div>

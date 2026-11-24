@@ -49,7 +49,7 @@ export default function Page() {
         <div className="space-y-1 text-sm text-muted">
           <p>干员头像、策略发起人图标、敌人图标、装备图标、地图画面等游戏美术素材的版权归<b className="text-ink">上海鹰角网络科技有限公司</b>所有。非商业同人站：图标仅使用小尺寸缩略图（≤96px，转为 webp），地图转存自 PRTS 战场一览（910×512）用于对照地形，不提供原图下载。</p>
           <p>获取途径：干员与敌人图标来自 <a className="lnk" href="https://github.com/yuanyan3060/ArknightsGameResource" target="_blank" rel="noreferrer noopener">yuanyan3060/ArknightsGameResource</a>（固定提交解包素材）。策略发起人、装备图标与地图截图来自 PRTS 文件页，原图地址记录在 data/assets/&lt;赛季&gt;.json。</p>
-          <p className="mt-2">盟约图标来自 PRTS 文件页（“卫戍协议：盟约 icon …”），同样只保留小尺寸。界面字体：文字使用读者设备的系统字体；代码与 ID 使用 JetBrains Mono（SIL Open Font License 1.1，随站点自托管）。</p>
+          <p className="mt-2">盟约图标来自 PRTS 文件页（“卫戍协议：盟约 icon …”），职业图标来自 PRTS 文件页（“图标_职业_…_大图_白”），同样只保留小尺寸。界面字体：文字使用读者设备的系统字体；代码与 ID 使用 JetBrains Mono（SIL Open Font License 1.1，随站点自托管）。</p>
           <p>如权利方要求，会立即移除相关素材。</p>
         </div>
       </Section>

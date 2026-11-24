@@ -187,6 +187,16 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     if (!(await page.locator('#op-filters').isVisible())) fail(tag, 'operators', 'filter drawer did not open');
     await page.getByRole('button', { name: /完成/ }).click();
   } else if (!(await page.locator('#op-filters').isVisible())) fail(tag, 'operators', 'filters hidden on desktop');
+  // no text standing in for icons: every row shows the profession icon and its bonds as icon chips
+  {
+    const rows = await page.locator('main li a[href*="/operators/"]').count();
+    const profIcons = await page.locator('main li a[href*="/operators/"] .pic').count();
+    const bondText = await page.locator('main li a[href*="/operators/"] .bchip:not(:has(i.ic))').count();
+    if (rows < 100 || profIcons < rows - 2) fail(tag, 'operators', `profession icons ${profIcons} of ${rows} rows`);
+    if (bondText > 0) fail(tag, 'operators', bondText + ' bond chips without an icon');
+  }
+  await page.goto(BASE + '/regulation-s1/bonds/', { waitUntil: 'networkidle' });
+  if ((await page.locator('main .bblock.ic').count()) < 26) fail(tag, 'bonds', 'bond list cards should show the bond icon, not the first character');
   // combos (client JSON)
   await page.goto(BASE + '/regulation-s1/guides/combos/', { waitUntil: 'networkidle' });
   if ((await page.locator('main li[id]').count()) < 10) fail(tag, 'combos', 'pair list did not render');

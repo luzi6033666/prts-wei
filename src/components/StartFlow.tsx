@@ -54,9 +54,9 @@ export default function StartFlow({ season, data }: { season: string; data: Star
   const chipBtn = (id: string) => {
     const b = bond.get(id)!; const off = banned.has(id);
     return (
-      <button key={id} type="button" data-ban={id} aria-pressed={off} onClick={() => toggle(id)}
-        className={'border px-2 py-1 text-sm transition-colors ' + (off ? 'border-warn/50 bg-warn/[0.08] text-warn line-through' : 'border-line bg-panel text-ink hover:border-line2 hover:bg-panel2')}>
-        {b.name}
+      <button key={id} type="button" data-ban={id} aria-pressed={off} onClick={() => toggle(id)} title={off ? '已标为被 ban，再点一下取消' : '点一下标为被 ban'}
+        className={'rounded-[var(--r-sm)] text-[13px] transition-opacity ' + (off ? 'outline outline-1 outline-offset-1 outline-warn/70' : 'hover:opacity-80')}>
+        <BondChip season={season} id={id} name={b.name} kind={b.kind} link={false} off={off} />
       </button>
     );
   };
@@ -97,8 +97,8 @@ export default function StartFlow({ season, data }: { season: string; data: Star
               </span>
               <span className="flex flex-wrap gap-1 text-xs">
                 {o.strong.length === 0 && <span className="text-dim">语料中没有明确推荐</span>}
-                {o.ok.map((x) => <span key={x} className="border border-line2 px-1.5 text-muted">{name(x)}</span>)}
-                {o.out.map((x) => <span key={x} className="border border-warn/50 px-1.5 text-warn line-through">{name(x)}</span>)}
+                {o.ok.map((x) => <BondChip key={x} season={season} id={x} name={name(x)} kind="additional" link={false} small />)}
+                {o.out.map((x) => <BondChip key={x} season={season} id={x} name={name(x)} kind="additional" link={false} small off title="本局被 ban" />)}
               </span>
             </button>
           ))}
@@ -117,7 +117,7 @@ export default function StartFlow({ season, data }: { season: string; data: Star
                 <span className="text-muted">一般叠：</span>
                 {sel.strong.length === 0 && <span className="text-dim">语料中没有明确推荐</span>}
                 {sel.ok.map((x) => <BondChip key={x} season={season} id={x} name={name(x)} kind="additional" />)}
-                {sel.out.map((x) => <span key={x} className="border border-warn/50 px-1.5 text-sm text-warn line-through" title="本局被 ban">{name(x)}</span>)}
+                {sel.out.map((x) => <BondChip key={x} season={season} id={x} name={name(x)} kind="additional" off title="本局被 ban" />)}
                 <a className="lnk ml-auto text-xs" href={bondHref(sel.b.id) + '#core-stacks'}>原帖引文 →</a>
               </div>
               {sel.out.length > 0 && <p className="mt-2 text-xs text-warn">常叠的 {sel.out.map(name).join('、')} 被 ban 了。{sel.ok.length === 0 ? '社区常用的搭配一个都不剩，建议换一个大盟约。' : '可以改叠剩下的，或换一个大盟约。'}</p>}

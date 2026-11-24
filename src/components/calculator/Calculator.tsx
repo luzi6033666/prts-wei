@@ -14,8 +14,18 @@ import { diyOperator, isDiyId, resolveDiyPicks, type CalcData } from '@/engine/d
 import { PlacementBoard } from '@/components/PlacementBoard';
 import { DEFAULT_ASSUMPTIONS, ASSUMPTION_LABELS, type Assumptions } from '@/engine/assumptions';
 import { ROLE_LABEL } from '@/engine/roles';
-import { href, tierLabel, bondColor } from '@/lib/format';
+import { href, tierLabel } from '@/lib/format';
 import { Prov } from '@/components/ui';
+import { BondChip } from '@/components/BondChip';
+
+/** pin = locked on the board (方案里一定会有) */
+function PinIcon() {
+  return <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="currentColor"><path d="M10.6 1.6l3.8 3.8-1.4.4-2.3 2.3.3 3.2-1.2 1.2-2.6-2.6-3.6 3.6-.8-.8 3.6-3.6-2.6-2.6 1.2-1.2 3.2.3 2.3-2.3z" /></svg>;
+}
+/** double chevron = 精锐 (三合一后的强化状态) */
+function EliteIcon() {
+  return <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 8.5L8 4l4.5 4.5M3.5 12.5L8 8l4.5 4.5" /></svg>;
+}
 
 const LS = 'protocol-lab.calc.v1';
 
@@ -191,18 +201,22 @@ export default function Calculator({ season }: { season: string }) {
           {(['core', 'additional'] as const).map((k) => (
             <div key={k} className="mb-2 flex flex-wrap gap-1">
               <span className="w-full text-[11px] text-muted">{k === 'core' ? '核心盟约' : '附加盟约'}</span>
-              {d.bonds.filter((b) => b.kind === k).map((b) => (
-                <Chip key={b.id} on={targets.includes(b.id)} color={bondColor(b.id, b.kind)} onClick={() => toggle(targets, setTargets, b.id)}>
-                  {targets.indexOf(b.id) === 0 ? '★' : ''}{b.name}
-                </Chip>
-              ))}
+              {d.bonds.filter((b) => b.kind === k).map((b) => {
+                const on = targets.includes(b.id);
+                return (
+                  <button key={b.id} type="button" aria-pressed={on} onClick={() => toggle(targets, setTargets, b.id)} data-target-bond={b.id}
+                    className={'rounded-[var(--r-sm)] text-[13px] ' + (on ? 'outline outline-2 outline-offset-1 outline-accent' : 'opacity-55 hover:opacity-100')}>
+                    <BondChip season={season} id={b.id} name={b.name} kind={b.kind} link={false} extra={targets.indexOf(b.id) === 0 ? '主目标' : undefined} />
+                  </button>
+                );
+              })}
             </div>
           ))}
           <label className="mt-1 flex items-center gap-2 text-xs text-muted">主目标盟约目标层数 <input type="number" min={0} value={goal} onChange={(e) => setGoal(e.target.value === '' ? '' : Math.max(0, Math.round(Number(e.target.value)) || 0))} className="w-20 h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink" /></label>
         </Box>
 
         <Box title="② 可用干员" right={<div className="flex gap-1"><Chip on={poolMode === 'all'} onClick={() => setPoolMode('all')}>全部（理论）</Chip><Chip on={poolMode === 'owned'} onClick={() => setPoolMode('owned')}>仅已拥有 {owned.length}</Chip></div>}>
-          <p className="mb-2 text-[11px] text-dim">点干员名标记“已拥有”，点“场”锁定在场（方案里一定会有），点“精”算作精锐。已拥有的列表存在你的浏览器里。</p>
+          <p className="mb-2 text-[11px] text-dim">点干员名标记“已拥有”，点图钉锁定在场（方案里一定会有），点双箭头算作精锐。已拥有的列表存在你的浏览器里。</p>
           {sharedOwned && (
             <div id="calc-shared-owned" className="mb-2 rounded-[var(--r-sm)] border border-line2 bg-panel2 px-2 py-1.5 text-[11px] text-muted">
               这是分享链接里的已拥有列表（{owned.length} 名），在这里改不会存到你的浏览器。
@@ -223,10 +237,10 @@ export default function Calculator({ season }: { season: string }) {
                 <div className="num mb-1 text-[11px] text-accent">{tierLabel(i + 1)} 阶</div>
                 <div className="flex flex-wrap gap-1">
                   {list.map((o) => (
-                    <span key={o.id} className={'inline-flex items-stretch border text-xs ' + (owned.includes(o.id) ? 'border-accent/70' : 'border-line2')}>
+                    <span key={o.id} className={'inline-flex items-stretch overflow-hidden rounded-[var(--r-sm)] border text-xs ' + (owned.includes(o.id) ? 'border-accent/70' : 'border-line2')}>
                       <button type="button" onClick={() => toggle(owned, setOwned, o.id)} className={'inline-flex items-center gap-1 pr-1.5 ' + (d?.opImg?.[o.id] ? 'pl-0 ' : 'pl-1.5 ') + (owned.includes(o.id) ? 'text-accent' : 'text-muted')} title={o.bondIds.map((b) => bondMap.get(b)?.name).join(' / ')}>{d?.opImg?.[o.id] && <img src={d.opImg[o.id]} alt="" loading="lazy" className="th" />}{o.name}</button>
-                      <button type="button" onClick={() => toggle(locked, setLocked, o.id)} className={'border-l border-line2 px-1 ' + (locked.includes(o.id) ? 'bg-accent2/20 text-accent2' : 'text-dim')} title="锁定为在场">场</button>
-                      <button type="button" onClick={() => toggle(elite, setElite, o.id)} className={'border-l border-line2 px-1 ' + (elite.includes(o.id) ? 'bg-accent/20 text-accent' : 'text-dim')} title="精锐状态">精</button>
+                      <button type="button" onClick={() => toggle(locked, setLocked, o.id)} aria-pressed={locked.includes(o.id)} aria-label={'锁定在场：' + o.name} className={'grid w-6 place-items-center border-l border-line2 ' + (locked.includes(o.id) ? 'bg-accent2/20 text-accent2' : 'text-field hover:text-ink')} title="锁定在场（方案里一定会有）"><PinIcon /></button>
+                      <button type="button" onClick={() => toggle(elite, setElite, o.id)} aria-pressed={elite.includes(o.id)} aria-label={'精锐：' + o.name} className={'grid w-6 place-items-center border-l border-line2 ' + (elite.includes(o.id) ? 'bg-accent/20 text-accent' : 'text-field hover:text-ink')} title="算作精锐"><EliteIcon /></button>
                     </span>
                   ))}
                 </div>
@@ -245,7 +259,7 @@ export default function Calculator({ season }: { season: string }) {
             </select>
           </label>
           <details className="mb-2 text-xs"><summary className="cursor-pointer text-muted">已获得装备（{equips.length}）</summary>
-            <div className="mt-1 flex max-h-40 flex-wrap gap-1 overflow-y-auto">{d.equipment.map((e) => <Chip key={e.id} on={equips.includes(e.id)} onClick={() => toggle(equips, setEquips, e.id)} title={e.effect.base ?? ''}>{e.name}</Chip>)}</div>
+            <div className="mt-1 flex max-h-40 flex-wrap gap-1 overflow-y-auto">{d.equipment.map((e) => { const img = (d as CalcData & { equipImg?: Record<string, string> }).equipImg?.[e.id]; return <Chip key={e.id} on={equips.includes(e.id)} onClick={() => toggle(equips, setEquips, e.id)} title={e.effect.base ?? ''}><span className="inline-flex items-center gap-1">{/* eslint-disable-next-line @next/next/no-img-element */}{img && <img src={img} alt="" loading="lazy" className="th h-4 w-4" />}{e.name}</span></Chip>; })}</div>
           </details>
           <div className="grid grid-cols-2 gap-2 text-xs text-muted">
             <label>战场位 <input type="number" min={1} max={10} value={board} onChange={intIn(1, 10, setBoard)} className="w-14 h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink" /></label>
@@ -290,7 +304,7 @@ export default function Calculator({ season }: { season: string }) {
                 <tbody>{clusterLineups(res.pareto).map((g) => (<tr key={g.rep.key}><td className="text-xs">{g.core.map((id) => opName.get(id)?.name).join('、')}</td><td className="text-xs text-accent2">{g.swaps.length ? g.swaps.map((id) => opName.get(id)?.name).join(' / ') : '—'}</td><td className="num text-right">{g.range('stackTypical')}</td><td className="num text-right">{g.range('cost')}</td><td className="num text-right">{g.range('highTierCount')}</td><td className="num text-right">{g.range('activeCount')}</td><td className="num text-right">{g.rep.metrics.milestones.length}</td></tr>))}</tbody></table></div>
             </Box>
             {best && <PlacementBox l={best} d={d} opName={opName} />}
-            {best && <TimelineBox l={best} d={d} targets={targets} formRound={formRound} setFormRound={setFormRound} modeId={modeId} setModeId={setModeId} bondMap={bondMap} duet={strategy === 'strat.band_bonus'} />}
+            {best && <TimelineBox season={season} l={best} d={d} targets={targets} formRound={formRound} setFormRound={setFormRound} modeId={modeId} setModeId={setModeId} bondMap={bondMap} duet={strategy === 'strat.band_bonus'} />}
             {res.extraSources.length > 0 && <Box title="策略/装备的额外叠层来源"><ul className="text-xs text-muted">{res.extraSources.map((x, i) => <li key={i}>{x.kind === 'strategy' ? '策略' : '装备'}「{x.name}」：{x.note}</li>)}</ul></Box>}
             <Box title="计算限制"><ul className="list-disc pl-4 text-xs text-muted">{LIMITATIONS.map((x, i) => <li key={i}>{x}</li>)}</ul></Box>
           </>
@@ -302,10 +316,11 @@ export default function Calculator({ season }: { season: string }) {
 
 function LineupView({ l, d, opName, bondMap, targets, season }: { l: Lineup; d: SeasonData; opName: Map<string, Operator>; bondMap: Map<string, SeasonData['bonds'][number]>; targets: string[]; season: string }) {
   const m = l.metrics;
+  const bchip = bondChipFor(season, bondMap);
   const granted: string[] = m.grantedIds ?? [];
   return (
     <div className="space-y-3">
-      <Box title="方案" right={!m.feasible ? <span className="text-xs text-warn">不可行：{m.missing.map((x) => `${bondMap.get(x.bondId)?.name}差${x.missing}`).join('、')}</span> : <span className="text-xs text-accent">目标盟约全部激活</span>}>
+      <Box title="方案" right={!m.feasible ? <span className="flex flex-wrap items-center gap-1 text-xs text-warn">不可行：{m.missing.map((x) => <span key={x.bondId} className="inline-flex items-center gap-0.5">{bchip(x.bondId, { small: true })}差{x.missing}</span>)}</span> : <span className="text-xs text-accent">目标盟约全部激活</span>}>
         <div className="num mb-2 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-muted sm:grid-cols-4">
           <span>典型叠层/回合 <b className="text-ink">{m.stackTypical.toFixed(1)}</b></span>
           <span>保底/回合 <b className="text-ink">{m.stackFloor.toFixed(1)}</b></span>
@@ -317,14 +332,14 @@ function LineupView({ l, d, opName, bondMap, targets, season }: { l: Lineup; d: 
           <span>受益成员 <b className="text-ink">{m.beneficiaries.toFixed(1)}</b></span>
           <span>非成员组件 <b className="text-ink">{m.genericCount}</b></span>
         </div>
-        {Object.entries(m.roundsToTarget).map(([b, r]) => <div key={b} className="text-xs text-accent2">【{bondMap.get(b)?.name}】达到目标层数约需 {r == null ? '—（无每回合叠层）' : r + ' 回合'}（按典型值）</div>)}
+        {Object.entries(m.roundsToTarget).map(([b, r]) => <div key={b} className="flex flex-wrap items-center gap-1 text-xs text-accent2">{bchip(b, { small: true })}达到目标层数约需 {r == null ? '—（无每回合叠层）' : r + ' 回合'}（按典型值）</div>)}
         <div className="overflow-x-auto"><table className="tbl mt-2 min-w-[600px]">
           <thead><tr><th>干员</th><th>激活盟约</th><th>目标盟约叠层</th><th className="text-right">边际贡献</th><th>可替代为</th></tr></thead>
           <tbody>{(l.members ?? []).map((x) => { const o = opName.get(x.opId)!; return (
             <tr key={x.opId}>
               <td className="whitespace-nowrap">{isDiyId(x.opId) ? <span><span className="num mr-1 text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}<span className="ml-1 border border-accent2/60 px-1 text-[10px] text-accent2" title="自选干员：按 diy 数据的阶级/盟约计入激活；无卫戍特质，不产生叠层">自选</span></span> : <Link href={href.op(season, x.opId)} className="inline-flex items-center gap-1 align-middle hover:text-accent">{(d as CalcData).opImg?.[x.opId] && <img src={(d as CalcData).opImg![x.opId]} alt="" loading="lazy" className="th" />}<span className="num text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}</Link>}{granted.includes(x.opId) && <span className="ml-1 border border-accent/60 px-1 text-[10px] text-accent" title="所选策略第 1 回合免费给予，不计入购买资金">策略赠送</span>}{x.breaksActivation && <span className="ml-1 border border-warn/60 px-1 text-[10px] text-warn" title="移除后目标盟约失效">关键</span>}{x.irreplaceable && <span className="ml-1 border border-warn px-1 text-[10px] text-warn">不可替代</span>}<div className="mt-0.5 whitespace-normal text-[11px] text-dim">{x.roles.map((r) => ROLE_LABEL[r]).join('、')}</div></td>
-              <td className="text-xs">{x.activates.map((b) => bondMap.get(b)?.name).join('、')}</td>
-              <td className="num text-xs">{Object.entries(x.stack).map(([b, v]) => `${bondMap.get(b)?.name} ${v}`).join('，') || '—'}{x.notes.length > 0 && <div className="text-[10px] text-dim">{x.notes.join('；')}</div>}</td>
+              <td className="text-xs"><span className="flex flex-wrap gap-1">{x.activates.map((b) => bchip(b, { small: true }))}</span></td>
+              <td className="num text-xs"><span className="flex flex-wrap gap-1">{Object.entries(x.stack).map(([b, v]) => bchip(b, { small: true, extra: String(v) }))}</span>{Object.keys(x.stack).length === 0 && '—'}{x.notes.length > 0 && <div className="text-[10px] text-dim">{x.notes.join('；')}</div>}</td>
               <td className="num text-right">{x.breaksActivation ? '激活必需' : x.marginal.toFixed(1)}</td>
               <td className="text-xs text-muted">{x.substitute ? (Math.abs(x.substitute.delta) <= 0.05 ? `与 ${opName.get(x.substitute.opId)?.name} 等价，可互换` : `${opName.get(x.substitute.opId)?.name}（${x.substitute.delta >= 0 ? '+' : ''}${x.substitute.delta.toFixed(1)}）`) : '—'}</td>
             </tr>); })}</tbody>
@@ -332,8 +347,8 @@ function LineupView({ l, d, opName, bondMap, targets, season }: { l: Lineup; d: 
       </Box>
       <Box title="盟约状态">
         <div className="flex flex-wrap gap-1">{l.bondStates.filter((s) => s.count > 0).sort((a, b) => Number(b.active) - Number(a.active)).map((s) => (
-          <span key={s.bondId} className={'border px-1.5 text-xs ' + (s.active ? 'border-accent/60 text-ink' : 'border-line2 text-dim')} style={s.active ? { borderColor: bondColor(s.bondId, s.kind) } : undefined} title={s.note}>
-            {targets.includes(s.bondId) ? '◎' : ''}{s.name} <span className="num">{s.distinct}{s.count !== s.distinct ? '+1' : ''}/{s.required}</span>{s.phaseReached.length > 1 ? ' ★' + s.phaseReached.slice(1).join('/') : ''}{s.nextPhase ? <span className="num text-dim"> →{s.nextPhase}</span> : ''}
+          <span key={s.bondId} className={'inline-flex items-center gap-1 rounded-[var(--r-sm)] pr-1.5 text-xs ' + (targets.includes(s.bondId) ? 'bg-accent/10 ' : '') + (s.active ? 'text-ink' : 'text-dim')} title={(targets.includes(s.bondId) ? '目标盟约。' : '') + (s.note ?? '')}>
+            {bchip(s.bondId, { small: true, off: !s.active, link: false })}<span className="num">{s.distinct}{s.count !== s.distinct ? '+1' : ''}/{s.required}</span>{s.phaseReached.length > 1 ? ' ★' + s.phaseReached.slice(1).join('/') : ''}{s.nextPhase ? <span className="num text-dim"> →{s.nextPhase}</span> : ''}
           </span>))}</div>
         {(l.pairs?.length ?? 0) > 0 && (
           <div className="mt-2 text-xs"><span className="text-muted">站位配对（可行性假设）：</span>{l.pairs!.map((p) => <span key={p.back + p.front} className="mr-2 inline-block border border-line2 px-1.5"><b className="text-ink">{opName.get(p.front)?.name}</b> 站在 {opName.get(p.back)?.name} 身前 <span className="num text-accent">+{p.gain}</span></span>)}</div>
@@ -364,7 +379,15 @@ function clusterLineups(list: Lineup[]) {
 }
 
 const MODE_ROUNDS: Record<string, number> = { mode_single_funny: 9 };
-function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId, bondMap, duet }: { l: Lineup; d: SeasonData; targets: string[]; formRound: number; setFormRound: (n: number) => void; modeId: string; setModeId: (s: string) => void; bondMap: Map<string, SeasonData['bonds'][number]>; duet: boolean }) {
+
+/** bond id → bond chip with the bond's icon (falls back to the id when the bond is not in this season) */
+function bondChipFor(season: string, bondMap: Map<string, SeasonData['bonds'][number]>) {
+  return (id: string, o: { small?: boolean; off?: boolean; link?: boolean; extra?: string } = {}) => {
+    const b = bondMap.get(id);
+    return b ? <BondChip key={id} season={season} id={id} name={b.name} kind={b.kind} small={o.small} off={o.off} link={o.link ?? true} extra={o.extra} /> : <span key={id} className="num">{id}</span>;
+  };
+}
+function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId, bondMap, duet, season }: { season: string; l: Lineup; d: SeasonData; targets: string[]; formRound: number; setFormRound: (n: number) => void; modeId: string; setModeId: (s: string) => void; bondMap: Map<string, SeasonData['bonds'][number]>; duet: boolean }) {
   const rounds = MODE_ROUNDS[modeId] ?? 14;
   const { rows, hits } = layerTimeline(l.metrics, d.bonds, targets, formRound, rounds);
   const mode = d.modes.find((m) => m.id === 'mode.' + modeId);
@@ -379,8 +402,8 @@ function TimelineBox({ l, d, targets, formRound, setFormRound, modeId, setModeId
         <span>总回合 {rounds}（PRTS：标准独立模拟 14 回合，极速模拟 9 回合）</span>
       </div>
       <div className="overflow-x-auto"><table className="tbl min-w-[560px]"><thead><tr><th>盟约</th>{rows.map((r) => <th key={r.round} className="text-right" title={r.round === rounds ? '领袖轮：战斗内效果不能叠层（PRTS 帮助页），只计休整期叠层' : undefined}>{r.round === rounds ? r.round + ' 领袖' : r.round}</th>)}</tr></thead>
-        <tbody>{targets.map((b) => <tr key={b}><td className="whitespace-nowrap">{bondMap.get(b)?.name}</td>{rows.map((r) => <td key={r.round} className={'num text-right ' + (r.round < formRound ? 'text-dim' : '')}>{r.layers[b]}</td>)}</tr>)}</tbody></table></div>
-      {hits.length > 0 && <ul className="mt-2 text-xs text-muted">{hits.map((h, i) => <li key={i}>【{bondMap.get(h.bondId)?.name}】{h.label}：{h.round ? `第 ${h.round} 回合` : '本模式内达不到'}</li>)}</ul>}
+        <tbody>{targets.map((b) => <tr key={b}><td className="whitespace-nowrap">{bondChipFor(season, bondMap)(b, { small: true })}</td>{rows.map((r) => <td key={r.round} className={'num text-right ' + (r.round < formRound ? 'text-dim' : '')}>{r.layers[b]}</td>)}</tr>)}</tbody></table></div>
+      {hits.length > 0 && <ul className="mt-2 text-xs text-muted">{hits.map((h, i) => <li key={i} className="flex flex-wrap items-center gap-1">{bondChipFor(season, bondMap)(h.bondId, { small: true })}{h.label}：{h.round ? `第 ${h.round} 回合` : '本模式内达不到'}</li>)}</ul>}
       {shop.length > 0 && (
         <div className="mt-3">
           <div className="mb-1 text-xs text-muted">调度中心升级（解包 shopLevelDataDict；“每回合 -1，升级后重置”只见于 PRTS 帮助页，单一来源）</div>

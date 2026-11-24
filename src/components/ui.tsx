@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Confidence } from '@/lib/schema';
 import { PROF_NAME, tierLabel } from '@/lib/format';
+import { ProfIcon } from './ProfIcon';
 
 export function Panel({ children, className = '', inner = '', title, right }: { children: ReactNode; className?: string; inner?: string; title?: ReactNode; code?: string; right?: ReactNode }) {
   return (
@@ -84,7 +85,7 @@ export function Missing({ reason = '未知' }: { reason?: string }) {
 export function ProfBadge({ prof, name }: { prof: string | null; name?: string | null }) {
   const label = name ?? (prof ? PROF_NAME[prof] : null);
   if (!label) return <Missing reason="职业未知" />;
-  return <span className="prof">{label}</span>;
+  return <span className="prof"><ProfIcon prof={prof} />{label}</span>;
 }
 
 export function TierBadge({ tier }: { tier: number }) {

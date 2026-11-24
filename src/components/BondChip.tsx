@@ -11,14 +11,19 @@ const HAS_ICON = new Set<string>(ICONS as string[]);
  * follows the theme; a bond without an icon falls back to the first character of its name.
  * Uses a plain <a> and short CSS classes (.bchip, .c-<slug>, .bi-<slug>) because it is repeated hundreds of times per page.
  */
-export function BondChip({ season, id, name, kind, link = true, extra }: { season: string; id: string; name: string; kind: string; link?: boolean; extra?: string }) {
+export function BondChip({ season, id, name, kind, link = true, extra, small = false, off = false, title }: {
+  season: string; id: string; name: string; kind: string; link?: boolean; extra?: string;
+  /** dense rows (lists, tables) */ small?: boolean;
+  /** excluded / banned: struck through and faded */ off?: boolean;
+  title?: string;
+}) {
   const s = slugOf(id);
   const known = kind === 'core' && s in CORE_BOND_COLORS;
-  const cls = 'bchip' + (known ? ' c-' + s : '');
+  const cls = 'bchip' + (known ? ' c-' + s : '') + (small ? ' sm' : '') + (off ? ' off' : '');
   const style = kind === 'core' && !known ? ({ '--c': bondColor(id, kind) } as React.CSSProperties) : undefined;
   const mark = HAS_ICON.has(s) ? <i className={'ic bi-' + s} aria-hidden="true" /> : <i>{name.slice(0, 1)}</i>;
   const inner = <>{mark}<span>{name}{extra && <small>{extra}</small>}</span></>;
-  return link ? <a href={href.bond(season, id)} className={cls} style={style}>{inner}</a> : <span className={cls} style={style}>{inner}</span>;
+  return link ? <a href={href.bond(season, id)} className={cls} style={style} title={title}>{inner}</a> : <span className={cls} style={style} title={title}>{inner}</span>;
 }
 
 /** CSS custom-property rules for core bond colours and bond icons; rendered once in the root layout. */

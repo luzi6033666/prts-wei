@@ -1,3 +1,4 @@
+import { NoIcon } from '@/components/NoIcon';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
@@ -67,7 +68,7 @@ export default async function Page({ params }: P) {
   const head = (name: string, sub: ReactNode, kicker = 'ENEMY · 敌人') => (
     <PageHead kicker={kicker} title={<span className="flex items-center gap-3">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {icon ? <img src={icon} alt="" width={56} height={56} className="rounded-[var(--r-md)] border border-line bg-panel2" /> : <span className="grid h-14 w-14 place-items-center rounded-[var(--r-md)] bg-panel2 text-dim">{name.slice(0, 1)}</span>}
+      {icon ? <img src={icon} alt="" width={56} height={56} className="rounded-[var(--r-md)] border border-line bg-panel2" /> : <NoIcon size={56} />}
       <span>{name}</span></span>} sub={sub} />
   );
 

@@ -1,3 +1,4 @@
+import { NoIcon } from '@/components/NoIcon';
 import { Thumb } from '@/components/Thumb';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
@@ -16,8 +17,8 @@ export const metadata: Metadata = { title: '领袖与敌人' };
 
 function Icon({ src, name, size = 28 }: { src: string | null; name: string; size?: number }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return src ? <img src={src} alt="" width={size} height={size} loading="lazy" decoding="async" className="shrink-0 bg-panel2" style={{ width: size, height: size }} />
-    : <span className="grid shrink-0 place-items-center bg-panel2 text-[11px] text-dim" style={{ width: size, height: size }}>{name.slice(0, 1)}</span>;
+  return src ? <img src={src} alt="" width={size} height={size} loading="lazy" decoding="async" className="shrink-0 rounded-[4px] bg-panel2" style={{ width: size, height: size }} title={name} />
+    : <NoIcon size={size} />;
 }
 
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {

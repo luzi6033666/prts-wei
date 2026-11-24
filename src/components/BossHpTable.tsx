@@ -1,4 +1,5 @@
 'use client';
+import { NoIcon } from './NoIcon';
 import { useState } from 'react';
 
 export interface HpRow { href: string; name: string; icon: string | null; hp: (number | null)[]; hidden: { href: string; hp: (number | null)[] } | null }
@@ -26,7 +27,7 @@ export default function BossHpTable({ modes, rows, initial = 0 }: { modes: { id:
                 <td>
                   <a href={r.href} className="flex items-center gap-2 hover:text-accent">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {r.icon ? <img src={r.icon} alt="" width={28} height={28} loading="lazy" className="bg-panel2" /> : <span className="grid h-7 w-7 place-items-center bg-panel2 text-[11px] text-dim">{r.name.slice(0, 1)}</span>}
+                    {r.icon ? <img src={r.icon} alt="" width={28} height={28} loading="lazy" className="rounded-[4px] bg-panel2" /> : <NoIcon size={28} />}
                     <span>{r.name}</span>
                   </a>
                 </td>

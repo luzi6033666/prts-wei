@@ -4,6 +4,7 @@ import { PROF_NAME, PROF_ORDER } from '@/lib/format';
 import { normName } from '@/lib/nicknames';
 import { BondChip } from './BondChip';
 import { ResultCount, Seg, Select } from './filters';
+import { ProfIcon, ProfLabel } from './ProfIcon';
 
 export interface DiyRow {
   id: string; charId: string; name: string; en: string | null; prof: string; profName: string | null; position: string | null;
@@ -44,7 +45,7 @@ export default function DiyBrowser({ season, rows, bonds }: { season: string; ro
         </div>
       </div>
       <div className="mt-3 flex flex-col gap-3 border border-line bg-panel/80 p-3 md:flex-row md:flex-wrap md:items-center md:gap-x-5">
-        <Seg label="职业" value={prof} onChange={setProf} options={[{ v: '', label: '全部' }, ...profs.map((p) => ({ v: p, label: PROF_NAME[p] ?? p }))]} />
+        <Seg label="职业" value={prof} onChange={setProf} options={[{ v: '', label: '全部' }, ...profs.map((p) => ({ v: p, label: <span className="inline-flex items-center gap-1"><ProfIcon prof={p} size={12} />{PROF_NAME[p] ?? p}</span> }))]} />
         <Select label="盟约" value={bond} onChange={setBond} options={[{ v: '', label: '全部' }, ...bondOpts]} />
         <Seg label="只看" value={only} onChange={setOnly} options={[{ v: 'all', label: '全部' }, { v: 'disputed', label: '盟约存疑', title: '两种阵营匹配写法结果不同' }, { v: 'system', label: '系统特派', title: 'constData.systemCustomChar，无需持有' }]} />
       </div>
@@ -60,7 +61,7 @@ export default function DiyBrowser({ season, rows, bonds }: { season: string; ro
                 {rs.map((r) => (
                   <tr key={r.id + b} id={r.charId}>
                     <td className="whitespace-nowrap"><span className="text-ink">{r.name}</span>{r.en && <span className="ml-1 text-[11px] text-dim">{r.en}</span>}</td>
-                    <td className="whitespace-nowrap text-xs">{r.profName ?? PROF_NAME[r.prof] ?? r.prof}</td>
+                    <td className="whitespace-nowrap text-xs"><ProfLabel prof={r.prof} name={r.profName ?? PROF_NAME[r.prof] ?? r.prof} /></td>
                     <td className="whitespace-nowrap text-xs">{r.position ? POS[r.position] ?? r.position : '—'}</td>
                     <td className="whitespace-nowrap">{r.bondIds.map(chip)}</td>
                     <td className="num text-[11px] text-muted">{r.powers}</td>

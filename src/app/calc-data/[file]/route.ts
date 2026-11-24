@@ -35,6 +35,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
     events: [],
     // 干员头像路径（自托管缩略图，见 data/assets/<赛季>.json）
     opImg: Object.fromEntries(d.operators.flatMap((o) => { const p = assetPath(sid, 'op', o.id); return p ? [[o.id, p]] : []; })),
+    equipImg: Object.fromEntries(d.equipment.flatMap((e) => { const p = assetPath(sid, 'equip', e.id); return p ? [[e.id, p]] : []; })),
     // 精简：去掉 null/false 字段（客户端按可选字段读取）
     diy: diy && { ...diy, candidates: diy.candidates.map((c) => Object.fromEntries(Object.entries(c).filter(([, v]) => v != null && v !== false))) },
     modes: d.modes.map((m) => ({ id: m.id, name: m.name, code: m.code, type: m.type, difficulty: m.difficulty, unlockText: null, activeBondIds: m.activeBondIds, shopLevels: m.shopLevels })),

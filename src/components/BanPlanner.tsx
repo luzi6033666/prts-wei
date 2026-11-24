@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { href, BAND_TYPE_LABEL } from '@/lib/format';
 import { Prov } from './ui';
+import { BondChip } from './BondChip';
 import { rankStrategies, coreOutlook, type BanPlanData, type RankedStrategy, type BondEvidence, type ScanCard } from '@/engine/banPlan';
 
 /** Evidence kinds (from unpacked fields), said the way a player would read them. */
@@ -18,7 +19,7 @@ function Unknown() {
 
 /** The bonds a strategy is tied to: one chip per bond. Solid = game data; dashed = only named in the effect text
  *  (推测). Hover shows how each tie was found. */
-function EvidenceList({ ev, bondName }: { ev: BondEvidence[]; bondName: Map<string, string> }) {
+function EvidenceList({ ev, bondName, season, kindOf }: { ev: BondEvidence[]; bondName: Map<string, string>; season: string; kindOf: (id: string) => string }) {
   if (!ev.length) return null;
   const by = new Map<string, BondEvidence[]>();
   for (const e of ev) by.set(e.bondId, [...(by.get(e.bondId) ?? []), e]);
@@ -28,9 +29,9 @@ function EvidenceList({ ev, bondName }: { ev: BondEvidence[]; bondName: Map<stri
       {[...by].map(([id, es]) => {
         const data = es.some((e) => e.grade === 'B');
         return (
-          <span key={id} data-evidence={id} className={'chip ' + (data ? '' : 'border-dashed bg-transparent text-muted')}
-            title={[...new Set(es.map((e) => EVIDENCE_KIND_LABEL[e.kind] ?? e.kind))].join('；')}>
-            {bondName.get(id) ?? id}{!data && <small>推测</small>}
+          <span key={id} data-evidence={id} className="inline-flex">
+            <BondChip season={season} id={id} name={bondName.get(id) ?? id} kind={kindOf(id)} small extra={data ? undefined : '推测'}
+              title={[...new Set(es.map((e) => EVIDENCE_KIND_LABEL[e.kind] ?? e.kind))].join('；')} />
           </span>
         );
       })}
@@ -75,19 +76,20 @@ function ScanCardView({ card, communityUrl, runUrl }: { card: ScanCard; communit
 }
 
 /** One ranked strategy (and, when rank=null, one of the 通用 score=0 strategies). */
-function StrategyCard({ r, rank, tied = false, season, bondName, scan, communityUrl, runIds, img }: {
+function StrategyCard({ r, rank, tied = false, season, bondName, kindOf, scan, communityUrl, runIds, img }: {
   img?: string;
   r: RankedStrategy;
   rank: number | null;
   tied?: boolean;
   season: string;
   bondName: Map<string, string>;
+  kindOf: (id: string) => string;
   scan: ScanCard[];
   communityUrl: string;
   runIds: Set<string>;
 }) {
   const s = r.s;
-  const missingNames = [...new Set(r.missing.map((e) => bondName.get(e.bondId) ?? e.bondId))];
+  const missingIds = [...new Set(r.missing.map((e) => e.bondId))];
   return (
     <li className="frame">
       <div className="p-3 sm:px-4">
@@ -99,9 +101,9 @@ function StrategyCard({ r, rank, tied = false, season, bondName, scan, community
           <span className="text-xs text-dim">{s.initiator ?? '发起人未知'} · {s.bandType ? (BAND_TYPE_LABEL[s.bandType] ?? s.bandType) : '类型未知'}</span>
           <span className="num ml-auto text-xs text-dim">评分 <b className="text-sm text-ink">{r.score}</b></span>
         </div>
-        <EvidenceList ev={r.matched} bondName={bondName} />
-        {missingNames.length > 0 && (
-          <p className="mt-2 text-xs text-warn">想要但这局不能用：{missingNames.join('、')}</p>
+        <EvidenceList ev={r.matched} bondName={bondName} season={season} kindOf={kindOf} />
+        {missingIds.length > 0 && (
+          <p className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-warn">想要但这局不能用：{missingIds.map((id) => <BondChip key={id} season={season} id={id} name={bondName.get(id) ?? id} kind={kindOf(id)} small off />)}</p>
         )}
         {scan.length > 0 && (
           <div className="mt-2 space-y-2">
@@ -113,7 +115,8 @@ function StrategyCard({ r, rank, tied = false, season, bondName, scan, community
   );
 }
 
-function BondGroup({ title, bonds, checked, onToggle }: {
+function BondGroup({ title, bonds, checked, onToggle, season }: {
+  season: string;
   title: string;
   bonds: BanPlanData['bonds'];
   checked: Set<string>;
@@ -126,7 +129,7 @@ function BondGroup({ title, bonds, checked, onToggle }: {
         {bonds.length ? (
           <div className="flex flex-wrap gap-1.5">
             {bonds.map((b) => (
-              <label key={b.id} className="inline-flex min-w-0 cursor-pointer items-center gap-1.5 rounded-[var(--r-sm)] border border-line bg-panel2 px-2 py-1 text-[13px] text-dim has-[:checked]:border-accent/50 has-[:checked]:bg-accent/10 has-[:checked]:text-ink">
+              <label key={b.id} className="inline-flex min-w-0 cursor-pointer items-center gap-1.5 rounded-[var(--r-md)] py-0.5 pl-1 pr-0.5 text-[13px] has-[:checked]:bg-accent/10 [&:not(:has(:checked))_.bchip]:opacity-50">
                 <input
                   type="checkbox"
                   data-bond-id={b.id}
@@ -134,7 +137,7 @@ function BondGroup({ title, bonds, checked, onToggle }: {
                   onChange={() => onToggle(b.id)}
                   className="shrink-0"
                 />
-                <span className="break-words">{b.name}</span>
+                <BondChip season={season} id={b.id} name={b.name} kind={b.kind} link={false} />
               </label>
             ))}
           </div>
@@ -170,6 +173,8 @@ export default function BanPlanner({ season }: { season: string }) {
   const ranked = useMemo(() => (plan ? rankStrategies(plan, new Set(checked)) : []), [plan, checked]);
   const outlook = useMemo(() => (plan ? coreOutlook(plan, checked) : []), [plan, checked]);
   const anyOut = outlook.some((o) => o.strongOut.length > 0);
+  const kindMap = useMemo(() => new Map((plan?.bonds ?? []).map((b) => [b.id, b.kind as string])), [plan]);
+  const kindOf = (id: string) => kindMap.get(id) ?? 'additional';
   const runIds = useMemo(() => new Set(plan?.runGuideIds ?? []), [plan]);
   const bondUrl = (id: string) => '/' + season + '/guides/bonds/' + encodeURIComponent(id.slice(id.indexOf('.') + 1)) + '/#core-stacks';
   const scored = ranked.filter((r) => r.score > 0);
@@ -235,8 +240,8 @@ export default function BanPlanner({ season }: { season: string }) {
               <span className="num ml-auto text-xs text-muted">已勾选 {checked.size} / {plan.bonds.length}</span>
             </div>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <BondGroup title="核心盟约" bonds={core} checked={checked} onToggle={toggle} />
-              <BondGroup title="附加盟约" bonds={add} checked={checked} onToggle={toggle} />
+              <BondGroup title="核心盟约" bonds={core} checked={checked} onToggle={toggle} season={season} />
+              <BondGroup title="附加盟约" bonds={add} checked={checked} onToggle={toggle} season={season} />
             </div>
           </section>
 
@@ -250,9 +255,9 @@ export default function BanPlanner({ season }: { season: string }) {
                   <tbody>
                     {outlook.map((o) => (
                       <tr key={o.coreId} data-outlook={o.coreId} data-core-available={o.coreAvailable ? '1' : '0'} className={o.coreAvailable ? '' : 'opacity-50'}>
-                        <td className="sm:whitespace-nowrap"><span className={o.coreAvailable ? 'text-ink' : 'text-dim line-through'}>{bondName.get(o.coreId) ?? o.coreId}</span>{!o.coreAvailable && <span className="ml-1 text-[11px] text-warn">本局不可用</span>}</td>
-                        <td data-label="可用"><div className="flex flex-wrap gap-1">{o.strongOk.length ? o.strongOk.map((x) => <span key={x} className="chip">{bondName.get(x) ?? x}</span>) : <span className="text-xs text-warn">一个都不剩</span>}</div></td>
-                        {anyOut && <td data-label="已被排除"><div className="flex flex-wrap gap-1">{o.strongOut.length ? o.strongOut.map((x) => <span key={x} className="chip text-warn line-through">{bondName.get(x) ?? x}</span>) : <span className="text-xs text-dim">—</span>}</div></td>}
+                        <td className="sm:whitespace-nowrap"><BondChip season={season} id={o.coreId} name={bondName.get(o.coreId) ?? o.coreId} kind="core" off={!o.coreAvailable} />{!o.coreAvailable && <span className="ml-1 text-[11px] text-warn">本局不可用</span>}</td>
+                        <td data-label="可用"><div className="flex flex-wrap gap-1">{o.strongOk.length ? o.strongOk.map((x) => <BondChip key={x} season={season} id={x} name={bondName.get(x) ?? x} kind={kindOf(x)} small />) : <span className="text-xs text-warn">一个都不剩</span>}</div></td>
+                        {anyOut && <td data-label="已被排除"><div className="flex flex-wrap gap-1">{o.strongOut.length ? o.strongOut.map((x) => <BondChip key={x} season={season} id={x} name={bondName.get(x) ?? x} kind={kindOf(x)} small off />) : <span className="text-xs text-dim">—</span>}</div></td>}
                         <td className="sm:whitespace-nowrap"><a className="lnk text-xs" href={bondUrl(o.coreId)}>看原帖引文 →</a></td>
                       </tr>
                     ))}
@@ -277,6 +282,7 @@ export default function BanPlanner({ season }: { season: string }) {
                       tied={scored.filter((x) => x.score === r.score).length > 1}
                       season={season}
                       bondName={bondName}
+                      kindOf={kindOf}
                       scan={plan.scanByStrategy[r.s.strategyId] ?? []}
                       img={plan.stratImg?.[r.s.strategyId]}
                       communityUrl={communityUrl}
@@ -308,6 +314,7 @@ export default function BanPlanner({ season }: { season: string }) {
                         rank={null}
                         season={season}
                         bondName={bondName}
+                        kindOf={kindOf}
                         scan={plan.scanByStrategy[r.s.strategyId] ?? []}
                       img={plan.stratImg?.[r.s.strategyId]}
                         communityUrl={communityUrl}

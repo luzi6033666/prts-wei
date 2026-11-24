@@ -1,3 +1,4 @@
+import { BondChip } from '@/components/BondChip';
 import type { Metadata } from 'next';
 import { Missing, PageHead, Section, TableWrap } from '@/components/ui';
 import { MODE_TYPE_LABEL, href } from '@/lib/format';
@@ -11,7 +12,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const { season } = await params;
   const { d, r } = getView(season);
   const allBondIds = d.bonds.map((b) => b.id);
-  const bondLinks = (ids: string[]) => ids.map((b, i) => { const bb = r.bond.get(b); return <span key={b}>{i > 0 && '、'}{bb ? <a href={href.bond(season, b)} className="lnk">{bb.name}</a> : <span className="num">{b}</span>}</span>; });
+  const bondLinks = (ids: string[]) => <span className="inline-flex flex-wrap gap-1">{ids.map((b) => { const bb = r.bond.get(b); return bb ? <BondChip key={b} season={season} id={b} name={bb.name} kind={bb.kind} small /> : <span key={b} className="num">{b}</span>; })}</span>;
   // modes whose shop level tables are identical are shown once
   const shopGroups = new Map<string, { modes: typeof d.modes; levels: NonNullable<(typeof d.modes)[number]['shopLevels']>[string][] }>();
   for (const m of d.modes) {
