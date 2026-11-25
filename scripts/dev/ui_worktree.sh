@@ -1,0 +1,72 @@
+#!/bin/bash
+# A second checkout for UI / code work, so the daily refresh (scripts/research/refresh.sh, run in the main checkout)
+# never finds uncommitted source changes and skips a day (it did on 2026-11-24 and -25).
+#
+#   ui_worktree.sh setup         create /root/prts-wei-ui at the main checkout's HEAD (node_modules hard-linked)
+#   ui_worktree.sh reset         throw away work in the worktree and move it to the main checkout's HEAD
+#   ui_worktree.sh check         typecheck, build, vitest, python tests, e2e (site served on port 8766)
+#   ui_worktree.sh land "msg"    commit the worktree, fast-forward the main checkout to it (waiting for a running
+#                                refresh to finish; rebased and re-checked if the refresh committed), push, deploy
+#                                from the worktree's build. Run `check` first.
+#
+# Edits reach the worktree the same way as before, only into this directory instead of the main checkout.
+set -euo pipefail
+export PATH="/root/.local/node22/bin:$PATH"
+MAIN=${PRTS_MAIN:-/root/prts-wei}            # the checkout the refresh runs in (also when called from the worktree copy)
+WT=${UI_WORKTREE:-/root/prts-wei-ui}
+LOCK="$HOME/.local/state/protocol-lab/refresh.lock"
+PORT=8766
+
+case "${1:-}" in
+  setup)
+    [ -d "$WT" ] && { echo "already there: $WT"; exit 0; }
+    git -C "$MAIN" worktree add --detach "$WT" HEAD
+    cp -al "$MAIN/node_modules" "$WT/node_modules"
+    echo "worktree ready: $WT"
+    ;;
+  reset)
+    git -C "$WT" reset -q --hard
+    git -C "$WT" clean -qfd -- src scripts tests public data
+    git -C "$WT" checkout -q --detach "$(git -C "$MAIN" rev-parse HEAD)"
+    echo "worktree at $(git -C "$WT" log --oneline -1)"
+    ;;
+  check)
+    cd "$WT"
+    npx tsc --noEmit -p .
+    npm run build > /tmp/ui-wt-build.log 2>&1 || { tail -30 /tmp/ui-wt-build.log; exit 1; }
+    npx vitest run > /tmp/ui-wt-vitest.log 2>&1 || { tail -30 /tmp/ui-wt-vitest.log; exit 1; }
+    npm run -s test:py > /tmp/ui-wt-py.log 2>&1 || { tail -30 /tmp/ui-wt-py.log; exit 1; }
+    ss -ltn | grep -q ":$PORT " || setsid -f python3 -m http.server "$PORT" --directory "$WT/out" > /dev/null 2>&1 < /dev/null
+    sleep 1
+    BASE_URL="http://127.0.0.1:$PORT" LD_LIBRARY_PATH=/tmp/chromelibs/root/usr/lib/x86_64-linux-gnu:/tmp/pwlibs/root/usr/lib/x86_64-linux-gnu \
+      npm run -s test:e2e > /tmp/ui-wt-e2e.log 2>&1 || { tail -12 /tmp/ui-wt-e2e.log; exit 1; }
+    tail -1 /tmp/ui-wt-e2e.log
+    echo "check OK"
+    ;;
+  land)
+    MSG=${2:?commit message}
+    cd "$WT"
+    git add -A src scripts tests public data DESIGN.md package.json reports 2>/dev/null || true
+    git commit -q -m "$MSG"
+    SHA=$(git rev-parse HEAD)
+    exec 9>"$LOCK"
+    while :; do
+      BASE=$(git -C "$MAIN" rev-parse HEAD)
+      if ! git merge-base --is-ancestor "$BASE" "$SHA"; then
+        # the refresh committed meanwhile: replay on top of it and re-check (the rebuild carries its data too)
+        git rebase -q "$BASE"; SHA=$(git rev-parse HEAD)
+        "$0" check
+      fi
+      flock 9                                      # never move the main checkout under a running refresh,
+      [ "$(git -C "$MAIN" rev-parse HEAD)" = "$BASE" ] && break   # and hold the lock only for the merge itself
+      flock -u 9
+    done
+    [ -z "$(git -C "$MAIN" status --porcelain -- src scripts tests package.json)" ] || { echo "main checkout has uncommitted source changes"; exit 1; }
+    git -C "$MAIN" merge -q --ff-only "$SHA"
+    git -C "$MAIN" push -q origin HEAD
+    flock -u 9
+    npm run deploy
+    echo "landed $(git -C "$MAIN" log --oneline -1)"
+    ;;
+  *) sed -n 2,12p "$0"; exit 1 ;;
+esac
