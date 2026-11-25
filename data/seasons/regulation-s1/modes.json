@@ -102,7 +102,8 @@
     "itemCount": 1,
     "levelTagBgColor": "#5d341e"
    }
-  }
+  },
+  "trophyDesc": "低"
  },
  {
   "id": "mode.mode_multi_normal",
@@ -182,7 +183,8 @@
     "itemCount": 1,
     "levelTagBgColor": "#5d341e"
    }
-  }
+  },
+  "trophyDesc": "中"
  },
  {
   "id": "mode.mode_multi_hard",
@@ -262,7 +264,8 @@
     "itemCount": 1,
     "levelTagBgColor": "#5d341e"
    }
-  }
+  },
+  "trophyDesc": "高"
  },
  {
   "id": "mode.mode_multi_abyss",
@@ -342,7 +345,8 @@
     "itemCount": 1,
     "levelTagBgColor": "#5d341e"
    }
-  }
+  },
+  "trophyDesc": "高"
  },
  {
   "id": "mode.mode_single_funny",

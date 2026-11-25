@@ -191,6 +191,7 @@ export const Mode = z.object({
   id: z.string().startsWith('mode.'), name: z.string(), code: z.string().nullable(), type: z.string().nullable(),
   difficulty: z.string().nullable(), unlockText: z.string().nullable(), activeBondIds: z.array(z.string()),
   shopLevels: z.record(z.string(), z.object({ shopLevel: z.number(), initialUpgradePrice: z.number(), charChessCount: z.number(), itemCount: z.number() }).passthrough()).nullable().optional(),
+  trophyDesc: z.string().optional(),   // multiplayer trophy rate as the game words it (低 / 中 / 高)
 });
 export type Mode = z.infer<typeof Mode>;
 
@@ -207,6 +208,7 @@ export const Season = z.object({
   }),
   tierPricing: z.array(z.object({ tier: z.number(), golden: z.boolean(), buy: z.number(), sell: z.number(), elite: z.number().nullable().optional(), level: z.number(), skillLevel: z.number(), moduleLevel: z.number() })),
   diySlots: z.number(),
+  trophyLevels: z.array(z.object({ level: z.number(), count: z.number(), iconId: z.string() })).optional(),   // multiplayer achievement-trophy tiers
   /** range grids [row, col] (row up, col forward; facing right) from range_table */
   ranges: z.record(z.string(), z.array(z.tuple([z.number(), z.number()]))).optional(),
   sources: z.array(z.string()),

@@ -514,7 +514,12 @@ def build_season(S):
     mode_list = [{'id': 'mode.' + k, 'name': m['name'], 'code': m.get('code'), 'type': m.get('modeType'),
                   'difficulty': m.get('modeDifficulty'), 'unlockText': strip(m.get('unlockText')),
                   'activeBondIds': ['bond.' + x for x in (m.get('activeBondIdList') or []) if 'bond.' + x in bonds],
-                  'shopLevels': (V.get('shopLevelDataDict') or {}).get(k)} for k, m in modes.items()]
+                  'shopLevels': (V.get('shopLevelDataDict') or {}).get(k),
+                  **({'trophyDesc': m['trophyDesc']} if m.get('trophyDesc') else {})} for k, m in modes.items()]
+    # multiplayer achievement trophies: the per-mode rate above and the tier table (global medalDataList). Only for
+    # seasons whose own mode data mentions trophies; the older seasons read a global block saved at a later time.
+    trophy_levels = [{'level': i + 1, 'count': x['medalCount'], 'iconId': x['medalIconId']}
+                     for i, x in enumerate(G.get('medalDataList') or [])] if any(m.get('trophyDesc') for m in modes.values()) else []
 
     const = V.get('constData') or {}
     season = {k: v for k, v in S.items() if k not in ('gamedata', 'prts', 'gdSource', 'prtsSource')}
@@ -527,6 +532,7 @@ def build_season(S):
                          'elite': PHASE_NUM.get(v['evolvePhase']), 'level': v['charLevel'], 'skillLevel': v['skillLevel'],
                          'moduleLevel': v['equipLevel']} for k, v in sorted(tier_status.items())],
         'diySlots': sum(1 for s_ in shop.values() if s_['chessType'] == 'DIY'),
+        **({'trophyLevels': trophy_levels} if trophy_levels else {}),
         'ranges': {rid: [[g['row'], g['col']] for g in RANGES[rid]['grids']] for rid in sorted({x for o in ops.values() for x in o['rangeIds'].values() if x and x in RANGES})},
         'sources': [S['gdSource'], S['prtsSource']],
         'counts': {'coreBonds': sum(1 for b in bonds.values() if b['kind'] == 'core'),

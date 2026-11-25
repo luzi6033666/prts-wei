@@ -77,7 +77,7 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     if (p !== '/sources/' && (grades.cb > 0 || grades.d)) fail(tag, p, 'grade letters outside /sources/ (' + grades.cb + ' badges' + (grades.d ? ', "D 级" text' : '') + ')');
     const need = {
       '/regulation-s1/wiki/': ['#zone-wiki'], '/regulation-s1/guides/': ['[data-zone="guide"]'], '/regulation-s1/guides/run/': ['[data-zone="guide"]', '[data-prov="text"]'],
-      '/sources/': ['tr[data-grade="D"] [data-prov="exp"]'], '/regulation-s1/bonds/sargonShip/': ['[data-check]'], '/': ['img[src^="/img/season/"]', '#home-maps img[src^="/img/map/"]'], '/regulation-s1/guides/core-stacks/': ['[data-zone="guide"]'],
+      '/sources/': ['tr[data-grade="D"] [data-prov="exp"]'], '/regulation-s1/bonds/sargonShip/': ['[data-check]'], '/': ['img[src^="/img/season/"]', '#home-maps img[src^="/img/map/"]'], '/regulation-s1/modes/': ['#trophy img[src^="/img/trophy/"]'], '/regulation-s1/guides/core-stacks/': ['[data-zone="guide"]'],
       '/regulation-s1/guides/community/027/': ['#guide-checks'],
     }[p] ?? [];
     for (const sel of need) if (!(await page.locator(sel).count())) fail(tag, p, 'missing ' + sel);

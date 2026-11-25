@@ -15,6 +15,14 @@ function manifest(season: string): Manifest | null {
   return cache.get(season)!;
 }
 export type AssetKind = 'op' | 'strat' | 'enemy' | 'equip' | 'map';
+/** multiplayer achievement-trophy tier icons keyed by the game's icon id (data/assets/trophy-icons.json, built by
+ *  scripts/build/fetch_trophy_icons.mjs); empty when the season has none */
+export function trophyIcons(season: string): Record<string, { path: string; sourceUrl: string }> {
+  const p = path.join(process.cwd(), 'data', 'assets', 'trophy-icons.json');
+  if (!fs.existsSync(p)) return {};
+  return (JSON.parse(fs.readFileSync(p, 'utf8')) as Record<string, Record<string, { path: string; sourceUrl: string }>>)[season] ?? {};
+}
+
 /** the season's theme art (data/assets/season-art.json, built by scripts/build/fetch_season_art.mjs), or null */
 export function seasonArt(season: string): { path: string; width: number; height: number; sourceUrl: string } | null {
   const p = path.join(process.cwd(), 'data', 'assets', 'season-art.json');

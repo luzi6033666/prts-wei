@@ -195,6 +195,48 @@
   }
  ],
  "diySlots": 12,
+ "trophyLevels": [
+  {
+   "level": 1,
+   "count": 0,
+   "iconId": "trophy_level1_icon"
+  },
+  {
+   "level": 2,
+   "count": 10,
+   "iconId": "trophy_level2_icon"
+  },
+  {
+   "level": 3,
+   "count": 30,
+   "iconId": "trophy_level3_icon"
+  },
+  {
+   "level": 4,
+   "count": 60,
+   "iconId": "trophy_level4_icon"
+  },
+  {
+   "level": 5,
+   "count": 100,
+   "iconId": "trophy_level5_icon"
+  },
+  {
+   "level": 6,
+   "count": 150,
+   "iconId": "trophy_level6_icon"
+  },
+  {
+   "level": 7,
+   "count": 200,
+   "iconId": "trophy_level7_icon"
+  },
+  {
+   "level": 8,
+   "count": 300,
+   "iconId": "trophy_level8_icon"
+  }
+ ],
  "ranges": {
   "0-1": [
    [
