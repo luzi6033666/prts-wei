@@ -6,6 +6,7 @@ import './globals.css';
 // Text uses the reader's system fonts (DESIGN.md §3); only the code / ID face is self-hosted (SIL OFL 1.1).
 const mono = localFont({ src: [{ path: './fonts/jetbrains-mono-400.woff2', weight: '400' }, { path: './fonts/jetbrains-mono-600.woff2', weight: '600' }], variable: '--font-mono-face', display: 'swap' });
 import SiteNav from '@/components/SiteNav';
+import HashOpen from '@/components/HashOpen';
 import { BondColorStyle } from '@/components/BondChip';
 import { getIndex } from '@/lib/data';
 
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </p>
           </div>
         </footer>
+        <HashOpen />
       </body>
     </html>
   );

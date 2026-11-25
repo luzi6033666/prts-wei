@@ -111,7 +111,7 @@ export default function Page() {
         const unparsed = (v?.findings ?? []).filter((f) => f.check === 'trait-unparsed');
         return (
           <Section key={s.id} title={s.name + (s.sequence ? ' 序列' + s.sequence : '')} code={s.isCurrent ? 'CUR' : 'HIS'} note={'数据版本 ' + s.dataVersion}>
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid items-start gap-4 lg:grid-cols-2">
               <TableWrap>
                 <table className="tbl">
                   <thead><tr><th>级别</th><th>检查项</th><th className="text-right">条数</th></tr></thead>
@@ -123,7 +123,11 @@ export default function Page() {
                 </table>
               </TableWrap>
               <div className="space-y-2 text-sm">
-                <div><span className="text-muted">构建问题：</span>{d.season.buildIssues.length ? <ul className="list-disc pl-5 text-warn">{[...new Set(d.season.buildIssues)].map((x) => <li key={x}>{issueZh(x)}</li>)}</ul> : '无'}</div>
+                <div><span className="text-muted">构建问题：</span>{d.season.buildIssues.length ? (() => {
+                  const all = [...new Set(d.season.buildIssues)];
+                  const li = (x: string) => <li key={x}>{issueZh(x)}</li>;
+                  return <><ul className="list-disc pl-5 text-ink">{all.slice(0, 8).map(li)}</ul>{all.length > 8 && <details className="mt-1"><summary className="cursor-pointer pl-5 text-xs text-accent">其余 {all.length - 8} 条</summary><ul className="mt-1 list-disc pl-5 text-ink">{all.slice(8).map(li)}</ul></details>}</>;
+                })() : '无'}</div>
                 {unparsed.length > 0 && (
                   <div>
                     <div className="text-muted">叠层特质未解析的干员（{unparsed.length}）：</div>

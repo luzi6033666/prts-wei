@@ -21,14 +21,10 @@ export default async function SeasonLayout({ children, params }: { children: Rea
   return (
     <>
       {!s.isCurrent && (
-        <div className="mt-6 rounded-[var(--r-lg)] border border-warn/40 bg-warn/[0.06] px-4 py-3 text-sm" role="note">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="tg w">历史赛季</span>
-            <strong className="text-warn">{s.name}</strong>
-            <span className="text-muted">（{PHASE_LABEL[s.phase] ?? s.phase} · 数据版本 <span className="num">{s.dataVersion}</span>）</span>
-          </div>
-          {s.note && <p className="mt-1 text-xs text-ink/80">{s.note}</p>}
-          <p className="mt-1 text-xs text-muted">本页数据不适用于当前赛季，请勿与当前版本混用。</p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-[var(--r-md)] bg-panel2 px-4 py-2.5 text-sm" role="note">
+          <span className="tg y">历史赛季</span>
+          <strong>{s.name}</strong>
+          <span className="text-muted">{PHASE_LABEL[s.phase] ?? s.phase}，数据版本 <span className="num">{s.dataVersion}</span>。这一季的数据和现在的赛季不通用，只供对比。</span>
         </div>
       )}
       {children}

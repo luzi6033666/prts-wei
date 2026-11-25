@@ -94,17 +94,17 @@ export default async function Page({ params }: P) {
         <Section title={'成员干员（' + members.length + '）'} code="04" note="按卫戍阶级排序">
           {members.length ? (
             <TableWrap>
-              <table className="tbl">
+              <table className="tbl tbl-stack tbl-stack-row">
                 <thead><tr><th>干员</th><th>阶级</th><th>星级</th><th>职业</th><th>特质类型</th><th>其它盟约</th></tr></thead>
                 <tbody>
                   {members.map((o) => (
                     <tr key={o.id}>
-                      <td className="whitespace-nowrap"><a href={href.op(season, o.id)} className="inline-flex items-center gap-1 align-middle hover:text-accent"><Thumb season={season} kind="op" id={o.id} />{o.name}</a>{o.isSpecial && <Tag tone="yellow" title="由策略或盟约生成的特殊单位">特殊</Tag>}</td>
+                      <td className="whitespace-nowrap"><a href={href.op(season, o.id)} className="inline-flex items-center gap-1 align-middle font-medium hover:text-accent"><Thumb season={season} kind="op" id={o.id} />{o.name}</a>{o.isSpecial && <Tag tone="yellow" title="由策略或盟约生成的特殊单位">特殊</Tag>}</td>
                       <td><TierBadge tier={o.tier} /></td>
                       <td><Rarity r={o.rarity} /></td>
                       <td><ProfBadge prof={o.profession} name={o.professionName} /></td>
-                      <td className="whitespace-nowrap text-xs text-muted">{o.trait.type ?? '—'}</td>
-                      <td><div className="flex flex-wrap gap-1">{o.bondIds.filter((x) => x !== b.id).map((x) => { const ob = r.bond.get(x); return ob ? <BondChip key={x} season={season} id={x} name={ob.name} kind={ob.kind} /> : null; })}</div></td>
+                      <td data-label="特质" className="whitespace-nowrap text-xs text-muted">{o.trait.type ?? '—'}</td>
+                      <td data-label="其它盟约"><div className="inline-flex flex-wrap gap-1 align-middle">{o.bondIds.filter((x) => x !== b.id).map((x) => { const ob = r.bond.get(x); return ob ? <BondChip key={x} season={season} id={x} name={ob.name} kind={ob.kind} small /> : null; })}{o.bondIds.length < 2 && <span className="text-dim">—</span>}</div></td>
                     </tr>
                   ))}
                 </tbody>

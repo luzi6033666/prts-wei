@@ -41,7 +41,7 @@ export default function SeasonHome({ season }: { season: string }) {
       <header className="scan mt-6 grid gap-6 md:mt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Tag tone={s.isCurrent ? 'accent' : 'warn'}>{s.isCurrent ? '当前赛季' : '历史赛季'}</Tag>
+            <Tag tone={s.isCurrent ? 'accent' : 'yellow'}>{s.isCurrent ? '当前赛季' : '历史赛季'}</Tag>
             <Tag>{PHASE_LABEL[s.phase] ?? s.phase}</Tag>
           </div>
           <h1 className="mt-3 text-[30px] leading-tight md:text-[36px]">
@@ -49,7 +49,7 @@ export default function SeasonHome({ season }: { season: string }) {
           </h1>
           <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
             {start ? '先标 ban，再挑大盟约，最后看这个盟约的流派怎么打。'
-              : '该赛季的可核实游戏数据。'}
+              : (hasGuides ? '该赛季的可核实游戏数据。' : '这一季只有图鉴里的游戏数据，没有攻略。')}
           </p>
           {start && (
             <div className="mt-5 flex flex-wrap gap-2">
@@ -68,7 +68,7 @@ export default function SeasonHome({ season }: { season: string }) {
         </div>
       </header>
 
-      {!hasGuides && <p className="mt-6 rounded-[var(--r-lg)] border border-warn/40 bg-warn/[0.06] px-4 py-3 text-sm text-warn">该赛季不提供攻略；图鉴为可核实的游戏数据。</p>}
+      
 
       {start && <StartFlow season={season} data={start} />}
 

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import GraphExplorer, { type GGroup, type GNode, type GraphData } from '@/components/GraphExplorer';
 import { PageHead } from '@/components/ui';
+import { assetPath } from '@/lib/assets';
 import { getView, seasonParams, stackedBondIds } from '@/lib/view';
 
 export const dynamicParams = false;
@@ -11,9 +12,10 @@ function buildGraph(season: string): GraphData {
   const { d, r } = getView(season);
   const nodes: Record<string, GNode> = {};
   for (const b of d.bonds) nodes[b.id] = { n: b.name, t: 'bond', k: b.kind };
-  for (const o of d.operators) nodes[o.id] = { n: o.name, t: 'op', tier: o.tier };
-  for (const s of d.strategies) nodes[s.id] = { n: s.name, t: 'strat' };
-  for (const e of d.equipment) nodes[e.id] = { n: e.name, t: 'equip', tier: e.tier };
+  const img = (kind: 'op' | 'strat' | 'equip', id: string) => assetPath(season, kind, id) ?? undefined;
+  for (const o of d.operators) nodes[o.id] = { n: o.name, t: 'op', tier: o.tier, img: img('op', o.id) };
+  for (const s of d.strategies) nodes[s.id] = { n: s.name, t: 'strat', img: img('strat', s.id) };
+  for (const e of d.equipment) nodes[e.id] = { n: e.name, t: 'equip', tier: e.tier, img: img('equip', e.id) };
   const tierSort = (ids: string[]) => [...ids].sort((a, b) => (nodes[a]?.tier ?? 0) - (nodes[b]?.tier ?? 0));
   const adj: Record<string, GGroup[]> = {};
   for (const b of d.bonds) {
@@ -59,7 +61,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const { season } = await params;
   return (
     <div>
-      <PageHead kicker="RELATION GRAPH" title="数据关系图" sub="以一个盟约 / 干员 / 策略 / 装备为中心，按关系类型分组展示。关系由数据 ID 建立（成员名单、特质组件、策略关联字段等）。" />
+      <PageHead kicker="RELATION GRAPH" title="数据关系图" sub="选一个盟约、干员、策略或装备放在中间，看它和谁有关系。关系都来自游戏数据里的对应关系（成员名单、特质、策略点名等），不靠文字猜。" />
       <GraphExplorer season={season} data={buildGraph(season)} />
     </div>
   );

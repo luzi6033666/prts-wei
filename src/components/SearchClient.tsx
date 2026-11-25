@@ -52,7 +52,7 @@ export default function SearchClient({ seasons, current, tags }: { seasons: { id
   }, [hits, type]);
   const counts = useMemo(() => { const c: Partial<Record<DocType, number>> = {}; for (const h of hits) c[h.doc.t] = (c[h.doc.t] ?? 0) + 1; return c; }, [hits]);
   const toggle = (t: string) => setSel((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]));
-  const active = q.trim() || sel.length;
+  const active = q.trim() !== '' || sel.length > 0;   // a boolean: `0` would render as text
 
   return (
     <div>
@@ -84,7 +84,7 @@ export default function SearchClient({ seasons, current, tags }: { seasons: { id
           <div className="text-sm text-muted">
             已载入 <span className="num text-ink">{docs.length}</span> 条记录。试试：
             {EXAMPLES.map((e) => <button key={e} type="button" onClick={() => setQ(e)} className="chip ml-2 hover:border-line2 hover:text-accent">{e}</button>)}
-            <p className="mt-2 text-xs text-dim">名称支持拼音全拼与首字母（如 yinhui、yh），以及常见简称。排序：名称命中 &gt; 标签命中 &gt; 效果文本命中。机制标签对干员按特质解析组件打标，对盟约/策略/装备/机变按效果文本规则打标（规则见标签悬停说明）。</p>
+            <p className="mt-2 text-xs text-dim">名字可以打拼音全拼或首字母（yinhui、yh），也认常见简称。名字对上的排最前，其次是机制标签，最后是效果文字。机制标签按特质和效果文字自动打的，鼠标停在标签上能看规则。</p>
           </div>
         )}
         {docs && active && !hits.length && <p className="text-sm text-muted">没有匹配结果。</p>}

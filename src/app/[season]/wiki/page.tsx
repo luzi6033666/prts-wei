@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { getIndex } from '@/lib/data';
 import { loadDerived } from '@/lib/derived';
 import { getView, latestVerifiedAt, seasonParams, seasonUnpackSources } from '@/lib/view';
 import { DATE_LABEL, DATE_ORDER, fmtDate, href } from '@/lib/format';
 import { BondBlock, BondChip } from '@/components/BondChip';
+import { DeviceIcon } from '@/components/MapGrid';
+import { Thumb } from '@/components/Thumb';
+import { assetIds, assetPath } from '@/lib/assets';
 import { SourceList } from '@/components/Sources';
 import { ConfidenceBadge, Missing, PageHead, Prov, Section } from '@/components/ui';
 
@@ -43,6 +47,18 @@ export default async function Page({ params }: { params: Promise<{ season: strin
     ['关系图', 'graph', null],
   ];
 
+  // a few of the game's own pictures per area (none where the game has none: 机变, 模式, 关系图, 自选)
+  const firstWith = (kind: 'op' | 'strat' | 'equip', ids: string[]) => ids.filter((id) => assetPath(season, kind, id)).slice(0, 3);
+  const thumbs = (kind: 'op' | 'strat' | 'equip' | 'enemy', ids: string[]) => ids.map((id) => <Thumb key={id} season={season} kind={kind} id={id} size={24} className="rounded-[4px] ring-2 ring-[var(--color-panel)]" />);
+  const preview: Record<string, ReactNode> = {
+    bonds: core.slice(0, 3).map((b) => <span key={b.id} className="rounded-[4px] ring-2 ring-[var(--color-panel)]"><BondBlock id={b.id} name={b.name} kind={b.kind} size={24} /></span>),
+    operators: thumbs('op', firstWith('op', d.operators.map((o) => o.id))),
+    strategies: thumbs('strat', firstWith('strat', d.strategies.map((x) => x.id))),
+    equipment: thumbs('equip', firstWith('equip', d.equipment.map((x) => x.id))),
+    enemies: thumbs('enemy', assetIds(season, 'enemy').slice(0, 3)),
+    maps: [...new Set((d.maps ?? []).flatMap((m) => m.fields.flatMap((f) => f.units.map((u) => u.key))))].slice(0, 3).map((k) => <span key={k} className="inline-flex rounded-[4px] ring-2 ring-[var(--color-panel)]"><DeviceIcon k={k} size={24} /></span>),
+  };
+
   const head = (
     <PageHead
       kicker="WIKI · 图鉴"
@@ -57,8 +73,9 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         {areas.map(([label, key, count]) => (
           <Link key={key} href={'/' + season + '/' + key + '/'} className="frame frame-hover cut block">
             <div className="cut flex h-full flex-col gap-1 bg-panel p-3">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex h-6 items-center justify-between gap-2">
                 <span className="text-sm font-medium">{label}</span>
+                {preview[key] && <span className="flex -space-x-1.5" aria-hidden="true">{preview[key]}</span>}
               </div>
               <div className="text-xs text-muted">{count != null ? <><span className="num text-ink">{count}</span> 项</> : <span className="text-dim">数据页</span>}</div>
             </div>
@@ -89,7 +106,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       {grid}
 
       <section className="mt-8">
-        <div className="mb-3 flex flex-wrap items-baseline gap-x-3"><h2 className="text-[1.1875rem] font-semibold">核心盟约</h2><span className="text-xs text-muted">{core.length} 核心 · {add.length} 附加 · 点击查看数据</span></div>
+        <div className="mb-3 flex flex-wrap items-baseline gap-x-3"><h2 className="text-[1.1875rem] font-semibold">盟约</h2><span className="text-xs text-muted">{core.length} 个核心盟约、{add.length} 个附加盟约</span></div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {core.map((b) => (
             <a key={b.id} href={href.bond(season, b.id)} className="frame frame-hover cut block">

@@ -145,6 +145,11 @@ main section, main aside, .grid > * { min-width: 0; }
   @media (max-width: 39.99rem) {
     .tbl-stack, .tbl-stack tbody, .tbl-stack tr, .tbl-stack td { display: block; width: auto; }
     .tbl-stack thead { display: none; }
+    .tbl-stack { min-width: 0 !important; }   /* TableWrap's min-width is for scrolling tables, not stacked ones */
+    /* short cells (tier, stars, profession) share one line after the first cell */
+    .tbl-stack-row td:not(:first-child) { display: inline-block; vertical-align: middle; padding: 2px 0 2px 12px; }
+    .tbl-stack-row td:nth-child(2) { padding-left: 12px; }
+    .tbl-stack-row td:first-child { padding-bottom: 4px; }
     .tbl-stack tr { border-bottom: 1px solid var(--color-line); padding: 8px 0; }
     .tbl-stack td { border-bottom: 0; padding: 2px 12px; }
     .tbl-stack td[data-label]::before { content: attr(data-label) "："; color: var(--color-dim); font-size: 0.75rem; }

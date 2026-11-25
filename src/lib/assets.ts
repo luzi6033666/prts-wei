@@ -15,6 +15,11 @@ function manifest(season: string): Manifest | null {
   return cache.get(season)!;
 }
 export type AssetKind = 'op' | 'strat' | 'enemy' | 'equip' | 'map';
+/** ids of one kind that have a thumbnail, in manifest order */
+export function assetIds(season: string, kind: AssetKind): string[] {
+  const p = kind + ':';
+  return Object.keys(manifest(season)?.items ?? {}).filter((k) => k.startsWith(p)).map((k) => k.slice(p.length));
+}
 /** kind + id: op/strat/equip use the entity id (op.xxx / strat.xxx / equip.xxx), enemy the enemyId, map `<mapId>_<fieldIndex>` (PRTS screenshot) */
 export function assetPath(season: string, kind: AssetKind, id: string): string | null {
   return manifest(season)?.items[kind + ':' + id]?.path ?? null;
