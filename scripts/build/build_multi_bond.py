@@ -51,6 +51,21 @@ def post_source_id(pid):
     return PLATFORM_SRC[kind] + base if kind in PLATFORM_SRC else None
 
 
+def carried_claims(prev_items, live_ids):
+    """Claims of the previous multi-bond.json whose post has left updates.json, keyed by every name of their item.
+
+    updates.json keeps only the newest MAX_PUBLISHED posts (refresh.py), so an archetype whose posts are all older
+    would come back with no claims and no sources. Those claims were checked verbatim when published and their posts
+    stay in the corpus index, so they are carried over instead of the archetype losing its evidence.
+    """
+    out = collections.defaultdict(list)
+    for it in prev_items:
+        old = [c for c in it.get('claims') or [] if c['postId'] not in live_ids]
+        for n in [it['name'], *(it.get('aliases') or [])]:
+            out[n.strip()] += [c for c in old if c not in out[n.strip()]]
+    return out
+
+
 def main():
     bonds = jl(os.path.join(S, 'bonds.json'))
     bond_id = {b['name']: b['id'] for b in bonds}
@@ -73,11 +88,17 @@ def main():
                 claims[c['archetype'].strip()].append({'postId': p['postId'], 'url': p.get('url'), 'title': p.get('title'), 'author': p.get('author'),
                                                        'date': p.get('date'), 'platform': p.get('platform'), 'type': c['type'],
                                                        'statement': c['statement'], 'quote': c['quotes'][0]['quote']})
+    prev_p = os.path.join(CUR, 'multi-bond.json')
+    carried = carried_claims(jl(prev_p)['items'] if os.path.exists(prev_p) else [], {p['postId'] for p in posts})
     agy = jl(AGY)
     groups, dropped = {}, collections.Counter()
     for a in agy['archetypes']:
         name = a['name'].strip()
         cs = claims.get(name, [])
+        cs = cs + [c for c in carried.get(name, []) if c not in cs]
+        if not cs:   # an archetype is only listed with quoted evidence
+            dropped['noClaims'] += 1
+            continue
         texts = [c['statement'] + ' ' + c['quote'] for c in cs]
         in_name = lambda b: b in name or any(ch in name for ch, full in ABBR.items() if full == b)  # noqa: E731
         kept = []
@@ -136,7 +157,7 @@ def main():
             if not src:
                 continue
             if src not in have:
-                p = post_by_id[c['postId']]
+                p = post_by_id.get(c['postId']) or c   # a carried claim has the post fields itself
                 extra.append({'id': src, 'name': f"{p.get('platform') or ''} · {p.get('title') or '无标题'} · {p.get('author') or '佚名'}",
                               'url': (p.get('url') or '').split('?')[0] or None, 'type': 'player_video' if src.startswith('src-bili-') else 'player_post',
                               'version': p.get('date'), 'grade': 'D', 'accessedAt': p.get('addedAt'), 'note': '攻略动态定期检索收录（agy 抽取，引文逐字核对）'})

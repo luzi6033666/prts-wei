@@ -62,6 +62,16 @@ class TestSourceIds(unittest.TestCase):
         self.assertEqual(bmb.post_source_id('skimg2:6493827_0'), 'src-skland-6493827')
 
 
+class TestCarriedClaims(unittest.TestCase):
+    def test_only_claims_of_posts_that_left_updates_are_carried_under_every_name(self):
+        a = {'postId': 'skland:1', 'statement': '甲', 'quote': '甲原文'}
+        b = {'postId': 'bili:BV2', 'statement': '乙', 'quote': '乙原文'}
+        out = bmb.carried_claims([{'name': '精灵奥', 'aliases': ['精灵奥 ', '三精三灵'], 'claims': [a, b]}], {'skland:1'})
+        self.assertEqual(out['精灵奥'], [b])
+        self.assertEqual(out['三精三灵'], [b])
+        self.assertEqual(bmb.carried_claims([], set()), {})
+
+
 class TestRepoFiles(unittest.TestCase):
     def test_stored_classification_and_curated_file_agree(self):
         root = os.path.join(HERE, '..', '..')
