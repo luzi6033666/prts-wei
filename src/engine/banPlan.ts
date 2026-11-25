@@ -114,7 +114,7 @@ export function strategyAffinity(d: SeasonData, s: Strategy): StrategyAffinity {
     ev.push({ bondId, kind, grade, text });
     // declared dominates weaker evidence for the same bond
   };
-  for (const b of s.declaredBondIds) add(b, 'declared', 'B', `解包 relateBondList 点名【${nameOf(b)}】`);
+  for (const b of s.declaredBondIds) add(b, 'declared', 'B', `游戏数据标注关联【${nameOf(b)}】`);
   for (const c of s.components ?? []) {
     for (const b of c.bondIds ?? []) add(b, 'component', 'B', `效果组件解析出【${nameOf(b)}】：${(c.raw ?? '').slice(0, 70)}`);
     for (const b of c.target?.bondIds ?? []) add(b, 'component', 'B', `效果组件作用对象含【${nameOf(b)}】`);

@@ -127,13 +127,15 @@ export function TableWrap({ children }: { children: ReactNode }) {
 /** Renders game text: line breaks kept, 【盟约】 and <条件> highlighted. */
 export function GameText({ text, className = '' }: { text: string | null | undefined; className?: string }) {
   if (!text) return <Missing reason="未收录" />;
-  const parts = text.split(/(【[^】]+】|<[^>]+>)/g);
+  const parts = text.split(/(【[^】]+】|<[^>]+>|\{[a-z_0-9]+\})/g);
   return (
     <span className={'prose-game ' + className}>
       {parts.map((p, i) =>
         p.startsWith('【') ? <span key={i} className="hl-bond">{p}</span>
           : p.startsWith('<') ? <span key={i} className="hl-cond">{'‹' + p.slice(1, -1) + '›'}</span>
-            : p,
+            // a value the game fills in at run time ({showtag_value_1}): shown as N, the key in the tooltip
+            : /^\{[a-z_0-9]+\}$/.test(p) ? <span key={i} className="num cursor-help rounded-[3px] bg-panel2 px-1 text-ink" title={'游戏里这里显示实时数值（' + p.slice(1, -1) + '）'}>N</span>
+              : p,
       )}
     </span>
   );
@@ -168,6 +170,17 @@ export function PageHead({ kicker, title, sub, right }: { kicker?: string; title
       {sub && <div className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted">{sub}</div>}
     </header>
   );
+}
+/** an unpacked key / field path (camelCase, snake_case or a dotted path), as opposed to a word */
+const IDENT_PART = /([A-Za-z][A-Za-z0-9_.]*[A-Za-z0-9_](?:\[\d+\])?(?:\.[A-Za-z0-9_]+)*)/;
+const isIdent = (w: string) => /^[a-z]/.test(w) && (w.includes('_') || /[a-z][A-Z]/.test(w) || (/\.[A-Za-z]/.test(w) && w.length > 6) || /\[\d+\]/.test(w));
+/**
+ * Research notes that name unpacked keys (evidence, model notes, review records): the keys are set as code so they
+ * read as references rather than prose. Plain text otherwise; no markup is interpreted.
+ */
+export function TechText({ text }: { text: string }) {
+  const parts = text.split(IDENT_PART);
+  return <>{parts.map((w, i) => (i % 2 === 1 && isIdent(w) ? <code key={i} className="dev rounded-[3px] bg-panel2 px-1">{w}</code> : w))}</>;
 }
 /** Raw unpacked fields (keys, codes, IDs) folded away from players. */
 export function DevData({ rows, children, title = '开发者数据' }: { rows?: [string, ReactNode][]; children?: ReactNode; title?: string }) {

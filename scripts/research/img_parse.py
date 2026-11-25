@@ -41,7 +41,7 @@ FONT = Path.home() / '.local' / 'share' / 'fonts' / 'wqy-microhei.ttc'
 BEIJING = timezone(timedelta(hours=8))
 GUIDE = re.compile(r'一图流|攻略|阵容|流派|运营|教学|思路|叠层|速查|推荐|心得|分队|盟约')
 MAX_IMAGES_PER_POST = 6
-MODEL = 'gemini-3.8-flash-medium'
+MODEL = agy_run.HYDROGEN[0]
 UNKNOWN = '未识别头像'
 CV_LOCK = threading.Lock()   # cv2 FLANN / RapidOCR 对象不保证线程安全，识别部分串行
 
@@ -574,7 +574,7 @@ def run_model(work: Path, files: list[str], table: list[dict], lines: list[dict]
     prompt = (PROMPT.replace('{FILES}', '、'.join(files)).replace('{SPLIT}', split)
               .replace('{TABLE}', tab).replace('{OCR}', ocr))
     # 只读：agy 侧硬性禁止跑命令和写文件（不只靠提示词），503 连续出现就换模型，见 agy_run.py
-    return agy_run.run(prompt, work, [MODEL, 'gemini-3.8-flash-high'], timeout=timeout, read_only=True,
+    return agy_run.run(prompt, work, list(agy_run.HYDROGEN), timeout=timeout, read_only=True,
                        log=lambda m: print(m, flush=True))
 
 

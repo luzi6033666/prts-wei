@@ -59,7 +59,7 @@ export default async function Page({ params }: P) {
                     {f ? (
                       <>
                         <div className="prose-game">{f.before}<b className="text-accent">{f.formula}</b>{f.after}</div>
-                        <div className="num mt-1 text-xs text-muted">基础 {f.baseShown}{f.unit} · 每层 +{f.perShown}{f.unit} · 上限 {p.max === null ? '表内未写明' : f.scale === 1 ? fmtVal(p.max) + f.unit : fmtVal(p.max * f.scale) + f.unit + '（表内原值 ' + fmtVal(p.max) + '，按与基础值相同的比例换算）'}</div>
+                        <div className="num mt-1 text-xs text-muted">基础 {f.baseShown}{f.unit} · 每层 +{f.perShown}{f.unit} · 上限 {p.max === null ? '游戏数据没写' : f.scale === 1 ? fmtVal(p.max) + f.unit : fmtVal(p.max * f.scale) + f.unit + '（游戏数据原值 ' + fmtVal(p.max) + '，按与基础值相同的比例换算）'}</div>
                       </>
                     ) : (
                       <div className="text-xs text-muted">参数 {i + 1}：未能在公式文本中定位对应句子（含义未确定），原始键名与数值见下方开发者数据。</div>
@@ -147,7 +147,7 @@ export default async function Page({ params }: P) {
                     <tr key={x.id}>
                       <td className="whitespace-nowrap"><a href={href.strat(season, x.id)} className="inline-flex items-center gap-1 align-middle hover:text-accent"><Thumb season={season} kind="strat" id={x.id} />{x.name}</a></td>
                       <td className="whitespace-nowrap text-xs text-muted">{x.bandType ? BAND_TYPE_LABEL[x.bandType] ?? x.bandType : '—'}</td>
-                      <td className="whitespace-nowrap text-xs">{x.declaredBondIds.includes(b.id) ? <Tag tone="accent" title="解包 relateBondList">解包声明</Tag> : <Tag title="策略效果文本中点名该盟约">文本点名</Tag>}</td>
+                      <td className="whitespace-nowrap text-xs">{x.declaredBondIds.includes(b.id) ? <Tag tone="accent" title="游戏数据（relateBondList）里标注了这个盟约">游戏数据</Tag> : <Tag title="策略效果文本中点名该盟约">文本点名</Tag>}</td>
                       <td className="text-xs text-muted"><GameText text={x.effect} /></td>
                     </tr>
                   ))}
@@ -175,7 +175,7 @@ export default async function Page({ params }: P) {
         <Panel title="激活条件" code="ACT">
           <KV rows={[
             ['激活人数', <span key="c" className="num font-medium">{b.activation.count}</span>],
-            ['阶段人数', b.activation.phaseCounts.length ? <span key="p" className="num">{b.activation.phaseCounts.join(' / ')}</span> : <Missing key="p" reason="表内为空" />],
+            ['阶段人数', b.activation.phaseCounts.length ? <span key="p" className="num">{b.activation.phaseCounts.join(' / ')}</span> : <Missing key="p" reason="游戏数据没写" />],
             ['判定范围', cond ? <span key="d">{CONDITION_LABEL[cond] ?? '含义未知'}<GuessBadge title="含义由字段名与效果文本对照推测，没实测过" /></span> : <Missing key="d" reason="未收录" />],
             ['整备区计入', b.activation.activeInDeck === null || b.activation.activeInDeck === undefined ? <Missing key="i" /> : <span key="i">{b.activation.activeInDeck ? '是' : '否'}</span>],
             ['不可叠层', b.activation.noStack === null || b.activation.noStack === undefined ? <Missing key="n" /> : <span key="n">{b.activation.noStack ? '是' : '否'}</span>],

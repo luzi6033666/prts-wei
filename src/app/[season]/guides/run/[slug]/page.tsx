@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
+import { GuideZoneNote, Missing, PageHead, Section, TechText } from '@/components/ui';
 import { names } from '@/components/analysis/common';
 import { loadCommunity } from '@/components/analysis/community';
 import { AegirRules, QuotesFold, RunOps } from '@/components/analysis/research';
@@ -71,7 +71,7 @@ export default async function Page({ params }: P) {
                 <div key={i} className="border border-line bg-panel p-3" data-grab-row>
                   <b className="text-sm text-accent2">{g.phase}</b>
                   <div className="mt-1"><RunOps season={season} list={g.operators} refs={a.opRefs} /></div>
-                  {g.why && <p className="mt-1 text-sm text-muted">{g.why}</p>}
+                  {g.why && <p className="mt-1 text-sm text-muted"><TechText text={g.why} /></p>}
                   <div className="mt-1"><QuotesFold cites={g.cites} sources={f.sources} /></div>
                 </div>
               ))}</div>
@@ -84,7 +84,7 @@ export default async function Page({ params }: P) {
                     <tr key={i} data-grab-row>
                       <td className="sm:whitespace-nowrap"><RunOps season={season} list={g.operators} refs={a.opRefs} /></td>
                       <td data-label="阶段" className="text-xs text-accent2 sm:w-52">{g.phase}</td>
-                      <td>{g.why}<div className="mt-1"><QuotesFold cites={g.cites} sources={f.sources} /></div></td>
+                      <td>{g.why && <TechText text={g.why} />}<div className="mt-1"><QuotesFold cites={g.cites} sources={f.sources} /></div></td>
                     </tr>
                   ))}</tbody>
                 </table>
@@ -99,7 +99,7 @@ export default async function Page({ params }: P) {
           <div className="border border-line bg-panel p-3">
             <RunOps season={season} list={lineup} refs={a.opRefs} />
             <p className="mt-1 text-[11px] text-dim">原文列出 {lineup.length} 名；战场上限 8 格。</p>
-            {a.finalLineup?.note && <p className="mt-2 text-sm text-muted">{a.finalLineup.note}</p>}
+            {a.finalLineup?.note && <p className="mt-2 text-sm text-muted"><TechText text={a.finalLineup.note} /></p>}
             <div className="mt-1"><QuotesFold cites={a.finalLineup?.cites ?? []} sources={f.sources} /></div>
           </div>
         ) : <Missing reason="未知：语料没有列出成型阵容的具体干员" />}

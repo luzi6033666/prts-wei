@@ -19,7 +19,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const bonds = d.bonds.map((b) => ({ id: b.id, name: b.name, kind: b.kind }));
   return (
     <div>
-      <PageHead kicker="EQUIPMENT INDEX" title="装备图鉴" sub={'商店装备 ' + d.equipment.length + ' 件。主题盟约来自解包字段 giveBondId，语义为推测（装备的盟约归属）。'} />
+      <PageHead kicker="EQUIPMENT INDEX" title="装备图鉴" sub={'商店装备 ' + d.equipment.length + ' 件。“主题盟约”是按游戏数据推测的装备所属盟约，没实测过。'} />
       <EquipmentBrowser season={season} rows={rows} bonds={bonds} />
     </div>
   );

@@ -310,7 +310,7 @@ export function evaluate(p: Prepared, opIds: string[]): Lineup {
   for (const s of p.strategies) for (const r of s.bondEffectReplacements ?? []) if (r.bondId && t.includes(r.bondId)) {
     notes.push(r.bondId === 'bond.egirShip'
       ? `策略「${s.name}」把【阿戈尔】6 人效果换成“前 3 名被击倒的阿戈尔改由整备区最右侧一名可部署的阿戈尔替补到原位”。整备区要留阿戈尔；玩家实测替补会继承原位吃到的攻击力与阻挡，激活与层数计算不受影响。`
-      : `策略「${s.name}」会替换【${p.d.bonds.find((b) => b.id === r.bondId)?.name}】的效果（${r.fromEffectId} → ${r.toEffectId}）；激活与层数计算不受影响`);
+      : `策略「${s.name}」会替换【${p.d.bonds.find((b) => b.id === r.bondId)?.name}】的效果；激活与层数计算不受影响`);
   }
   return { key: [...opIds].sort().join(','), opIds, metrics, bondStates, scores: scoreAll(metrics, p), conflicts, notes, pairs: pos.pairs };
 }

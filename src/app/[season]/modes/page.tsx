@@ -25,10 +25,10 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   }
   return (
     <div>
-      <PageHead kicker="MODE INDEX" title="模式一览" sub={'共 ' + d.modes.length + ' 个模式。难度代码为解包原值。启用盟约按本赛季全部 ' + allBondIds.length + ' 个盟约比对列出。'} />
+      <PageHead kicker="MODE INDEX" title="模式一览" sub={'共 ' + d.modes.length + ' 个模式。启用盟约按本赛季全部 ' + allBondIds.length + ' 个盟约比对列出。'} />
       <TableWrap>
         <table className="tbl min-w-[760px]">
-          <thead><tr><th>模式</th><th>代码</th><th>类型</th><th>难度代码</th><th>解锁</th><th className="text-right">启用盟约</th><th>未启用的盟约</th></tr></thead>
+          <thead><tr><th>模式</th><th>代码</th><th>类型</th><th>解锁</th><th className="text-right">启用盟约</th><th>未启用的盟约</th></tr></thead>
           <tbody>
             {d.modes.map((m) => {
               const off = allBondIds.filter((b) => !m.activeBondIds.includes(b));
@@ -38,8 +38,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
                   <td className="whitespace-nowrap">{m.name}</td>
                   <td className="num whitespace-nowrap text-accent">{m.code ?? '—'}</td>
                   <td className="whitespace-nowrap text-xs">{m.type ? (MODE_TYPE_LABEL[m.type] ?? m.type) : '—'}</td>
-                  <td className="num text-xs">{m.difficulty ?? '—'}</td>
-                  <td className="text-xs text-muted">{m.unlockText ?? <span className="text-dim">表内无</span>}</td>
+                  <td className="text-xs text-muted">{m.unlockText ?? <span className="text-dim" title="游戏数据里没写解锁条件">—</span>}</td>
                   <td className="num text-right">{m.activeBondIds.length}{off.length === 0 && extra.length === 0 && <span className="ml-1 text-[11px] text-muted">全部</span>}</td>
                   <td className="text-xs">{off.length ? bondLinks(off) : <span className="text-dim">—</span>}{extra.length > 0 && <div className="text-muted">另含：{bondLinks(extra)}</div>}</td>
                 </tr>
@@ -49,7 +48,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         </table>
       </TableWrap>
 
-      <Section title="商店等级表" code="S-01" note="列名为解包字段直译（initialUpgradePrice / charChessCount / itemCount），游戏内含义未逐项核实；数值完全相同的模式合并显示">
+      <Section title="商店等级表" code="S-01" note="列名按游戏数据直译，含义没逐项核对。数值相同的模式合在一起显示">
         {shopGroups.size ? [...shopGroups.values()].map((g, gi) => (
           <div key={gi} className="mb-4">
             <div className="mb-1 text-sm">{g.modes.map((m) => m.name).join('、')} <span className="num text-xs text-muted">（{g.modes.length} 个模式）</span></div>

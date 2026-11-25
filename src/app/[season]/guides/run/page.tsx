@@ -25,7 +25,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <Section title="按流派查看" note="“节奏”列是各阶段的回合与本数，点流派名看每一阶段做什么">
         <div className="overflow-x-auto">
           <table className="tbl tbl-stack sm:min-w-[720px]" id="run-table">
-            <thead><tr><th>流派</th><th>节奏（回合 / 本）</th><th>最终阵容</th><th>缺失</th></tr></thead>
+            <thead><tr><th>流派</th><th>节奏（回合 / 本）</th><th>最终阵容</th><th>语料没说</th></tr></thead>
             <tbody>
               {f.archetypes.map((a) => {
                 const ops = a.finalLineup?.operators ?? [];
@@ -34,7 +34,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
                     <td className="sm:whitespace-nowrap"><a className="lnk" href={runHref(season, a.archetypeId)}>{a.name}</a></td>
                     <td data-label="节奏" className="text-xs text-muted">{a.stayRounds.length ? a.stayRounds.map((s) => s.when).join(' → ') : <Missing reason="未知" />}</td>
                     <td data-label="最终阵容" className="text-xs">{ops.length ? ops.join('、') : <Missing reason="未知" />}</td>
-                    <td data-label="缺失" className="text-xs text-warn">{a.unknown.length ? a.unknown.map((u) => u.split('：')[0]).join('、') : <span className="text-dim">—</span>}</td>
+                    <td data-label="语料没说" className="text-xs text-dim" title={a.unknown.join('\n') || undefined}>{a.unknown.length ? a.unknown.map((u) => u.split('：')[0]).join('、') : '—'}</td>
                   </tr>
                 );
               })}

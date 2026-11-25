@@ -71,7 +71,7 @@ export function bondAffinities(d: SeasonData, s: Strategy): BondAffinity[] {
   const out: BondAffinity[] = [];
   for (const b of d.bonds) {
     const ev: AffinityEvidence[] = [];
-    if (s.relatedBondIds.includes(b.id)) ev.push({ kind: 'declared', text: `策略直接关联【${b.name}】（${s.declaredBondIds.includes(b.id) ? '解包 relateBondList' : '策略文本点名'}）`, weight: 10 });
+    if (s.relatedBondIds.includes(b.id)) ev.push({ kind: 'declared', text: `策略直接关联【${b.name}】（${s.declaredBondIds.includes(b.id) ? '游戏数据标注' : '策略文本点名'}）`, weight: 10 });
     const ms = members(d, b);
     for (const tag of prof.producer) {
       const cons = ms.filter((o) => consumerTags(o).some((c) => c.tag === tag));

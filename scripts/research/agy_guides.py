@@ -1021,7 +1021,7 @@ def verify(use_overrides=True, dry=False):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a and a[0] == 'run':
-        model = a[a.index('--model') + 1] if '--model' in a else 'gemini-3.8-flash-medium'
+        model = a[a.index('--model') + 1] if '--model' in a else 'gemini-4-hydrogen-high'
         shard = a[a.index('--shard') + 1] if '--shard' in a else '0/1'
         only = set(a[a.index('--only') + 1].split(',')) if '--only' in a else None
         run(model, shard, only)

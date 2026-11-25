@@ -92,7 +92,7 @@ SEASONS = [
         'dates': {
             'plannedOpen': {'value': '2026-11-08T16:00:00+08:00', 'confidence': 'A', 'sources': ['src-official-0787']},
             'actualOpen': {'value': '2026-11-08T17:45:00+08:00', 'confidence': 'B', 'note': '服务器延迟开启；时刻取自官网维护结束公告的列表时间，正文无具体时刻', 'sources': ['src-official-0786', 'src-official-5197']},
-            'seasonEnd': {'value': '2027-11-07T03:59:00+08:00', 'confidence': 'C', 'note': '仅见于 PRTS 活动信息模板，官方未公布，解包 endTime 为 2099 年常驻占位值', 'sources': ['src-prts-main']},
+            'seasonEnd': {'value': '2027-11-07T03:59:00+08:00', 'confidence': 'C', 'note': '只见于 PRTS 活动信息模板，官方没公布；游戏数据里的结束时间是 2099 年，只是常驻活动的占位值', 'sources': ['src-prts-main']},
             'contentUpdate': {'value': None, 'confidence': None, 'note': '官方称开放期内将进行一次内容更新，日期未公布', 'sources': ['src-official-0787']},
             'revisionPeriod': {'value': None, 'confidence': None, 'note': '未公布', 'sources': []},
             'terminationPeriod': {'value': None, 'confidence': None, 'note': '未公布', 'sources': []},

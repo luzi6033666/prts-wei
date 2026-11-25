@@ -128,7 +128,7 @@ export function equipmentFor(d: SeasonData, targets: string[]): { equipId: strin
   const bondTexts = d.bonds.filter((b) => targets.includes(b.id)).map((b) => b.effect.text ?? '').join(' ');
   return d.equipment.map((e) => {
     const why: string[] = [];
-    if (e.themeBondId && targets.includes(e.themeBondId)) why.push(`主题盟约为【${d.bonds.find((b) => b.id === e.themeBondId)?.name}】（解包 giveBondId，语义为推测）`);
+    if (e.themeBondId && targets.includes(e.themeBondId)) why.push(`主题盟约为【${d.bonds.find((b) => b.id === e.themeBondId)?.name}】（按游戏数据推测）`);
     const tags = producerTags((e.effect.base ?? '') + (e.effect.advanced ?? ''));
     for (const t of tags) if (consumers.has(t)) why.push(`产生「${EVENT_TAGS.find((x) => x.id === t)?.label}」，被体系内干员特质用于叠层`);
     if (/元素爆发/.test(e.effect.base ?? '') && /元素/.test(bondTexts)) why.push('增伤条件（元素爆发）与盟约效果一致');

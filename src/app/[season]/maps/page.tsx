@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { MapGrid } from '@/components/MapGrid';
+import { DeviceIcon, MapGrid } from '@/components/MapGrid';
 import { SourceList } from '@/components/Sources';
 import { Missing, PageHead, Tag } from '@/components/ui';
 import { assetPath } from '@/lib/assets';
@@ -17,6 +17,8 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   if (!maps.length) return <div><PageHead kicker="MAP INDEX" title="地图一览" /><Missing reason="该赛季未收录地图数据" /></div>;
   const srcIds = [...new Set(maps.flatMap((m) => m.sources.map((s) => s.sourceId)))];
   const shots = new Map(maps.map((m) => [m.id, assetPath(season, 'map', m.id + '_' + m.fields[0].index)]));
+  const deviceKey = new Map(maps.flatMap((m) => m.fields.flatMap((f) => f.units)).filter((u) => u.name).map((u) => [u.name as string, u.key]));
+  const sameWeight = new Set(maps.map((m) => m.weight)).size === 1;
   return (
     <div>
       <PageHead kicker="MAP INDEX" title="地图一览"
@@ -29,21 +31,21 @@ export default async function Page({ params }: { params: Promise<{ season: strin
               <div className="flex flex-wrap items-baseline gap-2">
                 <span className="num text-lg text-accent">{m.code}</span>
                 {m.specialTerrain.map((t) => <Tag key={t.tileKey} tone="yellow">{t.name ?? t.tileKey}</Tag>)}
-                {(m.prts?.devices ?? []).map((x) => <Tag key={x}>{x}</Tag>)}
+                {(m.prts?.devices ?? []).map((x) => <Tag key={x}><span className="inline-flex items-center gap-1">{deviceKey.get(x) && <DeviceIcon k={deviceKey.get(x)!} size={14} />}{x}</span></Tag>)}
               </div>
               <div className="mt-1 text-xs text-muted">{modesText(m.modeIds, d.modes)}</div>
               <div className="mt-2 max-w-full overflow-hidden">
                 {shots.get(m.id)
                   // eslint-disable-next-line @next/next/no-img-element
-                  ? <img src={shots.get(m.id)!} alt={'战场 ' + m.code + ' 场地 ' + m.fields[0].index + ' 游戏内画面'} width={910} height={512} loading="lazy" decoding="async" className="block h-auto w-full bg-panel2" />
+                  ? <img src={shots.get(m.id)!} alt={'战场 ' + m.code + ' 场地 ' + m.fields[0].index + ' 游戏内画面'} width={910} height={512} loading="lazy" decoding="async" className="block h-auto w-full rounded-[var(--r-md)] bg-panel2" />
                   : <MapGrid f={m.fields[0]} cell={12} labels={false} title={m.code + ' 场地1'} />}
               </div>
-              <div className="mt-1 text-[11px] text-dim">场地{m.fields[0].index} {shots.get(m.id) ? '游戏内画面（PRTS）' : '格子预览'} · 权重 {m.weight}</div>
+              <div className="mt-1 text-[11px] text-dim">场地 {m.fields[0].index} · {shots.get(m.id) ? '游戏内画面，图源 PRTS' : '格子预览'}{sameWeight ? '' : ' · 权重 ' + m.weight}</div>
             </div>
           </a>
         ))}
       </div>
-      <p className="mt-4 text-xs text-dim">每局使用哪张战场按 stageDatasDict 的 weight 从该模式的候选中选取（当前所有战场 weight 均为 50）；三个场地分别在什么情况下使用未在客户端数据中说明，未知。</p>
+      <p className="mt-4 text-xs text-dim">每局按权重从这个模式的候选战场里抽一张（目前每张权重都是 50）。每张战场的 3 个场地各在什么情况下用，游戏数据里没写，未知。</p>
     </div>
   );
 }

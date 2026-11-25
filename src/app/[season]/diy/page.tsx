@@ -26,7 +26,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
     return (
       <div>
         <PageHead kicker="DIY OPERATORS" title="自选干员" sub="本赛季未生成自选干员数据。" />
-        <Missing reason={'该赛季没有 diy.json（diySlots = ' + d.season.diySlots + '）'} />
+        <Missing reason={'这个赛季没有自选干员数据（游戏数据里写着 ' + d.season.diySlots + ' 个自选槽位）'} />
       </div>
     );
   }
@@ -66,7 +66,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         </div>
       </Section>
 
-      <Section title="槽位与养成状态" code="S" note="解包 charShopChessDatas / charChessDataDict / shopCharChessInfoData">
+      <Section title="槽位与养成状态" code="S" note="游戏数据">
         <TableWrap>
           <table className="tbl min-w-[680px]">
             <thead><tr><th>阶级</th><th className="text-right">槽位</th><th className="text-right">每局上限</th><th>星级要求</th><th>初始状态</th><th>精锐状态</th><th className="text-right">买 / 卖</th><th className="text-right">装备栏</th></tr></thead>
@@ -79,7 +79,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
                     <td>{tierLabel(t)} 阶</td>
                     <td className="num text-right">{ss.length}</td>
                     <td className="num text-right">{lim[String(t)] ?? '—'}</td>
-                    <td className="num text-xs">{[...new Set(ss.map((x) => x.rarityRequired))].join('/')}</td>
+                    <td className="num text-xs">{[...new Set(ss.map((x) => x.rarityRequired))].map((r) => (r && /^TIER_(\d)$/.test(r) ? r.slice(5) + '★' : r ?? '—')).join(' / ')}</td>
                     <td className="text-xs">{st(s.states.base)}</td>
                     <td className="text-xs">{st(s.states.elite)}（{s.states.elite.upgradeFrom ?? '?'} 合 1）</td>
                     <td className="num text-right">{s.states.base.price ? s.states.base.price.buy + ' / ' + s.states.base.price.sell : '—'}</td>
@@ -99,7 +99,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <Section title="盟约推导核对" code="V" note="社区名单是玩家经验，只作交叉参考">
         <ul className="list-disc space-y-1 pl-5 text-sm">
           <li>森空岛 {br.community.posts.map((x) => x.postId.replace('skland:', '') + '《' + x.title + '》').join('、')}（图片转录）：两图都与这里的推导一致 {br.community.match} 人，两图有分歧 {br.community.split.length} 人，两图都不一致 {br.community.mismatch.length} 人{[...br.community.split, ...br.community.mismatch].length > 0 && '：' + [...br.community.split, ...br.community.mismatch].map((m) => m.name + '（' + m.detail + '；这里推导为 ' + (m.derived.join('/') || '协防干员') + '）').join('；')}。</li>
-          <li>固定名单中的 {br.calibration.fixedSixStars} 名 6★（盟约由设计者指定）用同一规则复算：不一致 {br.calibration.mismatchSpecific.length} 人{br.calibration.mismatchSpecific.length > 0 && '（' + br.calibration.mismatchSpecific.map((m) => m.name + '：表内 ' + m.table.map(bname).join('/') + '，推导 ' + m.derived.map(bname).join('/')).join('；') + '）'}。</li>
+          <li>固定名单中的 {br.calibration.fixedSixStars} 名 6★（盟约由设计者指定）用同一规则复算：不一致 {br.calibration.mismatchSpecific.length} 人{br.calibration.mismatchSpecific.length > 0 && '（' + br.calibration.mismatchSpecific.map((m) => m.name + '：游戏数据 ' + m.table.map(bname).join('/') + '，推导 ' + m.derived.map(bname).join('/')).join('；') + '）'}。</li>
           <li>{diy.counts.disputed} 名候选在“只取最具体一级阵营字段”与“各级字段都参与匹配”两种写法下结果不同，表中标“存疑”。这里用前者，因为它和社区名单一致。</li>
         </ul>
       </Section>

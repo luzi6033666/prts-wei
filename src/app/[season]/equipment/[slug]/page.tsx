@@ -90,22 +90,25 @@ export default async function Page({ params }: P) {
           </Section>
         )}
 
-        <Section title={'产出 / 引用该装备的干员特质（' + ops.length + '）'} code="03">
-          {ops.length ? (
+        {ops.length > 0 && (
+          <Section title={'产出或用到它的干员（' + ops.length + '）'} code="03">
             <TableWrap>
               <table className="tbl">
                 <thead><tr><th>干员</th><th>阶级</th><th>特质原文</th></tr></thead>
                 <tbody>{ops.map((o) => <tr key={o.id}><td className="whitespace-nowrap"><EntityLink to={href.op(season, o.id)} img={assetPath(season, 'op', o.id)}>{o.name}</EntityLink></td><td className="num">{tierLabel(o.tier)}</td><td className="text-xs text-muted">{traitRaws(o.id).map((t, i) => <div key={i}><GameText text={t} /></div>)}</td></tr>)}</tbody>
               </table>
             </TableWrap>
-          ) : <Missing reason="没有干员特质涉及该装备" />}
-        </Section>
+          </Section>
+        )}
 
-        {strats.length > 0 ? (
+        {strats.length > 0 && (
           <Section title={'关联策略（' + strats.length + '）'} code="04">
             <div className="flex flex-wrap gap-2">{strats.map((x) => <EntityLink key={x.id} to={href.strat(season, x.id)} img={assetPath(season, 'strat', x.id)} sub={x.initiator ?? undefined}>{x.name}</EntityLink>)}</div>
           </Section>
-        ) : <p className="mt-10 text-sm text-dim">没有策略提到这件装备。</p>}
+        )}
+        {(ops.length === 0 || strats.length === 0) && (
+          <p className="mt-10 text-sm text-dim">{ops.length === 0 && strats.length === 0 ? '没有干员特质或策略提到这件装备。' : ops.length === 0 ? '没有干员特质提到这件装备。' : '没有策略提到这件装备。'}</p>
+        )}
 
         {mech.length > 0 && (
           <Section title="相关机制条目" code="05" note="来自机制研究层；“客户端模板确认”也没实测过">

@@ -41,6 +41,11 @@ export const EVENT_LABEL: Record<string, string> = {
   enemy_frozen_in_range: '攻击范围内敌人冻结', enemy_feared_in_range: '攻击范围内敌人恐惧', enemy_killed_around12: '周围12格敌人被击倒',
   per_refresh_this_round: '本回合每次刷新', first_manual_refresh: '首次手动刷新', per_3_gold_spent: '每花费3资金',
   per_char_gained_this_round: '本回合每获得一名干员', ally_deploy_in_range: '范围内友方部署',
+  // named from the trait texts that use them
+  sell_price: '售出价格', shop_level: '调度中心等级', per_alive_ally: '每名存活的我方干员', element_burst: '周围敌人元素损伤爆发',
+  self_kill_any: '自身击倒敌人或我方干员', per_bond_char_on_board: '场上每名该盟约干员', per_char_in_row: '同一行每名干员',
+  per_equipped_on_board: '场上每名携带装备的干员', deal_damage: '造成伤害', per_distinct_tier_bond_char: '场上每名不同阶的该盟约干员',
+  sleep_or_stun_around: '周围单位沉睡或眩晕', per_deck_char: '整备区每名干员',
 };
 
 export const KIND_LABEL: Record<string, string> = {
@@ -48,12 +53,13 @@ export const KIND_LABEL: Record<string, string> = {
   scale_area_by_layers: '范围随层数成长', stack_cap_modifier: '叠层上限修正', equipment_gain: '获得装备', unit_gain: '获得干员',
   damage_type: '伤害类型变化', economy_price: '经济·价格', economy_refresh: '经济·刷新', economy_gold: '经济·资金',
   sp_support: '技力', summon_from_deck: '从整备区召唤', stat_bonus: '属性加成', debuff: '负面效果', merge_rule: '合成规则',
-  grant_trait: '赋予特质', copy_trait: '复制特质', redeploy: '再部署', retrigger_on_gain: '重复触发获得效果', bond_enhance: '盟约强化',
+  grant_trait: '赋予特质', copy_trait: '复制特质', redeploy: '再部署', retrigger_on_gain: '重复触发获得效果', bond_enhance: '盟约强化', stack_amount_modifier: '每次叠层数量加成',
 };
 
 export const TARGET_MODE_LABEL: Record<string, string> = {
   explicit: '指定盟约', self_bonds: '自身所属盟约', self_and_front: '自身及身前一格干员的盟约', self_and_behind: '自身及身后一格干员的盟约',
   self_and_summoned: '自身及被召唤干员的盟约', deck_each: '整备区各干员的盟约', most_layers: '层数最多的盟约', all_active_core: '所有已激活核心盟约',
+  random_unit_bonds: '随机一个已激活的盟约',
 };
 
 export const CAP_SCOPE_LABEL: Record<string, string> = { round: '每回合', battle: '每场战斗', per_unit_round: '每名干员每回合' };
@@ -72,7 +78,7 @@ export const BAND_TYPE_LABEL: Record<string, string> = { GENERAL: '通用分队'
 export function availText(availType: string | null, count: number): { text: string; guess: boolean } {
   if (!availType) return { text: '未收录', guess: false };
   if (availType === 'ROUND_RESET') return { text: '每回合可用 ' + count + ' 次', guess: false };
-  if (availType === 'DEFAULT') return { text: '表内无次数限制', guess: false };
+  if (availType === 'DEFAULT') return { text: '游戏数据没写次数限制', guess: false };
   if (availType === 'ALL_LIMIT') return { text: '共 ' + count + ' 次（推测为整局总次数）', guess: true };
   if (availType === 'COOLDOWN') return { text: '冷却 ' + count + '（冷却规则细节未知）', guess: true };
   return { text: availType + ' · ' + count, guess: true };

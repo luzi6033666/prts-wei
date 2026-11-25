@@ -30,7 +30,7 @@
   "seasonEnd": {
    "value": "2027-11-07T03:59:00+08:00",
    "confidence": "C",
-   "note": "仅见于 PRTS 活动信息模板，官方未公布，解包 endTime 为 2099 年常驻占位值",
+   "note": "只见于 PRTS 活动信息模板，官方没公布；游戏数据里的结束时间是 2099 年，只是常驻活动的占位值",
    "sources": [
     "src-prts-main"
    ]

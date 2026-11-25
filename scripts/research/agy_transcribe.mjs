@@ -2,7 +2,7 @@
 /**
  * Transcribe guide images (一图流) from Skland posts with agy (multimodal). Output raw/community/transcripts/<postId>_<n>.md
  * Transcripts are AI OCR: shown as grade D and labelled "AI 转录，可能有误"; numbers are later cross-checked against the database.
- * usage: node scripts/research/agy_transcribe.mjs [maxPosts=40] [model=gemini-3.8-flash-medium]
+ * usage: node scripts/research/agy_transcribe.mjs [maxPosts=40] [model=gemini-4-hydrogen-high]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..',
 const OUT = path.join(ROOT, 'raw', 'community', 'transcripts');
 const WORK = '/tmp/agy_transcribe_' + (process.argv[4] || '0/1').replace('/', '_');
 const MAX = Number(process.argv[2] || 40);
-const MODEL = process.argv[3] || 'gemini-3.8-flash-medium';
+const MODEL = process.argv[3] || 'gemini-4-hydrogen-high';
 const [SHARD, NSHARD] = (process.argv[4] || '0/1').split('/').map(Number);
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(WORK, { recursive: true });
 const posts = JSON.parse(fs.readFileSync(path.join(ROOT, 'raw', 'community', 'skland_posts.json'), 'utf8')).posts;

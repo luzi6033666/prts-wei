@@ -4,6 +4,17 @@ import { useMemo, useState } from 'react';
 import { BAND_TYPE_LABEL, SKILL_TYPE_LABEL, href } from '@/lib/format';
 import { FilterBar, ResultCount, Seg, Select, SearchBox, includesCI } from './filters';
 import type { BondLite } from './OperatorsBrowser';
+import { BondChip } from './BondChip';
+import { GameText } from './ui';
+
+/** circle-slash: banned in some modes */
+export function LimitIcon({ title }: { title: string }) {
+  return (
+    <span className="inline-grid h-4 w-4 shrink-0 place-items-center text-warn" title={title} role="img" aria-label={title}>
+      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="8" cy="8" r="6" /><path d="M3.8 12.2l8.4-8.4" /></svg>
+    </span>
+  );
+}
 
 export interface StratRow {
   img?: string | null;
@@ -39,14 +50,14 @@ export default function StrategiesBrowser({ season, rows, bonds }: { season: str
           <tbody>
             {list.map((r) => (
               <tr key={r.id}>
-                <td className="whitespace-nowrap"><Link href={href.strat(season, r.id)} className="inline-flex items-center gap-2 hover:text-accent">{/* eslint-disable-next-line @next/next/no-img-element */}{r.img ? <img src={r.img} alt="" width={28} height={28} loading="lazy" className="h-7 w-7 bg-panel2" /> : null}{r.name}</Link>{r.inactive > 0 && <span className="ml-1 border border-warn/60 px-1 text-[10px] text-warn" title="部分模式中不可用">限</span>}</td>
+                <td className="whitespace-nowrap"><Link href={href.strat(season, r.id)} className="inline-flex items-center gap-2 hover:text-accent">{/* eslint-disable-next-line @next/next/no-img-element */}{r.img ? <img src={r.img} alt="" width={28} height={28} loading="lazy" className="h-7 w-7 bg-panel2" /> : null}{r.name}</Link>{r.inactive > 0 && <span className="ml-1 inline-flex align-middle"><LimitIcon title={'有 ' + r.inactive + ' 个模式禁用'} /></span>}</td>
                 <td className="whitespace-nowrap text-muted">{r.initiator ?? '—'}</td>
                 <td className="num text-right">{r.hp ?? '—'}</td>
                 <td className="whitespace-nowrap text-xs">{r.bandType ? BAND_TYPE_LABEL[r.bandType] ?? r.bandType : '—'}</td>
                 <td className="whitespace-nowrap text-xs">{r.skillType ? SKILL_TYPE_LABEL[r.skillType] ?? r.skillType : <span className="text-dim">未收录</span>}{r.avail && <div className="text-[10px] text-dim">{r.avail}</div>}</td>
                 <td className="num text-right">{r.cost ?? '—'}</td>
-                <td className="max-w-md whitespace-pre-line text-xs text-muted">{r.effect}</td>
-                <td><div className="flex flex-wrap gap-1">{r.bonds.map((b) => <span key={b} className="border border-line2 px-1 text-[10px] text-muted">{bmap.get(b)?.name ?? b}</span>)}</div></td>
+                <td className="max-w-md whitespace-pre-line text-xs text-muted"><GameText text={r.effect} /></td>
+                <td><div className="flex flex-wrap gap-1">{r.bonds.map((b) => { const x = bmap.get(b); return x ? <BondChip key={b} season={season} id={b} name={x.name} kind={x.kind} link={false} small /> : <span key={b} className="num text-xs text-dim">{b}</span>; })}</div></td>
               </tr>
             ))}
           </tbody>

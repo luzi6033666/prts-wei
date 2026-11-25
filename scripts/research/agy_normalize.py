@@ -29,7 +29,7 @@ prompt = f"""你在整理明日方舟「卫戍协议·规程」社区流派名�
 任务：把每个待归类名映射到一个规范流派名。如果确实不属于任何已有流派、且是一个独立打法，可以新建规范名（简短、用玩家常用叫法），但必须列在 new_canonical 里。不要使用任何工具，不要联网。
 只输出 JSON：{{"mapping": {{"待归类名": "规范名", ...}}, "new_canonical": ["..."]}}"""
 with tempfile.TemporaryDirectory() as td:
-    r = subprocess.run(['agy', '-p', prompt, '--model', 'gemini-3.8-flash-medium', '--output-format', 'text', '--dangerously-skip-permissions'], cwd=td, capture_output=True, text=True, timeout=1200)
+    r = subprocess.run(['agy', '-p', prompt, '--model', 'gemini-4-hydrogen-high', '--output-format', 'text', '--dangerously-skip-permissions'], cwd=td, capture_output=True, text=True, timeout=1200)
 m = re.search(r'\{[\s\S]*\}', r.stdout)
 d = json.loads(m.group(0))
 allowed = set(canonical) | set(d.get('new_canonical', []))

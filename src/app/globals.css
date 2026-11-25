@@ -218,7 +218,7 @@ main section, main aside, .grid > * { min-width: 0; }
   .sec-h code { display: inline-flex; align-items: center; justify-content: center; align-self: center; width: 1.5rem; height: 1.5rem; border-radius: 999px; background: color-mix(in srgb, var(--color-accent) 12%, transparent); color: var(--color-accent); font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600; }
   .sec-h h2 { font-size: 1.1875rem; line-height: 1.35; font-weight: 620; color: var(--color-ink); }
   .sec-h small { font-size: 0.8125rem; color: var(--color-dim); }
-  .kv { display: grid; grid-template-columns: minmax(6rem, auto) 1fr; column-gap: 1.25rem; row-gap: 0.5rem; font-size: 0.875rem; }
+  .kv { display: grid; grid-template-columns: minmax(6rem, auto) 1fr; align-content: start; column-gap: 1.25rem; row-gap: 0.5rem; font-size: 0.875rem; }
   .kv > div { display: contents; }
   .kv dt { color: var(--color-dim); }
   .kv dd { min-width: 0; overflow-wrap: break-word; }

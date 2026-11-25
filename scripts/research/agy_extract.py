@@ -164,7 +164,7 @@ if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'build-corpus': build_corpus()
     elif cmd == 'run':
-        args = sys.argv[2:]; model = 'gemini-3.8-flash-medium'
+        args = sys.argv[2:]; model = 'gemini-4-hydrogen-high'
         if '--model' in args: i = args.index('--model'); model = args[i + 1]; args = args[:i] + args[i + 2:]
         run(model, set(args))
     elif cmd == 'verify': verify()

@@ -18,7 +18,7 @@ import agy_run  # noqa: E402
 import multi_bond_agy as mb  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
-MODELS = ['claude-sonnet-4-6', 'gemini-3.8-flash-high', 'gemini-3.8-flash-medium']
+MODELS = list(agy_run.HYDROGEN)
 
 
 def main():

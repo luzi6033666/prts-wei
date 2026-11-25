@@ -342,6 +342,16 @@ for (const w of [640, 680, 768, 1024, 1080, 1088]) {
 }
 await browser.close();
 
+// unpacked field names must not show up in page text (DESIGN.md §5): static scan of the built pages
+{
+  const { spawnSync } = await import('node:child_process');
+  const out = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..', 'out');
+  if (fs.existsSync(out)) {
+    const r = spawnSync('python3', [path.resolve(out, '..', 'scripts', 'build', 'check_jargon.py'), out], { encoding: 'utf8' });
+    if (r.status !== 0) fail('jargon', '/', (r.stdout || r.stderr).trim().split('\n').slice(0, 8).join(' | '));
+  }
+}
+
 console.table(results);
 if (failures.length) { console.error('FAILED (' + failures.length + ')\n' + failures.join('\n')); process.exit(1); }
 console.log('smoke OK: ' + results.length + ' page loads');

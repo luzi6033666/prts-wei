@@ -106,7 +106,7 @@ export default async function Page({ params }: P) {
                           <td className="whitespace-nowrap">{m.name}</td>
                           <td className="num text-right">{fmtInt(boss.hp[m.id])}</td>
                           {pair && <td className="num text-right" style={!boss.isHidingBoss && ph !== null ? { color: 'var(--color-accent2)' } : undefined}>{ph === null ? '—' : fmtInt(ph)}</td>}
-                          <td className="text-xs">{unused ? '表内有值，但该模式不出场' : ''}</td>
+                          <td className="text-xs">{unused ? '这个模式不出场（游戏数据里仍有数值）' : ''}</td>
                         </tr>
                       );
                     })}
@@ -121,9 +121,8 @@ export default async function Page({ params }: P) {
               {boss.stats ? <Stats s={boss.stats} hideHp note="敌人数据库 0 级的数值（数据库的生命值不适用，生命值看左边各模式表）。卫戍协议是否按模式调整攻击、防御等，没核实，相关的缩放表是空的。" /> : <Missing reason="数据库无记录" />}
               {boss.stats && boss.stats.levelOverrides.length > 0 && (
                 <div className="mt-3 text-xs">
-                  <div className="mb-1 text-muted">关卡文件覆写</div>
-                  <ul className="space-y-1">{boss.stats.levelOverrides.map((o) => <li key={o.levelId}><span className="num text-dim">{o.levelId}</span>：{Object.entries(o.attrs).map(([k, v]) => (STAT_LABEL[k] ?? k) + ' ' + v).join('，')}</li>)}</ul>
-                  <p className="mt-1 text-dim">_s 结尾的是个人模拟用的关卡，没有后缀的是联合模拟用的（从游戏数据的引用关系看出）。</p>
+                  <div className="mb-1 text-muted">关卡里改过的数值</div>
+                  <ul className="space-y-1">{boss.stats.levelOverrides.map((o) => <li key={o.levelId}><span className="cursor-help text-dim underline decoration-dotted underline-offset-2" title={o.levelId + '（按游戏数据的引用关系区分联合 / 个人模拟）'}>{o.levelId.endsWith('_s') ? '个人模拟关卡' : '联合模拟关卡'}</span>：{Object.entries(o.attrs).map(([k, v]) => (STAT_LABEL[k] ?? k) + ' ' + v).join('，')}</li>)}</ul>
                 </div>
               )}
             </Section>
@@ -137,7 +136,7 @@ export default async function Page({ params }: P) {
 
   const e = enemy!;
   const evById = new Map(d.events.map((x) => [x.id, x]));
-  const link = (eid: string) => { const x = ix.enemy.get(eid); return x ? <a key={eid} className="lnk inline-flex items-center gap-1 align-middle" href={enemyHref(season, enemySlug(x))}><Thumb season={season} kind="enemy" id={x.enemyId} />{x.name}</a> : <span key={eid} className="num">{eid}</span>; };
+  const link = (eid: string) => { const x = ix.enemy.get(eid); return x ? <a key={eid} className="lnk inline-flex items-center gap-1 align-middle" href={enemyHref(season, enemySlug(x))}><Thumb season={season} kind="enemy" id={x.enemyId} />{x.name}</a> : <span key={eid} className="cursor-help text-dim underline decoration-dotted underline-offset-2" title={eid}>未收录的敌人</span>; };
   const join = (ids: string[]) => ids.map((id, i) => <span key={id + i}>{i > 0 && '、'}{link(id)}</span>);
   return (
     <div>
@@ -174,7 +173,7 @@ export default async function Page({ params }: P) {
                   <li key={b.effectId}>
                     <a className="lnk" href={'/' + season + '/events/#' + encodeURIComponent(b.eventId)}>{ev?.name ?? b.eventId}</a>
                     {b.coin != null && <span className="text-xs text-muted"> · 击倒奖励 <span className="num">{b.coin}</span> 资金</span>}
-                    {b.variant && <span className="text-xs text-dim"> · 变体 <span className="num">{b.effectId}</span>（另一版本的效果，悬赏文本里没提这个敌人，用途未知）</span>}
+                    {b.variant && <span className="text-xs text-dim" title={b.effectId}> · 另有一版效果也指向它（悬赏文本里没提这个敌人，用途未知）</span>}
                   </li>); })}
               </ul>
             </Section>

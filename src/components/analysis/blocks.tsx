@@ -2,7 +2,7 @@ import { Thumb } from '@/components/Thumb';
 import Link from 'next/link';
 import { loadDerived } from '@/lib/derived';
 import { href, tierLabel } from '@/lib/format';
-import { Missing, Prov, Tag, TableWrap } from '@/components/ui';
+import { Missing, Prov, Tag, TableWrap, TechText } from '@/components/ui';
 import { RELIABILITY_LABEL, type Reliability } from '@/engine/stacking';
 import { ROLE_LABEL } from '@/engine/roles';
 import { names, EngineNote, OpLink, BondLink, GradeTag, Routes, Phases, LineupCard } from './common';
@@ -152,7 +152,7 @@ function VariantCard({ season, strategyId, v, open, full }: { season: string; st
             {pb.extras.map((x, k) => <span key={'e' + k} className="chip text-dim" title="策略赠送单位或未能确认的昵称">{x}</span>)}
           </div>
           {v.explicitBonds.length > 0 && <div className="mt-1 text-muted">原文写明：{v.explicitBonds.map((e) => e.n + (bond.get(e.bondId)?.name ?? e.bondId)).join(' ')}</div>}
-          {pb.note && <p className="mt-1 text-dim">{pb.note}</p>}
+          {pb.note && <p className="mt-1 text-dim"><TechText text={pb.note} /></p>}
         </div>
       ) : <p className="mt-2 text-dim">整理攻略中没有成型阶段的阵容。</p>}
       {v.notModelled.length > 0 && <ul className="mt-1 text-warn">{v.notModelled.map((n) => <li key={n.bondId}>未计入引擎：【{bond.get(n.bondId)?.name ?? n.bondId}】（{n.reason}）</li>)}</ul>}
@@ -236,9 +236,8 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
       {g.families.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{g.families.map((f) => <Tag key={f} tone="yellow">作用对象：{f}</Tag>)}</div>}
       {(names(season).strat.get(id)?.bondEffectReplacements ?? []).map((r) => (
         <div key={r.fromEffectId} className="mt-2 border-l-2 border-accent2 bg-accent2/5 px-3 py-1.5 text-xs text-muted">
-          <span className="text-accent2">效果替换（解包 auto_chess_effect_replace）：</span>
-          选择本策略后，{r.bondId ? <BondLink season={season} id={r.bondId} /> : '盟约'} 的效果由 <span className="num">{r.fromEffectId}</span> 换为 <span className="num">{r.toEffectId}</span>。
-          替换版数值参数：<span className="num text-ink">{Object.entries(r.params).filter(([k]) => k !== 'key').slice(0, 8).map(([k, v]) => k + '=' + v).join('，') || '暂缺'}</span>计算器只算激活和叠层，不受替换影响。替换后的效果文本见策略原文。
+          <span className="text-accent2">效果替换：</span>
+          选择本策略后，{r.bondId ? <BondLink season={season} id={r.bondId} /> : '盟约'} 换用另一版效果（<span className="cursor-help underline decoration-dotted underline-offset-2" title={'游戏数据：' + r.fromEffectId + ' → ' + r.toEffectId + '\n' + (Object.entries(r.params).filter(([k]) => k !== 'key').map(([k, v]) => k + ' = ' + v).join('\n') || '参数暂缺')}>参数</span>），效果文本见策略原文。计算器只算激活和叠层，不受替换影响。
         </div>
       ))}
       {g.routes.map((r, i) => (

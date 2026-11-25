@@ -114,7 +114,7 @@ export default async function Page({ params }: P) {
             ['主动/被动', x.skill ? (SKILL_TYPE_LABEL[x.skill.type] ?? x.skill.type) : <Missing key="s" reason="该赛季未收录技能信息" />],
             ['消耗', x.skill ? <span key="c" className="num">{x.skill.cost}</span> : <Missing key="c" reason="未收录" />],
             ['可用次数', av ? <span key="a">{av.text}{av.guess && <GuessBadge />}</span> : <Missing key="a" reason="未收录" />],
-            ['解锁条件', x.unlock ?? <span key="u" className="text-muted">表内无解锁条件</span>],
+            ['解锁条件', x.unlock ?? <span key="u" className="text-muted" title="游戏数据里没写解锁条件">无</span>],
           ]} />
         </Panel>
       </div>

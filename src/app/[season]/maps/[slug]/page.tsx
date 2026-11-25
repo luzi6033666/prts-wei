@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
-import { MapGrid, TILE_STYLE } from '@/components/MapGrid';
+import { DeviceIcon, MapGrid, TILE_STYLE } from '@/components/MapGrid';
 import { Provenance } from '@/components/Sources';
 import { DevData, KV, PageHead, Section, Tag } from '@/components/ui';
 import { assetEntry } from '@/lib/assets';
@@ -27,7 +27,7 @@ function Field({ f, m, season }: { f: MapField; m: GameMap; season: string }) {
   const kinds = new Set(f.palette.map((p) => p.kind));
   const terrain = f.palette.filter((p) => p.kind === 'terrain');
   const units = f.units.filter((u) => !u.hidden);
-  const unitNames = [...new Set(units.map((u) => u.name ?? u.key))];
+  const devices = [...new Map(units.map((u) => [u.key, u.name ?? u.key])).entries()].map(([k, name]) => ({ k, name, n: units.filter((u) => u.key === k).length }));
   const hiddenN = f.units.length - units.length;
   const shot = assetEntry(season, 'map', m.id + '_' + f.index);
   return (
@@ -46,7 +46,7 @@ function Field({ f, m, season }: { f: MapField; m: GameMap; season: string }) {
         {TILE_STYLE.filter((t) => kinds.has(t.kind)).map((t) => (
           <span key={t.kind} className="inline-flex items-center gap-1" title={t.note}><span className="inline-block h-3 w-3" style={{ background: t.fill }} />{t.kind === 'terrain' && terrain[0]?.terrainName ? terrain[0].terrainName : t.label}</span>
         ))}
-        {units.length > 0 && <span className="inline-flex items-center gap-1"><span className="inline-block h-3 w-3 bg-accent2" />预置装置（首字）</span>}
+        {devices.map((v) => <span key={v.k} className="inline-flex items-center gap-1"><DeviceIcon k={v.k} size={14} />{v.name}</span>)}
       </div>
       <div className="mt-3 grid gap-4 md:grid-cols-2">
         <KV rows={[
@@ -59,12 +59,11 @@ function Field({ f, m, season }: { f: MapField; m: GameMap; season: string }) {
           ['整备区段', <span key="b">{f.benchSegments.length} 段（{f.benchSegments.map((s) => s.size).join(' + ')} 格）</span>],
           ['装备区段', <span key="e">{f.equipSegments.length ? f.equipSegments.length + ' 段（' + f.equipSegments.map((s) => s.size).join(' + ') + ' 格）' : '无'}</span>],
           ['玩家分区', <span key="p" className="text-xs" title={'关卡文件的 playerSideMask 全为 ' + f.playerSideMasks.join('/')}>整备区段数大概就是这个场地的玩家数（每段 10 格，整备区上限 10）。每名玩家能部署哪些格，关卡文件里没标，<b>未知</b></span>],
-          ['预置装置', unitNames.length ? unitNames.join('、') + '（' + units.length + ' 个）' : '无'],
+          ['预置装置', devices.length ? <span key="d" className="flex flex-wrap gap-x-3 gap-y-1">{devices.map((v) => <span key={v.k} className="inline-flex items-center gap-1"><DeviceIcon k={v.k} size={16} />{v.name}<span className="num text-dim">×{v.n}</span></span>)}</span> : '无'],
           ...(hiddenN ? [['隐藏装置', hiddenN + ' 个（图上不画）']] as [string, ReactNode][] : []),
           ['部署上限 / 初始生命', (f.options.characterLimit ?? '—') + ' / ' + (f.options.maxLifePoint ?? '—')],
         ]} />
       </div>
-      {terrain.some((t) => t.blackboard) && <p className="mt-2 text-xs text-muted">地形参数（解包 blackboard）：{terrain.map((t) => Object.entries(t.blackboard ?? {}).map(([k, v]) => k + '=' + v).join('，')).join('；')}</p>}
     </Section>
   );
 }
@@ -78,12 +77,15 @@ export default async function Page({ params }: P) {
   const byShare = new Map<string, string[]>();
   for (const id of m.modeIds) { const k = String(Math.round((m.weightShare[id] ?? 0) * 1000) / 10); byShare.set(k, [...(byShare.get(k) ?? []), id]); }
   const shareGroups = [...byShare.entries()].sort((a, b) => Number(b[0]) - Number(a[0]));
+  const deviceKey = new Map(m.fields.flatMap((f) => f.units).filter((u) => u.name).map((u) => [u.name as string, u.key]));
+  const terrainParams = m.fields.flatMap((f) => f.palette.filter((t) => t.kind === 'terrain' && t.blackboard)
+    .map((t) => ['场地 ' + f.index + ' 地形参数', Object.entries(t.blackboard ?? {}).map(([k, v]) => k + '=' + v).join('，')] as [string, ReactNode]));
   return (
     <div>
       <PageHead kicker="BATTLEFIELD" title={'战场 ' + m.code}
         sub={<span className="flex flex-wrap items-center gap-2">
           {m.specialTerrain.map((t) => <Tag key={t.tileKey} tone="yellow">{t.name ?? t.tileKey}</Tag>)}
-          {(m.prts?.devices ?? []).map((x) => <Tag key={x}>{x}</Tag>)}
+          {(m.prts?.devices ?? []).map((x) => <Tag key={x}><span className="inline-flex items-center gap-1">{deviceKey.get(x) && <DeviceIcon k={deviceKey.get(x)!} size={14} />}{x}</span></Tag>)}
           <a className="lnk text-xs" href={'/' + season + '/maps/'}>← 地图一览</a>
         </span>} />
       <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
@@ -114,7 +116,7 @@ export default async function Page({ params }: P) {
           </Section>
         </aside>
       </div>
-      <DevData rows={[['stageId', m.stageId], ['weight', String(m.weight)], ['modes', m.modeIds.map((x) => modeName.get(x) ?? x).join('、')], ['fields', m.fields.map((f) => f.levelId).join(' ')], ['composite', m.composite.levelId]]} />
+      <DevData rows={[['stageId', m.stageId], ['weight', String(m.weight)], ['modes', m.modeIds.map((x) => modeName.get(x) ?? x).join('、')], ['fields', m.fields.map((f) => f.levelId).join(' ')], ['composite', m.composite.levelId], ...terrainParams]} />
     </div>
   );
 }

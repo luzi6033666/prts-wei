@@ -4,6 +4,8 @@ import { useMemo, useState } from 'react';
 import { href, tierLabel } from '@/lib/format';
 import { FilterBar, ResultCount, Seg, Select, SearchBox, includesCI } from './filters';
 import type { BondLite } from './OperatorsBrowser';
+import { BondChip } from './BondChip';
+import { GameText, Tag } from './ui';
 
 export interface EquipRow {
   id: string; name: string; tier: number; price: number | null; base: string | null; adv: string | null;
@@ -41,13 +43,15 @@ export default function EquipmentBrowser({ season, rows, bonds }: { season: stri
                 <td className="whitespace-nowrap"><Link href={href.equip(season, r.id)} className="inline-flex items-center gap-2 hover:text-accent">{/* eslint-disable-next-line @next/next/no-img-element */}{r.img ? <img src={r.img} alt="" width={28} height={28} loading="lazy" className="h-7 w-7 bg-panel2" /> : null}{r.name}</Link></td>
                 <td className="num text-accent">{tierLabel(r.tier)}</td>
                 <td className="num text-right">{r.price ?? '—'}</td>
-                <td className="max-w-xs text-xs text-muted">{r.base ?? '—'}</td>
-                <td className="max-w-xs text-xs text-muted">{r.adv ?? <span className="text-dim">同基础 / 无</span>}</td>
-                <td className="text-xs">{r.theme ? bmap.get(r.theme)?.name ?? r.theme : <span className="text-dim">—</span>}</td>
-                <td className="whitespace-nowrap text-[10px]">
-                  {r.fuse && <span className="mr-1 border border-accent/60 px-1 text-accent">合成</span>}
-                  {r.producers > 0 && <span className="mr-1 border border-line2 px-1 text-muted">干员产出 {r.producers}</span>}
-                  {r.hidden && <span className="border border-accent2/60 px-1 text-accent2">商店隐藏</span>}
+                <td className="max-w-xs text-xs text-muted">{r.base ? <GameText text={r.base} /> : '—'}</td>
+                <td className="max-w-xs text-xs text-muted">{r.adv ? <GameText text={r.adv} /> : <span className="text-dim" title="游戏数据里没有单独的进阶效果">—</span>}</td>
+                <td className="text-xs">{r.theme && bmap.get(r.theme) ? <BondChip season={season} id={r.theme} name={bmap.get(r.theme)!.name} kind={bmap.get(r.theme)!.kind} link={false} small /> : <span className="text-dim">—</span>}</td>
+                <td className="text-xs">
+                  <span className="flex flex-wrap gap-1">
+                  {r.fuse && <Tag tone="accent" title="可以和别的装备合成">合成</Tag>}
+                  {r.producers > 0 && <Tag title={'有 ' + r.producers + ' 名干员的特质会产出或用到它'}>干员产出 {r.producers}</Tag>}
+                  {r.hidden && <Tag tone="yellow" title="商店里不出现">商店隐藏</Tag>}
+                  </span>
                 </td>
               </tr>
             ))}

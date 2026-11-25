@@ -28,6 +28,8 @@ AGY = os.environ.get('AGY_BIN', '/root/.local/bin/agy')
 READ_ONLY = {'permissions': {'deny': ['command(*)', 'write_file(*)']}}
 CAPACITY = re.compile(r'No capacity available')
 QUOTA = re.compile(r'RESOURCE_EXHAUSTED|quota reached|Individual quota|weekly quota|spend-cap', re.I)
+# 2026-11-25 起只用 Gemini 4 Hydrogen（用户要求）。high 在攻略抽取上产出最多，medium 只在 high 失败时顶上
+HYDROGEN = ['gemini-4-hydrogen-high', 'gemini-4-hydrogen-medium']
 CAPACITY_LIMIT = 4          # 503 lines in agy's log before giving up on that model (1–3 often recover within a minute)
 
 

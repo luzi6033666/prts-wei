@@ -8,6 +8,10 @@ import { Thumb } from '@/components/Thumb';
 import { loadCurated } from '@/lib/data';
 import { href } from '@/lib/format';
 import { OpLink } from './common';
+import { TechText } from '@/components/ui';
+
+/** internal review ids that prefix some correction notes ("phase8-guides-1#建议-3: ", "G3：") */
+const REVIEW_ID = /^\s*(?:phase\d+[\w-]*#[^:：]+|[A-Z]\d+(?:-\d+[a-z]?)?)\s*[:：]\s*/;
 
 interface Cite { postId: string; quote: string }
 interface GameRef { entityId: string; field: string; quote: string }
@@ -66,7 +70,7 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
     const out: React.ReactNode[] = [];
     if (x.oldSeasonNames?.length) out.push('含非本赛季干员（可能是旧赛季遗留或识别错误）：' + x.oldSeasonNames.join('、'));
     if (x.unresolvedNames?.length) out.push('原文昵称未确认对应干员：' + x.unresolvedNames.join('、'));
-    if (x.corrected) out.push(<a href="#corrections" className="lnk">本条在复查后人工更正过，见文末更正记录</a>);
+    if (x.corrected) out.push(<a href="#corrections" className="lnk">复查后更正过，见文末更正记录</a>);
     for (const s of x.issues ?? []) out.push('注意：' + (s.note ?? s.check) + (s.short?.length ? '（' + s.short.map((b) => b.bond + ' 写 ' + b.claimed + ' 人，列出的只有 ' + b.counted + ' 人').join('；') + '）' : ''));
     for (const r of x.gameRefs ?? []) out.push('游戏数据原文：“' + r.quote + '”');
     return out;
@@ -103,7 +107,7 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
       {g.summary && <p className="text-sm text-ink">{g.summary}</p>}
       {g.applicable && <p className="mt-1 text-xs text-muted">适用：{g.applicable}</p>}
 
-      {g.core_idea.length > 0 && <><H>核心思路</H><ul className="list-disc space-y-1 pl-5">{g.core_idea.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul><SectionNotes label="核心思路" items={g.core_idea} /></>}
+      {g.core_idea.length > 0 && <><H>核心思路</H><ul className="list-disc space-y-1 pl-5">{g.core_idea.map((x, i) => <li key={i}><TechText text={x.text} /><Refs x={x} /></li>)}</ul><SectionNotes label="核心思路" items={g.core_idea} /></>}
 
       {g.lineups.length > 0 && (
         <><H>阶段阵容</H>
@@ -112,7 +116,7 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
               <div className="text-xs text-accent2">{l.stage}</div>
               <div>{(l.strategies?.length ?? 0) > 0 && <div className="mb-1 flex flex-wrap items-center gap-1 text-xs"><span className="text-muted">策略：</span>{l.strategies!.map((o, j) => <span key={j}><Op o={o} /><OpNote o={o} /></span>)}</div>}
                 <div className="flex flex-wrap gap-1">{l.operators.map((o, j) => <Op key={j} o={o} />)}</div>
-                {l.operators.some((o) => !o.id && o.note) && <p className="mt-0.5 text-[11px] text-dim">{[...new Map(l.operators.filter((o) => !o.id && o.note).map((o) => [o.name, o.name + '：' + o.note])).values()].join('；')}</p>}{l.note && <p className="mt-1 text-xs text-muted">{l.note}<Refs x={l} /></p>}</div>
+                {l.operators.some((o) => !o.id && o.note) && <p className="mt-0.5 text-[11px] text-dim">{[...new Map(l.operators.filter((o) => !o.id && o.note).map((o) => [o.name, o.name + '：' + o.note])).values()].join('；')}</p>}{l.note && <p className="mt-1 text-xs text-muted"><TechText text={l.note} /><Refs x={l} /></p>}</div>
             </div>
           ))}</div>
           <SectionNotes label="阶段阵容" items={g.lineups} />
@@ -131,17 +135,17 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
       {g.key_operators.length > 0 && (
         <><H>关键干员与替代</H>
           <ul className="space-y-1">{g.key_operators.map((k, i) => (
-            <li key={i} className="flex flex-wrap items-center gap-1"><Op o={k.op} /><OpNote o={k.op} /><span>{k.role}</span>
+            <li key={i} className="flex flex-wrap items-center gap-1"><Op o={k.op} /><OpNote o={k.op} /><span><TechText text={k.role} /></span>
               {k.substitutes.length > 0 && <span className="text-xs text-muted">替代：</span>}{k.substitutes.map((o, j) => <Op key={j} o={o} />)}<Refs x={k} /></li>
           ))}</ul>
           <SectionNotes label="关键干员与替代" items={g.key_operators} />
         </>
       )}
 
-      {g.equipment.length > 0 && <><H>装备</H><ul className="list-disc space-y-1 pl-5">{g.equipment.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul><SectionNotes label="装备" items={g.equipment} /></>}
-      {g.placement.length > 0 && <><H>站位</H><ul className="list-disc space-y-1 pl-5">{g.placement.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul><SectionNotes label="站位" items={g.placement} /></>}
+      {g.equipment.length > 0 && <><H>装备</H><ul className="list-disc space-y-1 pl-5">{g.equipment.map((x, i) => <li key={i}><TechText text={x.text} /><Refs x={x} /></li>)}</ul><SectionNotes label="装备" items={g.equipment} /></>}
+      {g.placement.length > 0 && <><H>站位</H><ul className="list-disc space-y-1 pl-5">{g.placement.map((x, i) => <li key={i}><TechText text={x.text} /><Refs x={x} /></li>)}</ul><SectionNotes label="站位" items={g.placement} /></>}
       {g.variants.length > 0 && <><H>变种</H><ul className="list-disc space-y-1 pl-5">{g.variants.map((x, i) => <li key={i}><b>{x.name}</b>：{x.difference}<Refs x={x} /></li>)}</ul><SectionNotes label="变种" items={g.variants} /></>}
-      {g.cautions.length > 0 && <><H>注意事项与分歧</H><ul className="list-disc space-y-1 pl-5 text-muted">{g.cautions.map((x, i) => <li key={i}>{x.text}<Refs x={x} /></li>)}</ul><SectionNotes label="注意事项与分歧" items={g.cautions} /></>}
+      {g.cautions.length > 0 && <><H>注意事项与分歧</H><ul className="list-disc space-y-1 pl-5 text-muted">{g.cautions.map((x, i) => <li key={i}><TechText text={x.text} /><Refs x={x} /></li>)}</ul><SectionNotes label="注意事项与分歧" items={g.cautions} /></>}
 
       {g.videos.length > 0 && (
         <><H>视频示例（按播放量）</H>
@@ -163,11 +167,13 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
           </li>
         ))}</ol>
         {(g.corrections?.length ?? 0) > 0 && (
-          <div id="corrections" className="mt-3 scroll-mt-16">
-            <h3 className="font-medium text-ink">更正记录（{g.corrections!.length} 处）</h3>
-            <p className="mt-0.5">生成后复查发现的理解错误，已按原文与游戏数据人工更正；各节末尾“注记与出处”（点击展开）中标注“本条在复查后人工更正过”的条目即为更正后的内容，点击该注记可跳转至下方更正记录。</p>
-            <ol className="mt-1 list-decimal space-y-0.5 pl-5">{g.corrections!.map((c, i) => <li key={i}>{c.reason}<span className="text-dim">（依据：{c.evidence.join('、')}）</span></li>)}</ol>
-          </div>
+          <details className="mt-3">
+            <summary className="cursor-pointer font-medium text-ink hover:text-accent">更正记录（{g.corrections!.length} 处）</summary>
+            <div id="corrections" className="scroll-mt-16">
+              <p className="mt-1">复查时发现的理解错误，已对照原文和游戏数据改过来。正文里改过的条目，注记中标了“复查后更正过”。</p>
+              <ol className="mt-1 list-decimal space-y-0.5 pl-5">{g.corrections!.map((c, i) => <li key={i}><TechText text={c.reason.replace(REVIEW_ID, '')} /><span className="text-dim">（依据：{c.evidence.join('、')}）</span></li>)}</ol>
+            </div>
+          </details>
         )}
       </section>
     </article>
