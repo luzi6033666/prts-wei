@@ -12,7 +12,10 @@ import type { StartData, StartArchetype } from '@/lib/start';
  *  - step ③ lists community archetypes (D) and strategies whose unpacked data names the bond (B), labelled as such.
  * State is mirrored into the URL (?ban=…&core=…) so a setup can be shared or bookmarked.
  */
-export default function StartFlow({ season, data }: { season: string; data: StartData }) {
+/** a member's thumbnail for the 大盟约 cards (path resolved on the server) */
+export interface Face { id: string; name: string; img: string }
+
+export default function StartFlow({ season, data, faces = {} }: { season: string; data: StartData; faces?: Record<string, Face[]> }) {
   const [banned, setBanned] = useState<Set<string>>(() => new Set());
   const [core, setCore] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -100,6 +103,14 @@ export default function StartFlow({ season, data }: { season: string; data: Star
                 {o.ok.map((x) => <BondChip key={x} season={season} id={x} name={name(x)} kind="additional" link={false} small />)}
                 {o.out.map((x) => <BondChip key={x} season={season} id={x} name={name(x)} kind="additional" link={false} small off title="本局被 ban" />)}
               </span>
+              {(faces[o.b.id]?.length ?? 0) > 0 && (
+                <span className="mt-auto flex items-center gap-2 pt-1" title={'成员：' + faces[o.b.id].map((f) => f.name).join('、') + ' 等'}>
+                  <span className="flex -space-x-1.5">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {faces[o.b.id].map((f) => <img key={f.id} src={f.img} alt="" loading="lazy" width={24} height={24} className="h-6 w-6 rounded-full bg-panel2 object-cover ring-2 ring-[var(--color-panel)]" />)}
+                  </span>
+                </span>
+              )}
             </button>
           ))}
         </div>

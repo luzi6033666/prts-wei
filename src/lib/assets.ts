@@ -15,6 +15,12 @@ function manifest(season: string): Manifest | null {
   return cache.get(season)!;
 }
 export type AssetKind = 'op' | 'strat' | 'enemy' | 'equip' | 'map';
+/** the season's theme art (data/assets/season-art.json, built by scripts/build/fetch_season_art.mjs), or null */
+export function seasonArt(season: string): { path: string; width: number; height: number; sourceUrl: string } | null {
+  const p = path.join(process.cwd(), 'data', 'assets', 'season-art.json');
+  if (!fs.existsSync(p)) return null;
+  return (JSON.parse(fs.readFileSync(p, 'utf8')) as Record<string, { path: string; width: number; height: number; sourceUrl: string }>)[season] ?? null;
+}
 /** ids of one kind that have a thumbnail, in manifest order */
 export function assetIds(season: string, kind: AssetKind): string[] {
   const p = kind + ':';
