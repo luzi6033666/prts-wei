@@ -6,7 +6,7 @@
   "dropped": {
    "bond": 7,
    "strategy": 3,
-   "noClaims": 9,
+   "noClaims": 25,
    "conversion": 1
   }
  },
@@ -739,6 +739,176 @@
    ]
   },
   {
+   "id": "multi.iberia_preci",
+   "name": "精准伊比利亚",
+   "aliases": [
+    "伊比利亚精准"
+   ],
+   "bondIds": [
+    "bond.iberiaShip",
+    "bond.preciShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skimg2:6485649_0",
+     "url": "https://www.skland.com/article?id=6485649",
+     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（图片 AI 转录）",
+     "author": "澈澈Fault",
+     "date": "2026-11-14",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "精准伊比利亚理想阵容羁绊为6伊比利亚3精准2奥术2聚合。",
+     "quote": "羁绊：6伊3精2奥术2聚合"
+    },
+    {
+     "postId": "skimg2:6485649_0",
+     "url": "https://www.skland.com/article?id=6485649",
+     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（图片 AI 转录）",
+     "author": "澈澈Fault",
+     "date": "2026-11-14",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "伊比利亚开6伊前战力低迷，可先开3坚守或3精准补战力，3本停留找旅骨海默与4本对子或霍尔海雅，开6伊后速升本或留4本。",
+     "quote": "6伊开启之前战斗力极其迷惑"
+    },
+    {
+     "postId": "skimg2:6485649_0",
+     "url": "https://www.skland.com/article?id=6485649",
+     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（图片 AI 转录）",
+     "author": "澈澈Fault",
+     "date": "2026-11-14",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "承曦格雷伊和空弦配本家开3精准且格雷伊装备关键；车尔尼装备提升旅骨回转；霍尔海雅为叠层大C，出后可卖格雷伊刷瞄准镜。",
+     "quote": "承曦格雷伊、空弦：格雷伊空弦加本家开出三精准"
+    },
+    {
+     "postId": "skimg2:6485649_0",
+     "url": "https://www.skland.com/article?id=6485649",
+     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（图片 AI 转录）",
+     "author": "澈澈Fault",
+     "date": "2026-11-14",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "伊比利亚后期抓本家（艾丽妮除外）并重精准叠层；后期主要靠蓝毒输出，无转局可找双精二蓝毒，且dot伤害不吃奥术。",
+     "quote": "后期基本有本家抓本家（除了艾丽妮） 本家叠层其实没那么重要 重要叠层还是精准"
+    },
+    {
+     "postId": "skimg2:6485646_0",
+     "url": "https://www.skland.com/article?id=6485646",
+     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（图片 AI 转录）",
+     "author": "澈澈Fault",
+     "date": "2026-11-14",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "strategy_opinion",
+     "statement": "精准伊比利亚不推荐选引星棘刺策略（评价极差）。",
+     "quote": "引星棘刺：这是狗shi"
+    },
+    {
+     "postId": "biliasr:BV19MsG6QEYu_0",
+     "url": "https://www.bilibili.com/video/BV19MsG6QEYu?t=1",
+     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（视频语音 AI 转写）",
+     "author": "澈澈Fault",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "伊比利亚前期战斗力极弱，玩精准伊比利亚策略推荐选择阿米娅或罗素来弥补前期战力不足。",
+     "quote": "这次的精准伊比利亚也是一个非常神秘的玩法了。策略的话,推荐阿米娅跟罗素,因为伊比利亚的前期战力真的一言难尽"
+    },
+    {
+     "postId": "biliasr:BV19MsG6QEYu_0",
+     "url": "https://www.bilibili.com/video/BV19MsG6QEYu?t=1",
+     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（视频语音 AI 转写）",
+     "author": "澈澈Fault",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "在开启6伊比利亚之前，推荐先凑出3精准或3坚守来强化前期战力，避免前期暴毙。",
+     "quote": "所以在6E开启之前,我推荐先开一个三精准或者三坚守,来强化下前期的战力,避免自己前期的暴毙吧"
+    },
+    {
+     "postId": "biliasr:BV19MsG6QEYu_0",
+     "url": "https://www.bilibili.com/video/BV19MsG6QEYu?t=1",
+     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（视频语音 AI 转写）",
+     "author": "澈澈Fault",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "中期抓截云与车尔尼，将车尔尼的莱塔尼亚小鼓给驴骨装备，能极大提升开出6伊比利亚时的守线能力。",
+     "quote": "中期的话,抓空闲的远键,还有这个车尼尔,车尼尔的骨是给驴骨装的。这个莱塔尼亚小骨给驴骨装的话,能很大程度上提升驴骨的首线能力,在开出6伊比利亚的时候非常明显"
+    },
+    {
+     "postId": "biliasr:BV19MsG6QEYu_0",
+     "url": "https://www.bilibili.com/video/BV19MsG6QEYu?t=1",
+     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（视频语音 AI 转写）",
+     "author": "澈澈Fault",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "精准伊比利亚中后期以蓝毒为主C，最好开出2聚合及上两只蓝毒，可大幅提高伊比利亚阵容伤害。",
+     "quote": "中后期的理想阵容的话是以一个蓝多为主C,然后开出两聚合。嗯,然后是一个雅雅来开出精准"
+    },
+    {
+     "postId": "biliasr:BV1E5WN6rEpR_0",
+     "url": "https://www.bilibili.com/video/BV1E5WN6rEpR",
+     "title": "【卫戍协议：规程】离谱绝活阵容-精准伊比利亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "伊比利亚精准流通过转职精准弥补伊比利亚本家伤害不足的缺陷，依靠精准射手打出极高爆发。",
+     "quote": "那这个一比利亚精准的话可以说是完美解决一比利亚本家的一个痛底啊。因为一比利亚本家的伤害节点并不高,它本家靠的是急刺来打伤害"
+    },
+    {
+     "postId": "biliasr:BV1E5WN6rEpR_0",
+     "url": "https://www.bilibili.com/video/BV1E5WN6rEpR",
+     "title": "【卫戍协议：规程】离谱绝活阵容-精准伊比利亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "开局买两个干员，第2回合升级，第3回合卖一个干员升级到3本开始D牌。",
+     "quote": "因为我们前期要跳本到三级,直接买两个角色,第二把就直接升级,升级之后,那么这边第三把的话,卖一个角色升级,那么这边到三级,我们就开始地牌了"
+    },
+    {
+     "postId": "biliasr:BV1E5WN6rEpR_0",
+     "url": "https://www.bilibili.com/video/BV1E5WN6rEpR",
+     "title": "【卫戍协议：规程】离谱绝活阵容-精准伊比利亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "空弦置于备战席即可激活远见盟约，不上场也能生效。",
+     "quote": "远见的话呢,可以通过在备战席卡着,然后来卡羁绊的,这个可以说不上场也是可以卡的"
+    }
+   ],
+   "evidence": [
+    "精准伊比利亚：流派名直接含「精准」「伊比利亚」；[biliasr:BV19MsG6QEYu_0] 原文「先开三精准或三坚守」「开出6E（6伊比利亚）」印证两盟约。",
+    "伊比利亚精准：依据流派名及[biliasr:BV1E5WN6rEpR_0]「一比利亚精准」，盟约为伊比利亚与精准，未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6485649",
+     "ref": "skimg2:6485649_0"
+    },
+    {
+     "sourceId": "src-skland-6485646",
+     "ref": "skimg2:6485646_0"
+    },
+    {
+     "sourceId": "src-bili-BV19MsG6QEYu",
+     "ref": "biliasr:BV19MsG6QEYu_0"
+    },
+    {
+     "sourceId": "src-bili-BV1E5WN6rEpR",
+     "ref": "biliasr:BV1E5WN6rEpR_0"
+    }
+   ]
+  },
+  {
    "id": "multi.egir_preci.band_clementia",
    "name": "阿戈尔精准",
    "aliases": [],
@@ -1387,113 +1557,6 @@
    ]
   },
   {
-   "id": "multi.iberia_preci",
-   "name": "精准伊比利亚",
-   "aliases": [
-    "伊比利亚精准"
-   ],
-   "bondIds": [
-    "bond.iberiaShip",
-    "bond.preciShip"
-   ],
-   "strategyId": null,
-   "conversions": [],
-   "claims": [
-    {
-     "postId": "biliasr:BV19MsG6QEYu_0",
-     "url": "https://www.bilibili.com/video/BV19MsG6QEYu?t=1",
-     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（视频语音 AI 转写）",
-     "author": "澈澈Fault",
-     "date": "2026-11-14",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "strategy_opinion",
-     "statement": "伊比利亚前期战斗力极弱，玩精准伊比利亚策略推荐选择阿米娅或罗素来弥补前期战力不足。",
-     "quote": "这次的精准伊比利亚也是一个非常神秘的玩法了。策略的话,推荐阿米娅跟罗素,因为伊比利亚的前期战力真的一言难尽"
-    },
-    {
-     "postId": "biliasr:BV19MsG6QEYu_0",
-     "url": "https://www.bilibili.com/video/BV19MsG6QEYu?t=1",
-     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（视频语音 AI 转写）",
-     "author": "澈澈Fault",
-     "date": "2026-11-14",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "timeline",
-     "statement": "在开启6伊比利亚之前，推荐先凑出3精准或3坚守来强化前期战力，避免前期暴毙。",
-     "quote": "所以在6E开启之前,我推荐先开一个三精准或者三坚守,来强化下前期的战力,避免自己前期的暴毙吧"
-    },
-    {
-     "postId": "biliasr:BV19MsG6QEYu_0",
-     "url": "https://www.bilibili.com/video/BV19MsG6QEYu?t=1",
-     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（视频语音 AI 转写）",
-     "author": "澈澈Fault",
-     "date": "2026-11-14",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "operator_value",
-     "statement": "中期抓截云与车尔尼，将车尔尼的莱塔尼亚小鼓给驴骨装备，能极大提升开出6伊比利亚时的守线能力。",
-     "quote": "中期的话,抓空闲的远键,还有这个车尼尔,车尼尔的骨是给驴骨装的。这个莱塔尼亚小骨给驴骨装的话,能很大程度上提升驴骨的首线能力,在开出6伊比利亚的时候非常明显"
-    },
-    {
-     "postId": "biliasr:BV19MsG6QEYu_0",
-     "url": "https://www.bilibili.com/video/BV19MsG6QEYu?t=1",
-     "title": "【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（视频语音 AI 转写）",
-     "author": "澈澈Fault",
-     "date": "2026-11-14",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "operator_value",
-     "statement": "精准伊比利亚中后期以蓝毒为主C，最好开出2聚合及上两只蓝毒，可大幅提高伊比利亚阵容伤害。",
-     "quote": "中后期的理想阵容的话是以一个蓝多为主C,然后开出两聚合。嗯,然后是一个雅雅来开出精准"
-    },
-    {
-     "postId": "biliasr:BV1E5WN6rEpR_0",
-     "url": "https://www.bilibili.com/video/BV1E5WN6rEpR",
-     "title": "【卫戍协议：规程】离谱绝活阵容-精准伊比利亚全攻略教程（视频语音 AI 转写）",
-     "author": "晓杰425",
-     "date": "2026-11-10",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "archetype",
-     "statement": "伊比利亚精准流通过转职精准弥补伊比利亚本家伤害不足的缺陷，依靠精准射手打出极高爆发。",
-     "quote": "那这个一比利亚精准的话可以说是完美解决一比利亚本家的一个痛底啊。因为一比利亚本家的伤害节点并不高,它本家靠的是急刺来打伤害"
-    },
-    {
-     "postId": "biliasr:BV1E5WN6rEpR_0",
-     "url": "https://www.bilibili.com/video/BV1E5WN6rEpR",
-     "title": "【卫戍协议：规程】离谱绝活阵容-精准伊比利亚全攻略教程（视频语音 AI 转写）",
-     "author": "晓杰425",
-     "date": "2026-11-10",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "timeline",
-     "statement": "开局买两个干员，第2回合升级，第3回合卖一个干员升级到3本开始D牌。",
-     "quote": "因为我们前期要跳本到三级,直接买两个角色,第二把就直接升级,升级之后,那么这边第三把的话,卖一个角色升级,那么这边到三级,我们就开始地牌了"
-    },
-    {
-     "postId": "biliasr:BV1E5WN6rEpR_0",
-     "url": "https://www.bilibili.com/video/BV1E5WN6rEpR",
-     "title": "【卫戍协议：规程】离谱绝活阵容-精准伊比利亚全攻略教程（视频语音 AI 转写）",
-     "author": "晓杰425",
-     "date": "2026-11-10",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "operator_value",
-     "statement": "空弦置于备战席即可激活远见盟约，不上场也能生效。",
-     "quote": "远见的话呢,可以通过在备战席卡着,然后来卡羁绊的,这个可以说不上场也是可以卡的"
-    }
-   ],
-   "evidence": [
-    "精准伊比利亚：流派名直接含「精准」「伊比利亚」；[biliasr:BV19MsG6QEYu_0] 原文「先开三精准或三坚守」「开出6E（6伊比利亚）」印证两盟约。",
-    "伊比利亚精准：依据流派名及[biliasr:BV1E5WN6rEpR_0]「一比利亚精准」，盟约为伊比利亚与精准，未提及策略。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-bili-BV19MsG6QEYu",
-     "ref": "biliasr:BV19MsG6QEYu_0"
-    },
-    {
-     "sourceId": "src-bili-BV1E5WN6rEpR",
-     "ref": "biliasr:BV1E5WN6rEpR_0"
-    }
-   ]
-  },
-  {
    "id": "multi.arcane_swift_ursus.band_jesica",
    "name": "六乌萨斯三奥术两迅捷",
    "aliases": [],
@@ -2039,6 +2102,106 @@
     {
      "sourceId": "src-skland-6477924",
      "ref": "skimg2:6477924_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.indom_lethania.band_bonus",
+   "name": "不屈莱塔尼亚",
+   "aliases": [],
+   "bondIds": [
+    "bond.lethaniaShip",
+    "bond.indomShip"
+   ],
+   "strategyId": "strat.band_bonus",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1CdsS6LEks_0",
+     "url": "https://www.bilibili.com/video/BV1CdsS6LEks",
+     "title": "【卫戍协议：规程】必玩阵容-不屈莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-18",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "不屈莱塔尼亚属于杂活拼接阵容，利用不屈提供全队技力回复助艾雅法拉与黑键度过前期。",
+     "quote": "不取莱塔利亚是一个杂活阵容,因为你本家是没有一个人跟不取相关的,甚至你本家称里亚还是个坚守"
+    },
+    {
+     "postId": "biliasr:BV1CdsS6LEks_0",
+     "url": "https://www.bilibili.com/video/BV1CdsS6LEks",
+     "title": "【卫戍协议：规程】必玩阵容-不屈莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-18",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "不屈莱塔尼亚阵容首选复奏策略，整体发育与运营节奏较为舒适。",
+     "quote": "首先代理人最好选择复咒,因为这个阵容玩复咒其实挺舒服的"
+    },
+    {
+     "postId": "biliasr:BV1CdsS6LEks_0",
+     "url": "https://www.bilibili.com/video/BV1CdsS6LEks",
+     "title": "【卫戍协议：规程】必玩阵容-不屈莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-18",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "大帝策略可加速干员复活时间，适合绑定砾频繁献祭以叠加不屈层数。",
+     "quote": "代理我们的大地,就是那企鹅,那企鹅的作用是可以加速复活时间"
+    },
+    {
+     "postId": "biliasr:BV1CdsS6LEks_0",
+     "url": "https://www.bilibili.com/video/BV1CdsS6LEks",
+     "title": "【卫戍协议：规程】必玩阵容-不屈莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-18",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "老鲤策略可提供四阶不屈或二阶砾，有助于开局尽早凑出二不屈叠层。",
+     "quote": "劳理的作用主要是为了他能给一个四阶的不取,或者给多一个二阶的利"
+    },
+    {
+     "postId": "biliasr:BV1CdsS6LEks_0",
+     "url": "https://www.bilibili.com/video/BV1CdsS6LEks",
+     "title": "【卫戍协议：规程】必玩阵容-不屈莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-18",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "局内有卡西米尔且砾未禁用时二本先找砾再跳本；无砾则直接跳三本找车尔尼稳盘面。",
+     "quote": "如果你的阵容活了马歇米尔,那么这边我们一般来说是要在二级找力的,但是如果说你的阵容力很早就没了,它开局又飞天了,那么这边我们一般来说要跳三级"
+    },
+    {
+     "postId": "biliasr:BV1CdsS6LEks_0",
+     "url": "https://www.bilibili.com/video/BV1CdsS6LEks",
+     "title": "【卫戍协议：规程】必玩阵容-不屈莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-18",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "第7至8回合左右升四本找艾雅法拉与黑键凑六莱塔尼亚三不屈；质量够高可卡四本不升。",
+     "quote": "之后咱们这边跳四本,跳四本就开始卡这种质量,那么这时候的话一般来说找到埃拉法拉,那么这一般来说在第八回合,第七回合就应该开始找的了"
+    },
+    {
+     "postId": "biliasr:BV1CdsS6LEks_0",
+     "url": "https://www.bilibili.com/video/BV1CdsS6LEks",
+     "title": "【卫戍协议：规程】必玩阵容-不屈莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-18",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "不屈莱塔尼亚可应对次数怪、囚徒、水手和飞机，但难应对石人花、卡西米尔及高甲硬怪。",
+     "quote": "像莱达迪亚这个阵容的话，他是可以应对次数，还有球图，还有那群水手，都是可以的"
+    }
+   ],
+   "evidence": [
+    "不屈莱塔尼亚：流派名及[biliasr:BV1CdsS6LEks_0]明确为不屈与莱塔尼亚（六莱塔尼亚三不屈），该帖指出首选复奏（对应策略「二重奏」），亦提及大帝与老鲤策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1CdsS6LEks",
+     "ref": "biliasr:BV1CdsS6LEks_0"
     }
    ]
   },
@@ -2799,6 +2962,111 @@
    ]
   },
   {
+   "id": "multi.arcane_lethania_preci.band_evolve",
+   "name": "莱塔尼亚精准奥术",
+   "aliases": [
+    "莱塔尼亚奥术转"
+   ],
+   "bondIds": [
+    "bond.lethaniaShip",
+    "bond.preciShip",
+    "bond.arcaneShip"
+   ],
+   "strategyId": "strat.band_evolve",
+   "conversions": [
+    {
+     "op": "逻各斯",
+     "opId": "op.char_4133_logos",
+     "bondId": "bond.lethaniaShip",
+     "quote": "逻各斯持有莱塔尼亚转职时",
+     "postId": "skimg2:6479702_0"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skland:6482716",
+     "url": "https://www.skland.com/article?id=6482716",
+     "title": "莱塔尼亚奥术转",
+     "author": "宁晓梦",
+     "date": "2026-11-13",
+     "platform": "森空岛",
+     "type": "bond_opinion",
+     "statement": "以3莱塔尼亚攻速增益放大3奥术的高额法穿并搭配3精准，不需要硬凑6莱塔尼亚。",
+     "quote": "用 3莱塔尼亚 的攻速与召唤物增益，去放大 3奥术 的高额法术穿透，再搭配 3精准 进一步强化输出。这套体系不需要硬追6莱"
+    },
+    {
+     "postId": "skland:6482716",
+     "url": "https://www.skland.com/article?id=6482716",
+     "title": "莱塔尼亚奥术转",
+     "author": "宁晓梦",
+     "date": "2026-11-13",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "血量健康后8-9回合升4本，全力搜霍尔海雅、黑键和火山羊，必抓车尔尼拿装备。",
+     "quote": "中期（8-9回合）：血量健康后升4本，全力搜霍尔海雅、黑键和火山羊"
+    },
+    {
+     "postId": "skland:6482716",
+     "url": "https://www.skland.com/article?id=6482716",
+     "title": "莱塔尼亚奥术转",
+     "author": "宁晓梦",
+     "date": "2026-11-13",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "火山羊为绝对主力法伤输出，霍尔海雅同时享受精准与奥术盟约，是中期必抓支点。",
+     "quote": "火山羊（艾雅法拉）是绝对主力输出；霍尔海雅（肥蛇）同时吃精准和奥术，是中期支点，必抓"
+    },
+    {
+     "postId": "skimg2:6479702_0",
+     "url": "https://www.skland.com/article?id=6479702",
+     "title": "【卫戍协议∶规程】新版本轮椅盟约莱塔尼亚公式化运营一图流（图片 AI 转录）",
+     "author": "澈澈Fault",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "strategy_opinion",
+     "statement": "莱塔尼亚精准奥术体系推荐使用大嘴莫布策略。",
+     "quote": "莱塔尼亚 精准 奥术"
+    },
+    {
+     "postId": "skimg2:6479702_0",
+     "url": "https://www.skland.com/article?id=6479702",
+     "title": "【卫戍协议∶规程】新版本轮椅盟约莱塔尼亚公式化运营一图流（图片 AI 转录）",
+     "author": "澈澈Fault",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "霍尔海雅是四本奥术与精准的最大叠层核心，长期卡四本时优先级仅次于黑键。",
+     "quote": "其中霍尔海雅为奥数 精准叠层最大核心 最强4本奥数精准叠层卡 长期卡住4本除了黑键外最高优先级"
+    },
+    {
+     "postId": "skimg2:6479702_0",
+     "url": "https://www.skland.com/article?id=6479702",
+     "title": "【卫戍协议∶规程】新版本轮椅盟约莱塔尼亚公式化运营一图流（图片 AI 转录）",
+     "author": "澈澈Fault",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "逻各斯持有莱塔尼亚转职时，后期大成阵容可舍弃锏，换其他羁绊干员或凑三精准。",
+     "quote": "罗哥有转的情况下可以不要锏 换其他的开羁绊干员或者直接三精准"
+    }
+   ],
+   "evidence": [
+    "莱塔尼亚精准奥术：流派名及[skimg2:6479702_0]明确为莱塔尼亚、精准、奥术，该帖推荐使用大嘴莫布策略（对应「全场聚焦」）。",
+    "莱塔尼亚奥术转：流派名「莱塔尼亚」+「奥术」+「转」（转职为方向而非盟约）。[skland:6482716]：\"用3莱塔尼亚的攻速与召唤物增益，去放大3奥术的高额法术穿透，再搭配3精准\"。无明确策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6479702",
+     "ref": "skimg2:6479702_0"
+    },
+    {
+     "sourceId": "src-skland-6482716",
+     "ref": "skland:6482716"
+    }
+   ]
+  },
+  {
    "id": "multi.doc_kjerag_preci_sargon_skillful.band_damaztic",
    "name": "大变精灵谢",
    "aliases": [],
@@ -3131,9 +3399,9 @@
   },
   {
    "id": "multi.indom_kazimierz_raid.band_survive",
-   "name": "卡西米尔突袭不屈",
+   "name": "百炼嘉维尔不屈突袭卡西米尔",
    "aliases": [
-    "百炼嘉维尔不屈突袭卡西米尔"
+    "卡西米尔突袭不屈"
    ],
    "bondIds": [
     "bond.kazimierzShip",
@@ -3641,6 +3909,96 @@
     {
      "sourceId": "src-bili-BV1dmWk6CEfZ",
      "ref": "biliasr:BV1dmWk6CEfZ_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.victoria_yan.band_closeout",
+   "name": "炎维",
+   "aliases": [],
+   "bondIds": [
+    "bond.yanShip",
+    "bond.victoriaShip"
+   ],
+   "strategyId": "strat.band_closeout",
+   "conversions": [
+    {
+     "op": "火陈",
+     "opId": null,
+     "bondId": "bond.victoriaShip",
+     "quote": "火陈转职维多利亚",
+     "postId": "skland:6510965"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skland:6514315",
+     "url": "https://www.skland.com/article?id=6514315",
+     "title": "卫戍协议规程（鬼惩）-炎维参考",
+     "author": "盘子logan",
+     "date": "2026-11-25",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "炎维（常搭配拜松策略）以维多利亚独立乘区服务大炎主C为核心，通常不上六本也不开6炎，肉度高、不吃手法且不易暴毙。",
+     "quote": "核心思路：让维的独立乘区服务于炎加大c ，这套通常不上六本，6炎更是别开"
+    },
+    {
+     "postId": "skland:6514315",
+     "url": "https://www.skland.com/article?id=6514315",
+     "title": "卫戍协议规程（鬼惩）-炎维参考",
+     "author": "盘子logan",
+     "date": "2026-11-25",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "炎维体系中输出核心火陈断档第一，其次为仇白，老鲤是抓不到火陈时的妥协解。",
+     "quote": "炎输出核心：火陈断档第一，仇白，老鲤（妥协解"
+    },
+    {
+     "postId": "skland:6514315",
+     "url": "https://www.skland.com/article?id=6514315",
+     "title": "卫戍协议规程（鬼惩）-炎维参考",
+     "author": "盘子logan",
+     "date": "2026-11-25",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "炎维中风絮与余负责叠炎（余配不退者保护系统极肉），dj叠维，塞雷娅对dj兼顾肉度与叠层，华法琳对一技能仇白叠副盟约。",
+     "quote": "炎叠层核心：风絮，余（装了不退者保护系统后肉的吓人"
+    },
+    {
+     "postId": "skland:6514315",
+     "url": "https://www.skland.com/article?id=6514315",
+     "title": "卫戍协议规程（鬼惩）-炎维参考",
+     "author": "盘子logan",
+     "date": "2026-11-25",
+     "platform": "森空岛",
+     "type": "bond_opinion",
+     "statement": "炎维优势是肉度极高且不需刻意凑三坚守；缺点是远见奇迹等经济不好叠，且副输出盟约只有灵巧、缺乏奥术精准迅捷。",
+     "quote": "优势是超绝肉度，三坚守都不用特意凑，余dj一个叠炎一个叠维，塞对着dj肉度叠层双收"
+    },
+    {
+     "postId": "skland:6510965",
+     "url": "https://www.skland.com/article?id=6510965",
+     "title": "卫戍协议炎盟约攻略 四个维度拆解构筑",
+     "author": "抱被囚眠",
+     "date": "2026-11-24",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "炎维流派通过火陈转职维多利亚并加入烛煌追求更高上限，刚需转职球及投资人、远见支撑经济，建议用变形者集群或昆图斯策略，不推荐新手使用。",
+     "quote": "选择炎维玩法，为火陈转职维，终端可额外加入烛煌，运营较为深邃、吃运"
+    }
+   ],
+   "evidence": [
+    "炎维：流派名「炎维」及[skland:6514315]明确为炎与维多利亚且常搭配拜松策略（对应「打包速递」），[skland:6510965]亦建议变形者集群或昆图斯策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6514315",
+     "ref": "skland:6514315"
+    },
+    {
+     "sourceId": "src-skland-6510965",
+     "ref": "skland:6510965"
     }
    ]
   },
@@ -4267,6 +4625,73 @@
    ]
   },
   {
+   "id": "multi.lethania_mira.band_bonus",
+   "name": "奇迹莱塔尼亚",
+   "aliases": [],
+   "bondIds": [
+    "bond.lethaniaShip",
+    "bond.miraShip"
+   ],
+   "strategyId": "strat.band_bonus",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV11UsP6pEzH_0",
+     "url": "https://www.bilibili.com/video/BV11UsP6pEzH",
+     "title": "【卫戍协议：规程】新科研阵容-莱塔尼亚+叙拉古全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-17",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "奇迹莱塔尼亚选复奏可让两张溯光星源合成金星源，6块钱一次合成带来强短期爆发。",
+     "quote": "复咒他这个奇迹来塔利亚有一个好处,就是你可以批发星圆,星圆现在是两个人就可以合成出一个金额的星圆了"
+    },
+    {
+     "postId": "biliasr:BV11UsP6pEzH_0",
+     "url": "https://www.bilibili.com/video/BV11UsP6pEzH",
+     "title": "【卫戍协议：规程】新科研阵容-莱塔尼亚+叙拉古全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-17",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "森蚺策略提供的高强度暴躁铁皮可在道中强力兜底，为阵容发育争取更多操作空间。",
+     "quote": "生长萌约是给个大铁皮啦,那个大铁皮的强度很高的,可以帮助你建议兜底,让你盆价获得更多操作空间"
+    },
+    {
+     "postId": "biliasr:BV11UsP6pEzH_0",
+     "url": "https://www.bilibili.com/video/BV11UsP6pEzH",
+     "title": "【卫戍协议：规程】新科研阵容-莱塔尼亚+叙拉古全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-17",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "溯光星源只需放在备战席用来凑二奇迹羁绊及配合复奏合成，无需占用场上部署位。",
+     "quote": "星源是可以放在那个备战席,然后抽二奇技用的,很多人觉得星源要放在那个场上没必要,人家那个只是用来抽鸡巴用的"
+    },
+    {
+     "postId": "biliasr:BV11UsP6pEzH_0",
+     "url": "https://www.bilibili.com/video/BV11UsP6pEzH",
+     "title": "【卫戍协议：规程】新科研阵容-莱塔尼亚+叙拉古全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-17",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "黑键可搭配其他精准干员开二精准顺带叠层，补奥术盟约能为艾雅法拉增加法术伤害。",
+     "quote": "黑剑本身就是精准的,然后他的话加别的精准可以抽出二精准,顺带得一层,然后奥术的话是给小羊用的,小羊可以增加20%的跑速伤害"
+    }
+   ],
+   "evidence": [
+    "奇迹莱塔尼亚：流派名及[biliasr:BV11UsP6pEzH_0]明确为奇迹与莱塔尼亚，该帖首先提及选复奏（对应策略「二重奏」），亦提到森蚺策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV11UsP6pEzH",
+     "ref": "biliasr:BV11UsP6pEzH_0"
+    }
+   ]
+  },
+  {
    "id": "multi.arcane_doc_lethania_preci.band_damaztic",
    "name": "变形者莱塔尼亚",
    "aliases": [],
@@ -4394,63 +4819,6 @@
     {
      "sourceId": "src-bili-BV1X7sj6wE2A",
      "ref": "bili:BV1X7sj6wE2A"
-    }
-   ]
-  },
-  {
-   "id": "multi.arcane_lethania_preci",
-   "name": "莱塔尼亚奥术转",
-   "aliases": [],
-   "bondIds": [
-    "bond.lethaniaShip",
-    "bond.arcaneShip",
-    "bond.preciShip"
-   ],
-   "strategyId": null,
-   "conversions": [],
-   "claims": [
-    {
-     "postId": "skland:6482716",
-     "url": "https://www.skland.com/article?id=6482716",
-     "title": "莱塔尼亚奥术转",
-     "author": "宁晓梦",
-     "date": "2026-11-13",
-     "platform": "森空岛",
-     "type": "bond_opinion",
-     "statement": "以3莱塔尼亚攻速增益放大3奥术的高额法穿并搭配3精准，不需要硬凑6莱塔尼亚。",
-     "quote": "用 3莱塔尼亚 的攻速与召唤物增益，去放大 3奥术 的高额法术穿透，再搭配 3精准 进一步强化输出。这套体系不需要硬追6莱"
-    },
-    {
-     "postId": "skland:6482716",
-     "url": "https://www.skland.com/article?id=6482716",
-     "title": "莱塔尼亚奥术转",
-     "author": "宁晓梦",
-     "date": "2026-11-13",
-     "platform": "森空岛",
-     "type": "timeline",
-     "statement": "血量健康后8-9回合升4本，全力搜霍尔海雅、黑键和火山羊，必抓车尔尼拿装备。",
-     "quote": "中期（8-9回合）：血量健康后升4本，全力搜霍尔海雅、黑键和火山羊"
-    },
-    {
-     "postId": "skland:6482716",
-     "url": "https://www.skland.com/article?id=6482716",
-     "title": "莱塔尼亚奥术转",
-     "author": "宁晓梦",
-     "date": "2026-11-13",
-     "platform": "森空岛",
-     "type": "operator_value",
-     "statement": "火山羊为绝对主力法伤输出，霍尔海雅同时享受精准与奥术盟约，是中期必抓支点。",
-     "quote": "火山羊（艾雅法拉）是绝对主力输出；霍尔海雅（肥蛇）同时吃精准和奥术，是中期支点，必抓"
-    }
-   ],
-   "evidence": [
-    "莱塔尼亚奥术转：流派名「莱塔尼亚」+「奥术」+「转」（转职为方向而非盟约）。[skland:6482716]：\"用3莱塔尼亚的攻速与召唤物增益，去放大3奥术的高额法术穿透，再搭配3精准\"。无明确策略。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-skland-6482716",
-     "ref": "skland:6482716"
     }
    ]
   },
@@ -4964,6 +5332,118 @@
    ]
   },
   {
+   "id": "multi.indom_kjerag",
+   "name": "不屈谢拉格",
+   "aliases": [],
+   "bondIds": [
+    "bond.kjeragShip",
+    "bond.indomShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1eUW66NEzf_0",
+     "url": "https://www.bilibili.com/video/BV1eUW66NEzf",
+     "title": "【卫戍协议：规程】谢拉格变体绝活阵容-不屈谢拉格全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "ban",
+     "statement": "不屈谢拉格属于偏过渡的备选体系，谢拉格优先精准、远见、灵巧、奇迹或坚守，仅在坚守和突袭不可用时选不屈。",
+     "quote": "在你帮了坚守、突袭,还有一大堆能够扛的单位的情况下,咱们这时候就来使用的了"
+    },
+    {
+     "postId": "biliasr:BV1eUW66NEzf_0",
+     "url": "https://www.bilibili.com/video/BV1eUW66NEzf",
+     "title": "【卫戍协议：规程】谢拉格变体绝活阵容-不屈谢拉格全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "不屈谢拉格不屈叠层推荐砾和不易被ban的风丸；谢拉格本家叠层主要看极光、初雪和圣聆初雪。",
+     "quote": "一般我建议的布区都是玩那边的粒,以及我们蜂丸进行叠层会比较好"
+    },
+    {
+     "postId": "biliasr:BV1eUW66NEzf_0",
+     "url": "https://www.bilibili.com/video/BV1eUW66NEzf",
+     "title": "【卫戍协议：规程】谢拉格变体绝活阵容-不屈谢拉格全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "不屈谢拉格2本拿双不屈配角峰、哈洛德过渡，跳过3本直跳4本，9-10回合极易连续掉血暴毙。",
+     "quote": "前期的话我们是先拿哈洛德脚峰,然后还有我们两个不驱先组成二不驱,再组一个小机坝,然后就可以开始跳本了"
+    }
+   ],
+   "evidence": [
+    "不屈谢拉格：流派名及[biliasr:BV1eUW66NEzf_0]明确为不屈与谢拉格，结论未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1eUW66NEzf",
+     "ref": "biliasr:BV1eUW66NEzf_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.lethania_stead",
+   "name": "坚守莱塔尼亚",
+   "aliases": [],
+   "bondIds": [
+    "bond.lethaniaShip",
+    "bond.steadShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1s4sA6UESM_0",
+     "url": "https://www.bilibili.com/video/BV1s4sA6UESM",
+     "title": "【卫戍协议：规程】必玩阵容-坚守莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "以坚守体系为前中期兜底保障生存，配合莱塔尼亚士兵与小羊渡过道中，后期靠精准等输出羁绊补充伤害的阵容。",
+     "quote": "好的朋友们,今天大家坚守莱塔利亚,首先关于这个阵容的话呢,建议大家两边的所有人都得借吧"
+    },
+    {
+     "postId": "biliasr:BV1s4sA6UESM_0",
+     "url": "https://www.bilibili.com/video/BV1s4sA6UESM",
+     "title": "【卫戍协议：规程】必玩阵容-坚守莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "坚守杰西卡建议带三技能，配合体系发装备时可同时叠坚守与维多利亚，且其大盾在应对环境时很舒服。",
+     "quote": "然后其实就是我们坚守的解析卡也是要带三的"
+    },
+    {
+     "postId": "biliasr:BV1s4sA6UESM_0",
+     "url": "https://www.bilibili.com/video/BV1s4sA6UESM",
+     "title": "【卫戍协议：规程】必玩阵容-坚守莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "开局1级买两人直接跳二本，找到2阶莱塔尼亚人凑二莱塔尼亚后再升三本；三本凑三莱塔尼亚加摆渡人等两坚守，可补不屈、奇迹或迅捷。",
+     "quote": "关于运营的话呢,建议大家开局呢，一级直接买两个人,然后跳本跳到二本"
+    }
+   ],
+   "evidence": [
+    "坚守莱塔尼亚：流派名及[biliasr:BV1s4sA6UESM_0]明确为坚守与莱塔尼亚，结论未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1s4sA6UESM",
+     "ref": "biliasr:BV1s4sA6UESM_0"
+    }
+   ]
+  },
+  {
    "id": "multi.preci_skillful_stead.band_damaztic",
    "name": "大变精灵坚",
    "aliases": [],
@@ -5294,6 +5774,143 @@
     {
      "sourceId": "src-skland-6480399",
      "ref": "skimg2:6480399_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.sargon_skillful",
+   "name": "灵巧萨尔贡",
+   "aliases": [],
+   "bondIds": [
+    "bond.sargonShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skimg2:6476501_0",
+     "url": "https://www.skland.com/article?id=6476501",
+     "title": "灵巧萨尔贡入门攻略（图片 AI 转录）",
+     "author": "红笔蜡笔不是黑笔",
+     "date": "2026-11-11",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "灵巧萨尔贡开局找本家和灵巧，四本三合一D出佩佩即可靠攻速和佩佩稳挡道中怪群。",
+     "quote": "主要思路：开局找萨尔贡本家和灵巧，四本三合一d佩佩，只要d到佩佩基本就可以解放大脑了"
+    },
+    {
+     "postId": "skimg2:6476501_0",
+     "url": "https://www.skland.com/article?id=6476501",
+     "title": "灵巧萨尔贡入门攻略（图片 AI 转录）",
+     "author": "红笔蜡笔不是黑笔",
+     "date": "2026-11-11",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "ban",
+     "statement": "灵巧萨尔贡对ban位要求极低，只需未ban灵巧和萨尔贡即可游玩。",
+     "quote": "要求只有没ban灵巧和萨"
+    }
+   ],
+   "evidence": [
+    "灵巧萨尔贡：流派名及[skimg2:6476501_0]明确为灵巧与萨尔贡，结论未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6476501",
+     "ref": "skimg2:6476501_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.preci_sargon_skillful_swift",
+   "name": "精灵迅萨",
+   "aliases": [],
+   "bondIds": [
+    "bond.sargonShip",
+    "bond.preciShip",
+    "bond.skillfulShip",
+    "bond.swiftShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skimg2:6480744_0",
+     "url": "https://www.skland.com/article?id=6480744",
+     "title": "精灵迅萨，曾经的老牌强者如今依旧强劲（图片 AI 转录）",
+     "author": "彡丿丷卜",
+     "date": "2026-11-13",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "精灵迅萨在未ban精准和迅捷时可用，无灵巧可直接玩精迅萨，道中怕佩佩晕不住隐匿刀哥，打BOSS可稳定播报。",
+     "quote": "没ban精准迅捷就能用，灵巧起一个道中的作用"
+    },
+    {
+     "postId": "skimg2:6480744_0",
+     "url": "https://www.skland.com/article?id=6480744",
+     "title": "精灵迅萨，曾经的老牌强者如今依旧强劲（图片 AI 转录）",
+     "author": "彡丿丷卜",
+     "date": "2026-11-13",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "精灵迅萨以青枳、佩佩、妮芙为叠层核心；道中抓聚合、精准、云迹、鸿雪、异客，成型视生存压力补聚合或真言等。",
+     "quote": "叠层核心：青积，佩佩，妮芙"
+    }
+   ],
+   "evidence": [
+    "精灵迅萨：流派名「精灵迅萨」缩写对应精准、灵巧、迅捷、萨尔贡，且[skimg2:6480744_0]提及精准、迅捷、灵巧与佩佩等萨尔贡干员，未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6480744",
+     "ref": "skimg2:6480744_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.lethania_sargon",
+   "name": "莱塔尼亚萨尔贡双核流",
+   "aliases": [],
+   "bondIds": [
+    "bond.lethaniaShip",
+    "bond.sargonShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1NDsS6UEKU_0",
+     "url": "https://www.bilibili.com/video/BV1NDsS6UEKU",
+     "title": "【卫戍协议：规程】萨尔贡双阵容答案-莱塔尼亚萨尔贡全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-18",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "后期遇到天马骑士、高生命高达等大肉时，单靠莱塔尼亚难以打动并召唤小兵，需要用鸿雪加黑键充当开罐器并凑二精准破防。",
+     "quote": "那么这边我们就得考虑用开罐器了,什么是开罐器?红血啊,红血加我们的黑剑,然后这边利用两精准的效果给它gank出去"
+    },
+    {
+     "postId": "biliasr:BV1NDsS6UEKU_0",
+     "url": "https://www.bilibili.com/video/BV1NDsS6UEKU",
+     "title": "【卫戍协议：规程】萨尔贡双阵容答案-莱塔尼亚萨尔贡全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-18",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "远见盟约可以通过将逻各斯和空弦等单位留在待命阵容格中来白嫖羁绊并获取层数。",
+     "quote": "远见也是可以白嫖的,你可以通过流路格斯和我们空闲这样的单位进行流放,然后这边把它锁在阵容格子里面"
+    }
+   ],
+   "evidence": [
+    "莱塔尼亚萨尔贡双核流：流派名及[biliasr:BV1NDsS6UEKU_0]明确以莱塔尼亚与萨尔贡为双核，结论未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1NDsS6UEKU",
+     "ref": "biliasr:BV1NDsS6UEKU_0"
     }
    ]
   }
