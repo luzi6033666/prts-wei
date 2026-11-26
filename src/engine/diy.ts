@@ -84,7 +84,7 @@ export function diyOperator(d: SeasonData, c: DiyCandidate): Operator {
     trait: { type: null, base: c.traitText, elite: c.traitText, eliteSameAsBase: true, components: { base: [], elite: [] } },
     // 精锐所需同名数：常规干员全部为 3（operators.json），自选沿用同阶常规干员的值
     states: c.states ?? (d as CalcData).diy?.tierStates?.[String(c.tier)] ?? ({ base: { price }, elite: { price: elitePrice, upgradeFrom: d.operators.find((o) => o.tier === c.tier && !o.isSpecial)?.states.elite.upgradeFrom ?? null } }),
-    gameSkill: { base: null, elite: null, module: null, note: '自选干员：技能未建模' },
+    gameSkill: { base: null, elite: null, module: null, note: '自选干员的技能不参与计算' },
     prototype: null, rangeIds: { base: c.rangeId, elite: c.rangeId }, equipmentRefIds: [],
     sources: [{ sourceId: 'src-gd-kengxxiao', ref: 'diy.json' }], crossVerified: false,
     confidence: (c.confidence ?? 'B') as Operator['confidence'], verifiedAt: d.operators[0]?.verifiedAt ?? '2026-11-13',

@@ -60,7 +60,7 @@ export function computeActivation({ board, deck = [], elite = new Set(), bonds, 
   if (mani?.active) {
     for (const s of states) if (s.kind === 'core' && s.count > 0) {
       s.count += 1; s.active = s.count >= s.required; s.missing = Math.max(0, s.required - s.count);
-      s.note = (s.note ? s.note + '；' : '') + '【调和】使激活人数+1（解释为对场上已有成员的核心盟约生效，属推断）';
+      s.note = (s.note ? s.note + '；' : '') + '【调和】让激活人数 +1（按“只对场上已有成员的核心盟约生效”理解，是推断）';
     }
   }
   for (const s of states) {

@@ -174,7 +174,7 @@ export function planPositions(board: Operator[], elite: Set<string>, ctx: StackC
     pairs.push({ back: c.back.id, front: c.front.id, gain: +c.v.gain.toFixed(2), why: c.v.why });
     extra.push(...c.v.extra);
   }
-  if (pairs.length) notes.push('站位配对（谁站在谁身前）为可行性假设：未考虑地形格子与高台/地面限制');
+  if (pairs.length) notes.push('站位只排了谁站在谁身前，没考虑地形格子和高台/地面');
   if (dv.active) {
     const eaten = pairs.filter((x) => devours(board.find((o) => o.id === x.back)!));
     notes.push(eaten.length

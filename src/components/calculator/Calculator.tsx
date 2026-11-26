@@ -351,7 +351,7 @@ function LineupView({ l, d, opName, bondMap, targets, season }: { l: Lineup; d: 
             {bchip(s.bondId, { small: true, off: !s.active, link: false })}<span className="num">{s.distinct}{s.count !== s.distinct ? '+1' : ''}/{s.required}</span>{s.phaseReached.length > 1 ? ' ★' + s.phaseReached.slice(1).join('/') : ''}{s.nextPhase ? <span className="num text-dim"> →{s.nextPhase}</span> : ''}
           </span>))}</div>
         {(l.pairs?.length ?? 0) > 0 && (
-          <div className="mt-2 text-xs"><span className="text-muted">站位配对（可行性假设）：</span>{l.pairs!.map((p) => <span key={p.back + p.front} className="mr-2 inline-block border border-line2 px-1.5"><b className="text-ink">{opName.get(p.front)?.name}</b> 站在 {opName.get(p.back)?.name} 身前 <span className="num text-accent">+{p.gain}</span></span>)}</div>
+          <div className="mt-2 text-xs"><span className="text-muted" title="只排了谁站在谁身前，没考虑地形格子和高台/地面">站位配对：</span>{l.pairs!.map((p) => <span key={p.back + p.front} className="mr-2 inline-block border border-line2 px-1.5"><b className="text-ink">{opName.get(p.front)?.name}</b> 站在 {opName.get(p.back)?.name} 身前 <span className="num text-accent">+{p.gain}</span></span>)}</div>
         )}
         {(l.conflicts.length > 0 || l.notes.length > 0) && <ul className="mt-2 list-disc pl-4 text-xs text-muted">{l.conflicts.map((c, i) => <li key={i} className="text-warn">{c}</li>)}{l.notes.filter((n) => !n.startsWith('站位：')).map((c, i) => <li key={'n' + i}>{c}</li>)}</ul>}
       </Box>

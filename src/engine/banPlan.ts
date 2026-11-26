@@ -116,11 +116,11 @@ export function strategyAffinity(d: SeasonData, s: Strategy): StrategyAffinity {
   };
   for (const b of s.declaredBondIds) add(b, 'declared', 'B', `游戏数据标注关联【${nameOf(b)}】`);
   for (const c of s.components ?? []) {
-    for (const b of c.bondIds ?? []) add(b, 'component', 'B', `效果组件解析出【${nameOf(b)}】：${(c.raw ?? '').slice(0, 70)}`);
-    for (const b of c.target?.bondIds ?? []) add(b, 'component', 'B', `效果组件作用对象含【${nameOf(b)}】`);
+    for (const b of c.bondIds ?? []) add(b, 'component', 'B', `效果里提到【${nameOf(b)}】：${(c.raw ?? '').slice(0, 70)}`);
+    for (const b of c.target?.bondIds ?? []) add(b, 'component', 'B', `效果作用于【${nameOf(b)}】`);
   }
   for (const r of s.bondEffectReplacements ?? []) {
-    if (r.bondId) add(r.bondId, 'replacement', 'B', `解包 effect_replace 替换【${nameOf(r.bondId)}】的阶段效果`);
+    if (r.bondId) add(r.bondId, 'replacement', 'B', `会替换【${nameOf(r.bondId)}】的阶段效果（游戏数据）`);
   }
   const named = new Set(ev.map((e) => e.bondId));
   const strong = new Set(s.declaredBondIds);
@@ -202,7 +202,7 @@ export function buildBanPlan(
 
   return {
     grade: 'B/C evidence · D inference',
-    disclaimer: '解包数据里没有每局 ban 哪些盟约的规则（只有各模式固定的盟约池 activeBondIds），所以这里不模拟 ban。按这局实际能用的盟约勾选，下面的排序只看盟约与策略的关联，不代表游戏推荐。每回合资金和 ban 位等未知项不作预测。',
+    disclaimer: '游戏数据里只有每个模式固定的盟约池，没有每局缺席哪些盟约的规则，所以这里不模拟 ban。照这局实际能用的盟约勾选；下面的排序只看盟约和策略有没有关联，不是游戏给的推荐。',
     bonds, modes, strategies, scanByStrategy, communityNotes,
     coreStacks: bonds.filter((b) => b.kind === 'core').flatMap((b) => {
       const pairs = (research?.coreStacks?.[b.id] as { pairs?: { additionalBondId: string; evidenceLevel: string }[] } | undefined)?.pairs;

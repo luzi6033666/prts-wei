@@ -155,7 +155,7 @@ export function suggestPlacement(field: FieldLite, units: UnitLite[], pairs: { b
     placements, satisfied, unsatisfied, unplaced,
     notes: [
       '“身前一格”按部署朝向判定（PRTS 帮助页），站位已把身前配对顺着朝向排成一列。',
-      '近战阻挡优先放路线格（road）。远程按攻击范围（range_table）覆盖路线格数定位置和朝向，不计技能改变攻击范围。',
+      '近战优先放在敌人路线上。远程按攻击范围能盖住多少路线格来定位置和朝向，不算技能改变的攻击范围。',
       '单人模式场地未确认，默认使用场地 1（仅 1 段整备区，推测为单人）。多人模式右侧玩家左右镜像。',
       ...egirNotes,
       ...diyNotes,

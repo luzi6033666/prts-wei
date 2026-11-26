@@ -98,7 +98,7 @@ export function LineupCard({ season, kind, l, title, sameAs }: { season: string;
           })}
         </div>
         {l.pairs?.length > 0 && (
-          <div className="mt-2 text-[11px] text-muted">站位：{l.pairs.map((p) => <span key={p.back + p.front} className="mr-2">{op.get(p.front)?.name} 在 {op.get(p.back)?.name} 身前</span>)}<span className="text-dim">（可行性假设）</span></div>
+          <div className="mt-2 text-[11px] text-muted">站位：{l.pairs.map((p) => <span key={p.back + p.front} className="mr-2">{op.get(p.front)?.name} 在 {op.get(p.back)?.name} 身前</span>)}<span className="text-dim">（没考虑地形）</span></div>
         )}
         {(l.conflicts.length > 0 || l.notes.length > 0) && (
           <ul className="mt-2 list-disc pl-4 text-[11px] text-muted">
