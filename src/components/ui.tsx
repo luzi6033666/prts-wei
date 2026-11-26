@@ -143,10 +143,10 @@ export function GameText({ text, className = '' }: { text: string | null | undef
 
 /** English section words of the v2 kickers → the Chinese eyebrow shown in v3 (unknown words are dropped). */
 const KICKER_ZH: Record<string, string> = {
-  START: '开局', GUIDES: '攻略', 'BOND GUIDE': '攻略', COMMUNITY: '攻略', COMBOS: '计算器', STACKING: '计算器', CALCULATOR: '计算器',
+  START: '开局', GUIDES: '攻略', 'BOND GUIDE': '攻略', COMMUNITY: '攻略', COMBOS: '工具', STACKING: '工具', CALCULATOR: '工具',
   WIKI: '图鉴', 'BOND INDEX': '图鉴', BOND: '图鉴', 'OPERATOR INDEX': '图鉴', OPERATOR: '图鉴', 'STRATEGY INDEX': '图鉴', STRATEGY: '图鉴',
   'EQUIPMENT INDEX': '图鉴', EQUIPMENT: '图鉴', 'ENEMY INDEX': '图鉴', 'MAP INDEX': '图鉴', BATTLEFIELD: '图鉴', 'MODE INDEX': '图鉴',
-  'EVENT INDEX': '图鉴', ENEMY: '图鉴', 'DIY OPERATORS': '图鉴', 'RELATION GRAPH': '图鉴', SEARCH: '搜索', 'SOURCE REGISTRY': '参考', METHODOLOGY: '参考', 'DATA STATUS': '参考',
+  'EVENT INDEX': '图鉴', ENEMY: '图鉴', 'DIY OPERATORS': '图鉴', 'RELATION GRAPH': '工具', SEARCH: '搜索', 'SOURCE REGISTRY': '参考', METHODOLOGY: '参考', 'DATA STATUS': '参考',
 };
 export function eyebrowOf(kicker?: string): string | null {
   if (!kicker) return null;

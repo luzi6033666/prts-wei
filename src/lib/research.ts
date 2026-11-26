@@ -96,3 +96,13 @@ export function checksForGuide(season: string, no: string): GuideCheck[] {
   return loadGuideChecks(season).filter((c) => c.guides.includes(no) || c.guides.includes(clean));
 }
 
+
+/** 攻略动态 is paged by post date: /guides/updates/<YYYY-MM-DD>/ (posts without a date under `undated`). */
+export const updateDay = (p: Pick<UpdatePost, 'date'>) => (p.date && /^\d{4}-\d{2}-\d{2}/.test(p.date) ? p.date.slice(0, 10) : 'undated');
+export const updatesHref = (season: string, p: Pick<UpdatePost, 'date' | 'postId'>) => `/${season}/guides/updates/${updateDay(p)}/#${encodeURIComponent(p.postId)}`;
+/** days newest first, each with its posts in the file's order */
+export function updatesByDay(f: UpdatesFile): { day: string; posts: UpdatePost[] }[] {
+  const m = new Map<string, UpdatePost[]>();
+  for (const p of f.posts) { const k = updateDay(p); m.set(k, [...(m.get(k) ?? []), p]); }
+  return [...m.entries()].sort((a, b) => (a[0] === 'undated' ? 1 : b[0] === 'undated' ? -1 : b[0].localeCompare(a[0]))).map(([day, posts]) => ({ day, posts }));
+}

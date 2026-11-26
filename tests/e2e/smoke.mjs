@@ -222,9 +222,44 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   }
   await page.goto(BASE + '/regulation-s1/bonds/', { waitUntil: 'networkidle' });
   if ((await page.locator('main .bblock.ic').count()) < 26) fail(tag, 'bonds', 'bond list cards should show the bond icon, not the first character');
-  // combos (client JSON)
+  // combos (client JSON): opens on the best grade; picking a bond lists its partners
   await page.goto(BASE + '/regulation-s1/guides/combos/', { waitUntil: 'networkidle' });
-  if ((await page.locator('main li[id]').count()) < 10) fail(tag, 'combos', 'pair list did not render');
+  if ((await page.locator('main li[id]').count()) < 1) fail(tag, 'combos', 'pair list did not render');
+  await page.locator('#combos-pick button').last().click();
+  if ((await page.locator('#combos-partners li[id]').count()) < 10) fail(tag, 'combos', 'picking a bond did not list its partners');
+  if (!new URL(page.url()).searchParams.get('bond')) fail(tag, 'combos', 'picked bond not mirrored into the URL');
+  // guides hub: a directory, not a second copy of the ranking pages
+  await page.goto(BASE + '/regulation-s1/guides/', { waitUntil: 'networkidle' });
+  if ((await page.locator('#guide-research-entries a').count()) < 5) fail(tag, 'guides', 'directory entries missing');
+  if ((await page.locator('main table').count()) > 0) fail(tag, 'guides', 'hub repeats ranking tables');
+  // 多盟约流派: filterable cards, each opening its own page
+  await page.goto(BASE + '/regulation-s1/guides/multi/', { waitUntil: 'networkidle' });
+  const mAll = await page.locator('[data-multi-card]').count();
+  if (mAll < 10 || mAll > 12) fail(tag, 'multi', 'expected the first 12 cards, got ' + mAll);
+  await page.locator('#multi-browser input[type="search"]').fill('精灵奥');
+  const mHit = await page.locator('[data-multi-card]').count();
+  if (mHit < 1 || mHit >= mAll) fail(tag, 'multi', 'search "精灵奥" did not narrow the list (' + mHit + ')');
+  if (new URL(page.url()).searchParams.get('q') !== '精灵奥') fail(tag, 'multi', 'search not mirrored into the URL');
+  await Promise.all([page.waitForURL(/\/guides\/multi\/[^/?]+\/$/), page.locator('[data-multi-card] a').first().click()]);
+  for (const sel of ['#lineup', '#claims li']) if (!(await page.locator(sel).count())) fail(tag, 'multi', 'archetype page missing ' + sel);
+  if ((await page.locator('header nav a[aria-current="page"]').textContent()) !== '多盟约流派') fail(tag, 'multi', 'archetype page not under 攻略/多盟约流派');
+  // 社区流派: one list filtered by strategy
+  await page.goto(BASE + '/regulation-s1/guides/community/', { waitUntil: 'networkidle' });
+  const cAll = await page.locator('[data-community-row]').count();
+  if (cAll < 10 || cAll > 12) fail(tag, 'community', 'expected the first 12 archetypes, got ' + cAll);
+  const stratSel = page.locator('#community-browser select').first();
+  await stratSel.selectOption(await stratSel.locator('option').nth(1).getAttribute('value'));
+  if ((await page.locator('[data-community-row]').count()) < 1 || !new URL(page.url()).searchParams.get('strategy')) fail(tag, 'community', 'strategy filter did not apply');
+  // 攻略动态: recent posts, then one page per day; home links into the day pages
+  await page.goto(BASE + '/regulation-s1/guides/updates/', { waitUntil: 'networkidle' });
+  const nDays = await page.locator('#updates-days a').count();
+  const recentPosts = await page.locator('[data-update-post]').count();
+  if (nDays < 2 || recentPosts < 1 || recentPosts > 60) fail(tag, 'updates', `digest: ${nDays} days, ${recentPosts} posts`);
+  await Promise.all([page.waitForURL(/\/guides\/updates\/(\d{4}-\d{2}-\d{2}|undated)\/$/), page.locator('#updates-days a').last().click()]);
+  if ((await page.locator('[data-update-post]').count()) < 1 || !(await page.locator('#updates-days a[aria-current="page"]').count())) fail(tag, 'updates', 'day page empty or not marked');
+  await page.goto(BASE + '/regulation-s1/', { waitUntil: 'networkidle' });
+  const homePost = await page.locator('#home-updates a[href*="/guides/updates/"]').nth(1).getAttribute('href');
+  if (!/\/guides\/updates\/(\d{4}-\d{2}-\d{2}|undated)\/#/.test(homePost ?? '')) fail(tag, 'updates', 'home post link should point into a day page: ' + homePost);
   // pinyin search
   await page.goto(BASE + '/search/?q=yinhui', { waitUntil: 'networkidle' });
   if (!(await page.getByText('凛御银灰').first().isVisible())) fail(tag, 'search', 'pinyin "yinhui" did not find 凛御银灰');
@@ -330,7 +365,7 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
 const BAND_PAGES = [
   '/regulation-s1/guides/ban/',
   '/regulation-s1/wiki/',
-  '/regulation-s1/guides/community/', // has .tbl-stack + sm:min-w-[640px] (the 640-679 band)
+  '/regulation-s1/guides/core-stacks/', // has .tbl-stack + sm:min-w-[640px] (the 640-679 band)
 ];
 for (const w of [640, 680, 768, 1024, 1080, 1088]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });

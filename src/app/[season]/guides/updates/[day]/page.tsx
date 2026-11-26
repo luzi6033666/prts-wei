@@ -1,0 +1,49 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { GuideZoneNote, PageHead, Section } from '@/components/ui';
+import { DayStrip, UpdatePostCard, UpdatesNote, dayLabel, knownArchetypes } from '@/components/analysis/updates';
+import { loadUpdates, updatesByDay } from '@/lib/research';
+import { seasonIds } from '@/lib/view';
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return seasonIds().flatMap((season) => { const f = loadUpdates(season); return f ? updatesByDay(f).map((d) => ({ season, day: d.day })) : []; });
+}
+type P = { params: Promise<{ season: string; day: string }> };
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  const { day } = await params;
+  return { title: '攻略动态 · ' + (day === 'undated' ? '日期未知' : day) };
+}
+
+export default async function Page({ params }: P) {
+  const { season, day } = await params;
+  const f = loadUpdates(season);
+  if (!f) notFound();
+  const days = updatesByDay(f);
+  const i = days.findIndex((d) => d.day === day);
+  if (i < 0) notFound();
+  const cur = days[i];
+  const newer = days[i - 1];
+  const older = days[i + 1];
+  const known = knownArchetypes(season);
+  const pager = (
+    <div className="mt-6 flex flex-wrap justify-between gap-2 text-sm">
+      {newer ? <a className="btn" href={`/${season}/guides/updates/${newer.day}/`}>← {dayLabel(newer.day)}</a> : <a className="btn" href={`/${season}/guides/updates/`}>← 最近的帖子</a>}
+      {older && <a className="btn" href={`/${season}/guides/updates/${older.day}/`} id="updates-next-day">{dayLabel(older.day)} →</a>}
+    </div>
+  );
+  return (
+    <div>
+      <PageHead kicker="GUIDES · 攻略动态" title={'攻略动态 · ' + dayLabel(day)}
+        sub={<GuideZoneNote kinds={['exp']}>{day === 'undated' ? '原帖没有发帖日期的' : <><span className="num">{day}</span> 发的帖子</>}，共 {cur.posts.length} 篇。<b className="text-warn">自动摘出，没人工复查过</b>。</GuideZoneNote>} />
+      <UpdatesNote />
+      <Section title="按日期看" note={<a className="lnk" href={`/${season}/guides/updates/`}>最近的帖子</a>}>
+        <DayStrip season={season} days={days.map((d) => ({ day: d.day, n: d.posts.length }))} current={day} />
+      </Section>
+      <Section title={dayLabel(day) + '的帖子'}>
+        <div className="space-y-3">{cur.posts.map((p) => <UpdatePostCard key={p.postId} season={season} p={p} known={known} />)}</div>
+        {pager}
+      </Section>
+    </div>
+  );
+}

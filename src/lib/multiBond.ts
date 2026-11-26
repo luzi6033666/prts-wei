@@ -36,3 +36,9 @@ export function loadMultiLineups(season: string): MultiLineupFile | null {
   const p = path.join(process.cwd(), 'data', 'derived', season, 'multi-bond-lineups.json');
   return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')) as MultiLineupFile) : null;
 }
+
+/** URL slug of an archetype: `multi.stead_victoria.band_jesica` → `stead_victoria-band_jesica` (no dots in the path). */
+export const multiSlug = (id: string) => id.replace(/^multi\./, '').replace(/\./g, '-');
+export const multiHref = (season: string, id: string) => `/${season}/guides/multi/${encodeURIComponent(multiSlug(id))}/`;
+/** strategies whose archetypes work by converting operators (变形同构体 / 森蚺's 暴躁铁皮) */
+export const CONVERSION_STRATEGIES = new Set(['strat.band_damaztic', 'strat.band_mech']);

@@ -36,6 +36,10 @@ case "${1:-}" in
     npm run build > /tmp/ui-wt-build.log 2>&1 || { tail -30 /tmp/ui-wt-build.log; exit 1; }
     npx vitest run > /tmp/ui-wt-vitest.log 2>&1 || { tail -30 /tmp/ui-wt-vitest.log; exit 1; }
     npm run -s test:py > /tmp/ui-wt-py.log 2>&1 || { tail -30 /tmp/ui-wt-py.log; exit 1; }
+    # /tmp is wiped on reboot: put back the headless browser's NSS libraries and playwright-core (no system install)
+    [ -e /tmp/chromelibs/root/usr/lib/x86_64-linux-gnu/libnss3.so ] || (mkdir -p /tmp/chromelibs /tmp/pwlibs && cd /tmp/chromelibs \
+      && apt-get download libnss3 libnspr4 > /dev/null && for d in *.deb; do dpkg -x "$d" root; done)
+    [ -d /tmp/pw/node_modules/playwright-core ] || (mkdir -p /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && npm i playwright-core > /dev/null 2>&1)
     ss -ltn | grep -q ":$PORT " || setsid -f python3 -m http.server "$PORT" --directory "$WT/out" > /dev/null 2>&1 < /dev/null
     sleep 1
     BASE_URL="http://127.0.0.1:$PORT" LD_LIBRARY_PATH=/tmp/chromelibs/root/usr/lib/x86_64-linux-gnu:/tmp/pwlibs/root/usr/lib/x86_64-linux-gnu \

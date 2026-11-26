@@ -3,7 +3,7 @@ import { loadDerived } from '@/lib/derived';
 import { getView } from '@/lib/view';
 import { PHASE_LABEL } from '@/lib/format';
 import { loadBrief, loadStartData } from '@/lib/start';
-import { loadUpdates } from '@/lib/research';
+import { loadUpdates, updatesHref } from '@/lib/research';
 import { Prov, Tag } from './ui';
 import StartFlow, { type Face } from './StartFlow';
 import { BondBlock } from './BondChip';
@@ -153,7 +153,7 @@ export default function SeasonHome({ season }: { season: string }) {
           </div>
           <div className="grid gap-3 md:grid-cols-3">
             {latest.map((p) => (
-              <Link key={p.postId} href={'/' + season + '/guides/updates/#' + encodeURIComponent(p.postId)} className="frame frame-hover block">
+              <Link key={p.postId} href={updatesHref(season, p)} className="frame frame-hover block">
                 <div className="flex h-full flex-col p-4">
                   <span className="line-clamp-2 text-sm font-medium leading-snug text-ink">{p.title || '（无标题）'}</span>
                   <span className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-muted">{p.claims[0]?.statement}</span>
