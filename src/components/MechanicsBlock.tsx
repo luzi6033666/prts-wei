@@ -10,10 +10,15 @@ export interface MechItem {
 export interface MechFile { _meta?: { statusLegend?: Record<string, string>; basis?: string; generatedAt?: string }; items: MechItem[] }
 
 export const MECH_STATUS: Record<string, { label: string; tone: 'accent' | 'yellow' | 'warn' }> = {
-  confirmed: { label: '客户端模板确认（未实测）', tone: 'accent' },
+  confirmed: { label: '游戏数据写明', tone: 'accent' },
   inferred: { label: '推断', tone: 'yellow' },
   unknown: { label: '未知', tone: 'warn' },
 };
+const STATUS_TITLE: Record<string, string> = { confirmed: '客户端数据里直接写着，没实测过', inferred: '从游戏数据推出来的，没实测过', unknown: '没有可用的依据' };
+/** the research notes mark claims with audit letters, e.g. “（B）” “（D，…）”; outside /sources/ they are shown as words */
+const LETTER: Record<string, string> = { B: '游戏数据', C: '推测', D: '玩家经验' };
+export const deLetter = (t: string) => t.replace(/（([BCD])(?=[，）])/g, (_, g: string) => '（' + LETTER[g]);
+
 export const MECH_TOPIC: Record<string, string> = {
   stacking: '叠层', attribute_formula: '属性公式', activation: '激活', deployment: '部署', economy: '经济', interaction: '交互', other: '其他',
 };
@@ -29,7 +34,7 @@ export function mechFor(file: MechFile | null, id: string): MechItem[] {
   return file.items.filter((i) => i.subjectIds.includes(id)).sort((a, b) => Number(b.id.startsWith('mech.bond.')) - Number(a.id.startsWith('mech.bond.')));
 }
 
-export function MechList({ items, legend }: { items: MechItem[]; legend?: Record<string, string> }) {
+export function MechList({ items }: { items: MechItem[]; legend?: Record<string, string> }) {
   return (
     <div className="space-y-2">
       {items.map((e) => {
@@ -37,18 +42,18 @@ export function MechList({ items, legend }: { items: MechItem[]; legend?: Record
         return (
           <div key={e.id} className="rounded-[var(--r-lg)] border border-line bg-panel p-3 text-sm">
             <div className="flex flex-wrap items-center gap-2">
-              <Tag tone={st.tone} title={legend?.[e.status]}>{st.label}</Tag>
+              <Tag tone={st.tone} title={STATUS_TITLE[e.status]}>{st.label}</Tag>
               <ConfidenceBadge c={e.confidence} />
               <Tag>{MECH_TOPIC[e.topic] ?? e.topic}</Tag>
             </div>
-            <div className="mt-2 font-medium text-ink"><TechText text={e.question} /></div>
-            {e.answer ? <p className="prose-game mt-1 text-muted"><TechText text={e.answer} /></p> : <div className="mt-1"><Missing reason="结论未知" /></div>}
+            <div className="mt-2 font-medium text-ink"><TechText text={deLetter(e.question)} /></div>
+            {e.answer ? <p className="prose-game mt-1 text-muted"><TechText text={deLetter(e.answer)} /></p> : <div className="mt-1"><Missing reason="结论未知" /></div>}
             {(e.evidence || e.impact || e.sources.length > 0) && (
               <details className="mt-2 text-xs">
                 <summary className="cursor-pointer text-muted hover:text-ink">证据、影响与来源</summary>
                 <div className="mt-2 space-y-2 border-l border-line2 pl-3">
-                  {e.evidence && <div><span className="text-dim">证据：</span><span className="text-muted"><TechText text={e.evidence} /></span></div>}
-                  {e.impact && <div><span className="text-dim" title="机制建模方案：计算器目前只实现了盟约激活与叠层部分">建模建议（研究笔记）：</span><span className="text-muted"><TechText text={e.impact} /></span></div>}
+                  {e.evidence && <div><span className="text-dim">证据：</span><span className="text-muted"><TechText text={deLetter(e.evidence)} /></span></div>}
+                  {e.impact && <div><span className="text-dim" title="机制建模方案：计算器目前只实现了盟约激活与叠层部分">建模建议（研究笔记）：</span><span className="text-muted"><TechText text={deLetter(e.impact)} /></span></div>}
                   <SourceList refs={e.sources} />
                 </div>
               </details>
@@ -70,7 +75,7 @@ export default function MechanicsBlock({ data, bondId }: { data: unknown | null;
   return (
     <div>
       <MechList items={items} legend={file._meta?.statusLegend} />
-      <p className="mt-2 text-[11px] text-dim">“客户端模板确认”指解包模板直接写明，没实测过。通用规则见 <a href="/methodology/#mechanics" className="text-accent hover:underline">方法说明</a>。</p>
+      <p className="mt-2 text-[11px] text-dim">“游戏数据写明”指客户端数据里直接写着，也没实测过。通用规则见 <a href="/methodology/#mechanics" className="text-accent hover:underline">方法说明</a>。</p>
     </div>
   );
 }

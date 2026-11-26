@@ -1,5 +1,5 @@
 'use client';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 export function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
   return (
@@ -55,3 +55,43 @@ export function ResultCount({ n, total }: { n: number; total: number }) {
 }
 
 export const includesCI = (hay: string | null | undefined, q: string) => !q || (hay ?? '').toLowerCase().includes(q.trim().toLowerCase());
+
+/**
+ * Search row that stays under the nav while the list scrolls, with the filters inline on md+ and in a full-screen
+ * drawer (“筛选” / “完成”) on phones. Used by the long 图鉴 lists.
+ */
+export function StickyFilters({ id, q, onQ, placeholder, label, active, onClear, n, total, children }: {
+  id: string; q: string; onQ: (v: string) => void; placeholder: string; label: string;
+  /** how many filters are set (shown on the phone button) */ active: number; onClear: () => void;
+  n: number; total: number; children?: ReactNode;
+}) {
+  const [drawer, setDrawer] = useState(false);
+  return (
+    <>
+      <div className="sticky top-[var(--nav-h)] z-30 -mx-3 border-b border-line bg-bg/95 px-3 py-2 backdrop-blur md:mx-0 md:px-0">
+        <div className="flex items-center gap-2">
+          <input type="search" value={q} onChange={(e) => onQ(e.target.value)} placeholder={placeholder} aria-label={label}
+            className="h-9 min-w-0 flex-1 rounded-[var(--r-md)] border border-line2 bg-panel px-3 text-sm text-ink outline-none placeholder:text-dim focus:border-accent md:max-w-sm" />
+          {children && (
+            <button type="button" onClick={() => setDrawer(true)} aria-expanded={drawer} aria-controls={id} className="h-9 shrink-0 rounded-[var(--r-md)] border border-line2 bg-panel px-3 text-sm text-ink md:hidden">
+              筛选{active > 0 && <span className="ml-1 text-accent">{active}</span>}
+            </button>
+          )}
+          {active > 0 && <button type="button" onClick={onClear} className="shrink-0 text-xs text-warn">清除</button>}
+          <span className="ml-auto hidden md:block"><ResultCount n={n} total={total} /></span>
+        </div>
+      </div>
+      {children && (
+        <div id={id}
+          className={(drawer ? 'fixed inset-x-0 bottom-0 top-[var(--nav-h)] z-50 flex flex-col overflow-y-auto bg-bg p-3' : 'hidden') + ' md:static md:z-auto md:mt-3 md:flex md:flex-row md:flex-wrap md:items-center md:gap-x-5 md:gap-y-2 md:overflow-visible md:rounded-[var(--r-lg)] md:border md:border-line md:bg-panel md:p-3'}>
+          <div className="mb-3 flex items-center justify-between md:hidden">
+            <span className="text-sm font-medium">筛选</span>
+            <button type="button" onClick={() => setDrawer(false)} className="btn btn-primary">完成（{n}）</button>
+          </div>
+          <div className="flex flex-col gap-3 md:contents">{children}</div>
+        </div>
+      )}
+      <div className="mt-3 md:hidden"><ResultCount n={n} total={total} /></div>
+    </>
+  );
+}

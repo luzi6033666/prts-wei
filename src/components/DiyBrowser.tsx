@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { PROF_NAME, PROF_ORDER } from '@/lib/format';
 import { normName } from '@/lib/nicknames';
 import { BondChip } from './BondChip';
-import { ResultCount, Seg, Select } from './filters';
+import { Seg, Select, StickyFilters } from './filters';
 import { ProfIcon, ProfLabel } from './ProfIcon';
 
 export interface DiyRow {
@@ -35,38 +35,33 @@ export default function DiyBrowser({ season, rows, bonds }: { season: string; ro
   const bondOpts = [...new Set(rows.flatMap((r) => r.bondIds))].map((id) => ({ v: id, label: bmap.get(id)?.name ?? id }));
   const chip = (id: string) => { const b = bmap.get(id); return b ? <BondChip key={id} season={season} id={id} name={b.name} kind={b.kind} /> : <span key={id} className="num">{id}</span>; };
 
+  const active = [prof, bond, only !== 'all'].filter(Boolean).length;
+  const clear = () => { setProf(''); setBond(''); setOnly('all'); };
   return (
     <div>
-      <div className="sticky top-[var(--nav-h)] z-30 -mx-3 border-b border-line bg-bg/95 px-3 py-2 backdrop-blur md:mx-0 md:px-0">
-        <div className="flex items-center gap-2">
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="干员名 / 英文代号 / 昵称（如 火陈、推王）" aria-label="搜索自选干员"
-            className="min-w-0 flex-1 border border-line2 bg-panel px-3 py-1.5 text-sm text-ink outline-none placeholder:text-dim focus:border-accent md:max-w-sm" />
-          <span className="ml-auto"><ResultCount n={list.length} total={rows.length} /></span>
-        </div>
-      </div>
-      <div className="mt-3 flex flex-col gap-3 border border-line bg-panel/80 p-3 md:flex-row md:flex-wrap md:items-center md:gap-x-5">
+      <StickyFilters id="diy-filters" q={q} onQ={setQ} placeholder="干员名 / 英文代号 / 昵称（如 火陈、推王）" label="搜索自选干员" active={active} onClear={clear} n={list.length} total={rows.length}>
         <Seg label="职业" value={prof} onChange={setProf} options={[{ v: '', label: '全部' }, ...profs.map((p) => ({ v: p, label: <span className="inline-flex items-center gap-1"><ProfIcon prof={p} size={12} />{PROF_NAME[p] ?? p}</span> }))]} />
         <Select label="盟约" value={bond} onChange={setBond} options={[{ v: '', label: '全部' }, ...bondOpts]} />
-        <Seg label="只看" value={only} onChange={setOnly} options={[{ v: 'all', label: '全部' }, { v: 'disputed', label: '盟约存疑', title: '两种阵营匹配写法结果不同' }, { v: 'system', label: '系统特派', title: 'constData.systemCustomChar，无需持有' }]} />
-      </div>
+        <Seg label="只看" value={only} onChange={setOnly} options={[{ v: 'all', label: '全部' }, { v: 'disputed', label: '盟约存疑', title: '两种阵营匹配写法结果不同' }, { v: 'system', label: '系统特派', title: '系统提供，不用自己持有' }]} />
+      </StickyFilters>
       {groups.length === 0 && <p className="mt-4 text-sm text-muted">没有匹配的候选。</p>}
       {groups.map(([b, rs]) => (
         <section key={b} className="mt-5">
           <h3 className="mb-2 flex items-center gap-2 text-sm">{chip(b)}<span className="num text-xs text-muted">{rs.length} 名</span>
             {bmap.get(b)?.kind !== 'core' && <span className="text-xs text-dim">没有可匹配的核心盟约时分配</span>}</h3>
-          <div className="overflow-x-auto">
-            <table className="tbl min-w-[720px]">
+          <div className="overflow-x-auto rounded-[var(--r-lg)] border border-line bg-panel">
+            <table className="tbl tbl-stack tbl-stack-row sm:min-w-[720px]">
               <thead><tr><th>干员</th><th>职业</th><th>位置</th><th>盟约</th><th>阵营字段</th><th>昵称</th><th>备注</th></tr></thead>
               <tbody>
                 {rs.map((r) => (
                   <tr key={r.id + b} id={r.charId}>
                     <td className="whitespace-nowrap"><span className="text-ink">{r.name}</span>{r.en && <span className="ml-1 text-[11px] text-dim">{r.en}</span>}</td>
                     <td className="whitespace-nowrap text-xs"><ProfLabel prof={r.prof} name={r.profName ?? PROF_NAME[r.prof] ?? r.prof} /></td>
-                    <td className="whitespace-nowrap text-xs">{r.position ? POS[r.position] ?? r.position : '—'}</td>
-                    <td className="whitespace-nowrap">{r.bondIds.map(chip)}</td>
-                    <td className="num text-[11px] text-muted">{r.powers}</td>
-                    <td className="text-xs">{r.nick.length ? r.nick.join('、') : <span className="text-dim">—</span>}</td>
-                    <td className="text-xs">
+                    <td className="whitespace-nowrap text-xs text-muted">{r.position ? POS[r.position] ?? r.position : '—'}</td>
+                    <td className={'whitespace-nowrap' + (r.bondIds.length > 1 ? '' : ' max-sm:!hidden')}>{r.bondIds.map(chip)}</td>
+                    <td className="num text-[11px] text-muted max-sm:!hidden">{r.powers}</td>
+                    <td className={'text-xs' + (r.nick.length ? '' : ' max-sm:!hidden')} data-label="昵称">{r.nick.length ? r.nick.join('、') : <span className="text-dim">—</span>}</td>
+                    <td className="text-xs max-sm:!block max-sm:empty:!hidden">
                       {r.system && <span className="tg a mr-1" title="系统提供，无需持有">系统特派</span>}
                       {r.altBondIds && <span className="tg y mr-1" title={'另一种匹配写法（各级阵营字段都参与）的结果：' + r.altBondIds.map((x) => bmap.get(x)?.name ?? x).join('/')}>存疑：另一写法为 {r.altBondIds.map((x) => bmap.get(x)?.name ?? x).join('/')}</span>}
                       {r.community === 'match' && <span className="tg mr-1" title="与森空岛两张一图流（6467449、6456357）的名单一致（玩家经验）">社区名单一致</span>}

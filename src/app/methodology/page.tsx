@@ -32,7 +32,7 @@ export default function Page() {
       <Section title="评分不是游戏内属性" code="M-03">
         <Panel>
           <div className="p-4 text-sm leading-relaxed text-muted">
-            <p>攻略与计算器的评分、推荐度由游戏数据推算得出（标「推算」，来源记为 src-lab-analysis），用于横向对比，<strong className="text-ink">不是游戏内数值</strong>。没有玩家使用率数据，不提供「热门」排行。</p>
+            <p>攻略与计算器的评分、推荐度由游戏数据推算得出（标「推算」），用于横向对比，<strong className="text-ink">不是游戏内数值</strong>。没有玩家使用率数据，不提供「热门」排行。</p>
           </div>
         </Panel>
       </Section>
@@ -40,7 +40,7 @@ export default function Page() {
         <div className="space-y-5 text-sm leading-relaxed text-muted">
           <div className="space-y-2">
             <h3 className="text-sm font-medium text-ink">① 特质组件解析</h3>
-            <p>解析干员特质、策略与装备效果为结构化字段：触发时机、事件、目标盟约、层数、回合/每场上限、是否需激活、是否临时层数。</p>
+            <p>把干员特质、策略和装备效果拆成这些字段：触发时机、事件、目标盟约、层数、回合/每场上限、是否需激活、是否临时层数。</p>
             <p>构建时与解包 blackboard 的 bond_add_count / max_add_count_per_battle 逐条比对，当前赛季 0 差异。</p>
           </div>
           <div className="space-y-2">
@@ -95,7 +95,7 @@ export default function Page() {
           </div>
           <div className="space-y-2">
             <h3 className="text-sm font-medium text-ink">⑦ 测试</h3>
-            <p>tests/engine.test.ts 共 27 项，覆盖激活条件、叠层计算、多盟约、人数上限、已拥有限制、替换后结果变化、策略联动、关系双向一致。</p>
+            <p>引擎有自动测试，覆盖激活条件、叠层计算、多盟约、人数上限、已拥有限制、替换后的结果变化、策略联动和关系双向一致，每次更新数据都会跑。</p>
           </div>
         </div>
       </Section>
@@ -110,7 +110,7 @@ export default function Page() {
       </Section>
 
       <Section title="素材与版权" code="M-04">
-        <p className="text-sm text-muted">游戏图标、立绘、头像版权归鹰角网络所有。干员、策略、敌人只用自托管的小尺寸缩略图（见「来源」页美术素材一节），盟约用文字和色块标识；不用立绘原图，不盗链外部图片。</p>
+        <p className="text-sm text-muted">游戏图标、立绘、头像版权归鹰角网络所有。干员、策略、敌人、装备、盟约和职业图标都只用自托管的小尺寸缩略图（见「来源」页美术素材一节）；不用立绘原图，不盗链外部图片。</p>
       </Section>
     </div>
   );

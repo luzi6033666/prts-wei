@@ -148,7 +148,7 @@ export default function SeasonHome({ season }: { season: string }) {
         <section className="sec" id="home-updates">
           <div className="sec-h">
             <h2>攻略动态</h2>
-            <small>每天从森空岛和 B 站新帖里自动摘录，没人工复查 · 已收录 <span className="num">{updates.posts.length}</span> 篇{updates._meta.lastRun ? '，最近检索 ' + updates._meta.lastRun.slice(0, 10) : ''}</small>
+            <small>每天从森空岛和 B 站的新帖里自动摘录，没人工复查。已收录 <span className="num">{updates.posts.length}</span> 篇{updates._meta.lastRun ? '，更新到 ' + updates._meta.lastRun.slice(5, 10) : ''}</small>
             <Link href={'/' + season + '/guides/updates/'} className="lnk ml-auto text-sm">全部动态 →</Link>
           </div>
           <div className="grid gap-3 md:grid-cols-3">

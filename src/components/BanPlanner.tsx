@@ -308,7 +308,7 @@ export default function BanPlanner({ season }: { season: string }) {
           {/* 社区 ban 位说法（D 级，默认折叠，不参与排序） */}
           <details id="ban-community-notes" className="mb-6 rounded-[var(--r-lg)] border border-line bg-panel p-3">
             <summary className="cursor-pointer text-sm text-muted hover:text-ink">
-              社区里关于 ban 位的说法（玩家经验，不参与排序 · {plan.communityNotes.length} 条）
+              玩家对 ban 位的说法（{plan.communityNotes.length} 条，不参与排序）
             </summary>
             {plan.communityNotes.length > 0 ? (
               <ul className="mt-3 space-y-2">

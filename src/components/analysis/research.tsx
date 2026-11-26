@@ -52,8 +52,8 @@ export function QuotesFold({ cites, sources }: { cites: Cite[]; sources: Sources
 
 export const LEVEL_LABEL: Record<StackPair['evidenceLevel'], string> = { strong: '明确推荐', weak: '仅提及' };
 export const LEVEL_TITLE: Record<StackPair['evidenceLevel'], string> = {
-  strong: '原帖把这个小盟约作为该大盟约的搭配 / 叠层 / 构筑组件来主张（这是玩家经验内部的证据强弱，不是数据可信度）',
-  weak: '原帖只是同时提到两者，或出现在盟约清单 / 特质表中，没有搭配主张（仅供线索）',
+  strong: '原帖明确说要这样搭',
+  weak: '原帖只是同时提到两者，没说要这样搭',
 };
 
 function PairRow({ season, p, sources }: { season: string; p: StackPair; sources: Sources }) {
@@ -62,7 +62,7 @@ function PairRow({ season, p, sources }: { season: string; p: StackPair; sources
       <div className="flex flex-wrap items-center gap-2">
         <BondLink season={season} id={p.additionalBondId} />
         <span className={'tg ' + (p.evidenceLevel === 'strong' ? 'a' : '')} title={LEVEL_TITLE[p.evidenceLevel]}>{LEVEL_LABEL[p.evidenceLevel]}</span>
-        <span className="num text-[11px] text-dim" title="语料中同时提到这两个盟约的帖子数（脚本统计的共现数，不代表都在推荐）">同帖提及 {p.postCount}</span>
+        <span className="num text-[11px] text-dim" title="同时提到这两个盟约的帖子数，不一定都在推荐">同帖提及 {p.postCount}</span>
       </div>
       <div className="mt-1"><Quotes cites={p.quotes} sources={sources} fold={2} /></div>
     </div>
@@ -88,11 +88,11 @@ export function CoreStacksCommunity({ season, id }: { season: string; id: string
         : <Missing reason="语料中没有明确推荐的小盟约搭配" />}
       {weak.length > 0 && (
         <details className="mt-2 border-l-2 border-line2 pl-2 text-xs">
-          <summary className="cursor-pointer text-muted">仅被提及、没有搭配主张的小盟约（{weak.length}）</summary>
+          <summary className="cursor-pointer text-muted">只是被一起提到的小盟约（{weak.length}）</summary>
           <div className="mt-2 grid gap-2 md:grid-cols-2">{weak.map((p) => <PairRow key={p.additionalBondId} season={season} p={p} sources={f.sources} />)}</div>
         </details>
       )}
-      <p className="mt-2 text-[11px] text-dim">没列出的小盟约只是语料里没提到，不代表不能搭配。全部大盟约的对照见 <a className="lnk" href={`/${season}/guides/core-stacks/`}>大盟约 × 小盟约总览 →</a></p>
+      <p className="mt-2 text-[11px] text-dim">没列出的小盟约是帖子里没提到，不代表不能搭。全部大盟约的对照见 <a className="lnk" href={`/${season}/guides/core-stacks/`}>大盟约 × 小盟约总览 →</a></p>
     </div>
   );
 }
@@ -137,7 +137,7 @@ export function CoreStacksMechanics({ season, id }: { season: string; id: string
           </div>
         ))}
       </div>
-      <p className="mt-2 text-xs text-muted">这里只列数据关系，不含评分与推荐。玩家实际怎么搭、引擎怎么评分，见 <a href="#core-stacks" className="lnk">「玩法」中的社区共识与引擎评分</a>。</p>
+      <p className="mt-2 text-xs text-muted">玩家怎么搭、引擎怎么评分，见 <a href="#core-stacks" className="lnk">「玩法」中的社区共识与引擎评分</a>。</p>
     </div>
   );
 }

@@ -47,7 +47,7 @@ export default async function Page({ params }: P) {
         </div>
       )}
 
-      <Section id="stay" code="01" title="几本停几回合" note="升本节奏；回合数为社区整理">
+      <Section id="stay" code="01" title="几本停几回合" note="回合数来自玩家攻略">
         {a.stayRounds.length ? (
           <div className="overflow-x-auto">
             <table className="tbl tbl-stack sm:min-w-[560px]">

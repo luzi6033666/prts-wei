@@ -100,7 +100,7 @@ export function GuideArticle({ season, g }: { season: string; g: Guide }) {
     <article className="border border-line bg-panel p-4 text-[13px] leading-relaxed">
       <p className="mb-2 flex flex-wrap items-center gap-2 border-b border-line pb-2 text-[11px] text-muted">
         {isPartial(g) && <PartialTag />}
-        <span>整理改写 · 非转载 · 版权归原作者 · <a className="lnk" href="#credits">出处见文末</a></span>
+        <span>整理改写，版权归原作者，<a className="lnk" href="#credits">出处见文末</a></span>
         {(g.corrections?.length ?? 0) > 0 && <a className="lnk" href="#corrections">已人工更正 {g.corrections!.length} 处</a>}
       </p>
       {isPartial(g) && <p className="mb-2 text-xs text-warn">本条达不到成套攻略的标准{g.completenessReasons?.length ? '（' + g.completenessReasons.join('、') + '）' : '（来源或章节不足）'}，只能当作打法线索参考。</p>}

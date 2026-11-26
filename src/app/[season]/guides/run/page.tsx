@@ -44,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         <p className="mt-2 text-[11px] text-dim">「最终阵容」是原文给出的名单，部分攻略列的是候选与替补（多于战场 8 格），详见各流派页的说明。</p>
       </Section>
       {f.aegirPositioning && (
-        <Section id="aegir-section" title="阿戈尔的最终站位" note="阿戈尔靠“吞噬身前一格”叠层，站位是它独有的课题">
+        <Section id="aegir-section" title="阿戈尔的最终站位" note="阿戈尔靠吞噬身前一格叠层，站位直接影响层数">
           <AegirRules season={season} ap={f.aegirPositioning} sources={f.sources} ruleText={egir?.effect.text ?? null} />
         </Section>
       )}

@@ -453,7 +453,7 @@ function PlacementBox({ l, d, opName }: { l: Lineup; d: SeasonData; opName: Map<
   );
 }
 function DiyBox({ d, diy, setDiy, locked, setLocked, q, setQ, bondMap }: { d: CalcData; diy: string[]; setDiy: (v: string[]) => void; locked: string[]; setLocked: (v: string[]) => void; q: string; setQ: (v: string) => void; bondMap: Map<string, SeasonData['bonds'][number]> }) {
-  const { rules, candidates, ruleTexts, note } = d.diy!;
+  const { rules, candidates, ruleTexts } = d.diy!;
   const byId = new Map(candidates.map((c) => [c.id, c]));
   const tiers = Object.keys(rules.limitPerTier).map(Number).sort((a, b) => a - b);
   const count = (t: number) => diy.filter((id) => byId.get(id)?.tier === t).length;
@@ -495,9 +495,9 @@ function DiyBox({ d, diy, setDiy, locked, setLocked, q, setQ, bondMap }: { d: Ca
         ))}
       </div>
       {(ruleTexts?.length ?? 0) > 0 && (
-        <details className="mt-2 text-xs"><summary className="cursor-pointer text-muted">自选规则与可信度（{ruleTexts!.length}）</summary>
-          <ul className="mt-1 space-y-1 text-[11px] text-muted">{ruleTexts!.map((r) => <li key={r.id}><span className="mr-1 border border-line2 px-1">{r.confidence}</span><b className="text-ink">{r.title}</b>（{r.status === 'confirmed' ? '已确认' : r.status === 'inferred' ? '推断' : r.status === 'unknown' ? '未知' : r.status}）：{r.text}</li>)}</ul>
-          {note && <p className="mt-1 text-[11px] text-dim">{note}</p>}
+        <details className="mt-2 text-xs"><summary className="cursor-pointer text-muted">自选规则（{ruleTexts!.length}）</summary>
+          <ul className="mt-1 space-y-1 text-[11px] text-muted">{ruleTexts!.map((r) => <li key={r.id}><b className="text-ink">{r.title}</b>（{r.status === 'confirmed' ? '已确认' : r.status === 'inferred' ? '推断' : r.status === 'unknown' ? '未知' : r.status}）：{r.text}</li>)}</ul>
+          <p className="mt-1 text-[11px] text-dim">候选名单：全部能拿到的 6★，去掉本赛季固定名单里的，加上系统特派干员。实际能选哪些看你有没有这名干员。</p>
         </details>
       )}
     </Box>

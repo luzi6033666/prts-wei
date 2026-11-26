@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
-import { DayStrip, UpdatePostCard, UpdatesNote, dayLabel, knownArchetypes } from '@/components/analysis/updates';
+import { DayStrip, UpdatePostCard, UpdatesNote, claimTypes, dayLabel, knownArchetypes } from '@/components/analysis/updates';
+import UpdatesFilter from '@/components/UpdatesFilter';
 import { loadUpdates, updatesByDay } from '@/lib/research';
 import { seasonParams } from '@/lib/view';
 
@@ -34,14 +35,16 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             <DayStrip season={season} days={days.map((d) => ({ day: d.day, n: d.posts.length }))} />
           </Section>
           <Section title="最近的帖子">
+            <UpdatesFilter types={claimTypes(recent.flatMap((d) => d.posts))}>
             <div className="space-y-6">
               {recent.map((d) => (
-                <div key={d.day}>
+                <div key={d.day} data-day-group>
                   <h3 className="mb-2 flex items-baseline gap-2 text-sm font-semibold">{dayLabel(d.day)}<span className="num text-xs font-normal text-dim">{d.posts.length} 篇</span><a href={`/${season}/guides/updates/${d.day}/`} className="lnk ml-auto text-xs font-normal">这一天 →</a></h3>
                   <div className="space-y-3">{d.posts.map((p) => <UpdatePostCard key={p.postId} season={season} p={p} known={known} />)}</div>
                 </div>
               ))}
             </div>
+            </UpdatesFilter>
             {days.length > recent.length && (
               <a href={`/${season}/guides/updates/${days[recent.length].day}/`} className="btn mt-4 w-full text-sm" id="updates-older">
                 更早的帖子：{dayLabel(days[recent.length].day)} →

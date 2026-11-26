@@ -158,11 +158,11 @@ export function CommunityCard({ season, it, compact = false }: { season: string;
   );
 }
 
-export function CommunityBlock({ season, items, title = '社区流派（玩家攻略整理）' }: { season: string; items: CommunityItem[]; title?: string }) {
+export function CommunityBlock({ season, items, title = '社区流派' }: { season: string; items: CommunityItem[]; title?: string }) {
   if (!items.length) return null;
   return (
     <div className="mt-5">
-      <h3 className="mb-2 text-sm font-medium text-ink">{title}<Prov k="exp" className="ml-2 align-middle" /><span className="ml-2 text-[11px] font-normal text-muted">B 站 / 森空岛玩家攻略，没实测过</span></h3>
+      <h3 className="mb-2 text-sm font-medium text-ink">{title}<Prov k="exp" className="ml-2 align-middle" /><span className="ml-2 text-[11px] font-normal text-muted">B 站、森空岛的玩家攻略</span></h3>
       <ul className="space-y-1 text-xs">{items.slice(0, 8).map((it) => (
         <li key={it.id}><a className="lnk" href={communityHref(season, it.id)}>{it.name}</a><span className="ml-2 text-dim">{(it.grounded?.length ?? 0) + it.timeline.length} 条结论 · {it.sources.length} 个来源{it.agreement ? ' · ' + it.agreement.slice(0, 24) : ''}</span></li>
       ))}</ul>

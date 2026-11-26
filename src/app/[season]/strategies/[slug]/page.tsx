@@ -69,7 +69,7 @@ export default async function Page({ params }: P) {
         </Section>
 
         {mech.length > 0 && (
-          <Section title="相关机制条目" code="04" note="来自机制研究层；“客户端模板确认”也没实测过">
+          <Section title="相关机制条目" code="04" note="游戏数据里能查到的机制，都没实测过">
             <MechList items={mech} legend={mf?._meta?.statusLegend} />
           </Section>
         )}

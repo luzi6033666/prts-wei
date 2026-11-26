@@ -43,7 +43,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const allCross = [...bosses, ...enemies].every((e) => e.crossVerified);
   const lnk = (e: Enemy) => <a href={enemyHref(season, enemySlug(e))} className="inline-flex items-center gap-1 align-middle hover:text-accent"><Thumb season={season} kind="enemy" id={e.enemyId} />{e.name}</a>;
   const chip = (e: Enemy, extra?: ReactNode) => (
-    <a key={e.id} href={enemyHref(season, enemySlug(e))} className="flex min-w-0 items-center gap-2 border border-line bg-panel px-2 py-1 hover:border-accent">
+    <a key={e.id} href={enemyHref(season, enemySlug(e))} className="flex min-w-0 items-center gap-2 rounded-[var(--r-md)] border border-line bg-panel px-2 py-1 hover:border-accent">
       <Icon src={assetPath(season, 'enemy', e.enemyId)} name={e.name} />
       <span className="min-w-0">
         <span className="block truncate text-sm">{e.name}</span>
@@ -63,6 +63,9 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       </Section>
 
       <Section title="特训敌人" code="L-02" note="按游戏里的特训类型分组。“主”是会被随机抽中的特训敌人，“随行”是跟着它一起出现的普通或精英敌人">
+        <nav aria-label="特训类型" className="mb-4 flex flex-wrap gap-1.5" id="enemy-types">
+          {types.map((t) => <a key={t.type} href={'#type-' + t.type} className="rounded-[var(--r-md)] border border-line bg-panel px-2 py-1 text-xs text-muted hover:border-line2 hover:text-ink">{t.name.replace('特训敌人·', '')}</a>)}
+        </nav>
         <div className="space-y-5">
           {types.map((t) => {
             const list = enemies.filter((e) => e.special.some((x) => x.type === t.type));
@@ -70,13 +73,13 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             const att = list.filter((e) => !main.includes(e));
             const half = (e: Enemy) => e.special.find((x) => x.type === t.type && x.role === 'main')?.isInFirstHalf;
             return (
-              <div key={t.type} id={'type-' + t.type}>
+              <div key={t.type} id={'type-' + t.type} className="scroll-mt-[calc(var(--nav-h)+12px)]">
                 <div className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <h3 className="font-semibold">{t.name.replace('特训敌人·', '')}</h3>
                   <span className="text-xs text-muted">{t.description}</span>
                   <span className="num text-[11px] text-dim">主 {main.length} · 随行 {att.length}</span>{t.random && t.random.count > 0 && <span className="num cursor-help text-[11px] text-dim underline decoration-dotted underline-offset-2" title={'游戏数据 specialEnemyRandomTypeDict：count = ' + t.random.count + '，countSingle = ' + t.random.countSingle + '。含义没核实，可能是联合与个人模式每次抽几个。'}>抽取数 {t.random.count} / {t.random.countSingle}</span>}
                 </div>
-                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-4">
                   {main.map((e) => chip(e, <> · {half(e) ? '前半' : '后半'}</>))}
                 </div>
                 {att.length > 0 && <p className="mt-1.5 text-xs leading-6 text-muted">随行：{att.map((e, i) => <span key={e.id}>{i > 0 && '、'}{lnk(e)}</span>)}</p>}

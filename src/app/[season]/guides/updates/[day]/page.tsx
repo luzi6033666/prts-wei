@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { GuideZoneNote, PageHead, Section } from '@/components/ui';
-import { DayStrip, UpdatePostCard, UpdatesNote, dayLabel, knownArchetypes } from '@/components/analysis/updates';
+import { DayStrip, UpdatePostCard, UpdatesNote, claimTypes, dayLabel, knownArchetypes } from '@/components/analysis/updates';
+import UpdatesFilter from '@/components/UpdatesFilter';
 import { loadUpdates, updatesByDay } from '@/lib/research';
 import { seasonIds } from '@/lib/view';
 
@@ -41,7 +42,7 @@ export default async function Page({ params }: P) {
         <DayStrip season={season} days={days.map((d) => ({ day: d.day, n: d.posts.length }))} current={day} />
       </Section>
       <Section title={dayLabel(day) + '的帖子'}>
-        <div className="space-y-3">{cur.posts.map((p) => <UpdatePostCard key={p.postId} season={season} p={p} known={known} />)}</div>
+        <UpdatesFilter types={claimTypes(cur.posts)}><div className="space-y-3">{cur.posts.map((p) => <UpdatePostCard key={p.postId} season={season} p={p} known={known} />)}</div></UpdatesFilter>
         {pager}
       </Section>
     </div>

@@ -45,11 +45,11 @@ export default async function Page({ params }: P) {
   const data = (
     <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
       <div>
-        <Section title="游戏原文" code="01" note="解包文本，“受层数影响”的抽象描述；带公式的版本见页首">
+        <Section title="游戏原文" code="01" note="游戏里的原文，只写“受层数影响”；带公式的版本在页首">
           <Panel><div className="p-4"><GameText text={b.effect.textGame} className="text-sm text-muted" /></div></Panel>
         </Section>
 
-        <Section title="随层数变化的数值" code="02" note="基础值与每层增量来自解包参数，并在上方公式文本中定位对应的句子">
+        <Section title="随层数变化的数值" code="02" note="基础值和每层加多少取自游戏数据，对应上面公式里的那一句">
           {b.effect.params.length ? (
             <ul className="space-y-2">
               {b.effect.params.map((p, i) => {
@@ -78,7 +78,7 @@ export default async function Page({ params }: P) {
           </div>
         </Section>
 
-        <Section title="层数里程碑" code="03" note="从效果文本结构化提取">
+        <Section title="层数里程碑" code="03" note="从效果原文里摘出来的">
           {b.effect.milestones.length ? (
             <div className="flex flex-wrap gap-2">
               {b.effect.milestones.map((m, i) => (
@@ -132,7 +132,7 @@ export default async function Page({ params }: P) {
         </Section>
 
         {b.kind === 'core' && loadDerived(season) && (
-          <Section id="stack-mechanics" title="与附加盟约的叠层关系" code="05B" note="哪些干员把本盟约和小盟约连在一起 · 只列数据关系，不含评分">
+          <Section id="stack-mechanics" title="与附加盟约的叠层关系" code="05B" note="哪些干员把本盟约和小盟约连在一起">
             <CoreStacksMechanics season={season} id={b.id} />
           </Section>
         )}
@@ -163,10 +163,10 @@ export default async function Page({ params }: P) {
               {equips.map((e) => <EntityLink key={e.id} to={href.equip(season, e.id)} img={assetPath(season, 'equip', e.id)} sub={tierLabel(e.tier) + '阶' + (e.themeBondId === b.id ? ' · 主题' : ' · 文本引用')}>{e.name}</EntityLink>)}
             </div>
           ) : <Missing reason="无关联装备" />}
-          {equips.some((e) => e.themeBondId === b.id) && <p className="mt-2 text-[11px] text-dim">“主题”来自解包字段，语义为推测：装备的盟约归属<GuessBadge /></p>}
+          {equips.some((e) => e.themeBondId === b.id) && <p className="mt-2 text-[11px] text-dim">装备的“主题盟约”是从游戏数据推测的<GuessBadge /></p>}
         </Section>
 
-        <Section title="机制语义" code="08" note="加算/乘算、层数上限、结算顺序等；来自机制研究层">
+        <Section title="机制语义" code="08" note="加算还是乘算、层数上限、结算顺序等">
           <MechanicsBlock data={mechanics} bondId={b.id} />
         </Section>
       </div>
@@ -176,7 +176,7 @@ export default async function Page({ params }: P) {
           <KV rows={[
             ['激活人数', <span key="c" className="num font-medium">{b.activation.count}</span>],
             ['阶段人数', b.activation.phaseCounts.length ? <span key="p" className="num">{b.activation.phaseCounts.join(' / ')}</span> : <Missing key="p" reason="游戏数据没写" />],
-            ['判定范围', cond ? <span key="d">{CONDITION_LABEL[cond] ?? '含义未知'}<GuessBadge title="含义由字段名与效果文本对照推测，没实测过" /></span> : <Missing key="d" reason="未收录" />],
+            ['判定范围', cond ? <span key="d">{CONDITION_LABEL[cond] ?? '含义未知'}<GuessBadge title="对照字段名和效果原文推测的，没实测过" /></span> : <Missing key="d" reason="未收录" />],
             ['整备区计入', b.activation.activeInDeck === null || b.activation.activeInDeck === undefined ? <Missing key="i" /> : <span key="i">{b.activation.activeInDeck ? '是' : '否'}</span>],
             ['不可叠层', b.activation.noStack === null || b.activation.noStack === undefined ? <Missing key="n" /> : <span key="n">{b.activation.noStack ? '是' : '否'}</span>],
           ]} />

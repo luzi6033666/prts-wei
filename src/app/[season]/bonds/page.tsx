@@ -22,7 +22,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   rows.sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'core' ? -1 : 1));
   return (
     <div>
-      <PageHead kicker="BOND INDEX" title="盟约图鉴" sub={'核心 ' + d.bonds.filter((b) => b.kind === 'core').length + ' · 附加 ' + d.bonds.filter((b) => b.kind === 'additional').length + ' · 叠层数 = 特质中明确点名为该盟约叠层的干员数'} />
+      <PageHead kicker="BOND INDEX" title="盟约图鉴" sub={'核心盟约 ' + d.bonds.filter((b) => b.kind === 'core').length + ' 个，附加盟约 ' + d.bonds.filter((b) => b.kind === 'additional').length + ' 个。“叠层数”是特质里点名给这个盟约叠层的干员有几名。'} />
       <BondsBrowser season={season} rows={rows} />
     </div>
   );

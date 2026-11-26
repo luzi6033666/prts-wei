@@ -2,7 +2,7 @@ import ClampQuote from '@/components/ClampQuote';
 import { communityHref, loadCommunity } from '@/components/analysis/community';
 import type { UpdatePost } from '@/lib/research';
 
-const TYPE_LABEL: Record<string, string> = { archetype: '流派', timeline: '运营', operator_value: '干员', strategy_opinion: '策略', bond_opinion: '盟约', mechanic: '机制', ban: 'ban 位', economy: '经济' };
+export const TYPE_LABEL: Record<string, string> = { archetype: '流派', timeline: '运营', operator_value: '干员', strategy_opinion: '策略', bond_opinion: '盟约', mechanic: '机制', ban: 'ban 位', economy: '经济' };
 
 /** claims shown per post before “另有 N 条结论” */
 const SHOW = 3;
@@ -10,7 +10,7 @@ const SHOW = 3;
 /** One 攻略动态 post: title and source, then each claim: the verbatim quote first, then its kind and the AI summary on one small line. */
 export function UpdatePostCard({ season, p, known }: { season: string; p: UpdatePost; known: Map<string, string> }) {
   const claim = (c: UpdatePost['claims'][number], i: number) => (
-    <li key={i} className="text-sm">
+    <li key={i} className="text-sm" data-claim-type={c.type}>
       <div className="border-l-2 border-line2 pl-2 text-ink">{c.quotes.slice(0, 2).map((q, k) => <p key={k} className="break-words"><ClampQuote text={q.quote} /></p>)}</div>
       <p className="mt-1 pl-2 text-xs leading-relaxed text-muted">
         <span className="tg mr-1">{TYPE_LABEL[c.type] ?? c.type}{c.phase ? ' · ' + c.phase : ''}</span>
@@ -30,7 +30,7 @@ export function UpdatePostCard({ season, p, known }: { season: string; p: Update
       </div>
       <ul className="mt-2 space-y-2.5">{p.claims.slice(0, SHOW).map(claim)}</ul>
       {rest.length > 0 && (
-        <details className="mt-2.5">
+        <details className="mt-2.5" data-more>
           <summary className="cursor-pointer text-xs text-accent">另有 {rest.length} 条结论</summary>
           <ul className="mt-2 space-y-2.5">{rest.map((c, i) => claim(c, i + SHOW))}</ul>
         </details>
@@ -66,4 +66,11 @@ export function UpdatesNote({ last }: { last?: { claims: number; rejectedClaims:
       标「视频语音 AI 转写」的，原话来自视频语音的自动转写，可能有同音错字。一图流里的头像由程序比对立绘认出，认不出的写“未识别头像”，文字转录后逐行对过 OCR。
     </div>
   );
+}
+
+/** claim kinds in these posts with how many claims each, most first, for the “只看” filter */
+export function claimTypes(posts: UpdatePost[]) {
+  const n = new Map<string, number>();
+  for (const p of posts) for (const c of p.claims) n.set(c.type, (n.get(c.type) ?? 0) + 1);
+  return [...n.entries()].sort((a, b) => b[1] - a[1]).map(([v, k]) => ({ v, label: TYPE_LABEL[v] ?? v, n: k }));
 }

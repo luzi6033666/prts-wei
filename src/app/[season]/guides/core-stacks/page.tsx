@@ -47,10 +47,10 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       </Section>
       <Section title="怎么读这张表">
         <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
-          <li><b className="text-ink">明确推荐</b>：原帖把这个小盟约当作该大盟约的搭配、叠层或构筑组件来主张（例如「盟约方面，不屈和突袭必须有」）。同一格内按研究整理时的顺序排列，没有再排名。</li>
-          <li><b className="text-ink">仅提及</b>：两者只是同帖出现，或出现在盟约清单、特质表里，没有搭配主张，只能当线索。</li>
-          <li>表里没有的小盟约 = 语料中没有可逐字引用的说法，不代表不能搭配。</li>
-          <li>想看<b className="text-ink">可核实的数据关系</b>（哪些干员同时属于两边、谁的特质给谁叠层），在各大盟约的图鉴页「数据」里；想看<b className="text-ink">引擎评分</b>，在各大盟约攻略页的“最佳附加盟约”。三者分开展示，互不混用。</li>
+          <li><b className="text-ink">明确推荐</b>：原帖明确说要这样搭（例如「盟约方面，不屈和突袭必须有」）。同一格里的先后没有高低之分。</li>
+          <li><b className="text-ink">仅提及</b>：两者只是在同一帖里出现，没说要这样搭，只能当线索。</li>
+          <li>表里没有的小盟约，是帖子里找不到能原样引用的说法，不代表不能搭。</li>
+          <li>想看<b className="text-ink">可核实的数据关系</b>（哪些干员同时属于两边、谁的特质给谁叠层），在各大盟约的图鉴页「数据」里；想看<b className="text-ink">引擎评分</b>，在各大盟约攻略页的“最佳附加盟约”。</li>
         </ul>
       </Section>
     </div>

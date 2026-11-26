@@ -111,7 +111,7 @@ export default async function Page({ params }: P) {
         )}
 
         {mech.length > 0 && (
-          <Section title="相关机制条目" code="05" note="来自机制研究层；“客户端模板确认”也没实测过">
+          <Section title="相关机制条目" code="05" note="游戏数据里能查到的机制，都没实测过">
             <MechList items={mech} legend={mf?._meta?.statusLegend} />
           </Section>
         )}
@@ -119,7 +119,7 @@ export default async function Page({ params }: P) {
       <aside className="lg:pt-8">
         <Panel title="归属" code="BOND">
           <KV rows={[
-            ['主题盟约', theme ? <span key="t"><BondChip season={season} id={theme.id} name={theme.name} kind={theme.kind} /><GuessBadge title="语义为推测：装备的盟约归属" /></span> : <Missing key="t" reason="无" />],
+            ['主题盟约', theme ? <span key="t"><BondChip season={season} id={theme.id} name={theme.name} kind={theme.kind} /><GuessBadge title="装备属于哪个盟约是推测的" /></span> : <Missing key="t" reason="无" />],
             ['赋予盟约', e.giveBondId ? <span key="g">{r.bond.get(e.giveBondId)?.name ?? e.giveBondId}</span> : <span key="g" className="text-xs text-dim">否</span>],
             ['盟约效果引用', bondsRef.length ? <span key="b" className="flex flex-wrap gap-1">{bondsRef.map((b) => { const bb = r.bond.get(b); return bb ? <BondChip key={b} season={season} id={b} name={bb.name} kind={bb.kind} /> : null; })}</span> : <span key="b" className="text-dim">—</span>],
           ]} />

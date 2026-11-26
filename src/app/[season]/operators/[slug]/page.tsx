@@ -104,17 +104,17 @@ export default async function Page({ params }: P) {
 
   const data = (
     <div>
-      <Section title="特质结构化组件" code="01" note="由特质文本解析，数值已与游戏 blackboard 核对；以原文为准">
+      <Section title="特质拆解" code="01" note="从特质原文拆出触发时机、目标和层数，数值和游戏数据对过，以原文为准">
         {unparsed && <div className="mb-2 border border-warn/60 bg-warn/10 p-2 text-xs text-warn">校验提示：该干员特质含叠层描述，但未解析出叠层组件。以页首原文为准。</div>}
         {hasComps ? (
           <div className="space-y-3">
             <div><div className="mb-1 text-[11px] text-muted">普通态</div><CompCards season={season} cs={o.trait.components.base} r={r} full={o.trait.base} /></div>
             <div><div className="mb-1 text-[11px] text-muted">精锐态</div><CompCards season={season} cs={o.trait.components.elite} r={r} full={o.trait.elite ?? o.trait.base} /></div>
           </div>
-        ) : <Missing reason="该赛季此干员特质未结构化解析，请以原文为准" />}
+        ) : <Missing reason="这名干员的特质还没拆解，看原文" />}
       </Section>
 
-      <Section title="干员原本技能" code="02" note={o.gameSkill.note}>
+      <Section title="干员原本技能" code="02" note="默认带的技能，等级按这个阶级的养成状态；和卫戍协议特质、盟约效果互不影响">
         <div className="grid gap-3 md:grid-cols-2">
           <SkillCard title="普通态默认技能" s={o.gameSkill.base} />
           <SkillCard title="精锐态默认技能" s={o.gameSkill.elite} />
@@ -150,7 +150,7 @@ export default async function Page({ params }: P) {
       )}
 
       {mech.length > 0 && (
-        <Section title="相关机制条目" code="06" note="来自机制研究层；“客户端模板确认”也没实测过">
+        <Section title="相关机制条目" code="06" note="游戏数据里能查到的机制，都没实测过">
           <MechList items={mech} legend={mf?._meta?.statusLegend} />
         </Section>
       )}
@@ -190,7 +190,7 @@ export default async function Page({ params }: P) {
         defaultTab="data"
         playNote="推算与玩家经验"
         dataNote="解包 / PRTS"
-        play={<Section id="analysis" title="体系与替代分析" code="P"><AnalysisSlot season={season} kind="operator" id={o.id} /></Section>}
+        play={<Section id="analysis" title="适合的体系和替代干员" code="P"><AnalysisSlot season={season} kind="operator" id={o.id} /></Section>}
         data={data}
       />
     </div>

@@ -48,7 +48,7 @@ const PAGES = [
   '/regulation-s1/wiki/', '/alliance-2/wiki/', '/alliance-1/wiki/',
   '/regulation-s1/guides/ban/',
   '/regulation-s1/guides/run/', '/regulation-s1/guides/run/018/', '/regulation-s1/guides/run/010/', '/regulation-s1/guides/core-stacks/',
-  '/regulation-s1/bonds/egirShip/', '/regulation-s1/guides/bonds/egirShip/', '/regulation-s1/guides/bonds/kazimierzShip/', '/alliance-1/guides/run/', '/alliance-1/guides/core-stacks/', '/regulation-s1/guides/updates/', '/alliance-1/guides/updates/', '/regulation-s1/guides/multi/', '/alliance-1/guides/multi/', '/regulation-s1/equipment/trap_1073_acarm073/', '/regulation-s1/equipment/trap_1040_acarm040/',
+  '/regulation-s1/bonds/egirShip/', '/regulation-s1/guides/bonds/egirShip/', '/regulation-s1/guides/bonds/kazimierzShip/', '/alliance-1/guides/run/', '/alliance-1/guides/core-stacks/', '/regulation-s1/guides/updates/', '/alliance-1/guides/updates/', '/regulation-s1/guides/multi/', '/alliance-1/guides/multi/', '/regulation-s1/equipment/trap_1073_acarm073/', '/regulation-s1/equipment/trap_1040_acarm040/', '/regulation-s1/strategies/', '/regulation-s1/equipment/', '/regulation-s1/bonds/yanShip/',
 ];
 
 const { chromium } = await loadPlaywright();
@@ -73,8 +73,8 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     if (errs.length) fail(tag, p, 'console errors: ' + errs.slice(0, 3).join(' | '));
     // grade letters (A–D) are an audit label: only the sources page shows them; elsewhere provenance is in words
     // ("D 级" never collides with the combo tiers S/A/B/C)
-    const grades = await page.evaluate(() => ({ cb: document.querySelectorAll('.cb').length, d: /D ?级/.test(document.body.innerText) }));
-    if (p !== '/sources/' && (grades.cb > 0 || grades.d)) fail(tag, p, 'grade letters outside /sources/ (' + grades.cb + ' badges' + (grades.d ? ', "D 级" text' : '') + ')');
+    const grades = await page.evaluate(() => ({ cb: document.querySelectorAll('.cb').length, d: /D ?级|（[BCD][，）]/.test(document.body.innerText) }));
+    if (p !== '/sources/' && (grades.cb > 0 || grades.d)) fail(tag, p, 'grade letters outside /sources/ (' + grades.cb + ' badges' + (grades.d ? ', "D 级" / "（B）" text' : '') + ')');
     const need = {
       '/regulation-s1/wiki/': ['#zone-wiki'], '/regulation-s1/guides/': ['[data-zone="guide"]'], '/regulation-s1/guides/run/': ['[data-zone="guide"]', '[data-prov="text"]'],
       '/sources/': ['tr[data-grade="D"] [data-prov="exp"]'], '/regulation-s1/bonds/sargonShip/': ['[data-check]'], '/': ['img[src^="/img/season/"]', '#home-maps img[src^="/img/map/"]'], '/regulation-s1/modes/': ['#trophy img[src^="/img/trophy/"]'], '/regulation-s1/guides/core-stacks/': ['[data-zone="guide"]'],
@@ -257,6 +257,19 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   if (nDays < 2 || recentPosts < 1 || recentPosts > 60) fail(tag, 'updates', `digest: ${nDays} days, ${recentPosts} posts`);
   await Promise.all([page.waitForURL(/\/guides\/updates\/(\d{4}-\d{2}-\d{2}|undated)\/$/), page.locator('#updates-days a').last().click()]);
   if ((await page.locator('[data-update-post]').count()) < 1 || !(await page.locator('#updates-days a[aria-current="page"]').count())) fail(tag, 'updates', 'day page empty or not marked');
+  // “只看” one kind of claim: fewer posts, and every visible claim of that kind
+  await page.goto(BASE + '/regulation-s1/guides/updates/', { waitUntil: 'networkidle' });
+  const allPosts = await page.locator('[data-update-post]:visible').count();
+  await page.locator('#updates-filter button').nth(1).click();
+  const kind = await page.locator('#updates-filter button[aria-pressed="true"]').innerText();
+  const fPosts = await page.locator('[data-update-post]:visible').count();
+  const otherClaims = await page.evaluate(() => { const t = document.querySelector('[data-type-filter]')?.getAttribute('data-type-filter'); return [...document.querySelectorAll('[data-claim-type]')].filter((el) => el.offsetParent !== null && el.getAttribute('data-claim-type') !== t).length; });
+  if (fPosts < 1 || fPosts > allPosts || otherClaims > 0) fail(tag, 'updates', `filter "${kind}": ${fPosts}/${allPosts} posts, ${otherClaims} other claims visible`);
+  // 模式: 规程等级 as one ladder, the levels folded into a couple of table rows
+  await page.goto(BASE + '/regulation-s1/modes/', { waitUntil: 'networkidle' });
+  if ((await page.locator('#level-ladder li').count()) !== 20) fail(tag, 'modes', 'ladder should have 20 levels');
+  if ((await page.locator('#mode-table tbody tr').count()) > 10) fail(tag, 'modes', 'levels not grouped in the mode table');
+  if ((await page.locator('#shop-table').count()) !== 1) fail(tag, 'modes', 'shop tables not merged into one');
   await page.goto(BASE + '/regulation-s1/', { waitUntil: 'networkidle' });
   const homePost = await page.locator('#home-updates a[href*="/guides/updates/"]').nth(1).getAttribute('href');
   if (!/\/guides\/updates\/(\d{4}-\d{2}-\d{2}|undated)\/#/.test(homePost ?? '')) fail(tag, 'updates', 'home post link should point into a day page: ' + homePost);

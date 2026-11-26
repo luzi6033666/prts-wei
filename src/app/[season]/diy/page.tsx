@@ -13,8 +13,8 @@ export function generateStaticParams() { return seasonParams(); }
 export const metadata: Metadata = { title: '自选干员' };
 
 const STATUS: Record<DiyRule['status'], { label: string; cls: string; title: string }> = {
-  confirmed: { label: '确认', cls: 'tg a', title: '解包字段或 PRTS 原文直接给出' },
-  inferred: { label: '推导', cls: 'tg y', title: '由解包字段推导，没实测过' },
+  confirmed: { label: '确认', cls: 'tg a', title: '游戏数据或 PRTS 原文直接写的' },
+  inferred: { label: '推导', cls: 'tg y', title: '从游戏数据推出来的，没实测过' },
   unknown: { label: '未知', cls: 'tg w', title: '没有可用来源' },
 };
 
@@ -50,7 +50,11 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <PageHead kicker="DIY OPERATORS" title="自选干员（自选六星）"
         sub={<>第Ⅴ、Ⅵ阶各有自选槽位，玩家把自己持有的 6★ 干员放进去，每局开局时每阶最多带 {Object.values(lim)[0] ?? '?'} 名。下面的候选名单是“可能被自选的全部 6★”（{diy.counts.candidates} 名，含 {diy.counts.system} 名系统特派干员），实际可选取决于你的持有情况。盟约归属是推导的（推测），{diy.counts.disputed} 名存疑。</>} />
 
-      <Section title="规则" code="R" note="确认 = 解包或 PRTS 原文直接给出；推导 = 推断；未知 = 无来源">
+      <Section title="候选名单（按盟约分组）" code="C" note="一名干员有两个核心盟约时会出现在两组；昵称来自社区语料（玩家经验），依据见昵称词典">
+        <DiyBrowser season={season} rows={rows} bonds={bonds} />
+      </Section>
+
+      <Section id="rules" title="规则" note="“确认”是游戏数据或 PRTS 原文直接写的，“推导”是从游戏数据推出来的">
         <div className="space-y-3">
           {diy.rules.map((r) => (
             <div key={r.id} id={'rule-' + r.id} className="border-l-2 border-line2 pl-3">
@@ -60,7 +64,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
                 <ConfidenceBadge c={r.confidence} />
               </div>
               <p className="mt-1 text-sm leading-relaxed">{r.text}</p>
-              <div className="mt-1"><SourceList refs={r.sources} /></div>
+              {r.sources.length > 0 && <details className="mt-1"><summary className="cursor-pointer text-xs text-dim hover:text-ink">来源（{r.sources.length}）</summary><div className="mt-1"><SourceList refs={r.sources} /></div></details>}
             </div>
           ))}
         </div>
@@ -90,10 +94,6 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             </tbody>
           </table>
         </TableWrap>
-      </Section>
-
-      <Section title="候选名单（按盟约分组）" code="C" note="一名干员有两个核心盟约时会出现在两组；昵称来自社区语料（玩家经验），依据见昵称词典">
-        <DiyBrowser season={season} rows={rows} bonds={bonds} />
       </Section>
 
       <Section title="盟约推导核对" code="V" note="社区名单是玩家经验，只作交叉参考">

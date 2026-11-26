@@ -318,7 +318,7 @@ export function EquipmentAnalysis({ season, id }: { season: string; id: string }
       <Sub title="适用盟约">{a.bonds.length ? <ul className="space-y-1 text-xs">{a.bonds.map((b) => <li key={b.bondId} className="flex flex-wrap items-center gap-1"><BondLink season={season} id={b.bondId} /><span className="text-muted">{b.why}</span></li>)}</ul> : <Missing reason="无明确的盟约联动（通用装备）" />}</Sub>
       <Sub title="推荐携带者" note="适用盟约中的输出组件，按阶级排序">{a.carriers.length ? <div className="flex flex-wrap gap-1">{a.carriers.map((x) => <OpLink key={x} season={season} id={x} />)}</div> : <Missing reason="无" />}</Sub>
       <Sub title="适用阵容">{routes.length ? <ul className="space-y-1 text-xs">{routes.map((g) => <li key={g.bondId}><Link href={`/${season}/guides/bonds/${encodeURIComponent(g.bondId.slice(5))}/`} className="text-accent hover:underline">【{names(season).bond.get(g.bondId)?.name}】推荐阵容</Link></li>)}</ul> : <Missing reason="无" />}</Sub>
-      <Sub title="获取途径（数据关联）">
+      <Sub title="怎么拿到">
         <div className="space-y-1 text-xs">
           <div>按等阶刷新在调度中心（价格见上）</div>
           {a.producers.length > 0 && <div className="flex flex-wrap items-center gap-1">干员特质产出：{a.producers.map((x) => <OpLink key={x} season={season} id={x} />)}</div>}

@@ -57,7 +57,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       )}
       {!c ? <Missing reason="社区资料尚未收录" /> : (
         <>
-          <Section id="archetypes" title="流派" note={`${c.items.length} 个。标“攻略”的已整理成文，标“线索 / 不完整”的资料还不全。盟约优先取整理攻略成型阵容里 ≥2 人的盟约，鼠标悬停可看来源`}>
+          <Section id="archetypes" title="流派" note={`${c.items.length} 个。标“攻略”的有整理好的完整攻略，标“线索 / 不完整”的资料还不全`}>
             <CommunityBrowser season={season} items={rows} bonds={bonds} />
           </Section>
           {c.tips.length > 0 && <Section title="通用心得"><ul className="list-disc space-y-1 pl-5 text-sm text-muted">{c.tips.map((t, i) => <li key={i}>{t.tip}</li>)}</ul></Section>}
