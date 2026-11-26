@@ -5,8 +5,8 @@
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
    "bond": 7,
-   "strategy": 3,
-   "noClaims": 25,
+   "strategy": 6,
+   "noClaims": 34,
    "conversion": 1
   }
  },
@@ -735,6 +735,168 @@
     {
      "sourceId": "src-bili-BV1VNWB6oECu",
      "ref": "bili:BV1VNWB6oECu"
+    }
+   ]
+  },
+  {
+   "id": "multi.preci_skillful.band_mech",
+   "name": "二本精准灵巧大丑流",
+   "aliases": [
+    "精灵暴躁铁皮"
+   ],
+   "bondIds": [
+    "bond.preciShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": "strat.band_mech",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skimg2:6477842_1",
+     "url": "https://www.skland.com/article?id=6477842",
+     "title": "终极难度大丑狂砍40%输出，一图流！（图片 AI 转录）",
+     "author": "半夜吃枸杞的人",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "森蚺开局得暴躁铁皮，二本通讯机必出并点金穿6装吃满悬赏，走精准灵巧配合聚合奇迹，可稳过终极模拟并全程兜底。",
+     "quote": "二本用简易通讯器必出铁皮，点金后穿 6 件装备，作为输出终端质量极高，可以直接全程吃满悬赏，二本流可以从头兜到底"
+    },
+    {
+     "postId": "skimg2:6477842_1",
+     "url": "https://www.skland.com/article?id=6477842",
+     "title": "终极难度大丑狂砍40%输出，一图流！（图片 AI 转录）",
+     "author": "半夜吃枸杞的人",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "strategy_opinion",
+     "statement": "森蚺被动第1回合送可穿4件装备的暴躁铁皮，点金后可穿6件装备且吃灵巧攻速，作为输出终端战力极强。",
+     "quote": "被动效果：第1回合获得1名可以装备4件装备的特殊干员<“暴躁铁皮”>"
+    },
+    {
+     "postId": "skimg2:6477842_1",
+     "url": "https://www.skland.com/article?id=6477842",
+     "title": "终极难度大丑狂砍40%输出，一图流！（图片 AI 转录）",
+     "author": "半夜吃枸杞的人",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "ban",
+     "statement": "精准或灵巧被ban其一时，可转坚守精准/灵巧/奥术/聚合；只要精准或灵巧有一家未被ban就能玩。",
+     "quote": "被 ban 了也不要紧，可以转坚守精准/灵巧/奥术/聚合，只要精准或者灵巧一家在就没问题"
+    },
+    {
+     "postId": "skimg2:6477842_1",
+     "url": "https://www.skland.com/article?id=6477842",
+     "title": "终极难度大丑狂砍40%输出，一图流！（图片 AI 转录）",
+     "author": "半夜吃枸杞的人",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "mechanic",
+     "statement": "活血饮料配源石溶剂组合后每秒回15血+40%攻击力前期好用，但溶剂不推荐单买；雪祀之衣减1阻挡容易内鬼。",
+     "quote": "饮料每秒 75，比较一般，但是配上源石溶剂变成每秒回 15 血+40%攻击力，溶剂不推荐单买容易内鬼，配上饮料前期很好用"
+    },
+    {
+     "postId": "skimg2:6477842_1",
+     "url": "https://www.skland.com/article?id=6477842",
+     "title": "终极难度大丑狂砍40%输出，一图流！（图片 AI 转录）",
+     "author": "半夜吃枸杞的人",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "economy",
+     "statement": "第3回合自身有3块悬赏资金，打完后还能额外吃队友漏过来的悬赏。",
+     "quote": "本回合有 3 块悬赏和队友漏的悬赏吃"
+    },
+    {
+     "postId": "skimg2:6477842_1",
+     "url": "https://www.skland.com/article?id=6477842",
+     "title": "终极难度大丑狂砍40%输出，一图流！（图片 AI 转录）",
+     "author": "半夜吃枸杞的人",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "承曦格雷伊（精准灵巧）、云迹（精准远见）、空弦（灵巧奇迹）三张核心极优质，来的早就是天胡；格雷伊可双叠层。",
+     "quote": "这三张非常优质，没 ban 就是胡，三张来的早是天胡"
+    },
+    {
+     "postId": "skimg2:6477842_1",
+     "url": "https://www.skland.com/article?id=6477842",
+     "title": "终极难度大丑狂砍40%输出，一图流！（图片 AI 转录）",
+     "author": "半夜吃枸杞的人",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "9回合有悬赏时停1回合补4本叠层牌稳吃4块悬赏，之后靠点金大丑速升5本补叠层牌并光速上6本找装备。",
+     "quote": "9 回合有悬赏时停 1 回合，补一些叠层的 4 本卡牌，稳拿 4 块"
+    },
+    {
+     "postId": "skimg2:6477842_1",
+     "url": "https://www.skland.com/article?id=6477842",
+     "title": "终极难度大丑狂砍40%输出，一图流！（图片 AI 转录）",
+     "author": "半夜吃枸杞的人",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "bond_opinion",
+     "statement": "奇迹盟约在整备区即可激活生效，推荐4本后配合云迹随缘补1只挂整备区点亮，生效3次即纯赚。",
+     "quote": "整备区的【奇迹】干员也可用于激活盟约"
+    },
+    {
+     "postId": "skimg2:6477842_1",
+     "url": "https://www.skland.com/article?id=6477842",
+     "title": "终极难度大丑狂砍40%输出，一图流！（图片 AI 转录）",
+     "author": "半夜吃枸杞的人",
+     "date": "2026-11-12",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "帕拉斯休整期结束可使自身及身前一格干员已激活盟约+9层，5本后碰对子时优先选择。",
+     "quote": "未识别头像（卡片文字：VI / 1 / 60 / ★★★★★★ / 帕拉斯）：5 本后碰对子时优先选择"
+    },
+    {
+     "postId": "skimg2:6473195_1",
+     "url": "https://www.skland.com/article?id=6473195",
+     "title": "一图流看懂精灵暴躁铁皮（图片 AI 转录）",
+     "author": "鸱鸺",
+     "date": "2026-11-10",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "暴躁铁皮千万不能装备突袭转职装备，否则在BOSS战中会飞至队友区域攻击友军。",
+     "quote": "千万不要给他带突袭转，他会在BOSS战飞去队友那里痛击友军"
+    },
+    {
+     "postId": "skimg2:6473195_0",
+     "url": "https://www.skland.com/article?id=6473195",
+     "title": "一图流看懂精灵暴躁铁皮（图片 AI 转录）",
+     "author": "鸱鸺",
+     "date": "2026-11-10",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "mechanic",
+     "statement": "暴躁铁皮阻挡与射程+1，可穿4件装备（精锐额外+1射程与2装备），群攻所有阻挡单位。",
+     "quote": "阻挡数+1，攻击距离+1；卫戍协议中可以穿戴4件装备，精锐状态攻击距离额外+1，可以额外穿戴2件装备"
+    },
+    {
+     "postId": "skimg2:6473195_0",
+     "url": "https://www.skland.com/article?id=6473195",
+     "title": "一图流看懂精灵暴躁铁皮（图片 AI 转录）",
+     "author": "鸱鸺",
+     "date": "2026-11-10",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "mechanic",
+     "statement": "停留在二本时使用简易通讯机，因二本无其他协防干员，必定呼出暴躁铁皮完成精锐化。",
+     "quote": "停留在二本，在搜索阵容核心的同时购买两个简易通讯机，由于二本没有其他“协防”盟约干员，通讯机必定呼出暴躁铁皮"
+    }
+   ],
+   "evidence": [
+    "精灵暴躁铁皮：流派名「精灵」=精准+灵巧；「暴躁铁皮」→策略「暴躁铁皮」（发起人森蚺）。[skimg2:6473195_0]描述大丑属性即暴躁铁皮策略。",
+    "二本精准灵巧大丑流：流派名包含「精准」「灵巧」，帖子[skimg2:6477842_1]提到「只要精准或者灵巧一家在就没问题」及「森蚺开局得暴躁铁皮」（森蚺对应策略「暴躁铁皮」）。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6473195",
+     "ref": "skimg2:6473195_1"
+    },
+    {
+     "sourceId": "src-skland-6477842",
+     "ref": "skimg2:6477842_1"
     }
    ]
   },
@@ -1547,12 +1709,12 @@
      "ref": "skimg2:6503695_0"
     },
     {
-     "sourceId": "src-skland-6502830",
-     "ref": "skland:6502830"
-    },
-    {
      "sourceId": "src-bili-BV11XWR6ZEEd",
      "ref": "biliasr:BV11XWR6ZEEd_0"
+    },
+    {
+     "sourceId": "src-skland-6502830",
+     "ref": "skland:6502830"
     }
    ]
   },
@@ -4003,6 +4165,84 @@
    ]
   },
   {
+   "id": "multi.deput_egir.band_clementia",
+   "name": "助力阿戈尔",
+   "aliases": [],
+   "bondIds": [
+    "bond.egirShip",
+    "bond.deputShip"
+   ],
+   "strategyId": "strat.band_clementia",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1qDyYzpEys_0",
+     "url": "https://www.bilibili.com/video/BV1qDyYzpEys",
+     "title": "【卫戍协议：规程】离谱绝活阵容-助力阿戈尔全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-21",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "助力阿戈尔是偏防空的阵容，依靠一阶的安哲拉带动其他助力干员缓解防空压力。",
+     "quote": "首先关于助力阿哥的话呢,它是一个特殊的偏防空型的阵容。因为助力本家的话呢,你是有安哲拉的。安哲拉转了之后,你是可以带一些别的助力进行使用的"
+    },
+    {
+     "postId": "biliasr:BV1qDyYzpEys_0",
+     "url": "https://www.bilibili.com/video/BV1qDyYzpEys",
+     "title": "【卫戍协议：规程】离谱绝活阵容-助力阿戈尔全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-21",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "助力阿戈尔策略优先选克莱门莎，不推荐歌蕾蒂娅，因其需四本才能启动而助力四阶干员并不好用。",
+     "quote": "其实你玩助力的阿哥,其实代理人方面最好就是玩我们的克莱门。很多人去玩那边的歌蕾蒂娅,歌蕾蒂娅太趋了,它要四级才能启动。但是助力的四级甘元并不好用啊"
+    },
+    {
+     "postId": "biliasr:BV1qDyYzpEys_0",
+     "url": "https://www.bilibili.com/video/BV1qDyYzpEys",
+     "title": "【卫戍协议：规程】离谱绝活阵容-助力阿戈尔全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-21",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "深巡现版本为阿戈尔加坚守流派且莫名变脆；扛地面单位方面斯卡蒂和深巡仍强于易两锤倒地的幽灵鲨。",
+     "quote": "这个版本的深巡它不是纯阿哥人啊,它是阿哥加金手这个流派的。然后导致它这个流派的人好像莫名前面会脆"
+    },
+    {
+     "postId": "biliasr:BV1qDyYzpEys_0",
+     "url": "https://www.bilibili.com/video/BV1qDyYzpEys",
+     "title": "【卫戍协议：规程】离谱绝活阵容-助力阿戈尔全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-21",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "阿戈尔后期摆放不需凑六阿戈尔，有条件建议本家全上五、六阶干员以加快叠层。",
+     "quote": "在摆放时,我们不需要凑6阿戈尔的。咱们这边,如果你有条件,我建议本家全部都是6、5接,这样子跌就快"
+    },
+    {
+     "postId": "biliasr:BV1qDyYzpEys_0",
+     "url": "https://www.bilibili.com/video/BV1qDyYzpEys",
+     "title": "【卫戍协议：规程】离谱绝活阵容-助力阿戈尔全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-21",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "防空对策上，敌方为物理飞机时可用寒檀对策；为法术或混搭飞机且未被ban时可用水灯芯防范。",
+     "quote": "就是如果对面是物理飞机的话,你是可以用寒瞻来进对侧的"
+    }
+   ],
+   "evidence": [
+    "助力阿戈尔：流派名直接给出「助力」「阿戈尔」，帖子[biliasr:BV1qDyYzpEys_0]指出「策略优先选克莱门莎」（对应策略「崇高牺牲」）。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1qDyYzpEys",
+     "ref": "biliasr:BV1qDyYzpEys_0"
+    }
+   ]
+  },
+  {
    "id": "multi.doc_preci_skillful.band_mech",
    "name": "二本精灵流大丑",
    "aliases": [],
@@ -4875,62 +5115,6 @@
     {
      "sourceId": "src-bili-BV1o8WR6CErt",
      "ref": "biliasr:BV1o8WR6CErt_0"
-    }
-   ]
-  },
-  {
-   "id": "multi.preci_skillful.band_mech",
-   "name": "精灵暴躁铁皮",
-   "aliases": [],
-   "bondIds": [
-    "bond.preciShip",
-    "bond.skillfulShip"
-   ],
-   "strategyId": "strat.band_mech",
-   "conversions": [],
-   "claims": [
-    {
-     "postId": "skimg2:6473195_1",
-     "url": "https://www.skland.com/article?id=6473195",
-     "title": "一图流看懂精灵暴躁铁皮（图片 AI 转录）",
-     "author": "鸱鸺",
-     "date": "2026-11-10",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "operator_value",
-     "statement": "暴躁铁皮千万不能装备突袭转职装备，否则在BOSS战中会飞至队友区域攻击友军。",
-     "quote": "千万不要给他带突袭转，他会在BOSS战飞去队友那里痛击友军"
-    },
-    {
-     "postId": "skimg2:6473195_0",
-     "url": "https://www.skland.com/article?id=6473195",
-     "title": "一图流看懂精灵暴躁铁皮（图片 AI 转录）",
-     "author": "鸱鸺",
-     "date": "2026-11-10",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "mechanic",
-     "statement": "暴躁铁皮阻挡与射程+1，可穿4件装备（精锐额外+1射程与2装备），群攻所有阻挡单位。",
-     "quote": "阻挡数+1，攻击距离+1；卫戍协议中可以穿戴4件装备，精锐状态攻击距离额外+1，可以额外穿戴2件装备"
-    },
-    {
-     "postId": "skimg2:6473195_0",
-     "url": "https://www.skland.com/article?id=6473195",
-     "title": "一图流看懂精灵暴躁铁皮（图片 AI 转录）",
-     "author": "鸱鸺",
-     "date": "2026-11-10",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "mechanic",
-     "statement": "停留在二本时使用简易通讯机，因二本无其他协防干员，必定呼出暴躁铁皮完成精锐化。",
-     "quote": "停留在二本，在搜索阵容核心的同时购买两个简易通讯机，由于二本没有其他“协防”盟约干员，通讯机必定呼出暴躁铁皮"
-    }
-   ],
-   "evidence": [
-    "精灵暴躁铁皮：流派名「精灵」=精准+灵巧；「暴躁铁皮」→策略「暴躁铁皮」（发起人森蚺）。[skimg2:6473195_0]描述大丑属性即暴躁铁皮策略。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-skland-6473195",
-     "ref": "skimg2:6473195_1"
     }
    ]
   },
