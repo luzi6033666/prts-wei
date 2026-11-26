@@ -96,7 +96,8 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   if (!(await page.locator('#panel-data').isVisible())) fail(tag, 'bond tabs', 'clicking 数据 did not show the data panel');
   await page.goto(BASE + '/regulation-s1/strategies/band_dance/#data', { waitUntil: 'networkidle' });
   if (!(await page.locator('#panel-data').isVisible())) fail(tag, 'strategy tabs', '#data hash did not open the data panel');
-  // navigation: five primary destinations; the second row only lists the current section's pages
+  // navigation: four primary destinations + a search box; the second row only lists the current section's pages,
+  // and every page belongs to exactly one section
   await page.goto(BASE + '/regulation-s1/bonds/', { waitUntil: 'networkidle' });
   if (tag === 'mobile') {
     if (await page.locator('header nav').isVisible()) fail(tag, 'nav', 'section nav open by default on phones');
@@ -105,10 +106,20 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     if ((await page.locator('header nav a:visible').count()) > 14) fail(tag, 'nav', 'too many links in the phone menu');
     await page.getByRole('button', { name: '收起导航' }).click();
   } else {
-    if ((await page.locator('#nav-primary a').count()) !== 5) fail(tag, 'nav', 'expected 5 primary links');
+    if ((await page.locator('#nav-primary a').count()) !== 4) fail(tag, 'nav', 'expected 4 primary links');
     const sec = await page.locator('header nav a:visible').allInnerTexts();
-    if (sec.length > 8 || !sec.includes('盟约') || sec.includes('道中运营')) fail(tag, 'nav', 'second row should list only 图鉴 pages, got ' + sec.join('/'));
+    if (sec.length > 10 || !['盟约', '机变', '模式'].every((x) => sec.includes(x)) || sec.includes('道中运营')) fail(tag, 'nav', 'second row should list only 图鉴 pages, got ' + sec.join('/'));
     if (!(await page.locator('#nav-primary a[aria-current="true"]').innerText()).includes('图鉴')) fail(tag, 'nav', 'wrong primary section highlighted');
+    for (const [u, want, tab] of [['/regulation-s1/guides/ban/', '开局', '挑指令'], ['/regulation-s1/guides/run/', '攻略', '道中运营'], ['/regulation-s1/guides/combos/', '工具', '组合评分'], ['/regulation-s1/graph/', '工具', '关系图']]) {
+      await page.goto(BASE + u, { waitUntil: 'networkidle' });
+      const got = await page.locator('#nav-primary a[aria-current="true"]').innerText();
+      const cur = await page.locator('header nav a[aria-current="page"]').allInnerTexts();
+      if (!got.includes(want) || !cur.includes(tab)) fail(tag, 'nav', u + ' should sit under ' + want + ' / ' + tab + ', got ' + got + ' / ' + cur.join(','));
+    }
+    await page.locator('#nav-search input').fill('火陈');
+    await page.locator('#nav-search input').press('Enter');
+    await page.waitForURL(/\/search\/\?q=/, { timeout: 10000 }).catch(() => {});
+    if (new URL(page.url()).searchParams.get('q') !== '火陈') fail(tag, 'nav', 'header search did not open /search/?q=火陈, at ' + page.url());
   }
   if ((await page.locator('#footer-links a').count()) < 3) fail(tag, 'nav', 'footer reference links missing');
   // theme (v3): follows the system until chosen; the toggle switches to the other theme, the choice survives a
@@ -139,7 +150,7 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     const masked = await page.locator('main .bchip > i.ic').first().evaluate((el) => getComputedStyle(el, '::before').maskImage || getComputedStyle(el, '::before').webkitMaskImage);
     if (!/\/img\/bond\//.test(masked)) fail(tag, 'bond-icons', 'icon mask not applied: ' + masked);
   }
-  // 开局 flow on the season home: ban → 大盟约 → 流派, state mirrored into the URL
+  // 开局 flow on the season home: 简报 → 大盟约 → 流派, state mirrored into the URL
   await page.goto(BASE + '/regulation-s1/', { waitUntil: 'networkidle' });
   try {
     const sf = page.locator('#start-flow');
@@ -148,7 +159,7 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     if ((await page.locator('#sf-ban-count').innerText()) !== '2') fail(tag, 'start', 'ban count not 2');
     await sf.locator('button[data-core="bond.kazimierzShip"]').click();
     if ((await page.locator('#sf-archetypes > li').count()) < 1) fail(tag, 'start', 'no archetypes listed for 卡西米尔');
-    if (!(await page.locator('#sf-result').getByText('被 ban 了', { exact: false }).first().isVisible())) fail(tag, 'start', 'banned-stack warning missing');
+    if (!(await page.locator('#sf-result').getByText('这局用不了', { exact: false }).first().isVisible())) fail(tag, 'start', 'banned-stack warning missing');
     const u = new URL(page.url());
     if (u.searchParams.get('core') !== 'kazimierzShip' || (u.searchParams.get('ban') ?? '').split(',').length !== 2) fail(tag, 'start', 'state not mirrored into the URL: ' + u.search);
     await page.reload({ waitUntil: 'networkidle' });
@@ -156,6 +167,20 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     // banning the core bond itself disables its card
     await sf.locator('button[data-ban="bond.kazimierzShip"]').click();
     if (!(await sf.locator('button[data-core="bond.kazimierzShip"]').isDisabled())) fail(tag, 'start', 'banned core bond card should be disabled');
+    // briefing: a mode narrows bonds, maps and leaders; a leader shows its HP in that mode; operators can be banned
+    await page.goto(BASE + '/regulation-s1/', { waitUntil: 'networkidle' });
+    await sf.locator('button[data-mode="mode.mode_multi_funny"]').click();
+    const offCores = await sf.locator('button[data-core]:disabled').count();
+    if (offCores < 1) fail(tag, 'start', '标准模拟 should leave some core bonds out');
+    if ((await sf.locator('button[data-map]:disabled').count()) < 1) fail(tag, 'start', 'maps outside 标准模拟 should be disabled');
+    await sf.locator('button[data-leader="boss.boss_1"]').click();
+    const sum = await page.locator('#sf-summary').innerText().catch(() => '');
+    if (!/\d{1,3}(,\d{3})+/.test(sum) || !sum.includes('标准模拟生命值')) fail(tag, 'start', 'leader HP for the mode missing from the summary');
+    await page.locator('#sf-op-search').fill('鸿雪');
+    await page.locator('#sf-op-search').press('Enter');
+    if ((await page.locator('#sf-op-banned button').count()) !== 1) fail(tag, 'start', 'operator ban not added');
+    const u2 = new URL(page.url());
+    if (u2.searchParams.get('mode') !== 'mode_multi_funny' || u2.searchParams.get('boss') !== 'boss_1' || !u2.searchParams.get('op')) fail(tag, 'start', 'briefing not mirrored into the URL: ' + u2.search);
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (ov > 0) fail(tag, 'start', 'overflow ' + ov + 'px');
   } catch (e) { fail(tag, 'start', 'flow failed: ' + e.message); }

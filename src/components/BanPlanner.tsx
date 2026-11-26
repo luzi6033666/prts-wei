@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { href, BAND_TYPE_LABEL } from '@/lib/format';
 import { Prov } from './ui';
 import { BondChip } from './BondChip';
-import { rankStrategies, coreOutlook, type BanPlanData, type RankedStrategy, type BondEvidence, type ScanCard } from '@/engine/banPlan';
+import { rankStrategies, type BanPlanData, type RankedStrategy, type BondEvidence, type ScanCard } from '@/engine/banPlan';
 
 /** Evidence kinds (from unpacked fields), said the way a player would read them. */
 const EVIDENCE_KIND_LABEL: Record<string, string> = {
@@ -161,8 +161,12 @@ export default function BanPlanner({ season }: { season: string }) {
       .then((j) => {
         if (!alive) return;
         setPlan(j);
-        // default: 全选 = 本局所有盟约均可用
-        setChecked(new Set(j.bonds.map((b) => b.id)));
+        // default: 全选 = 本局所有盟约均可用. Coming from the 开局 flow, ?mode=…&ban=… carries its briefing over.
+        const sp = new URLSearchParams(window.location.search);
+        const m = j.modes.find((x) => x.id.slice(x.id.indexOf('.') + 1) === sp.get('mode'));
+        const out = new Set((sp.get('ban') ?? '').split(',').filter(Boolean).map((slug) => 'bond.' + slug));
+        if (m) setMode(m.id);
+        setChecked(new Set((m ? m.activeBondIds : j.bonds.map((b) => b.id)).filter((id) => !out.has(id))));
       })
       .catch((e: unknown) => { if (alive) setErr(String(e)); });
     return () => { alive = false; };
@@ -171,12 +175,9 @@ export default function BanPlanner({ season }: { season: string }) {
   const communityUrl = '/' + season + '/guides/community/';
   const bondName = useMemo(() => new Map((plan?.bonds ?? []).map((b) => [b.id, b.name])), [plan]);
   const ranked = useMemo(() => (plan ? rankStrategies(plan, new Set(checked)) : []), [plan, checked]);
-  const outlook = useMemo(() => (plan ? coreOutlook(plan, checked) : []), [plan, checked]);
-  const anyOut = outlook.some((o) => o.strongOut.length > 0);
   const kindMap = useMemo(() => new Map((plan?.bonds ?? []).map((b) => [b.id, b.kind as string])), [plan]);
   const kindOf = (id: string) => kindMap.get(id) ?? 'additional';
   const runIds = useMemo(() => new Set(plan?.runGuideIds ?? []), [plan]);
-  const bondUrl = (id: string) => '/' + season + '/guides/bonds/' + encodeURIComponent(id.slice(id.indexOf('.') + 1)) + '/#core-stacks';
   const scored = ranked.filter((r) => r.score > 0);
   const generic = ranked.filter((r) => r.score === 0);
   const core = plan?.bonds.filter((b) => b.kind === 'core') ?? [];
@@ -198,19 +199,19 @@ export default function BanPlanner({ season }: { season: string }) {
   return (
     <div id="ban-planner">
       <header className="scan mb-8 mt-8 md:mt-10">
-        <div className="eyebrow">攻略 / 模拟 ban 位</div>
-        <h1 className="mt-2 text-[26px] leading-tight md:text-[28px]">模拟 ban 位，挑指令</h1>
-        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted">勾上这局还能用的盟约，下面按指令和这些盟约的关联排好序，点进去看流派怎么打。</p>
+        <div className="eyebrow">开局 / 挑指令</div>
+        <h1 className="mt-2 text-[26px] leading-tight md:text-[28px]">这局给的指令怎么挑</h1>
+        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted">勾上这局能用的盟约，下面按指令和这些盟约的关联排好序，点进去看流派怎么打。从<a href={'/' + season + '/'} className="lnk">开局流程</a>跳过来时，模式和缺席的盟约已经带上了。</p>
       </header>
 
       {err && (
         <div className="frame cut mb-3">
-          <div className="cut bg-panel p-3 text-sm text-warn">ban 位数据加载失败：{err}。未伪造或填充任何数据，请稍后重试。</div>
+          <div className="cut bg-panel p-3 text-sm text-warn">指令数据加载失败：{err}。未伪造或填充任何数据，请稍后重试。</div>
         </div>
       )}
       {!plan && !err && (
         <div className="frame cut mb-3">
-          <div className="cut bg-panel p-3 text-sm text-muted">正在加载 ban 位数据…</div>
+          <div className="cut bg-panel p-3 text-sm text-muted">正在加载指令数据…</div>
         </div>
       )}
 
@@ -245,32 +246,9 @@ export default function BanPlanner({ season }: { season: string }) {
             </div>
           </section>
 
-          {/* ② 大盟约可行性：D 级社区共识的集合对照，不是评分，不参与 ③ 的排序 */}
-          {outlook.length > 0 && (
-            <section className="sec" id="ban-core-outlook">
-              <div className="sec-h"><code>2</code><h2>哪些大盟约还好打</h2><small><Prov k="exp" className="mr-1" />看它常叠的小盟约还剩几个能用，不参与下面的排序</small></div>
-              <div className="overflow-x-auto">
-                <table className="tbl tbl-stack sm:min-w-[560px]">
-                  <thead><tr><th>大盟约</th><th>常叠的小盟约 · 可用</th>{anyOut && <th>已被排除</th>}<th /></tr></thead>
-                  <tbody>
-                    {outlook.map((o) => (
-                      <tr key={o.coreId} data-outlook={o.coreId} data-core-available={o.coreAvailable ? '1' : '0'} className={o.coreAvailable ? '' : 'opacity-50'}>
-                        <td className="sm:whitespace-nowrap"><BondChip season={season} id={o.coreId} name={bondName.get(o.coreId) ?? o.coreId} kind="core" off={!o.coreAvailable} />{!o.coreAvailable && <span className="ml-1 text-[11px] text-warn">本局不可用</span>}</td>
-                        <td data-label="可用"><div className="flex flex-wrap gap-1">{o.strongOk.length ? o.strongOk.map((x) => <BondChip key={x} season={season} id={x} name={bondName.get(x) ?? x} kind={kindOf(x)} small />) : <span className="text-xs text-warn">一个都不剩</span>}</div></td>
-                        {anyOut && <td data-label="已被排除"><div className="flex flex-wrap gap-1">{o.strongOut.length ? o.strongOut.map((x) => <BondChip key={x} season={season} id={x} name={bondName.get(x) ?? x} kind={kindOf(x)} small off />) : <span className="text-xs text-dim">—</span>}</div></td>}
-                        <td className="sm:whitespace-nowrap"><a className="lnk text-xs" href={bondUrl(o.coreId)}>看原帖引文 →</a></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="mt-1 text-[11px] text-dim">“常叠”只取原帖明确主张搭配的小盟约；排在前面的 = 被排除的更少。没列出的小盟约不代表不能搭。</p>
-            </section>
-          )}
-
-          {/* ③ 指令亲和度排序 */}
+          {/* ② 指令亲和度排序 */}
           <section className="sec">
-            <div className="sec-h"><code>3</code><h2>指令排序</h2><small>同分的并列，组内按名称排，先后不代表优劣</small></div>
+            <div className="sec-h"><code>2</code><h2>指令排序</h2><small>同分的并列，组内按名称排，先后不代表优劣</small></div>
             <div id="ban-ranking">
               {scored.length > 0 ? (
                 <ol className="space-y-2">

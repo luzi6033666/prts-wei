@@ -4,7 +4,7 @@ import { seasonParams } from '@/lib/view';
 import { PageHead, Missing } from '@/components/ui';
 import BanPlanner from '@/components/BanPlanner';
 
-export const metadata: Metadata = { title: '模拟 ban 位 · 指令决策' };
+export const metadata: Metadata = { title: '挑指令' };
 export const dynamicParams = false;
 export const generateStaticParams = seasonParams;
 
@@ -14,8 +14,8 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   if (!der) {
     return (
       <div>
-        <PageHead kicker="GUIDES" title="模拟 ban 位" />
-        <Missing reason="历史版本不提供 ban 位决策" />
+        <PageHead kicker="开局" title="挑指令" />
+        <Missing reason="历史赛季没有指令排序" />
       </div>
     );
   }

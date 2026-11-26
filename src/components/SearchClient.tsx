@@ -32,6 +32,14 @@ export default function SearchClient({ seasons, current, tags }: { seasons: { id
     const qq = p.get('q'); if (qq) setQ(qq);
     const tg = p.get('tag'); if (tg) setSel(tg.split(',').filter((t) => tags.some((x) => x.tag === t)));
     const s = p.get('season'); if (s && seasons.some((x) => x.id === s)) setSeason(s);
+    // a search typed into the header while this page is open
+    const onSite = (e: Event) => {
+      const d = (e as CustomEvent<{ q: string; season: string | null }>).detail;
+      setQ(d.q);
+      if (d.season && seasons.some((x) => x.id === d.season)) setSeason(d.season);
+    };
+    window.addEventListener('site-search', onSite);
+    return () => window.removeEventListener('site-search', onSite);
   }, [seasons, tags]);
 
   useEffect(() => {

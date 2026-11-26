@@ -64,7 +64,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
 
       <Section code="00" title="从哪开始" note="游戏数据在「图鉴」">
         <div className="mb-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" id="guide-research-entries">
-          <Entry to={`/${season}/guides/ban/`} title="模拟 ban 位，挑指令" desc="勾上这局能用的盟约，看哪些指令合适" />
+          <Entry to={`/${season}/#sf-1`} title="照简报开局" desc="填模式、地图、领袖和缺席的盟约，挑大盟约、看流派" />
           <Entry to={`/${season}/guides/run/`} title="道中运营" desc="几本停几回合、每阶段抓谁、最后怎么站" />
           <Entry to={`/${season}/guides/core-stacks/`} title="大盟约叠什么小盟约" desc="10 个大盟约的社区说法，附原帖引文" />
           <Entry to={`/${season}/guides/community/`} title="社区流派" desc={community ? '已收录 ' + community.items.length + ' 个玩家流派和运营路线' : '玩家流派和运营路线（还在收录）'} />

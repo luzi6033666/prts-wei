@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { loadDerived } from '@/lib/derived';
 import { getView } from '@/lib/view';
 import { PHASE_LABEL } from '@/lib/format';
-import { loadStartData } from '@/lib/start';
+import { loadBrief, loadStartData } from '@/lib/start';
 import { loadUpdates } from '@/lib/research';
 import { Prov, Tag } from './ui';
 import StartFlow, { type Face } from './StartFlow';
@@ -16,7 +16,7 @@ const STRIP_MAPS = ['map.act3autochess_m10', 'map.act3autochess_m09', 'map.act3a
 
 /**
  * Season home (DESIGN.md §4–5). For the current season: a short intro with the season's numbers, the 开局 flow
- * (ban → 大盟约 → 流派) — the question a player actually arrives with — then the reference areas and the latest
+ * (简报 → 大盟约 → 流派) — the question a player actually arrives with — then the reference areas and the latest
  * community posts. Historical seasons have no guide layer and show the reference entry only.
  */
 const STAT_PATH: Record<string, string> = { 盟约: 'bonds', 干员: 'operators', 策略: 'strategies', 装备: 'equipment' };
@@ -26,6 +26,7 @@ export default function SeasonHome({ season }: { season: string }) {
   const s = d.season;
   const hasGuides = !!loadDerived(season);
   const start = hasGuides ? loadStartData(season) : null;
+  const brief = start ? loadBrief(season) : null;
   const updates = hasGuides ? loadUpdates(season) : null;
   const stats: [string, number][] = [['盟约', d.bonds.length], ['干员', d.operators.length], ['策略', d.strategies.length], ['装备', d.equipment.length]];
   const latest = (updates?.posts ?? []).slice(0, 3);
@@ -68,12 +69,12 @@ export default function SeasonHome({ season }: { season: string }) {
             {s.name}{s.sequence && <span className="ml-2 font-medium text-dim">序列{s.sequence}</span>}
           </h1>
           <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
-            {start ? '先标 ban，再挑大盟约，最后看这个盟约的流派怎么打。'
+            {start ? '照着开局简报填模式、地图、领袖和缺席的盟约，再挑大盟约，看它的流派怎么打。'
               : (hasGuides ? '该赛季的可核实游戏数据。' : '这一季只有图鉴里的游戏数据，没有攻略。')}
           </p>
           {start && (
             <div className="mt-5 flex flex-wrap gap-2">
-              <a href="#sf-1" className="btn btn-primary">从标 ban 开始</a>
+              <a href="#sf-1" className="btn btn-primary">从简报开始</a>
               <Link href={'/' + season + '/calculator/'} className="btn">打开阵容计算器</Link>
             </div>
           )}
@@ -102,9 +103,7 @@ export default function SeasonHome({ season }: { season: string }) {
         )}
       </header>
 
-      
-
-      {start && <StartFlow season={season} data={start} faces={faces} />}
+      {start && brief && <StartFlow season={season} data={start} brief={brief} faces={faces} />}
 
       <section className="sec" id="home-areas">
         <div className="sec-h"><h2>查资料</h2><small>游戏数据和攻略分开放，出处都能查</small></div>
