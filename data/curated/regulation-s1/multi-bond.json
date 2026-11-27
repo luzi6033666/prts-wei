@@ -6,7 +6,7 @@
   "dropped": {
    "bond": 7,
    "strategy": 6,
-   "noClaims": 34,
+   "noClaims": 38,
    "conversion": 1
   }
  },
@@ -24,6 +24,17 @@
    "strategyId": "strat.band_jesica",
    "conversions": [],
    "claims": [
+    {
+     "postId": "biliasr:BV1LT1AzNEd3_0",
+     "url": "https://www.bilibili.com/video/BV1LT1AzNEd3",
+     "title": "【卫戍短报】卫戍规程赛季即将过半，大盟约一超多强加一区，99叙拉古。（视频语音 AI 转写）",
+     "author": "风尘丨牧遥",
+     "date": "2026-11-25",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "本期酒神和烛煌在六本、焰影苇草和塔拉姐妹移出维多利亚导致道中乏力，衍生出前排坚守抗伤、保水灯心输出的坚守维多利亚流。",
+     "quote": "九神猪狂全在六本。道中根本找不到打架的。原本可以在五本放个维草的。结果维草和他姐,独立塔拉全都被开出维多利亚国籍了"
+    },
     {
      "postId": "biliasr:BV1KmsL6XEH8_0",
      "url": "https://www.bilibili.com/video/BV1KmsL6XEH8",
@@ -207,6 +218,10 @@
    ],
    "confidence": "D",
    "sources": [
+    {
+     "sourceId": "src-bili-BV1LT1AzNEd3",
+     "ref": "biliasr:BV1LT1AzNEd3_0"
+    },
     {
      "sourceId": "src-bili-BV1j1W96yEQ5",
      "ref": "biliasr:BV1j1W96yEQ5_0"
@@ -740,9 +755,9 @@
   },
   {
    "id": "multi.preci_skillful.band_mech",
-   "name": "二本精准灵巧大丑流",
+   "name": "精灵暴躁铁皮",
    "aliases": [
-    "精灵暴躁铁皮"
+    "二本精准灵巧大丑流"
    ],
    "bondIds": [
     "bond.preciShip",
@@ -891,12 +906,12 @@
    "confidence": "D",
    "sources": [
     {
-     "sourceId": "src-skland-6473195",
-     "ref": "skimg2:6473195_1"
-    },
-    {
      "sourceId": "src-skland-6477842",
      "ref": "skimg2:6477842_1"
+    },
+    {
+     "sourceId": "src-skland-6473195",
+     "ref": "skimg2:6473195_1"
     }
    ]
   },
@@ -1223,6 +1238,173 @@
    ]
   },
   {
+   "id": "multi.victoria_yan.band_closeout",
+   "name": "炎维",
+   "aliases": [
+    "维多利亚大炎"
+   ],
+   "bondIds": [
+    "bond.yanShip",
+    "bond.victoriaShip"
+   ],
+   "strategyId": "strat.band_closeout",
+   "conversions": [
+    {
+     "op": "火陈",
+     "opId": null,
+     "bondId": "bond.victoriaShip",
+     "quote": "火陈转职维多利亚",
+     "postId": "skland:6510965"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "biliasr:BV1kDyUzBET2_0",
+     "url": "https://www.bilibili.com/video/BV1kDyUzBET2",
+     "title": "【复奏教学】现版本最强思路复合盟约才是王道（视频语音 AI 转写）",
+     "author": "久痴梦",
+     "date": "2026-11-26",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "四本杰西卡叠层极猛且自带维多利亚和坚守，与炎的余配合极佳；赤霄明刃陈吃炎维加成伤害高。",
+     "quote": "四本的杰西卡乃重中之重,叠成的力非常的猛,左手本家右手坚守,和盐的鱼有非常好的搭配,火层吃盐维伤害也非常高"
+    },
+    {
+     "postId": "skland:6514315",
+     "url": "https://www.skland.com/article?id=6514315",
+     "title": "卫戍协议规程（鬼惩）-炎维参考",
+     "author": "盘子logan",
+     "date": "2026-11-25",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "炎维（常搭配拜松策略）以维多利亚独立乘区服务大炎主C为核心，通常不上六本也不开6炎，肉度高、不吃手法且不易暴毙。",
+     "quote": "核心思路：让维的独立乘区服务于炎加大c ，这套通常不上六本，6炎更是别开"
+    },
+    {
+     "postId": "skland:6514315",
+     "url": "https://www.skland.com/article?id=6514315",
+     "title": "卫戍协议规程（鬼惩）-炎维参考",
+     "author": "盘子logan",
+     "date": "2026-11-25",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "炎维体系中输出核心火陈断档第一，其次为仇白，老鲤是抓不到火陈时的妥协解。",
+     "quote": "炎输出核心：火陈断档第一，仇白，老鲤（妥协解"
+    },
+    {
+     "postId": "skland:6514315",
+     "url": "https://www.skland.com/article?id=6514315",
+     "title": "卫戍协议规程（鬼惩）-炎维参考",
+     "author": "盘子logan",
+     "date": "2026-11-25",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "炎维中风絮与余负责叠炎（余配不退者保护系统极肉），dj叠维，塞雷娅对dj兼顾肉度与叠层，华法琳对一技能仇白叠副盟约。",
+     "quote": "炎叠层核心：风絮，余（装了不退者保护系统后肉的吓人"
+    },
+    {
+     "postId": "skland:6514315",
+     "url": "https://www.skland.com/article?id=6514315",
+     "title": "卫戍协议规程（鬼惩）-炎维参考",
+     "author": "盘子logan",
+     "date": "2026-11-25",
+     "platform": "森空岛",
+     "type": "bond_opinion",
+     "statement": "炎维优势是肉度极高且不需刻意凑三坚守；缺点是远见奇迹等经济不好叠，且副输出盟约只有灵巧、缺乏奥术精准迅捷。",
+     "quote": "优势是超绝肉度，三坚守都不用特意凑，余dj一个叠炎一个叠维，塞对着dj肉度叠层双收"
+    },
+    {
+     "postId": "skland:6510965",
+     "url": "https://www.skland.com/article?id=6510965",
+     "title": "卫戍协议炎盟约攻略 四个维度拆解构筑",
+     "author": "抱被囚眠",
+     "date": "2026-11-24",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "炎维流派通过火陈转职维多利亚并加入烛煌追求更高上限，刚需转职球及投资人、远见支撑经济，建议用变形者集群或昆图斯策略，不推荐新手使用。",
+     "quote": "选择炎维玩法，为火陈转职维，终端可额外加入烛煌，运营较为深邃、吃运"
+    },
+    {
+     "postId": "biliasr:BV1oWss6FEw4_0",
+     "url": "https://www.bilibili.com/video/BV1oWss6FEw4",
+     "title": "【卫戍协议：规程】双阵容版本答案-维多利亚大炎全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-15",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "维多利亚大炎最终凑出6维多利亚6炎，副词条补2奥术、2远见、2坚守等，极依赖本家协同与站位。",
+     "quote": "这边我们就可以直接凑出六维多利亚六大岩的壮举。然后我们的副齿条很精彩。副齿条的话呢,呃,凑得好一点的话会有两奥术,两远键,两斤手"
+    },
+    {
+     "postId": "biliasr:BV1oWss6FEw4_0",
+     "url": "https://www.bilibili.com/video/BV1oWss6FEw4",
+     "title": "【卫戍协议：规程】双阵容版本答案-维多利亚大炎全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-15",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "维多利亚大炎中杰西卡、余、黍均调3技能打后期，水灯心调1技能；杰西卡与余可凑出2坚守。",
+     "quote": "关于盐国维多利亚这个阵容的话,首先,几奇卡是要调三的,然后水能行调一。因为这个阵容有兜底的嘛,有可以帮你扛伤的"
+    },
+    {
+     "postId": "biliasr:BV1oWss6FEw4_0",
+     "url": "https://www.bilibili.com/video/BV1oWss6FEw4",
+     "title": "【卫戍协议：规程】双阵容版本答案-维多利亚大炎全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-15",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "维多利亚大炎装备优先拿维多利亚锤子（杰西卡、凯瑟琳可批发）和炎国短刃（商店购买）。",
+     "quote": "装备选取这边的话,优先级考虑拿维多利亚本家垂直,那个玩意可以通过杰西卡批发。然后还有我们凯瑟琳也可以批发。然后其实就是我们联国短暂"
+    },
+    {
+     "postId": "biliasr:BV1oWss6FEw4_0",
+     "url": "https://www.bilibili.com/video/BV1oWss6FEw4",
+     "title": "【卫戍协议：规程】双阵容版本答案-维多利亚大炎全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-15",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "开局1级买2人升2本可买矩和猫，3本批发凯瑟琳、拜松、猫、矩及水灯心凑3维多利亚3炎。",
+     "quote": "好了,这时候建议大家可以买一下我们本家的巨。阎国本家有个巨,然后维多列本身有个猫"
+    },
+    {
+     "postId": "biliasr:BV1oWss6FEw4_0",
+     "url": "https://www.bilibili.com/video/BV1oWss6FEw4",
+     "title": "【卫戍协议：规程】双阵容版本答案-维多利亚大炎全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-15",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "第6或第8回合阵容稳定后升本（队友强升5本、弱先升4本），优先找仇白、余、黍稳质量。",
+     "quote": "当阵容稳定的时候,在第六回合或者第八回合就开始升本。那么升本的话,一般来说升四或者五。看队友,如果说队友牛一点,我这边就升五"
+    }
+   ],
+   "evidence": [
+    "炎维：流派名「炎维」及[skland:6514315]明确为炎与维多利亚且常搭配拜松策略（对应「打包速递」），[skland:6510965]亦建议变形者集群或昆图斯策略。",
+    "维多利亚大炎：依据流派名及[biliasr:BV1oWss6FEw4_0]「最终凑出6维多利亚6炎」确定核心盟约（副词条可补奥术、远见、坚守等），原文未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1kDyUzBET2",
+     "ref": "biliasr:BV1kDyUzBET2_0"
+    },
+    {
+     "sourceId": "src-skland-6514315",
+     "ref": "skland:6514315"
+    },
+    {
+     "sourceId": "src-skland-6510965",
+     "ref": "skland:6510965"
+    },
+    {
+     "sourceId": "src-bili-BV1oWss6FEw4",
+     "ref": "biliasr:BV1oWss6FEw4_0"
+    }
+   ]
+  },
+  {
    "id": "multi.indom_kazimierz.band_damaztic",
    "name": "大变卡西米尔",
    "aliases": [],
@@ -1341,6 +1523,129 @@
     {
      "sourceId": "src-skland-6494540",
      "ref": "skland:6494540"
+    }
+   ]
+  },
+  {
+   "id": "multi.doc_preci_skillful.band_weakness",
+   "name": "无核心精灵",
+   "aliases": [],
+   "bondIds": [
+    "bond.preciShip",
+    "bond.skillfulShip",
+    "bond.docShip"
+   ],
+   "strategyId": "strat.band_weakness",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6491118",
+     "url": "https://www.skland.com/article?id=6491118",
+     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试",
+     "author": "老咕噜",
+     "date": "2026-11-16",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "无核心精灵流派主C可任选远程干员，完全不吃ban位，容错率高。",
+     "quote": "任何远程都能吃到精准灵巧，所以主c可以任选远程（个人感觉强力击ew或者谬因好用一些），而且无核心阵容不吃ban位"
+    },
+    {
+     "postId": "skland:6491118",
+     "url": "https://www.skland.com/article?id=6491118",
+     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试",
+     "author": "老咕噜",
+     "date": "2026-11-16",
+     "platform": "森空岛",
+     "type": "strategy_opinion",
+     "statement": "陈策略提供弱点伤害，配合精准盟约30%无视防御，具有极强的兜底能力。",
+     "quote": "策略带陈，陈的弱点伤害+精准30%的无视防御，兜底的神"
+    },
+    {
+     "postId": "skland:6491118",
+     "url": "https://www.skland.com/article?id=6491118",
+     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试",
+     "author": "老咕噜",
+     "date": "2026-11-16",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "前期尽早升至3本，抓取空弦、云迹、霍尔海雅、黑键、华法林叠加精灵盟约层数。",
+     "quote": "前期：早升3，抓空弦、云迹、雅雅、黑键、华法林叠精灵层数"
+    },
+    {
+     "postId": "skland:6491118",
+     "url": "https://www.skland.com/article?id=6491118",
+     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试",
+     "author": "老咕噜",
+     "date": "2026-11-16",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "中期视经济与对子情况平稳升至5本，在前排抗住的前提下尽量多上叠层干员。",
+     "quote": "中期：根据经济情况和抓对子情况慢慢升5，前排顶得住的情况下尽可能多上叠层干员"
+    },
+    {
+     "postId": "skland:6491118",
+     "url": "https://www.skland.com/article?id=6491118",
+     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试",
+     "author": "老咕噜",
+     "date": "2026-11-16",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "后期无需升6本，达成3精准2灵巧2聚合即算成型，远程任选主C且空弦担任副C。",
+     "quote": "后期：不用升6，够3精准2灵巧2聚合就算成型，主c自己从远程干员里选（注意站位能吃到灵巧攻速就行），空弦副c"
+    },
+    {
+     "postId": "skland:6491118",
+     "url": "https://www.skland.com/article?id=6491118",
+     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试",
+     "author": "老咕噜",
+     "date": "2026-11-16",
+     "platform": "森空岛",
+     "type": "mechanic",
+     "statement": "精灵体系能应对飞行、频次、损伤与折射怪，遇到隐匿敌人可开启奥术反隐对策。",
+     "quote": "不怕飞行、频次、损伤和折射怪，隐匿怪有点难打但可以考虑开奥数反隐"
+    },
+    {
+     "postId": "skimg2:6491118_0",
+     "url": "https://www.skland.com/article?id=6491118",
+     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试（图片 AI 转录）",
+     "author": "老咕噜",
+     "date": "2026-11-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "bond_opinion",
+     "statement": "3精准提供的30%无视防御配合陈策论的弱点伤害，能轻松在前期兜底打伤害。",
+     "quote": "陈策论的弱点伤害+3精准的30%无视防御，轻松兜底打伤害"
+    },
+    {
+     "postId": "skimg2:6491118_0",
+     "url": "https://www.skland.com/article?id=6491118",
+     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试（图片 AI 转录）",
+     "author": "老咕噜",
+     "date": "2026-11-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "空弦是无核心精灵体系的主C，只要开出3精准加空弦即可稳住兜底，副C可配吃精准灵巧加成的真群伤干员谬因。",
+     "quote": "主c空弦，副c可以带个谬因（真群伤，还可以吃到精准灵巧加成"
+    },
+    {
+     "postId": "skimg2:6491118_0",
+     "url": "https://www.skland.com/article?id=6491118",
+     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试（图片 AI 转录）",
+     "author": "老咕噜",
+     "date": "2026-11-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "前期叠层可多上叠层干员、少上输出干员，开出3精准加空弦即可稳妥兜底。",
+     "quote": "前期叠层可以多上点叠层干员，少上输出干员，只要开了3精准+空弦基本随便兜底"
+    }
+   ],
+   "evidence": [
+    "无核心精灵：流派名「精灵」=精准+灵巧（精=精准，灵=灵巧）。[skland:6491118]：\"够3精准2灵巧2聚合就算成型\"；策略\"带陈\"→发起人陈→「以己之长」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6491118",
+     "ref": "skland:6491118"
     }
    ]
   },
@@ -1715,6 +2020,114 @@
     {
      "sourceId": "src-skland-6502830",
      "ref": "skland:6502830"
+    }
+   ]
+  },
+  {
+   "id": "multi.skillful_yan.band_closeout",
+   "name": "灵巧炎",
+   "aliases": [],
+   "bondIds": [
+    "bond.yanShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": "strat.band_closeout",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6520766",
+     "url": "https://www.skland.com/article?id=6520766",
+     "title": "记录帖（自用）·卫三期目标阵容",
+     "author": "难于上西天",
+     "date": "2026-11-27",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "灵巧炎关键策略是搜4碰5、华法琳进阶或找到阿米娅碰6找转职球，道中用华法琳、仇白、余、风絮、塞雷娅、阿米娅、Mon3tr和夕。",
+     "quote": "灵巧炎： 关键策略： 搜4碰5，ff0进阶/找到阿米娅就碰6找转职球"
+    },
+    {
+     "postId": "skland:6520766",
+     "url": "https://www.skland.com/article?id=6520766",
+     "title": "记录帖（自用）·卫三期目标阵容",
+     "author": "难于上西天",
+     "date": "2026-11-27",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "灵巧炎打最终BOSS用华法琳、仇白、火陈、逻各斯、夕、风絮、塞雷娅、阿米娅，仇白1技能奥术转、塞雷娅3技能饮料、风絮减阻挡。",
+     "quote": "最终boss： 华法琳 仇白 火陈 逻各斯 夕 风絮 塞雷娅 阿米娅 仇白1奥术转，塞雷娅3饮料，风絮减阻挡"
+    },
+    {
+     "postId": "skland:6501057",
+     "url": "https://www.skland.com/article?id=6501057",
+     "title": "卫戍望攻略，高下限，保底400+炎，150+聚合，100+坚守，boss+兜底",
+     "author": "清茶一湖",
+     "date": "2026-11-20",
+     "platform": "森空岛",
+     "type": "mechanic",
+     "statement": "六炎召唤物炎佑继承所有炎干员30%攻击与生命，法伤可观且配合聚合回血与坚守抗线。",
+     "quote": "炎佑（炎区）作为六炎的召唤物继承所有炎干员30%攻击和生命值，可以打出不俗的法伤"
+    },
+    {
+     "postId": "skimg2:6490933_3",
+     "url": "https://www.skland.com/article?id=6490933",
+     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
+     "author": "在修铁钳号",
+     "date": "2026-11-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "mechanic",
+     "statement": "华法琳对准仇白以加速灵巧叠层，塞雷娅对准风絮以提供额外盟约叠层。",
+     "quote": "「华法琳」对着「仇白」 「塞雷娅」对着「风絮」"
+    },
+    {
+     "postId": "skimg2:6490933_2",
+     "url": "https://www.skland.com/article?id=6490933",
+     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
+     "author": "在修铁钳号",
+     "date": "2026-11-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "economy",
+     "statement": "第5回合按收1元悬赏算有9元资金，此时拜松消耗降为5元，可买1人刷1-2次再使用。",
+     "quote": "按收了1块钱悬赏来算 本回合为9块钱资金  \n此时拜松策略的消耗降低到5  \n\n此时买1个干员 刷1/2次 再使用策略"
+    },
+    {
+     "postId": "skimg2:6490933_0",
+     "url": "https://www.skland.com/article?id=6490933",
+     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
+     "author": "在修铁钳号",
+     "date": "2026-11-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "灵巧炎通过拜松策略大量获取干员吃满风絮叠层，华法琳与仇白叠灵巧，余保证道中战力。",
+     "quote": "通过大量获得干员吃满『风絮』叠层"
+    },
+    {
+     "postId": "skimg2:6490933_0",
+     "url": "https://www.skland.com/article?id=6490933",
+     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
+     "author": "在修铁钳号",
+     "date": "2026-11-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "strategy_opinion",
+     "statement": "拜松策略消耗每回合减1，可获得调度中心全部干员且用后重置，简单无脑超高层数。",
+     "quote": "点击使用（消耗9）\n  获得当前调度中心中的所有干员\n  每回合休整期结束时指令消耗资金-1\n  使用后指令重置并可再次使用"
+    }
+   ],
+   "evidence": [
+    "灵巧炎：流派名「灵巧」+「炎」。[skimg2:6490933_0]：\"通过拜松策略大量获取干员吃满风絮叠层\"→发起人拜松→「打包速递」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6520766",
+     "ref": "skland:6520766"
+    },
+    {
+     "sourceId": "src-skland-6501057",
+     "ref": "skland:6501057"
+    },
+    {
+     "sourceId": "src-skland-6490933",
+     "ref": "skimg2:6490933_3"
     }
    ]
   },
@@ -2368,96 +2781,6 @@
    ]
   },
   {
-   "id": "multi.doc_preci_skillful.band_weakness",
-   "name": "无核心精灵",
-   "aliases": [],
-   "bondIds": [
-    "bond.preciShip",
-    "bond.skillfulShip",
-    "bond.docShip"
-   ],
-   "strategyId": "strat.band_weakness",
-   "conversions": [],
-   "claims": [
-    {
-     "postId": "skland:6491118",
-     "url": "https://www.skland.com/article?id=6491118",
-     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试",
-     "author": "老咕噜",
-     "date": "2026-11-16",
-     "platform": "森空岛",
-     "type": "archetype",
-     "statement": "无核心精灵流派主C可任选远程干员，完全不吃ban位，容错率高。",
-     "quote": "任何远程都能吃到精准灵巧，所以主c可以任选远程（个人感觉强力击ew或者谬因好用一些），而且无核心阵容不吃ban位"
-    },
-    {
-     "postId": "skland:6491118",
-     "url": "https://www.skland.com/article?id=6491118",
-     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试",
-     "author": "老咕噜",
-     "date": "2026-11-16",
-     "platform": "森空岛",
-     "type": "strategy_opinion",
-     "statement": "陈策略提供弱点伤害，配合精准盟约30%无视防御，具有极强的兜底能力。",
-     "quote": "策略带陈，陈的弱点伤害+精准30%的无视防御，兜底的神"
-    },
-    {
-     "postId": "skland:6491118",
-     "url": "https://www.skland.com/article?id=6491118",
-     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试",
-     "author": "老咕噜",
-     "date": "2026-11-16",
-     "platform": "森空岛",
-     "type": "timeline",
-     "statement": "前期尽早升至3本，抓取空弦、云迹、霍尔海雅、黑键、华法林叠加精灵盟约层数。",
-     "quote": "前期：早升3，抓空弦、云迹、雅雅、黑键、华法林叠精灵层数"
-    },
-    {
-     "postId": "skland:6491118",
-     "url": "https://www.skland.com/article?id=6491118",
-     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试",
-     "author": "老咕噜",
-     "date": "2026-11-16",
-     "platform": "森空岛",
-     "type": "timeline",
-     "statement": "中期视经济与对子情况平稳升至5本，在前排抗住的前提下尽量多上叠层干员。",
-     "quote": "中期：根据经济情况和抓对子情况慢慢升5，前排顶得住的情况下尽可能多上叠层干员"
-    },
-    {
-     "postId": "skland:6491118",
-     "url": "https://www.skland.com/article?id=6491118",
-     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试",
-     "author": "老咕噜",
-     "date": "2026-11-16",
-     "platform": "森空岛",
-     "type": "timeline",
-     "statement": "后期无需升6本，达成3精准2灵巧2聚合即算成型，远程任选主C且空弦担任副C。",
-     "quote": "后期：不用升6，够3精准2灵巧2聚合就算成型，主c自己从远程干员里选（注意站位能吃到灵巧攻速就行），空弦副c"
-    },
-    {
-     "postId": "skland:6491118",
-     "url": "https://www.skland.com/article?id=6491118",
-     "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试",
-     "author": "老咕噜",
-     "date": "2026-11-16",
-     "platform": "森空岛",
-     "type": "mechanic",
-     "statement": "精灵体系能应对飞行、频次、损伤与折射怪，遇到隐匿敌人可开启奥术反隐对策。",
-     "quote": "不怕飞行、频次、损伤和折射怪，隐匿怪有点难打但可以考虑开奥数反隐"
-    }
-   ],
-   "evidence": [
-    "无核心精灵：流派名「精灵」=精准+灵巧（精=精准，灵=灵巧）。[skland:6491118]：\"够3精准2灵巧2聚合就算成型\"；策略\"带陈\"→发起人陈→「以己之长」。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-skland-6491118",
-     "ref": "skland:6491118"
-    }
-   ]
-  },
-  {
    "id": "multi.doc_egir_skillful.band_mech",
    "name": "无字荣名阿戈尔流",
    "aliases": [],
@@ -2847,6 +3170,110 @@
    ]
   },
   {
+   "id": "multi.indom_ursus.band_mech",
+   "name": "森蚺大丑砾999乌萨斯",
+   "aliases": [
+    "乌萨斯大丑"
+   ],
+   "bondIds": [
+    "bond.ursusShip",
+    "bond.indomShip"
+   ],
+   "strategyId": "strat.band_mech",
+   "conversions": [
+    {
+     "op": "暴躁铁皮",
+     "opId": null,
+     "bondId": "bond.ursusShip",
+     "quote": "后期乌萨斯转职给大丑",
+     "postId": "skimg2:6517363_0"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skimg2:6517363_0",
+     "url": "https://www.skland.com/article?id=6517363",
+     "title": "乌萨斯大丑攻略一图流（图片 AI 转录）",
+     "author": "羽影",
+     "date": "2026-11-26",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "乌萨斯大丑需开出6乌萨斯和3不屈（2不屈亦可），后期将乌萨斯转职给暴躁铁皮。",
+     "quote": "我们开出6乌萨斯，三不屈是最好的，二不屈也可以，后期乌萨斯转职给大丑"
+    },
+    {
+     "postId": "skimg2:6517363_0",
+     "url": "https://www.skland.com/article?id=6517363",
+     "title": "乌萨斯大丑攻略一图流（图片 AI 转录）",
+     "author": "羽影",
+     "date": "2026-11-26",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "乌萨斯大丑前2至8波次去找精锐砾叠不屈，找到后升本，不推荐去赌电话。",
+     "quote": "前2-8波次去找精锐砾去叠不屈，找到升本，电话不推荐去赌"
+    },
+    {
+     "postId": "skimg2:6517363_0",
+     "url": "https://www.skland.com/article?id=6517363",
+     "title": "乌萨斯大丑攻略一图流（图片 AI 转录）",
+     "author": "羽影",
+     "date": "2026-11-26",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "乌萨斯大丑后期可拿博士投影，用空弦、渡桥等叠层干员给折桠叠层，备战席放远见和奇迹干员。",
+     "quote": "后期可以拿博士投影，空弦渡桥这些叠层干员可以给折桠叠层，备战席可以放远见奇迹干员"
+    },
+    {
+     "postId": "skimg2:6476155_1",
+     "url": "https://www.skland.com/article?id=6476155",
+     "title": "爱砾TV最新力作！——大丑砾999乌萨斯（图片 AI 转录）",
+     "author": "泰拉生鲜研究所",
+     "date": "2026-11-11",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "mechanic",
+     "statement": "大丑开技能会攻击我方单位，砾必须站在大丑前两格内以保证持续被击倒叠层。",
+     "quote": "让砾站在大丑的前两格内\n保证砾一直被击倒叠层"
+    },
+    {
+     "postId": "skimg2:6476155_1",
+     "url": "https://www.skland.com/article?id=6476155",
+     "title": "爱砾TV最新力作！——大丑砾999乌萨斯（图片 AI 转录）",
+     "author": "泰拉生鲜研究所",
+     "date": "2026-11-11",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "前期紧盯不屈，2回合升2本刷砾，砾精二或有两只后升本，最晚8回合升本。",
+     "quote": "前期就盯着不屈抓，二回合升二本，开始刷牌找砾。\n砾精二或者有两只后就可以升本了。（最晚八回合"
+    },
+    {
+     "postId": "skimg2:6476155_1",
+     "url": "https://www.skland.com/article?id=6476155",
+     "title": "爱砾TV最新力作！——大丑砾999乌萨斯（图片 AI 转录）",
+     "author": "泰拉生鲜研究所",
+     "date": "2026-11-11",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "升本后3阶刷瑕光与风丸，4阶刷玛恩纳与赫拉格，上6阶刷塔露拉与缪尔赛思拿转职。",
+     "quote": "升本后在三阶刷瑕光和任意不屈（最好风丸），\n四阶刷玛恩纳和赫拉格（赫拉格换其他乌萨斯都行），\n之后上六刷塔露拉和缪尔赛思"
+    }
+   ],
+   "evidence": [
+    "森蚺大丑砾999乌萨斯：依据流派名含乌萨斯，且[skimg2:6476155_1]提及「前期就盯着不屈抓」与「换其他乌萨斯都行」，盟约为乌萨斯与不屈，策略依据森蚺对应「暴躁铁皮」。",
+    "乌萨斯大丑：依据流派名及[skimg2:6517363_0]「需开出6乌萨斯和3不屈（2不屈亦可），后期将乌萨斯转职给暴躁铁皮」确定盟约与策略「暴躁铁皮」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6476155",
+     "ref": "skimg2:6476155_1"
+    },
+    {
+     "sourceId": "src-skland-6517363",
+     "ref": "skimg2:6517363_0"
+    }
+   ]
+  },
+  {
    "id": "multi.doc_skillful_visi.band_mech",
    "name": "伸展大丑",
    "aliases": [],
@@ -3229,6 +3656,97 @@
    ]
   },
   {
+   "id": "multi.mira_preci_siracusa_visi.band_siracusa",
+   "name": "奇迹叙拉古",
+   "aliases": [],
+   "bondIds": [
+    "bond.siracusaShip",
+    "bond.miraShip",
+    "bond.visiShip",
+    "bond.preciShip"
+   ],
+   "strategyId": "strat.band_siracusa",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1LtsL6iEYT_0",
+     "url": "https://www.bilibili.com/video/BV1LtsL6iEYT",
+     "title": "【卫戍协议：规程】奇迹叙拉古攻略！好运就能C，坏运只能寄（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-15",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "奇迹叙拉古利用奇迹刷新概率不花钱的效果运营，上限高但下限极低；运营差建议转玩叙拉古坚守或叙拉古不屈。",
+     "quote": "在你刷新时有百分之多少的，概率可以让你不需要消耗金币。也就意味着你可以直接白嫖"
+    },
+    {
+     "postId": "biliasr:BV1LtsL6iEYT_0",
+     "url": "https://www.bilibili.com/video/BV1LtsL6iEYT",
+     "title": "【卫戍协议：规程】奇迹叙拉古攻略！好运就能C，坏运只能寄（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-15",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "奇迹叙拉古首选本家裁度（每回合首次刷新给1元）或小裁缝，其次可选贝洛内。",
+     "quote": "但是财度的技能是每回合手术刷新可以给你一块钱。这个技能也是神啊"
+    },
+    {
+     "postId": "biliasr:BV1LtsL6iEYT_0",
+     "url": "https://www.bilibili.com/video/BV1LtsL6iEYT",
+     "title": "【卫戍协议：规程】奇迹叙拉古攻略！好运就能C，坏运只能寄（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-15",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "奇迹叙拉古装备优先萨尔贡浓茶补技力，其次坚守盾、迅捷粮、精准镜及叙拉古正装；叠层优先安洁莉娜、斥罪、四叶和荒芜拉普兰德。",
+     "quote": "装备选择方面,优先级考虑先拿我们的萨尔工农茶。因为这个阵容很缺激励。其实就是我们的结束盾牌加强防御能力"
+    },
+    {
+     "postId": "biliasr:BV1LtsL6iEYT_0",
+     "url": "https://www.bilibili.com/video/BV1LtsL6iEYT",
+     "title": "【卫戍协议：规程】奇迹叙拉古攻略！好运就能C，坏运只能寄（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-15",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "开局1级买2干员升2本后卖1人跳3本，3本优先找3叙拉古加2奇迹，再补2远见2精准。",
+     "quote": "首先开局的话呢,一级买两个干颜,然后这边二级跳本。然后跳完本之后,你卖一个干颜,然后进行三级跳本"
+    },
+    {
+     "postId": "biliasr:BV1LtsL6iEYT_0",
+     "url": "https://www.bilibili.com/video/BV1LtsL6iEYT",
+     "title": "【卫戍协议：规程】奇迹叙拉古攻略！好运就能C，坏运只能寄（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-15",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "叙拉古叠层超45且6至8回合升本；小裁缝先4本搜安洁莉娜凑6叙拉古、11回合上5本找贝洛内，非本家直接5本找荒芜拉普兰德。",
+     "quote": "且旭拉骨本家叠层超过45以上。然后且回合数来到6到8回的时候,咱们就可以开始升本了"
+    },
+    {
+     "postId": "biliasr:BV1LtsL6iEYT_0",
+     "url": "https://www.bilibili.com/video/BV1LtsL6iEYT",
+     "title": "【卫戍协议：规程】奇迹叙拉古攻略！好运就能C，坏运只能寄（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-15",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "后期可用叙拉古正装配合缪尔赛思将遥、灼煌等强力干员批进叙拉古体系补充输出。",
+     "quote": "你可以通过批发，叙拉谷症状家,妙尔赛斯的环境下去批发尹格莱西,或者是别的一些阵容干员,比如说窑啊,或者说是我们的酌黄这类的干员"
+    }
+   ],
+   "evidence": [
+    "奇迹叙拉古：依据流派名及[biliasr:BV1LtsL6iEYT_0]「3本优先找3叙拉古加2奇迹，再补2远见2精准」确定盟约，并依据[biliasr:BV1LtsL6iEYT_0]「首选本家裁度（每回合首次刷新给1元）」对应策略「量体裁衣」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1LtsL6iEYT",
+     "ref": "biliasr:BV1LtsL6iEYT_0"
+    }
+   ]
+  },
+  {
    "id": "multi.doc_kjerag_preci_sargon_skillful.band_damaztic",
    "name": "大变精灵谢",
    "aliases": [],
@@ -3393,92 +3911,10 @@
    ]
   },
   {
-   "id": "multi.skillful_yan.band_closeout",
-   "name": "灵巧炎",
-   "aliases": [],
-   "bondIds": [
-    "bond.yanShip",
-    "bond.skillfulShip"
-   ],
-   "strategyId": "strat.band_closeout",
-   "conversions": [],
-   "claims": [
-    {
-     "postId": "skland:6501057",
-     "url": "https://www.skland.com/article?id=6501057",
-     "title": "卫戍望攻略，高下限，保底400+炎，150+聚合，100+坚守，boss+兜底",
-     "author": "清茶一湖",
-     "date": "2026-11-20",
-     "platform": "森空岛",
-     "type": "mechanic",
-     "statement": "六炎召唤物炎佑继承所有炎干员30%攻击与生命，法伤可观且配合聚合回血与坚守抗线。",
-     "quote": "炎佑（炎区）作为六炎的召唤物继承所有炎干员30%攻击和生命值，可以打出不俗的法伤"
-    },
-    {
-     "postId": "skimg2:6490933_3",
-     "url": "https://www.skland.com/article?id=6490933",
-     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
-     "author": "在修铁钳号",
-     "date": "2026-11-16",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "mechanic",
-     "statement": "华法琳对准仇白以加速灵巧叠层，塞雷娅对准风絮以提供额外盟约叠层。",
-     "quote": "「华法琳」对着「仇白」 「塞雷娅」对着「风絮」"
-    },
-    {
-     "postId": "skimg2:6490933_2",
-     "url": "https://www.skland.com/article?id=6490933",
-     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
-     "author": "在修铁钳号",
-     "date": "2026-11-16",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "economy",
-     "statement": "第5回合按收1元悬赏算有9元资金，此时拜松消耗降为5元，可买1人刷1-2次再使用。",
-     "quote": "按收了1块钱悬赏来算 本回合为9块钱资金  \n此时拜松策略的消耗降低到5  \n\n此时买1个干员 刷1/2次 再使用策略"
-    },
-    {
-     "postId": "skimg2:6490933_0",
-     "url": "https://www.skland.com/article?id=6490933",
-     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
-     "author": "在修铁钳号",
-     "date": "2026-11-16",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "archetype",
-     "statement": "灵巧炎通过拜松策略大量获取干员吃满风絮叠层，华法琳与仇白叠灵巧，余保证道中战力。",
-     "quote": "通过大量获得干员吃满『风絮』叠层"
-    },
-    {
-     "postId": "skimg2:6490933_0",
-     "url": "https://www.skland.com/article?id=6490933",
-     "title": "「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录）",
-     "author": "在修铁钳号",
-     "date": "2026-11-16",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "strategy_opinion",
-     "statement": "拜松策略消耗每回合减1，可获得调度中心全部干员且用后重置，简单无脑超高层数。",
-     "quote": "点击使用（消耗9）\n  获得当前调度中心中的所有干员\n  每回合休整期结束时指令消耗资金-1\n  使用后指令重置并可再次使用"
-    }
-   ],
-   "evidence": [
-    "灵巧炎：流派名「灵巧」+「炎」。[skimg2:6490933_0]：\"通过拜松策略大量获取干员吃满风絮叠层\"→发起人拜松→「打包速递」。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-skland-6501057",
-     "ref": "skland:6501057"
-    },
-    {
-     "sourceId": "src-skland-6490933",
-     "ref": "skimg2:6490933_3"
-    }
-   ]
-  },
-  {
    "id": "multi.indom_kazimierz.band_mech",
-   "name": "二本不屈森蚺流",
+   "name": "森蚺大丑卡西米尔",
    "aliases": [
-    "森蚺大丑卡西米尔"
+    "二本不屈森蚺流"
    ],
    "bondIds": [
     "bond.kazimierzShip",
@@ -3550,12 +3986,12 @@
    "confidence": "D",
    "sources": [
     {
-     "sourceId": "src-bili-BV1U5WS6JEZJ",
-     "ref": "biliasr:BV1U5WS6JEZJ_0"
-    },
-    {
      "sourceId": "src-bili-BV1eCWm6QEvd",
      "ref": "biliasr:BV1eCWm6QEvd_0"
+    },
+    {
+     "sourceId": "src-bili-BV1U5WS6JEZJ",
+     "ref": "biliasr:BV1U5WS6JEZJ_0"
     }
    ]
   },
@@ -4075,96 +4511,6 @@
    ]
   },
   {
-   "id": "multi.victoria_yan.band_closeout",
-   "name": "炎维",
-   "aliases": [],
-   "bondIds": [
-    "bond.yanShip",
-    "bond.victoriaShip"
-   ],
-   "strategyId": "strat.band_closeout",
-   "conversions": [
-    {
-     "op": "火陈",
-     "opId": null,
-     "bondId": "bond.victoriaShip",
-     "quote": "火陈转职维多利亚",
-     "postId": "skland:6510965"
-    }
-   ],
-   "claims": [
-    {
-     "postId": "skland:6514315",
-     "url": "https://www.skland.com/article?id=6514315",
-     "title": "卫戍协议规程（鬼惩）-炎维参考",
-     "author": "盘子logan",
-     "date": "2026-11-25",
-     "platform": "森空岛",
-     "type": "archetype",
-     "statement": "炎维（常搭配拜松策略）以维多利亚独立乘区服务大炎主C为核心，通常不上六本也不开6炎，肉度高、不吃手法且不易暴毙。",
-     "quote": "核心思路：让维的独立乘区服务于炎加大c ，这套通常不上六本，6炎更是别开"
-    },
-    {
-     "postId": "skland:6514315",
-     "url": "https://www.skland.com/article?id=6514315",
-     "title": "卫戍协议规程（鬼惩）-炎维参考",
-     "author": "盘子logan",
-     "date": "2026-11-25",
-     "platform": "森空岛",
-     "type": "operator_value",
-     "statement": "炎维体系中输出核心火陈断档第一，其次为仇白，老鲤是抓不到火陈时的妥协解。",
-     "quote": "炎输出核心：火陈断档第一，仇白，老鲤（妥协解"
-    },
-    {
-     "postId": "skland:6514315",
-     "url": "https://www.skland.com/article?id=6514315",
-     "title": "卫戍协议规程（鬼惩）-炎维参考",
-     "author": "盘子logan",
-     "date": "2026-11-25",
-     "platform": "森空岛",
-     "type": "operator_value",
-     "statement": "炎维中风絮与余负责叠炎（余配不退者保护系统极肉），dj叠维，塞雷娅对dj兼顾肉度与叠层，华法琳对一技能仇白叠副盟约。",
-     "quote": "炎叠层核心：风絮，余（装了不退者保护系统后肉的吓人"
-    },
-    {
-     "postId": "skland:6514315",
-     "url": "https://www.skland.com/article?id=6514315",
-     "title": "卫戍协议规程（鬼惩）-炎维参考",
-     "author": "盘子logan",
-     "date": "2026-11-25",
-     "platform": "森空岛",
-     "type": "bond_opinion",
-     "statement": "炎维优势是肉度极高且不需刻意凑三坚守；缺点是远见奇迹等经济不好叠，且副输出盟约只有灵巧、缺乏奥术精准迅捷。",
-     "quote": "优势是超绝肉度，三坚守都不用特意凑，余dj一个叠炎一个叠维，塞对着dj肉度叠层双收"
-    },
-    {
-     "postId": "skland:6510965",
-     "url": "https://www.skland.com/article?id=6510965",
-     "title": "卫戍协议炎盟约攻略 四个维度拆解构筑",
-     "author": "抱被囚眠",
-     "date": "2026-11-24",
-     "platform": "森空岛",
-     "type": "archetype",
-     "statement": "炎维流派通过火陈转职维多利亚并加入烛煌追求更高上限，刚需转职球及投资人、远见支撑经济，建议用变形者集群或昆图斯策略，不推荐新手使用。",
-     "quote": "选择炎维玩法，为火陈转职维，终端可额外加入烛煌，运营较为深邃、吃运"
-    }
-   ],
-   "evidence": [
-    "炎维：流派名「炎维」及[skland:6514315]明确为炎与维多利亚且常搭配拜松策略（对应「打包速递」），[skland:6510965]亦建议变形者集群或昆图斯策略。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-skland-6514315",
-     "ref": "skland:6514315"
-    },
-    {
-     "sourceId": "src-skland-6510965",
-     "ref": "skland:6510965"
-    }
-   ]
-  },
-  {
    "id": "multi.deput_egir.band_clementia",
    "name": "助力阿戈尔",
    "aliases": [],
@@ -4239,6 +4585,86 @@
     {
      "sourceId": "src-bili-BV1qDyYzpEys",
      "ref": "biliasr:BV1qDyYzpEys_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_kjerag_preci_skillful",
+   "name": "精灵奥谢拉格",
+   "aliases": [],
+   "bondIds": [
+    "bond.kjeragShip",
+    "bond.preciShip",
+    "bond.skillfulShip",
+    "bond.arcaneShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skimg2:6498391_0",
+     "url": "https://www.skland.com/article?id=6498391",
+     "title": "精灵奥谢拉格 适配多种经济类盟约（图片 AI 转录）",
+     "author": "执剑抚倾颜",
+     "date": "2026-11-19",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "精灵奥谢拉格体系以谢拉格、精准、灵巧、奥术等盟约为核心构筑。",
+     "quote": "卫戍协议 精灵奥谢拉格"
+    },
+    {
+     "postId": "skimg2:6498391_0",
+     "url": "https://www.skland.com/article?id=6498391",
+     "title": "精灵奥谢拉格 适配多种经济类盟约（图片 AI 转录）",
+     "author": "执剑抚倾颜",
+     "date": "2026-11-19",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "ban",
+     "statement": "精灵奥谢拉格阵容中，精准和奥术最多只能被ban一个，否则根本叠不起来。",
+     "quote": "精准奥术最多ban一个，否则根本叠不起来"
+    },
+    {
+     "postId": "skimg2:6498391_0",
+     "url": "https://www.skland.com/article?id=6498391",
+     "title": "精灵奥谢拉格 适配多种经济类盟约（图片 AI 转录）",
+     "author": "执剑抚倾颜",
+     "date": "2026-11-19",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "前期先抓云迹和谢拉格等精灵奥对子开出精准+灵巧+奥术，除非压力大否则二精准即可。",
+     "quote": "前期先抓需要的精灵奥对子，推荐云迹和谢拉格干员，先开出精灵奥，前期除非压力大，否则二精准就够了"
+    },
+    {
+     "postId": "skimg2:6498391_0",
+     "url": "https://www.skland.com/article?id=6498391",
+     "title": "精灵奥谢拉格 适配多种经济类盟约（图片 AI 转录）",
+     "author": "执剑抚倾颜",
+     "date": "2026-11-19",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "四回合升三本，六回合升四本抓霍尔海雅（雅雅），若两回合内没精二直接升五本抓凛御银灰、圣聆初雪和佩佩叠层。",
+     "quote": "四回合升三，六回合升四抓雅雅，雅雅两回合没精二直接升五抓银灰，圣初和佩佩，之后就是爽爽叠层"
+    },
+    {
+     "postId": "skimg2:6498391_0",
+     "url": "https://www.skland.com/article?id=6498391",
+     "title": "精灵奥谢拉格 适配多种经济类盟约（图片 AI 转录）",
+     "author": "执剑抚倾颜",
+     "date": "2026-11-19",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "mechanic",
+     "statement": "精灵奥谢拉格阵容唯一刚需的装备是六星精灵球。",
+     "quote": "这套唯一需要的就是六星精灵球"
+    }
+   ],
+   "evidence": [
+    "精灵奥谢拉格：依据流派名缩写「精灵奥」及[skimg2:6498391_0]「以谢拉格、精准、灵巧、奥术等盟约为核心构筑」确定盟约，原文未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6498391",
+     "ref": "skimg2:6498391_0"
     }
    ]
   },
@@ -5344,62 +5770,6 @@
     {
      "sourceId": "src-bili-BV1EWW36fEZs",
      "ref": "biliasr:BV1EWW36fEZs_0"
-    }
-   ]
-  },
-  {
-   "id": "multi.indom_ursus.band_mech",
-   "name": "森蚺大丑砾999乌萨斯",
-   "aliases": [],
-   "bondIds": [
-    "bond.ursusShip",
-    "bond.indomShip"
-   ],
-   "strategyId": "strat.band_mech",
-   "conversions": [],
-   "claims": [
-    {
-     "postId": "skimg2:6476155_1",
-     "url": "https://www.skland.com/article?id=6476155",
-     "title": "爱砾TV最新力作！——大丑砾999乌萨斯（图片 AI 转录）",
-     "author": "泰拉生鲜研究所",
-     "date": "2026-11-11",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "mechanic",
-     "statement": "大丑开技能会攻击我方单位，砾必须站在大丑前两格内以保证持续被击倒叠层。",
-     "quote": "让砾站在大丑的前两格内\n保证砾一直被击倒叠层"
-    },
-    {
-     "postId": "skimg2:6476155_1",
-     "url": "https://www.skland.com/article?id=6476155",
-     "title": "爱砾TV最新力作！——大丑砾999乌萨斯（图片 AI 转录）",
-     "author": "泰拉生鲜研究所",
-     "date": "2026-11-11",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "timeline",
-     "statement": "前期紧盯不屈，2回合升2本刷砾，砾精二或有两只后升本，最晚8回合升本。",
-     "quote": "前期就盯着不屈抓，二回合升二本，开始刷牌找砾。\n砾精二或者有两只后就可以升本了。（最晚八回合"
-    },
-    {
-     "postId": "skimg2:6476155_1",
-     "url": "https://www.skland.com/article?id=6476155",
-     "title": "爱砾TV最新力作！——大丑砾999乌萨斯（图片 AI 转录）",
-     "author": "泰拉生鲜研究所",
-     "date": "2026-11-11",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "timeline",
-     "statement": "升本后3阶刷瑕光与风丸，4阶刷玛恩纳与赫拉格，上6阶刷塔露拉与缪尔赛思拿转职。",
-     "quote": "升本后在三阶刷瑕光和任意不屈（最好风丸），\n四阶刷玛恩纳和赫拉格（赫拉格换其他乌萨斯都行），\n之后上六刷塔露拉和缪尔赛思"
-    }
-   ],
-   "evidence": [
-    "森蚺大丑砾999乌萨斯：依据流派名含乌萨斯，且[skimg2:6476155_1]提及「前期就盯着不屈抓」与「换其他乌萨斯都行」，盟约为乌萨斯与不屈，策略依据森蚺对应「暴躁铁皮」。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-skland-6476155",
-     "ref": "skimg2:6476155_1"
     }
    ]
   },
