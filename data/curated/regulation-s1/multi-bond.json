@@ -4,9 +4,9 @@
   "from": "updates.json claims + raw/community/multi_bond/agy_archetypes.json (claude-sonnet-4-6, 2026-11-21)",
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
-   "bond": 7,
+   "bond": 8,
    "strategy": 6,
-   "noClaims": 38,
+   "noClaims": 42,
    "conversion": 1
   }
  },
@@ -223,6 +223,10 @@
      "ref": "biliasr:BV1LT1AzNEd3_0"
     },
     {
+     "sourceId": "src-bili-BV1rtWi6AEua",
+     "ref": "biliasr:BV1rtWi6AEua_0"
+    },
+    {
      "sourceId": "src-bili-BV1j1W96yEQ5",
      "ref": "biliasr:BV1j1W96yEQ5_0"
     },
@@ -233,10 +237,210 @@
     {
      "sourceId": "src-bili-BV1KmsL6XEH8",
      "ref": "biliasr:BV1KmsL6XEH8_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_preci_skillful.band_mech",
+   "name": "精灵奥",
+   "aliases": [
+    "森蚺精灵奥"
+   ],
+   "bondIds": [
+    "bond.preciShip",
+    "bond.skillfulShip",
+    "bond.arcaneShip"
+   ],
+   "strategyId": "strat.band_mech",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6522512",
+     "url": "https://www.skland.com/article?id=6522512",
+     "title": "迷迭香＞鸿雪，弦=逻？精灵考聊个人理解",
+     "author": "拾夜磕",
+     "date": "2026-11-28",
+     "platform": "森空岛",
+     "type": "bond_opinion",
+     "statement": "规程版本主盟约式微而小盟约崛起，如三精准可视为对全体远程干员生效的核心主盟约，常组精灵奥。",
+     "quote": "例如三精准，就可以视为一种对于全部远程干员生效的主盟约。在此基础上，我们可以进行更为自由的构筑，例如最经典的精灵奥"
     },
     {
-     "sourceId": "src-bili-BV1rtWi6AEua",
-     "ref": "biliasr:BV1rtWi6AEua_0"
+     "postId": "skland:6522512",
+     "url": "https://www.skland.com/article?id=6522512",
+     "title": "迷迭香＞鸿雪，弦=逻？精灵考聊个人理解",
+     "author": "拾夜磕",
+     "date": "2026-11-28",
+     "platform": "森空岛",
+     "type": "ban",
+     "statement": "判断流派能否玩关键看核心干员而非单看盟约Ban位，如霍尔海雅之于精灵奥、承曦格雷伊之于六镜大丑。",
+     "quote": "首先我认为并非一个盟约被ban了就是不能玩，因素是复杂的，具体的干员是否被ban还是最重要的。 例如雅雅之于精奥，电狗之于六镜大丑"
+    },
+    {
+     "postId": "skland:6522512",
+     "url": "https://www.skland.com/article?id=6522512",
+     "title": "迷迭香＞鸿雪，弦=逻？精灵考聊个人理解",
+     "author": "拾夜磕",
+     "date": "2026-11-28",
+     "platform": "森空岛",
+     "type": "ban",
+     "statement": "精灵奥看Ban位重点看空弦/迷迭香/鸿雪（精准）、帕拉斯/佩佩（灵巧，全Ban难玩）和霍尔海雅/逻各斯（奥术）。",
+     "quote": "关于精准的ban位我会主要看三张卡是否被ban，空弦，迷迭香与鸿雪"
+    },
+    {
+     "postId": "skland:6522512",
+     "url": "https://www.skland.com/article?id=6522512",
+     "title": "迷迭香＞鸿雪，弦=逻？精灵考聊个人理解",
+     "author": "拾夜磕",
+     "date": "2026-11-28",
+     "platform": "森空岛",
+     "type": "ban",
+     "statement": "若萨尔贡大盟约被Ban，即便精准和灵巧未显示被Ban，佩佩和鸿雪两张叠层核心也无法在牌库刷到。",
+     "quote": "拥有佩佩鸿雪两大叠层手，如果被ban，即便副盟约显示未ban，上述两位干员也无法被d到"
+    },
+    {
+     "postId": "skland:6522512",
+     "url": "https://www.skland.com/article?id=6522512",
+     "title": "迷迭香＞鸿雪，弦=逻？精灵考聊个人理解",
+     "author": "拾夜磕",
+     "date": "2026-11-28",
+     "platform": "森空岛",
+     "type": "bond_opinion",
+     "statement": "精灵奥可在萨尔贡未被Ban时抓取佩佩和鸿雪叠层，但自身没必要刻意去叠萨尔贡层数。",
+     "quote": "由于萨尔贡有我们需要的佩佩与鸿雪，一方面没有被ban代表着更多的抓牌"
+    },
+    {
+     "postId": "skland:6522512",
+     "url": "https://www.skland.com/article?id=6522512",
+     "title": "迷迭香＞鸿雪，弦=逻？精灵考聊个人理解",
+     "author": "拾夜磕",
+     "date": "2026-11-28",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "在均未精锐情况下，迷迭香配合帕拉斯或罗比菈塔可触发助力盟约，整体强度高出鸿雪一档。",
+     "quote": "助力其实是一个比较不错的盟约，迷迭香的强度因为助力所以高了一档，使得她在我心中的强度完爆鸿雪（均未精锐下"
+    },
+    {
+     "postId": "skland:6522512",
+     "url": "https://www.skland.com/article?id=6522512",
+     "title": "迷迭香＞鸿雪，弦=逻？精灵考聊个人理解",
+     "author": "拾夜磕",
+     "date": "2026-11-28",
+     "platform": "森空岛",
+     "type": "bond_opinion",
+     "statement": "精灵奥可以在整备区挂远见，同时上阵空弦慢慢吃收益或快速叠层打钱。",
+     "quote": "整备区挂远见，上阵空弦慢慢吃收益或者暴力叠都很舒服"
+    },
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "前期拿高质牌过渡，升三本后追精准、灵巧、奥术并抓聚合，靠合对子凑四本干员再升四本。",
+     "quote": "前期抓高质牌过度，升三本之后开始追精准灵巧奥术，顺便抓一些聚合 至少开出二精准二奥术，且靠合对子合出四本的精准或者奥术干员再考虑上四本"
+    },
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "霍尔海雅是精灵奥核心枢纽，有她才能同时凑齐三精准三奥术三聚合，被ban则不建议玩。",
+     "quote": "霍尔海雅很关键，被搬了不建议玩。有她才能开出三精准三奥术三聚合，除非你有转职"
+    },
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "艾雅法拉佩戴两个精准镜后伤害完全溢出；空弦在精准体系中伤害表现尚可。",
+     "quote": "带两个精准镜的话，小羊伤害就已经完全溢出了，空弦伤害也还可以看"
+    },
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "bond_opinion",
+     "statement": "打高伤害BOSS时道中可放弃的三聚合必不可少，否则容易被秒；有瑶或夜莺协防时二聚合也够。",
+     "quote": "道中完全可以舍弃三聚合，但是BOSS大概不行，在遇到高伤害BOSS的时候，没有三聚合很容易被BOSS直接一下秒。（但是如果有瑶可以只开二聚合，瑶神还是太权威了"
+    },
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "ban",
+     "statement": "只要霍尔海雅在，且精准和奥术没有同时被ban，精灵奥体系就可以玩。",
+     "quote": "一般来说，只要霍尔海雅在，且精准奥术有一个没被搬就可以玩"
+    },
+    {
+     "postId": "skimg2:6503695_0",
+     "url": "https://www.skland.com/article?id=6503695",
+     "title": "源石虫也能看懂的森蚺策略の新手向教程（图片 AI 转录）",
+     "author": "克林霉喵",
+     "date": "2026-11-21",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "升二本全力找干员培养大丑至精二，期间遇到渡桥、云迹、承曦格雷伊直接抓取。",
+     "quote": "升二本，然后全力找，买到了直接给大丑直到凑出精二，期间看见右边这三个：渡桥、云迹、承曦格雷伊，直接抓"
+    },
+    {
+     "postId": "skimg2:6503695_0",
+     "url": "https://www.skland.com/article?id=6503695",
+     "title": "源石虫也能看懂的森蚺策略の新手向教程（图片 AI 转录）",
+     "author": "克林霉喵",
+     "date": "2026-11-21",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "三合一晋升奖励优先选择空弦用于叠层，除购买电话之外注意攒钱。",
+     "quote": "三合一优先选择空弦叠，除了电话之外可以买和攒钱"
+    },
+    {
+     "postId": "biliasr:BV11XWR6ZEEd_0",
+     "url": "https://www.bilibili.com/video/BV11XWR6ZEEd",
+     "title": "开局精准灵巧奥术全ban了，这也能活到14回合打Boss？（视频语音 AI 转写）",
+     "author": "承影_chengying",
+     "date": "2026-11-12",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "ban",
+     "statement": "精准与奥术或灵巧双ban会导致艾雅法拉与承曦格雷伊出局，一本轮椅精灵奥流派将无法成行。",
+     "quote": "精准和奥术双斑、雅雅出局。精准和灵巧双斑、格雷一出局。第一本轮椅金零奥根本没办法摇"
+    }
+   ],
+   "evidence": [
+    "森蚺精灵奥：依据流派名缩写精灵奥对应精准、灵巧与奥术盟约，策略依据[skimg2:6503695_0]及森蚺对应「暴躁铁皮」。",
+    "精灵奥：流派名「精灵奥」=精（精准）+灵（灵巧）+奥（奥术）；[skland:6502830] 原文「追精准灵巧奥术」「开出三精准三奥术」印证。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6503695",
+     "ref": "skimg2:6503695_0"
+    },
+    {
+     "sourceId": "src-bili-BV11XWR6ZEEd",
+     "ref": "biliasr:BV11XWR6ZEEd_0"
+    },
+    {
+     "sourceId": "src-skland-6522512",
+     "ref": "skland:6522512"
+    },
+    {
+     "sourceId": "src-skland-6502830",
+     "ref": "skland:6502830"
     }
    ]
   },
@@ -590,8 +794,8 @@
    "id": "multi.arcane_doc_preci_sargon_skillful.band_support",
    "name": "精灵萨聚奥",
    "aliases": [
-    "雅拉速本千层精灵萨聚奥",
-    "精灵萨基奥"
+    "精灵萨基奥",
+    "雅拉速本千层精灵萨聚奥"
    ],
    "bondIds": [
     "bond.sargonShip",
@@ -1901,129 +2105,6 @@
    ]
   },
   {
-   "id": "multi.arcane_preci_skillful.band_mech",
-   "name": "精灵奥",
-   "aliases": [
-    "森蚺精灵奥"
-   ],
-   "bondIds": [
-    "bond.preciShip",
-    "bond.skillfulShip",
-    "bond.arcaneShip"
-   ],
-   "strategyId": "strat.band_mech",
-   "conversions": [],
-   "claims": [
-    {
-     "postId": "skland:6502830",
-     "url": "https://www.skland.com/article?id=6502830",
-     "title": "卫戍协议本质精灵奥喵",
-     "author": "苍道",
-     "date": "2026-11-21",
-     "platform": "森空岛",
-     "type": "timeline",
-     "statement": "前期拿高质牌过渡，升三本后追精准、灵巧、奥术并抓聚合，靠合对子凑四本干员再升四本。",
-     "quote": "前期抓高质牌过度，升三本之后开始追精准灵巧奥术，顺便抓一些聚合 至少开出二精准二奥术，且靠合对子合出四本的精准或者奥术干员再考虑上四本"
-    },
-    {
-     "postId": "skland:6502830",
-     "url": "https://www.skland.com/article?id=6502830",
-     "title": "卫戍协议本质精灵奥喵",
-     "author": "苍道",
-     "date": "2026-11-21",
-     "platform": "森空岛",
-     "type": "operator_value",
-     "statement": "霍尔海雅是精灵奥核心枢纽，有她才能同时凑齐三精准三奥术三聚合，被ban则不建议玩。",
-     "quote": "霍尔海雅很关键，被搬了不建议玩。有她才能开出三精准三奥术三聚合，除非你有转职"
-    },
-    {
-     "postId": "skland:6502830",
-     "url": "https://www.skland.com/article?id=6502830",
-     "title": "卫戍协议本质精灵奥喵",
-     "author": "苍道",
-     "date": "2026-11-21",
-     "platform": "森空岛",
-     "type": "operator_value",
-     "statement": "艾雅法拉佩戴两个精准镜后伤害完全溢出；空弦在精准体系中伤害表现尚可。",
-     "quote": "带两个精准镜的话，小羊伤害就已经完全溢出了，空弦伤害也还可以看"
-    },
-    {
-     "postId": "skland:6502830",
-     "url": "https://www.skland.com/article?id=6502830",
-     "title": "卫戍协议本质精灵奥喵",
-     "author": "苍道",
-     "date": "2026-11-21",
-     "platform": "森空岛",
-     "type": "bond_opinion",
-     "statement": "打高伤害BOSS时道中可放弃的三聚合必不可少，否则容易被秒；有瑶或夜莺协防时二聚合也够。",
-     "quote": "道中完全可以舍弃三聚合，但是BOSS大概不行，在遇到高伤害BOSS的时候，没有三聚合很容易被BOSS直接一下秒。（但是如果有瑶可以只开二聚合，瑶神还是太权威了"
-    },
-    {
-     "postId": "skland:6502830",
-     "url": "https://www.skland.com/article?id=6502830",
-     "title": "卫戍协议本质精灵奥喵",
-     "author": "苍道",
-     "date": "2026-11-21",
-     "platform": "森空岛",
-     "type": "ban",
-     "statement": "只要霍尔海雅在，且精准和奥术没有同时被ban，精灵奥体系就可以玩。",
-     "quote": "一般来说，只要霍尔海雅在，且精准奥术有一个没被搬就可以玩"
-    },
-    {
-     "postId": "skimg2:6503695_0",
-     "url": "https://www.skland.com/article?id=6503695",
-     "title": "源石虫也能看懂的森蚺策略の新手向教程（图片 AI 转录）",
-     "author": "克林霉喵",
-     "date": "2026-11-21",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "timeline",
-     "statement": "升二本全力找干员培养大丑至精二，期间遇到渡桥、云迹、承曦格雷伊直接抓取。",
-     "quote": "升二本，然后全力找，买到了直接给大丑直到凑出精二，期间看见右边这三个：渡桥、云迹、承曦格雷伊，直接抓"
-    },
-    {
-     "postId": "skimg2:6503695_0",
-     "url": "https://www.skland.com/article?id=6503695",
-     "title": "源石虫也能看懂的森蚺策略の新手向教程（图片 AI 转录）",
-     "author": "克林霉喵",
-     "date": "2026-11-21",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "timeline",
-     "statement": "三合一晋升奖励优先选择空弦用于叠层，除购买电话之外注意攒钱。",
-     "quote": "三合一优先选择空弦叠，除了电话之外可以买和攒钱"
-    },
-    {
-     "postId": "biliasr:BV11XWR6ZEEd_0",
-     "url": "https://www.bilibili.com/video/BV11XWR6ZEEd",
-     "title": "开局精准灵巧奥术全ban了，这也能活到14回合打Boss？（视频语音 AI 转写）",
-     "author": "承影_chengying",
-     "date": "2026-11-12",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "ban",
-     "statement": "精准与奥术或灵巧双ban会导致艾雅法拉与承曦格雷伊出局，一本轮椅精灵奥流派将无法成行。",
-     "quote": "精准和奥术双斑、雅雅出局。精准和灵巧双斑、格雷一出局。第一本轮椅金零奥根本没办法摇"
-    }
-   ],
-   "evidence": [
-    "森蚺精灵奥：依据流派名缩写精灵奥对应精准、灵巧与奥术盟约，策略依据[skimg2:6503695_0]及森蚺对应「暴躁铁皮」。",
-    "精灵奥：流派名「精灵奥」=精（精准）+灵（灵巧）+奥（奥术）；[skland:6502830] 原文「追精准灵巧奥术」「开出三精准三奥术」印证。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-skland-6503695",
-     "ref": "skimg2:6503695_0"
-    },
-    {
-     "sourceId": "src-bili-BV11XWR6ZEEd",
-     "ref": "biliasr:BV11XWR6ZEEd_0"
-    },
-    {
-     "sourceId": "src-skland-6502830",
-     "ref": "skland:6502830"
-    }
-   ]
-  },
-  {
    "id": "multi.skillful_yan.band_closeout",
    "name": "灵巧炎",
    "aliases": [],
@@ -3171,9 +3252,9 @@
   },
   {
    "id": "multi.indom_ursus.band_mech",
-   "name": "森蚺大丑砾999乌萨斯",
+   "name": "乌萨斯大丑",
    "aliases": [
-    "乌萨斯大丑"
+    "森蚺大丑砾999乌萨斯"
    ],
    "bondIds": [
     "bond.ursusShip",
@@ -3552,9 +3633,9 @@
   },
   {
    "id": "multi.arcane_lethania_preci.band_evolve",
-   "name": "莱塔尼亚精准奥术",
+   "name": "莱塔尼亚奥术转",
    "aliases": [
-    "莱塔尼亚奥术转"
+    "莱塔尼亚精准奥术"
    ],
    "bondIds": [
     "bond.lethaniaShip",
@@ -3743,6 +3824,95 @@
     {
      "sourceId": "src-bili-BV1LtsL6iEYT",
      "ref": "biliasr:BV1LtsL6iEYT_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.lethania_skillful.band_lmlee",
+   "name": "灵巧莱塔尼亚",
+   "aliases": [],
+   "bondIds": [
+    "bond.lethaniaShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": "strat.band_lmlee",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1x2sP69ELS_0",
+     "url": "https://www.bilibili.com/video/BV1x2sP69ELS",
+     "title": "【卫戍协议：规程】莱塔尼亚必玩阵容-灵巧莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-17",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "灵巧莱塔尼亚通过灵巧提升艾雅法拉技能衔接与强度，并借水灯芯等灵巧单位弥补莱塔尼亚前期战力不足。",
+     "quote": "因为如果灵巧灵巧好的话,会有个叫做水灯芯的单位。这个单位它本身就是个灵巧,强度还挺高的"
+    },
+    {
+     "postId": "biliasr:BV1x2sP69ELS_0",
+     "url": "https://www.bilibili.com/video/BV1x2sP69ELS",
+     "title": "【卫戍协议：规程】莱塔尼亚必玩阵容-灵巧莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-17",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "灵巧莱塔尼亚推荐老鲤策略，开局随机发4阶干员（给到小羊、复咒或黑键即起飞），但上限高下限也低。",
+     "quote": "我更推荐大家是玩脑里的,脑里赌得好那就赢,赌得不好那其实也不亏"
+    },
+    {
+     "postId": "biliasr:BV1x2sP69ELS_0",
+     "url": "https://www.bilibili.com/video/BV1x2sP69ELS",
+     "title": "【卫戍协议：规程】莱塔尼亚必玩阵容-灵巧莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-17",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "灵巧莱塔尼亚开局升2本找云迹和奇迹干员（如复咒）凑2奇迹，再升3本找车尔尼和水灯芯凑3莱塔尼亚加2灵巧。",
+     "quote": "那一般来说的话呢,灵巧莱塔利亚只需要开局呢,升二本。然后这边我们就开始找云记,找到云记之后咱们这边再去找一个奇迹力干员"
+    },
+    {
+     "postId": "biliasr:BV1x2sP69ELS_0",
+     "url": "https://www.bilibili.com/video/BV1x2sP69ELS",
+     "title": "【卫戍协议：规程】莱塔尼亚必玩阵容-灵巧莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-17",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "8至10回合跳本，队友稳可跳5本，队友快撑不住则停4本；4本优先找小羊和黑键凑6莱塔尼亚，并用佩佩换掉云迹。",
+     "quote": "一般来说,跳本的回合是在8-10回合这个时候。那么这个时候,如果说你的队友好,一般来说跳5本。但如果说你队友都快飞天,那么这边打4本就可以了"
+    },
+    {
+     "postId": "biliasr:BV1x2sP69ELS_0",
+     "url": "https://www.bilibili.com/video/BV1x2sP69ELS",
+     "title": "【卫戍协议：规程】莱塔尼亚必玩阵容-灵巧莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-17",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "灵巧莱塔尼亚需按敌怪调整阵容：来飞机多上远程、来物抗怪多加奥术、来隐秘怪多补莱塔尼亚或坚守增加阻挡。",
+     "quote": "如果对面来的是飞机怪。那么这边我们一般来说多上远程型单位进行兜底就可以了"
+    },
+    {
+     "postId": "biliasr:BV1x2sP69ELS_0",
+     "url": "https://www.bilibili.com/video/BV1x2sP69ELS",
+     "title": "【卫戍协议：规程】莱塔尼亚必玩阵容-灵巧莱塔尼亚全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-17",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "bond_opinion",
+     "statement": "灵巧增加干员攻速，层数极高（如400层）时爆发极强可秒杀Boss，能凭高灵巧实现翻盘。",
+     "quote": "灵巧的作用是增加干员攻速。当攻击欲值达到一定时,你的干员在一个时间内爆发的输出是无限量的。我见过400层的灵巧,400层灵巧这一把波声秒了,很强的"
+    }
+   ],
+   "evidence": [
+    "灵巧莱塔尼亚：流派名直接包含「灵巧」与「莱塔尼亚」，[biliasr:BV1x2sP69ELS_0] 也提及凑「3莱塔尼亚加2灵巧」「6莱塔尼亚」并推荐「老鲤」策略（对应「得闲饮茶」）。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1x2sP69ELS",
+     "ref": "biliasr:BV1x2sP69ELS_0"
     }
    ]
   },
@@ -5358,6 +5528,73 @@
    ]
   },
   {
+   "id": "multi.arcane_sargon.band_damaztic",
+   "name": "奥术萨尔贡",
+   "aliases": [],
+   "bondIds": [
+    "bond.sargonShip",
+    "bond.arcaneShip"
+   ],
+   "strategyId": "strat.band_damaztic",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1mHs56DE1n_0",
+     "url": "https://www.bilibili.com/video/BV1mHs56DE1n",
+     "title": "【卫戍协议：规程】双核心兜底阵容-奥术萨尔贡全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "奥术萨尔贡是萨尔贡体系在缺乏精准、坚守、不屈时的次选阵容，利用奥术提升前期过渡法伤和异客输出。",
+     "quote": "首先,奥术萨尔贡是精准、坚守各种各样的东西都没了,才去选择的"
+    },
+    {
+     "postId": "biliasr:BV1mHs56DE1n_0",
+     "url": "https://www.bilibili.com/video/BV1mHs56DE1n",
+     "title": "【卫戍协议：规程】双核心兜底阵容-奥术萨尔贡全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "奥术萨尔贡策略可选用变形者集群，能提供两个球进行变异。",
+     "quote": "其次的话呢,就是我们变形者群这个东西也是可以考虑用的。变形群的主要作用是给你两个球,那两个球可以变异"
+    },
+    {
+     "postId": "biliasr:BV1mHs56DE1n_0",
+     "url": "https://www.bilibili.com/video/BV1mHs56DE1n",
+     "title": "【卫戍协议：规程】双核心兜底阵容-奥术萨尔贡全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "奥术萨尔贡因缺少不屈和坚守导致阻挡数不足，需带乌萨斯呼吸机增加阻挡数，并可带奥术法阵和精准瞄准镜强化异客输出。",
+     "quote": "其他的话就是博士投影,以及乌萨斯呼机器。这个东西可以通过PayPayR加来进行获取"
+    },
+    {
+     "postId": "biliasr:BV1mHs56DE1n_0",
+     "url": "https://www.bilibili.com/video/BV1mHs56DE1n",
+     "title": "【卫戍协议：规程】双核心兜底阵容-奥术萨尔贡全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-14",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "面对“折射”敌人法术抗性较高时，奥术萨尔贡应适当减少奥术干员并换上物理输出干员。",
+     "quote": "在这游戏有一个怪物叫折射,如果对面的折射法术能力太高,那么这边我就相对于下一点点奥术,然后这边把物理系的人上过来就可以了"
+    }
+   ],
+   "evidence": [
+    "奥术萨尔贡：流派名直接包含「奥术」与「萨尔贡」，[biliasr:BV1mHs56DE1n_0] 提到该流派策略可选用「变形者集群」（对应策略「变形同构」）。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1mHs56DE1n",
+     "ref": "biliasr:BV1mHs56DE1n_0"
+    }
+   ]
+  },
+  {
    "id": "multi.arcane_doc_lethania_preci.band_damaztic",
    "name": "变形者莱塔尼亚",
    "aliases": [],
@@ -5998,6 +6235,62 @@
    ]
   },
   {
+   "id": "multi.mira_yan.band_amiya",
+   "name": "奇迹炎",
+   "aliases": [],
+   "bondIds": [
+    "bond.yanShip",
+    "bond.miraShip"
+   ],
+   "strategyId": "strat.band_amiya",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV11eyYzPEmM_0",
+     "url": "https://www.bilibili.com/video/BV11eyYzPEmM",
+     "title": "【卫戍协议：规程】必玩阵容-奇迹大炎全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-21",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "奇迹炎阵容需将奇迹和炎国干员尽量借完，因为炎国本家没有奇迹户口干员。",
+     "quote": "首先这个阵容的话呢,奇迹和大员全部都得借完。因为本家其实奇迹跟大员完全没关系的,因为你本家的话,没有一个其实会有奇迹户口"
+    },
+    {
+     "postId": "biliasr:BV11eyYzPEmM_0",
+     "url": "https://www.bilibili.com/video/BV11eyYzPEmM",
+     "title": "【卫戍协议：规程】必玩阵容-奇迹大炎全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-21",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "bond_opinion",
+     "statement": "炎国本家羁绊较弱需200多层才有伤害，没必要选炎国策略，可用阿米娅等其他策略替代。",
+     "quote": "因为盐国的羁绊太拉胯了,没有必要去玩。盐国羁绊200多层才有伤害啊,你的话如果是100多层,其实往往的收益会更高"
+    },
+    {
+     "postId": "biliasr:BV11eyYzPEmM_0",
+     "url": "https://www.bilibili.com/video/BV11eyYzPEmM",
+     "title": "【卫戍协议：规程】必玩阵容-奇迹大炎全攻略教程（视频语音 AI 转写）",
+     "author": "晓杰425",
+     "date": "2026-11-21",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "前期优先升2本找云迹和炎国2阶干员凑出2奇迹，随后升3本找炎国奶妈及灵巧、远见外援过渡。",
+     "quote": "建议大家优先级前期升到二级,然后这边的话呢,我们去找个云记"
+    }
+   ],
+   "evidence": [
+    "奇迹炎：流派名直接包含「奇迹」与「炎」，[biliasr:BV11eyYzPEmM_0] 提及「奇迹和炎国干员」并指出可用「阿米娅」（对应策略「众志合一」）等其他策略替代。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV11eyYzPEmM",
+     "ref": "biliasr:BV11eyYzPEmM_0"
+    }
+   ]
+  },
+  {
    "id": "multi.preci_skillful_stead.band_damaztic",
    "name": "大变精灵坚",
    "aliases": [],
@@ -6465,6 +6758,98 @@
     {
      "sourceId": "src-bili-BV1NDsS6UEKU",
      "ref": "biliasr:BV1NDsS6UEKU_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.skillful_stead_yan",
+   "name": "坚巧炎",
+   "aliases": [],
+   "bondIds": [
+    "bond.yanShip",
+    "bond.steadShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6524662",
+     "url": "https://www.skland.com/article?id=6524662",
+     "title": "卫戍协议单排千杯75％胜率",
+     "author": "拜耶",
+     "date": "2026-11-29",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "炎的主流玩法为坚巧炎，三本拿风絮、四本拿余之后道中几乎无压力，但较怕频次怪和缺对空时怕飞行敌人。",
+     "quote": "对于炎：主要思路就是坚巧炎（想必这个打法大家都熟悉），三本拿风絮，四本拿余之后道中几乎就没有压力"
+    },
+    {
+     "postId": "skland:6524662",
+     "url": "https://www.skland.com/article?id=6524662",
+     "title": "卫戍协议单排千杯75％胜率",
+     "author": "拜耶",
+     "date": "2026-11-29",
+     "platform": "森空岛",
+     "type": "ban",
+     "statement": "即使华法林被Ban导致失去灵巧，走炎体系只要拿到余后道中依然很稳。",
+     "quote": "ps：有时候华法林被禁也可以走炎，虽然会失去灵巧但拿到余之后道中仍很稳"
+    }
+   ],
+   "evidence": [
+    "坚巧炎：流派名缩写「坚」「巧」「炎」分别对应「坚守」「灵巧」「炎」，[skland:6524662] 也提及「失去灵巧」与「走炎体系」，但未明确提到使用何种策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6524662",
+     "ref": "skland:6524662"
+    }
+   ]
+  },
+  {
+   "id": "multi.skillful_swift_ursus",
+   "name": "迅灵乌",
+   "aliases": [],
+   "bondIds": [
+    "bond.ursusShip",
+    "bond.swiftShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1EFySzaEtx_0",
+     "url": "https://www.bilibili.com/video/BV1EFySzaEtx",
+     "title": "卫戍协议规程深度玩家，一千八百杯的体验感受与游玩心得，希望三天后重新更新的DLC能优化好一点（视频语音 AI 转写，第 1/2 段）",
+     "author": "晴空丶clear",
+     "date": "2026-11-26",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "乌萨斯不开6乌更简单，尤其是迅灵乌（迅捷灵巧乌）只需在4本对子找小皇帝即可启动，比依赖塔露拉的奥术乌更轻松。",
+     "quote": "不开6屋要比这个你开6屋啊,简单。尤其是逊宁屋啊。逊宁屋呢,要比奥树屋啊,精松简单。逊宁屋呢,你只需要4本找个小,4本对对子中找个小皇帝啊,就启动了"
+    },
+    {
+     "postId": "biliasr:BV1EFySzaEtx_0",
+     "url": "https://www.bilibili.com/video/BV1EFySzaEtx",
+     "title": "卫戍协议规程深度玩家，一千八百杯的体验感受与游玩心得，希望三天后重新更新的DLC能优化好一点（视频语音 AI 转写，第 1/2 段）",
+     "author": "晴空丶clear",
+     "date": "2026-11-26",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "迅灵乌核心输出为带1技能的奥尔佳，利用冻核被动在两张奥尔佳之间来回传递形成高额伤害循环。",
+     "quote": "虚拟屋呢,这个奥尔佳要带一技能,核心输出在奥尔佳身上。靠动核的那个,就是被动效果啊。在奥尔佳身上传来传去啊。两奥尔佳互相传来传去,就达成一个这个循环"
+    }
+   ],
+   "evidence": [
+    "迅灵乌：流派名缩写「迅灵乌」在 [biliasr:BV1EFySzaEtx_0] 中明确写为「迅捷灵巧乌」（对应「迅捷」「灵巧」「乌萨斯」），未提及使用的策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1EFySzaEtx",
+     "ref": "biliasr:BV1EFySzaEtx_0"
     }
    ]
   }
