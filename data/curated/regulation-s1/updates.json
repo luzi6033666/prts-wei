@@ -2,7 +2,7 @@
  "_meta": {
   "grade": "D",
   "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串，且概括里的数字都能在引文中找到（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
-  "lastRun": "2026-11-29T06:20+08:00",
+  "lastRun": "2026-11-30T06:20+08:00",
   "runs": [
    {
     "at": "2026-11-14T23:29+08:00",
@@ -179,10 +179,397 @@
     "models": [
      "gemini-4-hydrogen-high"
     ]
+   },
+   {
+    "at": "2026-11-30T06:20+08:00",
+    "newDocuments": 13,
+    "postsWithClaims": 9,
+    "claims": 46,
+    "rejectedClaims": 0,
+    "failedBatches": 0,
+    "models": [
+     "gemini-4-hydrogen-high"
+    ]
    }
   ]
  },
  "posts": [
+  {
+   "postId": "skland:6526680",
+   "url": "https://www.skland.com/article?id=6526680",
+   "title": "卫戍协议mini攻略˚*̥(∗*⁰͈꒨⁰͈)*̥ ​​​",
+   "author": "嗷",
+   "date": "2026-11-29",
+   "platform": "森空岛",
+   "addedAt": "2026-11-30",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "锏核心谢拉格莱塔尼亚",
+     "subject": "谢拉格/莱塔尼亚",
+     "phase": null,
+     "statement": "存在以锏为核心的谢拉格/莱塔尼亚打法，实战不凑6阵营效果也能打出不错伤害。",
+     "quotes": [
+      {
+       "postId": "skland:6526680",
+       "quote": "以锏为核心的谢拉格/莱塔尼亚攻略"
+      },
+      {
+       "postId": "skland:6526680",
+       "quote": "实战下来的话不需要凑6阵营效果也能打出不错的伤害"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "锏核心谢拉格莱塔尼亚",
+     "subject": null,
+     "phase": "前四回合",
+     "statement": "前四回合主叠远见升本，尽量抓卡涅利安和车尼尔并拿对应装备便于三合一，投资人未禁时可选拿锡人。",
+     "quotes": [
+      {
+       "postId": "skland:6526680",
+       "quote": "前四回合主要是叠远见升本，尽量抓卡涅利安和车尼尔，拿对应装备也方便升本后三合一获取高本干员。（可选拿一个锡人为后续激活投资人用，若投资人盟约未被禁用的话"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "锏核心谢拉格莱塔尼亚",
+     "subject": null,
+     "phase": "5-10回合",
+     "statement": "八回合上四本三合一找佩佩和圣雪（余力找艾雅法拉），备战席放空弦和锡人、山等，成型后升本或找极光雪猎。",
+     "quotes": [
+      {
+       "postId": "skland:6526680",
+       "quote": "八回合上四本，三合一找佩佩和圣雪（有余力找艾雅法拉）。备战席放空弦（远见），锡人，山等（投资人）。成型后可用于升本或者找极光或雪猎叠谢拉格"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "锏核心谢拉格莱塔尼亚",
+     "subject": "锏",
+     "phase": "11-13回合",
+     "statement": "11-13回合优先找锏，其次精锐佩佩、初雪、凛御银灰等提升叠层，之后以叠层为主可将锏往后放。",
+     "quotes": [
+      {
+       "postId": "skland:6526680",
+       "quote": "11-13 回合：优先找锏，其次精锐佩佩，初雪，凛御银灰等提升叠层能力。然后以叠层为主，可以将锏往后放放"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": "锏核心谢拉格莱塔尼亚",
+     "subject": "站位与装备",
+     "phase": null,
+     "statement": "佩佩接敌带不融冰，身后放华法琳或纯烬艾雅法拉叠层；纯烬艾雅法拉和黑键叠莱塔尼亚，圣雪叠谢拉格并带小鼓。",
+     "quotes": [
+      {
+       "postId": "skland:6526680",
+       "quote": "佩佩接敌，身后放华法琳或纯烬艾雅法拉（用于叠聚合，灵巧或远见）；纯烬艾雅法拉和黑键用于叠莱塔尼亚，圣雪用于叠谢拉格"
+      },
+      {
+       "postId": "skland:6526680",
+       "quote": "圣雪（二技能）和纯烬艾雅法拉带莱塔尼亚小鼓（可用时携带迅捷作战粮），佩佩携带谢拉格不融冰"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6526641",
+   "url": "https://www.skland.com/article?id=6526641",
+   "title": "随笔-卫戍协议：规程（part1）",
+   "author": "边界人",
+   "date": "2026-11-29",
+   "platform": "森空岛",
+   "addedAt": "2026-11-30",
+   "claims": [
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "乌萨斯/森rua协议",
+     "phase": null,
+     "statement": "玩家未完成乌萨斯阵营和森rua协议战绩，评价两者强度表现不佳。",
+     "quotes": [
+      {
+       "postId": "skland:6526641",
+       "quote": "没有乌萨斯阵营战绩和森rua协议战绩。这两个部分的强度懂得都懂"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": "卡西米尔",
+     "subject": "卡西米尔",
+     "phase": null,
+     "statement": "六卡西米尔的60%真伤附带效果很好，但待部署区上场替换机制体验不佳。",
+     "quotes": [
+      {
+       "postId": "skland:6526641",
+       "quote": "尽管我不太喜欢六卡西米尔的待部署区上场替换，但六卡西米尔的60%真伤附带，也是相当的好"
+      }
+     ],
+     "archetypeId": "community.015"
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "霍尔海雅",
+     "phase": null,
+     "statement": "霍尔海雅在精准奥术体系中抓到即可让输出起飞，且适配乌萨斯、伊比利亚、莱塔尼亚、谢拉格和维多利亚。",
+     "quotes": [
+      {
+       "postId": "skland:6526641",
+       "quote": "本家精准奥术，抓一个霍尔海雅就可以输出起飞了"
+      },
+      {
+       "postId": "skland:6526641",
+       "quote": "毕竟霍尔海雅适合的盟约太多，乌萨斯阵营，伊比利亚阵营，莱塔尼亚阵营，谢拉格阵营甚至维多利亚阵营"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": "谢拉格",
+     "subject": "谢拉格",
+     "phase": null,
+     "statement": "三谢拉格的破冰伤害表现出色。",
+     "quotes": [
+      {
+       "postId": "skland:6526641",
+       "quote": "三谢拉格的破冰伤害还是很爽的"
+      }
+     ],
+     "archetypeId": "community.019"
+    },
+    {
+     "type": "timeline",
+     "archetype": "阿戈尔",
+     "subject": "阿戈尔",
+     "phase": "五本六本",
+     "statement": "现版本阿戈尔不再看重不屈盟约，而是需要速升五本、六本拿克莱门莎。",
+     "quotes": [
+      {
+       "postId": "skland:6526641",
+       "quote": "现在版本的阿戈尔倒是不在意不屈盟约，反而是要速本到五本六本拿克莱门莎"
+      }
+     ],
+     "archetypeId": "community.018"
+    },
+    {
+     "type": "operator_value",
+     "archetype": "莱塔尼亚",
+     "subject": "莱塔尼亚小鼓/伊比利亚匕首",
+     "phase": null,
+     "statement": "莱塔尼亚小鼓可加速艾雅法拉的技力回转，抓不到狙击镜时可用伊比利亚匕首替换。",
+     "quotes": [
+      {
+       "postId": "skland:6526641",
+       "quote": "莱塔尼亚小鼓也能加速艾雅法拉的技力回转，同时抓不到狙击镜可以用伊比利亚匕首替换"
+      }
+     ],
+     "archetypeId": "community.029"
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": "炎",
+     "subject": "炎",
+     "phase": null,
+     "statement": "玩家评价大炎盟约尽管设计师试着抢救，整体强度依然很弱。",
+     "quotes": [
+      {
+       "postId": "skland:6526641",
+       "quote": "炎，无需多言，滚木设计师试着救了，但救了不太可能"
+      }
+     ],
+     "archetypeId": "community.032"
+    },
+    {
+     "type": "operator_value",
+     "archetype": "大炎",
+     "subject": "云迹/华法琳/Mon3tr",
+     "phase": null,
+     "statement": "灵巧聚合可抓云迹叠灵巧、BOSS回合用华法琳，叠层可用本家投资人倒转或用Mon3tr提高余的叠层上限。",
+     "quotes": [
+      {
+       "postId": "skland:6526641",
+       "quote": "本家灵巧聚合，可以抓云迹叠灵巧，boss回合用华法琳"
+      },
+      {
+       "postId": "skland:6526641",
+       "quote": "叠层方面可以本家投资人倒转，也可以用Mon3tr提高余的叠层上限"
+      }
+     ],
+     "archetypeId": "community.032"
+    },
+    {
+     "type": "mechanic",
+     "archetype": "维多利亚",
+     "subject": "维多利亚",
+     "phase": null,
+     "statement": "维多利亚盟约的加成上限被限定在+160%，因此本身层数不需要叠得很高。",
+     "quotes": [
+      {
+       "postId": "skland:6526641",
+       "quote": "维多利亚，本身层数不需要很高，毕竟再高也就限定在+160%了"
+      }
+     ],
+     "archetypeId": "community.012"
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "共享卡池",
+     "phase": null,
+     "statement": "玩家自己带入对局的五本和六本干员绝对不会出现卡牌问题。",
+     "quotes": [
+      {
+       "postId": "skland:6526641",
+       "quote": "以及，自己代入对局的五本六本干员是绝对不会卡牌的"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6525862",
+   "url": "https://www.skland.com/article?id=6525862",
+   "title": "此次卫戍协议是方舟联机史最差",
+   "author": "溪谷",
+   "date": "2026-11-29",
+   "platform": "森空岛",
+   "addedAt": "2026-11-30",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "协防",
+     "phase": null,
+     "statement": "本期存在等阶锁练度、协防干员残血而敌人满血的机制，协防出怪路径已优化为统一走下路。",
+     "quotes": [
+      {
+       "postId": "skland:6525862",
+       "quote": "①等阶锁练度，满血干员不给玩②为什么协防干员是残血，但是怪是满血"
+      },
+      {
+       "postId": "skland:6525862",
+       "quote": "优化了协防出怪路径，统一走下路"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6525472",
+   "url": "https://www.skland.com/article?id=6525472",
+   "title": "卫戍协议规程 卡西米尔",
+   "author": "Amadeus451",
+   "date": "2026-11-29",
+   "platform": "森空岛",
+   "addedAt": "2026-11-30",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "卡西米尔",
+     "subject": "卡西米尔",
+     "phase": null,
+     "statement": "卡西米尔流派任意策略可玩，核心围绕突袭、不屈、助力与卡西米尔盟约抓取。",
+     "quotes": [
+      {
+       "postId": "skland:6525472",
+       "quote": "任意策略 盯着突袭/不屈/助力/卡西米尔抓，其中前三本只需要保证场上有两突袭，三不屈，三卡即可，助力可选"
+      }
+     ],
+     "archetypeId": "community.015"
+    },
+    {
+     "type": "timeline",
+     "archetype": "卡西米尔",
+     "subject": "卡西米尔",
+     "phase": "前三本",
+     "statement": "前三本只需两突袭、三不屈、三卡，若未开出助力或三不屈后续不必硬追，仅用于保道中。",
+     "quotes": [
+      {
+       "postId": "skland:6525472",
+       "quote": "若前三本没开起来助力或三不屈后面也不用特意追，这两个只是为了保道中用的"
+      }
+     ],
+     "archetypeId": "community.015"
+    },
+    {
+     "type": "timeline",
+     "archetype": "卡西米尔",
+     "subject": "卡西米尔",
+     "phase": "三本到六本",
+     "statement": "卡西米尔战力后置严重，需在三本刷商店碰出老马，再速升五本找战力装备，后排安全后升六本。",
+     "quotes": [
+      {
+       "postId": "skland:6525472",
+       "quote": "但和别的盟约不同，卡西米尔有很严重的战力后置问题，所以不能看到等价六块精英就抓，而是需要不断刷商店"
+      },
+      {
+       "postId": "skland:6525472",
+       "quote": "基本上要在三本卡一会儿满足上述要求（顺便碰出老马），然后尽快速到五本找高级战力和装备，等到局内敌方完全摸不到后排后再六本"
+      }
+     ],
+     "archetypeId": "community.015"
+    },
+    {
+     "type": "timeline",
+     "archetype": "卡西米尔",
+     "subject": "卡西米尔",
+     "phase": "六本及途中",
+     "statement": "六本目标为高层不屈、六卡、远牙加锐芬、不屈弹射器与助力，途中遇突袭/不屈/卡转职、狙击镜和电狗拿下。",
+     "quotes": [
+      {
+       "postId": "skland:6525472",
+       "quote": "高层不屈，六卡，远牙加锐芬，不屈弹射器，助力） 途中碰到转职突袭/不屈/卡西米尔/狙击镜和电狗拿下"
+      }
+     ],
+     "archetypeId": "community.015"
+    },
+    {
+     "type": "operator_value",
+     "archetype": "卡西米尔",
+     "subject": "异客",
+     "phase": null,
+     "statement": "卡西米尔体系中碰出异客可留着，用于给老马刷技力装备。",
+     "quotes": [
+      {
+       "postId": "skland:6525472",
+       "quote": "如果能碰出异客可以留着给老马刷点技力装备"
+      }
+     ],
+     "archetypeId": "community.015"
+    },
+    {
+     "type": "operator_value",
+     "archetype": "卡西米尔",
+     "subject": "焰尾",
+     "phase": null,
+     "statement": "焰尾自带不屈，在卡西米尔中可拿来临时凑六卡保道中，但没必要进阶。",
+     "quotes": [
+      {
+       "postId": "skland:6525472",
+       "quote": "焰尾是屈，临时凑六卡保道中可以拿下但没必要进阶"
+      }
+     ],
+     "archetypeId": "community.015"
+    }
+   ]
+  },
   {
    "postId": "skland:6524662",
    "url": "https://www.skland.com/article?id=6524662",
@@ -424,6 +811,31 @@
    ]
   },
   {
+   "postId": "bili:BV1tc11zuEmR",
+   "url": "https://www.bilibili.com/video/BV1tc11zuEmR",
+   "title": "四姓家奴锏尾刀打出限伤",
+   "author": "一个呆呆傻傻的舟玩家",
+   "date": "2026-11-29",
+   "platform": "B 站",
+   "addedAt": "2026-11-30",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "锏",
+     "phase": "BOSS战",
+     "statement": "玩家复盘推测锏的技能单次限伤似乎为30w，且冰未挂上会吃不到谢拉格增伤。",
+     "quotes": [
+      {
+       "postId": "bili:BV1tc11zuEmR",
+       "quote": "好像是冰没挂上，没吃到谢的增伤，然后boss血太少了，尾刀没砍到就死了。（单次限伤好像是30w"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
    "postId": "bili:BV1jz1gzxEqe",
    "url": "https://www.bilibili.com/video/BV1jz1gzxEqe",
    "title": "【卫戍协议：规程】裁度队816叙拉古175精准37谢拉格 4人终极假想敌：械+铳",
@@ -459,6 +871,73 @@
       }
      ],
      "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "bili:BV1ee1Vz4Ewt",
+   "url": "https://www.bilibili.com/video/BV1ee1Vz4Ewt",
+   "title": "野排18/20胜率铃兰炎 下限局保活思路+复盘",
+   "author": "新神已至_",
+   "date": "2026-11-29",
+   "platform": "B 站",
+   "addedAt": "2026-11-30",
+   "claims": [
+    {
+     "type": "ban",
+     "archetype": "铃兰炎",
+     "subject": "炎",
+     "phase": null,
+     "statement": "没有叙时铃兰炎不具备硬走炎的能力，需根据来牌考虑转型。",
+     "quotes": [
+      {
+       "postId": "bili:BV1ee1Vz4Ewt",
+       "quote": "没有叙的情况下不具备硬走炎的能力，根据来牌考虑转型"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "铃兰炎",
+     "subject": "坚守",
+     "phase": "下限局保活",
+     "statement": "下限局保活可开3坚守肉住只漏精英怪，硬走炎若碰不出投资人层数会很低。",
+     "quotes": [
+      {
+       "postId": "bili:BV1ee1Vz4Ewt",
+       "quote": "保活思路很简单，开3坚守肉住只漏精英怪。硬走炎的代价是碰不出投资人的话层数很区"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": "炎",
+     "subject": "巫恋",
+     "phase": null,
+     "statement": "纯保下限时巫恋最适合玩炎，相比其他非职业队策略更易碰本家炎牌并多看五本。",
+     "quotes": [
+      {
+       "postId": "bili:BV1ee1Vz4Ewt",
+       "quote": "个人认为纯保下限的情况下巫恋是最适合的。巫恋相比其他玩炎的非职业队策略更容易碰本家炎牌，因此能多看几张五本"
+      }
+     ],
+     "archetypeId": "community.032"
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": "炎",
+     "subject": "铃兰",
+     "phase": null,
+     "statement": "极端下限局中铃兰不如巫恋，即使能靠伊桑定向搜牌，D不到想要的牌也难以破局。",
+     "quotes": [
+      {
+       "postId": "bili:BV1ee1Vz4Ewt",
+       "quote": "在这样的极端情况下铃兰肯定是不如巫恋的，能靠伊桑定向搜牌，但是换拜松来也差不多，因为你d不到想要的牌就是没招"
+      }
+     ],
+     "archetypeId": "community.032"
     }
    ]
   },
@@ -19187,326 +19666,6 @@
       {
        "postId": "skimg2:6483060_3",
        "quote": "可通过转职叠别的盟约"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skimg2:6482233_1",
-   "url": "https://www.skland.com/article?id=6482233",
-   "title": "卫戍协议版本答案——复奏莱塔尼亚死芒（图片 AI 转录）",
-   "author": "泰拉生鲜研究所",
-   "date": "2026-11-13",
-   "platform": "森空岛（图片 AI 转录）",
-   "addedAt": "2026-11-23",
-   "claims": [
-    {
-     "type": "bond_opinion",
-     "archetype": "莱塔尼亚",
-     "subject": "莱塔尼亚",
-     "phase": null,
-     "statement": "莱塔尼亚干员适配副盟约多且强势，可搭配精准、奥术或远见，并为核心输出手提供莱塔尼亚转职。",
-     "quotes": [
-      {
-       "postId": "skimg2:6482233_1",
-       "quote": "因为莱塔尼亚的干员可叠的副盟约多而且强势，所以该阵容可以叠精准或者奥术,远见，然后找相关C给上莱转"
-      }
-     ],
-     "archetypeId": "community.029"
-    }
-   ]
-  },
-  {
-   "postId": "skimg2:6480744_0",
-   "url": "https://www.skland.com/article?id=6480744",
-   "title": "精灵迅萨，曾经的老牌强者如今依旧强劲（图片 AI 转录）",
-   "author": "彡丿丷卜",
-   "date": "2026-11-13",
-   "platform": "森空岛（图片 AI 转录）",
-   "addedAt": "2026-11-26",
-   "claims": [
-    {
-     "type": "archetype",
-     "archetype": "精灵迅萨",
-     "subject": null,
-     "phase": null,
-     "statement": "精灵迅萨在未ban精准和迅捷时可用，无灵巧可直接玩精迅萨，道中怕佩佩晕不住隐匿刀哥，打BOSS可稳定播报。",
-     "quotes": [
-      {
-       "postId": "skimg2:6480744_0",
-       "quote": "没ban精准迅捷就能用，灵巧起一个道中的作用"
-      },
-      {
-       "postId": "skimg2:6480744_0",
-       "quote": "道中只怕佩佩晕不住人尤其是隐匿刀哥，boss稳定播报，队友区可以抢50%"
-      },
-      {
-       "postId": "skimg2:6480744_0",
-       "quote": "没有灵巧就直接精迅萨，非常的灵活"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "精灵迅萨",
-     "subject": "青枳/佩佩/妮芙",
-     "phase": null,
-     "statement": "精灵迅萨以青枳、佩佩、妮芙为叠层核心；道中抓聚合、精准、云迹、鸿雪、异客，成型视生存压力补聚合或真言等。",
-     "quotes": [
-      {
-       "postId": "skimg2:6480744_0",
-       "quote": "叠层核心：青积，佩佩，妮芙"
-      },
-      {
-       "postId": "skimg2:6480744_0",
-       "quote": "道中找：聚合（华法琳/夜莺），精准（空弦/霍尔海雅），云迹+任意奇迹，鸿雪，异客（给钱/启动萨/胶水/发转职道具"
-      },
-      {
-       "postId": "skimg2:6480744_0",
-       "quote": "生存压力大上聚合，不大就上真言或异客或至简"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skimg2:6479013_4",
-   "url": "https://www.skland.com/article?id=6479013",
-   "title": "【卫戍协议：规程】萨尔贡干员都能干啥？全萨尔贡干员一图流讲解（图片 AI 转录）",
-   "author": "多索雷斯女王",
-   "date": "2026-11-13",
-   "platform": "森空岛（图片 AI 转录）",
-   "addedAt": "2026-11-23",
-   "claims": [
-    {
-     "type": "economy",
-     "archetype": null,
-     "subject": "至简",
-     "phase": null,
-     "statement": "三阶干员至简的购买价格仅为1点资金。",
-     "quotes": [
-      {
-       "postId": "skimg2:6479013_4",
-       "quote": "至简（三阶）：\n  - 萨尔贡\n  - 购买价格为1"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": null,
-     "subject": "至简",
-     "phase": "前中期",
-     "statement": "至简作为三本无小盟约卡，定位偏向前中期的对单爆发攻坚，主要作为阵营补充位。",
-     "quotes": [
-      {
-       "postId": "skimg2:6479013_4",
-       "quote": "至简作为三本的无小盟约卡，整体定位偏向前中期的对单爆发攻坚。在前中期的阵容中，至简主要作为阵营的补充位"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": null,
-     "subject": "至简",
-     "phase": "中后期",
-     "statement": "中后期阵营趋于完善时，至简受到异客、鸿雪、霍尔海雅等严重挤压，成型常被优化。",
-     "quotes": [
-      {
-       "postId": "skimg2:6479013_4",
-       "quote": "而在中后期阵营趋于完善时，无论本家的异客、鸿雪、真言，还是外援的霍尔海雅、妮芙等均对其严重挤压。一般情况下在成型阵容会被优化"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skimg2:6479013_3",
-   "url": "https://www.skland.com/article?id=6479013",
-   "title": "【卫戍协议：规程】萨尔贡干员都能干啥？全萨尔贡干员一图流讲解（图片 AI 转录）",
-   "author": "多索雷斯女王",
-   "date": "2026-11-13",
-   "platform": "森空岛（图片 AI 转录）",
-   "addedAt": "2026-11-23",
-   "claims": [
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": "卡涅利安",
-     "phase": null,
-     "statement": "卡涅利安获得时提供一件迅捷作战粮。",
-     "quotes": [
-      {
-       "postId": "skimg2:6479013_3",
-       "quote": "<获得时> 获得一件迅捷作战粮"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": null,
-     "subject": "卡涅利安",
-     "phase": "前中期/成型期",
-     "statement": "卡涅利安在低本统治力强且道中清杂难以替代，缺少迅捷转职时成型阵容应保留。",
-     "quotes": [
-      {
-       "postId": "skimg2:6479013_3",
-       "quote": "在低本中有比较强大的统治力，能和陨星、青枳等低本迅捷卡开迅捷初步叠层，在道中具有几乎难以替代的清杂作用。而在成型阵容中，缺少迅捷转职时应保留卡涅利安"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": null,
-     "subject": "卡涅利安",
-     "phase": "后期",
-     "statement": "在拥有迅捷转职的情况下，卡涅利安由于对单较弱可以在成型阵容中被替换。",
-     "quotes": [
-      {
-       "postId": "skimg2:6479013_3",
-       "quote": "如在有迅捷转职的情况下，卡涅利安对单较弱可替换"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": null,
-     "subject": "卡涅利安",
-     "phase": "前中期",
-     "statement": "卡涅利安作为前中期群攻清杂核心，开启技能后防御降低，需要治疗保生存。",
-     "quotes": [
-      {
-       "postId": "skimg2:6479013_3",
-       "quote": "卡涅利安作为前中期的群攻清杂位核心，开启技能后防御降低，需要治疗保生存"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skimg2:6479013_2",
-   "url": "https://www.skland.com/article?id=6479013",
-   "title": "【卫戍协议：规程】萨尔贡干员都能干啥？全萨尔贡干员一图流讲解（图片 AI 转录）",
-   "author": "多索雷斯女王",
-   "date": "2026-11-13",
-   "platform": "森空岛（图片 AI 转录）",
-   "addedAt": "2026-11-23",
-   "claims": [
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": "莎草",
-     "phase": null,
-     "statement": "莎草在战斗中每次开启技能时，使身前一格干员回复2点技力。",
-     "quotes": [
-      {
-       "postId": "skimg2:6479013_2",
-       "quote": "每次开启技能时，使身前一格干员回复2点技力"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": null,
-     "subject": "莎草",
-     "phase": null,
-     "statement": "莎草作为二阶治疗保人位，与其他低本医疗干员相比在数值方面更具优势。",
-     "quotes": [
-      {
-       "postId": "skimg2:6479013_2",
-       "quote": "莎草作为二阶治疗保人位，与其他低本奶妈相比，在数值方面更具有优势"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": null,
-     "subject": "莎草",
-     "phase": "前期/后期",
-     "statement": "莎草是前期萨尔贡不可替代的奶位核心与聚合组件，在后期成型构筑中通常仍是核心。",
-     "quotes": [
-      {
-       "postId": "skimg2:6479013_2",
-       "quote": "莎草在前期萨尔贡阵容中是不可替代的奶位核心，同时也能和其他聚合干员配合。而莎草在后期构筑与成型构筑中一般情况下仍是不可替代的核心干员之一"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skimg2:6479013_1",
-   "url": "https://www.skland.com/article?id=6479013",
-   "title": "【卫戍协议：规程】萨尔贡干员都能干啥？全萨尔贡干员一图流讲解（图片 AI 转录）",
-   "author": "多索雷斯女王",
-   "date": "2026-11-13",
-   "platform": "森空岛（图片 AI 转录）",
-   "addedAt": "2026-11-23",
-   "claims": [
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": "泡泡",
-     "phase": null,
-     "statement": "泡泡战斗中每次开启技能使已激活的萨尔贡和坚守层数+2，最多2次。",
-     "quotes": [
-      {
-       "postId": "skimg2:6479013_1",
-       "quote": "每次开启技能时，使已激活的【萨尔贡】【坚守】层数+2（最多2次"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": null,
-     "subject": "泡泡",
-     "phase": "前期",
-     "statement": "泡泡相比同阶蛇屠箱数值略低但机制更强，前期可配合其他坚守干员点亮坚守盟约过渡。",
-     "quotes": [
-      {
-       "postId": "skimg2:6479013_1",
-       "quote": "与同阶坚守干员蛇屠箱相比，虽数值略低但机制更强。在前期可以配合其他坚守干员点亮坚守盟约过渡"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": null,
-     "subject": "泡泡",
-     "phase": "后期",
-     "statement": "在后期生存压力较大时，成型阵容中可以保留泡泡与坚守盟约。",
-     "quotes": [
-      {
-       "postId": "skimg2:6479013_1",
-       "quote": "在生存压力较大时可以在成型阵容中保留泡泡与坚守盟约"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": null,
-     "subject": "泡泡",
-     "phase": null,
-     "statement": "泡泡负责阻挡抗压，其他干员可以利用泡泡的阻挡来集中输出。",
-     "quotes": [
-      {
-       "postId": "skimg2:6479013_1",
-       "quote": "泡泡负责阻挡抗压，而对于其他的干员，可以利用泡泡的阻挡来集中输出"
       }
      ],
      "archetypeId": null

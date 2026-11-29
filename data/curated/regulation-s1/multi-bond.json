@@ -4839,6 +4839,84 @@
    ]
   },
   {
+   "id": "multi.kjerag_lethania",
+   "name": "锏核心谢拉格莱塔尼亚",
+   "aliases": [],
+   "bondIds": [
+    "bond.kjeragShip",
+    "bond.lethaniaShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6526680",
+     "url": "https://www.skland.com/article?id=6526680",
+     "title": "卫戍协议mini攻略˚*̥(∗*⁰͈꒨⁰͈)*̥ ​​​",
+     "author": "嗷",
+     "date": "2026-11-29",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "存在以锏为核心的谢拉格/莱塔尼亚打法，实战不凑6阵营效果也能打出不错伤害。",
+     "quote": "以锏为核心的谢拉格/莱塔尼亚攻略"
+    },
+    {
+     "postId": "skland:6526680",
+     "url": "https://www.skland.com/article?id=6526680",
+     "title": "卫戍协议mini攻略˚*̥(∗*⁰͈꒨⁰͈)*̥ ​​​",
+     "author": "嗷",
+     "date": "2026-11-29",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "前四回合主叠远见升本，尽量抓卡涅利安和车尼尔并拿对应装备便于三合一，投资人未禁时可选拿锡人。",
+     "quote": "前四回合主要是叠远见升本，尽量抓卡涅利安和车尼尔，拿对应装备也方便升本后三合一获取高本干员。（可选拿一个锡人为后续激活投资人用，若投资人盟约未被禁用的话"
+    },
+    {
+     "postId": "skland:6526680",
+     "url": "https://www.skland.com/article?id=6526680",
+     "title": "卫戍协议mini攻略˚*̥(∗*⁰͈꒨⁰͈)*̥ ​​​",
+     "author": "嗷",
+     "date": "2026-11-29",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "八回合上四本三合一找佩佩和圣雪（余力找艾雅法拉），备战席放空弦和锡人、山等，成型后升本或找极光雪猎。",
+     "quote": "八回合上四本，三合一找佩佩和圣雪（有余力找艾雅法拉）。备战席放空弦（远见），锡人，山等（投资人）。成型后可用于升本或者找极光或雪猎叠谢拉格"
+    },
+    {
+     "postId": "skland:6526680",
+     "url": "https://www.skland.com/article?id=6526680",
+     "title": "卫戍协议mini攻略˚*̥(∗*⁰͈꒨⁰͈)*̥ ​​​",
+     "author": "嗷",
+     "date": "2026-11-29",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "11-13回合优先找锏，其次精锐佩佩、初雪、凛御银灰等提升叠层，之后以叠层为主可将锏往后放。",
+     "quote": "11-13 回合：优先找锏，其次精锐佩佩，初雪，凛御银灰等提升叠层能力。然后以叠层为主，可以将锏往后放放"
+    },
+    {
+     "postId": "skland:6526680",
+     "url": "https://www.skland.com/article?id=6526680",
+     "title": "卫戍协议mini攻略˚*̥(∗*⁰͈꒨⁰͈)*̥ ​​​",
+     "author": "嗷",
+     "date": "2026-11-29",
+     "platform": "森空岛",
+     "type": "mechanic",
+     "statement": "佩佩接敌带不融冰，身后放华法琳或纯烬艾雅法拉叠层；纯烬艾雅法拉和黑键叠莱塔尼亚，圣雪叠谢拉格并带小鼓。",
+     "quote": "佩佩接敌，身后放华法琳或纯烬艾雅法拉（用于叠聚合，灵巧或远见）；纯烬艾雅法拉和黑键用于叠莱塔尼亚，圣雪用于叠谢拉格"
+    }
+   ],
+   "evidence": [
+    "锏核心谢拉格莱塔尼亚：流派名及帖子 skland:6526680 原文「以锏为核心的谢拉格/莱塔尼亚攻略」均明确为谢拉格与莱塔尼亚；帖子未提及所用策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6526680",
+     "ref": "skland:6526680"
+    }
+   ]
+  },
+  {
    "id": "multi.doc_preci_skillful.band_mech",
    "name": "二本精灵流大丑",
    "aliases": [],
