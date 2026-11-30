@@ -64,6 +64,7 @@ class ResearchLayer(unittest.TestCase):
 class UpdatesFeed(unittest.TestCase):
     """攻略动态 (scripts/research/refresh.py): automatic, so the guard is strict."""
 
+    @unittest.skipUnless(br.CORPUS.exists(), '原始语料（第三方原文）不在公开仓库里，跳过')
     def test_published_quotes_are_exact_substrings_of_their_posts(self):
         p = br.CURATED / 'updates.json'
         if not p.exists():
