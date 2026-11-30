@@ -5788,5 +5788,35 @@
   "grade": "D",
   "accessedAt": "2026-11-30",
   "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+ },
+ {
+  "id": "src-skland-6528714",
+  "name": "森空岛 · 【最后的疯狂】盘点即将被设计师删除的卫戍玩法 · 星梦黄昏月",
+  "url": "https://www.skland.com/article",
+  "type": "player_post",
+  "version": "2026-11-30",
+  "grade": "D",
+  "accessedAt": "2026-12-01",
+  "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+ },
+ {
+  "id": "src-skland-6525650",
+  "name": "森空岛（图片 AI 转录） · 4图轮椅攻略：从区变成卫戍终极高手（图片 AI 转录） · 长叹念所思",
+  "url": "https://www.skland.com/article",
+  "type": "player_post",
+  "version": "2026-11-29",
+  "grade": "D",
+  "accessedAt": "2026-12-01",
+  "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+ },
+ {
+  "id": "src-bili-BV1iry4zNEYM",
+  "name": "B 站（视频语音 AI 转写） · 二本大丑大学习——各地图推荐站位（视频语音 AI 转写） · PigeonXwX",
+  "url": "https://www.bilibili.com/video/BV1iry4zNEYM",
+  "type": "player_video",
+  "version": "2026-11-21",
+  "grade": "D",
+  "accessedAt": "2026-12-01",
+  "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
  }
 ]

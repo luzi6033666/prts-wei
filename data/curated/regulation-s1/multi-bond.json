@@ -4,9 +4,9 @@
   "from": "updates.json claims + raw/community/multi_bond/agy_archetypes.json (claude-sonnet-4-6, 2026-11-21)",
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
-   "bond": 8,
+   "bond": 7,
    "strategy": 6,
-   "noClaims": 42,
+   "noClaims": 44,
    "conversion": 1
   }
  },
@@ -1290,6 +1290,157 @@
    ]
   },
   {
+   "id": "multi.mira_skillful.band_mech",
+   "name": "暴躁铁皮大丑流",
+   "aliases": [
+    "二本纯灵巧大丑"
+   ],
+   "bondIds": [
+    "bond.skillfulShip",
+    "bond.miraShip"
+   ],
+   "strategyId": "strat.band_mech",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6528714",
+     "url": "https://www.skland.com/article?id=6528714",
+     "title": "【最后的疯狂】盘点即将被设计师删除的卫戍玩法",
+     "author": "星梦黄昏月",
+     "date": "2026-11-30",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "六狙击镜二本纯灵巧大丑流道中强势，Boss战配合六狙击镜精锐大丑可打50%播报。",
+     "quote": "第一个，六狙击镜灵巧大丑boss50%播报。二本纯灵巧大丑，道中横着走，boss走得横"
+    },
+    {
+     "postId": "skland:6528714",
+     "url": "https://www.skland.com/article?id=6528714",
+     "title": "【最后的疯狂】盘点即将被设计师删除的卫戍玩法",
+     "author": "星梦黄昏月",
+     "date": "2026-11-30",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "二本纯灵巧大丑需选森蚺策略，2回合升二本找云迹、承曦格雷伊和另一奇迹干员开奇迹叠层，Boss200灵巧配六狙击镜即可通关。",
+     "quote": "只需选出森蚺策略，二回合升二本【梗图卖大丑一回合升二本】 ，然后在二本找云迹、承曦格雷伊，一个另外的奇迹干员开启奇迹"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "bond_opinion",
+     "statement": "大丑流的核心盟约是灵巧与奇迹，奇迹越早叠到100层，后续D牌效率越高。",
+     "quote": "奇迹越早到100,你后边b牌的效率就越高"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "大丑自身无法接受直接治疗，但聚合盟约的回血效果对其生效，能避免大丑被磨血致死。",
+     "quote": "大丑虽然不能被奶,但是聚合可以奶的。一点点回血,可以避免大丑被磨血"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "ban",
+     "statement": "玩大丑流开局需观察截云与跃跃是否被ban，若核心牌被ban则不推荐玩该流派。",
+     "quote": "第一个指标是,云记电狗是不是被办了?如果没被办,那这局就能玩。如果办了的话,我们的核心排被办了,那就不推荐这么玩了"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "尽早上高本找佩佩、帕拉斯或华法琳，单回合叠灵巧层数的效率远高于截云。",
+     "quote": "因为不论是佩佩,还是帕拉斯,甚至包括华法琳。他一回合能叠的灵巧数是比云记高很多的"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "二本协防呼叫（电话/大哥大）只会提供给大丑，是暴躁铁皮流派的核心装备。",
+     "quote": "我们的核心装备就是大哥大,这个电话。二本携防呼叫大丑是只会给大丑的,所以也是我们大丑流的核心打法"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "天马套附带真实伤害，是庞贝（宠处）的克星，穿上天马套能轻松击破庞贝。",
+     "quote": "添马套,是吧?这个附加真伤是宠处的爹,兄弟。平常有人说这个玩二本大丑,是吧?精准大丑被宠处借过,穿上添马套,直接就把宠处打爆了"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "大丑前期破甲线不高，遇到高甲Boss难以破甲且无法直接受治疗，因此前期需要挂攻击力装备。",
+     "quote": "因为大丑,特别是在Maijin2的时候,大丑的破甲线是不高的。在前期遇到大盾的波刺的时候,是很难破甲的。不破甲,然后大丑又不能被奶,就很容易被肘飞"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "复活甲提供第二条命和大丑技能眩晕，能帮助暖出第二轮技能，非常适合帮队友兜底漏怪。",
+     "quote": "复活甲顺手拿的时候也很强。两条命,然后大丑自己还有一个晕,可以帮你第二轮技能暖出来。它一般是用在什么时候呢?一般是用在你帮队友兜底的时候"
+    },
+    {
+     "postId": "biliasr:BV1g7sA6REfQ_0",
+     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
+     "author": "Dr无微",
+     "date": "2026-11-16",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "暴躁铁皮流派必拿灌铅骰子，有机会换出阿米娅或罗素等强力策略。",
+     "quote": "然后再一个就是头子。这个是大丑策略必拿的兄弟。还是按照这句话嘛。这要是来个阿米娅或者罗素,那不是无敌了兄弟"
+    }
+   ],
+   "evidence": [
+    "暴躁铁皮大丑流：[biliasr:BV1g7sA6REfQ_0] 原文「大丑流的核心盟约是灵巧与奇迹」；流派名「暴躁铁皮」即策略名（发起人：森蚺）。",
+    "二本纯灵巧大丑：流派名「二本纯灵巧大丑」及[skland:6528714]明确需要灵巧、开启奇迹并选出森蚺策略「暴躁铁皮」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1g7sA6REfQ",
+     "ref": "biliasr:BV1g7sA6REfQ_0"
+    },
+    {
+     "sourceId": "src-skland-6528714",
+     "ref": "skland:6528714"
+    }
+   ]
+  },
+  {
    "id": "multi.egir_preci.band_clementia",
    "name": "阿戈尔精准",
    "aliases": [],
@@ -1979,128 +2130,6 @@
     {
      "sourceId": "src-bili-BV1AJWo6FEDn",
      "ref": "biliasr:BV1AJWo6FEDn_0"
-    }
-   ]
-  },
-  {
-   "id": "multi.mira_skillful.band_mech",
-   "name": "暴躁铁皮大丑流",
-   "aliases": [],
-   "bondIds": [
-    "bond.skillfulShip",
-    "bond.miraShip"
-   ],
-   "strategyId": "strat.band_mech",
-   "conversions": [],
-   "claims": [
-    {
-     "postId": "biliasr:BV1g7sA6REfQ_0",
-     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
-     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
-     "author": "Dr无微",
-     "date": "2026-11-16",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "bond_opinion",
-     "statement": "大丑流的核心盟约是灵巧与奇迹，奇迹越早叠到100层，后续D牌效率越高。",
-     "quote": "奇迹越早到100,你后边b牌的效率就越高"
-    },
-    {
-     "postId": "biliasr:BV1g7sA6REfQ_0",
-     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
-     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
-     "author": "Dr无微",
-     "date": "2026-11-16",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "mechanic",
-     "statement": "大丑自身无法接受直接治疗，但聚合盟约的回血效果对其生效，能避免大丑被磨血致死。",
-     "quote": "大丑虽然不能被奶,但是聚合可以奶的。一点点回血,可以避免大丑被磨血"
-    },
-    {
-     "postId": "biliasr:BV1g7sA6REfQ_0",
-     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
-     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
-     "author": "Dr无微",
-     "date": "2026-11-16",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "ban",
-     "statement": "玩大丑流开局需观察截云与跃跃是否被ban，若核心牌被ban则不推荐玩该流派。",
-     "quote": "第一个指标是,云记电狗是不是被办了?如果没被办,那这局就能玩。如果办了的话,我们的核心排被办了,那就不推荐这么玩了"
-    },
-    {
-     "postId": "biliasr:BV1g7sA6REfQ_0",
-     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
-     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
-     "author": "Dr无微",
-     "date": "2026-11-16",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "operator_value",
-     "statement": "尽早上高本找佩佩、帕拉斯或华法琳，单回合叠灵巧层数的效率远高于截云。",
-     "quote": "因为不论是佩佩,还是帕拉斯,甚至包括华法琳。他一回合能叠的灵巧数是比云记高很多的"
-    },
-    {
-     "postId": "biliasr:BV1g7sA6REfQ_0",
-     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
-     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
-     "author": "Dr无微",
-     "date": "2026-11-16",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "operator_value",
-     "statement": "二本协防呼叫（电话/大哥大）只会提供给大丑，是暴躁铁皮流派的核心装备。",
-     "quote": "我们的核心装备就是大哥大,这个电话。二本携防呼叫大丑是只会给大丑的,所以也是我们大丑流的核心打法"
-    },
-    {
-     "postId": "biliasr:BV1g7sA6REfQ_0",
-     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
-     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
-     "author": "Dr无微",
-     "date": "2026-11-16",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "operator_value",
-     "statement": "天马套附带真实伤害，是庞贝（宠处）的克星，穿上天马套能轻松击破庞贝。",
-     "quote": "添马套,是吧?这个附加真伤是宠处的爹,兄弟。平常有人说这个玩二本大丑,是吧?精准大丑被宠处借过,穿上添马套,直接就把宠处打爆了"
-    },
-    {
-     "postId": "biliasr:BV1g7sA6REfQ_0",
-     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
-     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
-     "author": "Dr无微",
-     "date": "2026-11-16",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "mechanic",
-     "statement": "大丑前期破甲线不高，遇到高甲Boss难以破甲且无法直接受治疗，因此前期需要挂攻击力装备。",
-     "quote": "因为大丑,特别是在Maijin2的时候,大丑的破甲线是不高的。在前期遇到大盾的波刺的时候,是很难破甲的。不破甲,然后大丑又不能被奶,就很容易被肘飞"
-    },
-    {
-     "postId": "biliasr:BV1g7sA6REfQ_0",
-     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
-     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
-     "author": "Dr无微",
-     "date": "2026-11-16",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "operator_value",
-     "statement": "复活甲提供第二条命和大丑技能眩晕，能帮助暖出第二轮技能，非常适合帮队友兜底漏怪。",
-     "quote": "复活甲顺手拿的时候也很强。两条命,然后大丑自己还有一个晕,可以帮你第二轮技能暖出来。它一般是用在什么时候呢?一般是用在你帮队友兜底的时候"
-    },
-    {
-     "postId": "biliasr:BV1g7sA6REfQ_0",
-     "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
-     "title": "【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段）",
-     "author": "Dr无微",
-     "date": "2026-11-16",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "operator_value",
-     "statement": "暴躁铁皮流派必拿灌铅骰子，有机会换出阿米娅或罗素等强力策略。",
-     "quote": "然后再一个就是头子。这个是大丑策略必拿的兄弟。还是按照这句话嘛。这要是来个阿米娅或者罗素,那不是无敌了兄弟"
-    }
-   ],
-   "evidence": [
-    "暴躁铁皮大丑流：[biliasr:BV1g7sA6REfQ_0] 原文「大丑流的核心盟约是灵巧与奇迹」；流派名「暴躁铁皮」即策略名（发起人：森蚺）。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-bili-BV1g7sA6REfQ",
-     "ref": "biliasr:BV1g7sA6REfQ_0"
     }
    ]
   },
@@ -3633,9 +3662,9 @@
   },
   {
    "id": "multi.arcane_lethania_preci.band_evolve",
-   "name": "莱塔尼亚奥术转",
+   "name": "莱塔尼亚精准奥术",
    "aliases": [
-    "莱塔尼亚精准奥术"
+    "莱塔尼亚奥术转"
    ],
    "bondIds": [
     "bond.lethaniaShip",
@@ -3727,12 +3756,12 @@
    "confidence": "D",
    "sources": [
     {
-     "sourceId": "src-skland-6479702",
-     "ref": "skimg2:6479702_0"
-    },
-    {
      "sourceId": "src-skland-6482716",
      "ref": "skland:6482716"
+    },
+    {
+     "sourceId": "src-skland-6479702",
+     "ref": "skimg2:6479702_0"
     }
    ]
   },
@@ -5121,6 +5150,99 @@
    ]
   },
   {
+   "id": "multi.arcane_doc_mira_preci_skillful_visi.band_mech",
+   "name": "大丑精准奥术",
+   "aliases": [
+    "二本森蚺精灵奥"
+   ],
+   "bondIds": [
+    "bond.preciShip",
+    "bond.skillfulShip",
+    "bond.arcaneShip",
+    "bond.docShip",
+    "bond.miraShip",
+    "bond.visiShip"
+   ],
+   "strategyId": "strat.band_mech",
+   "conversions": [
+    {
+     "op": "大丑",
+     "opId": null,
+     "bondId": "bond.preciShip",
+     "quote": "大丑已转职精准奥术",
+     "postId": "skimg2:6525650_3"
+    },
+    {
+     "op": "大丑",
+     "opId": null,
+     "bondId": "bond.arcaneShip",
+     "quote": "大丑已转职精准奥术",
+     "postId": "skimg2:6525650_3"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skimg2:6525650_3",
+     "url": "https://www.skland.com/article?id=6525650",
+     "title": "4图轮椅攻略：从区变成卫戍终极高手（图片 AI 转录）",
+     "author": "长叹念所思",
+     "date": "2026-11-29",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "大丑精准奥术流最终形态为大丑转职精准奥术，凑3精准、3奥术、2聚合、100灵巧并点亮远见奇迹，Boss保底20%输出。",
+     "quote": "大丑已转职精准奥术\n3精准、3奥术、2聚合\n灵巧100层\n远见奇迹已点亮\n此时大丑打boss保底20%"
+    },
+    {
+     "postId": "skimg2:6525650_3",
+     "url": "https://www.skland.com/article?id=6525650",
+     "title": "4图轮椅攻略：从区变成卫戍终极高手（图片 AI 转录）",
+     "author": "长叹念所思",
+     "date": "2026-11-29",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "mechanic",
+     "statement": "道中若有奥术法阵可拿给暴躁铁皮转职凑3奥术，没有也无妨。",
+     "quote": "奥术法阵有的话也能拿\n给大丑转职凑3奥术"
+    },
+    {
+     "postId": "biliasr:BV1jMWM6VE5n_0",
+     "url": "https://www.bilibili.com/video/BV1jMWM6VE5n",
+     "title": "【卫戍协议∶规程】森蚺策略轮椅打法！精灵奥公式化一图流运营！道中能兜底！boss爽播报！（视频语音 AI 转写）",
+     "author": "白樱iridescent",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "森蚺分队精灵奥流派不叠加核心盟约，以精准、灵巧、奥术为核心输出，辅以聚合保生存，奇迹与远见提供经济。",
+     "quote": "首先我们不叠加核心盟约,仅叠加精准灵巧以及奥术作为我们的核心输出盟约,再开一个聚合用来应对最后的boss战,其继合远见作为道中的经济来源"
+    },
+    {
+     "postId": "biliasr:BV1jMWM6VE5n_0",
+     "url": "https://www.bilibili.com/video/BV1jMWM6VE5n",
+     "title": "【卫戍协议∶规程】森蚺策略轮椅打法！精灵奥公式化一图流运营！道中能兜底！boss爽播报！（视频语音 AI 转写）",
+     "author": "白樱iridescent",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "暴躁铁皮未进阶时拥有4个装备槽位，进阶后拥有6个装备槽位，扣除精准转职后可配备高阶装备。",
+     "quote": "大丑的剩余位置在没有进阶的时候是四个,进阶以后是六个,那么在去掉两个精准转以后,还有两个位置或者四个位置可以选择一些高阶的装备"
+    }
+   ],
+   "evidence": [
+    "二本森蚺精灵奥：流派名「森蚺」→策略「暴躁铁皮」（发起人森蚺）；「精灵奥」=精准+灵巧+奥术。[biliasr:BV1jMWM6VE5n_0]：\"仅叠加精准灵巧以及奥术……再开一个聚合……其继合远见作为道中经济来源\"；奇迹（\"奇迹\"提及为经济来源）。",
+    "大丑精准奥术：流派名「大丑精准奥术」与[skimg2:6525650_3]中的「大丑」「暴躁铁皮」对应策略「暴躁铁皮」，且帖子列明最终形态包含精准、奥术、聚合、灵巧、远见与奇迹。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1jMWM6VE5n",
+     "ref": "biliasr:BV1jMWM6VE5n_0"
+    },
+    {
+     "sourceId": "src-skland-6525650",
+     "ref": "skimg2:6525650_3"
+    }
+   ]
+  },
+  {
    "id": "multi.skillful_victoria.band_damaztic",
    "name": "变形者维多利亚灵巧流",
    "aliases": [],
@@ -6369,6 +6491,64 @@
    ]
   },
   {
+   "id": "multi.deput_doc_indom_stead.band_mech",
+   "name": "森蚺大丑",
+   "aliases": [],
+   "bondIds": [
+    "bond.indomShip",
+    "bond.deputShip",
+    "bond.docShip",
+    "bond.steadShip"
+   ],
+   "strategyId": "strat.band_mech",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1iry4zNEYM_0",
+     "url": "https://www.bilibili.com/video/BV1iry4zNEYM",
+     "title": "二本大丑大学习——各地图推荐站位（视频语音 AI 转写）",
+     "author": "PigeonXwX",
+     "date": "2026-11-21",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "精锐暴躁铁皮前排站位成立的前提是队伍叠的不屈、助力、聚合、坚守足够，能扛住到清完怪。",
+     "quote": "这些站位,能成立的前提,还是你迭的步区朱力聚合坚守够,能在大丑把怪打完前扛住一会"
+    },
+    {
+     "postId": "biliasr:BV1iry4zNEYM_0",
+     "url": "https://www.bilibili.com/video/BV1iry4zNEYM",
+     "title": "二本大丑大学习——各地图推荐站位（视频语音 AI 转写）",
+     "author": "PigeonXwX",
+     "date": "2026-11-21",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "岩炮图精锐大丑站右下框向左打（上路敌人转向后偏上吃不到狙击镜）；隐匿地板图和沼泽图应上路堵门向下打。",
+     "quote": "大丑站在右下角的框向左打,不摆在上路,是因为敌人转向后,会偏上吃不到狙击镜"
+    },
+    {
+     "postId": "biliasr:BV1iry4zNEYM_0",
+     "url": "https://www.bilibili.com/video/BV1iry4zNEYM",
+     "title": "二本大丑大学习——各地图推荐站位（视频语音 AI 转写）",
+     "author": "PigeonXwX",
+     "date": "2026-11-21",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "中间高台沙漠图大丑放上下连接路向下打；雪原十字路口放中间高台左边向右打；加速地板图放最上加速地板向下打。",
+     "quote": "大丑放在上下连接的路上向下打"
+    }
+   ],
+   "evidence": [
+    "森蚺大丑：流派名「森蚺大丑」中的森蚺对应策略「暴躁铁皮」，且[biliasr:BV1iry4zNEYM_0]指出其站位前提是叠够不屈、助力、聚合、坚守。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1iry4zNEYM",
+     "ref": "biliasr:BV1iry4zNEYM_0"
+    }
+   ]
+  },
+  {
    "id": "multi.preci_skillful_stead.band_damaztic",
    "name": "大变精灵坚",
    "aliases": [],
@@ -6419,55 +6599,6 @@
     {
      "sourceId": "src-skland-6482984",
      "ref": "skland:6482984"
-    }
-   ]
-  },
-  {
-   "id": "multi.arcane_doc_mira_preci_skillful_visi.band_mech",
-   "name": "二本森蚺精灵奥",
-   "aliases": [],
-   "bondIds": [
-    "bond.preciShip",
-    "bond.skillfulShip",
-    "bond.arcaneShip",
-    "bond.docShip",
-    "bond.miraShip",
-    "bond.visiShip"
-   ],
-   "strategyId": "strat.band_mech",
-   "conversions": [],
-   "claims": [
-    {
-     "postId": "biliasr:BV1jMWM6VE5n_0",
-     "url": "https://www.bilibili.com/video/BV1jMWM6VE5n",
-     "title": "【卫戍协议∶规程】森蚺策略轮椅打法！精灵奥公式化一图流运营！道中能兜底！boss爽播报！（视频语音 AI 转写）",
-     "author": "白樱iridescent",
-     "date": "2026-11-10",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "archetype",
-     "statement": "森蚺分队精灵奥流派不叠加核心盟约，以精准、灵巧、奥术为核心输出，辅以聚合保生存，奇迹与远见提供经济。",
-     "quote": "首先我们不叠加核心盟约,仅叠加精准灵巧以及奥术作为我们的核心输出盟约,再开一个聚合用来应对最后的boss战,其继合远见作为道中的经济来源"
-    },
-    {
-     "postId": "biliasr:BV1jMWM6VE5n_0",
-     "url": "https://www.bilibili.com/video/BV1jMWM6VE5n",
-     "title": "【卫戍协议∶规程】森蚺策略轮椅打法！精灵奥公式化一图流运营！道中能兜底！boss爽播报！（视频语音 AI 转写）",
-     "author": "白樱iridescent",
-     "date": "2026-11-10",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "mechanic",
-     "statement": "暴躁铁皮未进阶时拥有4个装备槽位，进阶后拥有6个装备槽位，扣除精准转职后可配备高阶装备。",
-     "quote": "大丑的剩余位置在没有进阶的时候是四个,进阶以后是六个,那么在去掉两个精准转以后,还有两个位置或者四个位置可以选择一些高阶的装备"
-    }
-   ],
-   "evidence": [
-    "二本森蚺精灵奥：流派名「森蚺」→策略「暴躁铁皮」（发起人森蚺）；「精灵奥」=精准+灵巧+奥术。[biliasr:BV1jMWM6VE5n_0]：\"仅叠加精准灵巧以及奥术……再开一个聚合……其继合远见作为道中经济来源\"；奇迹（\"奇迹\"提及为经济来源）。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-bili-BV1jMWM6VE5n",
-     "ref": "biliasr:BV1jMWM6VE5n_0"
     }
    ]
   },
@@ -6928,6 +7059,53 @@
     {
      "sourceId": "src-bili-BV1EFySzaEtx",
      "ref": "biliasr:BV1EFySzaEtx_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.kjerag_lethania_sargon_visi",
+   "name": "谢拉格莱塔尼亚",
+   "aliases": [],
+   "bondIds": [
+    "bond.kjeragShip",
+    "bond.lethaniaShip",
+    "bond.sargonShip",
+    "bond.visiShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skimg2:6526680_0",
+     "url": "https://www.skland.com/article?id=6526680",
+     "title": "卫戍协议mini攻略˚*̥(∗*⁰͈꒨⁰͈)*̥ ​​​（图片 AI 转录）",
+     "author": "嗷",
+     "date": "2026-11-29",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "ban",
+     "statement": "谢拉格莱塔尼亚阵容需保证莱塔尼亚、萨尔贡、谢拉格和远见不被禁用，聚合未禁用更佳。",
+     "quote": "需保证莱塔尼亚，萨尔贡，谢拉格不被禁用；小盟约需要保证远见，若聚合未禁用则更优"
+    },
+    {
+     "postId": "skimg2:6526680_0",
+     "url": "https://www.skland.com/article?id=6526680",
+     "title": "卫戍协议mini攻略˚*̥(∗*⁰͈꒨⁰͈)*̥ ​​​（图片 AI 转录）",
+     "author": "嗷",
+     "date": "2026-11-29",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "谢拉格莱塔尼亚成型后在备战席放一个远见干员，主力输出依靠锏。",
+     "quote": "备战席放一个远见盟约干员，剩下的就看锏神发力了"
+    }
+   ],
+   "evidence": [
+    "谢拉格莱塔尼亚：流派名「谢拉格莱塔尼亚」及[skimg2:6526680_0]明确需要谢拉格、莱塔尼亚、萨尔贡与远见（聚合为可选更优项），未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6526680",
+     "ref": "skimg2:6526680_0"
     }
    ]
   }
