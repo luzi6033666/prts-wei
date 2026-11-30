@@ -119,7 +119,8 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md supports-[backdrop-filter]:bg-bg/75">
       <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-3 px-4 md:px-8 lg:gap-6">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
+        {/* the home page carries the start flow's data (~100 KB); fetch it on hover, not on every page view */}
+        <Link href="/" prefetch={false} className="flex shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
           <img src="/brand/logo.svg" alt="" aria-hidden="true" width={26} height={26} className="h-[26px] w-[26px] shrink-0" />
           <span className="whitespace-nowrap text-[15px] font-semibold tracking-[0.01em] text-ink">卫戍协议研究所</span>
         </Link>

@@ -56,7 +56,7 @@ export default function StrategiesBrowser({ season, rows, bonds }: { season: str
                 <td className="whitespace-nowrap text-xs">{r.bandType ? BAND_TYPE_LABEL[r.bandType] ?? r.bandType : '—'}</td>
                 <td className="whitespace-nowrap text-xs">{r.skillType ? SKILL_TYPE_LABEL[r.skillType] ?? r.skillType : <span className="text-dim">未收录</span>}{r.avail && <div className="text-[10px] text-dim">{r.avail}</div>}</td>
                 <td className="num sm:text-right" data-label="消耗">{r.cost ?? '—'}</td>
-                <td className="max-w-md whitespace-pre-line text-xs text-muted max-sm:!block max-sm:!pr-3 max-sm:!py-1"><GameText text={r.effect} /></td>
+                <td className="max-w-md whitespace-pre-line text-xs text-muted max-sm:!block max-sm:!pr-3 max-sm:!py-1"><div className="max-sm:line-clamp-3"><GameText text={r.effect} /></div></td>
                 <td className={r.bonds.length ? undefined : 'max-sm:!hidden'}><div className="flex flex-wrap gap-1">{r.bonds.map((b) => { const x = bmap.get(b); return x ? <BondChip key={b} season={season} id={b} name={x.name} kind={x.kind} link={false} small /> : <span key={b} className="num text-xs text-dim">{b}</span>; })}</div></td>
               </tr>
             ))}

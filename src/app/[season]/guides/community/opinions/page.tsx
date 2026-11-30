@@ -12,6 +12,9 @@ export function generateStaticParams() {
 }
 export const metadata: Metadata = { title: '社区对策略的评价' };
 
+/** opinions shown per strategy before “另有 N 条”; the strategy's own page lists them all */
+const SHOW = 2;
+
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;
   const c = loadCommunity(season);
@@ -25,20 +28,27 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   return (
     <div>
       <PageHead kicker="COMMUNITY · 策略评价" title="社区对策略的评价"
-        sub={<span>共 {c.strategyOpinions.length} 条，按策略分组；玩家观点，没实测过，原文出处见每条末尾。<a className="lnk ml-2" href={`/${season}/guides/community/`}>← 返回社区流派</a></span>} />
+        sub={<span>共 {c.strategyOpinions.length} 条，按策略分组，每个策略先列两条。玩家观点，没实测过，出处见每条末尾。<a className="lnk ml-2" href={`/${season}/guides/community/`}>← 返回社区流派</a></span>} />
       <Section title="按策略分组" note="同一策略下的不同评价可能有重复或互相矛盾的说法，均按原文保留">
-        <div className="space-y-4">
-          {[...by.entries()].sort((a, b) => b[1].length - a[1].length).map(([sid, rows]) => (
-            <div key={sid} className="border border-line bg-panel p-3 text-sm">
-              {strat.has(sid)
-                ? <a className="inline-flex items-center gap-1 align-middle lnk font-medium" href={href.strat(season, sid) + '#analysis'}><Thumb season={season} kind="strat" id={sid} />{strat.get(sid)!.name}</a>
-                : <span className="font-medium text-ink" title="原帖的叫法，未能对应到本赛季的某一个策略">{rows[0].strategy.raw ?? sid}<small className="ml-1 text-dim">未对应到策略</small></span>}
-              <span className="ml-2 text-[11px] text-dim">{rows.length} 条</span>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-muted">{rows.map((o, i) => (
-                <li key={i}>{o.opinion}<SourceLinks season={season} refs={o.sources} /></li>
-              ))}</ul>
-            </div>
-          ))}
+        <div className="grid items-start gap-3 lg:grid-cols-2">
+          {[...by.entries()].sort((a, b) => b[1].length - a[1].length).map(([sid, rows]) => {
+            const item = (o: (typeof rows)[number], i: number) => <li key={i}>{o.opinion}<SourceLinks season={season} refs={o.sources} /></li>;
+            return (
+              <div key={sid} id={sid.replace(/^strat\./, '')} className="scroll-mt-28 rounded-[var(--r-lg)] border border-line bg-panel p-3 text-sm">
+                {strat.has(sid)
+                  ? <a className="inline-flex items-center gap-1 align-middle lnk font-medium" href={href.strat(season, sid) + '#analysis'}><Thumb season={season} kind="strat" id={sid} />{strat.get(sid)!.name}</a>
+                  : <span className="font-medium text-ink" title="原帖的叫法，未能对应到本赛季的某一个策略">{rows[0].strategy.raw ?? sid}<small className="ml-1 text-dim">未对应到策略</small></span>}
+                <span className="ml-2 text-[11px] text-dim">{rows.length} 条</span>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-muted">{rows.slice(0, SHOW).map(item)}</ul>
+                {rows.length > SHOW && (
+                  <details className="mt-1.5 text-xs">
+                    <summary className="cursor-pointer text-accent">另有 {rows.length - SHOW} 条</summary>
+                    <ul className="mt-1 list-disc space-y-1 pl-5 text-muted">{rows.slice(SHOW).map((o, i) => item(o, i + SHOW))}</ul>
+                  </details>
+                )}
+              </div>
+            );
+          })}
         </div>
       </Section>
     </div>
