@@ -73,6 +73,7 @@ class TestCarriedClaims(unittest.TestCase):
 
 
 class TestRepoFiles(unittest.TestCase):
+    @unittest.skipUnless(os.path.exists(os.path.join(HERE, '..', '..', 'raw', 'community', 'multi_bond', 'agy_archetypes.json')), '原始语料（第三方原文）不在公开仓库里，跳过')
     def test_stored_classification_and_curated_file_agree(self):
         root = os.path.join(HERE, '..', '..')
         store = mb.load_json(os.path.join(root, 'raw', 'community', 'multi_bond', 'agy_archetypes.json'))

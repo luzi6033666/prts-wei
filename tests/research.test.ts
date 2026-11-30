@@ -215,7 +215,8 @@ describe('攻略与游戏数据核对（guide-checks）', () => {
   });
 });
 
-describe('阿戈尔实测视频字幕核对', () => {
+// the OCR transcripts are third-party text kept out of the public repository; the check runs where they exist
+describe.skipIf(!fs.existsSync('raw/community/video_ocr'))('阿戈尔实测视频字幕核对', () => {
   it('每个 EGIR_VIDEO_REFS 的 bvid 均有对应的 OCR 转写文件，且字幕包含指定时间戳（允许 ±2 秒）', () => {
     for (const ref of EGIR_VIDEO_REFS) {
       const filePath = path.join('raw/community/video_ocr', `${ref.bvid}.txt`);

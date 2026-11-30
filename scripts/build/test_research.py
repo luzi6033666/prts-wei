@@ -8,6 +8,7 @@ import build_research as br
 ROOT = Path(__file__).resolve().parents[2]
 
 
+@unittest.skipUnless(br.CORPUS.exists(), '原始语料（第三方原文）不在公开仓库里，跳过')
 class ResearchLayer(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

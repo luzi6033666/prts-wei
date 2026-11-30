@@ -58,6 +58,7 @@ class GuidesTest(unittest.TestCase):
                 if isinstance(v, str):
                     self.assertNotIn('异形体', q.sub('', v), (g['id'], f))
 
+    @unittest.skipUnless(os.path.exists(os.path.join(ROOT, 'raw', 'community', 'corpus', 'corpus_index.json')), '原始语料（第三方原文）不在公开仓库里，跳过')
     def test_triage_notes_have_no_fake_verbatim_quotes(self):
         # Review F2: 〔人数复核〕/〔盟约人数复核〕 prose must not wrap paraphrases in 「」 as if they were
         # verbatim source quotes. Any 「…」 there must appear word-for-word in one of that lineup's cited posts.

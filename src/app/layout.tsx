@@ -7,6 +7,7 @@ import './globals.css';
 const mono = localFont({ src: [{ path: './fonts/jetbrains-mono-400.woff2', weight: '400' }, { path: './fonts/jetbrains-mono-600.woff2', weight: '600' }], variable: '--font-mono-face', display: 'swap' });
 import SiteNav from '@/components/SiteNav';
 import HashOpen from '@/components/HashOpen';
+import ReportLink, { REPO } from '@/components/ReportLink';
 import { BondColorStyle } from '@/components/BondChip';
 import { getIndex } from '@/lib/data';
 
@@ -43,9 +44,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <a href="/data-status/" className="text-muted hover:text-ink">数据状态</a>
               <a href="/methodology/" className="text-muted hover:text-ink">算法与方法</a>
               <a href="/search/" className="text-muted hover:text-ink">全站搜索</a>
+              <a href={REPO} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-ink" id="footer-github">GitHub</a>
+              <ReportLink className="text-muted hover:text-ink" />
             </p>
           </div>
-          <p>游戏数据更新于 <span className="num">{idx.generatedAt}</span>。</p>
+          <p>游戏数据更新于 <span className="num">{idx.generatedAt}</span>。源码公开在 <a href={REPO} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-accent">GitHub</a>，数据或说法有错、页面有问题，或者想要什么功能，欢迎<a href={REPO + '/issues/new/choose'} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-accent">提 issue</a>。</p>
           <p>游戏内容版权归鹰角网络所有；仅以小尺寸缩略图识别干员、盟约、策略与敌人，不使用立绘原图。没实测过的内容都标了出处。</p>
           <p>
             部分文本（如盟约带公式的效果文本、装备的 PRTS 原文）来自 <a href="https://prts.wiki/" target="_blank" rel="noreferrer noopener" className="underline underline-offset-2 hover:text-accent">PRTS</a>，

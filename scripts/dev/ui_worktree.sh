@@ -22,6 +22,8 @@ case "${1:-}" in
     [ -d "$WT" ] && { echo "already there: $WT"; exit 0; }
     git -C "$MAIN" worktree add --detach "$WT" HEAD
     cp -al "$MAIN/node_modules" "$WT/node_modules"
+    # the third-party corpus is not in the repository: link it in from the private raw repository, as in the main checkout
+    for d in community agent_sources; do ln -sfn "${PRTS_RAW:-/root/prts-wei-raw}/$d" "$WT/raw/$d"; done
     echo "worktree ready: $WT"
     ;;
   reset)
@@ -50,7 +52,7 @@ case "${1:-}" in
   land)
     MSG=${2:?commit message}
     cd "$WT"
-    git add -A src scripts tests public data DESIGN.md package.json reports 2>/dev/null || true
+    git add -A src scripts tests public data DESIGN.md package.json reports .github README.md .gitignore docs 2>/dev/null || true
     git commit -q -m "$MSG"
     SHA=$(git rev-parse HEAD)
     exec 9>"$LOCK"

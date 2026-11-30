@@ -7,3 +7,6 @@ __pycache__/
 reports/validation/*.tmp
 .env*
 raw/community/video_asr/*.tmp
+# 第三方原文语料（帖子、评论、视频转写、新闻网页）不进公开仓库；服务器上这两个路径是指向私有仓库 prts-wei-raw 的链接
+/raw/community
+/raw/agent_sources

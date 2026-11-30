@@ -1,0 +1,24 @@
+name: 页面显示或功能问题
+description: 排版错乱、按钮没反应、加载失败之类
+title: "[页面] "
+labels: ["页面"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 哪一页
+      placeholder: https://prts.luzi66.de/...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 怎么操作的，看到了什么。能附截图最好。
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备和浏览器
+      placeholder: 例如 iPhone Safari、Windows Chrome

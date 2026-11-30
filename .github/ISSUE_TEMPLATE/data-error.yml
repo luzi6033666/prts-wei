@@ -1,0 +1,25 @@
+name: 数据或说法有误
+description: 图鉴数据、攻略里的说法、引文或出处不对
+title: "[数据] "
+labels: ["数据"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 哪一页
+      description: 网页地址。从页面底部“这一页有错？”点进来会自动填好。
+      placeholder: https://prts.luzi66.de/regulation-s1/...
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: 哪里不对
+      description: 页面上写的是什么
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: 应该是什么
+      description: 正确的内容和依据，比如游戏内截图、PRTS 页面、原帖链接

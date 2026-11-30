@@ -17,6 +17,7 @@ def load(p):
 
 
 class AliasEvidence(unittest.TestCase):
+    @unittest.skipUnless(os.path.exists(CORPUS), '原始语料（第三方原文）不在公开仓库里，跳过')
     def test_every_corpus_alias_appears_in_its_evidence(self):
         items = load(ALIASES)['items']
         corpus = load(CORPUS)

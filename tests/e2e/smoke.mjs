@@ -270,6 +270,9 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   if ((await page.locator('#level-ladder li').count()) !== 20) fail(tag, 'modes', 'ladder should have 20 levels');
   if ((await page.locator('#mode-table tbody tr').count()) > 10) fail(tag, 'modes', 'levels not grouped in the mode table');
   if ((await page.locator('#shop-table').count()) !== 1) fail(tag, 'modes', 'shop tables not merged into one');
+  // footer: the GitHub repository and a report link carrying this page's address
+  const report = await page.locator('#report-link').getAttribute('href');
+  if (!(await page.locator('#footer-github').count()) || !report?.includes('template=data-error.yml') || !report.includes(encodeURIComponent('/regulation-s1/modes/'))) fail(tag, 'footer', 'GitHub / report links missing: ' + report);
   await page.goto(BASE + '/regulation-s1/', { waitUntil: 'networkidle' });
   const homePost = await page.locator('#home-updates a[href*="/guides/updates/"]').nth(1).getAttribute('href');
   if (!/\/guides\/updates\/(\d{4}-\d{2}-\d{2}|undated)\/#/.test(homePost ?? '')) fail(tag, 'updates', 'home post link should point into a day page: ' + homePost);
