@@ -1,8 +1,6 @@
 'use client';
 import { usePathname } from 'next/navigation';
-
-export const REPO = 'https://github.com/luzi6033666/prts-wei';
-const SITE = 'https://prts.luzi66.de';
+import { REPO, SITE } from '@/lib/site';
 
 /** “这一页有错？”: opens the data-error issue form on GitHub with this page's address filled in. */
 export default function ReportLink({ className = '' }: { className?: string }) {

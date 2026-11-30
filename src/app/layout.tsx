@@ -7,7 +7,8 @@ import './globals.css';
 const mono = localFont({ src: [{ path: './fonts/jetbrains-mono-400.woff2', weight: '400' }, { path: './fonts/jetbrains-mono-600.woff2', weight: '600' }], variable: '--font-mono-face', display: 'swap' });
 import SiteNav from '@/components/SiteNav';
 import HashOpen from '@/components/HashOpen';
-import ReportLink, { REPO } from '@/components/ReportLink';
+import ReportLink from '@/components/ReportLink';
+import { REPO } from '@/lib/site';
 import { BondColorStyle } from '@/components/BondChip';
 import { getIndex } from '@/lib/data';
 

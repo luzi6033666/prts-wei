@@ -272,7 +272,10 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   if ((await page.locator('#shop-table').count()) !== 1) fail(tag, 'modes', 'shop tables not merged into one');
   // footer: the GitHub repository and a report link carrying this page's address
   const report = await page.locator('#report-link').getAttribute('href');
-  if (!(await page.locator('#footer-github').count()) || !report?.includes('template=data-error.yml') || !report.includes(encodeURIComponent('/regulation-s1/modes/'))) fail(tag, 'footer', 'GitHub / report links missing: ' + report);
+  const gh = await page.locator('#footer-github').getAttribute('href');
+  const choose = await page.locator('footer a', { hasText: '提 issue' }).getAttribute('href');
+  if (gh !== 'https://github.com/luzi6033666/prts-wei' || choose !== 'https://github.com/luzi6033666/prts-wei/issues/new/choose') fail(tag, 'footer', 'GitHub links broken: ' + gh + ' / ' + choose);
+  if (!report?.startsWith('https://github.com/luzi6033666/prts-wei/issues/new?template=data-error.yml') || !report.includes(encodeURIComponent('/regulation-s1/modes/'))) fail(tag, 'footer', 'GitHub / report links missing: ' + report);
   await page.goto(BASE + '/regulation-s1/', { waitUntil: 'networkidle' });
   const homePost = await page.locator('#home-updates a[href*="/guides/updates/"]').nth(1).getAttribute('href');
   if (!/\/guides\/updates\/(\d{4}-\d{2}-\d{2}|undated)\/#/.test(homePost ?? '')) fail(tag, 'updates', 'home post link should point into a day page: ' + homePost);
