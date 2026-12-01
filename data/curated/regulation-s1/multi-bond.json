@@ -5,7 +5,7 @@
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
    "bond": 7,
-   "strategy": 6,
+   "strategy": 7,
    "noClaims": 44,
    "conversion": 1
   }
@@ -3942,6 +3942,96 @@
     {
      "sourceId": "src-bili-BV1x2sP69ELS",
      "ref": "biliasr:BV1x2sP69ELS_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.lethania_preci_siracusa.band_bonus",
+   "name": "复奏叙莱双阵营",
+   "aliases": [],
+   "bondIds": [
+    "bond.siracusaShip",
+    "bond.lethaniaShip",
+    "bond.preciShip"
+   ],
+   "strategyId": "strat.band_bonus",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skimg2:6528146_1",
+     "url": "https://www.skland.com/article?id=6528146",
+     "title": "源石虫也能看懂的叙莱双阵营攻略（图片 AI 转录）",
+     "author": "克林霉喵",
+     "date": "2026-11-30",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "第7回合升四本，继续拿安洁莉娜、黑键叠层，四本三合一主抓奶羊或薇薇安娜；因策略主叠精准，术羊一般不抓，叠奥术或中期缺人时可考虑。",
+     "quote": "## 第7回合 升四本\n\n- 安洁莉娜、黑键：叠层手"
+    },
+    {
+     "postId": "skimg2:6528146_1",
+     "url": "https://www.skland.com/article?id=6528146",
+     "title": "源石虫也能看懂的叙莱双阵营攻略（图片 AI 转录）",
+     "author": "克林霉喵",
+     "date": "2026-11-30",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "第9/10回合升五本，阵营基本成型，三合一遇到缪尔赛思（缪缪）或魔王必抓，属于双阵营重要组件。",
+     "quote": "## 第9/10回合 升五本"
+    },
+    {
+     "postId": "skimg2:6528146_0",
+     "url": "https://www.skland.com/article?id=6528146",
+     "title": "源石虫也能看懂的叙莱双阵营攻略（图片 AI 转录）",
+     "author": "克林霉喵",
+     "date": "2026-11-30",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "以复奏策略为核心的叙拉古、莱塔尼亚双阵营叠精准与双阵营层数流派。",
+     "quote": "源石虫也能看懂的 叙拉古 莱塔尼亚 双阵营攻略"
+    },
+    {
+     "postId": "skimg2:6528146_0",
+     "url": "https://www.skland.com/article?id=6528146",
+     "title": "源石虫也能看懂的叙莱双阵营攻略（图片 AI 转录）",
+     "author": "克林霉喵",
+     "date": "2026-11-30",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "第1回合不升本，优先抓拉普兰德、地灵等叙莱干员，没有就尽量凑对子。",
+     "quote": "## 第1回合\n\n不升本\n\n- 拉普兰德\n- 地灵\n\n有叙莱优先抓叙莱，没有就尽量凑对子"
+    },
+    {
+     "postId": "skimg2:6528146_0",
+     "url": "https://www.skland.com/article?id=6528146",
+     "title": "源石虫也能看懂的叙莱双阵营攻略（图片 AI 转录）",
+     "author": "克林霉喵",
+     "date": "2026-11-30",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "第3回合升二本，拿奥斯塔、折光、复奏；升本后直接三合一碰三本，优先拿伺夜，其次精准或远见牌（推荐空弦）。",
+     "quote": "## 第3回合\n\n升二本\n\n- 奥斯塔\n- 折光\n- 复奏：双阵营核心"
+    },
+    {
+     "postId": "skimg2:6528146_0",
+     "url": "https://www.skland.com/article?id=6528146",
+     "title": "源石虫也能看懂的叙莱双阵营攻略（图片 AI 转录）",
+     "author": "克林霉喵",
+     "date": "2026-11-30",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "第4回合升三本，抓伺夜、黑键（三本三合一获得）、车尔尼（生存位）、忍冬（免费洗牌），同时抓四本安洁莉娜配合忍冬叠层。",
+     "quote": "## 第4回合\n\n升三本\n\n- 伺夜、黑键：精准+大盟约核心叠层手"
+    }
+   ],
+   "evidence": [
+    "复奏叙莱双阵营：流派名「复奏叙莱双阵营」及[skimg2:6528146_0]「叙拉古 莱塔尼亚 双阵营攻略」「复奏：双阵营核心」「伺夜、黑键：精准+大盟约核心叠层手」与[skimg2:6528146_1]表明其由叙拉古、莱塔尼亚、精准组成，策略为复奏发起的「二重奏」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6528146",
+     "ref": "skimg2:6528146_1"
     }
    ]
   },
