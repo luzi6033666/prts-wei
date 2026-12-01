@@ -34,6 +34,17 @@ npm run deploy   # 自动读取 ~/.config/protocol-lab/secrets.env（CLOUDFLARE_
 3. 在 `scripts/build/build_data.py` 的 SEASONS 中新增一个赛季条目。旧赛季保留，用于历史对比。
 4. 依次运行 `npm run build:data`、`npm run validate:data`、`npm test`、`npm run build`，最后部署。
 
+## 赛季中途的平衡调整（例：2026-12-02 规程序列Ⅰ更新调整）
+
+调整前的数据要先存档，再导入新数据，旧版本一直能查：
+
+1. 更新前：`python3 scripts/build/archive_season.py regulation-s1 regulation-s1-<开放日MMDD> --label "序列Ⅰ（MM.DD 调整前）" --from-date … --until … --note …`，把站上展示的数据（data/seasons、curated、derived、图片清单）原样冻结成一个存档版本，`build_data.py` 只把它列进索引，不会重建。落地后给两个仓库打同名 tag，并把 `out/` 打包放进 `/root/backups/`。
+2. 更新开始后：在 `data/notice.json` 给现行赛季加一条“数据待更新”提示，页首和首页都会显示。
+3. 新的解包数据公开后（Kengxxiao 仓库出现新的 `[CN UPDATE]` 提交）：按下面“数据更新流程”换成新提交、重新抽取，并在 `build_data.py` 的 SEASONS 里更新 dataVersion、clientVersion 和日期。
+4. `python3 scripts/build/season_diff.py <存档> regulation-s1` 列出盟约、干员（所属盟约、特质）、策略、装备、模式、领袖、敌人、地图、机变和自选候选的变化，逐条对照官方公告。
+5. 跑全部测试，`npm run build:multi` 全量重算多盟约阵容；社区攻略里用到的盟约成员如果变了，测试会报，要逐条看。
+6. 删掉 `data/notice.json` 里的提示，落地部署。
+
 ## 原始语料（不在公开仓库里）
 
 帖子全文、评论、视频语音转写、一图流识别结果、新闻网页这些第三方原文放在私有仓库 `prts-wei-raw`。服务器上 `raw/community` 和 `raw/agent_sources` 是指向 `/root/prts-wei-raw/` 对应目录的符号链接（UI 工作目录 `/root/prts-wei-ui` 也一样，`ui_worktree.sh setup` 会建好）。每日更新 `scripts/research/refresh.sh` 把新语料提交、推送到那个仓库，主仓库只提交整理后的数据。公开前的完整历史（含语料）保存在私有仓库 `prts-wei-archive`。

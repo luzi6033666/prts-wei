@@ -1,0 +1,7 @@
+{
+  "_note": "临时提示，按赛季显示在页首（src/app/[season]/layout.tsx）。导入新数据后删掉对应条目。",
+  "regulation-s1": {
+    "text": "12 月 2 日更新后，游戏里的盟约、策略、预设干员和敌人都有调整。这里暂时还是调整前的数据，新的游戏数据公开后会尽快更新。",
+    "link": { "href": "https://ak.hypergryph.com/news/6239", "label": "官方更新公告" }
+  }
+}

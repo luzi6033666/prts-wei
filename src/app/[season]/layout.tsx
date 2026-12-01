@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getView, isSeason, seasonParams } from '@/lib/view';
 import { PHASE_LABEL } from '@/lib/format';
 import VersionLink from '@/components/VersionLink';
+import SeasonNotice from '@/components/SeasonNotice';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
@@ -22,6 +23,7 @@ export default async function SeasonLayout({ children, params }: { children: Rea
   const s = getView(season).d.season;
   return (
     <>
+      <SeasonNotice season={season} />
       {s.archive && (
         <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-[var(--r-md)] bg-panel2 px-4 py-2.5 text-sm" role="note" id="archive-banner">
           <span className="tg y">旧版本存档</span>
