@@ -1,0 +1,1436 @@
+{
+ "_meta": {
+  "grade": "D",
+  "note": "社区共识抽取（玩家经验，非解包事实）；每条 quote 均为 corpus_index.json 对应 postId 正文的连续子串（脚本按锚点从正文提取整句，写完后逐条 verbatim 复核）。evidenceLevel: strong=句子把某小盟约作为该大盟约的搭配/叠层/构筑组件来主张，含明确推荐或必要性措辞（推荐/建议/必须/必带/优先/一般/最好是/需要/要往…靠/优先开/融入构筑/底层逻辑/作为本局的小盟约/叠…保下限），或社区以流派名/黑话组合/固定阵容配置把该小盟约固化进该大盟约打法；weak=仅同帖或同句 incidental 共现、纯激活盟约清单、干员特质表、无搭配主张的叙事或明确反向吐槽。黑话：精灵奥=精准+灵巧+奥术，精聚奥=精准+聚合+奥术，迅奥=迅捷+奥术，ff0/华法琳+夜莺关联聚合，奥数=奥术（社区错别字），协防=协防干员，户口=盟约归属。只收录有逐字引文的 pair。",
+  "builtBy": "research agent",
+  "coreBonds": 10,
+  "postCountMethod": "同帖同时提及该大盟约（主名/安全别名）与该小盟约（主名，或黑话组合展开）的帖子数，脚本统计。",
+  "verified": {
+   "totalQuotes": 111,
+   "verbatimPass": 111,
+   "strictPass": 111,
+   "removed": 0
+  }
+ },
+ "bond.egirShip": {
+  "name": "阿戈尔",
+  "pairs": [
+   {
+    "additionalBondId": "bond.deputShip",
+    "name": "助力",
+    "evidenceLevel": "strong",
+    "postCount": 8,
+    "quotes": [
+     {
+      "postId": "skland:6480881",
+      "quote": "阿戈尔对于盟约的要求特别低，只需要满足有阿戈尔（废话）、灵巧奇迹有一个、坚守助力有一个（低水温下坚守助力甚至都不需要），满足这三点阿戈尔阵营就已经拥有了极强的阵容强度 阿戈尔发育曲线较为平滑，相较于很多四本发力的阵容在前期非常容易被怪物血入然后恶性循环被当路边踹死，阿戈尔在三本就能轻松组成“3阿戈尔2坚守2助力2灵巧2奇迹”的优秀叠层阵容同时拥有不错的阵容强度。"
+     },
+     {
+      "postId": "skland:6479868",
+      "quote": "这雷霆数值除了道中选了泥岩那把出了晕锤哥漏一基本无漏 科研了几把苏苏洛分队阿戈尔，前期尽量抓摆渡人或是坚守工具人，夏栎（这个比较关键前期自带庇护和助力羁绊），速三或碰獭子姐用阿戈尔本家自带助力坚守灵巧凑羁绊（也可以凑3坚守过渡防漏），然后幽灵鲨当终端放前面有精锐的幽灵鲨和歌蒂血条不带掉还有超高阻挡数值，除了次数怪基本无漏，后期可换云迹为帕拉斯叠灵巧"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.steadShip",
+    "name": "坚守",
+    "evidenceLevel": "strong",
+    "postCount": 10,
+    "quotes": [
+     {
+      "postId": "bili:BV17bW16WEZY",
+      "quote": "开局选择优等生策略，前期二三本能升级的时候一定要升级，升级之后才能去找到两个本家凑齐激活阿戈尔盟约，只要激活盟约阿戈尔前期就是强力的，在激活之后去寻找聚合、坚守、不屈其中两个作为本局的小盟约增加道中战力即可。"
+     },
+     {
+      "postId": "skland:6480881",
+      "quote": "阿戈尔对于盟约的要求特别低，只需要满足有阿戈尔（废话）、灵巧奇迹有一个、坚守助力有一个（低水温下坚守助力甚至都不需要），满足这三点阿戈尔阵营就已经拥有了极强的阵容强度 阿戈尔发育曲线较为平滑，相较于很多四本发力的阵容在前期非常容易被怪物血入然后恶性循环被当路边踹死，阿戈尔在三本就能轻松组成“3阿戈尔2坚守2助力2灵巧2奇迹”的优秀叠层阵容同时拥有不错的阵容强度。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.docShip",
+    "name": "聚合",
+    "evidenceLevel": "strong",
+    "postCount": 11,
+    "quotes": [
+     {
+      "postId": "bili:BV17bW16WEZY",
+      "quote": "开局选择优等生策略，前期二三本能升级的时候一定要升级，升级之后才能去找到两个本家凑齐激活阿戈尔盟约，只要激活盟约阿戈尔前期就是强力的，在激活之后去寻找聚合、坚守、不屈其中两个作为本局的小盟约增加道中战力即可。"
+     },
+     {
+      "postId": "skimg:6470892_0",
+      "quote": "6阿戈尔+2灵巧为核心，附赠2助力，可视情况+2不屈或2聚合。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.indomShip",
+    "name": "不屈",
+    "evidenceLevel": "strong",
+    "postCount": 16,
+    "quotes": [
+     {
+      "postId": "bili:BV17bW16WEZY",
+      "quote": "开局选择优等生策略，前期二三本能升级的时候一定要升级，升级之后才能去找到两个本家凑齐激活阿戈尔盟约，只要激活盟约阿戈尔前期就是强力的，在激活之后去寻找聚合、坚守、不屈其中两个作为本局的小盟约增加道中战力即可。"
+     },
+     {
+      "postId": "skland:6475618",
+      "quote": "三、后期        史尔特厄尔和隐德来希都是我们需要的双盟约，最终可以实现6阿戈尔且同时开灵巧、突袭和3不屈。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.skillfulShip",
+    "name": "灵巧",
+    "evidenceLevel": "strong",
+    "postCount": 13,
+    "quotes": [
+     {
+      "postId": "skland:6480881",
+      "quote": "阿戈尔对于盟约的要求特别低，只需要满足有阿戈尔（废话）、灵巧奇迹有一个、坚守助力有一个（低水温下坚守助力甚至都不需要），满足这三点阿戈尔阵营就已经拥有了极强的阵容强度 阿戈尔发育曲线较为平滑，相较于很多四本发力的阵容在前期非常容易被怪物血入然后恶性循环被当路边踹死，阿戈尔在三本就能轻松组成“3阿戈尔2坚守2助力2灵巧2奇迹”的优秀叠层阵容同时拥有不错的阵容强度。"
+     },
+     {
+      "postId": "bili:BV1CUWU6TEAu",
+      "quote": "[卫戍协议：规程]  优等生带你“不屈突袭灵巧”阿戈尔，无限复活特攻boss"
+     },
+     {
+      "postId": "skimg:6470892_0",
+      "quote": "6阿戈尔+2灵巧为核心，附赠2助力，可视情况+2不屈或2聚合。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.miraShip",
+    "name": "奇迹",
+    "evidenceLevel": "strong",
+    "postCount": 2,
+    "quotes": [
+     {
+      "postId": "skland:6480881",
+      "quote": "阿戈尔对于盟约的要求特别低，只需要满足有阿戈尔（废话）、灵巧奇迹有一个、坚守助力有一个（低水温下坚守助力甚至都不需要），满足这三点阿戈尔阵营就已经拥有了极强的阵容强度 阿戈尔发育曲线较为平滑，相较于很多四本发力的阵容在前期非常容易被怪物血入然后恶性循环被当路边踹死，阿戈尔在三本就能轻松组成“3阿戈尔2坚守2助力2灵巧2奇迹”的优秀叠层阵容同时拥有不错的阵容强度。"
+     },
+     {
+      "postId": "skland:6480881",
+      "quote": "在这四个人的基础上补上云迹和任意一个奇迹、灵巧干员，在三本前就可以组出“3阿戈尔2坚守2助力2灵巧2奇迹阵容”，这套阵容极限可以压缩到6个人的最佳阵容： 幽灵鲨 安哲拉 深巡 云迹 罗比菈塔 晨曦格雷伊 星极（奇迹盟约不需要上场） 在此基础上多余的位置你可以选择上多个云迹叠灵巧，多个罗比菈塔叠坚守助力，多个阿戈尔叠主盟约，这个前期阵容基本在第六回合已经初具雏形，靠幽灵鲨吞噬大量干员后叠加的攻击力和阻挡数，配合群攻的机制，能轻松碾过绝大多数的怪海。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.raidShip",
+    "name": "突袭",
+    "evidenceLevel": "strong",
+    "postCount": 9,
+    "quotes": [
+     {
+      "postId": "bili:BV1CUWU6TEAu",
+      "quote": "[卫戍协议：规程]  优等生带你“不屈突袭灵巧”阿戈尔，无限复活特攻boss"
+     },
+     {
+      "postId": "skland:6475618",
+      "quote": "三、后期        史尔特厄尔和隐德来希都是我们需要的双盟约，最终可以实现6阿戈尔且同时开灵巧、突袭和3不屈。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.suntShip",
+    "name": "绝技",
+    "evidenceLevel": "weak",
+    "postCount": 2,
+    "quotes": [
+     {
+      "postId": "skland:6480881",
+      "quote": "如果你能找到人事部档案让队伍变成9个人，或者通过阿戈尔转职的方式凑出6阿戈尔2坚守2助力2灵巧2奇迹2聚合5绝技那这套阵容就完全大成了， 通过对克莱门莎和找合适装备也能进一步提升队伍强度几捏，如果你找到了帕拉斯，将帕拉斯替换云迹放在克莱门莎后面也会对更加完美。"
+     }
+    ]
+   }
+  ]
+ },
+ "bond.iberiaShip": {
+  "name": "伊比利亚",
+  "pairs": [
+   {
+    "additionalBondId": "bond.preciShip",
+    "name": "精准",
+    "evidenceLevel": "strong",
+    "postCount": 30,
+    "quotes": [
+     {
+      "postId": "bili:BV1vXWM6GETN",
+      "quote": "boss构筑一般是：旅骨，瑰盐，流明，棘刺（精准），蓝毒/引星棘刺，霍尔海雅（伊比利亚），任意奥术，任意聚合"
+     },
+     {
+      "postId": "skland:6479113",
+      "quote": "尝试了一下伊比利亚，打的难度不高，仅供娱乐，结尾附本次阵容配置，欢迎批评指正 另附阵容配置： 【伊比利亚蓝毒】6伊比利亚2精准2迅捷2坚守 阵容干员： （1）道中阵容：霍尔海雅、流明、旅骨、空弦、青枳、温蒂、棘刺、引星棘刺 （2）关底阵容：蓝毒、瑰盐、旅骨、空弦、青枳、温蒂、棘刺、引星棘刺 叠层核心： （1）伊比利亚：棘刺、引星棘刺、旅骨（配合温蒂或海沫） （2）精准：霍尔海雅、空弦、旅骨 （3）迅捷：引星棘刺、青枳 （4）坚守：旅骨（配合温蒂）、青枳 干员装备（脑测）： （1）蓝毒：精准转（变形同构体+精准狙击镜）/ 炎国短刀 / 伊比利亚骨刺刀 （2）旅骨、引星棘刺：伊比利亚骨刺刀 （3）瑰盐：聚合医疗箱 / 护盾无人机 站位要求： （1）空弦面对旅骨或引星棘刺 （2）旅骨面对温蒂或海沫 （3）青枳背对旅骨或引星棘刺"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.swiftShip",
+    "name": "迅捷",
+    "evidenceLevel": "weak",
+    "postCount": 20,
+    "quotes": [
+     {
+      "postId": "skland:6479113",
+      "quote": "尝试了一下伊比利亚，打的难度不高，仅供娱乐，结尾附本次阵容配置，欢迎批评指正 另附阵容配置： 【伊比利亚蓝毒】6伊比利亚2精准2迅捷2坚守 阵容干员： （1）道中阵容：霍尔海雅、流明、旅骨、空弦、青枳、温蒂、棘刺、引星棘刺 （2）关底阵容：蓝毒、瑰盐、旅骨、空弦、青枳、温蒂、棘刺、引星棘刺 叠层核心： （1）伊比利亚：棘刺、引星棘刺、旅骨（配合温蒂或海沫） （2）精准：霍尔海雅、空弦、旅骨 （3）迅捷：引星棘刺、青枳 （4）坚守：旅骨（配合温蒂）、青枳 干员装备（脑测）： （1）蓝毒：精准转（变形同构体+精准狙击镜）/ 炎国短刀 / 伊比利亚骨刺刀 （2）旅骨、引星棘刺：伊比利亚骨刺刀 （3）瑰盐：聚合医疗箱 / 护盾无人机 站位要求： （1）空弦面对旅骨或引星棘刺 （2）旅骨面对温蒂或海沫 （3）青枳背对旅骨或引星棘刺"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.steadShip",
+    "name": "坚守",
+    "evidenceLevel": "strong",
+    "postCount": 13,
+    "quotes": [
+     {
+      "postId": "skland:6479113",
+      "quote": "尝试了一下伊比利亚，打的难度不高，仅供娱乐，结尾附本次阵容配置，欢迎批评指正 另附阵容配置： 【伊比利亚蓝毒】6伊比利亚2精准2迅捷2坚守 阵容干员： （1）道中阵容：霍尔海雅、流明、旅骨、空弦、青枳、温蒂、棘刺、引星棘刺 （2）关底阵容：蓝毒、瑰盐、旅骨、空弦、青枳、温蒂、棘刺、引星棘刺 叠层核心： （1）伊比利亚：棘刺、引星棘刺、旅骨（配合温蒂或海沫） （2）精准：霍尔海雅、空弦、旅骨 （3）迅捷：引星棘刺、青枳 （4）坚守：旅骨（配合温蒂）、青枳 干员装备（脑测）： （1）蓝毒：精准转（变形同构体+精准狙击镜）/ 炎国短刀 / 伊比利亚骨刺刀 （2）旅骨、引星棘刺：伊比利亚骨刺刀 （3）瑰盐：聚合医疗箱 / 护盾无人机 站位要求： （1）空弦面对旅骨或引星棘刺 （2）旅骨面对温蒂或海沫 （3）青枳背对旅骨或引星棘刺"
+     },
+     {
+      "postId": "skland:6476364",
+      "quote": "这把前期是3坚守3伊比利亚2精准度过其中还凑了2聚合，全局就漏了2只还是站位没调好。"
+     },
+     {
+      "postId": "bili:BV1mLW46nEYM",
+      "quote": "【久城/切片】复奏从盟约到干员都很变态 引星棘刺就和复奏反着来 伊比利亚前期只能伊比利亚聚合 伊比利亚要玩的话可能得坚守"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.docShip",
+    "name": "聚合",
+    "evidenceLevel": "strong",
+    "postCount": 22,
+    "quotes": [
+     {
+      "postId": "bili:BV1vXWM6GETN",
+      "quote": "boss构筑一般是：旅骨，瑰盐，流明，棘刺（精准），蓝毒/引星棘刺，霍尔海雅（伊比利亚），任意奥术，任意聚合"
+     },
+     {
+      "postId": "skland:6476364",
+      "quote": "这把前期是3坚守3伊比利亚2精准度过其中还凑了2聚合，全局就漏了2只还是站位没调好。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.arcaneShip",
+    "name": "奥术",
+    "evidenceLevel": "strong",
+    "postCount": 22,
+    "quotes": [
+     {
+      "postId": "bili:BV1vXWM6GETN",
+      "quote": "boss构筑一般是：旅骨，瑰盐，流明，棘刺（精准），蓝毒/引星棘刺，霍尔海雅（伊比利亚），任意奥术，任意聚合"
+     },
+     {
+      "postId": "bili:BV1cyWG6NEcX",
+      "quote": "神秘无铃兰局，全靠伊比利亚队友兜，不过最后点金了一个荒拉+又找了一个荒拉，还有精准转职贝洛内和奥术转职荒拉，纯纯上限局，隐藏甚至抢到了80%播报"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.visiShip",
+    "name": "远见",
+    "evidenceLevel": "weak",
+    "postCount": 9,
+    "quotes": [
+     {
+      "postId": "skimg:6470932_1",
+      "quote": "伊比利亚 | 精准 | 迅捷 | 远见 | 奥术 | 坚守 | 聚合"
+     }
+    ]
+   }
+  ]
+ },
+ "bond.kazimierzShip": {
+  "name": "卡西米尔",
+  "pairs": [
+   {
+    "additionalBondId": "bond.indomShip",
+    "name": "不屈",
+    "evidenceLevel": "strong",
+    "postCount": 61,
+    "quotes": [
+     {
+      "postId": "skland:6478084",
+      "quote": "遂发贴分享一下自己打卡西米尔的思路 盟约方面，不屈和突袭必须有，其次是迅捷，最后是灵巧，其余的个人不推荐叠。"
+     },
+     {
+      "postId": "skland:6478084",
+      "quote": "所以开局 对于禁盟约情况，如果不屈和突袭被ban了那基本不用选卡西米尔了，这两都有再看迅捷，迅捷只要不ban妮芙就行。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.raidShip",
+    "name": "突袭",
+    "evidenceLevel": "strong",
+    "postCount": 38,
+    "quotes": [
+     {
+      "postId": "skland:6478084",
+      "quote": "遂发贴分享一下自己打卡西米尔的思路 盟约方面，不屈和突袭必须有，其次是迅捷，最后是灵巧，其余的个人不推荐叠。"
+     },
+     {
+      "postId": "skland:6475053",
+      "quote": "还有一个大变分队我脑测了一下，可以弥补不屈或突袭被ban的缺点，而且可以更早开出三不屈二突袭六卡西米尔，给玛恩纳突袭转伤害也是够的，缺点就是无论是卡西米尔转还是突袭转都只能靠商店刷不能靠干员给，拿不到就废了。"
+     },
+     {
+      "postId": "skland:6480199",
+      "quote": "这把带大帝减再部署，整备区又留几个卡西米尔阵营的触发阵营天赋，但很可惜除了我，其他三家都拿到了不屈（前期和拿大丑的队友撞了位置，砾被拿了），导致只能叠加突袭，最后带着300突袭和200卡西米尔霸榜（差点伤害没打过隐藏） 感觉砾越来越抢手了，卡西米尔本家要，阿戈尔也要，现在大丑乌萨斯也要来抢了"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.swiftShip",
+    "name": "迅捷",
+    "evidenceLevel": "strong",
+    "postCount": 11,
+    "quotes": [
+     {
+      "postId": "skland:6478084",
+      "quote": "遂发贴分享一下自己打卡西米尔的思路 盟约方面，不屈和突袭必须有，其次是迅捷，最后是灵巧，其余的个人不推荐叠。"
+     },
+     {
+      "postId": "skland:6478084",
+      "quote": "所以开局 对于禁盟约情况，如果不屈和突袭被ban了那基本不用选卡西米尔了，这两都有再看迅捷，迅捷只要不ban妮芙就行。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.skillfulShip",
+    "name": "灵巧",
+    "evidenceLevel": "strong",
+    "postCount": 19,
+    "quotes": [
+     {
+      "postId": "skland:6478084",
+      "quote": "遂发贴分享一下自己打卡西米尔的思路 盟约方面，不屈和突袭必须有，其次是迅捷，最后是灵巧，其余的个人不推荐叠。"
+     },
+     {
+      "postId": "skland:6479444",
+      "quote": "事情是这样的，玩了把卡西米尔，很不巧ban了突袭，实在来不及叠层了，于是我用了灵巧代替用来给老马叠攻速，正巧那幅图还有烧血地板，放老马上去死了正好触发不屈，刷新被动。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.miraShip",
+    "name": "奇迹",
+    "evidenceLevel": "weak",
+    "postCount": 7,
+    "quotes": [
+     {
+      "postId": "skland:6474611",
+      "quote": "卡西米尔+不屈+突袭+奇迹+灵巧怎么玩？"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.emptyShip",
+    "name": "协防干员",
+    "evidenceLevel": "weak",
+    "postCount": 2,
+    "quotes": [
+     {
+      "postId": "skimg:6479383_2",
+      "quote": "### 3卡西米尔3乌萨斯2协防2突袭"
+     }
+    ]
+   }
+  ]
+ },
+ "bond.kjeragShip": {
+  "name": "谢拉格",
+  "pairs": [
+   {
+    "additionalBondId": "bond.investShip",
+    "name": "投资人",
+    "evidenceLevel": "strong",
+    "postCount": 4,
+    "quotes": [
+     {
+      "postId": "skland:6479022",
+      "quote": "新版谢拉格运营思路，本质投资人！欢迎各位讨论"
+     },
+     {
+      "postId": "skland:6479022",
+      "quote": "自己一开始急头白脸想复刻上一期卫戍谢拉格兜底，玩着玩着发现不对劲，经过一番摸索后得出如上结论，最关键的问题是开不出投资人和找不到第一个灵知"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.preciShip",
+    "name": "精准",
+    "evidenceLevel": "strong",
+    "postCount": 17,
+    "quotes": [
+     {
+      "postId": "skland:6478198",
+      "quote": "现在玩谢拉格阵营好需要转职啊，精准瞄准镜要抓格雷伊，但是不好叠层，需要叠层还要霍尔海雅灵巧要抓云迹。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.skillfulShip",
+    "name": "灵巧",
+    "evidenceLevel": "strong",
+    "postCount": 11,
+    "quotes": [
+     {
+      "postId": "skland:6478198",
+      "quote": "现在玩谢拉格阵营好需要转职啊，精准瞄准镜要抓格雷伊，但是不好叠层，需要叠层还要霍尔海雅灵巧要抓云迹。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.swiftShip",
+    "name": "迅捷",
+    "evidenceLevel": "weak",
+    "postCount": 8,
+    "quotes": [
+     {
+      "postId": "skland:6480412",
+      "quote": "然后我选了耶拉谢拉格，准备来一手迅捷谢（昨天看msc玩的很强所以试试），结果复奏在没有碰出一个谢拉格大c的情况下（你要真碰个圣初雪什么的我也认了），直接开始抢我谢拉格牌。"
+     },
+     {
+      "postId": "bili:BV1BDWy6JEw6",
+      "quote": "乌萨斯 塔露拉主c不行 打BOSS输出不如凛冬强 凛冬3开迅捷转谢拉格【龙哥切片】"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.visiShip",
+    "name": "远见",
+    "evidenceLevel": "weak",
+    "postCount": 4,
+    "quotes": [
+     {
+      "postId": "skimg:6467954_0",
+      "quote": "谢拉格 精准 灵巧 远见 绝技"
+     }
+    ]
+   }
+  ]
+ },
+ "bond.lethaniaShip": {
+  "name": "莱塔尼亚",
+  "pairs": [
+   {
+    "additionalBondId": "bond.preciShip",
+    "name": "精准",
+    "evidenceLevel": "strong",
+    "postCount": 57,
+    "quotes": [
+     {
+      "postId": "skland:6477720",
+      "quote": "优先给小羊转精准，然后是莱塔尼亚罗哥，都没有就拿瑶搞个好点的奶凑三聚合保生存。"
+     },
+     {
+      "postId": "skland:6477672",
+      "quote": "如标题所示，我要竞争可观测宇宙最爽复奏莱塔尼亚 在远见被ban没什么经济的前提下，精聚奥莱的核心从第六七回合就基本凑完了，全程不知道见了多少只雅雅、奶羊、黑键、缪缪，最后拿了三个转职球，只可惜没有精锐罗哥 太胡了，全程合不拢嘴到最后打隐秘美美拿下80播报 打完这一局感觉接下来一周都被发牌员蹂躏也无所谓了（"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.docShip",
+    "name": "聚合",
+    "evidenceLevel": "strong",
+    "postCount": 27,
+    "quotes": [
+     {
+      "postId": "skland:6477720",
+      "quote": "优先给小羊转精准，然后是莱塔尼亚罗哥，都没有就拿瑶搞个好点的奶凑三聚合保生存。"
+     },
+     {
+      "postId": "skland:6479409",
+      "quote": "最后转战终局或者觉得道中生存不够可以上夜莺凑3聚合，罗哥即使没转职如果精2了输出也不比小羊差 莱塔尼亚和罗哥都被ban的最优替代选项，灵巧炎，有条件可以给煌叠一下迅捷，没有也无所谓，反正靠火陈c。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.arcaneShip",
+    "name": "奥术",
+    "evidenceLevel": "strong",
+    "postCount": 49,
+    "quotes": [
+     {
+      "postId": "skland:6477672",
+      "quote": "如标题所示，我要竞争可观测宇宙最爽复奏莱塔尼亚 在远见被ban没什么经济的前提下，精聚奥莱的核心从第六七回合就基本凑完了，全程不知道见了多少只雅雅、奶羊、黑键、缪缪，最后拿了三个转职球，只可惜没有精锐罗哥 太胡了，全程合不拢嘴到最后打隐秘美美拿下80播报 打完这一局感觉接下来一周都被发牌员蹂躏也无所谓了（"
+     },
+     {
+      "postId": "skland:6478679",
+      "quote": "中期拿了格雷伊、奥尔加和雅雅，就开始想凑奥术和精准，突然发现莱塔尼亚正好有奥术和精准，乌萨斯有奥术和灵巧，就计划凑个多盟约玩。"
+     },
+     {
+      "postId": "skland:6477720",
+      "quote": "最终阵容最好有精准小羊，奶羊，瑶，不需要凑六莱塔尼亚，三精准三奥术三聚合优先"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.swiftShip",
+    "name": "迅捷",
+    "evidenceLevel": "weak",
+    "postCount": 11,
+    "quotes": [
+     {
+      "postId": "skimg:6467193_0",
+      "quote": "卡涅利安：莱塔尼亚对迅捷需求不高，酌情抓取"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.visiShip",
+    "name": "远见",
+    "evidenceLevel": "weak",
+    "postCount": 12,
+    "quotes": [
+     {
+      "postId": "skland:6479713",
+      "quote": "）的 然后是叙拉古莱塔尼亚精准三修的我，甚至还顺手叠了远见（不知道拿到钱了没）（咋叠的啊，是空弦加复奏吗） 还有一个500层发育良好的叙拉古加100层精准 还有一个诡异的隐藏boss没打过，好像要三种伤害破盾 其实是我第一次打过终极，，明明打绝境都有点吃力但是一直在被群友拉着打终极（）不过不得不说确实能锻炼人 我自己的思路的话，一句话总结就是，核心是复奏（怎么复奏干员和策略都这么牛逼啊！"
+     }
+    ]
+   }
+  ]
+ },
+ "bond.sargonShip": {
+  "name": "萨尔贡",
+  "pairs": [
+   {
+    "additionalBondId": "bond.preciShip",
+    "name": "精准",
+    "evidenceLevel": "strong",
+    "postCount": 29,
+    "quotes": [
+     {
+      "postId": "skland:6473408",
+      "quote": "四回合升本后富余资金建议开精准，精准被ban了就找聚合/奥术/萨尔贡，都没有就随便抓；"
+     },
+     {
+      "postId": "skland:6469167",
+      "quote": "适配开局： 萨尔贡，精准未被ban的开局，其余无影响，只是防守体系会弱一些；"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.docShip",
+    "name": "聚合",
+    "evidenceLevel": "strong",
+    "postCount": 12,
+    "quotes": [
+     {
+      "postId": "skland:6473408",
+      "quote": "四回合升本后富余资金建议开精准，精准被ban了就找聚合/奥术/萨尔贡，都没有就随便抓；"
+     },
+     {
+      "postId": "skland:6480607",
+      "quote": "这套萨尔贡常规情况下会开出聚合，在萨尔贡buff的加成下，莎草的攻击力会来到3000，缓回的效果非常夸张，阵型不容易被秒，生存拉满。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.skillfulShip",
+    "name": "灵巧",
+    "evidenceLevel": "strong",
+    "postCount": 17,
+    "quotes": [
+     {
+      "postId": "skland:6476501",
+      "quote": "主要思路：开局找萨尔贡本家和灵巧，四本三合一d佩佩，只要d到佩佩基本就可以解放大脑了。"
+     },
+     {
+      "postId": "skland:6477106",
+      "quote": "可惜第八波漏一个，连胜中断 大丑叠起来配缪缪的转职道具，直接变成萨尔贡精准大丑，再美美吃灵巧攻速配合造成伤害吸血，直接不死面对怪海远程高伤害的敌人，队友都倒下只剩大丑一机(博士:丑可当最后防线？"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.arcaneShip",
+    "name": "奥术",
+    "evidenceLevel": "strong",
+    "postCount": 19,
+    "quotes": [
+     {
+      "postId": "skland:6473408",
+      "quote": "四回合升本后富余资金建议开精准，精准被ban了就找聚合/奥术/萨尔贡，都没有就随便抓；"
+     },
+     {
+      "postId": "skland:6476494",
+      "quote": "\u0000卡密是萨尔贡奥术，不过卡密能挖钱和许愿，前期抓到必上，后期因为有奥术可以留在场上，顺便技能开的快，可以让所有人的攻速早点启动。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.steadShip",
+    "name": "坚守",
+    "evidenceLevel": "strong",
+    "postCount": 13,
+    "quotes": [
+     {
+      "postId": "skland:6469167",
+      "quote": "七回合特殊刷新后大概率可以开出六萨尔贡三坚守，如果开不出就优先精锐干员；"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.soloShip",
+    "name": "独行",
+    "evidenceLevel": "weak",
+    "postCount": 6,
+    "quotes": [
+     {
+      "postId": "skland:6469167",
+      "quote": "最终激活盟约： 萨尔贡，精准，独行，聚合，绝技 装备推荐： 艾丝黛尔：坚守盾牌，"
+     }
+    ]
+   }
+  ]
+ },
+ "bond.siracusaShip": {
+  "name": "叙拉古",
+  "pairs": [
+   {
+    "additionalBondId": "bond.preciShip",
+    "name": "精准",
+    "evidenceLevel": "strong",
+    "postCount": 36,
+    "quotes": [
+     {
+      "postId": "bili:BV1yfWp6eEgv",
+      "quote": "新版的叙拉古没有很快速的叠层除了有异格拉狗，所以选了老版的6层加了爆发伤害，叠的还是很爽的，正常没有异格拉狗就是靠四爷了，最好是能开3精准和2迅捷。"
+     },
+     {
+      "postId": "bili:BV1xvWd6FE81",
+      "quote": "前期靠空弦四爷渡桥叠叙拉古精准顺便叠点远见，这样保一点下限，上限就看安洁莉娜和荒芜拉普兰德，非常吃运气。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.swiftShip",
+    "name": "迅捷",
+    "evidenceLevel": "strong",
+    "postCount": 18,
+    "quotes": [
+     {
+      "postId": "bili:BV1yfWp6eEgv",
+      "quote": "新版的叙拉古没有很快速的叠层除了有异格拉狗，所以选了老版的6层加了爆发伤害，叠的还是很爽的，正常没有异格拉狗就是靠四爷了，最好是能开3精准和2迅捷。"
+     },
+     {
+      "postId": "bili:BV1ydWp6iESa",
+      "quote": "现在叙拉古前期叠层有点慢，不过洁哥下调到4本以后中期节奏会好很多，4本还把阿罗玛换成了斥罪，也不像以前那样怕隐匿了，后期没有买卖忍冬快速叠迅捷了有点搞，必须尽快找到妮芙和星刺"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.investShip",
+    "name": "投资人",
+    "evidenceLevel": "strong",
+    "postCount": 7,
+    "quotes": [
+     {
+      "postId": "skland:6468543",
+      "quote": "你知道开投资人+铃兰对忍冬（带转职）才是二期卫叙拉古的底层逻辑吗？"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.visiShip",
+    "name": "远见",
+    "evidenceLevel": "strong",
+    "postCount": 7,
+    "quotes": [
+     {
+      "postId": "bili:BV1xvWd6FE81",
+      "quote": "前期靠空弦四爷渡桥叠叙拉古精准顺便叠点远见，这样保一点下限，上限就看安洁莉娜和荒芜拉普兰德，非常吃运气。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.miraShip",
+    "name": "奇迹",
+    "evidenceLevel": "weak",
+    "postCount": 20,
+    "quotes": [
+     {
+      "postId": "skimg:6469114_1",
+      "quote": "| **II 复奏** `莱塔尼亚+叙拉古+奇迹`<br><刷新时>若为本回合首次主动刷新，使已激活的【莱塔尼亚】【叙拉古】层数+2[4](此干员在整备区也生效) | **III 伺夜** `叙拉古+精准`<br><战斗中>每击倒一名敌人使已激活的【叙拉古】【精准】层数+2[4](每回合至多叠加8[16]层) |"
+     }
+    ]
+   }
+  ]
+ },
+ "bond.ursusShip": {
+  "name": "乌萨斯",
+  "pairs": [
+   {
+    "additionalBondId": "bond.arcaneShip",
+    "name": "奥术",
+    "evidenceLevel": "strong",
+    "postCount": 43,
+    "quotes": [
+     {
+      "postId": "skland:6467370",
+      "quote": "乌萨斯为局内越打越强型的盟约 推荐盟约可选：奥术、聚合、突袭、迅捷 前中期优先抓取折桠、乌啾；"
+     },
+     {
+      "postId": "bili:BV15KWb6NE4E",
+      "quote": "前期用大丑和低费乌萨斯过渡，快速上5找小皇帝和六乌萨斯，有初雪用初雪没初雪开2奥术就行，多拿奥尔佳获得呼吸器给大丑，最后通过合成或上六拿塔露拉，能得到转职直接给大丑，阵容成型就是视频那样，大丑装备不固定尽量跟我一样(怎么戴都很强)"
+     },
+     {
+      "postId": "skland:6469767",
+      "quote": "这是自用版攻略个人建议可以作为参考 迅奥乌萨斯还有一版是未优化版，跟这个版本大差不差，不过可以作为个人模拟规程9以下的攻略规程9以上建议这版 等主播打完规程15应该还能再优化一版"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.swiftShip",
+    "name": "迅捷",
+    "evidenceLevel": "strong",
+    "postCount": 38,
+    "quotes": [
+     {
+      "postId": "skimg:6466664_0",
+      "quote": "迅捷是乌萨斯后期必带的附加盟约，有效提高火雨的覆盖率和冻河凛冬技能周转"
+     },
+     {
+      "postId": "skland:6467370",
+      "quote": "乌萨斯为局内越打越强型的盟约 推荐盟约可选：奥术、聚合、突袭、迅捷 前中期优先抓取折桠、乌啾；"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.docShip",
+    "name": "聚合",
+    "evidenceLevel": "strong",
+    "postCount": 26,
+    "quotes": [
+     {
+      "postId": "skland:6467370",
+      "quote": "乌萨斯为局内越打越强型的盟约 推荐盟约可选：奥术、聚合、突袭、迅捷 前中期优先抓取折桠、乌啾；"
+     },
+     {
+      "postId": "skland:6478679",
+      "quote": "但是在打隐藏的时候才发现乌啾有乌萨斯和聚合，也就是8个人就能开二聚合和三乌萨斯，没必要9个。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.raidShip",
+    "name": "突袭",
+    "evidenceLevel": "strong",
+    "postCount": 23,
+    "quotes": [
+     {
+      "postId": "skland:6467370",
+      "quote": "乌萨斯为局内越打越强型的盟约 推荐盟约可选：奥术、聚合、突袭、迅捷 前中期优先抓取折桠、乌啾；"
+     },
+     {
+      "postId": "skimg:6466664_0",
+      "quote": "前期在已有赫拉格但没有拿到其他乌萨斯核心时，可以考虑开启突袭附加盟约，增加战斗力的同时也可以帮赫拉格更多叠加层数。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.deputShip",
+    "name": "助力",
+    "evidenceLevel": "strong",
+    "postCount": 6,
+    "quotes": [
+     {
+      "postId": "skland:6470350",
+      "quote": "森蚺开，开局大丑基本能兜到boss，有什么羁绊拿什么，因为这把精准都被ban了， 主要推荐助力+其他，叠层罗比菈塔核心 最适配临时叠层的，就是乌萨斯，数值还高，第一个boss拿下第二伤害占比 打隐秘配置 隐秘打完还是第二伤害占比"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.skillfulShip",
+    "name": "灵巧",
+    "evidenceLevel": "strong",
+    "postCount": 28,
+    "quotes": [
+     {
+      "postId": "bili:BV1g9WS6XEGP",
+      "quote": "乌萨斯前期不需要叠层，最后打boss有一个转职球给大丑就行，道中只叠灵巧奇迹不屈，有3个空位可以随便发育，多上云迹或者远见都行，灵巧和不屈都用乌萨斯的，后期不用换了，奥尔加给的转职球直接给大丑，乌给巨量的攻击血量最后会，想伤害高就多拿倍率装备，精准镜子伊比利亚刀"
+     },
+     {
+      "postId": "bili:BV1uzWT6AELx",
+      "quote": "二本的时候就凑小盟约叠层，云迹必须有，其余的精准灵巧不屈都很适配，有不屈的话刷起来后期就可以配合乌萨斯场内999乌了；"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.indomShip",
+    "name": "不屈",
+    "evidenceLevel": "strong",
+    "postCount": 33,
+    "quotes": [
+     {
+      "postId": "bili:BV1g9WS6XEGP",
+      "quote": "乌萨斯前期不需要叠层，最后打boss有一个转职球给大丑就行，道中只叠灵巧奇迹不屈，有3个空位可以随便发育，多上云迹或者远见都行，灵巧和不屈都用乌萨斯的，后期不用换了，奥尔加给的转职球直接给大丑，乌给巨量的攻击血量最后会，想伤害高就多拿倍率装备，精准镜子伊比利亚刀"
+     },
+     {
+      "postId": "skland:6477329",
+      "quote": "如果有多余的同构体，可以装备给玛恩纳和耀骑士临光，组成六乌萨斯盟约，乌萨斯呼吸器有奥尔佳送，不会缺 下面说一下道中发育： 1-8 回合运营思路 1回合找乌萨斯不屈折桠， 2回合升二本，找砾组成双不屈，给砾找不屈弹射器和源石溶剂， 二本只有二卡西米尔，需要三合一找一个三本卡西米尔凑盟约， 同时找三本乌萨斯的奥尔佳，并抓二本灵巧干员云迹，将奥尔佳送的乌萨斯呼吸器给暴躁铁皮， 8回合升三本，三合一找四本玛恩纳， 这个阶段主要靠暴躁铁皮输出，可以给它装备一个虹彩活血饮料，加强一下生存，如果空中敌人太多可以抓几个烈夏，烈夏+云迹足以对付前期空军 9-11 回合运营思路 9回合升四本找玛恩纳，找卡西米尔旗装备给暴躁铁皮，并尽量多抓1块钱干员准备三合一， 10回合升五本，找玛恩纳，找隐德莱希凑三不屈，并三合一找缪尔赛思，或者自选装备变形同构体，将暴躁铁皮转为卡西米尔+乌萨斯（非常重要），凑齐三乌萨斯， 这个阶段有了玛恩纳，就不怕任何空军敌人了，因为此时不屈也叠到150层以上了，生存也是拉满 12-13 回合运营思路 五本找隐德莱希，并接着三合一找缪尔赛思，缪尔赛思和耀光或塔露拉同时来也优先选缪尔赛思，尽可能将玛恩纳也加入乌萨斯， 利用三乌萨斯杀人叠临时层数的特性，不停刷砾，每回合都可将乌萨斯叠到几百，如果有多余的同构体，可将所有输出干员都转乌萨斯，凑出6乌萨斯，还可抓取塔露拉加快乌萨斯叠层速度"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.preciShip",
+    "name": "精准",
+    "evidenceLevel": "strong",
+    "postCount": 33,
+    "quotes": [
+     {
+      "postId": "bili:BV1uzWT6AELx",
+      "quote": "二本的时候就凑小盟约叠层，云迹必须有，其余的精准灵巧不屈都很适配，有不屈的话刷起来后期就可以配合乌萨斯场内999乌了；"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.miraShip",
+    "name": "奇迹",
+    "evidenceLevel": "strong",
+    "postCount": 23,
+    "quotes": [
+     {
+      "postId": "bili:BV1g9WS6XEGP",
+      "quote": "乌萨斯前期不需要叠层，最后打boss有一个转职球给大丑就行，道中只叠灵巧奇迹不屈，有3个空位可以随便发育，多上云迹或者远见都行，灵巧和不屈都用乌萨斯的，后期不用换了，奥尔加给的转职球直接给大丑，乌给巨量的攻击血量最后会，想伤害高就多拿倍率装备，精准镜子伊比利亚刀"
+     },
+     {
+      "postId": "skland:6478679",
+      "quote": "前期乌萨斯来牌多想主玩乌萨斯，还拿了云迹，碰了空弦，直接开始叠灵巧奇迹。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.maniShip",
+    "name": "调和",
+    "evidenceLevel": "weak",
+    "postCount": 3,
+    "quotes": [
+     {
+      "postId": "skimg:6475969_0",
+      "quote": "魔王调和能让乌萨斯人数 +1，凑 6 乌更顺滑。"
+     }
+    ]
+   }
+  ]
+ },
+ "bond.victoriaShip": {
+  "name": "维多利亚",
+  "pairs": [
+   {
+    "additionalBondId": "bond.steadShip",
+    "name": "坚守",
+    "evidenceLevel": "strong",
+    "postCount": 21,
+    "quotes": [
+     {
+      "postId": "bili:BV1vZW26pEEn",
+      "quote": "这次将【坚守】融入维多利亚构筑，配合【迅捷】，在四人联机的隐秘核心决战中，本队贡献80%伤害，场上干员全员存活。"
+     },
+     {
+      "postId": "skland:6475971",
+      "quote": "但是伊比利亚boss输出稍微差点意思 我有一计，那就三坚守大变维吧 完美解决了m3没户口、维多利亚没生存、坚守没输出三个问题 只能说遇到三坚守之前我简直就是在乱玩卫戍协议 罗比菈塔真神了"
+     },
+     {
+      "postId": "skimg:6478319_1",
+      "quote": "◆ 由于变形者策略的存在，维多利亚盟约在本身的基础上还可以辅助叠加大量小盟约（如坚守，灵巧，奥数）"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.swiftShip",
+    "name": "迅捷",
+    "evidenceLevel": "strong",
+    "postCount": 15,
+    "quotes": [
+     {
+      "postId": "bili:BV1vZW26pEEn",
+      "quote": "这次将【坚守】融入维多利亚构筑，配合【迅捷】，在四人联机的隐秘核心决战中，本队贡献80%伤害，场上干员全员存活。"
+     },
+     {
+      "postId": "skland:6480520",
+      "quote": "场上三尊已然大成、装备拉满的VI阶烛煌真神巍然屹立，火光交织，维多利亚与迅捷绝技的羁绊瞬间拉满；"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.skillfulShip",
+    "name": "灵巧",
+    "evidenceLevel": "strong",
+    "postCount": 19,
+    "quotes": [
+     {
+      "postId": "skimg:6478319_1",
+      "quote": "◆ 由于变形者策略的存在，维多利亚盟约在本身的基础上还可以辅助叠加大量小盟约（如坚守，灵巧，奥数）"
+     },
+     {
+      "postId": "skimg:6478319_1",
+      "quote": "灵巧盟约，前期核心角色为云迹(推荐第一批转职维多利亚)，在转职后还可以帮助叠加核心盟约。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.arcaneShip",
+    "name": "奥术",
+    "evidenceLevel": "strong",
+    "postCount": 23,
+    "quotes": [
+     {
+      "postId": "skimg:6478319_1",
+      "quote": "◆ 由于变形者策略的存在，维多利亚盟约在本身的基础上还可以辅助叠加大量小盟约（如坚守，灵巧，奥数）"
+     },
+     {
+      "postId": "skland:6468022",
+      "quote": "维多利亚走大变流，一二层抓慕斯和小猫，三层抓空弦对着白铁奶奶，四层抓霍尔海雅和县长大人，五层的维娜不刚需能抓一个更好，六层抓到酒神就拿一个隔壁萨尔贡的真言，抓有同时享有所有锤子的锤抓煌也可以，但其实最好是抓奥术终端，逻，小羊，塔露拉都可以，星源伤害没这些高但是可以吃点叠层。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.preciShip",
+    "name": "精准",
+    "evidenceLevel": "strong",
+    "postCount": 22,
+    "quotes": [
+     {
+      "postId": "skimg:6478319_1",
+      "quote": "奥数盟约，推荐前期卡达+克里斯汀小姐激活，克里斯汀小姐可以固定叠层，之后四级调度中心直接抓取霍尔海雅(转职维多利亚)可以快速叠加核心盟约以及奥数/精准。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.indomShip",
+    "name": "不屈",
+    "evidenceLevel": "weak",
+    "postCount": 9,
+    "quotes": [
+     {
+      "postId": "bili:BV1vZW26pEEn",
+      "quote": "上一期：不屈维多利亚体系演示"
+     }
+    ]
+   }
+  ]
+ },
+ "bond.yanShip": {
+  "name": "炎",
+  "pairs": [
+   {
+    "additionalBondId": "bond.investShip",
+    "name": "投资人",
+    "evidenceLevel": "strong",
+    "postCount": 12,
+    "quotes": [
+     {
+      "postId": "skland:6468729",
+      "quote": "烛煌是后期输出核心，可考虑搭配“瓶装烈性反应”+“双模臂”，也可以转职「奥数」 （运营方向） ①「投资人」成型，大炎非常需要「投资人」，一定要往这个tag上靠 ②可考虑「远见」，空弦和寒檀都是远见叠层核心，尤其是空弦，还可以顺手叠其他的tag，见到必抓 ③“获得时”，在「投资人」成型后就可以抓取拥有“获得时”词条的干员，拜松、矩、仇白、黍都是很好的素材 （阵型与附加盟约考虑） 除了刚才提到的 还有两个核心——火陈和望 推荐将火陈放在5本，容易提高中期整体战力 望则放在6本作为最终可选 另外大炎相关的附加盟约可以是「灵巧」、「迅捷」、「奥数」，这三个都比较适配，外援可找以上"
+     },
+     {
+      "postId": "skimg:6468812_1",
+      "quote": "③五本绝对支柱——可露希尔，对于大炎，「投资人」是永远第一考虑的盟约，必须优先解锁，最好能叠到100层。"
+     },
+     {
+      "postId": "skimg:6468812_2",
+      "quote": "①「投资人」成型，大炎非常需要「投资人」，一定要往这个tag上靠"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.visiShip",
+    "name": "远见",
+    "evidenceLevel": "strong",
+    "postCount": 10,
+    "quotes": [
+     {
+      "postId": "skland:6468729",
+      "quote": "烛煌是后期输出核心，可考虑搭配“瓶装烈性反应”+“双模臂”，也可以转职「奥数」 （运营方向） ①「投资人」成型，大炎非常需要「投资人」，一定要往这个tag上靠 ②可考虑「远见」，空弦和寒檀都是远见叠层核心，尤其是空弦，还可以顺手叠其他的tag，见到必抓 ③“获得时”，在「投资人」成型后就可以抓取拥有“获得时”词条的干员，拜松、矩、仇白、黍都是很好的素材 （阵型与附加盟约考虑） 除了刚才提到的 还有两个核心——火陈和望 推荐将火陈放在5本，容易提高中期整体战力 望则放在6本作为最终可选 另外大炎相关的附加盟约可以是「灵巧」、「迅捷」、「奥数」，这三个都比较适配，外援可找以上"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.docShip",
+    "name": "聚合",
+    "evidenceLevel": "strong",
+    "postCount": 13,
+    "quotes": [
+     {
+      "postId": "skland:6473903",
+      "quote": "而且，大炎的叠层手风絮就是[聚合]的，只需要再来一个就能开[聚合]了（要知道，[聚合]里面还有ff0和瑶瑶，而ff0才四阶） 其次推荐：精准 因为加攻击啊，不过由于炎国本身没有[精准]干员，所以需要给精准转，或者给精准干员炎国转 然后推荐：迅捷 不加属性，但是回转这个东西，既可以变成输出，也可以变成坦度。"
+     },
+     {
+      "postId": "bili:BV1umW163E4W",
+      "quote": "维随便抓一个就能开，风絮拿一个可以开炎聚合，这样炎维灵巧聚合坚守都能叠，可以先给调和干员装备，开出维之后可以提战力。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.preciShip",
+    "name": "精准",
+    "evidenceLevel": "strong",
+    "postCount": 14,
+    "quotes": [
+     {
+      "postId": "skland:6473903",
+      "quote": "而且，大炎的叠层手风絮就是[聚合]的，只需要再来一个就能开[聚合]了（要知道，[聚合]里面还有ff0和瑶瑶，而ff0才四阶） 其次推荐：精准 因为加攻击啊，不过由于炎国本身没有[精准]干员，所以需要给精准转，或者给精准干员炎国转 然后推荐：迅捷 不加属性，但是回转这个东西，既可以变成输出，也可以变成坦度。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.skillfulShip",
+    "name": "灵巧",
+    "evidenceLevel": "strong",
+    "postCount": 20,
+    "quotes": [
+     {
+      "postId": "bili:BV1umW163E4W",
+      "quote": "维随便抓一个就能开，风絮拿一个可以开炎聚合，这样炎维灵巧聚合坚守都能叠，可以先给调和干员装备，开出维之后可以提战力。"
+     },
+     {
+      "postId": "skland:6479409",
+      "quote": "最后转战终局或者觉得道中生存不够可以上夜莺凑3聚合，罗哥即使没转职如果精2了输出也不比小羊差 莱塔尼亚和罗哥都被ban的最优替代选项，灵巧炎，有条件可以给煌叠一下迅捷，没有也无所谓，反正靠火陈c。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.steadShip",
+    "name": "坚守",
+    "evidenceLevel": "strong",
+    "postCount": 12,
+    "quotes": [
+     {
+      "postId": "bili:BV1umW163E4W",
+      "quote": "维随便抓一个就能开，风絮拿一个可以开炎聚合，这样炎维灵巧聚合坚守都能叠，可以先给调和干员装备，开出维之后可以提战力。"
+     }
+    ]
+   },
+   {
+    "additionalBondId": "bond.swiftShip",
+    "name": "迅捷",
+    "evidenceLevel": "weak",
+    "postCount": 17,
+    "quotes": [
+     {
+      "postId": "skland:6479409",
+      "quote": "最后转战终局或者觉得道中生存不够可以上夜莺凑3聚合，罗哥即使没转职如果精2了输出也不比小羊差 莱塔尼亚和罗哥都被ban的最优替代选项，灵巧炎，有条件可以给煌叠一下迅捷，没有也无所谓，反正靠火陈c。"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "bili:BV15KWb6NE4E": {
+   "url": "https://www.bilibili.com/video/BV15KWb6NE4E",
+   "title": "乌萨斯大丑(做最能兜的人)",
+   "author": "明帆不烦",
+   "date": "2026-11-09",
+   "platform": "B 站"
+  },
+  "bili:BV17bW16WEZY": {
+   "url": "https://www.bilibili.com/video/BV17bW16WEZY",
+   "title": "阿戈尔教学 听说你想玩妹卡",
+   "author": "久痴梦",
+   "date": "2026-11-11",
+   "platform": "B 站"
+  },
+  "bili:BV1BDWy6JEw6": {
+   "url": "https://www.bilibili.com/video/BV1BDWy6JEw6",
+   "title": "乌萨斯 塔露拉主c不行 打BOSS输出不如凛冬强 凛冬3开迅捷转谢拉格【龙哥切片】",
+   "author": "五十块芝士卷",
+   "date": "2026-11-11",
+   "platform": "B 站"
+  },
+  "bili:BV1CUWU6TEAu": {
+   "url": "https://www.bilibili.com/video/BV1CUWU6TEAu",
+   "title": "[卫戍协议：规程]  优等生带你“不屈突袭灵巧”阿戈尔，无限复活特攻boss",
+   "author": "终结之暗",
+   "date": "2026-11-11",
+   "platform": "B 站"
+  },
+  "bili:BV1cyWG6NEcX": {
+   "url": "https://www.bilibili.com/video/BV1cyWG6NEcX",
+   "title": "【卫戍协议：规程】裁度队720叙拉古269精准55奇迹44奥术 4人终极冰锁+假想敌：管（隐藏80%播报）",
+   "author": "柠檬味の小小猪",
+   "date": "2026-11-11",
+   "platform": "B 站"
+  },
+  "bili:BV1g9WS6XEGP": {
+   "url": "https://www.bilibili.com/video/BV1g9WS6XEGP",
+   "title": "【卫戍协议】 自击败大丑， 1s 999乌萨斯，不需要等出怪，全程兜底，有手就行",
+   "author": "両仪mo",
+   "date": "2026-11-12",
+   "platform": "B 站"
+  },
+  "bili:BV1mLW46nEYM": {
+   "url": "https://www.bilibili.com/video/BV1mLW46nEYM",
+   "title": "【久城/切片】复奏从盟约到干员都很变态 引星棘刺就和复奏反着来 伊比利亚前期只能伊比利亚聚合 伊比利亚要玩的话可能得坚守",
+   "author": "爱吃包鼠鼠",
+   "date": "2026-11-09",
+   "platform": "B 站"
+  },
+  "bili:BV1umW163E4W": {
+   "url": "https://www.bilibili.com/video/BV1umW163E4W",
+   "title": "[卫戍协议最强焚诀]pith灵巧炎维思路。生存输出两手抓！从头强到尾随便抢播报！",
+   "author": "消逝的火花",
+   "date": "2026-11-11",
+   "platform": "B 站"
+  },
+  "bili:BV1uzWT6AELx": {
+   "url": "https://www.bilibili.com/video/BV1uzWT6AELx",
+   "title": "【卫戍协议：规程】森蚺分队单人模拟规程等级20，精准灵巧大丑暴力输出！",
+   "author": "KotoyoseFumino-",
+   "date": "2026-11-10",
+   "platform": "B 站"
+  },
+  "bili:BV1vXWM6GETN": {
+   "url": "https://www.bilibili.com/video/BV1vXWM6GETN",
+   "title": "【全网最细】大变伊比利亚基础教学，能兜底能播报的小众轮椅，伊比利亚不是区！",
+   "author": "橘紫灰黄",
+   "date": "2026-11-10",
+   "platform": "B 站"
+  },
+  "bili:BV1vZW26pEEn": {
+   "url": "https://www.bilibili.com/video/BV1vZW26pEEn",
+   "title": "【卫戍协议·规程】坚守维多利亚！隐秘核心&lt;假想敌：茧&gt;伤害占比80%，剧毒领域全员不倒丨维多利亚新体系演示",
+   "author": "灵能罐头厂长",
+   "date": "2026-11-11",
+   "platform": "B 站"
+  },
+  "bili:BV1xvWd6FE81": {
+   "url": "https://www.bilibili.com/video/BV1xvWd6FE81",
+   "title": "叙拉古不是区！谁说三期玩不了叙拉古！",
+   "author": "阿闰_Au79",
+   "date": "2026-11-12",
+   "platform": "B 站"
+  },
+  "bili:BV1ydWp6iESa": {
+   "url": "https://www.bilibili.com/video/BV1ydWp6iESa",
+   "title": "【卫戍协议：规程】裁度队415叙拉古187精准47奇迹30迅捷 4人绝境假想敌：铳*2",
+   "author": "柠檬味の小小猪",
+   "date": "2026-11-09",
+   "platform": "B 站"
+  },
+  "bili:BV1yfWp6eEgv": {
+   "url": "https://www.bilibili.com/video/BV1yfWp6eEgv",
+   "title": "【明日方舟】卫戍协议：规程 还是这样的叙拉古最爽了，直接秒双boss",
+   "author": "泷灵Sama",
+   "date": "2026-11-09",
+   "platform": "B 站"
+  },
+  "skimg:6466664_0": {
+   "url": "https://www.skland.com/article?id=6466664",
+   "title": "一图流看懂卫戍协议乌萨斯（图片 AI 转录）",
+   "author": "鸱鸺",
+   "date": "2026-11-08",
+   "platform": "森空岛（图片 AI 转录）"
+  },
+  "skimg:6467193_0": {
+   "url": "https://www.skland.com/article?id=6467193",
+   "title": "一图流看懂卫戍协议莱塔尼亚（图片 AI 转录）",
+   "author": "鸱鸺",
+   "date": "2026-11-08",
+   "platform": "森空岛（图片 AI 转录）"
+  },
+  "skimg:6467954_0": {
+   "url": "https://www.skland.com/article?id=6467954",
+   "title": "谢拉格+三精准为什么是卫戍之神（图片 AI 转录）",
+   "author": "Lyudmis",
+   "date": "2026-11-08",
+   "platform": "森空岛（图片 AI 转录）"
+  },
+  "skimg:6468812_1": {
+   "url": "https://www.skland.com/article?id=6468812",
+   "title": "「卫戍协议」小贾斯汀，好运当骰！（大炎版）运营思路（图片 AI 转录）",
+   "author": "mirara米拉",
+   "date": "2026-11-09",
+   "platform": "森空岛（图片 AI 转录）"
+  },
+  "skimg:6468812_2": {
+   "url": "https://www.skland.com/article?id=6468812",
+   "title": "「卫戍协议」小贾斯汀，好运当骰！（大炎版）运营思路（图片 AI 转录）",
+   "author": "mirara米拉",
+   "date": "2026-11-09",
+   "platform": "森空岛（图片 AI 转录）"
+  },
+  "skimg:6469114_1": {
+   "url": "https://www.skland.com/article?id=6469114",
+   "title": "【卫戍协议:规程】核心盟约叠层方式（图片 AI 转录）",
+   "author": "皮卡丘_diandian",
+   "date": "2026-11-09",
+   "platform": "森空岛（图片 AI 转录）"
+  },
+  "skimg:6470892_0": {
+   "url": "https://www.skland.com/article?id=6470892",
+   "title": "【卫戍协议#3】灵巧阿戈尔打法，含1-6阶抓位（图片 AI 转录）",
+   "author": "苏祁风",
+   "date": "2026-11-09",
+   "platform": "森空岛（图片 AI 转录）"
+  },
+  "skimg:6470932_1": {
+   "url": "https://www.skland.com/article?id=6470932",
+   "title": "「卫戍协议」“伊比利亚”运营思路，以昆图斯扎针为例（图片 AI 转录）",
+   "author": "mirara米拉",
+   "date": "2026-11-09",
+   "platform": "森空岛（图片 AI 转录）"
+  },
+  "skimg:6475969_0": {
+   "url": "https://www.skland.com/article?id=6475969",
+   "title": "【卫戍协议】乌萨斯一图流 冻河核心（图片 AI 转录）",
+   "author": "向上的杨怀煦",
+   "date": "2026-11-11",
+   "platform": "森空岛（图片 AI 转录）"
+  },
+  "skimg:6478319_1": {
+   "url": "https://www.skland.com/article?id=6478319",
+   "title": "【卫戍协议】变形者维多利亚详解（图片 AI 转录）",
+   "author": "梦弈笑",
+   "date": "2026-11-12",
+   "platform": "森空岛（图片 AI 转录）"
+  },
+  "skimg:6479383_2": {
+   "url": "https://www.skland.com/article?id=6479383",
+   "title": "小刻也能看懂的卫戍协议森蚺大丑全攻略（图片 AI 转录）",
+   "author": "爆爆_明日方舟",
+   "date": "2026-11-12",
+   "platform": "森空岛（图片 AI 转录）"
+  },
+  "skland:6467370": {
+   "url": "https://www.skland.com/article?id=6467370",
+   "title": "【卫戍协议：规程】奥术赖着不死乌萨斯",
+   "author": "星语Poistars",
+   "date": "2026-11-08",
+   "platform": "森空岛"
+  },
+  "skland:6468022": {
+   "url": "https://www.skland.com/article?id=6468022",
+   "title": "一些卫戍大小盟约搭配心得",
+   "author": "宝看到宝馋馋宝要吃光光",
+   "date": "2026-11-09",
+   "platform": "森空岛"
+  },
+  "skland:6468543": {
+   "url": "https://www.skland.com/article?id=6468543",
+   "title": "为什么说三期卫戍协议叙拉古的改动是失败的?",
+   "author": "rhombus",
+   "date": "2026-11-09",
+   "platform": "森空岛"
+  },
+  "skland:6468729": {
+   "url": "https://www.skland.com/article?id=6468729",
+   "title": "「卫戍协议」昆图斯扎针（大炎版）运营思路",
+   "author": "mirara米拉",
+   "date": "2026-11-09",
+   "platform": "森空岛"
+  },
+  "skland:6469167": {
+   "url": "https://www.skland.com/article?id=6469167",
+   "title": "攻防一体萨尔贡攻略",
+   "author": "POTATO02",
+   "date": "2026-11-09",
+   "platform": "森空岛"
+  },
+  "skland:6469767": {
+   "url": "https://www.skland.com/article?id=6469767",
+   "title": "【卫戎协议】我流迅奥乌萨斯一图流",
+   "author": "death8164",
+   "date": "2026-11-09",
+   "platform": "森空岛"
+  },
+  "skland:6470350": {
+   "url": "https://www.skland.com/article?id=6470350",
+   "title": "公式卫戍，无运营都能稳拿占比的流派，应该全网首发",
+   "author": "芝兰之室",
+   "date": "2026-11-09",
+   "platform": "森空岛"
+  },
+  "skland:6473408": {
+   "url": "https://www.skland.com/article?id=6473408",
+   "title": "巨丑萨尔贡攻略",
+   "author": "POTATO02",
+   "date": "2026-11-10",
+   "platform": "森空岛"
+  },
+  "skland:6473903": {
+   "url": "https://www.skland.com/article?id=6473903",
+   "title": "第三期卫戍协议盟约型策略：望——使用小技巧",
+   "author": "极慕",
+   "date": "2026-11-10",
+   "platform": "森空岛"
+  },
+  "skland:6474611": {
+   "url": "https://www.skland.com/article?id=6474611",
+   "title": "卡西米尔+不屈+突袭+奇迹+灵巧怎么玩？",
+   "author": "不愛吃魚030",
+   "date": "2026-11-11",
+   "platform": "森空岛"
+  },
+  "skland:6475053": {
+   "url": "https://www.skland.com/article?id=6475053",
+   "title": "对卫戍协议当前版本的卡西米尔分队的一些吐槽和各适配盟约优缺点分析",
+   "author": "沢田饭",
+   "date": "2026-11-11",
+   "platform": "森空岛"
+  },
+  "skland:6475618": {
+   "url": "https://www.skland.com/article?id=6475618",
+   "title": "[卫戍协议：规程] 优等生带你不屈阿戈尔（已追加联机视频攻略）",
+   "author": "终结之暗",
+   "date": "2026-11-11",
+   "platform": "森空岛"
+  },
+  "skland:6475971": {
+   "url": "https://www.skland.com/article?id=6475971",
+   "title": "再玩你那坚守伊比利亚找人弄你了",
+   "author": "butZ",
+   "date": "2026-11-11",
+   "platform": "森空岛"
+  },
+  "skland:6476364": {
+   "url": "https://www.skland.com/article?id=6476364",
+   "title": "伊比利亚不是区！！！",
+   "author": "wind43",
+   "date": "2026-11-11",
+   "platform": "森空岛"
+  },
+  "skland:6476494": {
+   "url": "https://www.skland.com/article?id=6476494",
+   "title": "科研6萨6莱3精3奥3讯2聚合",
+   "author": "clxin",
+   "date": "2026-11-11",
+   "platform": "森空岛"
+  },
+  "skland:6476501": {
+   "url": "https://www.skland.com/article?id=6476501",
+   "title": "灵巧萨尔贡入门攻略",
+   "author": "红笔蜡笔不是黑笔",
+   "date": "2026-11-11",
+   "platform": "森空岛"
+  },
+  "skland:6477106": {
+   "url": "https://www.skland.com/article?id=6477106",
+   "title": "精彩绝伦，大丑力挽狂澜",
+   "author": "重雨",
+   "date": "2026-11-11",
+   "platform": "森空岛"
+  },
+  "skland:6477329": {
+   "url": "https://www.skland.com/article?id=6477329",
+   "title": "森蚺队一回合999乌萨斯，生存输出全部拉满",
+   "author": "bigboss",
+   "date": "2026-11-11",
+   "platform": "森空岛"
+  },
+  "skland:6477672": {
+   "url": "https://www.skland.com/article?id=6477672",
+   "title": "我要竞争最爽复奏",
+   "author": "啊噗噜派丶",
+   "date": "2026-11-12",
+   "platform": "森空岛"
+  },
+  "skland:6477720": {
+   "url": "https://www.skland.com/article?id=6477720",
+   "title": "复奏莱塔尼亚",
+   "author": "微尘无影",
+   "date": "2026-11-12",
+   "platform": "森空岛"
+  },
+  "skland:6478084": {
+   "url": "https://www.skland.com/article?id=6478084",
+   "title": "卫戍协议卡西米尔思路分享",
+   "author": "Soudon",
+   "date": "2026-11-12",
+   "platform": "森空岛"
+  },
+  "skland:6478198": {
+   "url": "https://www.skland.com/article?id=6478198",
+   "title": "精灵谢拉格",
+   "author": "随浪12138",
+   "date": "2026-11-12",
+   "platform": "森空岛"
+  },
+  "skland:6478679": {
+   "url": "https://www.skland.com/article?id=6478679",
+   "title": "玩了把三精准，三奥术，三乌萨斯，三莱塔尼亚，灵巧，奇迹，远见，二聚合的卫戍",
+   "author": "嘿嘿小猪咪嘿嘿",
+   "date": "2026-11-12",
+   "platform": "森空岛"
+  },
+  "skland:6479022": {
+   "url": "https://www.skland.com/article?id=6479022",
+   "title": "新版谢拉格运营思路，本质投资人！欢迎各位讨论",
+   "author": "褐青",
+   "date": "2026-11-12",
+   "platform": "森空岛"
+  },
+  "skland:6479113": {
+   "url": "https://www.skland.com/article?id=6479113",
+   "title": "【卫戍协议挑战】【标准挑战】",
+   "author": "Lyon_",
+   "date": "2026-11-12",
+   "platform": "森空岛"
+  },
+  "skland:6479409": {
+   "url": "https://www.skland.com/article?id=6479409",
+   "title": "卫戍焚决，教你怎么成为高手暴力输出通关终极难度隐藏",
+   "author": "冰雪糕红豆沙",
+   "date": "2026-11-12",
+   "platform": "森空岛"
+  },
+  "skland:6479444": {
+   "url": "https://www.skland.com/article?id=6479444",
+   "title": "球球各位卫戎奶羊带二技能好不好",
+   "author": "别奶我卡西米尔了",
+   "date": "2026-11-12",
+   "platform": "森空岛"
+  },
+  "skland:6479713": {
+   "url": "https://www.skland.com/article?id=6479713",
+   "title": "迫不及待分享和固排群友的卫戍小众变态打法",
+   "author": "123硝酸银",
+   "date": "2026-11-12",
+   "platform": "森空岛"
+  },
+  "skland:6479868": {
+   "url": "https://www.skland.com/article?id=6479868",
+   "title": "我说遇到这图得狠狠玩坚守助力阿戈尔",
+   "author": "米斯特奎恩",
+   "date": "2026-11-12",
+   "platform": "森空岛"
+  },
+  "skland:6480199": {
+   "url": "https://www.skland.com/article?id=6480199",
+   "title": "以防你不知道我们卡西米尔",
+   "author": "水贴的猫头",
+   "date": "2026-11-12",
+   "platform": "森空岛"
+  },
+  "skland:6480412": {
+   "url": "https://www.skland.com/article?id=6480412",
+   "title": "卫戍新手能不能不要乱抢。。。真的好绝望",
+   "author": "血肉畸变的斯卡蒂厨",
+   "date": "2026-11-12",
+   "platform": "森空岛"
+  },
+  "skland:6480520": {
+   "url": "https://www.skland.com/article?id=6480520",
+   "title": "卫戍协议抓了10只烛煌!?",
+   "author": "对不起做不到呢",
+   "date": "2026-11-12",
+   "platform": "森空岛"
+  },
+  "skland:6480607": {
+   "url": "https://www.skland.com/article?id=6480607",
+   "title": "终极挑战迅捷萨尔贡轮椅",
+   "author": "axzee",
+   "date": "2026-11-13",
+   "platform": "森空岛"
+  },
+  "skland:6480881": {
+   "url": "https://www.skland.com/article?id=6480881",
+   "title": "阿戈尔不是区！",
+   "author": "独一无二的名字怎么被占用了",
+   "date": "2026-11-13",
+   "platform": "森空岛"
+  }
+ }
+}

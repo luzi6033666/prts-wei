@@ -32,5 +32,39 @@
    "path": "/img/trophy/regulation-s1/trophy_level8_icon.webp",
    "sourceUrl": "https://prts.wiki/w/%E6%96%87%E4%BB%B6%3A%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%C2%B7%E8%A7%84%E7%A8%8B_trophy_level8_icon.png"
   }
+ },
+ "regulation-s1-1108": {
+  "trophy_level1_icon": {
+   "path": "/img/trophy/regulation-s1/trophy_level1_icon.webp",
+   "sourceUrl": "https://prts.wiki/w/%E6%96%87%E4%BB%B6%3A%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%C2%B7%E8%A7%84%E7%A8%8B_trophy_level1_icon.png"
+  },
+  "trophy_level2_icon": {
+   "path": "/img/trophy/regulation-s1/trophy_level2_icon.webp",
+   "sourceUrl": "https://prts.wiki/w/%E6%96%87%E4%BB%B6%3A%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%C2%B7%E8%A7%84%E7%A8%8B_trophy_level2_icon.png"
+  },
+  "trophy_level3_icon": {
+   "path": "/img/trophy/regulation-s1/trophy_level3_icon.webp",
+   "sourceUrl": "https://prts.wiki/w/%E6%96%87%E4%BB%B6%3A%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%C2%B7%E8%A7%84%E7%A8%8B_trophy_level3_icon.png"
+  },
+  "trophy_level4_icon": {
+   "path": "/img/trophy/regulation-s1/trophy_level4_icon.webp",
+   "sourceUrl": "https://prts.wiki/w/%E6%96%87%E4%BB%B6%3A%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%C2%B7%E8%A7%84%E7%A8%8B_trophy_level4_icon.png"
+  },
+  "trophy_level5_icon": {
+   "path": "/img/trophy/regulation-s1/trophy_level5_icon.webp",
+   "sourceUrl": "https://prts.wiki/w/%E6%96%87%E4%BB%B6%3A%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%C2%B7%E8%A7%84%E7%A8%8B_trophy_level5_icon.png"
+  },
+  "trophy_level6_icon": {
+   "path": "/img/trophy/regulation-s1/trophy_level6_icon.webp",
+   "sourceUrl": "https://prts.wiki/w/%E6%96%87%E4%BB%B6%3A%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%C2%B7%E8%A7%84%E7%A8%8B_trophy_level6_icon.png"
+  },
+  "trophy_level7_icon": {
+   "path": "/img/trophy/regulation-s1/trophy_level7_icon.webp",
+   "sourceUrl": "https://prts.wiki/w/%E6%96%87%E4%BB%B6%3A%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%C2%B7%E8%A7%84%E7%A8%8B_trophy_level7_icon.png"
+  },
+  "trophy_level8_icon": {
+   "path": "/img/trophy/regulation-s1/trophy_level8_icon.webp",
+   "sourceUrl": "https://prts.wiki/w/%E6%96%87%E4%BB%B6%3A%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%C2%B7%E8%A7%84%E7%A8%8B_trophy_level8_icon.png"
+  }
  }
 }

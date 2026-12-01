@@ -1,0 +1,3842 @@
+{
+ "events": [
+  {
+   "id": "event.001",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "法术大师A2·悬赏",
+   "effect": "为自身下场作战添加1只法术大师A2，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_3_2",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_3_2"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.002",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "元核孽生者·悬赏",
+   "effect": "为自身下场作战添加1只元核孽生者，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_3_3",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_3_3"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.003",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "山海众头目·悬赏",
+   "effect": "为自身下场作战添加1只山海众头目，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_3_4",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_3_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.004",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "“萨科塔之眼”·悬赏",
+   "effect": "为自身下场作战添加1只“萨科塔之眼”，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_3_2_e",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_3_2_e"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.005",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "幽灵组长·悬赏",
+   "effect": "为自身下场作战添加1只幽灵组长，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_3_3_e",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_3_3_e"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.006",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "重装防御者·悬赏",
+   "effect": "为自身下场作战添加1只重装防御者，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_3_4_e",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_3_4_e"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.007",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "重弩突袭者·悬赏",
+   "effect": "为自身下场作战添加1只重弩突袭者，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_3_5_e",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_3_5_e"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.008",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "山海众头目·多轮悬赏",
+   "effect": "之后的每场作战添加1只山海众头目，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_4",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.009",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "源石虫·特训",
+   "effect": "为自身下场作战添加1只源石虫，但不获得资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_5_1",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_5_1"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.010",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "碎骨·悬赏",
+   "effect": "为自身下场作战添加1个碎骨，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_1",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_1"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.011",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "萨卡兹百夫长·悬赏",
+   "effect": "为自身下场作战添加1个萨卡兹百夫长，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_2",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_2"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.012",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "弑君者·悬赏",
+   "effect": "为自身下场作战添加1个弑君者，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_3",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_3"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.013",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "泥岩·悬赏",
+   "effect": "为自身下场作战添加1个泥岩，将其击倒者获得4资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_4",
+   "goldReward": 4,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.014",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "腐败骑士·悬赏",
+   "effect": "为自身下场作战添加1个腐败骑士，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_5",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.015",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "凋零骑士·悬赏",
+   "effect": "为自身下场作战添加1个凋零骑士，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_6",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.016",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "“遗弃者”·悬赏",
+   "effect": "为自身下场作战添加1个“遗弃者”，将其击倒者获得4资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_7",
+   "goldReward": 4,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_7"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.017",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "喷气人·悬赏",
+   "effect": "为自身下场作战添加1个喷气人，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_8",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_8"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.018",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "杰斯顿·威廉姆斯·悬赏",
+   "effect": "为自身下场作战添加1个杰斯顿·威廉姆斯，将其击倒者获得4资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_9",
+   "goldReward": 4,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_9"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.019",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "W·悬赏",
+   "effect": "为自身下场作战添加1个W，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_10",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_10"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.020",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "“鼠王”·悬赏",
+   "effect": "为自身下场作战添加1个“鼠王”，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_11",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_11"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.021",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "“庞贝”·悬赏",
+   "effect": "为自身下场作战添加1个“庞贝”，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_12",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_12"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.022",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "大鲍勃·悬赏",
+   "effect": "为自身下场作战添加1个大鲍勃，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_13",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_13"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.023",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "“自在”·悬赏",
+   "effect": "为自身下场作战添加1个“自在”，将其击倒者获得4资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_14",
+   "goldReward": 4,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_14"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.024",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "锏·悬赏",
+   "effect": "为自身下场作战添加1个锏，将其击倒者获得5资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_15",
+   "goldReward": 5,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_15"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.025",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "扎罗，“狼之主”·悬赏",
+   "effect": "为自身下场作战添加1个扎罗，“狼之主”，将其击倒者获得5资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_16",
+   "goldReward": 5,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_16"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.026",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "“墓碑”·悬赏",
+   "effect": "为自身下场作战添加1个“墓碑”，将其击倒者获得4资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_17",
+   "goldReward": 4,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_17"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.027",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "迷路的巨像·悬赏",
+   "effect": "为自身下场作战添加1个迷路的巨像，将其击倒者获得5资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_18",
+   "goldReward": 5,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_18"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.028",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "澪·悬赏",
+   "effect": "为自身下场作战添加1个澪，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_19",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_19"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.029",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "“巨大的丑东西”·悬赏",
+   "effect": "为自身下场作战添加1个“巨大的丑东西”，将其击倒者获得5资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_20",
+   "goldReward": 5,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_20"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.030",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "“复仇者”·悬赏",
+   "effect": "为自身下场作战添加1个“复仇者”，将其击倒者获得4资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_21",
+   "goldReward": 4,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_21"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.031",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "“邪魔的利刃”·悬赏",
+   "effect": "为自身下场作战添加1个“邪魔的利刃”，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_22",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_22"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.032",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "陷落雪祀·悬赏",
+   "effect": "为自身下场作战添加1个陷落雪祀，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_23",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_23"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.033",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "纠缠藤蔓·悬赏",
+   "effect": "为自身下场作战添加1个纠缠藤蔓，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_b_24",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_b_24"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.034",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "多轮悬赏 · 假想敌：蚀裂",
+   "effect": "后续每场作战添加1只假想敌：蚀裂（被击倒时造成持续伤害），击倒它的你或队友获得1资金",
+   "bondIds": [],
+   "effectId": "enemyInitial_1",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyInitial_1"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.035",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "多轮悬赏 · 假想敌：淤困",
+   "effect": "后续每场作战添加1只假想敌：淤困（可造成元素损伤），击倒它的你或队友获得1资金",
+   "bondIds": [],
+   "effectId": "enemyInitial_2",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyInitial_2"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.036",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "多轮悬赏 · 假想敌：骨刺",
+   "effect": "后续每场作战添加1只假想敌：骨刺（拥有隐匿），击倒它的你或队友获得1资金",
+   "bondIds": [],
+   "effectId": "enemyInitial_3",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyInitial_3"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.037",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "多轮悬赏 · 假想敌：黑云",
+   "effect": "后续每场作战添加1只假想敌：黑云（空中敌人），击倒它的你或队友获得1资金",
+   "bondIds": [],
+   "effectId": "enemyInitial_4",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyInitial_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.038",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "多轮悬赏 · 假想敌：再生",
+   "effect": "后续每场作战添加1只假想敌：再生（需要一定攻击次数击破），击倒它的你或队友获得1资金",
+   "bondIds": [],
+   "effectId": "enemyInitial_5",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyInitial_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.039",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "多轮悬赏 · 假想敌：镜膜",
+   "effect": "后续每场作战添加1只假想敌：镜膜（拥有折射），击倒它的你或队友获得1资金",
+   "bondIds": [],
+   "effectId": "enemyInitial_6",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyInitial_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.040",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·飞行I",
+   "effect": "为自身接下来两场作战添加1只妖怪，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_10_4",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_10_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.041",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·飞行II",
+   "effect": "为自身接下来两场作战添加1只暴鸰，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_10_5",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_10_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.042",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·飞行II",
+   "effect": "为自身接下来两场作战添加1只开天汽水瓶，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_10_6",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_10_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.043",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·频次I",
+   "effect": "为自身接下来两场作战添加1只磨砻，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_11_4",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_11_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.044",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·频次II",
+   "effect": "为自身接下来两场作战添加1只烹泉，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_11_5",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_11_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.045",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·频次III",
+   "effect": "为自身接下来两场作战添加1只清明，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_11_6",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_11_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.046",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤I",
+   "effect": "为自身接下来两场作战添加1只底海滑动者，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_12_4",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_12_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.047",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤II",
+   "effect": "为自身接下来两场作战添加1只控潮术师，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_12_5",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_12_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.048",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤III",
+   "effect": "为自身接下来两场作战添加1只术师快艇，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_12_6",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_12_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.049",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤II",
+   "effect": "为自身接下来两场作战添加1只骇笑看客，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_12_9",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_12_9"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.050",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·持续I",
+   "effect": "为自身接下来两场作战添加1只萨卡兹枯朽战士组长，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_13_4",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_13_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.051",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·持续II",
+   "effect": "为自身接下来两场作战添加1只逐腐兽，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_13_5",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_13_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.052",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·持续III",
+   "effect": "为自身接下来两场作战添加1只萨卡兹枯朽战车，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_13_6",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_13_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.053",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·飞行II",
+   "effect": "为自身接下来两场作战添加1只遮天面包机，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_13_9",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_13_9"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.054",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·隐匿I",
+   "effect": "为自身接下来两场作战添加1只隐形弩手，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_14_4",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_14_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.055",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·隐匿I",
+   "effect": "为自身接下来两场作战添加1只隐形术师，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_14_5",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_14_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.056",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·隐匿III",
+   "effect": "为自身接下来两场作战添加1只山海众头目，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_14_6",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_14_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.057",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·折射I",
+   "effect": "为自身接下来两场作战添加1只深池方阵战士，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_15_4",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_15_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.058",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·折射II",
+   "effect": "为自身接下来两场作战添加1只深池暗影术师，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_15_5",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_15_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.059",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·折射III",
+   "effect": "为自身接下来两场作战添加1只深池伙友卫队，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_15_6",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_15_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.060",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场战斗添加1只泥岩巨像，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_16_1",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_16_1"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.061",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场战斗添加1只“越长尘”，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_16_2",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_16_2"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.062",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场战斗添加1只狂暴宿主组长，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_16_3",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_16_3"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.063",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场战斗添加1只温顺的武装大驮兽，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_16_4",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_16_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.064",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场战斗添加1只暴走食人花，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_16_5",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_16_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.065",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场战斗添加1只高准度伦蒂尼姆城防自行炮，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_16_6",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_16_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.066",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场战斗添加1只破城者，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_16_7",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_16_7"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.067",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场战斗添加1只伊利昂的木驮兽，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_16_8",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_16_8"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.068",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身下场战斗添加1只拥霜羽兽，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_16_9",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_16_9"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.069",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身下场战斗添加1只异质裂兽·α，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_16_10",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_16_10"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.070",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤I",
+   "effect": "为自身下场战斗添加1只心虚设计师，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_16_11",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_16_11"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.071",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异I",
+   "effect": "为自身下场战斗添加1只转译基底·α，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_16_12",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_16_12"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.072",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身下场战斗添加1只聆风猎手，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_16_13",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_16_13"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.073",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·飞行I",
+   "effect": "为自身下场战斗添加1只法术大师A2，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_10_7",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_10_7"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.074",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·飞行II",
+   "effect": "为自身下场战斗添加1只枯朽萃聚使徒，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_10_8",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_10_8"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.075",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·频次I",
+   "effect": "为自身下场战斗添加1只沏虹，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_11_7",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_11_7"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.076",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·频次II",
+   "effect": "为自身下场战斗添加1只新硎，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_11_8",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_11_8"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.077",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤II",
+   "effect": "为自身下场战斗添加1只灼藤，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_12_7",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_12_7"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.078",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤II",
+   "effect": "为自身下场战斗添加1只异光体孽生者，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_12_8",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_12_8"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.079",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·持续I",
+   "effect": "为自身下场战斗添加1只假想敌：蚀裂，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_13_7",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_13_7"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.080",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·持续II",
+   "effect": "为自身下场战斗添加1只尖端萨卡兹枯朽战车，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_13_8",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_13_8"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.081",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·隐匿I",
+   "effect": "为自身下场战斗添加1只重弩突袭者，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_14_7",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_14_7"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.082",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·隐匿II",
+   "effect": "为自身下场战斗添加1只家族暗影灭迹人，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_14_8",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_14_8"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.083",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·折射II",
+   "effect": "为自身下场战斗添加1只深池重甲卫士队长，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_15_7",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_15_7"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.084",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·折射II",
+   "effect": "为自身下场战斗添加1只愤怒的守墓石像，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_15_8",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_15_8"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.085",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异I",
+   "effect": "为自身接下来两场作战添加1只雪孩子，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_17_1",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_17_1"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.086",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异I",
+   "effect": "为自身接下来两场作战添加1只新手祭司学徒，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_17_2",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_17_2"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.087",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异I",
+   "effect": "为自身接下来两场作战添加1只冒失的小弟，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_17_3",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_17_3"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.088",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身接下来两场作战添加1只赏金猎人“骑士”，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_17_4",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_17_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.089",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身接下来两场作战添加1只水遁忍者，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_17_5",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_17_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.090",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身接下来两场作战添加1只自制投石机，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_17_6",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_17_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.091",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身接下来两场作战添加1只炫目刀技厨师，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_17_7",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_17_7"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.092",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤I",
+   "effect": "为自身接下来两场作战添加1只临时收音师，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_18_1",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_18_1"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.093",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异I",
+   "effect": "为自身接下来两场作战添加1只迷茫的修理小助手，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_18_2",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_18_2"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.094",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异I",
+   "effect": "为自身接下来两场作战添加1只高能源石虫，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_18_3",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_18_3"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.095",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身接下来两场作战添加1只圣堂剑士，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_18_4",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_18_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.096",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身接下来两场作战添加1只寻仇者，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_18_5",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_18_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.097",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤III",
+   "effect": "为自身接下来两场作战添加1只主角阵营角色，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_18_6",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_18_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.098",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异III",
+   "effect": "为自身接下来两场作战添加1只搏命养家者，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_18_7",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_18_7"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.099",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异I",
+   "effect": "为自身接下来两场作战添加1只节日气球，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_19_1",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_19_1"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.100",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异I",
+   "effect": "为自身接下来两场作战添加1只简饲源石虫，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_19_2",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_19_2"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.101",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·折射I",
+   "effect": "为自身接下来两场作战添加1只深池侦察犬pro，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_19_3",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_19_3"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.102",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·飞行II",
+   "effect": "为自身接下来两场作战添加1只吉兆飞鳞，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_19_4",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_19_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.103",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身接下来两场作战添加1只咸鳞汁推荐者，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_19_5",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_19_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.104",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤III",
+   "effect": "为自身接下来两场作战添加1只反派阵营角色，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_19_6",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_19_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.105",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·持续I",
+   "effect": "为自身接下来两场作战添加1只萨卡兹枯朽战士，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_20_1",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_20_1"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.106",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·频次I",
+   "effect": "为自身接下来两场作战添加1只俗心，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_20_2",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_20_2"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.107",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异I",
+   "effect": "为自身接下来两场作战添加1只潜伏者，将其击倒者获得1资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_20_3",
+   "goldReward": 1,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_20_3"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.108",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身接下来两场作战添加1只“独轮车玩具”，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_20_4",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_20_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.109",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤II",
+   "effect": "为自身接下来两场作战添加1只无胄盟清扫小队，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_20_5",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_20_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.110",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·损伤III",
+   "effect": "为自身接下来两场作战添加1只鼎沸，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_20_6",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_20_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.111",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "悬赏·特异II",
+   "effect": "为自身接下来两场作战添加1只内测版自助出餐终端，将其击倒者获得2资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_20_7",
+   "goldReward": 2,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_20_7"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.112",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "鸭爵·悬赏",
+   "effect": "为自身下场作战添加1只鸭爵，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_5",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.113",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "高普尼克·悬赏",
+   "effect": "为自身下场作战添加1只高普尼克，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_6",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.114",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "流泪小子·悬赏",
+   "effect": "为自身下场作战添加1只流泪小子，将其击倒者获得3资金",
+   "bondIds": [],
+   "effectId": "enemyeffect_7",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_7"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.115",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·敌人轮选",
+   "name": "圆仔·悬赏",
+   "effect": "为自身下场作战添加1只圆仔，将其击倒者获得3资金-->",
+   "bondIds": [],
+   "effectId": "enemyeffect_8",
+   "goldReward": 3,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.enemyeffect_8"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": false,
+   "confidence": "C",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.116",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "列装",
+   "effect": "你获得2件随机1阶装备，若存在其他队友则他们也获得",
+   "bondIds": [],
+   "effectId": "allybuff_select_1",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_1"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.117",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "歌蕾蒂娅的盟誓",
+   "effect": "【阿戈尔】【远见】层数+15，若存在其他队友则他们也获得",
+   "bondIds": [
+    "bond.egirShip",
+    "bond.visiShip"
+   ],
+   "effectId": "allybuff_select_2_1",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_2_1"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.118",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "老鲤的盟誓",
+   "effect": "【炎】【投资人】层数+15，若存在其他队友则他们也获得",
+   "bondIds": [
+    "bond.investShip",
+    "bond.yanShip"
+   ],
+   "effectId": "allybuff_select_2_2",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_2_2"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.119",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "白铁的盟誓",
+   "effect": "【维多利亚】【助力】层数+15，若存在其他队友则他们也获得",
+   "bondIds": [
+    "bond.deputShip",
+    "bond.victoriaShip"
+   ],
+   "effectId": "allybuff_select_2_3",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_2_3"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.120",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "锏的盟誓",
+   "effect": "【谢拉格】【卡西米尔】【莱塔尼亚】层数+12，若存在其他队友则他们也获得",
+   "bondIds": [
+    "bond.kazimierzShip",
+    "bond.kjeragShip",
+    "bond.lethaniaShip"
+   ],
+   "effectId": "allybuff_select_2_4",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_2_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.121",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "佩佩的盟誓",
+   "effect": "【萨尔贡】【灵巧】层数+15，若存在其他队友则他们也获得",
+   "bondIds": [
+    "bond.sargonShip",
+    "bond.skillfulShip"
+   ],
+   "effectId": "allybuff_select_2_5",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_2_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.122",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "远牙的盟誓",
+   "effect": "【卡西米尔】【精准】层数+15，若存在其他队友则他们也获得",
+   "bondIds": [
+    "bond.kazimierzShip",
+    "bond.preciShip"
+   ],
+   "effectId": "allybuff_select_2_6",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_2_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.123",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "斥罪的盟誓",
+   "effect": "【叙拉古】【突袭】层数+15，若存在其他队友则他们也获得",
+   "bondIds": [
+    "bond.raidShip",
+    "bond.siracusaShip"
+   ],
+   "effectId": "allybuff_select_2_7",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_2_7"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.124",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "赫拉格的盟誓",
+   "effect": "【乌萨斯】【不屈】层数+15，若存在其他队友则他们也获得",
+   "bondIds": [
+    "bond.indomShip",
+    "bond.ursusShip"
+   ],
+   "effectId": "allybuff_select_2_8",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_2_8"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.125",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "流明的盟誓",
+   "effect": "【伊比利亚】【聚合】层数+15，若存在其他队友则他们也获得",
+   "bondIds": [
+    "bond.docShip",
+    "bond.iberiaShip"
+   ],
+   "effectId": "allybuff_select_2_9",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_2_9"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.126",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "艾雅法拉的盟誓",
+   "effect": "【莱塔尼亚】【奥术】层数+15，若存在其他队友则他们也获得",
+   "bondIds": [
+    "bond.arcaneShip",
+    "bond.lethaniaShip"
+   ],
+   "effectId": "allybuff_select_2_10",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_2_10"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.127",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "耶拉的盟誓",
+   "effect": "【谢拉格】【奇迹】层数+15，若存在其他队友则他们也获得",
+   "bondIds": [
+    "bond.kjeragShip",
+    "bond.miraShip"
+   ],
+   "effectId": "allybuff_select_2_11",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_2_11"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.128",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "财富",
+   "effect": "你获得1资金，若存在其他队友则他们也获得",
+   "bondIds": [],
+   "effectId": "allybuff_select_3",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_3"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.129",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "补给",
+   "effect": "你接下来的2次刷新变为免费（可叠加），若存在其他队友则他们也获得",
+   "bondIds": [],
+   "effectId": "allybuff_select_4",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.130",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "整备",
+   "effect": "你接下来购买的1件装备变为进阶品质",
+   "bondIds": [],
+   "effectId": "allybuff_select_5",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.131",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "升华",
+   "effect": "你接下来购买的1名干员变为精锐状态",
+   "bondIds": [],
+   "effectId": "allybuff_select_6",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.132",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "炎盟约驰援",
+   "effect": "你获得1名随机【炎】干员棋子（不超过当前调度中心等级）",
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "effectId": "allybuff_select_7_1",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_7_1"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.133",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "谢拉格驰援",
+   "effect": "你获得1名随机【谢拉格】干员棋子（不超过当前调度中心等级）",
+   "bondIds": [
+    "bond.kjeragShip"
+   ],
+   "effectId": "allybuff_select_7_2",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_7_2"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.134",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "萨尔贡驰援",
+   "effect": "你获得1名随机【萨尔贡】干员棋子（不超过当前调度中心等级）",
+   "bondIds": [
+    "bond.sargonShip"
+   ],
+   "effectId": "allybuff_select_7_3",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_7_3"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.135",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "叙拉古驰援",
+   "effect": "你获得1名随机【叙拉古】干员棋子（不超过当前调度中心等级）",
+   "bondIds": [
+    "bond.siracusaShip"
+   ],
+   "effectId": "allybuff_select_7_4",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_7_4"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.136",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "卡西米尔驰援",
+   "effect": "你获得1名随机【卡西米尔】干员棋子（不超过当前调度中心等级）",
+   "bondIds": [
+    "bond.kazimierzShip"
+   ],
+   "effectId": "allybuff_select_7_5",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_7_5"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.137",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "乌萨斯驰援",
+   "effect": "你获得1名随机【乌萨斯】干员棋子（不超过当前调度中心等级）",
+   "bondIds": [
+    "bond.ursusShip"
+   ],
+   "effectId": "allybuff_select_7_6",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_7_6"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.138",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "维多利亚驰援",
+   "effect": "你获得1名随机【维多利亚】干员棋子（不超过当前调度中心等级）",
+   "bondIds": [
+    "bond.victoriaShip"
+   ],
+   "effectId": "allybuff_select_7_7",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_7_7"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.139",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "阿戈尔驰援",
+   "effect": "你获得1名随机【阿戈尔】干员棋子（不超过当前调度中心等级）",
+   "bondIds": [
+    "bond.egirShip"
+   ],
+   "effectId": "allybuff_select_7_8",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_7_8"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.140",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "伊比利亚驰援",
+   "effect": "你获得1名随机【伊比利亚】干员棋子（不超过当前调度中心等级）",
+   "bondIds": [
+    "bond.iberiaShip"
+   ],
+   "effectId": "allybuff_select_7_9",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_7_9"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.141",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "莱塔尼亚驰援",
+   "effect": "你获得1名随机【莱塔尼亚】干员棋子（不超过当前调度中心等级）",
+   "bondIds": [
+    "bond.lethaniaShip"
+   ],
+   "effectId": "allybuff_select_7_10",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_7_10"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.142",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "自愈",
+   "effect": "我方单位每次受到伤害时回复50点生命值；若存在其他队友则他们也获得此效果",
+   "bondIds": [],
+   "effectId": "allybuff_select_11",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_11"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.143",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "火力",
+   "effect": "休整期结束时若整备区至少有3个单位，我方所有干员无视敌人20法术抗性；若存在其他队友则他们也获得此效果",
+   "bondIds": [],
+   "effectId": "allybuff_select_13",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_13"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.144",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "征召",
+   "effect": "开始作战时若场上至少有一行存在3名干员，所有干员的再部署时间-50%；若存在其他队友则他们也获得此效果",
+   "bondIds": [],
+   "effectId": "allybuff_select_14",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_14"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.145",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "无瑕",
+   "effect": "干员在生命值为满时，攻击力、防御力+30%；若存在其他队友则他们也获得此效果",
+   "bondIds": [],
+   "effectId": "allybuff_select_18",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_18"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  },
+  {
+   "id": "event.146",
+   "seasonId": "regulation-s1-1108",
+   "group": "机变阶段·联合增益/减益",
+   "name": "锐利",
+   "effect": "休整期结束时若整备区为空，我方所有干员无视敌人30%的防御力；若存在其他队友则他们也获得此效果",
+   "bondIds": [],
+   "effectId": "allybuff_select_19",
+   "goldReward": null,
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "effectInfoDataDict.allybuff_select_19"
+    },
+    {
+     "sourceId": "src-prts-record"
+    }
+   ],
+   "crossVerified": true,
+   "confidence": "B",
+   "verifiedAt": "2026-11-12"
+  }
+ ],
+ "choiceGroups": [
+  {
+   "id": "choice.equip_free_1_tr",
+   "name": "道具补给",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.equip_free_1",
+   "name": "道具补给",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.enemy_initial_1",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_2",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_3",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_4",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_5",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_6",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_7",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_8",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_9",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_10",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.equip_free_2",
+   "name": "道具补给",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.equip_free_3",
+   "name": "道具补给",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.buff_select_1",
+   "name": "战术决策",
+   "type": "BUFF_SELECT",
+   "desc": "进行协同调整，做好迎战准备。"
+  },
+  {
+   "id": "choice.artifact_paid_1",
+   "name": "机密商店",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.bossInitial_1",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bossInitial_2",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bossInitial_3",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bossInitial_4",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bossInitial_5",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bossInitial_6",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_1",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_2",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_3",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_4",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_5",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_6",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_7",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.equip_free_4",
+   "name": "道具补给",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.buff_select_2",
+   "name": "战术决策",
+   "type": "BUFF_SELECT",
+   "desc": "进行协同调整，做好迎战准备。"
+  },
+  {
+   "id": "choice.buff_select_3",
+   "name": "战术决策",
+   "type": "BUFF_SELECT",
+   "desc": "进行协同调整，做好迎战准备。"
+  },
+  {
+   "id": "choice.artifact_paid_2",
+   "name": "机密商店",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.artifact_paid_3",
+   "name": "机密商店",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.artifact_paid_4",
+   "name": "机密商店",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.artifact_paid_5",
+   "name": "机密商店",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.bounty_hunter_8",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_9",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_10",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_11",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_12",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_13",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_14",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_15",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.hardbuff_select_1",
+   "name": "战术决策",
+   "type": "BUFF_SELECT",
+   "desc": "进行协同调整，做好迎战准备。"
+  },
+  {
+   "id": "choice.hardbuff_select_2",
+   "name": "战术决策",
+   "type": "BUFF_SELECT",
+   "desc": "进行协同调整，做好迎战准备。"
+  },
+  {
+   "id": "choice.hardbuff_select_3",
+   "name": "战术决策",
+   "type": "BUFF_SELECT",
+   "desc": "进行协同调整，做好迎战准备。"
+  },
+  {
+   "id": "choice.hunter_band_1",
+   "name": "悬赏决策",
+   "type": "PERSONAL_CHOOSE",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_1_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_2_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_3_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_4_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_5_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_6_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_7_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_8_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_9_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.enemy_initial_10_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.equip_free_2_s",
+   "name": "道具补给",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.equip_free_3_s",
+   "name": "道具补给",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.buff_select_1_s",
+   "name": "战术决策",
+   "type": "BUFF_SELECT",
+   "desc": "进行协同调整，做好迎战准备。"
+  },
+  {
+   "id": "choice.artifact_paid_1_s",
+   "name": "机密商店",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.bossInitial_1_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bossInitial_2_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bossInitial_3_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bossInitial_4_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bossInitial_5_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bossInitial_6_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_1_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_2_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_3_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_4_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_5_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_6_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_7_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.equip_free_4_s",
+   "name": "道具补给",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.buff_select_2_s",
+   "name": "战术决策",
+   "type": "BUFF_SELECT",
+   "desc": "进行协同调整，做好迎战准备。"
+  },
+  {
+   "id": "choice.buff_select_3_s",
+   "name": "战术决策",
+   "type": "BUFF_SELECT",
+   "desc": "进行协同调整，做好迎战准备。"
+  },
+  {
+   "id": "choice.artifact_paid_2_s",
+   "name": "机密商店",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.artifact_paid_3_s",
+   "name": "机密商店",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.artifact_paid_4_s",
+   "name": "机密商店",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.artifact_paid_5_s",
+   "name": "机密商店",
+   "type": "EQUIP_FREE",
+   "desc": "无需消耗资金，获得装备补给。"
+  },
+  {
+   "id": "choice.bounty_hunter_8_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_9_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_10_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_11_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_12_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_13_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_14_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.bounty_hunter_15_s",
+   "name": "悬赏决策",
+   "type": "BOUNTY_HUNT",
+   "desc": "选定悬赏目标，获取额外奖励。"
+  },
+  {
+   "id": "choice.hardbuff_select_1_s",
+   "name": "战术决策",
+   "type": "BUFF_SELECT",
+   "desc": "进行协同调整，做好迎战准备。"
+  },
+  {
+   "id": "choice.hardbuff_select_2_s",
+   "name": "战术决策",
+   "type": "BUFF_SELECT",
+   "desc": "进行协同调整，做好迎战准备。"
+  },
+  {
+   "id": "choice.hardbuff_select_3_s",
+   "name": "战术决策",
+   "type": "BUFF_SELECT",
+   "desc": "进行协同调整，做好迎战准备。"
+  },
+  {
+   "id": "choice.skill_change_1",
+   "name": "更换指令",
+   "type": "SKILL_CHANGE",
+   "desc": "更换指令。"
+  },
+  {
+   "id": "choice.skill_change_2",
+   "name": "更换指令",
+   "type": "SKILL_CHANGE",
+   "desc": "更换指令。"
+  }
+ ]
+}

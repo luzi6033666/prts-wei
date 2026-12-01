@@ -1,0 +1,5822 @@
+[
+  {
+    "id": "src-prts-youxishuju",
+    "name": "PRTS · 游戏数据基础（属性修饰器与属性基本公式）",
+    "url": "https://prts.wiki/w/%E6%B8%B8%E6%88%8F%E6%95%B0%E6%8D%AE%E5%9F%BA%E7%A1%80",
+    "type": "wiki",
+    "version": "rev 447894 · 2026-11-03",
+    "grade": "C",
+    "accessedAt": "2026-11-12",
+    "note": "明日方舟通用规则，非卫戍协议专页；原文存 raw/youxishuju.wiki"
+  },
+  {
+    "id": "src-prts-zuozhanjizhi",
+    "name": "PRTS · 作战机制（伤害倍率案例）",
+    "url": "https://prts.wiki/w/%E4%BD%9C%E6%88%98%E6%9C%BA%E5%88%B6",
+    "type": "wiki",
+    "version": "rev 441625 · 2026-10-17",
+    "grade": "C",
+    "accessedAt": "2026-11-12",
+    "note": "通用规则；原文存 raw/zuozhanjizhi.wiki"
+  },
+  {
+    "id": "src-prts-shuzhi",
+    "name": "PRTS · 数值范围（属性上下限）",
+    "url": "https://prts.wiki/w/%E6%95%B0%E5%80%BC%E8%8C%83%E5%9B%B4",
+    "type": "wiki",
+    "version": "rev 444062 · 2026-10-28",
+    "grade": "C",
+    "accessedAt": "2026-11-12",
+    "note": "通用规则；原文存 raw/shuzhi.wiki"
+  },
+  {
+    "id": "src-player-nga-45591289",
+    "name": "NGA 帖 tid=45591289《[卫戍协议]盟约层数上限999》",
+    "url": "https://ngabbs.com/read.php?tid=45591289",
+    "type": "player",
+    "version": "2025-11-15（上赛季·盟约）",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "上赛季玩家截图，只能说明“上赛季曾如此”"
+  },
+  {
+    "id": "src-player-bahamut-12524",
+    "name": "巴哈姆特《衛戍協議 電表倒轉詳細介紹》",
+    "url": "https://forum.gamer.com.tw/C.php?bsn=33651&snA=12524",
+    "type": "player",
+    "version": "2026-06-28（上赛季）",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "上赛季投资人/铃兰组合玩法，未说明是否乘倍"
+  },
+  {
+    "id": "src-player-jiyx-144510",
+    "name": "极游网《卫戍协议配队指南 阿戈尔队》",
+    "url": "https://m.jiyx.com/gonglve/144510.html",
+    "type": "player",
+    "version": "上赛季（盟约）",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "称阿戈尔之间先吞靠左靠下；当时部署顺序为从左到右>从下到上"
+  },
+  {
+    "id": "src-skland-6474210",
+    "name": "森空岛 · 双精锐暴躁铁皮好爽 · 早川樱奈",
+    "url": "https://www.skland.com/article?id=6474210",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6477842",
+    "name": "森空岛 · 终极难度大丑狂砍40%输出，一图流！ · 半夜吃枸杞的人",
+    "url": "https://www.skland.com/article?id=6477842",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6474821",
+    "name": "森空岛 · 我说暴躁铁皮来了你耳朵🐲🐎 · 璃亓",
+    "url": "https://www.skland.com/article?id=6474821",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6471490",
+    "name": "森空岛 · 轮椅之复奏队 · 这方舟抽卡就是史啊",
+    "url": "https://www.skland.com/article?id=6471490",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6474709",
+    "name": "森空岛 · 复奏莱塔尼亚暴力炸 · 展諵枫",
+    "url": "https://www.skland.com/article?id=6474709",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6469081",
+    "name": "森空岛 · 公式卫戍，绝境模拟实况3，终于能打终极模拟了 · 芝兰之室",
+    "url": "https://www.skland.com/article?id=6469081",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6470224",
+    "name": "森空岛 · 卫戍协议规程设计师你睡得着吗 · 废品模拟器",
+    "url": "https://www.skland.com/article?id=6470224",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479444",
+    "name": "森空岛 · 球球各位卫戎奶羊带二技能好不好 · 别奶我卡西米尔了",
+    "url": "https://www.skland.com/article?id=6479444",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476573",
+    "name": "森空岛 · 深度聊聊卫戍协议塔露拉乌萨斯盟约：机制、运营、优缺点、配队误区 · substance",
+    "url": "https://www.skland.com/article?id=6476573",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6475053",
+    "name": "森空岛 · 对卫戍协议当前版本的卡西米尔分队的一些吐槽和各适配盟约优缺点分析 · 沢田饭",
+    "url": "https://www.skland.com/article?id=6475053",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479427",
+    "name": "森空岛 · 玩叙莱玩到流口水发现一直没人发于是做了一图流 · Rabenrad",
+    "url": "https://www.skland.com/article?id=6479427",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6475331",
+    "name": "森空岛 · 卫戍协议怎么单人感觉自己不是区了？ · 从幻想乡掉出来琪露诺",
+    "url": "https://www.skland.com/article?id=6475331",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6474760",
+    "name": "森空岛 · 精灵奥莱塔尼亚 · Omishiori",
+    "url": "https://www.skland.com/article?id=6474760",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6477146",
+    "name": "森空岛 · 小盟约是对的，大盟约？真不熟！ · Suki乂",
+    "url": "https://www.skland.com/article?id=6477146",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6468206",
+    "name": "森空岛 · 三期卫戍归来，我维多利亚依然是第一无脑！ · chiaya",
+    "url": "https://www.skland.com/article?id=6468206",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479524",
+    "name": "森空岛 · 卡西米尔不屈突袭，能抗能打，队友区完也能c · 璟汐唤景夕",
+    "url": "https://www.skland.com/article?id=6479524",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6467216",
+    "name": "森空岛 · 公式卫戍，穷局也不区的牢玩家心得（绝境实况） · 芝兰之室",
+    "url": "https://www.skland.com/article?id=6467216",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6468245",
+    "name": "森空岛 · 卫戍伊比利亚这个小鸟到底hyw啊 · 笑对人生",
+    "url": "https://www.skland.com/article?id=6468245",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479900",
+    "name": "森空岛 · 【卫戍协议】告别看发牌员脸色！霍尔海雅“精准奥术”双修高台流，终极模拟高胜率攻略 · 宁晓梦",
+    "url": "https://www.skland.com/article?id=6479900",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479713",
+    "name": "森空岛 · 迫不及待分享和固排群友的卫戍小众变态打法 · 123硝酸银",
+    "url": "https://www.skland.com/article?id=6479713",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479668",
+    "name": "森空岛 · 这期卫戍是什么玩意？ · 哈士喵",
+    "url": "https://www.skland.com/article?id=6479668",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479451",
+    "name": "森空岛 · 「卫戍协议：规程」 · 炎年益岁",
+    "url": "https://www.skland.com/article?id=6479451",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479283",
+    "name": "森空岛 · 今天生日好开心，同时也有强大的卫戍队友 · y的三方",
+    "url": "https://www.skland.com/article?id=6479283",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479261",
+    "name": "森空岛 · 能不能让卫戍协议的牌好抓点鹰角！ · 孤独韩",
+    "url": "https://www.skland.com/article?id=6479261",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479113",
+    "name": "森空岛 · 【卫戍协议挑战】【标准挑战】 · Lyon_",
+    "url": "https://www.skland.com/article?id=6479113",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479027",
+    "name": "森空岛 · 这次卫戍协议的真的恶心啊 · 天下英雄闻我名无不丧胆",
+    "url": "https://www.skland.com/article?id=6479027",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6478950",
+    "name": "森空岛 · 卫戍新轮椅 · 蛋炒饭多加蛋",
+    "url": "https://www.skland.com/article?id=6478950",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6478749",
+    "name": "森空岛 · 玩复奏最难的是绷住不要笑出来 · 起小鱼",
+    "url": "https://www.skland.com/article?id=6478749",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6477856",
+    "name": "森空岛 · 复奏莱塔尼亚真的是这期卫戍轮椅了 · DYCS",
+    "url": "https://www.skland.com/article?id=6477856",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6472973",
+    "name": "森空岛 · 复奏小盟约，终极隐秘80％，给罗哥桂霞了 · 不太甜的甜点2",
+    "url": "https://www.skland.com/article?id=6472973",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6472850",
+    "name": "森空岛 · 复奏莱塔尼亚是神 · skeleton2866",
+    "url": "https://www.skland.com/article?id=6472850",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479024",
+    "name": "森空岛 · 灵巧奥尔佳演示 · 人要追求真理",
+    "url": "https://www.skland.com/article?id=6479024",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6478198",
+    "name": "森空岛 · 精灵谢拉格 · 随浪12138",
+    "url": "https://www.skland.com/article?id=6478198",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476494",
+    "name": "森空岛 · 科研6萨6莱3精3奥3讯2聚合 · clxin",
+    "url": "https://www.skland.com/article?id=6476494",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6478841",
+    "name": "森空岛 · 卫戍协议森蚺开爽玩 · 风起天北",
+    "url": "https://www.skland.com/article?id=6478841",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6471997",
+    "name": "森空岛 · 我已经变成铁皮老师的形状了 · 二月玄枵",
+    "url": "https://www.skland.com/article?id=6471997",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6478815",
+    "name": "森空岛 · 不要给大丑上突袭 · Xigao",
+    "url": "https://www.skland.com/article?id=6478815",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6475924",
+    "name": "森空岛 · 来学轮椅：因为玩大丑维玩笑了所以想教会大家玩 · xiaoguzi",
+    "url": "https://www.skland.com/article?id=6475924",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6473545",
+    "name": "森空岛 · 大丑标题 · Cayde_20",
+    "url": "https://www.skland.com/article?id=6473545",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6473395",
+    "name": "森空岛 · 单人电表倒转记录 · 云无闲",
+    "url": "https://www.skland.com/article?id=6473395",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6473103",
+    "name": "森空岛 · 卫戍协议科研伊萨组合（伊比利亚+乌萨斯） · 鸢与柊",
+    "url": "https://www.skland.com/article?id=6473103",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6468902",
+    "name": "森空岛 · 昆图斯神了 · field",
+    "url": "https://www.skland.com/article?id=6468902",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479049",
+    "name": "森空岛 · 全网寻找这个玩莱塔尼亚的博士 · CatMint",
+    "url": "https://www.skland.com/article?id=6479049",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6475855",
+    "name": "森空岛 · 卫戍轮椅——聚合全高台莱塔尼亚 · 彡丿丷卜",
+    "url": "https://www.skland.com/article?id=6475855",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6478507",
+    "name": "森空岛 · 卫戍协议阿戈尔 · 烛影sss",
+    "url": "https://www.skland.com/article?id=6478507",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479022",
+    "name": "森空岛 · 新版谢拉格运营思路，本质投资人！欢迎各位讨论 · 褐青",
+    "url": "https://www.skland.com/article?id=6479022",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6470062_0",
+    "name": "森空岛 · 「卫戍协议」必吃榜！森蚺跳本之王运营思路（图片 AI 转录） · mirara米拉",
+    "url": "https://www.skland.com/article?id=6470062",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6468812",
+    "name": "森空岛 · 「卫戍协议」小贾斯汀，好运当骰！（大炎版）运营思路 · mirara米拉",
+    "url": "https://www.skland.com/article?id=6468812",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6470145",
+    "name": "森空岛 · 【卫戍协议】无塔露拉 奥术维伊+无限凛冬乌萨斯 · 星语Poistars",
+    "url": "https://www.skland.com/article?id=6470145",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6468665",
+    "name": "森空岛 · 【卫戍协议:规程】乌萨斯-面对不同的敌人，掏出同样的乌萨斯出击 | 明日方舟攻略 · 自在道爷",
+    "url": "https://www.skland.com/article?id=6468665",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6473204",
+    "name": "森空岛 · 卫戍协议莱塔尼亚必学【终极攻略】 · 逻各斯考中",
+    "url": "https://www.skland.com/article?id=6473204",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6467779",
+    "name": "森空岛 · 【卫戍协议维多利亚攻略】哈洛德奥术运营思路 · 梦弈笑",
+    "url": "https://www.skland.com/article?id=6467779",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6469396",
+    "name": "森空岛 · 以防你不知道卫戍旧盟约被藏在策略里 · 金鱼摇一摇",
+    "url": "https://www.skland.com/article?id=6469396",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6468729",
+    "name": "森空岛 · 「卫戍协议」昆图斯扎针（大炎版）运营思路 · mirara米拉",
+    "url": "https://www.skland.com/article?id=6468729",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6467370",
+    "name": "森空岛 · 【卫戍协议：规程】奥术赖着不死乌萨斯 · 星语Poistars",
+    "url": "https://www.skland.com/article?id=6467370",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6470330",
+    "name": "森空岛 · 小刻也能看懂的卫戍协议最新攻略(莱塔尼亚篇) · 爆爆_明日方舟",
+    "url": "https://www.skland.com/article?id=6470330",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6478319",
+    "name": "森空岛 · 【卫戍协议】变形者维多利亚详解 · 梦弈笑",
+    "url": "https://www.skland.com/article?id=6478319",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6467654",
+    "name": "森空岛 · 999层临时层数 卫戍新神乌萨斯 · 泠绚Dr1zzle0",
+    "url": "https://www.skland.com/article?id=6467654",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6475618",
+    "name": "森空岛 · [卫戍协议：规程] 优等生带你不屈阿戈尔（已追加联机视频攻略） · 终结之暗",
+    "url": "https://www.skland.com/article?id=6475618",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476353",
+    "name": "森空岛 · 灵巧奥尔佳攻略 · 人要追求真理",
+    "url": "https://www.skland.com/article?id=6476353",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6474729",
+    "name": "森空岛 · 【卫戍协议:规程】莱塔尼亚-输出生存一把抓，把怪堵在门里杀！ · 自在道爷",
+    "url": "https://www.skland.com/article?id=6474729",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6467954",
+    "name": "森空岛 · 谢拉格+三精准为什么是卫戍之神 · Lyudmis",
+    "url": "https://www.skland.com/article?id=6467954",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6470346",
+    "name": "森空岛 · 卫戍协议新叙拉古卡手 · 希望下午吃虾丸",
+    "url": "https://www.skland.com/article?id=6470346",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476491",
+    "name": "森空岛 · 对新一期卫戍协议卡西米尔死仇时代的恨意 · 寒水萧风q",
+    "url": "https://www.skland.com/article?id=6476491",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6472798",
+    "name": "森空岛 · 卫戍小bug · Ernossus",
+    "url": "https://www.skland.com/article?id=6472798",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479574",
+    "name": "森空岛 · 炎佑不是区 · 陈茶泡饭",
+    "url": "https://www.skland.com/article?id=6479574",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480059",
+    "name": "森空岛 · 新版卫戍协议限制叠层是不是太狠了 · 装弹枪管铝钢龙",
+    "url": "https://www.skland.com/article?id=6480059",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476187",
+    "name": "森空岛 · 【卫成协议：规程】乌萨斯999，塔露拉无限火雨。 · 三岁是夏暁暁暁暁",
+    "url": "https://www.skland.com/article?id=6476187",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6471655",
+    "name": "森空岛 · 纪念一下这期卫戍第一次通过绝境模拟 · 尘末矣",
+    "url": "https://www.skland.com/article?id=6471655",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6473911",
+    "name": "森空岛 · 卫戍协议隐秘核心最阴的三个BOSS（个人向） · 缪缪妙喵喵",
+    "url": "https://www.skland.com/article?id=6473911",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6468022",
+    "name": "森空岛 · 一些卫戍大小盟约搭配心得 · 宝看到宝馋馋宝要吃光光",
+    "url": "https://www.skland.com/article?id=6468022",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6470128",
+    "name": "森空岛 · 「卫戍协议」苏苏洛，大炎朴素策略运营思路 · mirara米拉",
+    "url": "https://www.skland.com/article?id=6470128",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476155",
+    "name": "森空岛 · 爱砾TV最新力作！——大丑砾999乌萨斯 · 泰拉生鲜研究所",
+    "url": "https://www.skland.com/article?id=6476155",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6468200",
+    "name": "森空岛 · 小刻也能学会的卫戍协议萨尔贡 · 猎心萌菌",
+    "url": "https://www.skland.com/article?id=6468200",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6470056",
+    "name": "森空岛 · 新卫戍最无脑强力的阵容！渡桥空弦叠远见 · 泰拉生鲜研究所",
+    "url": "https://www.skland.com/article?id=6470056",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6474380",
+    "name": "森空岛 · 卫戍协议终极模拟小盟约打法 · 莫须等闲",
+    "url": "https://www.skland.com/article?id=6474380",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476593",
+    "name": "森空岛 · 卡屈大丑! 绝境游龙! 卫戍协议真正的轮椅! · 灯影烛火",
+    "url": "https://www.skland.com/article?id=6476593",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6472579",
+    "name": "森空岛 · 二本森蚺正在摧毁卫戍协议 · 太阳烤01103",
+    "url": "https://www.skland.com/article?id=6472579",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6475653",
+    "name": "森空岛 · 卫戍协议（卡西米尔） · 鸽猫不是鸽喵",
+    "url": "https://www.skland.com/article?id=6475653",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476165",
+    "name": "森空岛 · 简单好上手的卫戍协议策略推荐 · 可导函数的平均变化率",
+    "url": "https://www.skland.com/article?id=6476165",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6469405",
+    "name": "森空岛 · 卫戍协议小众变态流派之转职森rua流 · 派派安安",
+    "url": "https://www.skland.com/article?id=6469405",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6478084",
+    "name": "森空岛 · 卫戍协议卡西米尔思路分享 · Soudon",
+    "url": "https://www.skland.com/article?id=6478084",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6467377",
+    "name": "森空岛 · 公式卫戍，穷局也不区的牢玩家心得（绝境实况2） · 芝兰之室",
+    "url": "https://www.skland.com/article?id=6467377",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479409",
+    "name": "森空岛 · 卫戍焚决，教你怎么成为高手暴力输出通关终极难度隐藏 · 冰雪糕红豆沙",
+    "url": "https://www.skland.com/article?id=6479409",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6469767",
+    "name": "森空岛 · 【卫戎协议】我流迅奥乌萨斯一图流 · death8164",
+    "url": "https://www.skland.com/article?id=6469767",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6468543",
+    "name": "森空岛 · 为什么说三期卫戍协议叙拉古的改动是失败的? · rhombus",
+    "url": "https://www.skland.com/article?id=6468543",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6470404",
+    "name": "森空岛 · 复奏乌萨斯290+迅捷160+聚合+五绝技 · 玄歆",
+    "url": "https://www.skland.com/article?id=6470404",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6474203",
+    "name": "森空岛 · 暴躁铁皮和砾是绝配啊 · 住在山里面",
+    "url": "https://www.skland.com/article?id=6474203",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6474486",
+    "name": "森空岛 · 最极限的一次卫戍协议（维多利亚不是区！！） · Xxy氵",
+    "url": "https://www.skland.com/article?id=6474486",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6471309",
+    "name": "森空岛 · 关于新卫戍的反馈（主要是终极模拟） · priaw",
+    "url": "https://www.skland.com/article?id=6471309",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6477672",
+    "name": "森空岛 · 我要竞争最爽复奏 · 啊噗噜派丶",
+    "url": "https://www.skland.com/article?id=6477672",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6471040",
+    "name": "森空岛 · 维多利亚卫戍阳寿流 · 竿上只猴",
+    "url": "https://www.skland.com/article?id=6471040",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6478059",
+    "name": "森空岛 · 复奏队构建思路 · 夏梦的沉沦",
+    "url": "https://www.skland.com/article?id=6478059",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6473903",
+    "name": "森空岛 · 第三期卫戍协议盟约型策略：望——使用小技巧 · 极慕",
+    "url": "https://www.skland.com/article?id=6473903",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6470350",
+    "name": "森空岛 · 公式卫戍，无运营都能稳拿占比的流派，应该全网首发 · 芝兰之室",
+    "url": "https://www.skland.com/article?id=6470350",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479147",
+    "name": "森空岛 · 维多利亚蒸汽骑士攻略 · 幽民",
+    "url": "https://www.skland.com/article?id=6479147",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6477720",
+    "name": "森空岛 · 复奏莱塔尼亚 · 微尘无影",
+    "url": "https://www.skland.com/article?id=6477720",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6474249",
+    "name": "森空岛 · 卫戍协议阵容编辑器 · AricW",
+    "url": "https://www.skland.com/article?id=6474249",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6477588",
+    "name": "森空岛 · 终极挑战-复奏指令-萨尔贡-灵巧精准迅捷奥术远见助力玩法 · 我妻绮良",
+    "url": "https://www.skland.com/article?id=6477588",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6470872_1",
+    "name": "森空岛 · 「卫戍协议：规程」全干员技能&模组推荐（图片 AI 转录） · 年宝龙泡泡",
+    "url": "https://www.skland.com/article?id=6470872",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6473195_0",
+    "name": "森空岛 · 一图流看懂精灵暴躁铁皮（图片 AI 转录） · 鸱鸺",
+    "url": "https://www.skland.com/article?id=6473195",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6473195_1",
+    "name": "森空岛 · 一图流看懂精灵暴躁铁皮（图片 AI 转录） · 鸱鸺",
+    "url": "https://www.skland.com/article?id=6473195",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6467193_0",
+    "name": "森空岛 · 一图流看懂卫戍协议莱塔尼亚（图片 AI 转录） · 鸱鸺",
+    "url": "https://www.skland.com/article?id=6467193",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6470062",
+    "name": "森空岛 · 「卫戍协议」必吃榜！森蚺跳本之王运营思路 · mirara米拉",
+    "url": "https://www.skland.com/article?id=6470062",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6474561",
+    "name": "森空岛 · 奥数萨连续5波 1兜3无漏，有点强 · 玩方舟的Izuna",
+    "url": "https://www.skland.com/article?id=6474561",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6475708",
+    "name": "森空岛 · 我的天呐乌萨斯大人 · 塔rua玉足拌饭猛炫七大碗",
+    "url": "https://www.skland.com/article?id=6475708",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479150",
+    "name": "森空岛 · 大丑学成归来! · 化身孤岛鲸",
+    "url": "https://www.skland.com/article?id=6479150",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6478593",
+    "name": "森空岛 · 直接干成大丑高级驾驶员 · 蒂厨本人如假包换",
+    "url": "https://www.skland.com/article?id=6478593",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6477106",
+    "name": "森空岛 · 精彩绝伦，大丑力挽狂澜 · 重雨",
+    "url": "https://www.skland.com/article?id=6477106",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6468392",
+    "name": "森空岛 · 卫戍错题本之打矩大丑要放上路（大丑我的大丑😭 · 愤怒没那么快",
+    "url": "https://www.skland.com/article?id=6468392",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6469035",
+    "name": "森空岛 · 卫戍协议乌萨斯为啥这么区啊 · 一如南风过无痕",
+    "url": "https://www.skland.com/article?id=6469035",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6468534",
+    "name": "森空岛 · 哥伦比亚，你崛起吧 · D_F_S",
+    "url": "https://www.skland.com/article?id=6468534",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6470498",
+    "name": "森空岛 · 卫戍协议 隐秘核心假想敌鳍 是不是有bug · 图森的奢求",
+    "url": "https://www.skland.com/article?id=6470498",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6478946",
+    "name": "森空岛 · 还得运营 · 你滴猫系爹地",
+    "url": "https://www.skland.com/article?id=6478946",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6473204_2",
+    "name": "森空岛 · 卫戍协议莱塔尼亚必学【终极攻略】（图片 AI 转录） · 逻各斯考中",
+    "url": "https://www.skland.com/article?id=6473204",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6468812_1",
+    "name": "森空岛 · 「卫戍协议」小贾斯汀，好运当骰！（大炎版）运营思路（图片 AI 转录） · mirara米拉",
+    "url": "https://www.skland.com/article?id=6468812",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6470062_1",
+    "name": "森空岛 · 「卫戍协议」必吃榜！森蚺跳本之王运营思路（图片 AI 转录） · mirara米拉",
+    "url": "https://www.skland.com/article?id=6470062",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6473204_0",
+    "name": "森空岛 · 卫戍协议莱塔尼亚必学【终极攻略】（图片 AI 转录） · 逻各斯考中",
+    "url": "https://www.skland.com/article?id=6473204",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6467384",
+    "name": "森空岛 · 卫戍协议新手攻略 · 江波衿",
+    "url": "https://www.skland.com/article?id=6467384",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6471623",
+    "name": "森空岛 · 官方你看看，还不进行阵容平衡，全是乌萨斯 · 明日之夏VnV",
+    "url": "https://www.skland.com/article?id=6471623",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6477836",
+    "name": "森空岛 · 复奏轮椅流 冲刺！ · 初照_",
+    "url": "https://www.skland.com/article?id=6477836",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6469938",
+    "name": "森空岛 · 选个阿戈尔抢别人队是什么意思？ · 蓝星炎",
+    "url": "https://www.skland.com/article?id=6469938",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6466893",
+    "name": "森空岛 · 公式卫戍，穷局也不区的牢玩家心得（实况） · 芝兰之室",
+    "url": "https://www.skland.com/article?id=6466893",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6466767",
+    "name": "森空岛 · 公式卫戍，穷局也不区的牢玩家心得（战前） · 芝兰之室",
+    "url": "https://www.skland.com/article?id=6466767",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6475428",
+    "name": "森空岛 · 这是我们卫戍里面最强的大丑 你敢跟它对视一秒吗 · 子惺",
+    "url": "https://www.skland.com/article?id=6475428",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6470467",
+    "name": "森空岛 · 公式卫戍-打破乌萨斯需要叠层的错误认知 · 芝兰之室",
+    "url": "https://www.skland.com/article?id=6470467",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6474570",
+    "name": "森空岛 · 卫戍协议强度排行（仅个人看法） · 懿天寒",
+    "url": "https://www.skland.com/article?id=6474570",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6468729_0",
+    "name": "森空岛 · 「卫戍协议」昆图斯扎针（大炎版）运营思路（图片 AI 转录） · mirara米拉",
+    "url": "https://www.skland.com/article?id=6468729",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6468729_1",
+    "name": "森空岛 · 「卫戍协议」昆图斯扎针（大炎版）运营思路（图片 AI 转录） · mirara米拉",
+    "url": "https://www.skland.com/article?id=6468729",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6468729_2",
+    "name": "森空岛 · 「卫戍协议」昆图斯扎针（大炎版）运营思路（图片 AI 转录） · mirara米拉",
+    "url": "https://www.skland.com/article?id=6468729",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6475420_0",
+    "name": "森空岛 · 【卫戍协议:规程】通用叠层方式（图片 AI 转录） · 皮卡丘_diandian",
+    "url": "https://www.skland.com/article?id=6475420",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6475420_1",
+    "name": "森空岛 · 【卫戍协议:规程】通用叠层方式（图片 AI 转录） · 皮卡丘_diandian",
+    "url": "https://www.skland.com/article?id=6475420",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6470892_0",
+    "name": "森空岛 · 【卫戍协议#3】灵巧阿戈尔打法，含1-6阶抓位（图片 AI 转录） · 苏祁风",
+    "url": "https://www.skland.com/article?id=6470892",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6470892_2",
+    "name": "森空岛 · 【卫戍协议#3】灵巧阿戈尔打法，含1-6阶抓位（图片 AI 转录） · 苏祁风",
+    "url": "https://www.skland.com/article?id=6470892",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6470932_0",
+    "name": "森空岛 · 「卫戍协议」“伊比利亚”运营思路，以昆图斯扎针为例（图片 AI 转录） · mirara米拉",
+    "url": "https://www.skland.com/article?id=6470932",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6470932_1",
+    "name": "森空岛 · 「卫戍协议」“伊比利亚”运营思路，以昆图斯扎针为例（图片 AI 转录） · mirara米拉",
+    "url": "https://www.skland.com/article?id=6470932",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6468913_0",
+    "name": "森空岛 · 「卫戍协议」铃兰·沙德沃克（大炎版）运营思路（图片 AI 转录） · mirara米拉",
+    "url": "https://www.skland.com/article?id=6468913",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6478319_1",
+    "name": "森空岛 · 【卫戍协议】变形者维多利亚详解（图片 AI 转录） · 梦弈笑",
+    "url": "https://www.skland.com/article?id=6478319",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6478319_2",
+    "name": "森空岛 · 【卫戍协议】变形者维多利亚详解（图片 AI 转录） · 梦弈笑",
+    "url": "https://www.skland.com/article?id=6478319",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6476106",
+    "name": "森空岛 · 【卫戍协议】大小盟约搭配必看推荐 · 逻各斯考中",
+    "url": "https://www.skland.com/article?id=6476106",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6466664_0",
+    "name": "森空岛 · 一图流看懂卫戍协议乌萨斯（图片 AI 转录） · 鸱鸺",
+    "url": "https://www.skland.com/article?id=6466664",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6470872_2",
+    "name": "森空岛 · 「卫戍协议：规程」全干员技能&模组推荐（图片 AI 转录） · 年宝龙泡泡",
+    "url": "https://www.skland.com/article?id=6470872",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6469114_1",
+    "name": "森空岛 · 【卫戍协议:规程】核心盟约叠层方式（图片 AI 转录） · 皮卡丘_diandian",
+    "url": "https://www.skland.com/article?id=6469114",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6479868",
+    "name": "森空岛 · 我说遇到这图得狠狠玩坚守助力阿戈尔 · 米斯特奎恩",
+    "url": "https://www.skland.com/article?id=6479868",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6468041",
+    "name": "森空岛 · 卫戍协议的乌萨斯好强啊 · 果ovo子",
+    "url": "https://www.skland.com/article?id=6468041",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6475969_0",
+    "name": "森空岛 · 【卫戍协议】乌萨斯一图流 冻河核心（图片 AI 转录） · 向上的杨怀煦",
+    "url": "https://www.skland.com/article?id=6475969",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6479845",
+    "name": "森空岛 · 【卫戍协议:规程】卡西米尔-打不死我的只会让我更强大，打死了也一样 · 自在道爷",
+    "url": "https://www.skland.com/article?id=6479845",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6473766",
+    "name": "森空岛 · 致我们强度排T1的强力分队——复奏 · 三金030",
+    "url": "https://www.skland.com/article?id=6473766",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476046",
+    "name": "森空岛 · 大变精灵奥莱，都是恩人呐 · Devine",
+    "url": "https://www.skland.com/article?id=6476046",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6470056_1",
+    "name": "森空岛 · 新卫戍最无脑强力的阵容！渡桥空弦叠远见（图片 AI 转录） · 泰拉生鲜研究所",
+    "url": "https://www.skland.com/article?id=6470056",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6474380_0",
+    "name": "森空岛 · 卫戍协议终极模拟小盟约打法（图片 AI 转录） · 莫须等闲",
+    "url": "https://www.skland.com/article?id=6474380",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6478299_0",
+    "name": "森空岛 · 推推我的轮椅大丑阵容（图片 AI 转录） · Emount",
+    "url": "https://www.skland.com/article?id=6478299",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6475653_0",
+    "name": "森空岛 · 卫戍协议（卡西米尔）（图片 AI 转录） · 鸽猫不是鸽喵",
+    "url": "https://www.skland.com/article?id=6475653",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6476165_0",
+    "name": "森空岛 · 简单好上手的卫戍协议策略推荐（图片 AI 转录） · 可导函数的平均变化率",
+    "url": "https://www.skland.com/article?id=6476165",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6472686_0",
+    "name": "森空岛 · 【卫戍自研阵容】苯伊双呱（图片 AI 转录） · 天启牧羊人",
+    "url": "https://www.skland.com/article?id=6472686",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6479702_0",
+    "name": "森空岛 · 【卫戍协议∶规程】新版本轮椅盟约莱塔尼亚公式化运营一图流（图片 AI 转录） · 澈澈Fault",
+    "url": "https://www.skland.com/article?id=6479702",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6472241",
+    "name": "森空岛 · 终极野排连续两把单刷 · 有心力场",
+    "url": "https://www.skland.com/article?id=6472241",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6467374",
+    "name": "森空岛 · 俺寻思卫戍协议里乌萨斯好waagh · kards启动了",
+    "url": "https://www.skland.com/article?id=6467374",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6479383_2",
+    "name": "森空岛 · 小刻也能看懂的卫戍协议森蚺大丑全攻略（图片 AI 转录） · 爆爆_明日方舟",
+    "url": "https://www.skland.com/article?id=6479383",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6477836_0",
+    "name": "森空岛 · 复奏轮椅流 冲刺！（图片 AI 转录） · 初照_",
+    "url": "https://www.skland.com/article?id=6477836",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6477924_0",
+    "name": "森空岛 · 大丑刷砾机：卡乌不屈（图片 AI 转录） · 羽踏川归",
+    "url": "https://www.skland.com/article?id=6477924",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6479693_0",
+    "name": "森空岛 · 【卫戍协议∶规程】新版本卡西米尔公式化运营一图流 越屈越强（图片 AI 转录） · 澈澈Fault",
+    "url": "https://www.skland.com/article?id=6479693",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6471307",
+    "name": "森空岛 · 卫戍协议 真的是人玩的吗？ · i你阿k",
+    "url": "https://www.skland.com/article?id=6471307",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6467449_2",
+    "name": "森空岛 · 【卫戍协议：规程】自选干员所属盟约以及变形同构体盟约条件（图片 AI 转录） · Riod卡可",
+    "url": "https://www.skland.com/article?id=6467449",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6475618_1",
+    "name": "森空岛 · [卫戍协议：规程] 优等生带你不屈阿戈尔（已追加联机视频攻略）（图片 AI 转录） · 终结之暗",
+    "url": "https://www.skland.com/article?id=6475618",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6476353_1",
+    "name": "森空岛 · 灵巧奥尔佳攻略（图片 AI 转录） · 人要追求真理",
+    "url": "https://www.skland.com/article?id=6476353",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6476353_2",
+    "name": "森空岛 · 灵巧奥尔佳攻略（图片 AI 转录） · 人要追求真理",
+    "url": "https://www.skland.com/article?id=6476353",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6476155_1",
+    "name": "森空岛 · 爱砾TV最新力作！——大丑砾999乌萨斯（图片 AI 转录） · 泰拉生鲜研究所",
+    "url": "https://www.skland.com/article?id=6476155",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6477950_0",
+    "name": "森空岛 · 【卫戍协议：规程】奥术迅捷乌萨斯运营思路一图流（图片 AI 转录） · 柠檬味的小小猪",
+    "url": "https://www.skland.com/article?id=6477950",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6469767_0",
+    "name": "森空岛 · 【卫戎协议】我流迅奥乌萨斯一图流（图片 AI 转录） · death8164",
+    "url": "https://www.skland.com/article?id=6469767",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6470404_1",
+    "name": "森空岛 · 复奏乌萨斯290+迅捷160+聚合+五绝技（图片 AI 转录） · 玄歆",
+    "url": "https://www.skland.com/article?id=6470404",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6477445_1",
+    "name": "森空岛 · 卫戍协议规程（图片 AI 转录） · 阿兹海沫",
+    "url": "https://www.skland.com/article?id=6477445",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6476351",
+    "name": "森空岛 · 卫戍协议纪念1：羊厨6莱3精3奥2聚合莱塔尼亚 · 葬送的芙萤",
+    "url": "https://www.skland.com/article?id=6476351",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6467631_0",
+    "name": "森空岛 · 【卫戍协议】干员技能选择推荐（图片 AI 转录） · 泰拉生鲜研究所",
+    "url": "https://www.skland.com/article?id=6467631",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6467631_1",
+    "name": "森空岛 · 【卫戍协议】干员技能选择推荐（图片 AI 转录） · 泰拉生鲜研究所",
+    "url": "https://www.skland.com/article?id=6467631",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6470062_2",
+    "name": "森空岛 · 「卫戍协议」必吃榜！森蚺跳本之王运营思路（图片 AI 转录） · mirara米拉",
+    "url": "https://www.skland.com/article?id=6470062",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6467779_1",
+    "name": "森空岛 · 【卫戍协议维多利亚攻略】哈洛德奥术运营思路（图片 AI 转录） · 梦弈笑",
+    "url": "https://www.skland.com/article?id=6467779",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6470330_1",
+    "name": "森空岛 · 小刻也能看懂的卫戍协议最新攻略(莱塔尼亚篇)（图片 AI 转录） · 爆爆_明日方舟",
+    "url": "https://www.skland.com/article?id=6470330",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6476106_2",
+    "name": "森空岛 · 【卫戍协议】大小盟约搭配必看推荐（图片 AI 转录） · 逻各斯考中",
+    "url": "https://www.skland.com/article?id=6476106",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6476106_1",
+    "name": "森空岛 · 【卫戍协议】大小盟约搭配必看推荐（图片 AI 转录） · 逻各斯考中",
+    "url": "https://www.skland.com/article?id=6476106",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6476155_0",
+    "name": "森空岛 · 爱砾TV最新力作！——大丑砾999乌萨斯（图片 AI 转录） · 泰拉生鲜研究所",
+    "url": "https://www.skland.com/article?id=6476155",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录"
+  },
+  {
+    "id": "src-skland-6471867",
+    "name": "森空岛 · 规程等级17，本区第三遍打终于过了 · 水莲花阿芙蓉",
+    "url": "https://www.skland.com/article?id=6471867",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480347",
+    "name": "森空岛 · 卫戍协议不屈和突袭触发存在问题 · Dr北境",
+    "url": "https://www.skland.com/article?id=6480347",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6473966",
+    "name": "森空岛 · 森蚺队是轮椅 · 化石星",
+    "url": "https://www.skland.com/article?id=6473966",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6471693",
+    "name": "森空岛 · 老大我们卡西米尔被ban了突袭和不屈怎么办啊😭 · 几串",
+    "url": "https://www.skland.com/article?id=6471693",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6467044",
+    "name": "森空岛 · 公式卫戍，穷局也不区的牢玩家心得（险境实况） · 芝兰之室",
+    "url": "https://www.skland.com/article?id=6467044",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6475020",
+    "name": "森空岛 · 超燃单人刷标，卫戍雅雅真撑地了吧 · 明天见5674",
+    "url": "https://www.skland.com/article?id=6475020",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480066",
+    "name": "森空岛 · 卫戍协议什么时候能把小体型boss做好 · 尾城有限",
+    "url": "https://www.skland.com/article?id=6480066",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6481146",
+    "name": "森空岛 · 大丑将成为卫戍协议最权威的策略 · 梦莉海",
+    "url": "https://www.skland.com/article?id=6481146",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480464",
+    "name": "森空岛 · 你们卫戍协议的奖杯都拿了多少了 · LvZH",
+    "url": "https://www.skland.com/article?id=6480464",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480174",
+    "name": "森空岛 · 卫戍协议抢牌问题的本质是废卡太多和不同盟约之间的极度不平衡问题 · 灵依蒂铃兰",
+    "url": "https://www.skland.com/article?id=6480174",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480305",
+    "name": "森空岛 · 长官我是莱塔耐活王 · 葬头泡饭",
+    "url": "https://www.skland.com/article?id=6480305",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6473204_1",
+    "name": "森空岛 · 卫戍协议莱塔尼亚必学【终极攻略】（图片 AI 转录） · 逻各斯考中",
+    "url": "https://www.skland.com/article?id=6473204",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6469396_0",
+    "name": "森空岛 · 以防你不知道卫戍旧盟约被藏在策略里（图片 AI 转录） · 金鱼摇一摇",
+    "url": "https://www.skland.com/article?id=6469396",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6468913",
+    "name": "森空岛 · 「卫戍协议」铃兰·沙德沃克（大炎版）运营思路 · mirara米拉",
+    "url": "https://www.skland.com/article?id=6468913",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6475572",
+    "name": "森空岛 · 卡西米尔不死流 · Kk不呆",
+    "url": "https://www.skland.com/article?id=6475572",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6474672",
+    "name": "森空岛 · 森蚺策略真的玩爽了 · 四月敲可爱的",
+    "url": "https://www.skland.com/article?id=6474672",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6470475",
+    "name": "森空岛 · 不屈不是区 · 白织无殇",
+    "url": "https://www.skland.com/article?id=6470475",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6477792",
+    "name": "森空岛 · 维多利亚玩不明白 · 天才小玉狐",
+    "url": "https://www.skland.com/article?id=6477792",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476501",
+    "name": "森空岛 · 灵巧萨尔贡入门攻略 · 红笔蜡笔不是黑笔",
+    "url": "https://www.skland.com/article?id=6476501",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6476501_0",
+    "name": "森空岛 · 灵巧萨尔贡入门攻略（图片 AI 转录） · 红笔蜡笔不是黑笔",
+    "url": "https://www.skland.com/article?id=6476501",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6479023",
+    "name": "森空岛 · 《卫戍协议之大赛软脚虾🦐》 · 鸽鸽哒哒",
+    "url": "https://www.skland.com/article?id=6479023",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6478933",
+    "name": "森空岛 · 《明日方舟卫戍协议重进小技巧》 · 生命如歌",
+    "url": "https://www.skland.com/article?id=6478933",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6478679",
+    "name": "森空岛 · 玩了把三精准，三奥术，三乌萨斯，三莱塔尼亚，灵巧，奇迹，远见，二聚合的卫戍 · 嘿嘿小猪咪嘿嘿",
+    "url": "https://www.skland.com/article?id=6478679",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6481003",
+    "name": "森空岛 · 卫戍协议 彩金奖杯标志纪念，人菜瘾大 · LuvPrts",
+    "url": "https://www.skland.com/article?id=6481003",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480828",
+    "name": "森空岛 · 这期卫戍给我气笑了 · 花火_",
+    "url": "https://www.skland.com/article?id=6480828",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480764",
+    "name": "森空岛 · 铁皮12回合0电话 · 盐汁油梨",
+    "url": "https://www.skland.com/article?id=6480764",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480199",
+    "name": "森空岛 · 以防你不知道我们卡西米尔 · 水贴的猫头",
+    "url": "https://www.skland.com/article?id=6480199",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6477391",
+    "name": "森空岛 · 我说这里根本没有卡西米尔大手子，不服来辩 · 夏凝雨",
+    "url": "https://www.skland.com/article?id=6477391",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6470877",
+    "name": "森空岛 · 二本森蚺小众逆天错题本 · 浊不染心",
+    "url": "https://www.skland.com/article?id=6470877",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476927",
+    "name": "森空岛 · 杰西卡分队维多利亚太强了下限和上限都很高 · 柠檬黄sensei",
+    "url": "https://www.skland.com/article?id=6476927",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476364",
+    "name": "森空岛 · 伊比利亚不是区！！！ · wind43",
+    "url": "https://www.skland.com/article?id=6476364",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6470246",
+    "name": "森空岛 · 恳求鹰角卫戍协议添加新手向优化 · 璨诙忆",
+    "url": "https://www.skland.com/article?id=6470246",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480881",
+    "name": "森空岛 · 阿戈尔不是区！ · 独一无二的名字怎么被占用了",
+    "url": "https://www.skland.com/article?id=6480881",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6480399_0",
+    "name": "森空岛 · 一个小胡局。？（图片 AI 转录） · Mintchoc",
+    "url": "https://www.skland.com/article?id=6480399",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6474474",
+    "name": "森空岛 · 我穿越了，穿越到玩到第三期卫戍协议的萨尔贡被气晕的第四天 · 苦头桑",
+    "url": "https://www.skland.com/article?id=6474474",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6468913_1",
+    "name": "森空岛 · 「卫戍协议」铃兰·沙德沃克（大炎版）运营思路（图片 AI 转录） · mirara米拉",
+    "url": "https://www.skland.com/article?id=6468913",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6469167",
+    "name": "森空岛 · 攻防一体萨尔贡攻略 · POTATO02",
+    "url": "https://www.skland.com/article?id=6469167",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480258",
+    "name": "森空岛 · 「卫成协议：规程」森蚺（大丑） · 因月",
+    "url": "https://www.skland.com/article?id=6480258",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6480258_0",
+    "name": "森空岛 · 「卫成协议：规程」森蚺（大丑）（图片 AI 转录） · 因月",
+    "url": "https://www.skland.com/article?id=6480258",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6473000",
+    "name": "森空岛 · 自动砂砾机是对的，太轮椅了 · starsday",
+    "url": "https://www.skland.com/article?id=6473000",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6479427_0",
+    "name": "森空岛 · 玩叙莱玩到流口水发现一直没人发于是做了一图流（图片 AI 转录） · Rabenrad",
+    "url": "https://www.skland.com/article?id=6479427",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6479767",
+    "name": "森空岛 · [莱叙双盟约＋精远四本局]什么叫你有两个大盟约可以一起叠几百层还不用升本 · 123硝酸银",
+    "url": "https://www.skland.com/article?id=6479767",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6472093",
+    "name": "森空岛 · 复奏是这么玩的吗？ · SORATA",
+    "url": "https://www.skland.com/article?id=6472093",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479236",
+    "name": "森空岛 · 卫戍协议-伊比利亚叠层bug？还是我的理解有问题？ · 蓝色隐士",
+    "url": "https://www.skland.com/article?id=6479236",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6479466_0",
+    "name": "森空岛 · 卫戍协议闭环小盟约（图片 AI 转录） · 璀夜",
+    "url": "https://www.skland.com/article?id=6479466",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6479586",
+    "name": "森空岛 · 没有精准，没有奥术，没有莱塔尼亚，没有维多利亚 · 无垠而无",
+    "url": "https://www.skland.com/article?id=6479586",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476039",
+    "name": "森空岛 · 吐槽新一期卫戍协议 · 黑桃526",
+    "url": "https://www.skland.com/article?id=6476039",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6479321",
+    "name": "森空岛 · 【卫戍协议】全盟约打法叠层一图流 · 泰拉生鲜研究所",
+    "url": "https://www.skland.com/article?id=6479321",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6470404_2",
+    "name": "森空岛 · 复奏乌萨斯290+迅捷160+聚合+五绝技（图片 AI 转录） · 玄歆",
+    "url": "https://www.skland.com/article?id=6470404",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6480937",
+    "name": "森空岛 · 一点点大丑终极70% 胜率的理解让你成为大丑高手 · 白金V",
+    "url": "https://www.skland.com/article?id=6480937",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6473195",
+    "name": "森空岛 · 一图流看懂精灵暴躁铁皮 · 鸱鸺",
+    "url": "https://www.skland.com/article?id=6473195",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6470125_0",
+    "name": "森空岛 · 【卫戍协议:规程】附加盟约叠层方式（图片 AI 转录） · 皮卡丘_diandian",
+    "url": "https://www.skland.com/article?id=6470125",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6470125_1",
+    "name": "森空岛 · 【卫戍协议:规程】附加盟约叠层方式（图片 AI 转录） · 皮卡丘_diandian",
+    "url": "https://www.skland.com/article?id=6470125",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6470051_0",
+    "name": "森空岛 · 「卫戍协议：规程」全核心盟约叠层一图流（图片 AI 转录） · 年宝龙泡泡",
+    "url": "https://www.skland.com/article?id=6470051",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6470051_1",
+    "name": "森空岛 · 「卫戍协议：规程」全核心盟约叠层一图流（图片 AI 转录） · 年宝龙泡泡",
+    "url": "https://www.skland.com/article?id=6470051",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6476353_0",
+    "name": "森空岛 · 灵巧奥尔佳攻略（图片 AI 转录） · 人要追求真理",
+    "url": "https://www.skland.com/article?id=6476353",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6473408",
+    "name": "森空岛 · 巨丑萨尔贡攻略 · POTATO02",
+    "url": "https://www.skland.com/article?id=6473408",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6477329",
+    "name": "森空岛 · 森蚺队一回合999乌萨斯，生存输出全部拉满 · bigboss",
+    "url": "https://www.skland.com/article?id=6477329",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6474824",
+    "name": "森空岛 · I🐭TV · 璃亓",
+    "url": "https://www.skland.com/article?id=6474824",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480607",
+    "name": "森空岛 · 终极挑战迅捷萨尔贡轮椅 · axzee",
+    "url": "https://www.skland.com/article?id=6480607",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6478299_1",
+    "name": "森空岛 · 推推我的轮椅大丑阵容（图片 AI 转录） · Emount",
+    "url": "https://www.skland.com/article?id=6478299",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6479013",
+    "name": "森空岛 · 【卫戍协议：规程】萨尔贡干员都能干啥？全萨尔贡干员一图流讲解 · 多索雷斯女王",
+    "url": "https://www.skland.com/article?id=6479013",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6468155",
+    "name": "森空岛 · 毁灭吧，这个玩不了不屈的新卫戍 · 萨拉斯",
+    "url": "https://www.skland.com/article?id=6468155",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6477789",
+    "name": "森空岛 · 道中兜不住？野排老暴毙？pith阿戈尔教学 · 雪之下和歌",
+    "url": "https://www.skland.com/article?id=6477789",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6479013_0",
+    "name": "森空岛 · 【卫戍协议：规程】萨尔贡干员都能干啥？全萨尔贡干员一图流讲解（图片 AI 转录） · 多索雷斯女王",
+    "url": "https://www.skland.com/article?id=6479013",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6479013_1",
+    "name": "森空岛 · 【卫戍协议：规程】萨尔贡干员都能干啥？全萨尔贡干员一图流讲解（图片 AI 转录） · 多索雷斯女王",
+    "url": "https://www.skland.com/article?id=6479013",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6479013_2",
+    "name": "森空岛 · 【卫戍协议：规程】萨尔贡干员都能干啥？全萨尔贡干员一图流讲解（图片 AI 转录） · 多索雷斯女王",
+    "url": "https://www.skland.com/article?id=6479013",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6480967",
+    "name": "森空岛 · 不懂就问，为什么卫戍协议会有人选鸭爵？ · 超爱玩明日方舟",
+    "url": "https://www.skland.com/article?id=6480967",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480934",
+    "name": "森空岛 · 短短三张图，是我对这期卫戍协议心生的全部爱慕 · 莺落梅",
+    "url": "https://www.skland.com/article?id=6480934",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480912",
+    "name": "森空岛 · 请问我会写棍木特质我能担任卫戍协议策划吗？ · 破坏大帝司令官",
+    "url": "https://www.skland.com/article?id=6480912",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480858",
+    "name": "森空岛 · 当期卫戍手机端体验比pc差了不止一点 · 白纸添墨",
+    "url": "https://www.skland.com/article?id=6480858",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480820",
+    "name": "森空岛 · 卫戍协议必须品鉴的一环 · morics",
+    "url": "https://www.skland.com/article?id=6480820",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480815",
+    "name": "森空岛 · 开局被ban雅雅我觉醒迅捷系统之我在卫戍当炎帝，无尽火域 出来！ · 惊世智慧长崎素世",
+    "url": "https://www.skland.com/article?id=6480815",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480538",
+    "name": "森空岛 · 玩卫戍一定要记住了 · 哈和铪盒",
+    "url": "https://www.skland.com/article?id=6480538",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480149",
+    "name": "森空岛 · 我说卫戍协议是最好玩的，有没有懂的 · July控心",
+    "url": "https://www.skland.com/article?id=6480149",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480957",
+    "name": "森空岛 · 重大发现，维多利亚牛逼 · 几串",
+    "url": "https://www.skland.com/article?id=6480957",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480773",
+    "name": "森空岛 · 维多利亚不是区😡😡😡 · 雾山魁若",
+    "url": "https://www.skland.com/article?id=6480773",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480077",
+    "name": "森空岛 · 自用小贾斯汀策略，精灵奥维思路 · 咱真不会取名",
+    "url": "https://www.skland.com/article?id=6480077",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480980",
+    "name": "森空岛 · 人怎么可以这么贱 · 超越彩虹",
+    "url": "https://www.skland.com/article?id=6480980",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480864",
+    "name": "森空岛 · 全网可观测终极最农追随者卡西米尔 · 小林汤圆",
+    "url": "https://www.skland.com/article?id=6480864",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480459",
+    "name": "森空岛 · 铃兰炎灵是真不错啊，而且很适合新手上手 · 神秘欢愉男子",
+    "url": "https://www.skland.com/article?id=6480459",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480594",
+    "name": "森空岛 · 野排坎诺特 · LuvSt",
+    "url": "https://www.skland.com/article?id=6480594",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480930",
+    "name": "森空岛 · 浅谈一下裁度叙拉古 · 陨峪",
+    "url": "https://www.skland.com/article?id=6480930",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6477888",
+    "name": "森空岛 · 玩卡西米尔不要选松鼠🐿 · 果然本然",
+    "url": "https://www.skland.com/article?id=6477888",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6477063",
+    "name": "森空岛 · 还得是卡西米尔 · 超级无敌爱吃苦瓜",
+    "url": "https://www.skland.com/article?id=6477063",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6475642",
+    "name": "森空岛 · 我永远喜欢森蚺 · fywt",
+    "url": "https://www.skland.com/article?id=6475642",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6474468",
+    "name": "森空岛 · 卡西米尔不是区！ · 安陵清怡",
+    "url": "https://www.skland.com/article?id=6474468",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6467862",
+    "name": "森空岛 · 先说结论，本期卫不屈是真区 · 无她维什戴尔",
+    "url": "https://www.skland.com/article?id=6467862",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476542",
+    "name": "森空岛 · 乌萨斯...有假帐 · 姜山已几文",
+    "url": "https://www.skland.com/article?id=6476542",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6476594",
+    "name": "森空岛 · 我的全精锐伊比利亚，拿下50播报 · 帆布帆",
+    "url": "https://www.skland.com/article?id=6476594",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6475971",
+    "name": "森空岛 · 再玩你那坚守伊比利亚找人弄你了 · butZ",
+    "url": "https://www.skland.com/article?id=6475971",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6480911",
+    "name": "森空岛 · 丑陋的大丑 · 通灵九尾猫",
+    "url": "https://www.skland.com/article?id=6480911",
+    "type": "player",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skland-6478763",
+    "name": "森空岛 · 老一辈萨尔贡神了 · _苍穹_",
+    "url": "https://www.skland.com/article?id=6478763",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6468812_2",
+    "name": "森空岛 · 「卫戍协议」小贾斯汀，好运当骰！（大炎版）运营思路（图片 AI 转录） · mirara米拉",
+    "url": "https://www.skland.com/article?id=6468812",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6468812_0",
+    "name": "森空岛 · 「卫戍协议」小贾斯汀，好运当骰！（大炎版）运营思路（图片 AI 转录） · mirara米拉",
+    "url": "https://www.skland.com/article?id=6468812",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skimg-6470125_2",
+    "name": "森空岛 · 【卫戍协议:规程】附加盟约叠层方式（图片 AI 转录） · 皮卡丘_diandian",
+    "url": "https://www.skland.com/article?id=6470125",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录，可能有识别错误"
+  },
+  {
+    "id": "src-skland-6472273",
+    "name": "森空岛 · 梦回首次卫戍协议！最折磨的？真—电表倒转它回来了！！！ · 泥萌都是托",
+    "url": "https://www.skland.com/article?id=6472273",
+    "type": "player",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6470056_0",
+    "name": "森空岛 · 新卫戍最无脑强力的阵容！渡桥空弦叠远见（图片 AI 转录） · 泰拉生鲜研究所",
+    "url": "https://www.skland.com/article?id=6470056",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录"
+  },
+  {
+    "id": "src-skimg-6475618_2",
+    "name": "森空岛 · [卫戍协议：规程] 优等生带你不屈阿戈尔（已追加联机视频攻略）（图片 AI 转录） · 终结之暗",
+    "url": "https://www.skland.com/article?id=6475618",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录"
+  },
+  {
+    "id": "src-skimg-6476456_1",
+    "name": "森空岛 · 小刻也能看懂的卫戍协议最新攻略(伊比利亚篇)（图片 AI 转录） · 爆爆_明日方舟",
+    "url": "https://www.skland.com/article?id=6476456",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录"
+  },
+  {
+    "id": "src-skimg-6476456_2",
+    "name": "森空岛 · 小刻也能看懂的卫戍协议最新攻略(伊比利亚篇)（图片 AI 转录） · 爆爆_明日方舟",
+    "url": "https://www.skland.com/article?id=6476456",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录"
+  },
+  {
+    "id": "src-skland-6478006",
+    "name": "森空岛 · 我们阿戈尔真是天天下无敌口牙！ · 电子冰箱",
+    "url": "https://www.skland.com/article?id=6478006",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6467954_0",
+    "name": "森空岛 · 谢拉格+三精准为什么是卫戍之神（图片 AI 转录） · Lyudmis",
+    "url": "https://www.skland.com/article?id=6467954",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录"
+  },
+  {
+    "id": "src-skland-6476292",
+    "name": "森空岛 · 卫戍协议14回合谢拉格叠7层攻略来了 · 蒂姆Deam",
+    "url": "https://www.skland.com/article?id=6476292",
+    "type": "player",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-skimg-6470404_0",
+    "name": "森空岛 · 复奏乌萨斯290+迅捷160+聚合+五绝技（图片 AI 转录） · 玄歆",
+    "url": "https://www.skland.com/article?id=6470404",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录"
+  },
+  {
+    "id": "src-skimg-6467370_0",
+    "name": "森空岛 · 【卫戍协议：规程】奥术赖着不死乌萨斯（图片 AI 转录） · 星语Poistars",
+    "url": "https://www.skland.com/article?id=6467370",
+    "type": "player",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录"
+  },
+  {
+    "id": "src-skimg-6470145_0",
+    "name": "森空岛 · 【卫戍协议】无塔露拉 奥术维伊+无限凛冬乌萨斯（图片 AI 转录） · 星语Poistars",
+    "url": "https://www.skland.com/article?id=6470145",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录"
+  },
+  {
+    "id": "src-skimg-6480258_1",
+    "name": "森空岛 · 「卫成协议：规程」森蚺（大丑）（图片 AI 转录） · 因月",
+    "url": "https://www.skland.com/article?id=6480258",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录"
+  },
+  {
+    "id": "src-skimg-6480258_2",
+    "name": "森空岛 · 「卫成协议：规程」森蚺（大丑）（图片 AI 转录） · 因月",
+    "url": "https://www.skland.com/article?id=6480258",
+    "type": "player",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录"
+  },
+  {
+    "id": "src-skimg-6470128_1",
+    "name": "森空岛 · 「卫戍协议」苏苏洛，大炎朴素策略运营思路（图片 AI 转录） · mirara米拉",
+    "url": "https://www.skland.com/article?id=6470128",
+    "type": "player",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测；引文出自帖子图片的 AI 转录"
+  },
+  {
+    "id": "src-bili-BV1eDWM6CEGF",
+    "name": "B站 · 【卫戍协议·规程】最强分队之一！顶级焚决！一本流/复奏分队/终极模拟保姆级教程 · 深糖幻梦QAQ",
+    "url": "https://www.bilibili.com/video/BV1eDWM6CEGF",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1hFW36LEJz",
+    "name": "B站 · 【卫戍协议】一本流/复奏分队/各板子/全局实况分享（长期更新） · 深糖幻梦QAQ",
+    "url": "https://www.bilibili.com/video/BV1hFW36LEJz",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 5633；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1FoWj6kEBs",
+    "name": "B站 · 【卫戍协议∶规程】复奏一本流轮椅打法一图流！灵活变阵上限极高！极速听牌快速叠层！ · 白樱iridescent",
+    "url": "https://www.bilibili.com/video/BV1FoWj6kEBs",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 63228；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1qEWt6TELq",
+    "name": "B站 · 阿冰第5回合拿到两个5本卡 大飞：不是复奏有这么变态吗？    阿冰：复奏就是很变态啊 你1本待3回合然后跳4本碰5本【流星飞切片】 · 鱼榆鱼渔",
+    "url": "https://www.bilibili.com/video/BV1qEWt6TELq",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1mwW86dEoC",
+    "name": "B站 · 【血狼/卫戍】无敌莱塔尼亚霸榜输出抢播报！血狼科研复奏莱塔尼亚，猛叠600层精准奥术莱 · 转瞬即逝Elapse",
+    "url": "https://www.bilibili.com/video/BV1mwW86dEoC",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1XAW163EVx",
+    "name": "B站 · 复奏是断档最强策略，无人能出其右。核心盟约肯定是莱塔尼亚，复奏莱塔尼亚最舒服，莱塔尼亚这些人太强了【血狼破军切片】 · 曼波曼波鱼",
+    "url": "https://www.bilibili.com/video/BV1XAW163EVx",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1ADWT6RETh",
+    "name": "B站 · 复奏莱塔尼亚已经毁了卫戍协议，具体表现在出雅雅直接解锁boss，只要精准奥术即可，莱塔少人无所谓只需三人。有好的精准大c可以小鼓转职。注意抓取更多的小羊拿播报呀 · lolunz",
+    "url": "https://www.bilibili.com/video/BV1ADWT6RETh",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1adWM6gEw3",
+    "name": "B站 · 【卫戍协议】两分钟带你快速上手新版本轮椅策略复奏！（附实战） · 苦小呆",
+    "url": "https://www.bilibili.com/video/BV1adWM6gEw3",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 19815；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1suWu6hEgm",
+    "name": "B站 · 来试试卫戍协议最轮椅的复奏策略吧 · 泰拉史记员",
+    "url": "https://www.bilibili.com/video/BV1suWu6hEgm",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 46436；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1wJW16hE1R",
+    "name": "B站 · 卫戍协议复奏五本公式流乌萨斯，版本轮椅来了。 · 江故溪",
+    "url": "https://www.bilibili.com/video/BV1wJW16hE1R",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 339；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1CDWD6CELB",
+    "name": "B站 · 325层复奏伊比利亚3血单刷终极 · 风止于秋OvO",
+    "url": "https://www.bilibili.com/video/BV1CDWD6CELB",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 55；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1aTWm6jEa1",
+    "name": "B站 · 复奏阿戈尔逻辑非常自洽，主要是复奏谁都要【伊颜轩切片】 · 曼波曼波鱼",
+    "url": "https://www.bilibili.com/video/BV1aTWm6jEa1",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 7205；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1poWu6bENz",
+    "name": "B站 · 卫戍必学套路 二本森蚺精灵奥 · 绮梦子",
+    "url": "https://www.bilibili.com/video/BV1poWu6bENz",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 201540；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1jMWM6VE5n",
+    "name": "B站 · 【卫戍协议∶规程】森蚺策略轮椅打法！精灵奥公式化一图流运营！道中能兜底！boss爽播报！ · 白樱iridescent",
+    "url": "https://www.bilibili.com/video/BV1jMWM6VE5n",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1ngWN65ETN",
+    "name": "B站 · 10分钟教你玩最新潮的森蚺精灵奥 · 半夏沉池",
+    "url": "https://www.bilibili.com/video/BV1ngWN65ETN",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 73260；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV19fWG69E7m",
+    "name": "B站 · 卫戍协议∶规程】精灵奥远见森蚺，版本答案！纯粹的数值！攻略完整版 · 取之_有道",
+    "url": "https://www.bilibili.com/video/BV19fWG69E7m",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 6310；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1HMWN61EV9",
+    "name": "B站 · 【卫戍协议∶规程】精灵奥远见森蚺，版本答案！纯粹的数值！攻略先行版一图流+终极模拟实战演示 · 取之_有道",
+    "url": "https://www.bilibili.com/video/BV1HMWN61EV9",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1uzWT6AELx",
+    "name": "B站 · 【卫戍协议：规程】森蚺分队单人模拟规程等级20，精准灵巧大丑暴力输出！ · KotoyoseFumino-",
+    "url": "https://www.bilibili.com/video/BV1uzWT6AELx",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1v2WK6BEqm",
+    "name": "B站 · 二本大丑思路粗解！三期推荐每局都出，适应性极强，胜率极高【杂谈】 · 逝去的六枚硬币",
+    "url": "https://www.bilibili.com/video/BV1v2WK6BEqm",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV18gWm65EUF",
+    "name": "B站 · 大丑二本流是最亏的 就算精二也跟玛没法比  要迅速去找到三不屈！【号角鸽切片】 · 斯卡蒂迪抵地",
+    "url": "https://www.bilibili.com/video/BV18gWm65EUF",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1ZMWd6mEow",
+    "name": "B站 · 精灵奥or沙砾机？森蚺策略的两种轮椅打法 · 可导函数的平均变化率",
+    "url": "https://www.bilibili.com/video/BV1ZMWd6mEow",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 231；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1X3WK6aE7u",
+    "name": "B站 · 【卫戍协议∶规程】乌萨斯正统玩法—森蚺自动刷砾机！公式化运营一图流教学＋原理解析！ · 白樱iridescent",
+    "url": "https://www.bilibili.com/video/BV1X3WK6aE7u",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1CgW86nE5V",
+    "name": "B站 · 【慕斯厨/卫戍】科研二本森蚺策略中！森蚺大丑锯砾狂叠999乌萨斯好像玩对了！ · _uol",
+    "url": "https://www.bilibili.com/video/BV1CgW86nE5V",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 162183；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1DBWX68Eyk",
+    "name": "B站 · 世界上最舒服的人 大丑生电 全自动i砾机【卫戍协议】 · 喵叔Mrmiao",
+    "url": "https://www.bilibili.com/video/BV1DBWX68Eyk",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1g9WS6XEGP",
+    "name": "B站 · 【卫戍协议】 自击败大丑， 1s 999乌萨斯，不需要等出怪，全程兜底，有手就行 · 両仪mo",
+    "url": "https://www.bilibili.com/video/BV1g9WS6XEGP",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1bGW46pEdA",
+    "name": "B站 · 卫戍最强干员？！机甲维多利亚能抗能打，暴力输出冠绝群雄 · 二色彩虹",
+    "url": "https://www.bilibili.com/video/BV1bGW46pEdA",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1UYW26zETg",
+    "name": "B站 · 卫戍协议最强终端，维多利亚诠释大丑上限 · Sandrone偶偶日记",
+    "url": "https://www.bilibili.com/video/BV1UYW26zETg",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 272；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1CvWM69EcV",
+    "name": "B站 · 梦回首次卫戍协议！最折磨的？真—电表倒转它回来了！！！ · 泥萌都是托",
+    "url": "https://www.bilibili.com/video/BV1CvWM69EcV",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1jEWx68EFC",
+    "name": "B站 · 【明日方舟】「卫戍协议：规程」手把手教你电表倒转 · 染雨阳",
+    "url": "https://www.bilibili.com/video/BV1jEWx68EFC",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 202948；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1mKWu6YEbz",
+    "name": "B站 · 卫戍协议：规程电表倒转教学 · 美味猫猫头-",
+    "url": "https://www.bilibili.com/video/BV1mKWu6YEbz",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 56017；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1VGWQ68Ey1",
+    "name": "B站 · 一个视频告诉为什么伊桑也是卫戍协议电表倒转的必抓干员 · 目光逐渐蠢",
+    "url": "https://www.bilibili.com/video/BV1VGWQ68Ey1",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 177；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1BeWm6ZEX9",
+    "name": "B站 · 【卫戍协议】速本歌蒂阿戈尔教程！什么叫我8回合手上多了克莱门莎？！ · MR流星飞",
+    "url": "https://www.bilibili.com/video/BV1BeWm6ZEX9",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "烧录字幕已 OCR 转录（raw/community/video_ocr/，2026-11-17），画面未逐帧核对"
+  },
+  {
+    "id": "src-bili-BV1dLWy6VEwb",
+    "name": "B站 · 【阿戈尔站位学】也许是目前最详细的歌蒂策略解析 · 反物质象姆",
+    "url": "https://www.bilibili.com/video/BV1dLWy6VEwb",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 39329；烧录字幕已 OCR 转录（raw/community/video_ocr/，2026-11-17），画面未逐帧核对"
+  },
+  {
+    "id": "src-bili-BV1FnWn6XEA5",
+    "name": "B站 · 【卫戍协议：规程】最轮椅阵容-阿戈尔全攻略教程 · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1FnWn6XEA5",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 70797；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1dtWX6TELi",
+    "name": "B站 · 【卫戍协议】阿戈尔轮椅打法教学，堪比复奏的轮椅玩法。 · 菱歌233",
+    "url": "https://www.bilibili.com/video/BV1dtWX6TELi",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 699；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1vRWG64E8c",
+    "name": "B站 · 【卫戍协议·规程】中期强力 下限稳定 杜遥夜分队教学 · 某中二的鸽子",
+    "url": "https://www.bilibili.com/video/BV1vRWG64E8c",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1teWU6mEdb",
+    "name": "B站 · ban精灵奥 杜遥夜走地炎全局教学 80%输出 我的天啊 火陈大人 · 某中二的鸽子",
+    "url": "https://www.bilibili.com/video/BV1teWU6mEdb",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1yBW26KEkm",
+    "name": "B站 · 【卫戍协议】无需升五，无脑开D，低本苏苏洛伊比利亚分队思路教学 · 一只木木夕_",
+    "url": "https://www.bilibili.com/video/BV1yBW26KEkm",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV16bWm6wEYn",
+    "name": "B站 · 【蓝毒组】能兜能打！蓝毒主C，伊比利亚三本流攻略 · 久城kazuya",
+    "url": "https://www.bilibili.com/video/BV16bWm6wEYn",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 78170；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1RcWm6nEQg",
+    "name": "B站 · ban精准奥术不会玩了？伊比利亚焚决！道中全兜底结局有播报！［明日方舟卫戍协议］ · 春分只想说乐",
+    "url": "https://www.bilibili.com/video/BV1RcWm6nEQg",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 69665；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1tpWb6WEi1",
+    "name": "B站 · 我们卫戍协议双低本大C，没问题啊我们双c · 薯薯麦旋风丶",
+    "url": "https://www.bilibili.com/video/BV1tpWb6WEi1",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 51162；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV12yWt6JEth",
+    "name": "B站 · 新卫戍最无脑强力的阵容！渡桥空弦叠远见 · 泰拉生鲜研究所",
+    "url": "https://www.bilibili.com/video/BV12yWt6JEth",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1xHWL62EkM",
+    "name": "B站 · [卫戍协议：规程]踩头复奏？新神已至！最被人低估的轮椅策略（渡桥策略精讲） · 止肾宝",
+    "url": "https://www.bilibili.com/video/BV1xHWL62EkM",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1UmWR6wEXC",
+    "name": "B站 · [卫戍协议：规程]堪比复奏？一个视频教你玩懂渡桥策略（渡桥策略2.0） · 止肾宝",
+    "url": "https://www.bilibili.com/video/BV1UmWR6wEXC",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 1518；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1PMWD6VEdC",
+    "name": "B站 · 【卫戍协议：一本囤卡流渡桥】九回合，七个六阶干员！卫戍协议碰对子最高的山！ · 星河依尘",
+    "url": "https://www.bilibili.com/video/BV1PMWD6VEdC",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1HgWU6PEMN",
+    "name": "B站 · 【卫戍协议:规程】卡西米尔-打不死我的只会让我更强大，打死了也一样 | 明日方舟攻略 · 自在道爷",
+    "url": "https://www.bilibili.com/video/BV1HgWU6PEMN",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1nRWt6kEtd",
+    "name": "B站 · 【卫戍协议：规程】区中区阵容-卡西米尔运营全攻略教程 · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1nRWt6kEtd",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 44063；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV18uW16MEhR",
+    "name": "B站 · 所有人都觉得复奏最强，但是我觉得昆图斯最强【龙哥哥切片】 · 曼波曼波鱼",
+    "url": "https://www.bilibili.com/video/BV18uW16MEhR",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 23037；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1CBWg68Ese",
+    "name": "B站 · 【卫戍协议：规程】偶遇超强touch策略，超模技能强如滚木，拼尽全力无法绷住 · 咸鱼小虎鲸",
+    "url": "https://www.bilibili.com/video/BV1CBWg68Ese",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 31118；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1BTWH6nEXK",
+    "name": "B站 · 【卫戍协议∶规程】看懂十大核心盟约叠层方式（一图流） · 白樱iridescent",
+    "url": "https://www.bilibili.com/video/BV1BTWH6nEXK",
+    "type": "player_video",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 677201；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1U5WS6JEZJ",
+    "name": "B站 · 【卫】一站式攻略 十大盟约叠层&amp;小盟约搭配（一图流）II（谢拉格|萨尔贡|阿戈尔|卡西米尔|维多利亚|炎|叙拉古） · -录音机-",
+    "url": "https://www.bilibili.com/video/BV1U5WS6JEZJ",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 29634；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1BrWQ6zEnX",
+    "name": "B站 · 【路标月报#9】阴间怪是怎么诞生的？卫戍协议敌人生成机制深度解析 · 里雪りあ",
+    "url": "https://www.bilibili.com/video/BV1BrWQ6zEnX",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "播放 30565；依据标题/简介/置顶评论整理，视频画面与一图流图片未转录"
+  },
+  {
+    "id": "src-bili-BV1eCWm6QEvd",
+    "name": "B站 · 二本不屈森蚺！最无脑的流派！萌新看完也能一件扫荡绝境模拟！ · 取之_有道",
+    "url": "https://www.bilibili.com/video/BV1eCWm6QEvd",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1vZW26pEEn",
+    "name": "B站 · 【卫戍协议·规程】坚守维多利亚！隐秘核心&lt;假想敌：茧&gt;伤害占比80%，剧毒领域全员不倒丨维多利亚新体系演示 · 灵能罐头厂长",
+    "url": "https://www.bilibili.com/video/BV1vZW26pEEn",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV16dWj6GEW7",
+    "name": "B站 · 卫戍协议不屈铁皮卡西米尔，奶奶都能学会的轮椅教学 · 游吟之路",
+    "url": "https://www.bilibili.com/video/BV16dWj6GEW7",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1JqWS6eE5D",
+    "name": "B站 · 一个视频告诉你莱塔尼亚和莱塔尼亚小鼓的强度 · 一个枫子罢了",
+    "url": "https://www.bilibili.com/video/BV1JqWS6eE5D",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV17bW16WEZY",
+    "name": "B站 · 阿戈尔教学 听说你想玩妹卡 · 久痴梦",
+    "url": "https://www.bilibili.com/video/BV17bW16WEZY",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1gsWy6MEkV",
+    "name": "B站 · 卡西米尔第一大C！极限兜底，不进阶打出近50％伤害！【卫戍协议】 · H-慧心",
+    "url": "https://www.bilibili.com/video/BV1gsWy6MEkV",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV15PWb6iEfd",
+    "name": "B站 · 【卫戍协议：规程】裁度队375叙拉古79迅捷 4人终极假想敌：胄+械 · 柠檬味の小小猪",
+    "url": "https://www.bilibili.com/video/BV15PWb6iEfd",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV19eWu65EFY",
+    "name": "B站 · 【明日方舟】卫戍协议规程9伊比利亚超绝大输出手深靛，一人输出59％！博士怒火中烧：某些干员说话！ · 没有人比我更懂逃跑",
+    "url": "https://www.bilibili.com/video/BV19eWu65EFY",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1v9Wy67Evs",
+    "name": "B站 · 【卫戍协议】大小盟约搭配必看推荐 · 逻各斯考中",
+    "url": "https://www.bilibili.com/video/BV1v9Wy67Evs",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1HbWm6wEzk",
+    "name": "B站 · 伊比利亚思路粗解，道中最稳定保姆！多路径把你的队友全送到boss面前 · 逝去的六枚硬币",
+    "url": "https://www.bilibili.com/video/BV1HbWm6wEzk",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1tTW16BEqP",
+    "name": "B站 · 大飞7回合才凑齐3阿戈尔 夏栎奶住深巡拖到银灰技能狂兜32    助力的战斗力真的很强 玩阿戈尔的一定要注意这个东西【流星飞切片】 · 鱼榆鱼渔",
+    "url": "https://www.bilibili.com/video/BV1tTW16BEqP",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV19LWy6VEH4",
+    "name": "B站 · 这期卡西米尔被削弱了很多 但其他盟约削弱的更多 上期满分的炎这期直接不及格【号角鸽切片】 · 春晴大哥哥",
+    "url": "https://www.bilibili.com/video/BV19LWy6VEH4",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV12FWt6JE5Z",
+    "name": "B站 · 【卫戍协议：规程】裁度队523叙拉古258精准48奇迹 单人N13假想敌：管+茧 · 柠檬味の小小猪",
+    "url": "https://www.bilibili.com/video/BV12FWt6JE5Z",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1WtWS66ECt",
+    "name": "B站 · 不是！鹰角你放了啥在我蓝门里？放卫戍协议巨型BOSS？？？ · 泥萌都是托",
+    "url": "https://www.bilibili.com/video/BV1WtWS66ECt",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1DkWp6LE8G",
+    "name": "B站 · 【卫戍协议】维多利亚生存输出两手抓，解决了生存问题的维是真无敌了 · 修罗_AsurA",
+    "url": "https://www.bilibili.com/video/BV1DkWp6LE8G",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1ydWp6iESa",
+    "name": "B站 · 【卫戍协议：规程】裁度队415叙拉古187精准47奇迹30迅捷 4人绝境假想敌：铳*2 · 柠檬味の小小猪",
+    "url": "https://www.bilibili.com/video/BV1ydWp6iESa",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1icWL6cEyQ",
+    "name": "B站 · 卫戍协议—规程，小盟约终极模拟打大肥鱼思路分享-P2附全局 · 晴空丶clear",
+    "url": "https://www.bilibili.com/video/BV1icWL6cEyQ",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1frWb6gEHD",
+    "name": "B站 · 卫戍协议 | 深海错题本之蝠鲼站位小心土坑 · 十七鸣",
+    "url": "https://www.bilibili.com/video/BV1frWb6gEHD",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1WpW461EvW",
+    "name": "B站 · 以防你不知道卫戍旧盟约被藏在策略里 · 金鱼摇一摇",
+    "url": "https://www.bilibili.com/video/BV1WpW461EvW",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1NeWy6wEVc",
+    "name": "B站 · 谢版本答案精灵奥完美之罗 · 孤独de游人",
+    "url": "https://www.bilibili.com/video/BV1NeWy6wEVc",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1YJWd6gEEY",
+    "name": "B站 · 伊比利亚叠层给的真抠   而且还没有任何生存  就算5伊比利亚也是区！【号角鸽切片】 · 斯卡蒂迪抵地",
+    "url": "https://www.bilibili.com/video/BV1YJWd6gEEY",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1YqWu6GE8p",
+    "name": "B站 · 我说二本流不屈大丑是最爽玩法 · 军师大栗子",
+    "url": "https://www.bilibili.com/video/BV1YqWu6GE8p",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1L6WL6eEFx",
+    "name": "B站 · 卫戍协议爱砾TV之森蚺大丑双排压力大盾，面对大运教会你爱的是。。。 · Trench-official",
+    "url": "https://www.bilibili.com/video/BV1L6WL6eEFx",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1vrWP6PEiL",
+    "name": "B站 · 我再也不诋毁新卫戍的维多利亚了 · -王家大院",
+    "url": "https://www.bilibili.com/video/BV1vrWP6PEiL",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1LvW16JEWS",
+    "name": "B站 · 5回合就拿到引星棘刺的伊比利亚有多爽（ · 晓雾xxw",
+    "url": "https://www.bilibili.com/video/BV1LvW16JEWS",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1DWW261E6f",
+    "name": "B站 · 【卫戍协议/卡西米尔】单人20突袭不屈卡 · 纸鸢函音_VelopeVoice",
+    "url": "https://www.bilibili.com/video/BV1DWW261E6f",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1bFWu6qERE",
+    "name": "B站 · 【卫戍协议】精灵奥莱塔尼亚，稳定性非常高的一套阵容，道中能兜底，Boss有播报 · 修罗_AsurA",
+    "url": "https://www.bilibili.com/video/BV1bFWu6qERE",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1dnW56tEJ3",
+    "name": "B站 · 卡西米尔不是区！ · UK__KI",
+    "url": "https://www.bilibili.com/video/BV1dnW56tEJ3",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV16SWU6iExa",
+    "name": "B站 · 【卫戍协议】机甲不屈卡西米尔 · 修罗_AsurA",
+    "url": "https://www.bilibili.com/video/BV16SWU6iExa",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1EaW16HEAc",
+    "name": "B站 · 卫戍协议 | 播报流存档 · 十七鸣",
+    "url": "https://www.bilibili.com/video/BV1EaW16HEAc",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1uAW365EQN",
+    "name": "B站 · 终极模拟单人50输出萨尔贡 · 赋不是斌",
+    "url": "https://www.bilibili.com/video/BV1uAW365EQN",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1EaWV6wEK8",
+    "name": "B站 · 卫戍协议小众变态错题本之聚合莱塔尼亚无限卡怪绝望影像流出 · Arc_喵",
+    "url": "https://www.bilibili.com/video/BV1EaWV6wEK8",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1j7WN6zEfQ",
+    "name": "B站 · 二本变形者灵巧维 · whmox",
+    "url": "https://www.bilibili.com/video/BV1j7WN6zEfQ",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1rMWN61Ekf",
+    "name": "B站 · 【卫戍协议：规程】(非全局)裁度策略-660叙拉古120迅捷68精准-终极模拟假想敌：胄 · 古娜拉真菌",
+    "url": "https://www.bilibili.com/video/BV1rMWN61Ekf",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV11CWU66E33",
+    "name": "B站 · 复奏神力390精准192奥术6叙拉古3莱塔尼亚 野排绝境爽局 · 忍冬侍",
+    "url": "https://www.bilibili.com/video/BV11CWU66E33",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1jiWm64E4t",
+    "name": "B站 · 【明日方舟】森蚺策略无伤单人n20爱砾协议纪念（纯录屏） · 废柴信者爬爬怪",
+    "url": "https://www.bilibili.com/video/BV1jiWm64E4t",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1yrW26PEsr",
+    "name": "B站 · 【卫戍协议】阿戈尔小众变态错题本之克莱门莎会把boss推走让队友打不了 · 中国雪狼",
+    "url": "https://www.bilibili.com/video/BV1yrW26PEsr",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1PwWU6zEgu",
+    "name": "B站 · 突袭不屈被ban就不玩卡西米尔，那是弱者的思维 · nuit_etoilee",
+    "url": "https://www.bilibili.com/video/BV1PwWU6zEgu",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1XFW36LEU8",
+    "name": "B站 · 全员满血终极核心，你们有没有这样的卫戍协议啊 · 小萝卜乖乖钓兔子",
+    "url": "https://www.bilibili.com/video/BV1XFW36LEU8",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1h6WX6FEsg",
+    "name": "B站 · 你怎么知道我卫戍协议又爽了一把森rua · 咸鱼玩家柒柒子",
+    "url": "https://www.bilibili.com/video/BV1h6WX6FEsg",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1gsWy6MEDS",
+    "name": "B站 · 【卫戍协议】复奏运营六萨三乌 · 纯良型塔露拉",
+    "url": "https://www.bilibili.com/video/BV1gsWy6MEDS",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV18LWS6UEKV",
+    "name": "B站 · 只有不ban莱塔尼亚，办法总比困难多 · 番茄_VoV",
+    "url": "https://www.bilibili.com/video/BV18LWS6UEKV",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1b4Wd6vEae",
+    "name": "B站 · 结算四本卫戍协议大变策略几乎全程兜底且有播报 · 首充198",
+    "url": "https://www.bilibili.com/video/BV1b4Wd6vEae",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1B1Wg6REY5",
+    "name": "B站 · 萨尔贡终极难度阵容干员推荐　一拖两区（其实全靠发牌爹给力，好爽又兜又C，就是鼠标一直很卡喜欢连点２下体验贼差） · 梦遂寒",
+    "url": "https://www.bilibili.com/video/BV1B1Wg6REY5",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1uxW96bEFJ",
+    "name": "B站 · 爱鼠TV惜败保龄球大哥哥，乌萨斯叠层是错的？ · 广君人66",
+    "url": "https://www.bilibili.com/video/BV1uxW96bEFJ",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV14aWd6wEYJ",
+    "name": "B站 · 【卫戍协议】全盟约打法叠层一图流 · 泰拉生鲜研究所",
+    "url": "https://www.bilibili.com/video/BV14aWd6wEYJ",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1KaWy6YEpU",
+    "name": "B站 · 克莱门莎推boss最新错题本，不要让克莱门莎站在boss所在地块中间格 · 顾_七",
+    "url": "https://www.bilibili.com/video/BV1KaWy6YEpU",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV18pW968Eh3",
+    "name": "B站 · 单人n20蠕动 200精准聚合伊比利亚险胜隐匿械 · 忍冬侍",
+    "url": "https://www.bilibili.com/video/BV18pW968Eh3",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1BwWQ6KEed",
+    "name": "B站 · 裁度分队80播报500叙拉古200精准，5只大拉狗加人事部上限局 · 鱿鱼nbuna",
+    "url": "https://www.bilibili.com/video/BV1BwWQ6KEed",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1tAWu6vEwE",
+    "name": "B站 · 【明日方舟/卫戍协议】佩佩大人太强了 · 冷淡的咖啡",
+    "url": "https://www.bilibili.com/video/BV1tAWu6vEwE",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1bzWt6XEJ3",
+    "name": "B站 · [明日方舟]设计师你这望的策略只会发拜松？每个三阶牌都给你转成拜松谁顶得住？ · 愿决此事君莫笑",
+    "url": "https://www.bilibili.com/video/BV1bzWt6XEJ3",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1ZEWj6qE81",
+    "name": "B站 · 卫戍协议科研之莱萨的炼金工房 · Reyex",
+    "url": "https://www.bilibili.com/video/BV1ZEWj6qE81",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1hPW36kE5e",
+    "name": "B站 · 〔卫戍协议〕刷砾机牛啤 · 黍拿豆橛子抽俺合金腚",
+    "url": "https://www.bilibili.com/video/BV1hPW36kE5e",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV11tWQ6EEih",
+    "name": "B站 · 我玩乌萨斯小胡局却一晚上睡不着，海猫你呢。 · 红白AkaShiro",
+    "url": "https://www.bilibili.com/video/BV11tWQ6EEih",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1zaWV6wEi8",
+    "name": "B站 · i砾tv最新力作——大丑卡谢锏，无需玛头耀骑士 · Naga無Saki",
+    "url": "https://www.bilibili.com/video/BV1zaWV6wEi8",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1bLWL6DEBo",
+    "name": "B站 · 下雨了之只剩一个人的不屈森蚺玛恩纳之力挽狂澜 · czasdfrew",
+    "url": "https://www.bilibili.com/video/BV1bLWL6DEBo",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1M6WD6HEXs",
+    "name": "B站 · 乌萨斯大丑：你们一个个都给我飞起来 · 是头熊",
+    "url": "https://www.bilibili.com/video/BV1M6WD6HEXs",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV19HWU6REyJ",
+    "name": "B站 · [卫]致敬版本横行者莱塔尼亚，最难的操作的是分清两只羊 · KoKoGaGa-",
+    "url": "https://www.bilibili.com/video/BV19HWU6REyJ",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1REWU6oEUi",
+    "name": "B站 · 更适合玛宝男的灵巧铁皮不屈卡 · R1nk0_jk",
+    "url": "https://www.bilibili.com/video/BV1REWU6oEUi",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1J4WV6vERL",
+    "name": "B站 · 或许是卫戍协议最有性价比的兜底阵容？ · 绝代智酱",
+    "url": "https://www.bilibili.com/video/BV1J4WV6vERL",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1fUWH6pEwE",
+    "name": "B站 · 昆图斯这版本很强啊 很多强力关键叠层干员都在六本【龙哥/切片】 · 飞鸽不咕",
+    "url": "https://www.bilibili.com/video/BV1fUWH6pEwE",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV161Wy6XEQE",
+    "name": "B站 · 简单好上手的卫戍协议策略推荐 · 可导函数的平均变化率",
+    "url": "https://www.bilibili.com/video/BV161Wy6XEQE",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1E4Wn6UELh",
+    "name": "B站 · 卫戍：卡西米尔+突袭+不屈，万攻玛恩纳无漏隐藏！ · 油炸金龙鱼",
+    "url": "https://www.bilibili.com/video/BV1E4Wn6UELh",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1umW163E4W",
+    "name": "B站 · [卫戍协议最强焚诀]pith灵巧炎维思路。生存输出两手抓！从头强到尾随便抢播报！ · 消逝的火花",
+    "url": "https://www.bilibili.com/video/BV1umW163E4W",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1o8WR6CErt",
+    "name": "B站 · 最高难度卫戍协议最轮椅，最不吃运气的流派—不屈灵巧大丑，森蚺策略攻略教学 · 空气在说话",
+    "url": "https://www.bilibili.com/video/BV1o8WR6CErt",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1BDWy6JEw6",
+    "name": "B站 · 乌萨斯 塔露拉主c不行 打BOSS输出不如凛冬强 凛冬3开迅捷转谢拉格【龙哥切片】 · 五十块芝士卷",
+    "url": "https://www.bilibili.com/video/BV1BDWy6JEw6",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1j1W96yEQ5",
+    "name": "B站 · 【血狼/卫戍】&quot;新版本平衡性还是一坨&quot;？断档强T0&quot;莱塔尼亚&quot;！血狼开荒四天聊阵容强度！ · 枕默老师",
+    "url": "https://www.bilibili.com/video/BV1j1W96yEQ5",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1mLW46nEYM",
+    "name": "B站 · 【久城/切片】复奏从盟约到干员都很变态 引星棘刺就和复奏反着来 伊比利亚前期只能伊比利亚聚合 伊比利亚要玩的话可能得坚守 · 爱吃包鼠鼠",
+    "url": "https://www.bilibili.com/video/BV1mLW46nEYM",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1njWu6dE9E",
+    "name": "B站 · 【龙哥哥】这版本昆图斯的启动速度 放在上版本小贾都望尘莫及 很容易看到四回合有五本干员 · 袜师傅CC",
+    "url": "https://www.bilibili.com/video/BV1njWu6dE9E",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV152WL68EVW",
+    "name": "B站 · 【卫戍协议：规程】蓝毒小宝贝等待一生的巨浪！伊比利亚运营思路详解 · 包砸吃包子",
+    "url": "https://www.bilibili.com/video/BV152WL68EVW",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1JyW96LEmL",
+    "name": "B站 · 【卫戍协议】乌萨斯灵巧迅捷80%播报，无限EW1技能 · 维云斯",
+    "url": "https://www.bilibili.com/video/BV1JyW96LEmL",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1fAWM61E3i",
+    "name": "B站 · 最强的组合就是银灰对着佩佩 龙哥分享稳定200奇迹阵容？【龙哥切片】 · 五十块芝士卷",
+    "url": "https://www.bilibili.com/video/BV1fAWM61E3i",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1ATWU6KEVk",
+    "name": "B站 · 军哥暴力播八小时卫给出强度理解总结，爆了！ · 至高之术厨",
+    "url": "https://www.bilibili.com/video/BV1ATWU6KEVk",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1i9Wy67Eak",
+    "name": "B站 · 【逗比寒/卫戍协议】寒哥考不动老霸的阵营了？联动卫之后谈谈对伊比利亚盟会的评价 · 剩个鱼",
+    "url": "https://www.bilibili.com/video/BV1i9Wy67Eak",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1nTW26tEyz",
+    "name": "B站 · 8000字锐评卫戍协议：规程 · 君の目を見た",
+    "url": "https://www.bilibili.com/video/BV1nTW26tEyz",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1zuWZ6REHw",
+    "name": "B站 · 老鲤是一位酒馆战棋6000分玩家 · -173",
+    "url": "https://www.bilibili.com/video/BV1zuWZ6REHw",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV18EWJ6NEQk",
+    "name": "B站 · 风丸：我说这个我不想锁你尔多龙吗 · 零皓0",
+    "url": "https://www.bilibili.com/video/BV18EWJ6NEQk",
+    "type": "player_video",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1xvWd6FE81",
+    "name": "B站 · 叙拉古不是区！谁说三期玩不了叙拉古！ · 阿闰_Au79",
+    "url": "https://www.bilibili.com/video/BV1xvWd6FE81",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV16mWy6HEuB",
+    "name": "B站 · 爱砾TV最新力作！——大丑砾999乌萨斯 · 泰拉生鲜研究所",
+    "url": "https://www.bilibili.com/video/BV16mWy6HEuB",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1TLWs6kEbX",
+    "name": "B站 · 卫戍协议超运夕宝转车尔尼分队单人八百层三精准迅捷流莱塔尼亚惜败隐秘核心 · 落实力超彳亍",
+    "url": "https://www.bilibili.com/video/BV1TLWs6kEbX",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1yBWy6tEL3",
+    "name": "B站 · 在卫里拯救三个队友，伊比利亚聚合真的强 · 触合道",
+    "url": "https://www.bilibili.com/video/BV1yBWy6tEL3",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1k1WU6uEZt",
+    "name": "B站 · 【卫戍协议】精灵奥全给你ban了！你还打过了隐藏boss？ · 博士摸鱼ing",
+    "url": "https://www.bilibili.com/video/BV1k1WU6uEZt",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV15pWN6KEmH",
+    "name": "B站 · 【直播全切】即使开局只剩两人，我也要用精灵奥兜住一切！！ · 巡星之歌Saiosnal",
+    "url": "https://www.bilibili.com/video/BV15pWN6KEmH",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1xjWm6gEfR",
+    "name": "B站 · 推荐任何蓝毒厨，旅骨厨，dot伤害厨来玩伊比利亚 · 不开心就三叉火",
+    "url": "https://www.bilibili.com/video/BV1xjWm6gEfR",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV16pW368EDp",
+    "name": "B站 · 卫戍协议绝境规程等级n18，乌萨斯真是太轮椅了，森蚺是神。 · 巨gay团长",
+    "url": "https://www.bilibili.com/video/BV16pW368EDp",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1uXWV6mEK5",
+    "name": "B站 · 伊比利亚为什么是区 · 来世に行かせろ",
+    "url": "https://www.bilibili.com/video/BV1uXWV6mEK5",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1CWWV6qEFD",
+    "name": "B站 · 森蚺精灵奥小合集：这一定是最好上手的流派！ · 油炸金龙鱼",
+    "url": "https://www.bilibili.com/video/BV1CWWV6qEFD",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1BwWQ6TE9h",
+    "name": "B站 · 啊～是兜王来了—这才是卫戍协议真正的意义 · 也许是一只胡桃",
+    "url": "https://www.bilibili.com/video/BV1BwWQ6TE9h",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1G1Wm6nEWd",
+    "name": "B站 · 【卫】还在玩职业队?最强分队实战999莱塔尼亚思路焚诀！ · Beackt",
+    "url": "https://www.bilibili.com/video/BV1G1Wm6nEWd",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV18yWu6qEgf",
+    "name": "B站 · 伊比利亚两个五本 艾丽妮和棘刺都没用 纯靠旅骨和引星！【血狼切片】 · 斯卡蒂迪抵地",
+    "url": "https://www.bilibili.com/video/BV18yWu6qEgf",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1R3WM6gEwE",
+    "name": "B站 · （19难）轮椅分队，越测越强,乌萨斯卡西米尔500层，灵巧突袭不屈盟约森蚺分队 · 小死神sh",
+    "url": "https://www.bilibili.com/video/BV1R3WM6gEwE",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1vgWH6EEqX",
+    "name": "B站 · 【逗比寒MillerRHan】寒哥玩昆图斯三回合扎出凛冬，结果七回合才开出三乌萨斯，最后找到塔露拉一秒变异 · 叶少清",
+    "url": "https://www.bilibili.com/video/BV1vgWH6EEqX",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1pZWu6ZEiW",
+    "name": "B站 · 昆图斯真的比很多分队 都要强 虽然血量被砍 但是出人的顺序是加强的 · 五十块芝士卷",
+    "url": "https://www.bilibili.com/video/BV1pZWu6ZEiW",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV11kWU63Eyd",
+    "name": "B站 · 坚讯叙或许是3期叙拉古版本答案——野排通用叙运营思路展示，折射飞行隐匿 · 浔一ジン一",
+    "url": "https://www.bilibili.com/video/BV11kWU63Eyd",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1mmWX6sE5b",
+    "name": "B站 · 新版卫戍克隆大法！进来看小刻都能学会的克隆干员方法 · 澄RainStar",
+    "url": "https://www.bilibili.com/video/BV1mmWX6sE5b",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1puWT6XERh",
+    "name": "B站 · Pith阿戈尔和上次比绝对是削弱 5阿变6阿要凑齐会迟个几回合    而且Pith零经济，歌蒂是无敌经济 歌蒂全程的经济差不多有二三十块【流星飞切片】 · 鱼榆鱼渔",
+    "url": "https://www.bilibili.com/video/BV1puWT6XERh",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1C1WU6uE4e",
+    "name": "B站 · ban灵巧局杜遥夜走地炎 隐秘核心50%输出 全程语音讲解 · 某中二的鸽子",
+    "url": "https://www.bilibili.com/video/BV1C1WU6uE4e",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1TSWu6PEqn",
+    "name": "B站 · 一本削弱是最难受的 层也叠不了经济也没有  感觉抓谁都没区别！【萧然切片】 · 斯卡蒂迪抵地",
+    "url": "https://www.bilibili.com/video/BV1TSWu6PEqn",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1XnWW6JEQ5",
+    "name": "B站 · 【卫戍协议】联机最高难度-叙拉古裁度策略，6叙3精准重铸叙拉古荣光 · 古娜拉真菌",
+    "url": "https://www.bilibili.com/video/BV1XnWW6JEQ5",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1aJWy6rE63",
+    "name": "B站 · 选择伊比利亚即可偷走对家1000精灵奥的所有输出 · 吃瓜的脉动",
+    "url": "https://www.bilibili.com/video/BV1aJWy6rE63",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV14WW96fEo7",
+    "name": "B站 · 卫戍协议规程当期叙拉古胡局 · 方舟空剧场",
+    "url": "https://www.bilibili.com/video/BV14WW96fEo7",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1ZDWY6SEVm",
+    "name": "B站 · 野排两回合满投资三回合满远见铃兰分队999炎 · 鱿鱼nbuna",
+    "url": "https://www.bilibili.com/video/BV1ZDWY6SEVm",
+    "type": "player_video",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV14EWL6UEfP",
+    "name": "B站 · 多人维确实很区，但是单人就是纯爽 · 轩敬礼_彼方",
+    "url": "https://www.bilibili.com/video/BV14EWL6UEfP",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV16kWy6REie",
+    "name": "B站 · 杰西卡维多利亚轻取双50播报，全局录制 · 前世的重辅记忆",
+    "url": "https://www.bilibili.com/video/BV16kWy6REie",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1sHWS6yEk9",
+    "name": "B站 · 卫戍协议生涯至暗两分钟... · 草莓喵Taffy",
+    "url": "https://www.bilibili.com/video/BV1sHWS6yEk9",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1NNWj67EpR",
+    "name": "B站 · 玩到真正的突袭卡西米尔了 · ThSNi",
+    "url": "https://www.bilibili.com/video/BV1NNWj67EpR",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1oGWy6LEYt",
+    "name": "B站 · 【卫戍协议】追随者分队卡西米尔马头隐藏boss轻松拿下80播报 · 暮行枫叶",
+    "url": "https://www.bilibili.com/video/BV1oGWy6LEYt",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV16gWN65EzV",
+    "name": "B站 · 卫戍协议敌方左手，萨尔贡解 · 荻血九月",
+    "url": "https://www.bilibili.com/video/BV16gWN65EzV",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1YPWV6nEEW",
+    "name": "B站 · 当卫戍协议选择森蚺分队，出了第六个电话的时候性质已经变了 · 段无殇",
+    "url": "https://www.bilibili.com/video/BV1YPWV6nEEW",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV12pWQ6QEKR",
+    "name": "B站 · 聚精灵奇伊比利亚，这就是复奏大人的实力吗 · 方舟空剧场",
+    "url": "https://www.bilibili.com/video/BV12pWQ6QEKR",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1JYWL6uEtt",
+    "name": "B站 · 不屈森蚺好舒嫩啊 · 美丽的猪扒",
+    "url": "https://www.bilibili.com/video/BV1JYWL6uEtt",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1vXWM6GETN",
+    "name": "B站 · 【全网最细】大变伊比利亚基础教学，能兜底能播报的小众轮椅，伊比利亚不是区！ · 橘紫灰黄",
+    "url": "https://www.bilibili.com/video/BV1vXWM6GETN",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1BvWP6MEwG",
+    "name": "B站 · 【卫戍协议∶规程】奥精聚莱塔尼亚一图流！变形者集群策略推荐！恭喜霍尔海雅可以称帝了！ · 白樱iridescent",
+    "url": "https://www.bilibili.com/video/BV1BvWP6MEwG",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1zPWH6pEJj",
+    "name": "B站 · 【卫】首日999乌萨斯达成，为什么说乌萨斯是三期卫的轮椅阵营？ · Beackt",
+    "url": "https://www.bilibili.com/video/BV1zPWH6pEJj",
+    "type": "player_video",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1joWW6REgC",
+    "name": "B站 · 卫戍新晋道中幻神？四阶免费卡温蒂，全盟约都要抢！时代变了！ · 泥萌都是托",
+    "url": "https://www.bilibili.com/video/BV1joWW6REgC",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1Y8Wt6fEe5",
+    "name": "B站 · 【卫戍协议】你的莱塔尼亚还不会化区为龙？大嘴精奥迅莱全局细节详解来啦！ · Rrr3_",
+    "url": "https://www.bilibili.com/video/BV1Y8Wt6fEe5",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1AhWK6SEcV",
+    "name": "B站 · 以防你不知道，给大丑挂个乌萨斯转职可以看到乌萨斯大清洗 · 风梳依沐",
+    "url": "https://www.bilibili.com/video/BV1AhWK6SEcV",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1j1W96yEU5",
+    "name": "B站 · 【久城/切片】大飞这个大丑怎么做到32个怪漏23个的！旅骨真神了怪越多怪越少 哎伊比利亚神力 · 爱吃包鼠鼠",
+    "url": "https://www.bilibili.com/video/BV1j1W96yEU5",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1N2WT6tEkc",
+    "name": "B站 · “追随者们”策略终极模拟9回合连胜，叠小盟约是对的 · 少打音游",
+    "url": "https://www.bilibili.com/video/BV1N2WT6tEkc",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1vsWt6AEZi",
+    "name": "B站 · 谢拉格一图流来了，主要靠银灰和初雪叠层数，喜欢玩的一个盟约！ · 五星级兔兔外卖员",
+    "url": "https://www.bilibili.com/video/BV1vsWt6AEZi",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1FNW26fEjM",
+    "name": "B站 · 【卫戍协议：规程】裁度队550叙拉古410精准60奇迹 4人终极帝国余晖+假想敌：鳍 · 柠檬味の小小猪",
+    "url": "https://www.bilibili.com/video/BV1FNW26fEjM",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1NGWe6iEkt",
+    "name": "B站 · 【卫戍协议】既能兜底又能抢播报的2本大丑打法教学 独步天下的6狙击镜大丑 · 某中二的鸽子",
+    "url": "https://www.bilibili.com/video/BV1NGWe6iEkt",
+    "type": "player_video",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1SNWe6gEvP",
+    "name": "B站 · 【卫戍协议】道中结局两手抓 3本卡西米尔教学 · 某中二的鸽子",
+    "url": "https://www.bilibili.com/video/BV1SNWe6gEvP",
+    "type": "player_video",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1AJWo6FEkB",
+    "name": "B站 · 【卫戍协议：规程】裁度队640叙拉古58奇迹 4人终极假想敌：械+茧 · 柠檬味の小小猪",
+    "url": "https://www.bilibili.com/video/BV1AJWo6FEkB",
+    "type": "player_video",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1ejWd6GEe9",
+    "name": "B站 · 啊啊啊啊啊玛恩纳 · 某中二的鸽子",
+    "url": "https://www.bilibili.com/video/BV1ejWd6GEe9",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1ZxWX6BEM6",
+    "name": "B站 · 莱塔尼亚其实客观来说  播报确实不厉害！羊一定要有转职或攻速【血狼切片】 · 斯卡蒂迪抵地",
+    "url": "https://www.bilibili.com/video/BV1ZxWX6BEM6",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1dRWy62Ee9",
+    "name": "B站 · 我们谢拉格不是区，550谢300精准200灵巧在莱塔尼亚手下抢来80播报 · 轮回_红馆",
+    "url": "https://www.bilibili.com/video/BV1dRWy62Ee9",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1r9Wt6VEBw",
+    "name": "B站 · 乌萨斯也不怎么吃经济 就看你能不能搂到牌   玩了感觉都是假轮椅！【流星飞切片】 · 斯卡蒂迪抵地",
+    "url": "https://www.bilibili.com/video/BV1r9Wt6VEBw",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1yfWp6eEgv",
+    "name": "B站 · 【明日方舟】卫戍协议：规程 还是这样的叙拉古最爽了，直接秒双boss · 泷灵Sama",
+    "url": "https://www.bilibili.com/video/BV1yfWp6eEgv",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1gAWR6AEDn",
+    "name": "B站 · 【每日一卫】阿米娅策略：一款适合绝大部分盟约的增强器 · 图文什么都会",
+    "url": "https://www.bilibili.com/video/BV1gAWR6AEDn",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1KQW16BECy",
+    "name": "B站 · S3卫戍协议裁度叙拉古70胜率200杯纪念 · Shuri-朱里",
+    "url": "https://www.bilibili.com/video/BV1KQW16BECy",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV15KWb6NE4E",
+    "name": "B站 · 乌萨斯大丑(做最能兜的人) · 明帆不烦",
+    "url": "https://www.bilibili.com/video/BV15KWb6NE4E",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV184Wd6vEu5",
+    "name": "B站 · 伊比利亚分队效果不弱 但是人太区没有生存 引星棘刺降到4阶的话  感觉还能再救一下！【号角鸽切片】 · 斯卡蒂迪抵地",
+    "url": "https://www.bilibili.com/video/BV184Wd6vEu5",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1aJW96aE5i",
+    "name": "B站 · ew大人降临卫戍，精灵奥全体颤抖，蓟县隐秘boss竟成路边一条 · The_Foxer",
+    "url": "https://www.bilibili.com/video/BV1aJW96aE5i",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1N5Wo6YEi8",
+    "name": "B站 · 设计师一定是莱塔尼亚黑！Zc被车尔尼策略强度气晕，5费还敢发地灵：设计师我真得攻击你了！【Zc|卫戍协议】 · 博丽灵空",
+    "url": "https://www.bilibili.com/video/BV1N5Wo6YEi8",
+    "type": "player_video",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1LvW16JEu3",
+    "name": "B站 · 明日方舟 卫戍协议阿戈尔队玩法分享 · 氢气的氢",
+    "url": "https://www.bilibili.com/video/BV1LvW16JEu3",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV14eWW66EfP",
+    "name": "B站 · [卫戍协议:规程] 轮椅级别的分队!前期爽碰对子叠精准奥数爽到爆炸! · 七濑逍遥",
+    "url": "https://www.bilibili.com/video/BV14eWW66EfP",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1q5WW6WEsW",
+    "name": "B站 · 【卫戍规程】阵营队维多利亚玩家首日游玩体验以及吐槽 纯维可以入土了 · 全麦饼干Biscotum",
+    "url": "https://www.bilibili.com/video/BV1q5WW6WEsW",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1nfW86mEk7",
+    "name": "B站 · 慕斯厨：什么叫森蚺杀队友叠乌萨斯比乌萨斯本家还快？ · Cae1sar_KUZ",
+    "url": "https://www.bilibili.com/video/BV1nfW86mEk7",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1KgWn68Ets",
+    "name": "B站 · 【血狼/杂谈】暴砍经济再无倒转区？血狼分析新卫戍解包，远见奇迹被暴砍还能倒转吗？ · 转瞬即逝Elapse",
+    "url": "https://www.bilibili.com/video/BV1KgWn68Ets",
+    "type": "player_video",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV11zW56LEWc",
+    "name": "B站 · 一名普通卫厨的全网首发最新科研成果：不死血魔流阿戈尔终极教程——来了 · 是爱捉人弄的高木同学",
+    "url": "https://www.bilibili.com/video/BV11zW56LEWc",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1FrWJ6nEAH",
+    "name": "B站 · 【流星飞/切片】歌蕾蒂娅的经济强的一笔 四本就开而且一块钱开买 这经济效果真的强的上天了 · 爱吃包鼠鼠",
+    "url": "https://www.bilibili.com/video/BV1FrWJ6nEAH",
+    "type": "player_video",
+    "version": "2026-11-08",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1iDWy6JEdt",
+    "name": "B站 · 抢播报已经过时了，我们直接抢boss · 紫红土豆泥",
+    "url": "https://www.bilibili.com/video/BV1iDWy6JEdt",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV19xWt6aEaP",
+    "name": "B站 · 龙哥教学新版卫戍倒转思路 银灰佩佩阿米娅一回合能叠54层奇迹灵巧 把把两百多层奇迹 · 袜师傅CC",
+    "url": "https://www.bilibili.com/video/BV19xWt6aEaP",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1yyWD6mEdt",
+    "name": "B站 · 二本罗素莱塔尼亚兜底难道真的强？进来看复奏爽炸怪海 · wowhea",
+    "url": "https://www.bilibili.com/video/BV1yyWD6mEdt",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1jFWb6uED6",
+    "name": "B站 · 【久城/切片】伊比利亚叠前期太难玩了 几个重点盟约全在后边 考虑像上期叙那样玩二本 但是二本无限我叠什么呢 · 爱吃包鼠鼠",
+    "url": "https://www.bilibili.com/video/BV1jFWb6uED6",
+    "type": "player_video",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-12",
+    "note": "玩家经验，未经实测"
+  },
+  {
+    "id": "src-bili-BV1PvWy6hEut",
+    "name": "B站 · 适用于卫戍协议的阿戈尔站位模拟器 · __信使__",
+    "url": "https://www.bilibili.com/video/BV1PvWy6hEut",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-17",
+    "note": "播放 5885；烧录字幕已 OCR 转录（raw/community/video_ocr/，2026-11-17），画面未逐帧核对"
+  },
+  {
+    "id": "src-skland-6491622",
+    "name": "森空岛 · 终极挑战-卡莱萨三盟约三奥术三精准 · 我妻绮良",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-16",
+    "grade": "D",
+    "accessedAt": "2026-11-17",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV131sJ66EPp",
+    "name": "B 站 · 【卫戍协议】佩佩最强叠层卡！精灵萨聚奥实战解析。小盟约的时代来临了！ · 冻月QWQ",
+    "url": "https://www.bilibili.com/video/BV131sJ66EPp",
+    "type": "player_video",
+    "version": "2026-11-15",
+    "grade": "D",
+    "accessedAt": "2026-11-16",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1VNWB6oECu",
+    "name": "B 站 · 【卫戍协议】雅拉速本抓佩佩，通关只叠副盟约，生存输出全都有，千层精灵萨聚奥 · 冻月QWQ",
+    "url": "https://www.bilibili.com/video/BV1VNWB6oECu",
+    "type": "player_video",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-14",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6494540",
+    "name": "森空岛 · 卫戍协议：规程 大变卡西米尔 流派思路分享 · 世一卡西米尔",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-17",
+    "grade": "D",
+    "accessedAt": "2026-11-18",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6491118",
+    "name": "森空岛 · 昨天试了下无核心精灵羁绊，兜底的神，值得一试 · 老咕噜",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-16",
+    "grade": "D",
+    "accessedAt": "2026-11-17",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV17ysA6TEay",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议】为什么你的阿戈尔总是道中暴毙？凭什么我8回合高战力高血量还有克莱门莎？（视频语音 AI 转写） · 慵懒の十三",
+    "url": "https://www.bilibili.com/video/BV17ysA6TEay",
+    "type": "player_video",
+    "version": "2026-11-16",
+    "grade": "D",
+    "accessedAt": "2026-11-20",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6494231",
+    "name": "森空岛 · 大变精灵谢，小众又变态 · quietus",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-17",
+    "grade": "D",
+    "accessedAt": "2026-11-18",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1HRsw66EUF",
+    "name": "B 站 · 【舟】卫戍森蚺：灵巧二本大丑，燃钢之心暴躁铁皮，最纯粹的暴力。 · 寻心述语",
+    "url": "https://www.bilibili.com/video/BV1HRsw66EUF",
+    "type": "player_video",
+    "version": "2026-11-16",
+    "grade": "D",
+    "accessedAt": "2026-11-17",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6487002",
+    "name": "森空岛 · 新版卫戍协议谢拉格阵营萌新攻略（个人见解   1611字完整版) · 玄月币唐铺",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-14",
+    "grade": "D",
+    "accessedAt": "2026-11-14",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6483136",
+    "name": "森空岛 · [卫戍协议：规程] “坚守迅捷”谢拉格，耶拉才是真正的解法（已追加联机视频攻略） · 终结之暗",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-14",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6495844",
+    "name": "森空岛 · 卫戍协议小刻也能看懂的二本大丑无主盟约轮椅攻略 · 泠漠澪默",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-18",
+    "grade": "D",
+    "accessedAt": "2026-11-18",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6495286",
+    "name": "森空岛 · [卫戍协议：规程] 凛冬“灵巧聚和奇迹”乌萨斯，更多刷新更多机会 · 终结之暗",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-17",
+    "grade": "D",
+    "accessedAt": "2026-11-18",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6490933",
+    "name": "森空岛（图片 AI 转录） · 「卫戍协议·规程」拜松策略 高下限 均炎600层运营思路（图片 AI 转录） · 在修铁钳号",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-16",
+    "grade": "D",
+    "accessedAt": "2026-11-20",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1FHWX6GEh2",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议∶规程】坚守维多利亚公式化运营一图流！boss战播报的神！（视频语音 AI 转写） · 白樱iridescent",
+    "url": "https://www.bilibili.com/video/BV1FHWX6GEh2",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-21",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6493827",
+    "name": "森空岛（图片 AI 转录） · 「卫戍协议 · 规程」莱塔尼亚从通用到进阶 运营思路（图片 AI 转录） · 在修铁钳号",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-17",
+    "grade": "D",
+    "accessedAt": "2026-11-21",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1X7sj6wE2A",
+    "name": "B 站 · 卫戍协议塔露拉迎来史诗级加强？3技能吃“攻速”？无限火球来了！ · 泥萌都是托",
+    "url": "https://www.bilibili.com/video/BV1X7sj6wE2A",
+    "type": "player_video",
+    "version": "2026-11-15",
+    "grade": "D",
+    "accessedAt": "2026-11-16",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6482716",
+    "name": "森空岛 · 莱塔尼亚奥术转 · 宁晓梦",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-14",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6470892",
+    "name": "森空岛（图片 AI 转录） · 【卫戍协议#3】灵巧阿戈尔打法，含1-6阶抓位（图片 AI 转录） · 苏祁风",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-09",
+    "grade": "D",
+    "accessedAt": "2026-11-21",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6482984",
+    "name": "森空岛 · 基于大变精灵坚的倒转可能性 · 久留喵",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-14",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1AYsA6yEwy",
+    "name": "B 站（视频语音 AI 转写） · 超详细解析 能兜底能打播报 不抢空弦霍尔海雅的pith灵巧阿戈尔（视频语音 AI 转写，第 2/2 段） · 抱小老虎的伯爵",
+    "url": "https://www.bilibili.com/video/BV1AYsA6yEwy",
+    "type": "player_video",
+    "version": "2026-11-16",
+    "grade": "D",
+    "accessedAt": "2026-11-22",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1g7sA6REfQ",
+    "name": "B 站（视频语音 AI 转写） · 【笋干/卫戍】笋老师大丑小讲堂，盟约装备全解析（视频语音 AI 转写，第 1/2 段） · Dr无微",
+    "url": "https://www.bilibili.com/video/BV1g7sA6REfQ",
+    "type": "player_video",
+    "version": "2026-11-16",
+    "grade": "D",
+    "accessedAt": "2026-11-22",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1w8Wb6UE2A",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】超强阵容-远见马西米尔全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1w8Wb6UE2A",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-22",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6501057",
+    "name": "森空岛 · 卫戍望攻略，高下限，保底400+炎，150+聚合，100+坚守，boss+兜底 · 清茶一湖",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-20",
+    "grade": "D",
+    "accessedAt": "2026-11-22",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6502830",
+    "name": "森空岛 · 卫戍协议本质精灵奥喵 · 苍道",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-21",
+    "grade": "D",
+    "accessedAt": "2026-11-22",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV19MsG6QEYu",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（视频语音 AI 转写） · 澈澈Fault",
+    "url": "https://www.bilibili.com/video/BV19MsG6QEYu",
+    "type": "player_video",
+    "version": "2026-11-14",
+    "grade": "D",
+    "accessedAt": "2026-11-22",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6503687",
+    "name": "森空岛 · 基于阿米娅策略的阿戈尔坚守助力——不吃资源的抽象阵容 · 子龙在1453",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-21",
+    "grade": "D",
+    "accessedAt": "2026-11-22",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1nqsv6wE7o",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】百炼嘉维尔分队不屈突袭卡西米尔思路分享一图流（视频语音 AI 转写） · 墨痕mai灬",
+    "url": "https://www.bilibili.com/video/BV1nqsv6wE7o",
+    "type": "player_video",
+    "version": "2026-11-20",
+    "grade": "D",
+    "accessedAt": "2026-11-22",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1AJWo6FEDn",
+    "name": "B 站（视频语音 AI 转写） · 卫戍协议：规程终极模拟灵巧森蚺兜底攻略（视频语音 AI 转写） · anghii亮",
+    "url": "https://www.bilibili.com/video/BV1AJWo6FEDn",
+    "type": "player_video",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-23",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1rtWi6AEua",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】前期强力下限稳定-维多利亚坚守阵容攻略（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1rtWi6AEua",
+    "type": "player_video",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-23",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6503695",
+    "name": "森空岛（图片 AI 转录） · 源石虫也能看懂的森蚺策略の新手向教程（图片 AI 转录） · 克林霉喵",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-21",
+    "grade": "D",
+    "accessedAt": "2026-11-23",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV11XWR6ZEEd",
+    "name": "B 站（视频语音 AI 转写） · 开局精准灵巧奥术全ban了，这也能活到14回合打Boss？（视频语音 AI 转写） · 承影_chengying",
+    "url": "https://www.bilibili.com/video/BV11XWR6ZEEd",
+    "type": "player_video",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-23",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1E5WN6rEpR",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】离谱绝活阵容-精准伊比利亚全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1E5WN6rEpR",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-23",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1CUWU6TEAu",
+    "name": "B 站（视频语音 AI 转写） · [卫戍协议：规程]  优等生带你“不屈突袭灵巧”阿戈尔，无限复活特攻boss（视频语音 AI 转写） · 终结之暗",
+    "url": "https://www.bilibili.com/video/BV1CUWU6TEAu",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-23",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6483892",
+    "name": "森空岛（图片 AI 转录） · 【卫戍协议：规程】Boss杀手！精准叙拉古运营思路一图流（图片 AI 转录） · 柠檬味的小小猪",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-14",
+    "grade": "D",
+    "accessedAt": "2026-11-23",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1i9yYznE9B",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】谢拉格必玩变体阵容-迅捷谢拉格全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1i9yYznE9B",
+    "type": "player_video",
+    "version": "2026-11-21",
+    "grade": "D",
+    "accessedAt": "2026-11-23",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1EWW36fEZs",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】离谱绝活阵容-远见伊比利亚全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1EWW36fEZs",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-23",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1ovWi6tECG",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】兜底阵容推荐-奇迹卡西米尔全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1ovWi6tECG",
+    "type": "player_video",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-23",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6505904",
+    "name": "森空岛 · [卫戍协议：规程] 佩佩“精灵坚迅”萨尔贡，稳定兜底狂胜13回合（追加视频攻略） · 终结之暗",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-22",
+    "grade": "D",
+    "accessedAt": "2026-11-23",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1KmsL6XEH8",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】维多利亚版本答案-坚守维多利亚全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1KmsL6XEH8",
+    "type": "player_video",
+    "version": "2026-11-15",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1rYW66LECs",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】终极稳过阵容-精准阿戈尔全攻略教程（视频语音 AI 转写，第 2/2 段） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1rYW66LECs",
+    "type": "player_video",
+    "version": "2026-11-14",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1T1sP6xEvc",
+    "name": "B 站（视频语音 AI 转写） · 卫戍协议乌萨斯盟约全运营流程干货教学（视频语音 AI 转写） · 风吹醒一场梦",
+    "url": "https://www.bilibili.com/video/BV1T1sP6xEvc",
+    "type": "player_video",
+    "version": "2026-11-16",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1PMss63EyA",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】伊比利亚双阵容新打法-伊比利亚+卡西米尔（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1PMss63EyA",
+    "type": "player_video",
+    "version": "2026-11-15",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1GpW267ExH",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】新手必玩阵容-奥术莱塔尼亚轮椅流攻略（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1GpW267ExH",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1TFss62Ezm",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】卡西米尔必玩阵容-迅捷卡西米尔全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1TFss62Ezm",
+    "type": "player_video",
+    "version": "2026-11-15",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1AfsS6VE3j",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议∶规程】小刻也能看懂的，二本大丑不屈卡西米尔一图流（视频语音 AI 转写） · 暮夏枫林",
+    "url": "https://www.bilibili.com/video/BV1AfsS6VE3j",
+    "type": "player_video",
+    "version": "2026-11-19",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6477924",
+    "name": "森空岛（图片 AI 转录） · 大丑刷砾机：卡乌不屈（图片 AI 转录） · 羽踏川归",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1xfsk6FEif",
+    "name": "B 站（视频语音 AI 转写） · 80%胜率大丑教学2.0，无电话该怎么办？（视频语音 AI 转写） · 寒小克-",
+    "url": "https://www.bilibili.com/video/BV1xfsk6FEif",
+    "type": "player_video",
+    "version": "2026-11-18",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1DpWy6BEGE",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】离谱绝活阵容推荐-聚合伊比利亚全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1DpWy6BEGE",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1f3sn6QEbB",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】新手萌新向萨尔贡灵巧精准流攻略（视频语音 AI 转写） · 白给溪",
+    "url": "https://www.bilibili.com/video/BV1f3sn6QEbB",
+    "type": "player_video",
+    "version": "2026-11-15",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1wYW66jEEN",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】最轮椅阵容-突袭卡西米尔全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1wYW66jEEN",
+    "type": "player_video",
+    "version": "2026-11-14",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1VzWV64EyA",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】必学阵容推荐-精准莱塔尼亚全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1VzWV64EyA",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1dmWk6CEfZ",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】维多利亚最轮椅变体-维多利亚远见全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1dmWk6CEfZ",
+    "type": "player_video",
+    "version": "2026-11-14",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1kzWg6fEid",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】通关必学阵容-奇迹伊比利亚（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1kzWg6fEid",
+    "type": "player_video",
+    "version": "2026-11-10",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1FeW661EXN",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】谢拉格轮椅变体阵容-精准谢拉格全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1FeW661EXN",
+    "type": "player_video",
+    "version": "2026-11-14",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV19rWi6WEAJ",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】双核心大区阵容-谢拉格大炎全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV19rWi6WEAJ",
+    "type": "player_video",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1yBW26KEgb",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】必玩轮椅阵容-奥术伊比利亚全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1yBW26KEgb",
+    "type": "player_video",
+    "version": "2026-11-11",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6480399",
+    "name": "森空岛（图片 AI 转录） · 一个小胡局。？（图片 AI 转录） · Mintchoc",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6485649",
+    "name": "森空岛（图片 AI 转录） · 【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（图片 AI 转录） · 澈澈Fault",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-14",
+    "grade": "D",
+    "accessedAt": "2026-11-26",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6485646",
+    "name": "森空岛（图片 AI 转录） · 【卫戍协议∶规程】精准伊比利亚公式化运营一图流 强度神秘的趣味盟约（图片 AI 转录） · 澈澈Fault",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-14",
+    "grade": "D",
+    "accessedAt": "2026-11-26",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1CdsS6LEks",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】必玩阵容-不屈莱塔尼亚全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1CdsS6LEks",
+    "type": "player_video",
+    "version": "2026-11-18",
+    "grade": "D",
+    "accessedAt": "2026-11-26",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6479702",
+    "name": "森空岛（图片 AI 转录） · 【卫戍协议∶规程】新版本轮椅盟约莱塔尼亚公式化运营一图流（图片 AI 转录） · 澈澈Fault",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-12",
+    "grade": "D",
+    "accessedAt": "2026-11-26",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6514315",
+    "name": "森空岛 · 卫戍协议规程（鬼惩）-炎维参考 · 盘子logan",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-25",
+    "grade": "D",
+    "accessedAt": "2026-11-26",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6510965",
+    "name": "森空岛 · 卫戍协议炎盟约攻略 四个维度拆解构筑 · 抱被囚眠",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-24",
+    "grade": "D",
+    "accessedAt": "2026-11-25",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV11UsP6pEzH",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】新科研阵容-莱塔尼亚+叙拉古全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV11UsP6pEzH",
+    "type": "player_video",
+    "version": "2026-11-17",
+    "grade": "D",
+    "accessedAt": "2026-11-26",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1eUW66NEzf",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】谢拉格变体绝活阵容-不屈谢拉格全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1eUW66NEzf",
+    "type": "player_video",
+    "version": "2026-11-14",
+    "grade": "D",
+    "accessedAt": "2026-11-26",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1s4sA6UESM",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】必玩阵容-坚守莱塔尼亚全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1s4sA6UESM",
+    "type": "player_video",
+    "version": "2026-11-16",
+    "grade": "D",
+    "accessedAt": "2026-11-26",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6480744",
+    "name": "森空岛（图片 AI 转录） · 精灵迅萨，曾经的老牌强者如今依旧强劲（图片 AI 转录） · 彡丿丷卜",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-13",
+    "grade": "D",
+    "accessedAt": "2026-11-26",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1NDsS6UEKU",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】萨尔贡双阵容答案-莱塔尼亚萨尔贡全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1NDsS6UEKU",
+    "type": "player_video",
+    "version": "2026-11-18",
+    "grade": "D",
+    "accessedAt": "2026-11-26",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1qDyYzpEys",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】离谱绝活阵容-助力阿戈尔全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1qDyYzpEys",
+    "type": "player_video",
+    "version": "2026-11-21",
+    "grade": "D",
+    "accessedAt": "2026-11-27",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1LT1AzNEd3",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍短报】卫戍规程赛季即将过半，大盟约一超多强加一区，99叙拉古。（视频语音 AI 转写） · 风尘丨牧遥",
+    "url": "https://www.bilibili.com/video/BV1LT1AzNEd3",
+    "type": "player_video",
+    "version": "2026-11-25",
+    "grade": "D",
+    "accessedAt": "2026-11-28",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1kDyUzBET2",
+    "name": "B 站（视频语音 AI 转写） · 【复奏教学】现版本最强思路复合盟约才是王道（视频语音 AI 转写） · 久痴梦",
+    "url": "https://www.bilibili.com/video/BV1kDyUzBET2",
+    "type": "player_video",
+    "version": "2026-11-26",
+    "grade": "D",
+    "accessedAt": "2026-11-28",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1oWss6FEw4",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】双阵容版本答案-维多利亚大炎全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1oWss6FEw4",
+    "type": "player_video",
+    "version": "2026-11-15",
+    "grade": "D",
+    "accessedAt": "2026-11-28",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6520766",
+    "name": "森空岛 · 记录帖（自用）·卫三期目标阵容 · 难于上西天",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-27",
+    "grade": "D",
+    "accessedAt": "2026-11-28",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6517363",
+    "name": "森空岛（图片 AI 转录） · 乌萨斯大丑攻略一图流（图片 AI 转录） · 羽影",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-26",
+    "grade": "D",
+    "accessedAt": "2026-11-28",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1LtsL6iEYT",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】奇迹叙拉古攻略！好运就能C，坏运只能寄（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1LtsL6iEYT",
+    "type": "player_video",
+    "version": "2026-11-15",
+    "grade": "D",
+    "accessedAt": "2026-11-28",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6498391",
+    "name": "森空岛（图片 AI 转录） · 精灵奥谢拉格 适配多种经济类盟约（图片 AI 转录） · 执剑抚倾颜",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-19",
+    "grade": "D",
+    "accessedAt": "2026-11-28",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6522512",
+    "name": "森空岛 · 迷迭香＞鸿雪，弦=逻？精灵考聊个人理解 · 拾夜磕",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-28",
+    "grade": "D",
+    "accessedAt": "2026-11-29",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1x2sP69ELS",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】莱塔尼亚必玩阵容-灵巧莱塔尼亚全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1x2sP69ELS",
+    "type": "player_video",
+    "version": "2026-11-17",
+    "grade": "D",
+    "accessedAt": "2026-11-29",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1mHs56DE1n",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】双核心兜底阵容-奥术萨尔贡全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV1mHs56DE1n",
+    "type": "player_video",
+    "version": "2026-11-14",
+    "grade": "D",
+    "accessedAt": "2026-11-29",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV11eyYzPEmM",
+    "name": "B 站（视频语音 AI 转写） · 【卫戍协议：规程】必玩阵容-奇迹大炎全攻略教程（视频语音 AI 转写） · 晓杰425",
+    "url": "https://www.bilibili.com/video/BV11eyYzPEmM",
+    "type": "player_video",
+    "version": "2026-11-21",
+    "grade": "D",
+    "accessedAt": "2026-11-29",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6524662",
+    "name": "森空岛 · 卫戍协议单排千杯75％胜率 · 拜耶",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-29",
+    "grade": "D",
+    "accessedAt": "2026-11-29",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1EFySzaEtx",
+    "name": "B 站（视频语音 AI 转写） · 卫戍协议规程深度玩家，一千八百杯的体验感受与游玩心得，希望三天后重新更新的DLC能优化好一点（视频语音 AI 转写，第 1/2 段） · 晴空丶clear",
+    "url": "https://www.bilibili.com/video/BV1EFySzaEtx",
+    "type": "player_video",
+    "version": "2026-11-26",
+    "grade": "D",
+    "accessedAt": "2026-11-29",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6526680",
+    "name": "森空岛 · 卫戍协议mini攻略˚*̥(∗*⁰͈꒨⁰͈)*̥ ​​​ · 嗷",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-29",
+    "grade": "D",
+    "accessedAt": "2026-11-30",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6528714",
+    "name": "森空岛 · 【最后的疯狂】盘点即将被设计师删除的卫戍玩法 · 星梦黄昏月",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-30",
+    "grade": "D",
+    "accessedAt": "2026-12-01",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-skland-6525650",
+    "name": "森空岛（图片 AI 转录） · 4图轮椅攻略：从区变成卫戍终极高手（图片 AI 转录） · 长叹念所思",
+    "url": "https://www.skland.com/article",
+    "type": "player_post",
+    "version": "2026-11-29",
+    "grade": "D",
+    "accessedAt": "2026-12-01",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  },
+  {
+    "id": "src-bili-BV1iry4zNEYM",
+    "name": "B 站（视频语音 AI 转写） · 二本大丑大学习——各地图推荐站位（视频语音 AI 转写） · PigeonXwX",
+    "url": "https://www.bilibili.com/video/BV1iry4zNEYM",
+    "type": "player_video",
+    "version": "2026-11-21",
+    "grade": "D",
+    "accessedAt": "2026-12-01",
+    "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+  }
+]

@@ -1,0 +1,1654 @@
+{
+ "_meta": {
+  "generatedAt": "2026-11-12",
+  "author": "mechanics-researcher",
+  "basis": "Kengxxiao/ArknightsGameData 6f63c14 buff_template_data.json + activity_table V3_1；PRTS 规则页；status=confirmed 表示客户端战斗模板直接写明（仍是 B，未在游戏内实测）",
+  "statusLegend": {
+   "confirmed": "客户端模板/配置直接写明（B，未实测）",
+   "inferred": "由模板结构、字段名或通用规则推出",
+   "unknown": "缺少证据"
+  }
+ },
+ "items": [
+  {
+   "id": "mech.formula.general",
+   "subjectIds": [],
+   "topic": "attribute_formula",
+   "question": "卫戍协议里各种“攻击力/生命值/防御力+X%”是加算还是乘算？",
+   "answer": "盟约、装备（attr_common_global_buff）、卫戍能力的百分比属性加成在战斗模板里一律是 MULTIPLIER（直接乘算）。按明日方舟通用属性公式：最终属性 = Π最终乘算 × [(原始属性 + Σ直接加算) × (1 + Σ直接乘算) + Σ最终加算]。所以同属 MULTIPLIER 的加成之间是相加（例如炎 +50% 与维式重锤 +15% 合计 +65%），再一次性乘到属性上，不会互相连乘。修饰器类型是从解包模板直接读到的（B）；“同类相加、四段公式”这套算术是 PRTS 总结的通用规则，没有在卫戍协议里实测过（C）。",
+   "status": "inferred",
+   "confidence": "C",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_yan"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#attr_common_global_buff"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_preci"
+    },
+    {
+     "sourceId": "src-prts-youxishuju",
+     "ref": "#属性基本公式"
+    }
+   ],
+   "evidence": "炎/乌萨斯/莱塔尼亚/精准/坚守/助力/独行/绝技等模板使用 AttributeModifierWithBB(_formulaType=MULTIPLIER)；装备通用 buff attr_common_global_buff 的 ATK/DEF/MAX_HP 也是 MULTIPLIER，ATTACK_SPEED 是 ADDITION。PRTS「游戏数据基础」rev 447894 给出 A_f = F_t[(A+D_p)(1+D_t)+F_p]，并说明除最终乘算外同类修饰器相加。",
+   "impact": "计算器：同一单位所有 MULTIPLIER 百分比先求和，再乘到（原始+直接加算）上；最终加算（阿戈尔吞噬的攻击力）在乘算之后再加；标注“通用公式推断”。"
+  },
+  {
+   "id": "mech.formula.base_reference",
+   "subjectIds": [],
+   "topic": "attribute_formula",
+   "question": "百分比加成乘的是基础攻击力还是最终攻击力？",
+   "answer": "乘的是“原始属性 + 直接加算”，不是最终攻击力。最终加算（例如阿戈尔吞噬得到的攻击力、鼓舞）不会被这些百分比放大；最终乘算（FINAL_SCALER，例如伊比利亚 6 人效果的移速减益）在最外层连乘。这里的原始属性，指卫戍协议按阶级和精锐状态设定的干员养成属性（精英化、等级、技能、模组）。这一条是通用公式推断，没有实测。",
+   "status": "inferred",
+   "confidence": "C",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_egir"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_egir"
+    },
+    {
+     "sourceId": "src-prts-youxishuju",
+     "ref": "#属性基本公式"
+    }
+   ],
+   "evidence": "阿戈尔模板：AssignAttributeRawDataIntoBlackboard 读取被吞噬者 ATK，写入 AttributeModifierWithBB(ATK, FINAL_ADDITION)；BLOCK_CNT 用 ADDITION。通用公式见 PRTS「游戏数据基础」。",
+   "impact": "计算器：ATK = (base + flat) × (1 + Σpct) + finalAdd，最后乘 Πscaler；不要把百分比乘到含吞噬加成的面板上。"
+  },
+  {
+   "id": "mech.formula.damage_scale",
+   "subjectIds": [
+    "bond.victoriaShip",
+    "bond.kjeragShip",
+    "bond.emptyShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "“伤害提升至X%”（维多利亚、谢拉格、协防干员）和攻击力加成是什么关系？",
+   "answer": "这类效果是输出伤害时的 DamageScale（伤害倍率），不改攻击力，所以与攻击力加成相乘。几个 DamageScale 之间按 PRTS 的通用说法也相乘，例如协防 120% 与维多利亚 (125+0.8×层数)% 同时生效时为 1.2×(1.25+0.008L)；这一点是推断，没有实测。谢拉格是二选一：目标处于寒冷或冻结时用 (135+1×层数)%，否则用 125%，两者不叠乘。",
+   "status": "inferred",
+   "confidence": "C",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_victoria"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_kjerag"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_assis"
+    },
+    {
+     "sourceId": "src-prts-zuozhanjizhi",
+     "ref": "伤害红字案例：伤害倍率=1.55×1.5×1.54"
+    }
+   ],
+   "evidence": "维多利亚、谢拉格在 ON_OUTPUT_DAMAGE 中调用 DamageScale(_customKey)；谢拉格模板用 IfElse(CheckAbnormalFlags COLD/FROZEN) 选择 real_ex_damage_scale 或 base_damage_scale；协防干员用 DamageScale(damage_scale_normal/extra)。",
+   "impact": "计算器：最终伤害 = 攻击力 × 技能倍率 × Π伤害倍率（推断），谢拉格倍率分开计算，不连乘。"
+  },
+  {
+   "id": "mech.formula.attack_speed",
+   "subjectIds": [
+    "bond.siracusaShip",
+    "bond.skillfulShip",
+    "bond.raidShip",
+    "bond.sargonShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "攻击速度加成怎么计算？有没有上限？",
+   "answer": "攻击速度加成都是 ADDITION（固定值相加）：叙拉古 +(25+0.8×层数)、灵巧 +(10+1×层数)、突袭 50 层后 +50、装备的攻速等。萨尔贡本季基础效果的战斗模板（act3autochess_bond_eff_sargon）不在解包文件里，具体修饰器类型未知；上赛季同类模板是 ADDITION，按 +12×可叠次数计算，配置 max_buff_stack_cnt=25，即至多 +300。按通用规则，攻速属性下限 20，参与攻击间隔计算时限定在 10~600（C）。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa[buff]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_skillful"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_raid[all]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#attr_common_global_buff"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_sargon_2"
+    },
+    {
+     "sourceId": "src-prts-shuzhi",
+     "ref": "ATTACK_SPEED 行"
+    }
+   ],
+   "evidence": "AttributeModifierWithBB(ATTACK_SPEED, ADDITION) 出现在叙拉古/灵巧/突袭模板中；萨尔贡 key=act3autochess_bond_eff_sargon 在 buff_template_data.json 中不存在（已全文检索）。",
+   "impact": "计算器：攻速 = 100 + Σ固定加成，限定在 10~600；萨尔贡按 ADDITION、至多 +300 建模，标注“假设”。"
+  },
+  {
+   "id": "mech.formula.penetration_resist",
+   "subjectIds": [
+    "bond.preciShip",
+    "bond.arcaneShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "精准的“无视30%防御力和法术抗性”、奥术的“法术抗性-1”怎么计算？",
+   "answer": "精准 3 人效果给受益者 DEF_PENETRATE / MAGIC_RESIST_PENETRATE 各 +0.3（ADDITION），是百分比穿透属性，上限 1，只在伤害计算时起作用，不会降低敌人面板。奥术 3 人效果：敌人每受到一次伤害，MAGIC_RESISTANCE 以 ADDITION -1，累计下限为 -(30+0.05×层数)，系数下限 -100；敌人法抗本身不低于 0（通用规则）。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_preci"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_arcane_power[enemy]"
+    },
+    {
+     "sourceId": "src-prts-shuzhi",
+     "ref": "DEF_PENETRATE/MAGIC_RESIST_PENETRATE/MAGIC_RESISTANCE 行"
+    }
+   ],
+   "evidence": "精准模板：AttributeModifierWithBB(DEF_PENETRATE, ADDITION, power_def_penetrate=0.3)。奥术敌方模板：ON_TAKE_DAMAGE 中 magic_resistance += magic_res_add(-1)，_minValueKey=magic_res_min，magic_res_min = -30 - 0.05×层数，下限 -100。",
+   "impact": "计算器：精准穿透按“有效防御×(1-0.3)”处理（通用伤害公式，C）；奥术减抗按 min(30+0.05L, 敌人法抗) 估算，并假设敌人在战斗中已被打满层（标注假设）。"
+  },
+  {
+   "id": "mech.stack.realtime",
+   "subjectIds": [
+    "bond.yanShip",
+    "bond.ursusShip",
+    "bond.lethaniaShip",
+    "bond.preciShip",
+    "bond.siracusaShip"
+   ],
+   "topic": "stacking",
+   "question": "战斗中层数上涨后，盟约加成会实时刷新吗？",
+   "answer": "多数盟约的属性加成会刷新。炎、乌萨斯、莱塔尼亚、精准、坚守、助力等模板在 ON_BUFF_TRIGGER 中重新读取当前层数（_checkDiffWithOldStoreCnt=true）并重算修饰器，所以战斗中叠的层数会反映到加成里；触发间隔由外层运行时决定，表里看不到。例外是叙拉古的攻速：在干员部署时按当时层数算出攻速和持续时间，之后不再变化，属于快照。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_yan"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_ursus"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa[buff]"
+    }
+   ],
+   "evidence": "叙拉古模板在 ON_BUFF_START 计算 real_duration 后创建 [buff]，[buff] 也在 ON_BUFF_START 计算 attack_speed，没有 ON_BUFF_TRIGGER 重算。",
+   "impact": "计算器：默认用战斗结束时的层数估算加成上限，用战斗开始时的层数估算下限；叙拉古攻速用部署时层数。"
+  },
+  {
+   "id": "mech.stack.global_cap",
+   "subjectIds": [],
+   "topic": "stacking",
+   "question": "盟约层数本身有没有上限？",
+   "answer": "未知。战斗模板没有对层数设上限；配置表的 descParamMax 多数为 0，只有概率类参数设了 max=1。层数存在服务器端，客户端读不到上限。上赛季（盟约）有玩家报告停在 999 层（D），本赛季没有核实。",
+   "status": "unknown",
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectDescParamDataDict"
+    },
+    {
+     "sourceId": "src-player-nga-45591289",
+     "ref": "上赛季 999 层截图帖（2025-11-15）"
+    }
+   ],
+   "evidence": "全部 bond 模板只对派生数值设 _maxValueKey（如 slow_max、ex_atk_scale_max），没有对 bond_stack_cnt 设上限。",
+   "impact": "计算器：层数输入不设硬上限；超过 999 时提示“可能存在 999 上限（上赛季玩家经验）”。"
+  },
+  {
+   "id": "mech.stack.per_battle_cap",
+   "subjectIds": [],
+   "topic": "stacking",
+   "question": "卫戍能力的“每回合至多叠加N层”和“每场战斗至多叠加N层”有区别吗？",
+   "answer": "从数据看没有区别。描述含“每场战斗至多”的 18 条全部使用参数 max_add_count_per_battle；含“每回合至多”的条目中有 51 条也用这个参数，另有少数条目用 max、max_layer 等别的参数，需要逐条看。每回合只有一场战斗，所以两种写法等价。这个上限按“每个卫戍能力实例（每名干员）每场战斗”计算；正直教官描述为“卫戍能力的叠层上限”，也印证这是干员级别的上限，不是盟约总层数的上限。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_01_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict"
+    },
+    {
+     "sourceId": "src-prts-record",
+     "ref": "策略 正直教官"
+    }
+   ],
+   "evidence": "统计 garrisonDataDict：描述含“每回合至多”的条目参数为 max_add_count_per_battle（51 条），描述含“每场战斗至多”的也只用 max_add_count_per_battle（18 条）。",
+   "impact": "计算器：每名干员每场战斗的卫戍叠层 = min(触发次数×每次层数, max_add_count_per_battle×修正)；“每回合”与“每场战斗”同等对待。"
+  },
+  {
+   "id": "mech.stack.cap_modifiers",
+   "subjectIds": [
+    "op.char_4098_vvana",
+    "op.char_4179_monstr",
+    "op.char_1045_svash2",
+    "strat.band_limit"
+   ],
+   "topic": "stacking",
+   "question": "薇薇安娜 +7、Mon3tr +30%、凛御银灰 +75% 的“叠层上限”具体指什么？",
+   "answer": "都是修改目标干员卫戍能力的“每场战斗叠层上限”（max_add_count_per_battle）。薇薇安娜向全场与自己有相同盟约的其他干员写入 max_add_count_per_battle_modify_add +7（精锐 +14）；Mon3tr 向周围八格（range x-4）写入 modify_factor +0.3（精锐 +0.6）；凛御银灰向身前一格的谢拉格或灵巧干员写入 modify_factor +0.75（精锐 +1.5）。多个来源用“加到共享黑板”的方式累加。未知部分：factor 与 add 的合成公式（推测为 上限×(1+Σfactor)+Σadd）以及取整方式，这些在编译代码里，客户端模板看不到。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_gar_effect_bondstackmax"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_gar_effect_bondstackmax[add]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_156_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_157_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_227_a"
+    }
+   ],
+   "evidence": "bondstackmax[add] 用 AddCharacterSharedBlackboard 累加 max_add_count_per_battle_modify_factor（取自 max_factor）和 _modify_add（取自 max_add）；garrison_156 带 max_add=7、use_global_range、filter_bond_by_self，garrison_157 带 max_factor=0.3、range_id=x-4，garrison_227 带 max_factor=0.75、range_id=1-1、filter_bond_ids=kjeragShip,skillfulShip。",
+   "impact": "计算器（假设）：修正上限 = floor(基础上限×(1+Σfactor)) + Σadd；对没有 max_add_count_per_battle 的能力不生效。界面标注“取整方式未知”。"
+  },
+  {
+   "id": "mech.stack.cap_modifiers_scope",
+   "subjectIds": [
+    "op.char_4098_vvana",
+    "op.char_4179_monstr",
+    "op.char_1045_svash2",
+    "equip.trap_1131_acarm131"
+   ],
+   "topic": "stacking",
+   "question": "叠层上限加成对装备（如多功能补剂“每场战斗最多12层”）或没有上限的特质有效吗？",
+   "answer": "很可能无效。多功能补剂用自己的黑板参数 temp_stack_count_max 判断上限，不读 max_add_count_per_battle 的修正值；“获得时”、“休整期”类特质由服务器结算，本来就没有每场战斗上限。这是根据模板结构做的推断，没有实测。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_equip_acarm131_global_buff"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_gar_effect_bondstackmax[add]"
+    }
+   ],
+   "evidence": "acarm131 模板：FilterByBlackboardValue(cur_temp_stack_count < temp_stack_count_max)，_maxValueKey=temp_stack_count_max；模板中没有引用 modify_factor/modify_add。",
+   "impact": "计算器：叠层上限修正只作用于带 max_add_count_per_battle 的战斗中卫戍能力。"
+  },
+  {
+   "id": "mech.stack.amiya_extra",
+   "subjectIds": [
+    "op.char_1037_amiya3"
+   ],
+   "topic": "stacking",
+   "question": "阿米娅“身前一格干员每次提升的层数额外+1（不受叠层上限影响）”怎么生效？",
+   "answer": "阿米娅给身前一格（range 1-1）的干员附加 garrison_235，原文是“通过卫戍能力或装备提升盟约层数时，每次提升的层数额外+1/+2（不受叠层上限影响）”，实现上调用 AutoChessAddCharacterExtraBondCnt，给目标增加 extra_cnt。所以额外层数只作用于该干员自己的卫戍能力和所携带装备造成的叠层，不消耗、也不受该干员的每场战斗上限。未知：(1) 基础叠层已达上限、本次被拦下时，+1 还会不会触发；(2) 对盟约效果本身产生的叠层（乌萨斯击倒、阿戈尔吞噬）是否生效；(3) 多名阿米娅指向同一干员时是否相加（Add 语义推测为相加）。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_gar_effect_ex_bond_cnt"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_114_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_235_a"
+    }
+   ],
+   "evidence": "garrison_114_a：battleRuneKey=give_garrison_to_front，give_garrison_id=garrison_235_a；garrison_235_a：key=act3autochess_gar_effect_ex_bond_cnt，extra_cnt=1；模板在 ON_BUFF_START/FINISH 中对目标执行 AutoChessAddCharacterExtraBondCnt(+/-)。",
+   "impact": "计算器（假设）：目标干员每次卫戍或装备叠层 +1（精锐 +2），在上限截断之后再加；上限已满后的触发不计。标注“未实测”。"
+  },
+  {
+   "id": "mech.stack.temp_layers",
+   "subjectIds": [
+    "bond.ursusShip",
+    "op.char_194_leto",
+    "op.char_4207_branch",
+    "op.char_4224_turdus",
+    "equip.trap_1131_acarm131"
+   ],
+   "topic": "stacking",
+   "question": "“临时层数”的生命周期是什么？算不算在加成和里程碑里？",
+   "answer": "临时层数通过 AutoChessAddBondStackCount(_isTemp=true) 在战斗中加入，来源有乌萨斯击倒、烈夏的战斗开始效果、多功能补剂（任意已激活盟约）。折桠和乌啾在 SERVER_BATTLE_FIN（文本写作“进入休整期时”）把部分临时层数转化为固定层数；照此推断，没有转化的临时层数会在战斗结束后清除。战斗中它应当计入当前层数（否则乌萨斯的击倒叠层没有意义），但没有直接证据。是否计入“每叠加25/100层”等里程碑：未知。",
+   "status": "inferred",
+   "confidence": "C",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_ursus"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_equip_acarm131_global_buff"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_184_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_21_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_13_a"
+    }
+   ],
+   "evidence": "garrison_184/21 的 eventType=SERVER_BATTLE_FIN，effectType=SERVER_CONVERT_TEMP_BOND(_BY_BOND_CHAR)；garrison_13 的 bond_add_as_tmp=1。客户端和 PRTS 都没有临时层数的正式定义。",
+   "impact": "计算器（假设）：临时层数只在当场战斗中计入属性加成；下回合层数 = 固定层数 + 已转化层数；里程碑只按固定层数计算。"
+  },
+  {
+   "id": "mech.stack.ursus_kill",
+   "subjectIds": [
+    "bond.ursusShip",
+    "op.char_4247_oxi"
+   ],
+   "topic": "stacking",
+   "question": "乌萨斯击倒叠的临时层数是多少？塔露拉的强化能叠加吗？",
+   "answer": "基础为 2 层，乌萨斯 6 人时为 4 层，在此基础上再加全局额外值。塔露拉写入的额外值是普通 +2 / 精锐 +4，6 人时也是 +2 / +4，即普通 4/6 层、精锐 6/8 层，与文本一致。写入方式是“新值大于旧值才覆盖”，所以多名塔露拉取最大值，不会相加。乌萨斯盟约这条叠层没有每场战斗上限参数。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_ursus"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_gar_effect_ursusexbondcnt"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_23_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_23_b"
+    }
+   ],
+   "evidence": "ursus 模板在 ON_TARGET_KILLED 中取 temp_bond_stack_cnt（2）或 [power]（4），再加全局 ursus_extra_bond_stack_cnt[...]；ursusexbondcnt 模板仅在 ex_bond_cnt > 全局值时执行 AddGlobalBlackboard(_overwrite=true)。",
+   "impact": "计算器：每次击倒的临时层数 = (6人?4:2) + max(塔露拉额外值)；击倒数需要用户估计。"
+  },
+  {
+   "id": "mech.stack.no_stack_phases",
+   "subjectIds": [],
+   "topic": "stacking",
+   "question": "联防阶段和领袖轮能叠层吗？",
+   "answer": "不能。PRTS 帮助页写明联防阶段不能叠层、领袖轮无法通过战斗内效果叠层；规程主页的联防说明也写了“该阶段不能叠加层数”。帮助页修订于 2026-10-28，早于规程开服，领袖轮这一条尚未在规程中复核。",
+   "status": "inferred",
+   "confidence": "C",
+   "sources": [
+    {
+     "sourceId": "src-prts-help",
+     "ref": "作战阶段/联防阶段（rev 444025，早于规程）"
+    },
+    {
+     "sourceId": "src-prts-main",
+     "ref": "联防说明"
+    }
+   ],
+   "evidence": "raw/help.wiki 第165、182行；raw/guicheng.wiki 第631行。",
+   "impact": "计算器（已实现）：回合推演的最后一回合是领袖轮，只计休整期叠层。联防阶段是每回合作战阶段之后的一段，不单独占回合，不影响按回合的估算。"
+  },
+  {
+   "id": "mech.stack.invest",
+   "subjectIds": [
+    "bond.investShip"
+   ],
+   "topic": "stacking",
+   "question": "投资人“获得时类特质每次触发2次”覆盖什么范围？",
+   "answer": "这是服务器效果 bond_layer_char_garrison_bonus(event=SERVER_GAIN, count=2，100 层时 count=3)，作用于所有干员的“获得时”（SERVER_GAIN）类卫戍能力，不限投资人成员。激活条件是场上加整备区共 3 名投资人（BOARD_AND_DECK）。“触发 2 次”指整条效果执行两遍（例如“【炎】层数+2”实际 +4），这是按文本推断；服务器代码不可见。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_invest"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.investShip"
+    },
+    {
+     "sourceId": "src-prts-record",
+     "ref": "盟约记录页（与解包文本一致）"
+    }
+   ],
+   "evidence": "effectBuffInfoDataDict.bondeffect_invest = [{key: bond_layer_char_garrison_bonus, layer:0, event:SERVER_GAIN, count:2}, {..., layer:100, count:3}]。",
+   "impact": "计算器：投资人激活时，获得时类数值 ×2（≥100 层 ×3），标注“服务器逻辑，未实测”。"
+  },
+  {
+   "id": "mech.interaction.invest_lisa",
+   "subjectIds": [
+    "bond.investShip",
+    "op.char_358_lisa",
+    "strat.band_gain"
+   ],
+   "topic": "interaction",
+   "question": "铃兰（触发身前干员的“获得时”效果）和投资人同时生效时，会被乘2吗？策略“御守之力”呢？",
+   "answer": "未知。铃兰的能力是服务器效果 SERVER_TRIGGER_ANOTHER(scope=front, event=SERVER_GAIN)，精锐为 SERVER_TRIGGER_FRONT_COUNT(count=2)；御守之力是 skill_trigger_garr_event(event=SERVER_GAIN, count=1)。投资人的倍数是否作用于这类“代为触发”，取决于服务器实现，客户端数据无法判断。上赛季有玩家把“铃兰放在投资人收益干员后面”当作叠层手段（D，且没有明确说是否乘倍）。",
+   "status": "unknown",
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_77_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_77_b"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.aceffect_band_97"
+    },
+    {
+     "sourceId": "src-player-bahamut-12524",
+     "ref": "上赛季电表倒转介绍（2026-06-28）"
+    }
+   ],
+   "evidence": "三者都写 event=SERVER_GAIN，倍数规则在服务器端。",
+   "impact": "计算器（保守假设）：铃兰和御守之力触发按 1 次计，不乘投资人倍数；计算器没有提供切换开关，按未知处理。"
+  },
+  {
+   "id": "mech.interaction.strategy_replace",
+   "subjectIds": [
+    "strat.band_kazimier",
+    "strat.band_siracusa",
+    "strat.band_victoria",
+    "strat.band_egir",
+    "strat.band_sargon",
+    "strat.band_yan2",
+    "strat.band_kjerag2",
+    "bond.kazimierzShip",
+    "bond.siracusaShip",
+    "bond.victoriaShip",
+    "bond.egirShip",
+    "bond.sargonShip",
+    "bond.yanShip",
+    "bond.kjeragShip"
+   ],
+   "topic": "interaction",
+   "question": "部分策略写着“<在场6名…>效果替换为…”，是怎么实现的？",
+   "answer": "通过 auto_chess_effect_replace 整体替换盟约效果 ID：骑士团长 卡西米尔 _2→旧版；量体裁衣 叙拉古 _2→旧版；自发制造 维多利亚 旧版→_2（6 人效果变为技能后共享装备，持续 30+0.1×层数 秒，至多 200 秒）；猎人战法 阿戈尔 旧版→_2（6 人效果变为召唤整备区阿戈尔，至多 3 名）；沙洲梦魇 萨尔贡 _2→旧版；黑白相易 炎 _2→旧版；不融信念 谢拉格 _2→旧版。替换的是整个效果，而 3 人效果的数值多数与默认版相同。数据库 bonds.json 只收录了默认效果。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.aceffect_band_62"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.aceffect_band_66"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.aceffect_band_67"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_victoria_2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_egir_2"
+    }
+   ],
+   "evidence": "effectBuffInfoDataDict 中 aceffect_band_62/65/66/67/68/69/83/104 的 key=auto_chess_effect_replace，blackboard 为 {原效果ID: 新效果ID}。",
+   "impact": "数据/计算器：需要把替换版效果（bondeffect_*_2 或旧版）的参数加入数据库，并在选定策略后切换；建议 lead 在 build_data 中补充。"
+  },
+  {
+   "id": "mech.interaction.multiplayer_enemy_side",
+   "subjectIds": [
+    "bond.yanShip",
+    "bond.arcaneShip",
+    "bond.lethaniaShip",
+    "bond.siracusaShip"
+   ],
+   "topic": "interaction",
+   "question": "多人同区作战（联防、领袖轮）时，作用于敌人的盟约效果按谁的层数算？",
+   "answer": "敌人侧的效果模板（炎的损伤恢复、奥术减抗、莱塔尼亚召唤、叙拉古 6 人异常伤害）使用 _useMaxBondStackCntInCurArea / _useMaxBondCharCntInCurArea。按字段名推断，取当前区域内各玩家中最高的层数或人数。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_yan[enemy]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_arcane_power[enemy]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_lethania[summoner]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa_power[enemy]"
+    }
+   ],
+   "evidence": "上述模板的 AutoChessAssignBondStackCntToBB/CharCntToBB 节点带 _useMaxBondStackCntInCurArea=true 或 _useMaxBondCharCntInCurArea=true；干员侧模板为 false。",
+   "impact": "计算器：单人计算不受影响；多人模式下，敌方减益按队伍最高层数显示（推断）。"
+  },
+  {
+   "id": "mech.activation.timing",
+   "subjectIds": [],
+   "topic": "activation",
+   "question": "“已激活”在什么时刻判定？6 人进阶效果什么时候生效？",
+   "answer": "战斗类盟约（activeType=BATTLE）的效果在单位部署时挂上：每个单位在 ON_BUFF_START 检查自己是否属于该盟约（含调和），以及 6 人进阶条件（bond_char_cnt ≥ power_bond_char_cnt）。之后不再随场上人数变化重新判定，卡西米尔、阿戈尔替换版的文本“不改变当前盟约的激活状态”与此一致。“使已激活的【X】层数+N”类能力只对已激活的盟约叠层。休整期结束时的各种效果（助力 +2/+4 等）与最终站位、激活结算谁先谁后：未知，属于服务器逻辑。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_yan"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_ursus"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_kazimierz"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict"
+    }
+   ],
+   "evidence": "所有核心盟约模板都在 ON_BUFF_START 中用 AutoChessAssignBondCharCntToBB(_condType=GE) 决定是否 CreateBuff(*_power)；bondInfoDict 中 activeType 为 BATTLE、ALL（投资人/奇迹/远见）或 MANI（调和）。",
+   "impact": "计算器：激活状态与 6 人状态按休整期结束时的场上阵容计算，战斗中不变。"
+  },
+  {
+   "id": "mech.activation.distinct",
+   "subjectIds": [],
+   "topic": "activation",
+   "question": "激活人数里，重复的同名干员算几个？",
+   "answer": "6 人进阶条件的文本写的是“在场6名不同的【X】干员”，节点带 _filterCount=true，推断按不同干员计数。3 人基础激活的文本没有“不同”二字，同名干员是否重复计数：未知。",
+   "status": "unknown",
+   "confidence": "C",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_yan"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.yanShip"
+    },
+    {
+     "sourceId": "src-prts-record",
+     "ref": "盟约记录页（与解包文本一致）"
+    }
+   ],
+   "evidence": "AutoChessAssignBondCharCntToBB 的 _filterCount 含义没有文档；文本只有 6 人效果写明“不同”。",
+   "impact": "计算器（假设）：基础激活与 6 人进阶都按不同干员计数，这是保守做法。"
+  },
+  {
+   "id": "mech.activation.deck",
+   "subjectIds": [
+    "bond.investShip",
+    "bond.miraShip",
+    "bond.visiShip",
+    "bond.suntShip"
+   ],
+   "topic": "activation",
+   "question": "哪些盟约可以用整备区干员激活？",
+   "answer": "投资人、奇迹、远见的 activeCondition=BOARD_AND_DECK（场上加整备区），activeType=ALL，休整期也生效。绝技为 BOARD_ALL_CHESS：任何精锐状态的场上干员都计数，2 人与 5 人两档。其余盟约只看场上（BOARD）。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.investShip"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.suntShip"
+    },
+    {
+     "sourceId": "src-prts-record",
+     "ref": "盟约记录页（与解包文本一致）"
+    }
+   ],
+   "evidence": "bondInfoDict 字段 activeCondition / activeType。",
+   "impact": "计算器：激活人数 = 场上同盟约不同干员数，三个经济盟约再加上整备区。"
+  },
+  {
+   "id": "mech.activation.mani",
+   "subjectIds": [
+    "bond.maniShip",
+    "op.char_616_pithst"
+   ],
+   "topic": "activation",
+   "question": "调和“使场上核心盟约的激活人数+1”具体怎么算？",
+   "answer": "部分确认。调和对应的效果是 other_bond_add_trigger_cnt(count=1)，属于服务器结算。所有核心盟约的战斗模板在筛选受益者时都带 _considerManiShip=true，所以调和干员确实享受已激活核心盟约的效果（B）。未知：+1 是否同时作用于场上所有核心盟约；能否把 5 人补成 6 人以触发进阶；能否把 2 人补成 3 人来激活。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_mani"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.maniShip"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_yan"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_ursus"
+    }
+   ],
+   "evidence": "bondInfoDict.maniShip：activeType=MANI，activeCount=1，noStack=true；各模板的 AutoChessFilterCharacterBondIds 带 _considerManiShip=true。",
+   "impact": "计算器（假设）：调和让每个已有成员的核心盟约人数 +1，可以凑满 3 人激活，但不计入“6名不同”的进阶条件；界面提供开关。"
+  },
+  {
+   "id": "mech.deploy.order",
+   "subjectIds": [],
+   "topic": "deployment",
+   "question": "作战开始时的部署顺序是什么？",
+   "answer": "按 PRTS 帮助页：先部署干员，再部署召唤物，顺序为从上到下，同一行从左到右；第一名干员前有约 3 秒延迟。多人模式下右侧场地的玩家，方向相关的效果和部署顺序左右镜像。这条规则自“盟约 下半”（2026-03-14）起生效，帮助页修订早于规程，尚未在规程中复核。",
+   "status": "inferred",
+   "confidence": "C",
+   "sources": [
+    {
+     "sourceId": "src-prts-help",
+     "ref": "作战阶段/联防阶段（rev 444025，早于规程）"
+    }
+   ],
+   "evidence": "raw/help.wiki 第89~91行、第184行。",
+   "impact": "计算器：按 (行, 列) 字典序模拟部署；右侧玩家把列号镜像。"
+  },
+  {
+   "id": "mech.deploy.front_tile",
+   "subjectIds": [
+    "op.char_1037_amiya3",
+    "op.char_1045_svash2",
+    "op.char_4179_monstr",
+    "bond.egirShip"
+   ],
+   "topic": "deployment",
+   "question": "“身前一格”“周围八格”指哪些格？",
+   "answer": "“身前一格”在模板里是 rangeId=1-1，即单位朝向方向上相邻的一格（阿戈尔吞噬、阿米娅、凛御银灰都用 1-1）。“周围八格”是 range x-4（Mon3tr、维多利亚替换版的共享装备都用它）。朝向规则：右侧场地镜像（C）；玩家能否自行改变朝向：未知。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_egir"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_victoria_power[share_equip]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_227_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_157_a"
+    },
+    {
+     "sourceId": "src-prts-help",
+     "ref": "作战阶段/联防阶段（rev 444025，早于规程）"
+    }
+   ],
+   "evidence": "garrison_227_a range_id=1-1；garrison_157_a range_id=x-4；阿戈尔 CreateBuffInRange _rangeId=1-1（装备版为 x-5）。",
+   "impact": "计算器：位置类效果按朝向右侧计算“身前”（左侧玩家），右侧玩家镜像。"
+  },
+  {
+   "id": "mech.deploy.egir_devour",
+   "subjectIds": [
+    "bond.egirShip"
+   ],
+   "topic": "deployment",
+   "question": "阿戈尔吞噬的细节：吞谁、拿到什么、能否连锁？",
+   "answer": "战斗开始（ON_AUTO_CHESS_MODE_CHANGED）时，每名阿戈尔对身前一格的友方单位施加吞噬标记。被吞者受到 5000 点物理伤害；阿戈尔获得被吞者的原始攻击力（作为最终加算）和阻挡数（直接加算），生命值只有在特殊装备标记下才获得。吞噬时还会对被吞者执行一次 AutoChessTriggerGarrisonAbility；本效果黑板带 bond_add_type=by_charlevel，推断这一步就是“叠加等于被吞噬者等阶的层数”，而不是触发被吞者自己的卫戍能力（未确认）。同一目标有防重复标记。连锁吞噬时，后吞者拿到的是前者的“原始”攻击力，推断不含前者吞来的部分。阿戈尔之间谁先吞，文本写的是“优先更靠左和靠上”，左和上谁优先、是否等同于部署顺序：未知（上赛季攻略称按靠左靠下，与当时的部署顺序一致，D）。补充（解包模板 buff_template_autochess_subset.json，act1autochess_bond_eff_egir 与 [eat_mark]）：① 连锁：被吞者如果也是【阿戈尔】（含【调和】干员，过滤节点 _considerManiShip=true），吞噬会沿它的朝向继续，它身前一格的干员也被吞；新标记的来源仍是最初发起吞噬的阿戈尔，所以按模板整条链被吞者的原始攻击力与阻挡数都加到链头。但多名阿戈尔谁先吞未知，链中间的阿戈尔若先吞，属性会落在它身上。② 层数：每名被吞者叠加一次等于其等阶的层数（egir_bond_added 防重复）。③ 【调和】干员在阿戈尔激活时也带有吞噬效果：会吞身前的干员，也走复活判定；它能否让“6名不同”成立仍未知。④ 复活：被吞造成的死亡同样走复活判定；计数是每名玩家一侧一个全局计数（free_respawn_cnt_a / _b），本赛季上限 3，按被击倒的先后；复活通过“下次部署免费”的卡牌效果实现，并继承共享黑板，吞来的攻击力与阻挡应当保留（推断：_donotInheritBlackboard=false）。⑤ eat_calculated 是被吞者身上的计数（每被吞一次 +1），用于防止重复吞噬，具体判定在编译代码里，客户端看不到。⑥ 多名阿戈尔谁先吞：模板中没有排序键，未知。玩家实测（B 站视频字幕，玩家经验，未经本站实测）：① 吞噬队列的开头会吞掉后面所有干员，靠后的干员受到多次分开计算的 5000 点伤害，从头到尾为 5000、10000、15000……，所以末端血量高的也会被吃死（BV1dLWy6VEwb 04:15；BV1BeWm6ZEX9 07:56）。② 吞噬伤害实际是“物理流失”，无视防御、减伤、闪避；被吃前一瞬的生命值高于所受伤害就不会被击倒；从部署到吞噬之间也能触发“战斗时”类叠层（BV1dLWy6VEwb 03:29–04:00）。③ 开战按最左一列从上到下、再往右一列部署，阿戈尔优先吃先部署的（BV1dLWy6VEwb 03:06 慢放；BV1BeWm6ZEX9 06:50）。站位模拟器作者给出的环形规则：面对面互吃时左吃右、上吃下（作者注明未演示）；4 人 2×2 成环时左上角吃所有人；环外一人面向环内可吃完整个环（BV1PvWy6hEut 03:07–03:32）。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_egir"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_egir[eat_mark]"
+    },
+    {
+     "sourceId": "src-prts-record",
+     "ref": "盟约记录页（与解包文本一致）"
+    },
+    {
+     "sourceId": "src-player-jiyx-144510",
+     "ref": "上赛季阿戈尔攻略：吞人先靠左靠下"
+    },
+    {
+     "sourceId": "src-bili-BV1dLWy6VEwb",
+     "ref": "视频字幕 03:06–04:30"
+    },
+    {
+     "sourceId": "src-bili-BV1BeWm6ZEX9",
+     "ref": "视频字幕 06:42–08:21"
+    },
+    {
+     "sourceId": "src-bili-BV1PvWy6hEut",
+     "ref": "视频字幕 03:07–03:32"
+    }
+   ],
+   "evidence": "eat_mark：AssignAttributeRawDataIntoBlackboard(ATK/BLOCK_CNT) 写入吞噬者共享黑板 egir_bond_atk/egir_bond_block_cnt；FixedValueDamage(PHYSICAL, damage_value=5000)；FilterByCharacterSharedBlackboard(egir_band_equip_extra) 控制是否加 HP。",
+   "impact": "计算器（已实现）：吞噬按“谁站在哪名阿戈尔身前”安排，吞噬方叠加被吞者等阶的层数。只安排场上 6 名不同阿戈尔时的“阿戈尔吞阿戈尔”（至多 3 次，被吞的一方复活）；吞其他干员会让它这场无法作战，属于战斗取舍，计算器不做战斗模拟，不安排。吞来的攻击力与阻挡数没有计算；阿戈尔之间的吞噬先后与连锁未建模。"
+  },
+  {
+   "id": "mech.deploy.kazimierz_counter",
+   "subjectIds": [
+    "bond.kazimierzShip"
+   ],
+   "topic": "deployment",
+   "question": "卡西米尔“每次有干员部署时攻击力+20%”怎么计数？部署顺序有影响吗？",
+   "answer": "每当一个单位的盟约环境 buff 启动（即部署或再部署），全局计数 kazimierz_born +1，所有卡西米尔干员在触发时按 0.2×计数 重算攻击力（MULTIPLIER），上限 (50+1×层数)%。先部署的卡西米尔也能吃到之后的部署，所以部署顺序不影响最终值。0 层时 3 次部署（+60%）就超过 50% 上限，层数实际上决定的是上限。召唤物是否计数：未知（取决于召唤物是否带这个环境 buff）。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_kazimierz"
+    }
+   ],
+   "evidence": "ON_BUFF_START：AddGlobalBlackboard(kazimierz_born, channel=CHARACTER, +1) 位于盟约成员筛选之前；ON_BUFF_TRIGGER：atk = atk_when_born×kazimierz_born，_maxValueKey=real_max_atk_when_born。",
+   "impact": "计算器：卡西米尔攻击力加成 = min(0.2×部署数, 0.5+0.01×层数)，一般直接取上限。"
+  },
+  {
+   "id": "mech.deploy.position_traits",
+   "subjectIds": [],
+   "topic": "deployment",
+   "question": "部署顺序会影响“身前/身后一格”类卫戍能力吗？",
+   "answer": "未知。“身前/身后”按棋盘格子和朝向判定，与部署顺序无关（B，range 1-1）。但“战斗开始时”触发的位置类能力，执行时目标格的单位是否已经部署完毕，取决于事件时序：吞噬和战斗开始类能力挂在 ON_AUTO_CHESS_MODE_CHANGED 上，推测在全部部署完成之后，没有实测。",
+   "status": "unknown",
+   "confidence": "C",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_gar_event_battlestart"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_egir"
+    },
+    {
+     "sourceId": "src-prts-help",
+     "ref": "作战阶段/联防阶段（rev 444025，早于规程）"
+    }
+   ],
+   "evidence": "gar_event_battlestart 只在 ON_AUTO_CHESS_MODE_CHANGED 中调用 AutoChessTriggerGarrisonAbility；模式切换与逐个部署的先后在编译代码中。",
+   "impact": "计算器（假设）：战斗开始类位置效果在全部单位就位后结算。"
+  },
+  {
+   "id": "mech.other.prd",
+   "subjectIds": [
+    "bond.indomShip"
+   ],
+   "topic": "other",
+   "question": "不屈的“有概率立即重新部署”是纯随机吗？",
+   "answer": "不是纯随机。模板用的是 DicePRD（伪随机分布，带 _prdKey），连续失败会提高下一次的实际概率。名义概率 (18+0.4×层数)%；PRD 的具体参数在编译代码里，客户端看不到。其他概率效果（迅捷、伊比利亚弹射、叙拉古异常、莱塔尼亚乐部）用的是普通 Dice。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_indom[lowland]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_swift"
+    }
+   ],
+   "evidence": "indom[lowland]：DicePRD(_probKey=real_prob, _prdKey=act1autochess_bond_eff_indom[lowland])；swift：Dice(_probKey=real_prob)。",
+   "impact": "计算器：期望值按名义概率计算；说明不屈的方差小于纯随机。"
+  },
+  {
+   "id": "mech.other.hidden_cooldowns",
+   "subjectIds": [
+    "bond.siracusaShip",
+    "bond.iberiaShip",
+    "bond.steadShip"
+   ],
+   "topic": "other",
+   "question": "盟约效果有没有文本里没写的内部冷却？",
+   "answer": "有。叙拉古 6 人的随机异常，每名干员每 0.2 秒最多判定一次（create_cd=0.2，文本没写）。伊比利亚：同一来源对同一目标每 0.2 秒最多挂一次持续伤害或弹射（enemy_cd 0.2 秒），持续伤害按来源分开叠层（independentCharacterSource），每个来源最多 10 层。坚守反伤每 0.2 秒最多一次，这一条文本写了。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa_power"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_iberia[enemy]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_stead[ex]"
+    }
+   ],
+   "evidence": "siracusa_power：EnsureBlackboardDefaultValue(create_cd=0.2) + AssignPlayTimeToBB next_time；iberia[enemy]：CreateBuff(enemy_cd, lifeTime 0.2, 按 MODIFIER_SOURCE 区分)，[dot] maxStackCnt=10、independentCharacterSource=true。",
+   "impact": "计算器：高攻速单位的触发次数按 min(攻击次数, 时长/0.2) 计算。"
+  },
+  {
+   "id": "mech.other.server_side",
+   "subjectIds": [
+    "bond.investShip",
+    "bond.miraShip",
+    "bond.visiShip",
+    "bond.deputShip",
+    "bond.maniShip"
+   ],
+   "topic": "other",
+   "question": "哪些机制完全在服务器端，客户端数据无法验证？",
+   "answer": "所有 SERVER_* 事件类卫戍能力（获得时、进入休整期时、休整期结束时、出售、刷新），以及外层效果 key：bond_layer_gain_coin（远见每10层2资金）、bond_goods_disc_tier2（远见降价）、bond_refresh_shop_next_free（奇迹免费刷新）、bond_layer_shop_same_tier、bond_layer_char_garrison_bonus（投资人）、bond_activated_add_layer（助力）、other_bond_add_trigger_cnt（调和）、bond_layer_added_reward_equip（每N层奖励装备）。这些效果的阈值与次数可以从配置读到，但执行顺序、跨阈值时是否多次发放、是否计入临时层数，都只能靠实测确认。",
+   "status": "unknown",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict"
+    }
+   ],
+   "evidence": "这些 key 在 buff_template_data.json 中均不存在（已检索），客户端只有参数。",
+   "impact": "计算器：经济类结果只给“配置值 × 次数”的估算，执行顺序标注未知。"
+  },
+  {
+   "id": "mech.other.hotfix_review",
+   "subjectIds": [],
+   "topic": "other",
+   "question": "同一提交中的 AutoChess 热修 lua 是否改动了数值？",
+   "answer": "没有。除 P0 已审的 5 个外，又审阅了 13 个：DataBridgeMultiPlayer、LevelEnemyManager、MainGameInHelpBattle、MapAreaManager、StepModeManager、DragState、Shop、Util、BuffTile、RemovableSharedRandomTileGlobalBuff、SwitchableMultiEffectByBuffStackCnt、UICharTabGroupInAutochess、Act1VAutochessTutorial。内容都是空引用防护、观战分层、助战状态同步、商店备用干员、装备面板、教程、特效显示等，没有修改盟约、装备、卫戍能力的数值。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "[uc]lua/hotfixes/AutoChess*Hotfixer.lua"
+    }
+   ],
+   "evidence": "原文存于 raw/gamedata/hotfixes/。",
+   "impact": "无需修正数据。"
+  },
+  {
+   "id": "mech.bond.yan",
+   "subjectIds": [
+    "bond.yanShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 炎 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "【炎】干员攻击力 +(23+0.9×层数)%，为 MULTIPLIER，战斗中随层数刷新。6 人效果：每次攻击附带 6% 攻击力的随机元素损伤（与层数无关；额外伤害类攻击不会再次触发）；全场敌人的损伤冷却恢复速度 EP_BREAK_RECOVER_SPEED 以 MULTIPLIER +(40+0.3×层数)%，上限 +1000%，多人同区时取最高层数。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_yan"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_yan_power"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_yan[enemy]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_yan_2"
+    }
+   ],
+   "evidence": "AttributeModifierWithBB(ATK, MULTIPLIER, atk_final=atk_base+atk_per_stack×L)；yan_power 在 ON_AFTER_OUTPUT_DAMAGE 中过滤 attackType=ADDITION 后 ApplyElementDamage(ex_atk_scale)。",
+   "impact": "计算器：攻击力百分比并入 Σpct。"
+  },
+  {
+   "id": "mech.bond.sargon",
+   "subjectIds": [
+    "bond.sargonShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 萨尔贡 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "3 人效果（萨尔贡干员开启技能时，全体萨尔贡攻速 +12，至多 +300，持续 5+0.22×层数 秒）的战斗模板 act3autochess_bond_eff_sargon 不在解包的 buff_template_data.json 中，修饰器类型未知；上赛季同类模板是 ATTACK_SPEED ADDITION，可叠 25 次。6 人效果（流沙）：迟钝 (20+0.025×层数)%，上限 60%，技能期间 ×2，作用为 SLOW_DOWN/MOVE_SPEED/ATTACK_SPEED 的 MULTIPLIER 负值；法术伤害 (5000+25×层数) 每 5 秒一次并束缚 1 秒，技能期间额外每秒 (800+4×层数)。",
+   "status": "inferred",
+   "confidence": "C",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_sargon_power"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_sargon_power[tile_buff][slow]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_sargon_power[tile_buff][mag_damage]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#slow_down_internal"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_sargon_2"
+    }
+   ],
+   "evidence": "已全文检索：act3autochess_bond_eff_sargon 不存在；act2autochess_bond_eff_sargon[buff]（上赛季）为 ADDITION×min(层,25)。",
+   "impact": "计算器（假设）：攻速 +12×min(技能开启次数,25)，按 ADDITION 处理；持续时间 5+0.22L 秒。"
+  },
+  {
+   "id": "mech.bond.victoria",
+   "subjectIds": [
+    "bond.victoriaShip",
+    "strat.band_victoria"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 维多利亚 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "默认效果（act1 模板）：携带至少 1 件装备的维多利亚干员伤害倍率 (125+0.8×层数)%，为输出 DamageScale，与攻击力相乘；装备数在部署时判定。6 人效果：攻击力 MULTIPLIER +0.4×装备数 +0.4×进阶装备数（进阶装备合计 +80%），与层数无关。每叠加 25 层获得维式重锤，由服务器发放。选择策略“自发制造”后替换为 _2 版。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_victoria"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_victoria"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.victoriaShip"
+    }
+   ],
+   "evidence": "ON_BUFF_START：equip_cnt=0 时 FinishBuff；ON_OUTPUT_DAMAGE：DamageScale(real_damage_scale)；ON_BUFF_LATE_ENABLE：power_atk = equip_cnt×0.4 + golden_equip_cnt×0.4，MULTIPLIER。",
+   "impact": "计算器：维多利亚伤害 = 攻击力×技能倍率×(1.25+0.008L)；6 人攻击力 % 并入 Σpct。"
+  },
+  {
+   "id": "mech.bond.kjerag",
+   "subjectIds": [
+    "bond.kjeragShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 谢拉格 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "谢拉格干员造成伤害时乘 DamageScale：目标寒冷或冻结时为 (135+1×层数)%，否则为 125%，二选一。每 100 层获得不融冰（服务器）。6 人：召唤雪山巨人 enemy_9024_acsgnt，属性怎样随层数成长不在模板里，未知。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_kjerag"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_kjerag_power"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_kjerag_2"
+    }
+   ],
+   "evidence": "IfElse(CheckAbnormalFlags[COLD,FROZEN]) → DamageScale(real_ex_damage_scale) / DamageScale(base_damage_scale)；SummonEnemyWithRuntimeRoute(enemy_9024_acsgnt)。",
+   "impact": "计算器：谢拉格伤害倍率按目标状态取值；雪山巨人只做文字说明。"
+  },
+  {
+   "id": "mech.bond.egir",
+   "subjectIds": [
+    "bond.egirShip",
+    "strat.band_egir"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 阿戈尔 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "阿戈尔干员生命值 MULTIPLIER +(35+1×层数)%。吞噬：获得被吞者原始攻击力（FINAL_ADDITION）和阻挡数（ADDITION），并叠加等于被吞者等阶的层数（细节见 mech.deploy.egir_devour）。6 人（默认版）：前 3 名被击倒的阿戈尔干员下次部署的再部署时间和费用归零，即“立刻复活”，按玩家侧计数。选择策略“猎人战法”后替换为 _2 版（召唤整备区阿戈尔）。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_egir"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_egir[max_hp]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_egir[eat_mark]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_egir"
+    }
+   ],
+   "evidence": "[max_hp]：MAX_HP MULTIPLIER；主模板 ON_OWNER_FINISH：全局 free_respawn_cnt_a/b < 3 时 CreateCardBuff(UNTIL_NEXT_SPAWN, respawn_time=0, cost_scale=0)。",
+   "impact": "计算器：阿戈尔 HP% 并入 Σpct；吞噬攻击力在乘算之后直接加。"
+  },
+  {
+   "id": "mech.bond.siracusa",
+   "subjectIds": [
+    "bond.siracusaShip",
+    "strat.band_siracusa"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 叙拉古 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "叙拉古干员部署时获得攻速 ADDITION +(25+0.8×层数)，持续 (32+0.4×层数) 秒，两者都按部署时层数快照。6 人：攻击时 30% 概率随机附加 6 种异常之一（晕眩、恐惧、诱导、寒冷、麻痹、坠落），持续 (1+0.0018×层数) 秒，内部冷却 0.2 秒；目标有 ≥2 种异常时，每秒对其自身及半径 1.1 内造成 (800+10×层数) 真实伤害。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa[buff]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa_power"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#abnormal_buff[random_creator]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa_power[enemy]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_siracusa_2"
+    }
+   ],
+   "evidence": "[buff] ON_BUFF_START：ATTACK_SPEED ADDITION；power：Dice(prob=0.3)、create_cd=0.2；abnormal_buff[random_creator] 从 STUNNED/FEARED/ATTRACTED/COLD/PALSY/GROUND_BOUND 中随机。",
+   "impact": "计算器：攻速按部署时层数算；持续时间短于战斗时长时按占比折算。"
+  },
+  {
+   "id": "mech.bond.kazimierz",
+   "subjectIds": [
+    "bond.kazimierzShip",
+    "strat.band_kazimier"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 卡西米尔 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "攻击力 MULTIPLIER +20%×部署次数，上限 (50+1×层数)%（计数方式见 mech.deploy.kazimierz_counter）。6 人：卡西米尔干员开启技能或部署后 30 秒内（技能开启时刷新），攻击附带 65% 攻击力的真实伤害（与层数无关）；地面卡西米尔被击倒时离场，并召唤整备区最右侧的卡西米尔干员（模板参数 buildableType=MELEE）。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_kazimierz"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_kazimierz_power"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_kazimierz_power[ex_damage]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_kazimierz_power[switch]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_kazimierz_2"
+    }
+   ],
+   "evidence": "[ex_damage]：AdvancedApplyDamage(PURE, ex_atk_scale=0.65)，durationKey=ex_damage_duration=30；[switch]：AutoChessMarkSwitchWithHand(RIGHT, bondId=kazimierzShip, buildableType=MELEE)。",
+   "impact": "计算器：攻击力加成通常直接取上限 0.5+0.01L。"
+  },
+  {
+   "id": "mech.bond.ursus",
+   "subjectIds": [
+    "bond.ursusShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 乌萨斯 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "攻击力 MULTIPLIER +(35+0.75×层数)%，生命值 MULTIPLIER +(10+0.3×层数)%，战斗中随层数（含临时层数，推断）刷新。击倒时叠临时层数（见 mech.stack.ursus_kill）。6 人：受到伤害的 (15+0.05×层数)%（上限 100%）被减免，转为 10 秒内平均流失的真实伤害，伤害来源死亡后停止流失；按过滤节点推断，受到的真实伤害不参与转化；被阻挡的敌人每秒受到 (50+0.25×层数)% 攻击力的法术伤害。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_ursus"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_ursus_power"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_ursus_power[bleed]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_ursus_power[block_enemy]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_ursus"
+    }
+   ],
+   "evidence": "power ON_TAKE_DAMAGE：DamageScale(isOneMinus, damage_one_minus_final) → bleed_value=|delta|/10，[bleed] 10 次×1 秒 PURE，CheckUnitAlive(BUFF_SOURCE)。",
+   "impact": "计算器：6 人减伤按“延迟伤害”处理，总伤害不变，只是摊开到 10 秒，来源死亡则剩余部分免除。"
+  },
+  {
+   "id": "mech.bond.iberia",
+   "subjectIds": [
+    "bond.iberiaShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 伊比利亚 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "伊比利亚干员或炼金单元造成伤害时（额外伤害类不触发，同一来源对同一目标冷却 0.2 秒）给目标叠持续法术伤害：每秒 (11+0.06×层数)% 来源攻击力 × 层数，按来源分开，每个来源最多 10 层，持续 10 秒，叠满时刷新时间。6 人：持续伤害 ×2；目标移速以 FINAL_SCALER -4%/层，最多 20 层（-80%）；20% 概率弹射，对周围随机一名其他敌人造成 300% 攻击力的法术伤害（概率与层数无关）。弹射半径：模板节点常量为 1.0，配置另有 range_radius=1.7，实际取哪个未知。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_iberia[enemy]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_iberia[enemy][dot]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_iberia"
+    }
+   ],
+   "evidence": "[enemy]：CreateBuff([dot], STACK, maxStackCnt=10, independentCharacterSource)；is_power 时 CreateBuff([speed], MOVE_SPEED FINAL_SCALER, maxStackCnt=20)；[dot] 中 is_power 时 dot_atk_scale_final 自加一次（×2）。",
+   "impact": "计算器：单来源持续伤害 DPS 上限 = 10×(0.11+0.0006L)×ATK×(6人?2:1)，未计法抗。"
+  },
+  {
+   "id": "mech.bond.lethania",
+   "subjectIds": [
+    "bond.lethaniaShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 莱塔尼亚 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "莱塔尼亚干员和莱塔尼亚召唤物攻击力 MULTIPLIER +(30+1×层数)%。敌人被击倒时召唤“一个小节”（概率 100%，上限 10 个）。6 人：(30+0.1×层数)%（上限 100%）改为召唤“一个乐部”，召唤上限 20 个，我方干员被击倒时也召唤；乐部在场时的攻速加成不在模板中，类型未知。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_lethania"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_lethania[summoned]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_lethania[summoner]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_lethania"
+    }
+   ],
+   "evidence": "主模板与 [summoned] 都是 ATK MULTIPLIER(atk_base+atk_per_stack×L)；[summoner] 用 Dice(summon_prob)、Dice(big_prob) 后 SummonEnemyWithRuntimeRoute(enemy_9025_aclts / enemy_9026_acltm)。",
+   "impact": "计算器：攻击力百分比并入 Σpct；召唤物只做数量说明。"
+  },
+  {
+   "id": "mech.bond.preci",
+   "subjectIds": [
+    "bond.preciShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 精准 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "精准干员攻击力 MULTIPLIER +(10+1.2×层数)%。3 人：受益范围扩大到所有远程干员（CheckBuildableType RANGED），并获得 DEF_PENETRATE 与 MAGIC_RESIST_PENETRATE 各 ADDITION +0.3。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_preci"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_preci"
+    }
+   ],
+   "evidence": "见模板 ON_BUFF_START 的 RANGED 判断与 ON_BUFF_TRIGGER 的两个 AttributeModifierWithBB。",
+   "impact": "计算器：3 人时所有远程干员计入攻击力 %，伤害计算加 30% 穿透。"
+  },
+  {
+   "id": "mech.bond.swift",
+   "subjectIds": [
+    "bond.swiftShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 迅捷 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "迅捷干员技能结束时以 (20+0.35×层数)% 概率（普通 Dice）回复 12 点技力；40 层后，所有干员技能结束时以同一概率再回复 15 点。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_swift"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_swift"
+    }
+   ],
+   "evidence": "ON_SKILL_FINISH：Dice(real_prob) → ModifySp(normal_sp=12) / ModifySp(power_sp=15)。",
+   "impact": "计算器：每次技能结束的期望回复 = p×12（+40 层后 p×15）。"
+  },
+  {
+   "id": "mech.bond.skillful",
+   "subjectIds": [
+    "bond.skillfulShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 灵巧 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "灵巧干员及周围 4 格内的干员攻速 ADDITION +(10+1×层数)，40 层后范围扩大到周围 8 格。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_skillful"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_skillful"
+    }
+   ],
+   "evidence": "ATTACK_SPEED ADDITION(real_attack_speed)，按 power_bond_stack_cnt=40 选择分支。",
+   "impact": "计算器：攻速固定加成，受益范围需要站位输入。"
+  },
+  {
+   "id": "mech.bond.stead",
+   "subjectIds": [
+    "bond.steadShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 坚守 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "所有干员生命值 MULTIPLIER +(25+1.2×层数)%。3 人：非坚守干员受到的伤害减免 40%（转由坚守干员平均承担）；坚守干员受伤时对伤害来源造成 (850+10×层数) 法术伤害（冷却 0.2 秒），并施加 5 秒的 40% 脆弱。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_stead"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_stead[ex]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_stead[other]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_stead"
+    }
+   ],
+   "evidence": "MAX_HP MULTIPLIER；[other] ON_TAKE_DAMAGE DamageScale(isOneMinus)；[ex] FixedValueDamage(MAGICAL)，[cd] cd_duration=0.2。",
+   "impact": "计算器：全队 HP% 并入 Σpct。"
+  },
+  {
+   "id": "mech.bond.deput",
+   "subjectIds": [
+    "bond.deputShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 助力 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "所有干员防御力 MULTIPLIER +(15+1.2×层数)%；再部署时间 -30%（离场时挂到下次部署的卡牌 buff，按比例）。休整期结束时，当前所有已激活盟约层数 +2（3 人时 +4），由服务器结算，与其他休整期结束效果的先后未知。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_deput"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_deput"
+    }
+   ],
+   "evidence": "DEF MULTIPLIER；ON_OWNER_FINISH CreateCardBuff(UNTIL_NEXT_SPAWN, isRatio, respawn_time=-0.3)；bond_activated_add_layer{layer:2, more_layer:4, count:3}。",
+   "impact": "计算器（已实现）：每回合给每个已激活且有层数的盟约 +2 层（3 名不同【助力】干员时 +4）；盟约组合评分也计入这一项。"
+  },
+  {
+   "id": "mech.bond.visi",
+   "subjectIds": [
+    "bond.visiShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 远见 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "纯经济效果，没有战斗模板：每叠加 10 层获得 2 资金（bond_layer_gain_coin）；首次达到 80 层和 150 层时，远见干员购买价格各永久 -1。整备区成员也计入激活。一次叠层跨过多个 10 层阈值时是否多次发放、临时层数是否计入：未知。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_visi"
+    },
+    {
+     "sourceId": "src-prts-record",
+     "ref": "盟约记录页（与解包文本一致）"
+    }
+   ],
+   "evidence": "bond_layer_gain_coin{layer:10, count:2}；bond_goods_disc_tier2{layer_list:\"80,150\", discount:1}。",
+   "impact": "计算器：资金 = floor(层数/10)×2（假设跨阈值逐个发放）。"
+  },
+  {
+   "id": "mech.bond.mira",
+   "subjectIds": [
+    "bond.miraShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 奇迹 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "纯经济效果：刷新调度中心时以 (18+0.25×层数)% 概率使下次刷新免费，配置上限 100%；首次达到 100 层后，刷新时至少出现一名与调度中心等级同阶的干员。配置中另有一个含义不明的 probk=0.25（疑为显示用系数）。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_mira"
+    },
+    {
+     "sourceId": "src-prts-record",
+     "ref": "盟约记录页（与解包文本一致）"
+    }
+   ],
+   "evidence": "bond_refresh_shop_next_free{baseprob:0.18, prob:0.0025, probk:0.25}；bond_layer_shop_same_tier{layer:100}。",
+   "impact": "计算器：期望免费刷新率按 0.18+0.0025L（上限 1）计算。"
+  },
+  {
+   "id": "mech.bond.invest",
+   "subjectIds": [
+    "bond.investShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 投资人 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "纯服务器效果，见 mech.stack.invest：获得时类卫戍能力触发 2 次，100 层时 3 次；场上加整备区 3 名投资人即激活。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_invest"
+    },
+    {
+     "sourceId": "src-prts-record",
+     "ref": "盟约记录页（与解包文本一致）"
+    }
+   ],
+   "evidence": "bond_layer_char_garrison_bonus{event:SERVER_GAIN, count:2/3}。",
+   "impact": "计算器：获得时类收益 ×2/×3。"
+  },
+  {
+   "id": "mech.bond.raid",
+   "subjectIds": [
+    "bond.raidShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 突袭 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "突袭干员 10 秒未攻击或技能就绪、且范围内没有敌人时，保留技力并再部署到一名地面敌人身旁（range 1-1）；再部署后到技能结束前，攻击力与生命值 MULTIPLIER +(25+1×层数)%，技能结束时清除。50 层后，所有干员攻速 ADDITION +50。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_raid"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_raid[skill]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_raid[all]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_raid[attack]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_raid"
+    }
+   ],
+   "evidence": "[skill] ON_BUFF_TRIGGER 设置 ATK/MAX_HP MULTIPLIER，ON_SKILL_FINISH 置为 none；[all] ATTACK_SPEED ADDITION(power_attack_speed=50)。",
+   "impact": "计算器：突袭加成只在技能期间计入。"
+  },
+  {
+   "id": "mech.bond.indom",
+   "subjectIds": [
+    "bond.indomShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 不屈 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "地面干员被击倒时，以 (18+0.4×层数)% 的名义概率（PRD，见 mech.other.prd）使下次部署的再部署时间和费用归零，即立即重新部署。3 人：地面干员被击倒时，场上其他所有干员技力 +5。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_indom"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_indom[lowland]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_indom"
+    }
+   ],
+   "evidence": "[lowland]：DicePRD → CreateCardBuff(UNTIL_NEXT_SPAWN)；主模板 ON_BUFF_FINISH：AutochessCreateBuffToSpecifiedChar(modify_sp[start], sp=5, _excludeOwner)。",
+   "impact": "计算器：复活期望次数按名义概率计算。"
+  },
+  {
+   "id": "mech.bond.mani",
+   "subjectIds": [
+    "bond.maniShip",
+    "op.char_616_pithst"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 调和 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "没有战斗属性模板：效果为 other_bond_add_trigger_cnt(count=1)，由服务器处理；调和干员通过 _considerManiShip 享受核心盟约效果。人数 +1 的细节未知，见 mech.activation.mani。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_mani"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.maniShip"
+    }
+   ],
+   "evidence": "见 mech.activation.mani。",
+   "impact": "见 mech.activation.mani 的建模约定。"
+  },
+  {
+   "id": "mech.bond.empty",
+   "subjectIds": [
+    "bond.emptyShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 协防干员 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "所有干员受到的物理与法术伤害以 DamageScale(isOneMinus) 减免 20%（真实伤害不减）；协防干员造成的伤害倍率 120%，精锐 140%。没有层数。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act1autochess_bond_eff_assis"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_empty"
+    }
+   ],
+   "evidence": "ON_TAKE_DAMAGE：DamageScale(_filterDamageType, PHYSICAL_AND_MAGICAL, isOneMinus)；ON_OUTPUT_DAMAGE：DamageScale。",
+   "impact": "计算器：受伤 ×0.8（物理/法术）；协防干员伤害 ×1.2/×1.4。"
+  },
+  {
+   "id": "mech.bond.solo",
+   "subjectIds": [
+    "bond.soloShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 独行 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "场上恰好 1 名独行干员时，该干员攻击力和生命值各 MULTIPLIER +60%，初始技力 +15；场上 2 名及以上时失效。没有层数。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act2autochess_bond_eff_solo"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_solo"
+    }
+   ],
+   "evidence": "ON_BUFF_START：ATK/MAX_HP MULTIPLIER；ON_BUFF_LATE_ENABLE：ModifySp(sp=15)。",
+   "impact": "计算器：+60% 并入 Σpct。"
+  },
+  {
+   "id": "mech.bond.sunt",
+   "subjectIds": [
+    "bond.suntShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 绝技 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "场上 2 名精锐干员时，精锐干员攻击力 MULTIPLIER +30%；5 名时，精锐干员技力消耗 ×0.7。所有精锐干员都可参与激活，没有层数。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act2autochess_bond_eff_sunt"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_sunt"
+    }
+   ],
+   "evidence": "ON_BUFF_START：ATK MULTIPLIER(power_atk=0.3)；sp_ratio=0.7。",
+   "impact": "计算器：+30% 并入 Σpct；技力消耗 ×0.7。"
+  },
+  {
+   "id": "mech.bond.doc",
+   "subjectIds": [
+    "bond.docShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 聚合 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "聚合干员攻击范围内的我方单位获得生命回复速度 ADDITION，数值为聚合干员攻击力×(16+0.12×层数)%/秒，以及元素回复速度 ADDITION，数值为攻击力×(8+0.06×层数)%/秒。3 人：范围内干员获得 (15+0.08×层数)% 庇护；[aura] 在 3 人分支中算出 damage_resistance，但可见节点中看不到它如何作用，修饰器类型未知。",
+   "status": "inferred",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_doc"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_doc[aura]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_doc"
+    }
+   ],
+   "evidence": "[aura]：hp_recovery_per_sec = atk_value×heal_ratio → HP_RECOVERY_PER_SEC ADDITION；EP_RECOVERY_PER_SEC ADDITION；damage_resistance 在 bond_char_cnt≥3 分支中计算。",
+   "impact": "计算器：回复量用聚合干员的攻击力计算；庇护按受到伤害 ×(1-庇护%) 估算（假设）。"
+  },
+  {
+   "id": "mech.bond.arcane",
+   "subjectIds": [
+    "bond.arcaneShip"
+   ],
+   "topic": "attribute_formula",
+   "question": "盟约 奥术 的效果使用什么加成类型、作用于谁、层数怎么影响？",
+   "answer": "奥术干员造成伤害后，额外附加 (20+0.4×层数)% 攻击力的法术伤害（attackType=ADDITION，不会再触发自身）。3 人：敌人每次受到伤害法抗 -1，累计至多 -(30+0.05×层数)（见 mech.formula.penetration_resist）；奥术干员攻击范围内敌人的隐匿失效。",
+   "status": "confirmed",
+   "confidence": "B",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_arcane"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "buff_template_data.json#act3autochess_bond_eff_arcane_power[enemy]"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_arcane"
+    }
+   ],
+   "evidence": "ON_AFTER_OUTPUT_DAMAGE：AdvancedApplyDamage(MAGICAL, atk_scale=0.2+0.004L, attackType=ADDITION)。",
+   "impact": "计算器：每次伤害附加一段法术伤害；附加伤害吃法抗。"
+  }
+ ]
+}

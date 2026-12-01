@@ -1,0 +1,3727 @@
+[
+  {
+    "id": "strat.band_amiya",
+    "seasonId": "regulation-s1-1108",
+    "name": "众志合一",
+    "initiator": "阿米娅",
+    "bandType": "GENERAL",
+    "initialHp": 25,
+    "effect": "被动效果：场上存在3、4或5种以上激活盟约时，所有干员攻击力、生命上限分别+20%/30%/40%",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "env_gbuff_new_with_verify": [
+        {
+          "key": "act1autochess_band2_buff",
+          "atk_1": 0.2,
+          "atk_2": 0.3,
+          "atk_3": 0.4,
+          "max_hp_1": 0.2,
+          "max_hp_2": 0.3,
+          "max_hp_3": 0.4,
+          "value_1": 3.0,
+          "value_2": 4.0,
+          "value_3": 5.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_amiya"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_sarkazb",
+    "seasonId": "regulation-s1-1108",
+    "name": "坚不可摧",
+    "initiator": "歌利亚",
+    "bandType": "GENERAL",
+    "initialHp": 40,
+    "effect": "被动效果：初始目标生命值为40点",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {},
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_sarkazb"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_emperor",
+    "seasonId": "regulation-s1-1108",
+    "name": "加急调派",
+    "initiator": "大帝",
+    "bandType": "GENERAL",
+    "initialHp": 26,
+    "effect": "被动效果：我方干员每次部署后都会使自身在本场战斗内的再部署时间-50%",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "env_gbuff_new_with_verify": [
+        {
+          "key": "act1autochess_band16_buff",
+          "respawn_time": -0.5,
+          "value": 0.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "kind": "redeploy",
+        "triggers": [
+          "in_battle"
+        ],
+        "event": "deploy",
+        "raw": "被动效果：我方干员每次部署后都会使自身在本场战斗内的再部署时间-50%"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_emperor"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_qalaisa",
+    "seasonId": "regulation-s1-1108",
+    "name": "食腐之蝶",
+    "initiator": "卡莱莎",
+    "bandType": "GENERAL",
+    "initialHp": 26,
+    "effect": "被动效果：我方干员被击倒时，场上剩余我方单位攻击力+20%（最大+200%，持续至被击倒或战斗结束）",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "env_gbuff_new_with_verify": [
+        {
+          "key": "act1autochess_band15_buff",
+          "atk": 0.2,
+          "max_stack_cnt": 10.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_qalaisa"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_ioleta",
+    "seasonId": "regulation-s1-1108",
+    "name": "统御号令",
+    "initiator": "伊奥莱塔·罗素",
+    "bandType": "GENERAL",
+    "initialHp": 29,
+    "effect": "被动效果：战斗开始时，场上每有1名精锐干员，精锐干员的攻击力、生命上限+10%",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "env_gbuff_new_with_verify": [
+        {
+          "key": "act2autochess_band3_buff",
+          "atk_per_cnt": 0.1,
+          "max_hp_per_cnt": 0.1
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_ioleta"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_survive",
+    "seasonId": "regulation-s1-1108",
+    "name": "意志鼓舞",
+    "initiator": "百炼嘉维尔",
+    "bandType": "GENERAL",
+    "initialHp": 27,
+    "effect": "拖拽使用（消耗0）：选择一名我方干员，下次战斗开始时立即击倒并复活，并获得额外2次复活次数",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 0,
+      "availType": "ROUND_RESET",
+      "availCount": 1,
+      "targetType": "COMMON_CHESS",
+      "targetFilter": "CHAR",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_OPEARTOR_BATTLE"
+    },
+    "params": {
+      "skill_mark_char_inst_tag": [
+        {
+          "tag": "eff_band12"
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_survive"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_price",
+    "seasonId": "regulation-s1-1108",
+    "name": "内部货源",
+    "initiator": "天空盒",
+    "bandType": "GENERAL",
+    "initialHp": 28,
+    "effect": "点击使用（消耗0）：下一件购买的装备价格-1（最多减至0）",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 0,
+      "availType": "ROUND_RESET",
+      "availCount": 1,
+      "targetType": "NO_TARGET",
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "skill_next_equip_buy_discount": [
+        {
+          "times": 1.0,
+          "count": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_price"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_transfer",
+    "seasonId": "regulation-s1-1108",
+    "name": "纸片替身",
+    "initiator": "风丸",
+    "bandType": "GENERAL",
+    "initialHp": 25,
+    "effect": "拖拽使用（消耗0）：选择一名调度中心内的干员，使其变为相同等阶的随机干员（每回合限2次）",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 0,
+      "availType": "ROUND_RESET",
+      "availCount": 2,
+      "targetType": "SHOP_SLOT",
+      "targetFilter": "CHAR",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_OPEARTOR_SHOP"
+    },
+    "params": {
+      "skill_transform_char_same_tier": [
+        {}
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_transfer"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_dance",
+    "seasonId": "regulation-s1-1108",
+    "name": "溃心领域",
+    "initiator": "妮芙",
+    "bandType": "GENERAL",
+    "initialHp": 28,
+    "effect": "拖拽使用（消耗0）：选择一个可用地块，战斗开始后首次经过该地块的敌人获得恐惧，持续3秒（每回合限1次）\n第4、8、12回合时升级，增加使用次数",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 0,
+      "availType": "ROUND_RESET",
+      "availCount": 1,
+      "targetType": "MAP_TILE",
+      "targetFilter": "PASSABLE",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_BATTLEFIELD"
+    },
+    "params": {
+      "skill_mark_pos_grow_use_cnt": [
+        {
+          "use_count": 0.0,
+          "add_count": 0.0,
+          "tag": "eff_band19"
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_dance"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_copy",
+    "seasonId": "regulation-s1-1108",
+    "name": "幻画为真",
+    "initiator": "夕",
+    "bandType": "GENERAL",
+    "initialHp": 28,
+    "effect": "拖拽使用（消耗0）：选择一名我方干员，获得他的复制体，包括精锐状态和携带的装备（每场模拟限1次）",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 0,
+      "availType": "ALL_LIMIT",
+      "availCount": 1,
+      "targetType": "COMMON_CHESS",
+      "targetFilter": "CHAR",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_OPEARTOR_BATTLE"
+    },
+    "params": {
+      "skill_copy_char_with_equip": [
+        {}
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_copy"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_jenga",
+    "seasonId": "regulation-s1-1108",
+    "name": "条文修正",
+    "initiator": "但书",
+    "bandType": "GENERAL",
+    "initialHp": 26,
+    "effect": "第4回合解锁\n拖拽使用（消耗0）：选择一名我方干员，使该干员已激活的所有盟约层数+9（冷却3回合）",
+    "skill": {
+      "type": "NONE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {},
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "拖拽使用（消耗0）：选择一名我方干员，使该干员已激活的所有盟约层数+9（冷却3回合）",
+        "kind": "add_layers",
+        "target": {
+          "mode": "target_unit_bonds",
+          "bondIds": []
+        },
+        "amount": {
+          "kind": "fixed",
+          "value": 9
+        },
+        "cap": null,
+        "temporary": false,
+        "requiresActive": true,
+        "perEvent": false,
+        "worksInDeck": false
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_jenga"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_evolve",
+    "seasonId": "regulation-s1-1108",
+    "name": "全场聚焦",
+    "initiator": "大嘴莫布",
+    "bandType": "GENERAL",
+    "initialHp": 26,
+    "effect": "拖拽使用（消耗1）：选择一名我方干员，下次战斗开始时变为精锐干员，持续至战斗结束",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 1,
+      "availType": "ROUND_RESET",
+      "availCount": 1,
+      "targetType": "COMMON_CHESS",
+      "targetFilter": "CHAR",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_OPEARTOR_BATTLE"
+    },
+    "params": {
+      "skill_mark_char_inst_tag": [
+        {
+          "tag": "eff_band14",
+          "cond": "gold"
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_evolve"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_jesica",
+    "seasonId": "regulation-s1-1108",
+    "name": "集结指示",
+    "initiator": "杰西卡",
+    "bandType": "GENERAL",
+    "initialHp": 22,
+    "effect": "被动效果：在第4、7、10、13回合进入休整期时获得1个<寻呼模块>\n<寻呼模块>：装备时销毁，在调度中心出现至多3名拥有该干员第一盟约的其他干员，免费获取其中1名（等阶不高于当前调度中心）",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "preparation_start_gain_chess_from_round": [
+        {
+          "round": 4.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_4_01_e_a"
+        },
+        {
+          "round": 7.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_4_01_e_a"
+        },
+        {
+          "round": 10.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_4_01_e_a"
+        },
+        {
+          "round": 13.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_4_01_e_a"
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "unit_gain",
+        "triggers": [
+          "prep_start"
+        ],
+        "event": "prep_start",
+        "raw": "被动效果：在第4、7、10、13回合进入休整期时获得1个<寻呼模块>"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_jesica"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [
+      "equip.trap_1075_acarm075"
+    ],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_takecare",
+    "seasonId": "regulation-s1-1108",
+    "name": "重点监护",
+    "initiator": "华法琳",
+    "bandType": "GENERAL",
+    "initialHp": 24,
+    "effect": "被动效果：战斗开始时，使场上每个不同等阶的1个随机我方干员所属的已激活盟约层数+1\n调度中心等级达到3级、5级时升级使盟约层数额外+1",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "prep_finish_char_bond_add_layer": [
+        {
+          "layer": 1.0,
+          "count": 0.0,
+          "delta": 0.0,
+          "max": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "triggers": [
+          "battle_start"
+        ],
+        "event": "battle_start",
+        "raw": "被动效果：战斗开始时，使场上每个不同等阶的1个随机我方干员所属的已激活盟约层数+1",
+        "kind": "add_layers",
+        "target": {
+          "mode": "random_unit_bonds",
+          "bondIds": []
+        },
+        "amount": {
+          "kind": "fixed",
+          "value": 1
+        },
+        "cap": null,
+        "temporary": false,
+        "requiresActive": true,
+        "perEvent": false,
+        "worksInDeck": false
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_takecare"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_shield",
+    "seasonId": "regulation-s1-1108",
+    "name": "药枚实验",
+    "initiator": "桑葚",
+    "bandType": "GENERAL",
+    "initialHp": 24,
+    "effect": "拖拽使用（消耗0）：选择一名我方干员，在下次战斗开始时获得效果：每次攻击时有20%的概率获得1层护盾（最多1层）\n第7回合时效果升级",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 0,
+      "availType": "ROUND_RESET",
+      "availCount": 1,
+      "targetType": "COMMON_CHESS",
+      "targetFilter": "CHAR",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_OPEARTOR_BATTLE"
+    },
+    "params": {
+      "skill_mark_char_inst_tag": [
+        {
+          "tag": "eff_band17"
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_shield"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_smith",
+    "seasonId": "regulation-s1-1108",
+    "name": "全力熔铸",
+    "initiator": "奥达",
+    "bandType": "GENERAL",
+    "initialHp": 26,
+    "effect": "被动效果：在第3、6、9、12、14回合进入休整期时获得1件当前调度中心等级的随机装备",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "prep_start_random_equip_in_round": [
+        {
+          "round": 3.0
+        },
+        {
+          "round": 6.0
+        },
+        {
+          "round": 9.0
+        },
+        {
+          "round": 12.0
+        },
+        {
+          "round": 14.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "equipment_gain",
+        "triggers": [
+          "prep_start"
+        ],
+        "event": "shop_level",
+        "raw": "被动效果：在第3、6、9、12、14回合进入休整期时获得1件当前调度中心等级的随机装备"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": null,
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_smith"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_weakness",
+    "seasonId": "regulation-s1-1108",
+    "name": "以己之长",
+    "initiator": "陈",
+    "bandType": "GENERAL",
+    "initialHp": 26,
+    "effect": "被动效果：所有干员造成的物理和法术伤害变为弱点伤害（根据敌人的防御力和法术抗性变更伤害类型），精锐干员额外获得攻击力+16%，攻击速度+16",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "env_gbuff_new_with_verify": [
+        {
+          "key": "act1autochess_band19_buff"
+        },
+        {
+          "key": "attr_common_global_buff",
+          "atk": 0.16,
+          "attack_speed": 16.0,
+          "filter_autochess_golden": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "kind": "damage_type",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "被动效果：所有干员造成的物理和法术伤害变为弱点伤害（根据敌人的防御力和法术抗性变更伤害类型），精锐干员额外获得攻击力+16%，攻击速度+16"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关任意模拟1次解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_weakness"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_lmlee",
+    "seasonId": "regulation-s1-1108",
+    "name": "得闲饮茶",
+    "initiator": "老鲤",
+    "bandType": "GENERAL",
+    "initialHp": 27,
+    "effect": "被动效果：第1、2回合的资金暂存至第3回合发放；第3回合进入休整期时，获得2、4阶随机干员各1名",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "give_coin_in_round": [
+        {
+          "round": 1.0,
+          "coin": 0.0
+        },
+        {
+          "round": 2.0,
+          "coin": 0.0
+        },
+        {
+          "round": 3.0,
+          "coin": 15.0
+        }
+      ],
+      "prep_start_gain_chess_from_pool_in_round": [
+        {
+          "round": 3.0,
+          "type": "char",
+          "pool": "pool_chess_shop_2_reward",
+          "count": 1.0
+        },
+        {
+          "round": 3.0,
+          "type": "char",
+          "pool": "pool_chess_shop_4_reward",
+          "count": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "prep_start"
+        ],
+        "event": "prep_start",
+        "raw": "被动效果：第1、2回合的资金暂存至第3回合发放；第3回合进入休整期时，获得2、4阶随机干员各1名"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关任意模拟2次解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_lmlee"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_fang",
+    "seasonId": "regulation-s1-1108",
+    "name": "协力共进",
+    "initiator": "芬",
+    "bandType": "GENERAL",
+    "initialHp": 24,
+    "effect": "被动效果：第8、10、12、14回合进入休整期时获得1个<信标>\n<信标>：装备时销毁携带干员，在调度中心出现2名同等阶干员，免费获得其中1名；被销毁干员在下回合传递给对应盟约人数最多的队友",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "preparation_start_gain_chess_from_round": [
+        {
+          "round": 8.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_5_02_e_a"
+        },
+        {
+          "round": 10.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_5_02_e_a"
+        },
+        {
+          "round": 12.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_5_02_e_a"
+        },
+        {
+          "round": 14.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_5_02_e_a"
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "unit_gain",
+        "triggers": [
+          "prep_start"
+        ],
+        "event": "prep_start",
+        "raw": "被动效果：第8、10、12、14回合进入休整期时获得1个<信标>"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关任意模拟3次解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_fang"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [
+      "equip.trap_1109_acarm109"
+    ],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_amedic",
+    "seasonId": "regulation-s1-1108",
+    "name": "外勤医疗",
+    "initiator": "Touch",
+    "bandType": "GENERAL",
+    "initialHp": 28,
+    "effect": "被动效果：所有玩家场上出现一名<预备干员-医疗>；战斗开始时，若场上至少有2名精锐干员，则替换为<Touch>",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "auto_chess_change_map": [
+        {
+          "common_condition": "condition_golden_chess_le",
+          "cnt": 1.0,
+          "char_605_cmedic#1": 1.0,
+          "char_605_cmedic#2_multi_only": 1.0,
+          "char_605_cmedic#3": 1.0,
+          "char_605_cmedic#4_multi_only": 1.0,
+          "char_613_acmedc#1": 0.0,
+          "char_613_acmedc#2_multi_only": 0.0,
+          "char_613_acmedc#3": 0.0,
+          "char_613_acmedc#4_multi_only": 0.0
+        },
+        {
+          "common_condition": "condition_golden_chess_ge",
+          "cnt": 2.0,
+          "char_613_acmedc#1": 1.0,
+          "char_613_acmedc#2_multi_only": 1.0,
+          "char_613_acmedc#3": 1.0,
+          "char_613_acmedc#4_multi_only": 1.0,
+          "char_605_cmedic#1": 0.0,
+          "char_605_cmedic#2_multi_only": 0.0,
+          "char_605_cmedic#3": 0.0,
+          "char_605_cmedic#4_multi_only": 0.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": "通关任意模拟3次解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_amedic"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_mech",
+    "seasonId": "regulation-s1-1108",
+    "name": "暴躁铁皮",
+    "initiator": "森蚺",
+    "bandType": "GENERAL",
+    "initialHp": 29,
+    "effect": "被动效果：第1回合获得1名可以装备4件装备的特殊干员<“暴躁铁皮”>",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "preparation_start_gain_chess_from_round": [
+        {
+          "round": 1.0,
+          "count": 1.0,
+          "type": "char",
+          "chess": "chess_char_5_22_a"
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "unit_gain",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "被动效果：第1回合获得1名可以装备4件装备的特殊干员<“暴躁铁皮”>"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关任意模拟5次解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_mech"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": [
+      "op.char_618_acrbot"
+    ]
+  },
+  {
+    "id": "strat.band_treasure",
+    "seasonId": "regulation-s1-1108",
+    "name": "宝藏探机",
+    "initiator": "寻宝人",
+    "bandType": "GENERAL",
+    "initialHp": 22,
+    "effect": "拖拽使用（消耗1）：选择一个可用地块，部署1个<“模拟宝藏”>（冷却3回合）\n<“模拟宝藏”>：被敌人触碰就会永久消失，战斗结束时若仍存在则获得额外1资金",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 1,
+      "availType": "COOLDOWN",
+      "availCount": 3,
+      "targetType": "MAP_TILE",
+      "targetFilter": "PASSABLE_AND_BUILDABLE",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_BATTLEFIELD"
+    },
+    "params": {
+      "skill_add_pos_effect_enemy": [
+        {
+          "enemy_id": "enemy_9038_achest",
+          "coin": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "<“模拟宝藏”>：被敌人触碰就会永久消失，战斗结束时若仍存在则获得额外1资金"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关任意模拟5次解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_treasure"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_upgrade",
+    "seasonId": "regulation-s1-1108",
+    "name": "至纯凝结",
+    "initiator": "缪尔赛思",
+    "bandType": "GENERAL",
+    "initialHp": 28,
+    "effect": "拖拽使用（消耗0）：选择一名我方干员，立即使该干员晋升为精锐干员（每场模拟限1次）",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 0,
+      "availType": "ALL_LIMIT",
+      "availCount": 1,
+      "targetType": "COMMON_CHESS",
+      "targetFilter": "CHAR",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_OPEARTOR_BATTLE"
+    },
+    "params": {
+      "skill_upgrade_char": [
+        {}
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": "通关任意模拟8次解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_upgrade"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_breakaway",
+    "seasonId": "regulation-s1-1108",
+    "name": "消解空间",
+    "initiator": "Misery",
+    "bandType": "GENERAL",
+    "initialHp": 27,
+    "effect": "拖拽使用（消耗0）：选择一名我方干员，下场战斗开始后首次受到伤害时使其击倒，并召唤整备区最右侧干员",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 0,
+      "availType": "ROUND_RESET",
+      "availCount": 1,
+      "targetType": "COMMON_CHESS",
+      "targetFilter": "CHAR",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_OPEARTOR_BATTLE"
+    },
+    "params": {
+      "skill_mark_char_inst_tag": [
+        {
+          "tag": "eff_band22"
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "summon_from_deck",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "拖拽使用（消耗0）：选择一名我方干员，下场战斗开始后首次受到伤害时使其击倒，并召唤整备区最右侧干员"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关任意模拟8次解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_breakaway"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_damaztic",
+    "seasonId": "regulation-s1-1108",
+    "name": "变形同构",
+    "initiator": "“变形者集群”",
+    "bandType": "GENERAL",
+    "initialHp": 22,
+    "effect": "被动效果：每5回合获得1件特殊装备<变形同构体>\n<变形同构体>：与特定装备一同装备时装备者将视为特定盟约成员",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "preparation_start_gain_chess_from_round": [
+        {
+          "round": 5.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_6_03_e_a"
+        },
+        {
+          "round": 10.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_6_03_e_a"
+        },
+        {
+          "round": 15.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_6_03_e_a"
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "equipment_gain",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "被动效果：每5回合获得1件特殊装备<变形同构体>"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关任意模拟10次解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_damaztic"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [
+      "equip.trap_1073_acarm073"
+    ],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_fund",
+    "seasonId": "regulation-s1-1108",
+    "name": "私募基金",
+    "initiator": "小贾斯汀",
+    "bandType": "GENERAL",
+    "initialHp": 23,
+    "effect": "点击使用（消耗0）：随机获得1-6资金（冷却回合数等同于获得资金）",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 0,
+      "availType": "COOLDOWN",
+      "availCount": 0,
+      "targetType": "NO_TARGET",
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "skill_gain_gold_cd_by_gold": [
+        {
+          "mingold": 1.0,
+          "maxgold": 6.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "点击使用（消耗0）：随机获得1-6资金（冷却回合数等同于获得资金）"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关【标准模拟】解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_fund"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_gain",
+    "seasonId": "regulation-s1-1108",
+    "name": "御守之力",
+    "initiator": "铃兰",
+    "bandType": "GENERAL",
+    "initialHp": 20,
+    "effect": "拖拽使用（消耗0）：选择一名我方干员，触发该干员的<获得时>类特质",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 0,
+      "availType": "ROUND_RESET",
+      "availCount": 1,
+      "targetType": "COMMON_CHESS",
+      "targetFilter": "CHAR",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_OPEARTOR_BATTLE"
+    },
+    "params": {
+      "skill_trigger_garr_event": [
+        {
+          "event": "SERVER_GAIN",
+          "count": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": "通关【绝境模拟】解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_gain"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_prepfin",
+    "seasonId": "regulation-s1-1108",
+    "name": "强制休整",
+    "initiator": "苏苏洛",
+    "bandType": "GENERAL",
+    "initialHp": 21,
+    "effect": "拖拽使用（消耗0）：选择一名我方干员，使该干员的<休整期结束时>类特质本回合可以额外触发一次",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 0,
+      "availType": "ROUND_RESET",
+      "availCount": 1,
+      "targetType": "COMMON_CHESS",
+      "targetFilter": "CHAR",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_OPEARTOR_BATTLE"
+    },
+    "params": {
+      "skill_garr_event_extra_exec": [
+        {
+          "event": "SERVER_PREP_FIN",
+          "count": 1.0,
+          "skill_target_chess": 1.0,
+          "skill_target_effect": "map_v079_squad_01"
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": "通关【绝境模拟】解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_prepfin"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_mess",
+    "seasonId": "regulation-s1-1108",
+    "name": "不稳定要素",
+    "initiator": "昆图斯",
+    "bandType": "GENERAL",
+    "initialHp": 24,
+    "effect": "第4回合解锁\n拖拽使用（消耗0）：选择一名我方干员，立即使其变为更高一阶的随机干员（最高不超过6阶）",
+    "skill": {
+      "type": "NONE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {},
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": "通关【险境模拟】解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_mess"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_protect",
+    "seasonId": "regulation-s1-1108",
+    "name": "献身护卫",
+    "initiator": "信仰搅拌机",
+    "bandType": "GENERAL",
+    "initialHp": 27,
+    "effect": "第4回合解锁\n点击使用（消耗0）：自身目标生命值降至与场上最低的玩家相同并获得等同损失生命值的资金（至多10资金），在<休整期结束时>为该玩家回复等额目标生命值",
+    "skill": {
+      "type": "NONE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {},
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny",
+      "mode.mode_single_1",
+      "mode.mode_single_2",
+      "mode.mode_single_3",
+      "mode.mode_single_4",
+      "mode.mode_single_5",
+      "mode.mode_single_6",
+      "mode.mode_single_7",
+      "mode.mode_single_8",
+      "mode.mode_single_9",
+      "mode.mode_single_10",
+      "mode.mode_single_11",
+      "mode.mode_single_12",
+      "mode.mode_single_13",
+      "mode.mode_single_14",
+      "mode.mode_single_15",
+      "mode.mode_single_16",
+      "mode.mode_single_17",
+      "mode.mode_single_18",
+      "mode.mode_single_19",
+      "mode.mode_single_20"
+    ],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "prep_end"
+        ],
+        "event": "prep_end",
+        "raw": "点击使用（消耗0）：自身目标生命值降至与场上最低的玩家相同并获得等同损失生命值的资金（至多10资金），在<休整期结束时>为该玩家回复等额目标生命值"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关任意联合模拟5次解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_protect"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_random",
+    "seasonId": "regulation-s1-1108",
+    "name": "好多委托！",
+    "initiator": "“追随者们”",
+    "bandType": "GENERAL",
+    "initialHp": 21,
+    "effect": "被动效果：每次进入休整期时，从2个随机指令中选择1个并替换当前指令",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "gain_band_skill_from_pool_in_prep": [
+        {
+          "choice_event": "skill_change_2"
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": "通关任意联合模拟10次解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_random"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_cannot",
+    "seasonId": "regulation-s1-1108",
+    "name": "利滚利",
+    "initiator": "坎诺特",
+    "bandType": "GENERAL",
+    "initialHp": 27,
+    "effect": "被动效果：每回合剩余的资金可以继承，剩余至少5资金时，每回合额外获得1资金",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "coin_carry_over": [
+        {
+          "capital": 5.0,
+          "interest": 1.0,
+          "max": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "被动效果：每回合剩余的资金可以继承，剩余至少5资金时，每回合额外获得1资金"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "消耗资金累计达到100时解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_cannot"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_ducklord",
+    "seasonId": "regulation-s1-1108",
+    "name": "“神秘顾客”",
+    "initiator": "鸭爵",
+    "bandType": "GENERAL",
+    "initialHp": 29,
+    "effect": "被动效果：从第5回合起，你和队友遭遇的部分敌人可能会替换为<鸭爵>、<高普尼克>、<流泪小子>、<圆仔>，击倒这些敌人可以获得1资金奖励（包括联防阶段）",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "round_start_all_player_change_enemy_2": [
+        {
+          "min": 0.0,
+          "max": 2.0,
+          "enemylist": "enemy_2002_bearmi_2,enemy_2034_sythef_2,enemy_2085_skzjxd_2,enemy_2001_duckmi_2",
+          "round": 5.0,
+          "count": 1.0,
+          "minweight": 0.6,
+          "maxweight": 0.99
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "被动效果：从第5回合起，你和队友遭遇的部分敌人可能会替换为<鸭爵>、<高普尼克>、<流泪小子>、<圆仔>，击倒这些敌人可以获得1资金奖励（包括联防阶段）"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "消耗资金累计达到200时解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_ducklord"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_rich",
+    "seasonId": "regulation-s1-1108",
+    "name": "最佳品味",
+    "initiator": "琳琅诗怀雅",
+    "bandType": "GENERAL",
+    "initialHp": 24,
+    "effect": "消耗资金达到60时解锁\n点击使用（消耗0）：随机获取当前调度中心内的1名干员\n消耗资金达到120时升级为获取2名",
+    "skill": {
+      "type": "NONE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {},
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "消耗资金达到60时解锁"
+      },
+      {
+        "kind": "unit_gain",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "点击使用（消耗0）：随机获取当前调度中心内的1名干员"
+      },
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "消耗资金达到120时升级为获取2名"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "消耗资金累计达到1000时解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_rich"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_substitute",
+    "seasonId": "regulation-s1-1108",
+    "name": "替身娃娃",
+    "initiator": "巫恋",
+    "bandType": "GENERAL",
+    "initialHp": 25,
+    "effect": "被动效果：每回合首次出售初始干员时，改为与调度中心中随机1名干员交换",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "sell_char_swap_shop_char": [
+        {
+          "count": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": "累计出售任意干员达到50个解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_substitute"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_sell",
+    "seasonId": "regulation-s1-1108",
+    "name": "东之极道",
+    "initiator": "三船光平",
+    "bandType": "GENERAL",
+    "initialHp": 22,
+    "effect": "拖拽使用（消耗0）：选择一名我方干员，将其出售并为所有已激活盟约叠加等同于该干员等阶的层数",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 0,
+      "availType": "ROUND_RESET",
+      "availCount": 1,
+      "targetType": "COMMON_CHESS",
+      "targetFilter": "CHAR",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_OPEARTOR_BATTLE"
+    },
+    "params": {
+      "skill_sell_char_bond_layer": [
+        {}
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "拖拽使用（消耗0）：选择一名我方干员，将其出售并为所有已激活盟约叠加等同于该干员等阶的层数",
+        "kind": "add_layers",
+        "target": {
+          "mode": "all_active",
+          "bondIds": []
+        },
+        "amount": {
+          "kind": "scaled",
+          "by": "该干员等阶"
+        },
+        "cap": null,
+        "temporary": false,
+        "requiresActive": true,
+        "perEvent": false,
+        "worksInDeck": false
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "累计出售任意干员达到100个解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_sell"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_support",
+    "seasonId": "regulation-s1-1108",
+    "name": "人才锁定",
+    "initiator": "雅拉",
+    "bandType": "GENERAL",
+    "initialHp": 24,
+    "effect": "点击使用（消耗1）：刷新调度中心，必定包含1名比当前调度中心等级更高一阶（最高不超过6阶）的干员（每回合限3次）",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 1,
+      "availType": "ROUND_RESET",
+      "availCount": 3,
+      "targetType": "NO_TARGET",
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "skill_refresh_shop_high_tier": [
+        {
+          "count": 1.0,
+          "lv_up": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": "累计刷新调度中心100次解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_support"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_high",
+    "seasonId": "regulation-s1-1108",
+    "name": "专享情报",
+    "initiator": "渡桥",
+    "bandType": "GENERAL",
+    "initialHp": 30,
+    "effect": "点击使用（消耗3）：进行一次特殊刷新：此次刷新出现的干员优先为已部署在场上的干员（每场模拟限1次）",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 3,
+      "availType": "ALL_LIMIT",
+      "availCount": 1,
+      "targetType": "NO_TARGET",
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "skill_refresh_shop_board_char": [
+        {}
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "economy_refresh",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "点击使用（消耗3）：进行一次特殊刷新：此次刷新出现的干员优先为已部署在场上的干员（每场模拟限1次）"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "累计刷新调度中心200次解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_high"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_equipment",
+    "seasonId": "regulation-s1-1108",
+    "name": "精巧设计",
+    "initiator": "Mechanist",
+    "bandType": "GENERAL",
+    "initialHp": 29,
+    "effect": "被动效果：每回合首次装备合并进阶时，在调度中心出现3件装备（可能出现更高一阶的装备）免费获取其中1件\n点击使用（消耗0）：使调度中心出现1件新的装备并替换（每回合限2次）",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 0,
+      "availType": "ROUND_RESET",
+      "availCount": 2,
+      "targetType": "NO_TARGET",
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "skill_change_shop_equip": [
+        {}
+      ],
+      "promote_equip_extra_award": [
+        {
+          "n": 1.0,
+          "count": 3.0,
+          "select_count": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": "累计获得任意装备50个解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_equipment"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_pudd",
+    "seasonId": "regulation-s1-1108",
+    "name": "电气化！",
+    "initiator": "布丁",
+    "bandType": "GENERAL",
+    "initialHp": 23,
+    "effect": "拖拽使用（消耗1）：选择调度中心的一件装备使其立刻销毁，并在下次战斗开始时使场上所有还有空栏位的干员暂时获得该装备直到战斗结束（无法对<装备时销毁>的装备使用）",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 1,
+      "availType": "ROUND_RESET",
+      "availCount": 1,
+      "targetType": "SHOP_SLOT",
+      "targetFilter": "EQUIP",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_EQUIP_SHOP"
+    },
+    "params": {
+      "skill_mark_shop_equip_tag": [
+        {
+          "tag": "eff_band24"
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": "累计获得任意装备100个解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_pudd"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_closeout",
+    "seasonId": "regulation-s1-1108",
+    "name": "打包速递",
+    "initiator": "拜松",
+    "bandType": "GENERAL",
+    "initialHp": 23,
+    "effect": "点击使用（消耗9）：获得当前调度中心中的所有干员，每回合休整期结束时指令消耗资金-1，使用后指令重置并可再次使用",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 9,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": "NO_TARGET",
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "skill_cost_round_grow_reset_on_use": [
+        {
+          "delta": 1.0
+        }
+      ],
+      "skill_gain_all_shop_char": [
+        {}
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "prep_end"
+        ],
+        "event": "prep_end",
+        "raw": "点击使用（消耗9）：获得当前调度中心中的所有干员，每回合休整期结束时指令消耗资金-1，使用后指令重置并可再次使用"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "累计升级调度中心30次解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_closeout"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_pith",
+    "seasonId": "regulation-s1-1108",
+    "name": "优等生",
+    "initiator": "Pith",
+    "bandType": "GENERAL",
+    "initialHp": 24,
+    "effect": "被动效果：第1回合获得1名可以造成神经、灼燃、凋亡损伤的特殊干员，其属于【调和】盟约\n【调和】：激活时使场上核心盟约的激活人数+1，【调和】干员享受已激活的核心盟约的效果",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "preparation_start_gain_chess_from_round": [
+        {
+          "round": 1.0,
+          "count": 1.0,
+          "type": "char",
+          "chess": "chess_char_3_23_a"
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.maniShip"
+    ],
+    "declaredBondIds": [],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "kind": "unit_gain",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "被动效果：第1回合获得1名可以造成神经、灼燃、凋亡损伤的特殊干员，其属于【调和】盟约",
+        "bondIds": [
+          "bond.maniShip"
+        ]
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关时的结算阵容中，包含任意【调和】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_pith"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_limit",
+    "seasonId": "regulation-s1-1108",
+    "name": "正直教官",
+    "initiator": "坚雷",
+    "bandType": "GENERAL",
+    "initialHp": 25,
+    "effect": "拖拽使用（消耗0）：选择一名我方干员，使其在下场战斗中卫戍能力的叠层上限提升，数量等同于当前回合数",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 0,
+      "availType": "ROUND_RESET",
+      "availCount": 1,
+      "targetType": "COMMON_CHESS",
+      "targetFilter": "CHAR",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_OPEARTOR_BATTLE"
+    },
+    "params": {
+      "skill_layer_limit_grow_round": [
+        {
+          "skill_target_chess": 1.0,
+          "skill_target_effect": "map_v079_squad_01"
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "stack_cap_modifier",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "拖拽使用（消耗0）：选择一名我方干员，使其在下场战斗中卫戍能力的叠层上限提升，数量等同于当前回合数"
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关时的结算阵容中，包含任意3名【助力】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_limit"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_bonus",
+    "seasonId": "regulation-s1-1108",
+    "name": "二重奏",
+    "initiator": "复奏",
+    "bandType": "GENERAL",
+    "initialHp": 24,
+    "effect": "被动效果：每回合首次晋升精锐干员时，获得1次额外的晋升奖励",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "promote_char_extra_award": [
+        {
+          "n": 1.0,
+          "count": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [],
+    "declaredBondIds": [],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": "通关时的结算阵容中，包含任意2名【奇迹】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_bonus"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_yan2",
+    "seasonId": "regulation-s1-1108",
+    "name": "黑白相易",
+    "initiator": "望",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 23,
+    "effect": "拖拽使用（消耗1）：选择一名我方干员移除，获得1名不高于该干员等阶的【炎】干员\n<在场6名不同【炎】干员> 效果替换为战斗开始时收集【炎】干员部分属性召唤“炎佑”\n<在场9名不同【炎】干员> 效果改为召唤两只“炎佑”",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 1,
+      "availType": "ROUND_RESET",
+      "availCount": 1,
+      "targetType": "COMMON_CHESS",
+      "targetFilter": "CHAR",
+      "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_OPEARTOR_BATTLE"
+    },
+    "params": {
+      "skill_remove_gain_bond_char": [
+        {
+          "bond": "yanShip",
+          "in_shop": 0.0
+        }
+      ],
+      "auto_chess_effect_replace": [
+        {
+          "bondeffect_yan_2": "bondeffect_yan"
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.yanShip"
+    ],
+    "declaredBondIds": [
+      "bond.yanShip"
+    ],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "unit_gain",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "拖拽使用（消耗1）：选择一名我方干员移除，获得1名不高于该干员等阶的【炎】干员",
+        "bondIds": [
+          "bond.yanShip"
+        ]
+      }
+    ],
+    "bondEffectReplacements": [
+      {
+        "bondId": "bond.yanShip",
+        "fromEffectId": "bondeffect_yan_2",
+        "toEffectId": "bondeffect_yan",
+        "params": {
+          "key": "act1autochess_bond_eff_yan[spawn]",
+          "base_atk": 0.23,
+          "atk_per_stack": 0.009,
+          "power_bond_char_cnt": 6.0,
+          "ex_bond_char_cnt": 9.0,
+          "damage_resistance": 0.9,
+          "atk": 1.5
+        },
+        "paramsAvailable": true
+      }
+    ],
+    "unlock": "累计获得50名【炎】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_yan2"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_yan",
+    "seasonId": "regulation-s1-1108",
+    "name": "广交豪杰",
+    "initiator": "杜遥夜",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 26,
+    "effect": "点击使用（消耗1）：刷新调度中心，优先刷新出1名【炎】干员（每回合限2次）",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 1,
+      "availType": "ROUND_RESET",
+      "availCount": 2,
+      "targetType": "NO_TARGET",
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "skill_refresh_shop_bond_char": [
+        {
+          "count": 1.0,
+          "bond": "yanShip"
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.yanShip"
+    ],
+    "declaredBondIds": [
+      "bond.yanShip"
+    ],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": "通关时的结算阵容中，包含6名【炎】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_yan"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_sargon",
+    "seasonId": "regulation-s1-1108",
+    "name": "沙洲梦魇",
+    "initiator": "娜仁图亚",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 24,
+    "effect": "被动效果：获得3名【萨尔贡】干员后使当前调度中心升级消耗资金-3，调度中心每个等级至多生效1次\n<在场6名不同【萨尔贡】干员> 效果替换为【萨尔贡】干员开启技能会使所有【萨尔贡】干员攻击力增加",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "gain_bond_cnt_shop_up_discount": [
+        {
+          "bond": "sargonShip",
+          "count": 3.0,
+          "value": 3.0
+        }
+      ],
+      "auto_chess_effect_replace": [
+        {
+          "bondeffect_sargon_2": "bondeffect_sargon"
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.sargonShip"
+    ],
+    "declaredBondIds": [
+      "bond.sargonShip"
+    ],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "被动效果：获得3名【萨尔贡】干员后使当前调度中心升级消耗资金-3，调度中心每个等级至多生效1次",
+        "bondIds": [
+          "bond.sargonShip"
+        ]
+      }
+    ],
+    "bondEffectReplacements": [
+      {
+        "bondId": "bond.sargonShip",
+        "fromEffectId": "bondeffect_sargon_2",
+        "toEffectId": "bondeffect_sargon",
+        "params": {
+          "key": "act1autochess_bond_eff_sargon",
+          "base_time": 5.0,
+          "time_per_stack": 0.22,
+          "max_buff_stack_cnt": 25.0,
+          "base_attack_speed": 12.0,
+          "power_bond_char_cnt": 6.0,
+          "base_atk": 0.12
+        },
+        "paramsAvailable": true
+      }
+    ],
+    "unlock": "累计获得50名【萨尔贡】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_sargon"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_pepe",
+    "seasonId": "regulation-s1-1108",
+    "name": "博学多通",
+    "initiator": "佩佩",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 23,
+    "effect": "被动效果：升级调度中心至2、4和6级后，获得1次特殊刷新：此次刷新出现的干员优先为【萨尔贡】干员",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "shop_up_bond_refresh_once": [
+        {
+          "bond": "sargonShip",
+          "cnt": 0.0,
+          "price": 0.0,
+          "lvlist": "2,4,6"
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.sargonShip"
+    ],
+    "declaredBondIds": [
+      "bond.sargonShip"
+    ],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "kind": "economy_refresh",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "被动效果：升级调度中心至2、4和6级后，获得1次特殊刷新：此次刷新出现的干员优先为【萨尔贡】干员",
+        "bondIds": [
+          "bond.sargonShip"
+        ]
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关时的结算阵容中，包含6名【萨尔贡】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_pepe"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_victoria",
+    "seasonId": "regulation-s1-1108",
+    "name": "自发制造",
+    "initiator": "洛洛",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 25,
+    "effect": "被动效果：每购买3名【维多利亚】干员，获得1件随机装备（等阶不高于当前调度中心）\n<在场6名不同【维多利亚】干员> 效果替换为【维多利亚】干员技能开启后，周围八格干员同时享受该干员携带的装备效果，持续一定时间",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "buy_bond_char_cnt_gain_equip": [
+        {
+          "bond": "victoriaShip",
+          "count": 3.0,
+          "count2": 1.0
+        }
+      ],
+      "auto_chess_effect_replace": [
+        {
+          "bondeffect_victoria": "bondeffect_victoria_2"
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.victoriaShip"
+    ],
+    "declaredBondIds": [
+      "bond.victoriaShip"
+    ],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "equipment_gain",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "被动效果：每购买3名【维多利亚】干员，获得1件随机装备（等阶不高于当前调度中心）",
+        "bondIds": [
+          "bond.victoriaShip"
+        ]
+      }
+    ],
+    "bondEffectReplacements": [
+      {
+        "bondId": "bond.victoriaShip",
+        "fromEffectId": "bondeffect_victoria",
+        "toEffectId": "bondeffect_victoria_2",
+        "params": {
+          "layer": 25.0,
+          "count": 1.0,
+          "pool": "pool_equip_vict",
+          "key": "act3autochess_bond_eff_victoria",
+          "damage_scale_per_stack": 0.008,
+          "base_damage_scale": 1.25,
+          "power_bond_char_cnt": 6.0,
+          "share_equip_duration_base": 30.0,
+          "share_equip_duration_per_stack": 0.1,
+          "share_equip_duration_max": 200.0
+        },
+        "paramsAvailable": true
+      }
+    ],
+    "unlock": "多场模拟中【维多利亚】盟约累计200层解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_victoria"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_harold",
+    "seasonId": "regulation-s1-1108",
+    "name": "人才盲盒",
+    "initiator": "哈洛德",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 23,
+    "effect": "被动效果：从第4回合开始每2回合获得1名【维多利亚】干员（等阶不高于当前调度中心）",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "gain_bond_char_per_round": [
+        {
+          "bond": "victoriaShip",
+          "round": 4.0,
+          "count": 1.0,
+          "preround": 2.0
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.victoriaShip"
+    ],
+    "declaredBondIds": [
+      "bond.victoriaShip"
+    ],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "kind": "unit_gain",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "被动效果：从第4回合开始每2回合获得1名【维多利亚】干员（等阶不高于当前调度中心）",
+        "bondIds": [
+          "bond.victoriaShip"
+        ]
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关时的结算阵容中，包含6名【维多利亚】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_harold"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_egir",
+    "seasonId": "regulation-s1-1108",
+    "name": "猎人战法",
+    "initiator": "歌蕾蒂娅",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 23,
+    "effect": "调度中心等级达到4级解锁\n点击使用（消耗1）：获得1名【阿戈尔】干员（等阶不高于当前调度中心）\n<在场6名不同【阿戈尔】干员> 效果替换为前3名【阿戈尔】干员首次被击倒时召唤整备区最右侧一名可部署至当前位置的【阿戈尔】干员",
+    "skill": {
+      "type": "NONE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "auto_chess_effect_replace": [
+        {
+          "bondeffect_egir": "bondeffect_egir_2"
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.egirShip"
+    ],
+    "declaredBondIds": [
+      "bond.egirShip"
+    ],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "unit_gain",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "点击使用（消耗1）：获得1名【阿戈尔】干员（等阶不高于当前调度中心）",
+        "bondIds": [
+          "bond.egirShip"
+        ]
+      },
+      {
+        "kind": "summon_from_deck",
+        "triggers": [
+          "in_battle"
+        ],
+        "event": "self_down",
+        "raw": "<在场6名不同【阿戈尔】干员> 效果替换为前3名【阿戈尔】干员首次被击倒时召唤整备区最右侧一名可部署至当前位置的【阿戈尔】干员",
+        "bondIds": [
+          "bond.egirShip",
+          "bond.egirShip",
+          "bond.egirShip"
+        ]
+      }
+    ],
+    "bondEffectReplacements": [
+      {
+        "bondId": "bond.egirShip",
+        "fromEffectId": "bondeffect_egir",
+        "toEffectId": "bondeffect_egir_2",
+        "params": {
+          "key": "act3autochess_bond_eff_egir",
+          "base_max_hp": 0.35,
+          "max_hp_per_stack": 0.01,
+          "bond_type": "bond_by_id",
+          "bond_id": "egirShip",
+          "bond_add_type": "by_charlevel",
+          "damage_value": 5000.0,
+          "power_bond_char_cnt": 6.0,
+          "switch_cnt_max": 3.0
+        },
+        "paramsAvailable": true
+      }
+    ],
+    "unlock": "多场模拟中【阿戈尔】盟约累计200层解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_egir"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_clementia",
+    "seasonId": "regulation-s1-1108",
+    "name": "崇高牺牲",
+    "initiator": "克莱门莎",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 26,
+    "effect": "被动效果：【阿戈尔】干员被击倒时，使已激活的【阿戈尔】盟约叠加等同于该干员等阶的层数",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "env_gbuff_new_with_verify": [
+        {
+          "key": "act1autochess_band13_buff",
+          "bond_type": "bond_by_id",
+          "bond_id": "egirShip",
+          "bond_add_type": "by_charlevel"
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.egirShip"
+    ],
+    "declaredBondIds": [
+      "bond.egirShip"
+    ],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "triggers": [
+          "in_battle"
+        ],
+        "event": "self_down",
+        "raw": "被动效果：【阿戈尔】干员被击倒时，使已激活的【阿戈尔】盟约叠加等同于该干员等阶的层数",
+        "kind": "add_layers",
+        "target": {
+          "mode": "explicit",
+          "bondIds": [
+            "bond.egirShip"
+          ]
+        },
+        "amount": {
+          "kind": "scaled",
+          "by": "该干员等阶"
+        },
+        "cap": null,
+        "temporary": false,
+        "requiresActive": true,
+        "perEvent": false,
+        "worksInDeck": false
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关时的结算阵容中，包含5名【阿戈尔】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_clementia"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_kazimier",
+    "seasonId": "regulation-s1-1108",
+    "name": "骑士团长",
+    "initiator": "焰尾",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 25,
+    "effect": "点击使用（消耗6）：获得1名【卡西米尔】干员（等阶不高于当前调度中心），每回合休整期结束时指令消耗资金-2，使用后指令重置并可再次使用\n<在场6名不同【卡西米尔】干员> 效果替换为【卡西米尔】干员阻挡时每2秒对周围敌人造成真实伤害并晕眩，未阻挡时攻击附带真实伤害",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 6,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": "NO_TARGET",
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "skill_cost_round_grow_reset_on_use": [
+        {
+          "delta": 2.0
+        }
+      ],
+      "skill_gain_bond_char": [
+        {
+          "count": 1.0,
+          "bond": "kazimierzShip"
+        }
+      ],
+      "auto_chess_effect_replace": [
+        {
+          "bondeffect_kazimierz_2": "bondeffect_kazimierz"
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.kazimierzShip"
+    ],
+    "declaredBondIds": [
+      "bond.kazimierzShip"
+    ],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "prep_end"
+        ],
+        "event": "prep_end",
+        "raw": "点击使用（消耗6）：获得1名【卡西米尔】干员（等阶不高于当前调度中心），每回合休整期结束时指令消耗资金-2，使用后指令重置并可再次使用",
+        "bondIds": [
+          "bond.kazimierzShip"
+        ]
+      }
+    ],
+    "bondEffectReplacements": [
+      {
+        "bondId": "bond.kazimierzShip",
+        "fromEffectId": "bondeffect_kazimierz_2",
+        "toEffectId": "bondeffect_kazimierz",
+        "params": {
+          "key": "act2autochess_bond_eff_kazimierz",
+          "atk_when_born": 0.2,
+          "base_max_atk_when_born": 0.5,
+          "max_atk_when_born_per_stack": 0.01,
+          "damage_interval": 2.0,
+          "damage_atk_scale": 1.2,
+          "stun": 0.1,
+          "range_radius": 0.8,
+          "power_bond_char_cnt": 6.0,
+          "pure_atk_scale": 0.3
+        },
+        "paramsAvailable": true
+      }
+    ],
+    "unlock": "累计获得50名【卡西米尔】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_kazimier"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_mlynar",
+    "seasonId": "regulation-s1-1108",
+    "name": "业务指标",
+    "initiator": "玛恩纳",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 28,
+    "effect": "被动效果：每购买1名【卡西米尔】干员，下回合开始时资金+1，每回合至多3资金",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "buy_bond_char_gain_coin": [
+        {
+          "bond": "kazimierzShip",
+          "count": 1.0,
+          "max_count": 3.0
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.kazimierzShip"
+    ],
+    "declaredBondIds": [
+      "bond.kazimierzShip"
+    ],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "被动效果：每购买1名【卡西米尔】干员，下回合开始时资金+1，每回合至多3资金",
+        "bondIds": [
+          "bond.kazimierzShip"
+        ]
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关时的结算阵容中，包含6名【卡西米尔】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_mlynar"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_kjerag2",
+    "seasonId": "regulation-s1-1108",
+    "name": "不融信念",
+    "initiator": "耶拉",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 23,
+    "effect": "被动效果：在第4、7、10、13回合进入休整期时获得1个<谢拉格不融冰>\n<谢拉格不融冰>：造成伤害时有12%概率对目标施加1.5秒的寒冷\n<在场6名不同【谢拉格】干员> 效果替换为战场上每25秒吹过一阵寒风使敌人受到寒冷效果",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "preparation_start_gain_chess_from_round": [
+        {
+          "round": 4.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_4_10_e_a"
+        },
+        {
+          "round": 7.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_4_10_e_a"
+        },
+        {
+          "round": 10.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_4_10_e_a"
+        },
+        {
+          "round": 13.0,
+          "count": 1.0,
+          "type": "equip",
+          "chess": "chess_item_4_10_e_a"
+        }
+      ],
+      "auto_chess_effect_replace": [
+        {
+          "bondeffect_kjerag_2": "bondeffect_kjerag"
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.kjeragShip"
+    ],
+    "declaredBondIds": [
+      "bond.kjeragShip"
+    ],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "unit_gain",
+        "triggers": [
+          "prep_start"
+        ],
+        "event": "prep_start",
+        "raw": "被动效果：在第4、7、10、13回合进入休整期时获得1个<谢拉格不融冰>"
+      },
+      {
+        "kind": "debuff",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "<谢拉格不融冰>：造成伤害时有12%概率对目标施加1.5秒的寒冷"
+      },
+      {
+        "kind": "debuff",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "<在场6名不同【谢拉格】干员> 效果替换为战场上每25秒吹过一阵寒风使敌人受到寒冷效果",
+        "bondIds": [
+          "bond.kjeragShip"
+        ]
+      }
+    ],
+    "bondEffectReplacements": [
+      {
+        "bondId": "bond.kjeragShip",
+        "fromEffectId": "bondeffect_kjerag_2",
+        "toEffectId": "bondeffect_kjerag",
+        "params": {
+          "key": "act1autochess_bond_eff_kjerag",
+          "base_damage_scale": 1.25,
+          "base_ex_damage_scale": 1.35,
+          "ex_damage_scale_per_stack": 0.01,
+          "power_bond_char_cnt": 6.0,
+          "bond_eff_kjerag[storm].interval": 25.0,
+          "bond_eff_kjerag[storm].base_time": 20.0,
+          "bond_eff_kjerag[storm].time_per_stack": 0.1
+        },
+        "paramsAvailable": true
+      }
+    ],
+    "unlock": "累计获得50名【谢拉格】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_kjerag2"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [
+      "equip.trap_1062_acarm062"
+    ],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_kjerag",
+    "seasonId": "regulation-s1-1108",
+    "name": "雪域礼赠",
+    "initiator": "休露丝",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 23,
+    "effect": "被动效果：每回合首次购买的【谢拉格】干员消耗资金为1",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "round_buy_bond_char_price": [
+        {
+          "n": 1.0,
+          "bond": "kjeragShip",
+          "price": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.kjeragShip"
+    ],
+    "declaredBondIds": [
+      "bond.kjeragShip"
+    ],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "被动效果：每回合首次购买的【谢拉格】干员消耗资金为1",
+        "bondIds": [
+          "bond.kjeragShip"
+        ]
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关时的结算阵容中，包含6名【谢拉格】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_kjerag"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_siracusa",
+    "seasonId": "regulation-s1-1108",
+    "name": "量体裁衣",
+    "initiator": "裁度",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 26,
+    "effect": "被动效果：每回合首次主动刷新后获得1资金\n<在场6名不同【叙拉古】干员> 效果替换为【叙拉古】干员部署后进入隐匿状态，在隐匿状态和脱离隐匿10秒内对敌人攻击时有概率造成真实伤害并恐惧目标",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "n_round_refresh_cnt_gain_coin": [
+        {
+          "round": 1.0,
+          "refresh_count": 1.0,
+          "coin": 1.0
+        }
+      ],
+      "auto_chess_effect_replace": [
+        {
+          "bondeffect_siracusa_2": "bondeffect_siracusa"
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.siracusaShip"
+    ],
+    "declaredBondIds": [
+      "bond.siracusaShip"
+    ],
+    "inactiveModeIds": [
+      "mode.mode_single_funny"
+    ],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "被动效果：每回合首次主动刷新后获得1资金"
+      }
+    ],
+    "bondEffectReplacements": [
+      {
+        "bondId": "bond.siracusaShip",
+        "fromEffectId": "bondeffect_siracusa_2",
+        "toEffectId": "bondeffect_siracusa",
+        "params": {
+          "key": "act2autochess_bond_eff_siracusa",
+          "base_duration": 32.0,
+          "duration_per_stack": 0.4,
+          "base_attack_speed": 25.0,
+          "attack_speed_per_stack": 0.8,
+          "power_bond_char_cnt": 6.0,
+          "ex_bond_char_cnt": 6.0,
+          "end_duration": 10.0,
+          "prob": 0.03,
+          "base_damage": 5000.0,
+          "damage_per_stack": 50.0,
+          "fear": 3.0
+        },
+        "paramsAvailable": true
+      }
+    ],
+    "unlock": "累计获得50名【叙拉古】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_siracusa"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_bond",
+    "seasonId": "regulation-s1-1108",
+    "name": "团伙行动",
+    "initiator": "贾维",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 24,
+    "effect": "被动效果：每回合内主动刷新4次调度中心后，获得1名【叙拉古】干员（等阶不高于当前调度中心），每回合至多触发1次",
+    "skill": {
+      "type": "PASSIVE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "refresh_shop_count_gain_coin_bond_char_chess": [
+        {
+          "refresh_count": 4.0,
+          "bond": "siracusaShip",
+          "max_count": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.siracusaShip"
+    ],
+    "declaredBondIds": [
+      "bond.siracusaShip"
+    ],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "kind": "unit_gain",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "被动效果：每回合内主动刷新4次调度中心后，获得1名【叙拉古】干员（等阶不高于当前调度中心），每回合至多触发1次",
+        "bondIds": [
+          "bond.siracusaShip"
+        ]
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关时的结算阵容中，包含6名【叙拉古】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_bond"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_lethania",
+    "seasonId": "regulation-s1-1108",
+    "name": "流动乐章",
+    "initiator": "车尔尼",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 24,
+    "effect": "点击使用（消耗1）：获得1名【莱塔尼亚】干员（等阶不高于当前调度中心），每次使用后指令消耗资金永久+1",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 1,
+      "availType": "ROUND_RESET",
+      "availCount": 1,
+      "targetType": "NO_TARGET",
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "skill_gain_bond_char": [
+        {
+          "count": 1.0,
+          "bond": "lethaniaShip"
+        }
+      ],
+      "skill_cost_grow_per_use": [
+        {
+          "count": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.lethaniaShip"
+    ],
+    "declaredBondIds": [
+      "bond.lethaniaShip"
+    ],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "点击使用（消耗1）：获得1名【莱塔尼亚】干员（等阶不高于当前调度中心），每次使用后指令消耗资金永久+1",
+        "bondIds": [
+          "bond.lethaniaShip"
+        ]
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关时的结算阵容中，包含6名【莱塔尼亚】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_lethania"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_ursus",
+    "seasonId": "regulation-s1-1108",
+    "name": "无惧风雪",
+    "initiator": "怒潮凛冬",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 26,
+    "effect": "点击使用（消耗5）：获得1名【乌萨斯】干员（等阶不高于当前调度中心），每次购买【乌萨斯】干员时指令消耗资金-1，使用后指令重置并可再次使用",
+    "skill": {
+      "type": "ACTIVE",
+      "cost": 5,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": "NO_TARGET",
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {
+      "skill_gain_bond_char": [
+        {
+          "count": 1.0,
+          "bond": "ursusShip"
+        }
+      ],
+      "skill_cost_reduce_on_buy_bond": [
+        {
+          "bond": "ursusShip",
+          "count": 1.0
+        }
+      ]
+    },
+    "relatedBondIds": [
+      "bond.ursusShip"
+    ],
+    "declaredBondIds": [
+      "bond.ursusShip"
+    ],
+    "inactiveModeIds": [],
+    "components": [
+      {
+        "kind": "economy_gold",
+        "triggers": [
+          "passive"
+        ],
+        "event": null,
+        "raw": "点击使用（消耗5）：获得1名【乌萨斯】干员（等阶不高于当前调度中心），每次购买【乌萨斯】干员时指令消耗资金-1，使用后指令重置并可再次使用",
+        "bondIds": [
+          "bond.ursusShip",
+          "bond.ursusShip"
+        ]
+      }
+    ],
+    "bondEffectReplacements": [],
+    "unlock": "通关时的结算阵容中，包含6名【乌萨斯】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_ursus"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  },
+  {
+    "id": "strat.band_iberia",
+    "seasonId": "regulation-s1-1108",
+    "name": "出航时刻",
+    "initiator": "引星棘刺",
+    "bandType": "BONDRELEVANT",
+    "initialHp": 23,
+    "effect": "【伊比利亚】盟约激活人数达到4时解锁\n拖拽使用（消耗1）：选择一名调度中心内的干员，使其替换为不高于该干员等阶的【伊比利亚】干员（每回合限2次）",
+    "skill": {
+      "type": "NONE",
+      "cost": 0,
+      "availType": "DEFAULT",
+      "availCount": 0,
+      "targetType": null,
+      "targetFilter": null,
+      "targetTip": null
+    },
+    "params": {},
+    "relatedBondIds": [
+      "bond.iberiaShip"
+    ],
+    "declaredBondIds": [
+      "bond.iberiaShip"
+    ],
+    "inactiveModeIds": [],
+    "components": [],
+    "bondEffectReplacements": [],
+    "unlock": "通关时的结算阵容中，包含6名【伊比利亚】干员解锁",
+    "sources": [
+      {
+        "sourceId": "src-gd-kengxxiao",
+        "ref": "bandDataListDict.band_iberia"
+      },
+      {
+        "sourceId": "src-prts-record"
+      }
+    ],
+    "crossVerified": true,
+    "confidence": "B",
+    "verifiedAt": "2026-11-12",
+    "equipmentRefIds": [],
+    "operatorRefIds": []
+  }
+]

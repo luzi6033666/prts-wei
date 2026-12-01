@@ -1,0 +1,3048 @@
+{
+ "_meta": {
+  "season": "regulation-s1",
+  "note": "游戏美术素材版权归上海鹰角网络科技有限公司所有；本站为非商业同人资料站，干员/策略/装备/敌人图标为仅作识别用途的小尺寸缩略图，地图为 PRTS 战场一览的地图截图。",
+  "generatedAt": "2026-11-18T09:22:06.646Z",
+  "sources": {
+   "yuanyan": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac",
+   "prts": "https://prts.wiki/"
+  }
+ },
+ "items": {
+  "op:op.char_183_skgoat": {
+   "path": "/img/op/op_char_183_skgoat.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_183_skgoat.png"
+  },
+  "op:op.char_140_whitew": {
+   "path": "/img/op/op_char_140_whitew.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_140_whitew.png"
+  },
+  "op:op.char_185_frncat": {
+   "path": "/img/op/op_char_185_frncat.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_185_frncat.png"
+  },
+  "op:op.char_193_frostl": {
+   "path": "/img/op/op_char_193_frostl.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_193_frostl.png"
+  },
+  "op:op.char_127_estell": {
+   "path": "/img/op/op_char_127_estell.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_127_estell.png"
+  },
+  "op:op.char_143_ghost": {
+   "path": "/img/op/op_char_143_ghost.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_143_ghost.png"
+  },
+  "op:op.char_325_bison": {
+   "path": "/img/op/op_char_325_bison.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_325_bison.png"
+  },
+  "op:op.char_199_yak": {
+   "path": "/img/op/op_char_199_yak.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_199_yak.png"
+  },
+  "op:op.char_328_cammou": {
+   "path": "/img/op/op_char_328_cammou.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_328_cammou.png"
+  },
+  "op:op.char_347_jaksel": {
+   "path": "/img/op/op_char_347_jaksel.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_347_jaksel.png"
+  },
+  "op:op.char_219_meteo": {
+   "path": "/img/op/op_char_219_meteo.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_219_meteo.png"
+  },
+  "op:op.char_194_leto": {
+   "path": "/img/op/op_char_194_leto.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_194_leto.png"
+  },
+  "op:op.char_367_swllow": {
+   "path": "/img/op/op_char_367_swllow.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_367_swllow.png"
+  },
+  "op:op.char_4166_varkis": {
+   "path": "/img/op/op_char_4166_varkis.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4166_varkis.png"
+  },
+  "op:op.char_4041_chnut": {
+   "path": "/img/op/op_char_4041_chnut.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4041_chnut.png"
+  },
+  "op:op.char_492_quercu": {
+   "path": "/img/op/op_char_492_quercu.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_492_quercu.png"
+  },
+  "op:op.char_4207_branch": {
+   "path": "/img/op/op_char_4207_branch.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4207_branch.png"
+  },
+  "op:op.char_469_indigo": {
+   "path": "/img/op/op_char_469_indigo.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_469_indigo.png"
+  },
+  "op:op.char_496_wildmn": {
+   "path": "/img/op/op_char_496_wildmn.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_496_wildmn.png"
+  },
+  "op:op.char_1027_greyy2": {
+   "path": "/img/op/op_char_1027_greyy2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1027_greyy2.png"
+  },
+  "op:op.char_135_halo": {
+   "path": "/img/op/op_char_135_halo.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_135_halo.png"
+  },
+  "op:op.char_129_bluep": {
+   "path": "/img/op/op_char_129_bluep.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_129_bluep.png"
+  },
+  "op:op.char_150_snakek": {
+   "path": "/img/op/op_char_150_snakek.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_150_snakek.png"
+  },
+  "op:op.char_195_glassb": {
+   "path": "/img/op/op_char_195_glassb.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_195_glassb.png"
+  },
+  "op:op.char_237_gravel": {
+   "path": "/img/op/op_char_237_gravel.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_237_gravel.png"
+  },
+  "op:op.char_218_cuttle": {
+   "path": "/img/op/op_char_218_cuttle.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_218_cuttle.png"
+  },
+  "op:op.char_258_podego": {
+   "path": "/img/op/op_char_258_podego.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_258_podego.png"
+  },
+  "op:op.char_274_astesi": {
+   "path": "/img/op/op_char_274_astesi.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_274_astesi.png"
+  },
+  "op:op.char_333_sidero": {
+   "path": "/img/op/op_char_333_sidero.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_333_sidero.png"
+  },
+  "op:op.char_337_utage": {
+   "path": "/img/op/op_char_337_utage.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_337_utage.png"
+  },
+  "op:op.char_381_bubble": {
+   "path": "/img/op/op_char_381_bubble.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_381_bubble.png"
+  },
+  "op:op.char_346_aosta": {
+   "path": "/img/op/op_char_346_aosta.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_346_aosta.png"
+  },
+  "op:op.char_4031_liesel": {
+   "path": "/img/op/op_char_4031_liesel.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4031_liesel.png"
+  },
+  "op:op.char_4114_harold": {
+   "path": "/img/op/op_char_4114_harold.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4114_harold.png"
+  },
+  "op:op.char_4139_papyrs": {
+   "path": "/img/op/op_char_4139_papyrs.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4139_papyrs.png"
+  },
+  "op:op.char_4147_mitm": {
+   "path": "/img/op/op_char_4147_mitm.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4147_mitm.png"
+  },
+  "op:op.char_4151_tinman": {
+   "path": "/img/op/op_char_4151_tinman.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4151_tinman.png"
+  },
+  "op:op.char_4163_rosesa": {
+   "path": "/img/op/op_char_4163_rosesa.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4163_rosesa.png"
+  },
+  "op:op.char_4198_christ": {
+   "path": "/img/op/op_char_4198_christ.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4198_christ.png"
+  },
+  "op:op.char_4165_ctrail": {
+   "path": "/img/op/op_char_4165_ctrail.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4165_ctrail.png"
+  },
+  "op:op.char_4211_snhunt": {
+   "path": "/img/op/op_char_4211_snhunt.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4211_snhunt.png"
+  },
+  "op:op.char_4221_ju": {
+   "path": "/img/op/op_char_4221_ju.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4221_ju.png"
+  },
+  "op:op.char_1036_fang2": {
+   "path": "/img/op/op_char_1036_fang2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1036_fang2.png"
+  },
+  "op:op.char_499_kaitou": {
+   "path": "/img/op/op_char_499_kaitou.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_499_kaitou.png"
+  },
+  "op:op.char_174_slbell": {
+   "path": "/img/op/op_char_174_slbell.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_174_slbell.png"
+  },
+  "op:op.char_332_archet": {
+   "path": "/img/op/op_char_332_archet.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_332_archet.png"
+  },
+  "op:op.char_263_skadi": {
+   "path": "/img/op/op_char_263_skadi.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_263_skadi.png"
+  },
+  "op:op.char_355_ethan": {
+   "path": "/img/op/op_char_355_ethan.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_355_ethan.png"
+  },
+  "op:op.char_4016_kazema": {
+   "path": "/img/op/op_char_4016_kazema.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4016_kazema.png"
+  },
+  "op:op.char_4013_kjera": {
+   "path": "/img/op/op_char_4013_kjera.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4013_kjera.png"
+  },
+  "op:op.char_4026_vulpis": {
+   "path": "/img/op/op_char_4026_vulpis.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4026_vulpis.png"
+  },
+  "op:op.char_4047_pianst": {
+   "path": "/img/op/op_char_4047_pianst.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4047_pianst.png"
+  },
+  "op:op.char_4054_malist": {
+   "path": "/img/op/op_char_4054_malist.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4054_malist.png"
+  },
+  "op:op.char_4066_highmo": {
+   "path": "/img/op/op_char_4066_highmo.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4066_highmo.png"
+  },
+  "op:op.char_4137_udflow": {
+   "path": "/img/op/op_char_4137_udflow.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4137_udflow.png"
+  },
+  "op:op.char_4177_brigid": {
+   "path": "/img/op/op_char_4177_brigid.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4177_brigid.png"
+  },
+  "op:op.char_4203_kichi": {
+   "path": "/img/op/op_char_4203_kichi.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4203_kichi.png"
+  },
+  "op:op.char_4162_cathy": {
+   "path": "/img/op/op_char_4162_cathy.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4162_cathy.png"
+  },
+  "op:op.char_4224_turdus": {
+   "path": "/img/op/op_char_4224_turdus.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4224_turdus.png"
+  },
+  "op:op.char_4222_taraxa": {
+   "path": "/img/op/op_char_4222_taraxa.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4222_taraxa.png"
+  },
+  "op:op.char_422_aurora": {
+   "path": "/img/op/op_char_422_aurora.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_422_aurora.png"
+  },
+  "op:op.char_4232_hbound": {
+   "path": "/img/op/op_char_4232_hbound.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4232_hbound.png"
+  },
+  "op:op.char_427_vigil": {
+   "path": "/img/op/op_char_427_vigil.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_427_vigil.png"
+  },
+  "op:op.char_4245_alga": {
+   "path": "/img/op/op_char_4245_alga.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4245_alga.png"
+  },
+  "op:op.char_423_blemsh": {
+   "path": "/img/op/op_char_423_blemsh.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_423_blemsh.png"
+  },
+  "op:op.char_455_nothin": {
+   "path": "/img/op/op_char_455_nothin.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_455_nothin.png"
+  },
+  "op:op.char_484_robrta": {
+   "path": "/img/op/op_char_484_robrta.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_484_robrta.png"
+  },
+  "op:op.char_426_billro": {
+   "path": "/img/op/op_char_426_billro.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_426_billro.png"
+  },
+  "op:op.char_616_pithst": {
+   "path": "/img/op/op_char_616_pithst.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_616_pithst.png"
+  },
+  "op:op.char_488_buildr": {
+   "path": "/img/op/op_char_488_buildr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_488_buildr.png"
+  },
+  "op:op.char_1023_ghost2": {
+   "path": "/img/op/op_char_1023_ghost2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1023_ghost2.png"
+  },
+  "op:op.char_1031_slent2": {
+   "path": "/img/op/op_char_1031_slent2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1031_slent2.png"
+  },
+  "op:op.char_1034_jesca2": {
+   "path": "/img/op/op_char_1034_jesca2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1034_jesca2.png"
+  },
+  "op:op.char_113_cqbw": {
+   "path": "/img/op/op_char_113_cqbw.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_113_cqbw.png"
+  },
+  "op:op.char_171_bldsk": {
+   "path": "/img/op/op_char_171_bldsk.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_171_bldsk.png"
+  },
+  "op:op.char_180_amgoat": {
+   "path": "/img/op/op_char_180_amgoat.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_180_amgoat.png"
+  },
+  "op:op.char_179_cgbird": {
+   "path": "/img/op/op_char_179_cgbird.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_179_cgbird.png"
+  },
+  "op:op.char_188_helage": {
+   "path": "/img/op/op_char_188_helage.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_188_helage.png"
+  },
+  "op:op.char_2026_yu": {
+   "path": "/img/op/op_char_2026_yu.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_2026_yu.png"
+  },
+  "op:op.char_206_gnosis": {
+   "path": "/img/op/op_char_206_gnosis.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_206_gnosis.png"
+  },
+  "op:op.char_264_f12yin": {
+   "path": "/img/op/op_char_264_f12yin.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_264_f12yin.png"
+  },
+  "op:op.char_291_aglina": {
+   "path": "/img/op/op_char_291_aglina.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_291_aglina.png"
+  },
+  "op:op.char_341_sntlla": {
+   "path": "/img/op/op_char_341_sntlla.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_341_sntlla.png"
+  },
+  "op:op.char_400_weedy": {
+   "path": "/img/op/op_char_400_weedy.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_400_weedy.png"
+  },
+  "op:op.char_4027_heyak": {
+   "path": "/img/op/op_char_4027_heyak.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4027_heyak.png"
+  },
+  "op:op.char_4042_lumen": {
+   "path": "/img/op/op_char_4042_lumen.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4042_lumen.png"
+  },
+  "op:op.char_4046_ebnhlz": {
+   "path": "/img/op/op_char_4046_ebnhlz.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4046_ebnhlz.png"
+  },
+  "op:op.char_4064_mlynar": {
+   "path": "/img/op/op_char_4064_mlynar.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4064_mlynar.png"
+  },
+  "op:op.char_4072_ironmn": {
+   "path": "/img/op/op_char_4072_ironmn.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4072_ironmn.png"
+  },
+  "op:op.char_4065_judge": {
+   "path": "/img/op/op_char_4065_judge.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4065_judge.png"
+  },
+  "op:op.char_4082_qiubai": {
+   "path": "/img/op/op_char_4082_qiubai.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4082_qiubai.png"
+  },
+  "op:op.char_416_zumama": {
+   "path": "/img/op/op_char_416_zumama.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_416_zumama.png"
+  },
+  "op:op.char_4088_hodrer": {
+   "path": "/img/op/op_char_4088_hodrer.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4088_hodrer.png"
+  },
+  "op:op.char_4226_veen": {
+   "path": "/img/op/op_char_4226_veen.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4226_veen.png"
+  },
+  "op:op.char_430_fartth": {
+   "path": "/img/op/op_char_430_fartth.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_430_fartth.png"
+  },
+  "op:op.char_437_mizuki": {
+   "path": "/img/op/op_char_437_mizuki.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_437_mizuki.png"
+  },
+  "op:op.char_472_pasngr": {
+   "path": "/img/op/op_char_472_pasngr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_472_pasngr.png"
+  },
+  "op:op.char_1016_agoat2": {
+   "path": "/img/op/op_char_1016_agoat2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1016_agoat2.png"
+  },
+  "op:op.char_1019_siege2": {
+   "path": "/img/op/op_char_1019_siege2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1019_siege2.png"
+  },
+  "op:op.char_1045_svash2": {
+   "path": "/img/op/op_char_1045_svash2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1045_svash2.png"
+  },
+  "op:op.char_1046_sbell2": {
+   "path": "/img/op/op_char_1046_sbell2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1046_sbell2.png"
+  },
+  "op:op.char_1047_halo2": {
+   "path": "/img/op/op_char_1047_halo2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1047_halo2.png"
+  },
+  "op:op.char_1051_headb2": {
+   "path": "/img/op/op_char_1051_headb2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1051_headb2.png"
+  },
+  "op:op.char_2025_shu": {
+   "path": "/img/op/op_char_2025_shu.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_2025_shu.png"
+  },
+  "op:op.char_1037_amiya3": {
+   "path": "/img/op/op_char_1037_amiya3.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_002_amiya.png"
+  },
+  "op:op.char_202_demkni": {
+   "path": "/img/op/op_char_202_demkni.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_202_demkni.png"
+  },
+  "op:op.char_293_thorns": {
+   "path": "/img/op/op_char_293_thorns.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_293_thorns.png"
+  },
+  "op:op.char_322_lmlee": {
+   "path": "/img/op/op_char_322_lmlee.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_322_lmlee.png"
+  },
+  "op:op.char_358_lisa": {
+   "path": "/img/op/op_char_358_lisa.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_358_lisa.png"
+  },
+  "op:op.char_391_rosmon": {
+   "path": "/img/op/op_char_391_rosmon.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_391_rosmon.png"
+  },
+  "op:op.char_4009_irene": {
+   "path": "/img/op/op_char_4009_irene.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4009_irene.png"
+  },
+  "op:op.char_4010_etlchi": {
+   "path": "/img/op/op_char_4010_etlchi.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4010_etlchi.png"
+  },
+  "op:op.char_4055_bgsnow": {
+   "path": "/img/op/op_char_4055_bgsnow.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4055_bgsnow.png"
+  },
+  "op:op.char_4037_demetr": {
+   "path": "/img/op/op_char_4037_demetr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4037_demetr.png"
+  },
+  "op:op.char_4058_pepe": {
+   "path": "/img/op/op_char_4058_pepe.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4058_pepe.png"
+  },
+  "op:op.char_4098_vvana": {
+   "path": "/img/op/op_char_4098_vvana.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4098_vvana.png"
+  },
+  "op:op.char_4145_ulpia": {
+   "path": "/img/op/op_char_4145_ulpia.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4145_ulpia.png"
+  },
+  "op:op.char_4179_monstr": {
+   "path": "/img/op/op_char_4179_monstr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4179_monstr.png"
+  },
+  "op:op.char_420_flamtl": {
+   "path": "/img/op/op_char_420_flamtl.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_420_flamtl.png"
+  },
+  "op:op.char_4228_closur": {
+   "path": "/img/op/op_char_4228_closur.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4228_closur.png"
+  },
+  "op:op.char_4244_tocka": {
+   "path": "/img/op/op_char_4244_tocka.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4244_tocka.png"
+  },
+  "op:op.char_474_glady": {
+   "path": "/img/op/op_char_474_glady.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_474_glady.png"
+  },
+  "op:op.char_618_acrbot": {
+   "path": "/img/op/op_char_618_acrbot.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_618_acrbot.png"
+  },
+  "op:op.char_1012_skadi2": {
+   "path": "/img/op/op_char_1012_skadi2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1012_skadi2.png"
+  },
+  "op:op.char_1014_nearl2": {
+   "path": "/img/op/op_char_1014_nearl2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1014_nearl2.png"
+  },
+  "op:op.char_1038_whitw2": {
+   "path": "/img/op/op_char_1038_whitw2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1038_whitw2.png"
+  },
+  "op:op.char_1039_thorn2": {
+   "path": "/img/op/op_char_1039_thorn2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1039_thorn2.png"
+  },
+  "op:op.char_1040_blaze2": {
+   "path": "/img/op/op_char_1040_blaze2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1040_blaze2.png"
+  },
+  "op:op.char_1042_phatm2": {
+   "path": "/img/op/op_char_1042_phatm2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_1042_phatm2.png"
+  },
+  "op:op.char_2015_dusk": {
+   "path": "/img/op/op_char_2015_dusk.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_2015_dusk.png"
+  },
+  "op:op.char_249_mlyss": {
+   "path": "/img/op/op_char_249_mlyss.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_249_mlyss.png"
+  },
+  "op:op.char_350_surtr": {
+   "path": "/img/op/op_char_350_surtr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_350_surtr.png"
+  },
+  "op:op.char_4116_blkkgt": {
+   "path": "/img/op/op_char_4116_blkkgt.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4116_blkkgt.png"
+  },
+  "op:op.char_4133_logos": {
+   "path": "/img/op/op_char_4133_logos.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4133_logos.png"
+  },
+  "op:op.char_4134_cetsyr": {
+   "path": "/img/op/op_char_4134_cetsyr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4134_cetsyr.png"
+  },
+  "op:op.char_4146_nymph": {
+   "path": "/img/op/op_char_4146_nymph.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4146_nymph.png"
+  },
+  "op:op.char_4193_lemuen": {
+   "path": "/img/op/op_char_4193_lemuen.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4193_lemuen.png"
+  },
+  "op:op.char_4202_haruka": {
+   "path": "/img/op/op_char_4202_haruka.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4202_haruka.png"
+  },
+  "op:op.char_4204_mantra": {
+   "path": "/img/op/op_char_4204_mantra.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4204_mantra.png"
+  },
+  "op:op.char_4230_mcnist": {
+   "path": "/img/op/op_char_4230_mcnist.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4230_mcnist.png"
+  },
+  "op:op.char_4231_clemnt": {
+   "path": "/img/op/op_char_4231_clemnt.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4231_clemnt.png"
+  },
+  "op:op.char_4247_oxi": {
+   "path": "/img/op/op_char_4247_oxi.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4247_oxi.png"
+  },
+  "op:op.char_485_pallas": {
+   "path": "/img/op/op_char_485_pallas.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_485_pallas.png"
+  },
+  "strat:strat.band_amiya": {
+   "path": "/img/strat/strat_band_amiya.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/5/5d/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E9%98%BF%E7%B1%B3%E5%A8%85.png"
+  },
+  "strat:strat.band_qalaisa": {
+   "path": "/img/strat/strat_band_qalaisa.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/0/0d/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%8D%A1%E8%8E%B1%E8%8E%8E.png"
+  },
+  "strat:strat.band_ioleta": {
+   "path": "/img/strat/strat_band_ioleta.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/2/28/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E4%BC%8A%E5%A5%A5%E8%8E%B1%E5%A1%94%C2%B7%E7%BD%97%E7%B4%A0.png"
+  },
+  "strat:strat.band_price": {
+   "path": "/img/strat/strat_band_price.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d8/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%A4%A9%E7%A9%BA%E7%9B%92.png"
+  },
+  "strat:strat.band_transfer": {
+   "path": "/img/strat/strat_band_transfer.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d1/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E9%A3%8E%E4%B8%B8.png"
+  },
+  "strat:strat.band_survive": {
+   "path": "/img/strat/strat_band_survive.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/6/66/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E7%99%BE%E7%82%BC%E5%98%89%E7%BB%B4%E5%B0%94.png"
+  },
+  "strat:strat.band_dance": {
+   "path": "/img/strat/strat_band_dance.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/bd/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%A6%AE%E8%8A%99.png"
+  },
+  "strat:strat.band_jenga": {
+   "path": "/img/strat/strat_band_jenga.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/42/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E4%BD%86%E4%B9%A6.png"
+  },
+  "strat:strat.band_evolve": {
+   "path": "/img/strat/strat_band_evolve.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/0/0d/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%A4%A7%E5%98%B4%E8%8E%AB%E5%B8%83.png"
+  },
+  "strat:strat.band_copy": {
+   "path": "/img/strat/strat_band_copy.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d5/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%A4%95.png"
+  },
+  "strat:strat.band_jesica": {
+   "path": "/img/strat/strat_band_jesica.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/8/81/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E6%9D%B0%E8%A5%BF%E5%8D%A1.png"
+  },
+  "strat:strat.band_emperor": {
+   "path": "/img/strat/strat_band_emperor.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/e/ec/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%A4%A7%E5%B8%9D.png"
+  },
+  "strat:strat.band_smith": {
+   "path": "/img/strat/strat_band_smith.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/e/e8/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%A5%A5%E8%BE%BE.png"
+  },
+  "strat:strat.band_weakness": {
+   "path": "/img/strat/strat_band_weakness.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/a/a4/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E9%99%88.png"
+  },
+  "strat:strat.band_sarkazb": {
+   "path": "/img/strat/strat_band_sarkazb.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/13/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E6%AD%8C%E5%88%A9%E4%BA%9A.png"
+  },
+  "strat:strat.band_lmlee": {
+   "path": "/img/strat/strat_band_lmlee.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/43/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E8%80%81%E9%B2%A4.png"
+  },
+  "strat:strat.band_amedic": {
+   "path": "/img/strat/strat_band_amedic.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/6/62/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_Touch.png"
+  },
+  "strat:strat.band_mech": {
+   "path": "/img/strat/strat_band_mech.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/44/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E6%A3%AE%E8%9A%BA.png"
+  },
+  "strat:strat.band_treasure": {
+   "path": "/img/strat/strat_band_treasure.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/4b/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%AF%BB%E5%AE%9D%E4%BA%BA.png"
+  },
+  "strat:strat.band_upgrade": {
+   "path": "/img/strat/strat_band_upgrade.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d2/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E7%BC%AA%E5%B0%94%E8%B5%9B%E6%80%9D.png"
+  },
+  "strat:strat.band_breakaway": {
+   "path": "/img/strat/strat_band_breakaway.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/44/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_Misery.png"
+  },
+  "strat:strat.band_damaztic": {
+   "path": "/img/strat/strat_band_damaztic.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/c7/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E2%80%9C%E5%8F%98%E5%BD%A2%E8%80%85%E9%9B%86%E7%BE%A4%E2%80%9D.png"
+  },
+  "strat:strat.band_fund": {
+   "path": "/img/strat/strat_band_fund.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/2/26/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%B0%8F%E8%B4%BE%E6%96%AF%E6%B1%80.png"
+  },
+  "strat:strat.band_fang": {
+   "path": "/img/strat/strat_band_fang.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/48/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E8%8A%AC.png"
+  },
+  "strat:strat.band_gain": {
+   "path": "/img/strat/strat_band_gain.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/11/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E9%93%83%E5%85%B0.png"
+  },
+  "strat:strat.band_mess": {
+   "path": "/img/strat/strat_band_mess.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d4/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E6%98%86%E5%9B%BE%E6%96%AF.png"
+  },
+  "strat:strat.band_protect": {
+   "path": "/img/strat/strat_band_protect.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/5/56/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E4%BF%A1%E4%BB%B0%E6%90%85%E6%8B%8C%E6%9C%BA.png"
+  },
+  "strat:strat.band_prepfin": {
+   "path": "/img/strat/strat_band_prepfin.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/f/f8/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E8%8B%8F%E8%8B%8F%E6%B4%9B.png"
+  },
+  "strat:strat.band_takecare": {
+   "path": "/img/strat/strat_band_takecare.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/9/94/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%8D%8E%E6%B3%95%E7%90%B3.png"
+  },
+  "strat:strat.band_random": {
+   "path": "/img/strat/strat_band_random.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/a/a9/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E2%80%9C%E8%BF%BD%E9%9A%8F%E8%80%85%E4%BB%AC%E2%80%9D.png"
+  },
+  "strat:strat.band_rich": {
+   "path": "/img/strat/strat_band_rich.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/cb/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E7%90%B3%E7%90%85%E8%AF%97%E6%80%80%E9%9B%85.png"
+  },
+  "strat:strat.band_cannot": {
+   "path": "/img/strat/strat_band_cannot.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/15/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%9D%8E%E8%AF%BA%E7%89%B9.png"
+  },
+  "strat:strat.band_substitute": {
+   "path": "/img/strat/strat_band_substitute.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/4a/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%B7%AB%E6%81%8B.png"
+  },
+  "strat:strat.band_support": {
+   "path": "/img/strat/strat_band_support.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/6/6e/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E9%9B%85%E6%8B%89.png"
+  },
+  "strat:strat.band_sell": {
+   "path": "/img/strat/strat_band_sell.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/2/23/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E4%B8%89%E8%88%B9%E5%85%89%E5%B9%B3.png"
+  },
+  "strat:strat.band_equipment": {
+   "path": "/img/strat/strat_band_equipment.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/a/a4/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_Mechanist.png"
+  },
+  "strat:strat.band_pudd": {
+   "path": "/img/strat/strat_band_pudd.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/f/fe/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%B8%83%E4%B8%81.png"
+  },
+  "strat:strat.band_high": {
+   "path": "/img/strat/strat_band_high.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/7/77/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E6%B8%A1%E6%A1%A5.png"
+  },
+  "strat:strat.band_pith": {
+   "path": "/img/strat/strat_band_pith.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/6/6d/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_Pith.png"
+  },
+  "strat:strat.band_limit": {
+   "path": "/img/strat/strat_band_limit.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/0/02/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%9D%9A%E9%9B%B7.png"
+  },
+  "strat:strat.band_closeout": {
+   "path": "/img/strat/strat_band_closeout.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d3/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E6%8B%9C%E6%9D%BE.png"
+  },
+  "strat:strat.band_bonus": {
+   "path": "/img/strat/strat_band_bonus.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/c5/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%A4%8D%E5%A5%8F.png"
+  },
+  "strat:strat.band_yan": {
+   "path": "/img/strat/strat_band_yan.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/6/68/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E6%9D%9C%E9%81%A5%E5%A4%9C.png"
+  },
+  "strat:strat.band_ducklord": {
+   "path": "/img/strat/strat_band_ducklord.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/0/0d/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E9%B8%AD%E7%88%B5.png"
+  },
+  "strat:strat.band_sargon": {
+   "path": "/img/strat/strat_band_sargon.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/1b/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%A8%9C%E4%BB%81%E5%9B%BE%E4%BA%9A.png"
+  },
+  "strat:strat.band_yan2": {
+   "path": "/img/strat/strat_band_yan2.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/7/78/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E6%9C%9B.png"
+  },
+  "strat:strat.band_victoria": {
+   "path": "/img/strat/strat_band_victoria.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/40/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E6%B4%9B%E6%B4%9B.png"
+  },
+  "strat:strat.band_egir": {
+   "path": "/img/strat/strat_band_egir.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/11/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E6%AD%8C%E8%95%BE%E8%92%82%E5%A8%85.png"
+  },
+  "strat:strat.band_harold": {
+   "path": "/img/strat/strat_band_harold.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/14/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%93%88%E6%B4%9B%E5%BE%B7.png"
+  },
+  "strat:strat.band_clementia": {
+   "path": "/img/strat/strat_band_clementia.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/f/f6/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%85%8B%E8%8E%B1%E9%97%A8%E8%8E%8E.png"
+  },
+  "strat:strat.band_shield": {
+   "path": "/img/strat/strat_band_shield.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/f/fe/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E6%A1%91%E8%91%9A.png"
+  },
+  "strat:strat.band_mlynar": {
+   "path": "/img/strat/strat_band_mlynar.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/48/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E7%8E%9B%E6%81%A9%E7%BA%B3.png"
+  },
+  "strat:strat.band_kjerag": {
+   "path": "/img/strat/strat_band_kjerag.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/6/62/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E4%BC%91%E9%9C%B2%E4%B8%9D.png"
+  },
+  "strat:strat.band_kazimier": {
+   "path": "/img/strat/strat_band_kazimier.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/19/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E7%84%B0%E5%B0%BE.png"
+  },
+  "strat:strat.band_siracusa": {
+   "path": "/img/strat/strat_band_siracusa.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/2/23/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E8%A3%81%E5%BA%A6.png"
+  },
+  "strat:strat.band_lethania": {
+   "path": "/img/strat/strat_band_lethania.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/a/a2/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E8%BD%A6%E5%B0%94%E5%B0%BC.png"
+  },
+  "strat:strat.band_ursus": {
+   "path": "/img/strat/strat_band_ursus.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/6/67/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E6%80%92%E6%BD%AE%E5%87%9B%E5%86%AC.png"
+  },
+  "strat:strat.band_iberia": {
+   "path": "/img/strat/strat_band_iberia.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/b3/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E5%BC%95%E6%98%9F%E6%A3%98%E5%88%BA.png"
+  },
+  "strat:strat.band_bond": {
+   "path": "/img/strat/strat_band_bond.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/3/30/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E8%B4%BE%E7%BB%B4.png"
+  },
+  "strat:strat.band_pepe": {
+   "path": "/img/strat/strat_band_pepe.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d9/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E4%BD%A9%E4%BD%A9.png"
+  },
+  "strat:strat.band_kjerag2": {
+   "path": "/img/strat/strat_band_kjerag2.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/b8/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E7%AD%96%E7%95%A5%E5%8F%91%E8%B5%B7%E4%BA%BA_%E8%80%B6%E6%8B%89.png"
+  },
+  "enemy:enemy_9021_acduml": {
+   "path": "/img/enemy/enemy_9021_acduml.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9021_acduml.png"
+  },
+  "enemy:enemy_9032_aclionk": {
+   "path": "/img/enemy/enemy_9032_aclionk.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9032_aclionk.png"
+  },
+  "enemy:enemy_9017_achunt": {
+   "path": "/img/enemy/enemy_9017_achunt.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9017_achunt.png"
+  },
+  "enemy:enemy_1521_dslily": {
+   "path": "/img/enemy/enemy_1521_dslily.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1521_dslily.png"
+  },
+  "enemy:enemy_9033_acdeer": {
+   "path": "/img/enemy/enemy_9033_acdeer.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9033_acdeer.png"
+  },
+  "enemy:enemy_9013_acstmk": {
+   "path": "/img/enemy/enemy_9013_acstmk.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9013_acstmk.png"
+  },
+  "enemy:enemy_9013_acstmk_2": {
+   "path": "/img/enemy/enemy_9013_acstmk_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9013_acstmk_2.png"
+  },
+  "enemy:enemy_9029_acfnc": {
+   "path": "/img/enemy/enemy_9029_acfnc.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9029_acfnc.png"
+  },
+  "enemy:enemy_9017_achunt_2": {
+   "path": "/img/enemy/enemy_9017_achunt_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9017_achunt_2.png"
+  },
+  "enemy:enemy_9037_aceel": {
+   "path": "/img/enemy/enemy_9037_aceel.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9037_aceel.png"
+  },
+  "enemy:enemy_9035_acspider": {
+   "path": "/img/enemy/enemy_9035_acspider.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9035_acspider.png"
+  },
+  "enemy:enemy_9021_acduml_2": {
+   "path": "/img/enemy/enemy_9021_acduml_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9021_acduml_2.png"
+  },
+  "enemy:enemy_9029_acfnc_2": {
+   "path": "/img/enemy/enemy_9029_acfnc_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9029_acfnc_2.png"
+  },
+  "enemy:enemy_2124_dyjsfg": {
+   "path": "/img/enemy/enemy_2124_dyjsfg.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2124_dyjsfg.png"
+  },
+  "enemy:enemy_9037_aceel_2": {
+   "path": "/img/enemy/enemy_9037_aceel_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9037_aceel_2.png"
+  },
+  "enemy:enemy_1006_shield_3": {
+   "path": "/img/enemy/enemy_1006_shield_3.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1006_shield_3.png"
+  },
+  "enemy:enemy_1000_gopro_2": {
+   "path": "/img/enemy/enemy_1000_gopro_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1000_gopro_2.png"
+  },
+  "enemy:enemy_9035_acspider_2": {
+   "path": "/img/enemy/enemy_9035_acspider_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9035_acspider_2.png"
+  },
+  "enemy:enemy_1010_demon": {
+   "path": "/img/enemy/enemy_1010_demon.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1010_demon.png"
+  },
+  "enemy:enemy_1010_demon_2": {
+   "path": "/img/enemy/enemy_1010_demon_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1010_demon_2.png"
+  },
+  "enemy:enemy_10124_uashld_2": {
+   "path": "/img/enemy/enemy_10124_uashld_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10124_uashld_2.png"
+  },
+  "enemy:enemy_1043_zomsbr": {
+   "path": "/img/enemy/enemy_1043_zomsbr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1043_zomsbr.png"
+  },
+  "enemy:enemy_1045_hammer": {
+   "path": "/img/enemy/enemy_1045_hammer.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1045_hammer.png"
+  },
+  "enemy:enemy_1045_hammer_2": {
+   "path": "/img/enemy/enemy_1045_hammer_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1045_hammer_2.png"
+  },
+  "enemy:enemy_1046_agent": {
+   "path": "/img/enemy/enemy_1046_agent.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1046_agent.png"
+  },
+  "enemy:enemy_1116_liprr": {
+   "path": "/img/enemy/enemy_1116_liprr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1116_liprr.png"
+  },
+  "enemy:enemy_1072_dlancer": {
+   "path": "/img/enemy/enemy_1072_dlancer.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1072_dlancer.png"
+  },
+  "enemy:enemy_1118_lidbox_2": {
+   "path": "/img/enemy/enemy_1118_lidbox_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1118_lidbox_2.png"
+  },
+  "enemy:enemy_1071_dftman": {
+   "path": "/img/enemy/enemy_1071_dftman.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1071_dftman.png"
+  },
+  "enemy:enemy_1061_zomshd": {
+   "path": "/img/enemy/enemy_1061_zomshd.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1061_zomshd.png"
+  },
+  "enemy:enemy_1116_liprr_2": {
+   "path": "/img/enemy/enemy_1116_liprr_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1116_liprr_2.png"
+  },
+  "enemy:enemy_1119_vofsd": {
+   "path": "/img/enemy/enemy_1119_vofsd.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1119_vofsd.png"
+  },
+  "enemy:enemy_1251_lysyta": {
+   "path": "/img/enemy/enemy_1251_lysyta.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1251_lysyta.png"
+  },
+  "enemy:enemy_1249_lysdb_2": {
+   "path": "/img/enemy/enemy_1249_lysdb_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1249_lysdb_2.png"
+  },
+  "enemy:enemy_1121_lifbos_2": {
+   "path": "/img/enemy/enemy_1121_lifbos_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1121_lifbos_2.png"
+  },
+  "enemy:enemy_1121_lifbos": {
+   "path": "/img/enemy/enemy_1121_lifbos.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1121_lifbos.png"
+  },
+  "enemy:enemy_1251_lysyta_2": {
+   "path": "/img/enemy/enemy_1251_lysyta_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1251_lysyta_2.png"
+  },
+  "enemy:enemy_1252_lysytb_2": {
+   "path": "/img/enemy/enemy_1252_lysytb_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1252_lysytb_2.png"
+  },
+  "enemy:enemy_1254_lypa_2": {
+   "path": "/img/enemy/enemy_1254_lypa_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1254_lypa_2.png"
+  },
+  "enemy:enemy_1328_cbjedi": {
+   "path": "/img/enemy/enemy_1328_cbjedi.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1328_cbjedi.png"
+  },
+  "enemy:enemy_1320_wdrrl_2": {
+   "path": "/img/enemy/enemy_1320_wdrrl_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1320_wdrrl_2.png"
+  },
+  "enemy:enemy_1325_cbgpro_2": {
+   "path": "/img/enemy/enemy_1325_cbgpro_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1325_cbgpro_2.png"
+  },
+  "enemy:enemy_1325_cbgpro": {
+   "path": "/img/enemy/enemy_1325_cbgpro.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1325_cbgpro.png"
+  },
+  "enemy:enemy_1329_cbshld": {
+   "path": "/img/enemy/enemy_1329_cbshld.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1329_cbshld.png"
+  },
+  "enemy:enemy_1329_cbshld_2": {
+   "path": "/img/enemy/enemy_1329_cbshld_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1329_cbshld_2.png"
+  },
+  "enemy:enemy_1387_winshd": {
+   "path": "/img/enemy/enemy_1387_winshd.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1387_winshd.png"
+  },
+  "enemy:enemy_1402_tgshd_2": {
+   "path": "/img/enemy/enemy_1402_tgshd_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1402_tgshd_2.png"
+  },
+  "enemy:enemy_1381_winman_2": {
+   "path": "/img/enemy/enemy_1381_winman_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1381_winman_2.png"
+  },
+  "enemy:enemy_1381_winman": {
+   "path": "/img/enemy/enemy_1381_winman.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1381_winman.png"
+  },
+  "enemy:enemy_1422_lrsldr_2": {
+   "path": "/img/enemy/enemy_1422_lrsldr_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1422_lrsldr_2.png"
+  },
+  "enemy:enemy_1425_lrcmra_2": {
+   "path": "/img/enemy/enemy_1425_lrcmra_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1425_lrcmra_2.png"
+  },
+  "enemy:enemy_1005_yokai": {
+   "path": "/img/enemy/enemy_1005_yokai.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1005_yokai.png"
+  },
+  "enemy:enemy_1005_yokai_3": {
+   "path": "/img/enemy/enemy_1005_yokai_3.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1005_yokai_3.png"
+  },
+  "enemy:enemy_1005_yokai_2": {
+   "path": "/img/enemy/enemy_1005_yokai_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1005_yokai_2.png"
+  },
+  "enemy:enemy_10084_hlegle": {
+   "path": "/img/enemy/enemy_10084_hlegle.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10084_hlegle.png"
+  },
+  "enemy:enemy_10083_hlbird": {
+   "path": "/img/enemy/enemy_10083_hlbird.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10083_hlbird.png"
+  },
+  "enemy:enemy_1017_defdrn": {
+   "path": "/img/enemy/enemy_1017_defdrn.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1017_defdrn.png"
+  },
+  "enemy:enemy_1041_lazerd": {
+   "path": "/img/enemy/enemy_1041_lazerd.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1041_lazerd.png"
+  },
+  "enemy:enemy_1041_lazerd_2": {
+   "path": "/img/enemy/enemy_1041_lazerd_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1041_lazerd_2.png"
+  },
+  "enemy:enemy_1112_emppnt": {
+   "path": "/img/enemy/enemy_1112_emppnt.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1112_emppnt.png"
+  },
+  "enemy:enemy_1042_frostd": {
+   "path": "/img/enemy/enemy_1042_frostd.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1042_frostd.png"
+  },
+  "enemy:enemy_1355_mrfly": {
+   "path": "/img/enemy/enemy_1355_mrfly.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1355_mrfly.png"
+  },
+  "enemy:enemy_1355_mrfly_2": {
+   "path": "/img/enemy/enemy_1355_mrfly_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1355_mrfly_2.png"
+  },
+  "enemy:enemy_9009_acfort": {
+   "path": "/img/enemy/enemy_9009_acfort.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9009_acfort.png"
+  },
+  "enemy:enemy_1407_hummbd": {
+   "path": "/img/enemy/enemy_1407_hummbd.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1407_hummbd.png"
+  },
+  "enemy:enemy_1197_sfshu": {
+   "path": "/img/enemy/enemy_1197_sfshu.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1197_sfshu.png"
+  },
+  "enemy:enemy_1195_sfyin_2": {
+   "path": "/img/enemy/enemy_1195_sfyin_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1195_sfyin_2.png"
+  },
+  "enemy:enemy_1195_sfyin": {
+   "path": "/img/enemy/enemy_1195_sfyin.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1195_sfyin.png"
+  },
+  "enemy:enemy_1197_sfshu_2": {
+   "path": "/img/enemy/enemy_1197_sfshu_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1197_sfshu_2.png"
+  },
+  "enemy:enemy_1207_sfji": {
+   "path": "/img/enemy/enemy_1207_sfji.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1207_sfji.png"
+  },
+  "enemy:enemy_1199_sfjin": {
+   "path": "/img/enemy/enemy_1199_sfjin.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1199_sfjin.png"
+  },
+  "enemy:enemy_1288_duskls": {
+   "path": "/img/enemy/enemy_1288_duskls.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1288_duskls.png"
+  },
+  "enemy:enemy_1288_duskls_2": {
+   "path": "/img/enemy/enemy_1288_duskls_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1288_duskls_2.png"
+  },
+  "enemy:enemy_1292_duskld": {
+   "path": "/img/enemy/enemy_1292_duskld.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1292_duskld.png"
+  },
+  "enemy:enemy_9010_acpupp": {
+   "path": "/img/enemy/enemy_9010_acpupp.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9010_acpupp.png"
+  },
+  "enemy:enemy_10065_ftzlc": {
+   "path": "/img/enemy/enemy_10065_ftzlc.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10065_ftzlc.png"
+  },
+  "enemy:enemy_1148_dssbr": {
+   "path": "/img/enemy/enemy_1148_dssbr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1148_dssbr.png"
+  },
+  "enemy:enemy_10067_ftsjc": {
+   "path": "/img/enemy/enemy_10067_ftsjc.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10067_ftsjc.png"
+  },
+  "enemy:enemy_1158_divman": {
+   "path": "/img/enemy/enemy_1158_divman.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1158_divman.png"
+  },
+  "enemy:enemy_1148_dssbr_2": {
+   "path": "/img/enemy/enemy_1148_dssbr_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1148_dssbr_2.png"
+  },
+  "enemy:enemy_1160_hvyslr_2": {
+   "path": "/img/enemy/enemy_1160_hvyslr_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1160_hvyslr_2.png"
+  },
+  "enemy:enemy_1161_tidmag": {
+   "path": "/img/enemy/enemy_1161_tidmag.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1161_tidmag.png"
+  },
+  "enemy:enemy_1229_darmy": {
+   "path": "/img/enemy/enemy_1229_darmy.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1229_darmy.png"
+  },
+  "enemy:enemy_1160_hvyslr": {
+   "path": "/img/enemy/enemy_1160_hvyslr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1160_hvyslr.png"
+  },
+  "enemy:enemy_1161_tidmag_2": {
+   "path": "/img/enemy/enemy_1161_tidmag_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1161_tidmag_2.png"
+  },
+  "enemy:enemy_1229_darmy_2": {
+   "path": "/img/enemy/enemy_1229_darmy_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1229_darmy_2.png"
+  },
+  "enemy:enemy_1275_dwlock_2": {
+   "path": "/img/enemy/enemy_1275_dwlock_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1275_dwlock_2.png"
+  },
+  "enemy:enemy_1305_mhslim_2": {
+   "path": "/img/enemy/enemy_1305_mhslim_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1305_mhslim_2.png"
+  },
+  "enemy:enemy_1439_dslntf": {
+   "path": "/img/enemy/enemy_1439_dslntf.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1439_dslntf.png"
+  },
+  "enemy:enemy_2021_syfish": {
+   "path": "/img/enemy/enemy_2021_syfish.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2021_syfish.png"
+  },
+  "enemy:enemy_1305_mhslim": {
+   "path": "/img/enemy/enemy_1305_mhslim.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1305_mhslim.png"
+  },
+  "enemy:enemy_2025_syufo": {
+   "path": "/img/enemy/enemy_2025_syufo.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2025_syufo.png"
+  },
+  "enemy:enemy_9007_acelem": {
+   "path": "/img/enemy/enemy_9007_acelem.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9007_acelem.png"
+  },
+  "enemy:enemy_1234_dsubrl": {
+   "path": "/img/enemy/enemy_1234_dsubrl.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1234_dsubrl.png"
+  },
+  "enemy:enemy_10122_uacann_2": {
+   "path": "/img/enemy/enemy_10122_uacann_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10122_uacann_2.png"
+  },
+  "enemy:enemy_1234_dsubrl_2": {
+   "path": "/img/enemy/enemy_1234_dsubrl_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1234_dsubrl_2.png"
+  },
+  "enemy:enemy_1267_nhpbr": {
+   "path": "/img/enemy/enemy_1267_nhpbr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1267_nhpbr.png"
+  },
+  "enemy:enemy_1267_nhpbr_2": {
+   "path": "/img/enemy/enemy_1267_nhpbr_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1267_nhpbr_2.png"
+  },
+  "enemy:enemy_1270_nhstlk_2": {
+   "path": "/img/enemy/enemy_1270_nhstlk_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1270_nhstlk_2.png"
+  },
+  "enemy:enemy_1272_nhtank": {
+   "path": "/img/enemy/enemy_1272_nhtank.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1272_nhtank.png"
+  },
+  "enemy:enemy_1433_dsbasi": {
+   "path": "/img/enemy/enemy_1433_dsbasi.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1433_dsbasi.png"
+  },
+  "enemy:enemy_1270_nhstlk": {
+   "path": "/img/enemy/enemy_1270_nhstlk.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1270_nhstlk.png"
+  },
+  "enemy:enemy_1272_nhtank_2": {
+   "path": "/img/enemy/enemy_1272_nhtank_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1272_nhtank_2.png"
+  },
+  "enemy:enemy_1433_dsbasi_2": {
+   "path": "/img/enemy/enemy_1433_dsbasi_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1433_dsbasi_2.png"
+  },
+  "enemy:enemy_9006_actoxi": {
+   "path": "/img/enemy/enemy_9006_actoxi.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9006_actoxi.png"
+  },
+  "enemy:enemy_10031_cnvsld": {
+   "path": "/img/enemy/enemy_10031_cnvsld.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10031_cnvsld.png"
+  },
+  "enemy:enemy_10034_cnvsax": {
+   "path": "/img/enemy/enemy_10034_cnvsax.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10034_cnvsax.png"
+  },
+  "enemy:enemy_10042_prtrop": {
+   "path": "/img/enemy/enemy_10042_prtrop.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10042_prtrop.png"
+  },
+  "enemy:enemy_10042_prtrop_2": {
+   "path": "/img/enemy/enemy_10042_prtrop_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10042_prtrop_2.png"
+  },
+  "enemy:enemy_10043_sailor": {
+   "path": "/img/enemy/enemy_10043_sailor.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10043_sailor.png"
+  },
+  "enemy:enemy_1009_lurker": {
+   "path": "/img/enemy/enemy_1009_lurker.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1009_lurker.png"
+  },
+  "enemy:enemy_1019_jshoot": {
+   "path": "/img/enemy/enemy_1019_jshoot.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1019_jshoot.png"
+  },
+  "enemy:enemy_1019_jshoot_2": {
+   "path": "/img/enemy/enemy_1019_jshoot_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1019_jshoot_2.png"
+  },
+  "enemy:enemy_1299_ymkilr": {
+   "path": "/img/enemy/enemy_1299_ymkilr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1299_ymkilr.png"
+  },
+  "enemy:enemy_1283_sgkill": {
+   "path": "/img/enemy/enemy_1283_sgkill.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1283_sgkill.png"
+  },
+  "enemy:enemy_1299_ymkilr_2": {
+   "path": "/img/enemy/enemy_1299_ymkilr_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1299_ymkilr_2.png"
+  },
+  "enemy:enemy_1389_winbab_2": {
+   "path": "/img/enemy/enemy_1389_winbab_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1389_winbab_2.png"
+  },
+  "enemy:enemy_1404_msnip": {
+   "path": "/img/enemy/enemy_1404_msnip.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1404_msnip.png"
+  },
+  "enemy:enemy_9034_acblk": {
+   "path": "/img/enemy/enemy_9034_acblk.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9034_acblk.png"
+  },
+  "enemy:enemy_1165_duhond": {
+   "path": "/img/enemy/enemy_1165_duhond.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1165_duhond.png"
+  },
+  "enemy:enemy_9008_acbunn": {
+   "path": "/img/enemy/enemy_9008_acbunn.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9008_acbunn.png"
+  },
+  "enemy:enemy_1166_dusbr": {
+   "path": "/img/enemy/enemy_1166_dusbr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1166_dusbr.png"
+  },
+  "enemy:enemy_1166_dusbr_2": {
+   "path": "/img/enemy/enemy_1166_dusbr_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1166_dusbr_2.png"
+  },
+  "enemy:enemy_1168_dumage": {
+   "path": "/img/enemy/enemy_1168_dumage.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1168_dumage.png"
+  },
+  "enemy:enemy_1169_duphlx": {
+   "path": "/img/enemy/enemy_1169_duphlx.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1169_duphlx.png"
+  },
+  "enemy:enemy_1169_duphlx_2": {
+   "path": "/img/enemy/enemy_1169_duphlx_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1169_duphlx_2.png"
+  },
+  "enemy:enemy_1170_dushld": {
+   "path": "/img/enemy/enemy_1170_dushld.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1170_dushld.png"
+  },
+  "enemy:enemy_1170_dushld_2": {
+   "path": "/img/enemy/enemy_1170_dushld_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1170_dushld_2.png"
+  },
+  "enemy:enemy_1172_dugago": {
+   "path": "/img/enemy/enemy_1172_dugago.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1172_dugago.png"
+  },
+  "enemy:enemy_1174_duholy": {
+   "path": "/img/enemy/enemy_1174_duholy.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1174_duholy.png"
+  },
+  "enemy:enemy_1174_duholy_2": {
+   "path": "/img/enemy/enemy_1174_duholy_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1174_duholy_2.png"
+  },
+  "enemy:enemy_9011_acrefr": {
+   "path": "/img/enemy/enemy_9011_acrefr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9011_acrefr.png"
+  },
+  "enemy:enemy_9031_acrefd": {
+   "path": "/img/enemy/enemy_9031_acrefd.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9031_acrefd.png"
+  },
+  "enemy:enemy_1175_dushdo_2": {
+   "path": "/img/enemy/enemy_1175_dushdo_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1175_dushdo_2.png"
+  },
+  "enemy:enemy_9039_acrefm": {
+   "path": "/img/enemy/enemy_9039_acrefm.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9039_acrefm.png"
+  },
+  "enemy:enemy_10163_mnctur_2": {
+   "path": "/img/enemy/enemy_10163_mnctur_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10163_mnctur_2.png"
+  },
+  "enemy:enemy_1064_snsbr": {
+   "path": "/img/enemy/enemy_1064_snsbr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1064_snsbr.png"
+  },
+  "enemy:enemy_1067_snslime_2": {
+   "path": "/img/enemy/enemy_1067_snslime_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1067_snslime_2.png"
+  },
+  "enemy:enemy_1191_krgrg_2": {
+   "path": "/img/enemy/enemy_1191_krgrg_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1191_krgrg_2.png"
+  },
+  "enemy:enemy_1191_krgrg": {
+   "path": "/img/enemy/enemy_1191_krgrg.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1191_krgrg.png"
+  },
+  "enemy:enemy_1213_mtrsnp": {
+   "path": "/img/enemy/enemy_1213_mtrsnp.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1213_mtrsnp.png"
+  },
+  "enemy:enemy_1216_cansld": {
+   "path": "/img/enemy/enemy_1216_cansld.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1216_cansld.png"
+  },
+  "enemy:enemy_1219_mtrbty": {
+   "path": "/img/enemy/enemy_1219_mtrbty.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1219_mtrbty.png"
+  },
+  "enemy:enemy_1373_ltnhor": {
+   "path": "/img/enemy/enemy_1373_ltnhor.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1373_ltnhor.png"
+  },
+  "enemy:enemy_1309_mhboar_2": {
+   "path": "/img/enemy/enemy_1309_mhboar_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1309_mhboar_2.png"
+  },
+  "enemy:enemy_1373_ltnhor_2": {
+   "path": "/img/enemy/enemy_1373_ltnhor_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1373_ltnhor_2.png"
+  },
+  "enemy:enemy_1375_ltnclr": {
+   "path": "/img/enemy/enemy_1375_ltnclr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1375_ltnclr.png"
+  },
+  "enemy:enemy_1375_ltnclr_2": {
+   "path": "/img/enemy/enemy_1375_ltnclr_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1375_ltnclr_2.png"
+  },
+  "enemy:enemy_1376_ltndru": {
+   "path": "/img/enemy/enemy_1376_ltndru.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1376_ltndru.png"
+  },
+  "enemy:enemy_1376_ltndru_2": {
+   "path": "/img/enemy/enemy_1376_ltndru_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1376_ltndru_2.png"
+  },
+  "enemy:enemy_1385_winbom": {
+   "path": "/img/enemy/enemy_1385_winbom.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1385_winbom.png"
+  },
+  "enemy:enemy_1385_winbom_2": {
+   "path": "/img/enemy/enemy_1385_winbom_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1385_winbom_2.png"
+  },
+  "enemy:enemy_1388_wingnt": {
+   "path": "/img/enemy/enemy_1388_wingnt.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1388_wingnt.png"
+  },
+  "enemy:enemy_1388_wingnt_2": {
+   "path": "/img/enemy/enemy_1388_wingnt_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1388_wingnt_2.png"
+  },
+  "enemy:enemy_1403_gunsho": {
+   "path": "/img/enemy/enemy_1403_gunsho.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1403_gunsho.png"
+  },
+  "enemy:enemy_1403_gunsho_2": {
+   "path": "/img/enemy/enemy_1403_gunsho_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1403_gunsho_2.png"
+  },
+  "enemy:enemy_1405_boomer_2": {
+   "path": "/img/enemy/enemy_1405_boomer_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1405_boomer_2.png"
+  },
+  "enemy:enemy_1406_chghmr": {
+   "path": "/img/enemy/enemy_1406_chghmr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1406_chghmr.png"
+  },
+  "enemy:enemy_1409_bdguad_2": {
+   "path": "/img/enemy/enemy_1409_bdguad_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1409_bdguad_2.png"
+  },
+  "enemy:enemy_1428_lrsoul": {
+   "path": "/img/enemy/enemy_1428_lrsoul.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1428_lrsoul.png"
+  },
+  "enemy:enemy_1429_lrwzrd": {
+   "path": "/img/enemy/enemy_1429_lrwzrd.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1429_lrwzrd.png"
+  },
+  "enemy:enemy_1429_lrwzrd_2": {
+   "path": "/img/enemy/enemy_1429_lrwzrd_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1429_lrwzrd_2.png"
+  },
+  "enemy:enemy_1431_lrmzrd": {
+   "path": "/img/enemy/enemy_1431_lrmzrd.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1431_lrmzrd.png"
+  },
+  "enemy:enemy_1431_lrmzrd_2": {
+   "path": "/img/enemy/enemy_1431_lrmzrd_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1431_lrmzrd_2.png"
+  },
+  "enemy:enemy_9040_accrit": {
+   "path": "/img/enemy/enemy_9040_accrit.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9040_accrit.png"
+  },
+  "enemy:enemy_1103_wdkght_2": {
+   "path": "/img/enemy/enemy_1103_wdkght_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1103_wdkght_2.png"
+  },
+  "enemy:enemy_1104_lfkght_3": {
+   "path": "/img/enemy/enemy_1104_lfkght_3.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1104_lfkght_3.png"
+  },
+  "enemy:enemy_1131_sbeast_2": {
+   "path": "/img/enemy/enemy_1131_sbeast_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1131_sbeast_2.png"
+  },
+  "enemy:enemy_1132_sarchn": {
+   "path": "/img/enemy/enemy_1132_sarchn.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1132_sarchn.png"
+  },
+  "enemy:enemy_1131_sbeast": {
+   "path": "/img/enemy/enemy_1131_sbeast.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1131_sbeast.png"
+  },
+  "enemy:enemy_1132_sarchn_2": {
+   "path": "/img/enemy/enemy_1132_sarchn_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1132_sarchn_2.png"
+  },
+  "enemy:enemy_1104_lfkght": {
+   "path": "/img/enemy/enemy_1104_lfkght.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1104_lfkght.png"
+  },
+  "enemy:enemy_1133_harchn": {
+   "path": "/img/enemy/enemy_1133_harchn.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1133_harchn.png"
+  },
+  "enemy:enemy_1133_harchn_2": {
+   "path": "/img/enemy/enemy_1133_harchn_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1133_harchn_2.png"
+  },
+  "enemy:enemy_1223_dmech": {
+   "path": "/img/enemy/enemy_1223_dmech.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1223_dmech.png"
+  },
+  "enemy:enemy_1222_dpvt": {
+   "path": "/img/enemy/enemy_1222_dpvt.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1222_dpvt.png"
+  },
+  "enemy:enemy_1222_dpvt_2": {
+   "path": "/img/enemy/enemy_1222_dpvt_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1222_dpvt_2.png"
+  },
+  "enemy:enemy_1223_dmech_2": {
+   "path": "/img/enemy/enemy_1223_dmech_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1223_dmech_2.png"
+  },
+  "enemy:enemy_1224_dsuply": {
+   "path": "/img/enemy/enemy_1224_dsuply.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1224_dsuply.png"
+  },
+  "enemy:enemy_1224_dsuply_2": {
+   "path": "/img/enemy/enemy_1224_dsuply_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1224_dsuply_2.png"
+  },
+  "enemy:enemy_1225_dkmage_2": {
+   "path": "/img/enemy/enemy_1225_dkmage_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1225_dkmage_2.png"
+  },
+  "enemy:enemy_1225_dkmage": {
+   "path": "/img/enemy/enemy_1225_dkmage.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1225_dkmage.png"
+  },
+  "enemy:enemy_1226_dklord": {
+   "path": "/img/enemy/enemy_1226_dklord.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1226_dklord.png"
+  },
+  "enemy:enemy_1226_dklord_2": {
+   "path": "/img/enemy/enemy_1226_dklord_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1226_dklord_2.png"
+  },
+  "enemy:enemy_1360_dfello": {
+   "path": "/img/enemy/enemy_1360_dfello.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1360_dfello.png"
+  },
+  "enemy:enemy_1361_dthrow": {
+   "path": "/img/enemy/enemy_1361_dthrow.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1361_dthrow.png"
+  },
+  "enemy:enemy_1361_dthrow_2": {
+   "path": "/img/enemy/enemy_1361_dthrow_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1361_dthrow_2.png"
+  },
+  "enemy:enemy_1362_dfat": {
+   "path": "/img/enemy/enemy_1362_dfat.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1362_dfat.png"
+  },
+  "enemy:enemy_1362_dfat_2": {
+   "path": "/img/enemy/enemy_1362_dfat_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1362_dfat_2.png"
+  },
+  "enemy:enemy_1363_spnshd_2": {
+   "path": "/img/enemy/enemy_1363_spnshd_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1363_spnshd_2.png"
+  },
+  "enemy:enemy_1436_dsdivi": {
+   "path": "/img/enemy/enemy_1436_dsdivi.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1436_dsdivi.png"
+  },
+  "enemy:enemy_1436_dsdivi_2": {
+   "path": "/img/enemy/enemy_1436_dsdivi_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1436_dsdivi_2.png"
+  },
+  "enemy:enemy_1437_dsfull": {
+   "path": "/img/enemy/enemy_1437_dsfull.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1437_dsfull.png"
+  },
+  "enemy:enemy_1437_dsfull_2": {
+   "path": "/img/enemy/enemy_1437_dsfull_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1437_dsfull_2.png"
+  },
+  "enemy:enemy_9030_acpara": {
+   "path": "/img/enemy/enemy_9030_acpara.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_9030_acpara.png"
+  },
+  "enemy:enemy_10001_trslim": {
+   "path": "/img/enemy/enemy_10001_trslim.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10001_trslim.png"
+  },
+  "enemy:enemy_10003_trwlpl_2": {
+   "path": "/img/enemy/enemy_10003_trwlpl_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10003_trwlpl_2.png"
+  },
+  "enemy:enemy_10018_sgrobh": {
+   "path": "/img/enemy/enemy_10018_sgrobh.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10018_sgrobh.png"
+  },
+  "enemy:enemy_10040_cnvbln": {
+   "path": "/img/enemy/enemy_10040_cnvbln.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10040_cnvbln.png"
+  },
+  "enemy:enemy_1001_bigbo": {
+   "path": "/img/enemy/enemy_1001_bigbo.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1001_bigbo.png"
+  },
+  "enemy:enemy_10044_wintun": {
+   "path": "/img/enemy/enemy_10044_wintun.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10044_wintun.png"
+  },
+  "enemy:enemy_10045_parrot": {
+   "path": "/img/enemy/enemy_10045_parrot.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10045_parrot.png"
+  },
+  "enemy:enemy_10054_cjhot": {
+   "path": "/img/enemy/enemy_10054_cjhot.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10054_cjhot.png"
+  },
+  "enemy:enemy_1006_shield": {
+   "path": "/img/enemy/enemy_1006_shield.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1006_shield.png"
+  },
+  "enemy:enemy_10073_mpcar": {
+   "path": "/img/enemy/enemy_10073_mpcar.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10073_mpcar.png"
+  },
+  "enemy:enemy_1007_slime": {
+   "path": "/img/enemy/enemy_1007_slime.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1007_slime.png"
+  },
+  "enemy:enemy_10077_mpbarr": {
+   "path": "/img/enemy/enemy_10077_mpbarr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10077_mpbarr.png"
+  },
+  "enemy:enemy_10081_mpplai": {
+   "path": "/img/enemy/enemy_10081_mpplai.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10081_mpplai.png"
+  },
+  "enemy:enemy_10087_hlchgr": {
+   "path": "/img/enemy/enemy_10087_hlchgr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10087_hlchgr.png"
+  },
+  "enemy:enemy_10094_crstf": {
+   "path": "/img/enemy/enemy_10094_crstf.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10094_crstf.png"
+  },
+  "enemy:enemy_10097_crshd": {
+   "path": "/img/enemy/enemy_10097_crshd.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10097_crshd.png"
+  },
+  "enemy:enemy_10099_crvln": {
+   "path": "/img/enemy/enemy_10099_crvln.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10099_crvln.png"
+  },
+  "enemy:enemy_10098_crhro": {
+   "path": "/img/enemy/enemy_10098_crhro.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10098_crhro.png"
+  },
+  "enemy:enemy_10112_ymgds": {
+   "path": "/img/enemy/enemy_10112_ymgds.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10112_ymgds.png"
+  },
+  "enemy:enemy_10116_ymgtop": {
+   "path": "/img/enemy/enemy_10116_ymgtop.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10116_ymgtop.png"
+  },
+  "enemy:enemy_10123_uareap": {
+   "path": "/img/enemy/enemy_10123_uareap.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10123_uareap.png"
+  },
+  "enemy:enemy_10118_ymgprc": {
+   "path": "/img/enemy/enemy_10118_ymgprc.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10118_ymgprc.png"
+  },
+  "enemy:enemy_10127_rkmbst_2": {
+   "path": "/img/enemy/enemy_10127_rkmbst_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10127_rkmbst_2.png"
+  },
+  "enemy:enemy_10138_xdsnow": {
+   "path": "/img/enemy/enemy_10138_xdsnow.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10138_xdsnow.png"
+  },
+  "enemy:enemy_10141_xdpeng_2": {
+   "path": "/img/enemy/enemy_10141_xdpeng_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10141_xdpeng_2.png"
+  },
+  "enemy:enemy_10146_nscola": {
+   "path": "/img/enemy/enemy_10146_nscola.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10146_nscola.png"
+  },
+  "enemy:enemy_10156_mncrer": {
+   "path": "/img/enemy/enemy_10156_mncrer.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10156_mncrer.png"
+  },
+  "enemy:enemy_10147_nsbomb": {
+   "path": "/img/enemy/enemy_10147_nsbomb.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10147_nsbomb.png"
+  },
+  "enemy:enemy_10159_mntrjn": {
+   "path": "/img/enemy/enemy_10159_mntrjn.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10159_mntrjn.png"
+  },
+  "enemy:enemy_10162_mnctpt": {
+   "path": "/img/enemy/enemy_10162_mnctpt.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10162_mnctpt.png"
+  },
+  "enemy:enemy_1021_bslime": {
+   "path": "/img/enemy/enemy_1021_bslime.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1021_bslime.png"
+  },
+  "enemy:enemy_10196_ubba": {
+   "path": "/img/enemy/enemy_10196_ubba.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10196_ubba.png"
+  },
+  "enemy:enemy_1023_jmage": {
+   "path": "/img/enemy/enemy_1023_jmage.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1023_jmage.png"
+  },
+  "enemy:enemy_10229_agactr_2": {
+   "path": "/img/enemy/enemy_10229_agactr_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_10229_agactr_2.png"
+  },
+  "enemy:enemy_1026_aghost": {
+   "path": "/img/enemy/enemy_1026_aghost.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1026_aghost.png"
+  },
+  "enemy:enemy_1025_reveng": {
+   "path": "/img/enemy/enemy_1025_reveng.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1025_reveng.png"
+  },
+  "enemy:enemy_1040_bombd": {
+   "path": "/img/enemy/enemy_1040_bombd.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1040_bombd.png"
+  },
+  "enemy:enemy_1050_lslime": {
+   "path": "/img/enemy/enemy_1050_lslime.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1050_lslime.png"
+  },
+  "enemy:enemy_1092_mdgint": {
+   "path": "/img/enemy/enemy_1092_mdgint.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1092_mdgint.png"
+  },
+  "enemy:enemy_1062_rager_2": {
+   "path": "/img/enemy/enemy_1062_rager_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1062_rager_2.png"
+  },
+  "enemy:enemy_1162_magmot": {
+   "path": "/img/enemy/enemy_1162_magmot.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1162_magmot.png"
+  },
+  "enemy:enemy_1165_duhond_2": {
+   "path": "/img/enemy/enemy_1165_duhond_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1165_duhond_2.png"
+  },
+  "enemy:enemy_1183_mlasrt": {
+   "path": "/img/enemy/enemy_1183_mlasrt.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1183_mlasrt.png"
+  },
+  "enemy:enemy_1172_dugago_2": {
+   "path": "/img/enemy/enemy_1172_dugago_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1172_dugago_2.png"
+  },
+  "enemy:enemy_1203_sfhu": {
+   "path": "/img/enemy/enemy_1203_sfhu.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1203_sfhu.png"
+  },
+  "enemy:enemy_1203_sfhu_2": {
+   "path": "/img/enemy/enemy_1203_sfhu_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1203_sfhu_2.png"
+  },
+  "enemy:enemy_1207_sfji_2": {
+   "path": "/img/enemy/enemy_1207_sfji_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1207_sfji_2.png"
+  },
+  "enemy:enemy_1209_sfden": {
+   "path": "/img/enemy/enemy_1209_sfden.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1209_sfden.png"
+  },
+  "enemy:enemy_1273_stmgun_2": {
+   "path": "/img/enemy/enemy_1273_stmgun_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1273_stmgun_2.png"
+  },
+  "enemy:enemy_1283_sgkill_2": {
+   "path": "/img/enemy/enemy_1283_sgkill_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1283_sgkill_2.png"
+  },
+  "enemy:enemy_1302_ymtro_2": {
+   "path": "/img/enemy/enemy_1302_ymtro_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1302_ymtro_2.png"
+  },
+  "enemy:enemy_1321_wdarft": {
+   "path": "/img/enemy/enemy_1321_wdarft.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1321_wdarft.png"
+  },
+  "enemy:enemy_1415_mmkabi_2": {
+   "path": "/img/enemy/enemy_1415_mmkabi_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1415_mmkabi_2.png"
+  },
+  "enemy:enemy_1413_mmstck": {
+   "path": "/img/enemy/enemy_1413_mmstck.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1413_mmstck.png"
+  },
+  "enemy:enemy_1439_dslntf_2": {
+   "path": "/img/enemy/enemy_1439_dslntf_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1439_dslntf_2.png"
+  },
+  "enemy:enemy_1500_skulsr": {
+   "path": "/img/enemy/enemy_1500_skulsr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1500_skulsr.png"
+  },
+  "enemy:enemy_1501_demonk": {
+   "path": "/img/enemy/enemy_1501_demonk.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1501_demonk.png"
+  },
+  "enemy:enemy_1502_crowns": {
+   "path": "/img/enemy/enemy_1502_crowns.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1502_crowns.png"
+  },
+  "enemy:enemy_1509_mousek": {
+   "path": "/img/enemy/enemy_1509_mousek.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1509_mousek.png"
+  },
+  "enemy:enemy_1504_cqbw": {
+   "path": "/img/enemy/enemy_1504_cqbw.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1504_cqbw.png"
+  },
+  "enemy:enemy_1511_mdrock": {
+   "path": "/img/enemy/enemy_1511_mdrock.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1511_mdrock.png"
+  },
+  "enemy:enemy_1512_mcmstr": {
+   "path": "/img/enemy/enemy_1512_mcmstr.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1512_mcmstr.png"
+  },
+  "enemy:enemy_1513_dekght": {
+   "path": "/img/enemy/enemy_1513_dekght.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1513_dekght.png"
+  },
+  "enemy:enemy_1513_dekght_2": {
+   "path": "/img/enemy/enemy_1513_dekght_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1513_dekght_2.png"
+  },
+  "enemy:enemy_1516_jakill": {
+   "path": "/img/enemy/enemy_1516_jakill.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1516_jakill.png"
+  },
+  "enemy:enemy_1517_xi": {
+   "path": "/img/enemy/enemy_1517_xi.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1517_xi.png"
+  },
+  "enemy:enemy_1525_blkswb": {
+   "path": "/img/enemy/enemy_1525_blkswb.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1525_blkswb.png"
+  },
+  "enemy:enemy_1535_wlfmster": {
+   "path": "/img/enemy/enemy_1535_wlfmster.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1535_wlfmster.png"
+  },
+  "enemy:enemy_1539_reid": {
+   "path": "/img/enemy/enemy_1539_reid.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1539_reid.png"
+  },
+  "enemy:enemy_2002_bearmi": {
+   "path": "/img/enemy/enemy_2002_bearmi.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2002_bearmi.png"
+  },
+  "enemy:enemy_2001_duckmi": {
+   "path": "/img/enemy/enemy_2001_duckmi.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2001_duckmi.png"
+  },
+  "enemy:enemy_2003_rockman": {
+   "path": "/img/enemy/enemy_2003_rockman.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2003_rockman.png"
+  },
+  "enemy:enemy_2004_balloon": {
+   "path": "/img/enemy/enemy_2004_balloon.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2004_balloon.png"
+  },
+  "enemy:enemy_2005_axetro": {
+   "path": "/img/enemy/enemy_2005_axetro.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2005_axetro.png"
+  },
+  "enemy:enemy_2008_flking": {
+   "path": "/img/enemy/enemy_2008_flking.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2008_flking.png"
+  },
+  "enemy:enemy_2009_csaudc": {
+   "path": "/img/enemy/enemy_2009_csaudc.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2009_csaudc.png"
+  },
+  "enemy:enemy_2034_sythef": {
+   "path": "/img/enemy/enemy_2034_sythef.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2034_sythef.png"
+  },
+  "enemy:enemy_2048_smgrd": {
+   "path": "/img/enemy/enemy_2048_smgrd.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2048_smgrd.png"
+  },
+  "enemy:enemy_2050_smsha": {
+   "path": "/img/enemy/enemy_2050_smsha.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2050_smsha.png"
+  },
+  "enemy:enemy_2052_smgia": {
+   "path": "/img/enemy/enemy_2052_smgia.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2052_smgia.png"
+  },
+  "enemy:enemy_2085_skzjxd": {
+   "path": "/img/enemy/enemy_2085_skzjxd.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2085_skzjxd.png"
+  },
+  "enemy:enemy_2135_shkrbt": {
+   "path": "/img/enemy/enemy_2135_shkrbt.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_2135_shkrbt.png"
+  },
+  "bond:bond.egirShip": {
+   "path": "/img/bond/egirShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/e/e5/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_egirShip.png"
+  },
+  "bond:bond.iberiaShip": {
+   "path": "/img/bond/iberiaShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d2/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_iberiaShip.png"
+  },
+  "bond:bond.kazimierzShip": {
+   "path": "/img/bond/kazimierzShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/0/0d/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_kazimierzShip.png"
+  },
+  "bond:bond.kjeragShip": {
+   "path": "/img/bond/kjeragShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/b0/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_kjeragShip.png"
+  },
+  "bond:bond.lethaniaShip": {
+   "path": "/img/bond/lethaniaShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/0/03/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_lethaniaShip.png"
+  },
+  "bond:bond.sargonShip": {
+   "path": "/img/bond/sargonShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/ba/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_sargonShip.png"
+  },
+  "bond:bond.siracusaShip": {
+   "path": "/img/bond/siracusaShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/b6/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_siracusaShip.png"
+  },
+  "bond:bond.ursusShip": {
+   "path": "/img/bond/ursusShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/f/f1/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_ursusShip.png"
+  },
+  "bond:bond.victoriaShip": {
+   "path": "/img/bond/victoriaShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/e/e7/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_victoriaShip.png"
+  },
+  "bond:bond.yanShip": {
+   "path": "/img/bond/yanShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/c6/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_yanShip.png"
+  },
+  "bond:bond.arcaneShip": {
+   "path": "/img/bond/arcaneShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/f/f5/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_arcaneShip.png"
+  },
+  "bond:bond.deputShip": {
+   "path": "/img/bond/deputShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/f/f9/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_deputShip.png"
+  },
+  "bond:bond.docShip": {
+   "path": "/img/bond/docShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/a/ae/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_docShip.png"
+  },
+  "bond:bond.emptyShip": {
+   "path": "/img/bond/emptyShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/5/5b/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_emptyShip.png"
+  },
+  "bond:bond.indomShip": {
+   "path": "/img/bond/indomShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/a/a1/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_indomShip.png"
+  },
+  "bond:bond.investShip": {
+   "path": "/img/bond/investShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/e/e0/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_investShip.png"
+  },
+  "bond:bond.maniShip": {
+   "path": "/img/bond/maniShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/c6/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_maniShip.png"
+  },
+  "bond:bond.miraShip": {
+   "path": "/img/bond/miraShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/f/fe/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_miraShip.png"
+  },
+  "bond:bond.preciShip": {
+   "path": "/img/bond/preciShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/bc/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_preciShip.png"
+  },
+  "bond:bond.raidShip": {
+   "path": "/img/bond/raidShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/a/ae/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_raidShip.png"
+  },
+  "bond:bond.skillfulShip": {
+   "path": "/img/bond/skillfulShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/7/7d/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_skillfulShip.png"
+  },
+  "bond:bond.soloShip": {
+   "path": "/img/bond/soloShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/e/e0/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_soloShip.png"
+  },
+  "bond:bond.steadShip": {
+   "path": "/img/bond/steadShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/17/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_steadShip.png"
+  },
+  "bond:bond.suntShip": {
+   "path": "/img/bond/suntShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/dc/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_suntShip.png"
+  },
+  "bond:bond.swiftShip": {
+   "path": "/img/bond/swiftShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/da/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_swiftShip.png"
+  },
+  "bond:bond.visiShip": {
+   "path": "/img/bond/visiShip.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/8/82/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_icon_visiShip.png"
+  },
+  "equip:equip.trap_1047_acarm047": {
+   "path": "/img/equip/equip_trap_1047_acarm047.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d6/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%9D%9A%E5%AE%88%E7%9B%BE%E7%89%8C.png"
+  },
+  "equip:equip.trap_1041_acarm041": {
+   "path": "/img/equip/equip_trap_1041_acarm041.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/a/ae/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E7%BB%B4%E5%BC%8F%E9%87%8D%E9%94%A4.png"
+  },
+  "equip:equip.trap_1124_acarm124": {
+   "path": "/img/equip/equip_trap_1124_acarm124.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/8/85/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E9%9A%8F%E8%BA%AB%E8%BA%AB%E4%BB%BD%E7%89%8C.png"
+  },
+  "equip:equip.trap_1066_acarm066": {
+   "path": "/img/equip/equip_trap_1066_acarm066.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/c1/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%B9%B8%E8%BF%90%E7%A1%AC%E5%B8%81.png"
+  },
+  "equip:equip.trap_1127_acarm127": {
+   "path": "/img/equip/equip_trap_1127_acarm127.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/ce/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E9%9B%AA%E7%A5%80%E4%B9%8B%E8%A1%A3.png"
+  },
+  "equip:equip.trap_1126_acarm126": {
+   "path": "/img/equip/equip_trap_1126_acarm126.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d8/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E8%99%B9%E5%BD%A9%E6%B4%BB%E8%A1%80%E9%A5%AE%E6%96%99.png"
+  },
+  "equip:equip.trap_1050_acarm050": {
+   "path": "/img/equip/equip_trap_1050_acarm050.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/1d/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E8%90%A8%E5%B0%94%E8%B4%A1%E6%B5%93%E8%8C%B6.png"
+  },
+  "equip:equip.trap_1125_acarm125": {
+   "path": "/img/equip/equip_trap_1125_acarm125.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/18/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E6%BA%90%E7%9F%B3%E6%BA%B6%E5%89%82.png"
+  },
+  "equip:equip.trap_1114_acarm114": {
+   "path": "/img/equip/equip_trap_1114_acarm114.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/14/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E7%AE%80%E6%98%93%E9%80%9A%E8%AE%AF%E6%9C%BA.png"
+  },
+  "equip:equip.trap_1056_acarm056": {
+   "path": "/img/equip/equip_trap_1056_acarm056.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/ba/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E4%B8%8D%E5%B1%88%E5%BC%B9%E5%B0%84%E5%99%A8.png"
+  },
+  "equip:equip.trap_1113_acarm113": {
+   "path": "/img/equip/equip_trap_1113_acarm113.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/4b/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E7%B2%BE%E6%89%93%E7%BB%86%E7%AE%97%E7%8E%A9%E5%81%B6.png"
+  },
+  "equip:equip.trap_1045_acarm045": {
+   "path": "/img/equip/equip_trap_1045_acarm045.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/c5/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E6%88%98%E6%A0%97%E7%BB%B4%E5%BC%8F%E9%87%8D%E9%94%A4.png"
+  },
+  "equip:equip.trap_1115_acarm115": {
+   "path": "/img/equip/equip_trap_1115_acarm115.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/8/89/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E7%B4%A7%E6%80%A5%E8%B0%83%E5%BA%A6%E5%88%B8.png"
+  },
+  "equip:equip.trap_1128_acarm128": {
+   "path": "/img/equip/equip_trap_1128_acarm128.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/9/99/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%8D%AB%E6%88%8D%E6%8E%A8%E8%8D%90%E4%BF%A1.png"
+  },
+  "equip:equip.trap_1116_acarm116": {
+   "path": "/img/equip/equip_trap_1116_acarm116.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/ba/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E8%A7%81%E9%92%B1%E7%9C%BC%E5%BC%80%E7%8E%A9%E5%81%B6.png"
+  },
+  "equip:equip.trap_1040_acarm040": {
+   "path": "/img/equip/equip_trap_1040_acarm040.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/43/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E7%82%8E%E5%9B%BD%E7%9F%AD%E5%88%80.png"
+  },
+  "equip:equip.trap_1136_acarm136": {
+   "path": "/img/equip/equip_trap_1136_acarm136.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/6/63/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E8%81%9A%E5%90%88%E6%80%A5%E6%95%91%E7%AE%B1.png"
+  },
+  "equip:equip.trap_1044_acarm044": {
+   "path": "/img/equip/equip_trap_1044_acarm044.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/9/95/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%8A%A0%E9%80%9F%E7%BB%B4%E5%BC%8F%E9%87%8D%E9%94%A4.png"
+  },
+  "equip:equip.trap_1043_acarm043": {
+   "path": "/img/equip/equip_trap_1043_acarm043.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/e/e5/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%9D%9A%E5%9B%BA%E7%BB%B4%E5%BC%8F%E9%87%8D%E9%94%A4.png"
+  },
+  "equip:equip.trap_1048_acarm048": {
+   "path": "/img/equip/equip_trap_1048_acarm048.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/c2/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%8F%A3%E8%A2%8B%E6%B3%95%E9%98%B5.png"
+  },
+  "equip:equip.trap_1046_acarm046": {
+   "path": "/img/equip/equip_trap_1046_acarm046.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/6/63/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E9%98%BF%E6%88%88%E5%B0%94%E9%87%8D%E5%88%83.png"
+  },
+  "equip:equip.trap_1051_acarm051": {
+   "path": "/img/equip/equip_trap_1051_acarm051.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/41/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E8%BF%85%E6%8D%B7%E4%BD%9C%E6%88%98%E7%B2%AE.png"
+  },
+  "equip:equip.trap_1064_acarm064": {
+   "path": "/img/equip/equip_trap_1064_acarm064.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/5/50/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E7%AA%81%E8%A2%AD%E6%89%8B%E9%9B%B7.png"
+  },
+  "equip:equip.trap_1049_acarm049": {
+   "path": "/img/equip/equip_trap_1049_acarm049.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d0/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E6%AD%8C%E5%88%A9%E4%BA%9A%E5%A4%B4%E7%9B%94.png"
+  },
+  "equip:equip.trap_1121_acarm121": {
+   "path": "/img/equip/equip_trap_1121_acarm121.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/16/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%8F%99%E6%8B%89%E5%8F%A4%E6%AD%A3%E8%A3%85.png"
+  },
+  "equip:equip.trap_1063_acarm063": {
+   "path": "/img/equip/equip_trap_1063_acarm063.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/0/08/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E7%B2%BE%E5%87%86%E7%8B%99%E5%87%BB%E9%95%9C.png"
+  },
+  "equip:equip.trap_1132_acarm132": {
+   "path": "/img/equip/equip_trap_1132_acarm132.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/6/62/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E7%81%B5%E5%B7%A7%E6%B6%A1%E8%BD%AE%E6%89%8B%E5%A5%97.png"
+  },
+  "equip:equip.trap_1131_acarm131": {
+   "path": "/img/equip/equip_trap_1131_acarm131.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d1/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%A4%9A%E5%8A%9F%E8%83%BD%E8%A1%A5%E5%89%82.png"
+  },
+  "equip:equip.trap_1129_acarm129": {
+   "path": "/img/equip/equip_trap_1129_acarm129.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d2/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%AE%9A%E6%9C%9F%E5%AD%98%E6%8A%98.png"
+  },
+  "equip:equip.trap_1146_acarm146": {
+   "path": "/img/equip/equip_trap_1146_acarm146.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/5/50/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E4%B8%8D%E9%80%80%E8%80%85%E4%B9%8B%E7%9B%BE.png"
+  },
+  "equip:equip.trap_1133_acarm133": {
+   "path": "/img/equip/equip_trap_1133_acarm133.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/a/ad/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E4%BC%8A%E6%AF%94%E5%88%A9%E4%BA%9A%E9%AA%A8%E5%88%BA%E5%88%80.png"
+  },
+  "equip:equip.trap_1042_acarm042": {
+   "path": "/img/equip/equip_trap_1042_acarm042.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/7/77/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E7%81%BC%E7%87%83%E7%BB%B4%E5%BC%8F%E9%87%8D%E9%94%A4.png"
+  },
+  "equip:equip.trap_1138_acarm138": {
+   "path": "/img/equip/equip_trap_1138_acarm138.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/df/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E4%B9%8C%E8%90%A8%E6%96%AF%E5%91%BC%E5%90%B8%E5%99%A8.png"
+  },
+  "equip:equip.trap_1157_acarm157": {
+   "path": "/img/equip/equip_trap_1157_acarm157.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/4a/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E9%A9%AE%E5%85%BD%E5%82%A8%E8%93%84%E7%BD%90.png"
+  },
+  "equip:equip.trap_1055_acarm055": {
+   "path": "/img/equip/equip_trap_1055_acarm055.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/5/50/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E4%BC%AA%E8%A3%85%E6%9C%8D.png"
+  },
+  "equip:equip.trap_1062_acarm062": {
+   "path": "/img/equip/equip_trap_1062_acarm062.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/5/5d/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E8%B0%A2%E6%8B%89%E6%A0%BC%E4%B8%8D%E8%9E%8D%E5%86%B0.png"
+  },
+  "equip:equip.trap_1054_acarm054": {
+   "path": "/img/equip/equip_trap_1054_acarm054.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/2/29/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E8%9C%82%E9%B8%A3%E5%99%A8.png"
+  },
+  "equip:equip.trap_1061_acarm061": {
+   "path": "/img/equip/equip_trap_1061_acarm061.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/ce/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E6%8A%A4%E7%9B%BE%E6%97%A0%E4%BA%BA%E6%9C%BA.png"
+  },
+  "equip:equip.trap_1068_acarm068": {
+   "path": "/img/equip/equip_trap_1068_acarm068.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/a/ac/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_M3%E8%8C%A7%E7%94%B2.png"
+  },
+  "equip:equip.trap_1075_acarm075": {
+   "path": "/img/equip/equip_trap_1075_acarm075.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/8/81/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%AF%BB%E5%91%BC%E6%A8%A1%E5%9D%97.png"
+  },
+  "equip:equip.trap_1134_acarm134": {
+   "path": "/img/equip/equip_trap_1134_acarm134.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/9/92/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E8%8E%B1%E5%A1%94%E5%B0%BC%E4%BA%9A%E5%B0%8F%E9%BC%93.png"
+  },
+  "equip:equip.trap_1144_acarm144": {
+   "path": "/img/equip/equip_trap_1144_acarm144.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/c5/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E9%A9%B1%E9%80%90%E8%80%85%E8%AD%A6%E6%A3%8D.png"
+  },
+  "equip:equip.trap_1137_acarm137": {
+   "path": "/img/equip/equip_trap_1137_acarm137.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/bf/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%8F%AF%E9%9D%A0%E6%80%80%E8%A1%A8.png"
+  },
+  "equip:equip.trap_1150_acarm150": {
+   "path": "/img/equip/equip_trap_1150_acarm150.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/b1/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%8A%A8%E8%83%BD%E5%8D%95%E6%89%8B%E5%BC%A9.png"
+  },
+  "equip:equip.trap_1152_acarm152": {
+   "path": "/img/equip/equip_trap_1152_acarm152.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/10/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E6%B1%B2%E5%8F%96%E8%80%85%E4%B9%8B%E5%96%99.png"
+  },
+  "equip:equip.trap_1067_acarm067": {
+   "path": "/img/equip/equip_trap_1067_acarm067.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d9/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%8F%8C%E6%A8%A1%E6%9C%BA%E6%A2%B0%E8%87%82.png"
+  },
+  "equip:equip.trap_1119_acarm119": {
+   "path": "/img/equip/equip_trap_1119_acarm119.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/7/7d/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%8D%A1%E8%A5%BF%E7%B1%B3%E5%B0%94%E7%AB%9E%E6%8A%80%E6%97%97.png"
+  },
+  "equip:equip.trap_1071_acarm071": {
+   "path": "/img/equip/equip_trap_1071_acarm071.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/7/70/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%8D%9A%E5%A3%AB%E6%8A%95%E5%BD%B1.png"
+  },
+  "equip:equip.trap_1069_acarm069": {
+   "path": "/img/equip/equip_trap_1069_acarm069.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/0/0a/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E6%8B%9F%E6%80%81%E7%89%A9%E8%B4%A8.png"
+  },
+  "equip:equip.trap_1118_acarm118": {
+   "path": "/img/equip/equip_trap_1118_acarm118.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/9/9c/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%A4%A9%E9%A9%AC%E4%B9%8B%E7%9B%94.png"
+  },
+  "equip:equip.trap_1109_acarm109": {
+   "path": "/img/equip/equip_trap_1109_acarm109.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/b9/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E4%BF%A1%E6%A0%87.png"
+  },
+  "equip:equip.trap_1140_acarm140": {
+   "path": "/img/equip/equip_trap_1140_acarm140.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/5/50/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E7%94%B5%E6%B5%81%E7%BB%B4%E5%BC%8F%E9%87%8D%E9%94%A4.png"
+  },
+  "equip:equip.trap_1139_acarm139": {
+   "path": "/img/equip/equip_trap_1139_acarm139.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/2/21/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E6%8A%95%E6%9C%BA%E9%AA%B0%E5%AD%90.png"
+  },
+  "equip:equip.trap_1142_acarm142": {
+   "path": "/img/equip/equip_trap_1142_acarm142.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/0/0e/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E4%BA%BA%E4%BA%8B%E9%83%A8%E8%AE%B0%E5%BD%95.png"
+  },
+  "equip:equip.trap_1143_acarm143": {
+   "path": "/img/equip/equip_trap_1143_acarm143.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/5/58/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E9%A9%B1%E9%80%90%E8%80%85%E7%93%A6%E6%96%AF.png"
+  },
+  "equip:equip.trap_1141_acarm141": {
+   "path": "/img/equip/equip_trap_1141_acarm141.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/3/3f/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E4%BD%A3%E5%85%B5%E5%90%8D%E7%89%8C.png"
+  },
+  "equip:equip.trap_1147_acarm147": {
+   "path": "/img/equip/equip_trap_1147_acarm147.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d0/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E4%B8%8D%E9%80%80%E8%80%85%E5%8A%9B%E5%9C%BA.png"
+  },
+  "equip:equip.trap_1158_acarm158": {
+   "path": "/img/equip/equip_trap_1158_acarm158.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/b9/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E7%93%B6%E8%A3%85%E7%83%88%E6%80%A7%E5%8F%8D%E5%BA%94.png"
+  },
+  "equip:equip.trap_1073_acarm073": {
+   "path": "/img/equip/equip_trap_1073_acarm073.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/7/77/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%8F%98%E5%BD%A2%E5%90%8C%E6%9E%84%E4%BD%93.png"
+  },
+  "equip:equip.trap_1145_acarm145": {
+   "path": "/img/equip/equip_trap_1145_acarm145.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/7/7f/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E9%A9%B1%E9%80%90%E8%80%85%E9%98%B2%E6%9A%B4%E8%A3%85%E5%A4%87.png"
+  },
+  "equip:equip.trap_1117_acarm117": {
+   "path": "/img/equip/equip_trap_1117_acarm117.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/a/ad/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%A4%A9%E9%A9%AC%E4%B9%8B%E6%9E%AA.png"
+  },
+  "equip:equip.trap_1148_acarm148": {
+   "path": "/img/equip/equip_trap_1148_acarm148.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/f/f0/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E4%B8%8D%E9%80%80%E8%80%85%E5%8D%AB%E6%8A%A4%E7%B3%BB%E7%BB%9F.png"
+  },
+  "equip:equip.trap_1149_acarm149": {
+   "path": "/img/equip/equip_trap_1149_acarm149.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/9/9b/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%8A%A8%E8%83%BD%E5%8A%A0%E9%80%9F%E5%99%A8.png"
+  },
+  "equip:equip.trap_1151_acarm151": {
+   "path": "/img/equip/equip_trap_1151_acarm151.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/cb/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%8A%A8%E8%83%BD%E8%BD%B0%E5%87%BB%E5%BC%A9.png"
+  },
+  "equip:equip.trap_1070_acarm070": {
+   "path": "/img/equip/equip_trap_1070_acarm070.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/9/9b/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E4%BA%BA%E4%BA%8B%E9%83%A8%E6%96%87%E6%A1%A3.png"
+  },
+  "equip:equip.trap_1130_acarm130": {
+   "path": "/img/equip/equip_trap_1130_acarm130.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/15/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E4%B8%80%E6%AC%A1%E6%80%A7%E4%BF%83%E9%94%80%E5%88%B8.png"
+  },
+  "equip:equip.trap_1153_acarm153": {
+   "path": "/img/equip/equip_trap_1153_acarm153.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/6/6f/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E6%B1%B2%E5%8F%96%E8%80%85%E4%B9%8B%E5%BF%83.png"
+  },
+  "equip:equip.trap_1154_acarm154": {
+   "path": "/img/equip/equip_trap_1154_acarm154.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/f/f8/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E6%B1%B2%E5%8F%96%E8%80%85%E4%B9%8B%E9%95%B0.png"
+  },
+  "equip:equip.trap_1155_acarm155": {
+   "path": "/img/equip/equip_trap_1155_acarm155.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/d/d7/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E7%BB%88%E6%9E%81%E7%BB%B4%E5%BC%8F%E9%87%8D%E9%94%A4.png"
+  },
+  "equip:equip.trap_1156_acarm156": {
+   "path": "/img/equip/equip_trap_1156_acarm156.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/0/02/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE_%E9%81%93%E5%85%B7_%E5%A4%A9%E9%A9%AC%E4%B9%8B%E8%80%80.png"
+  },
+  "map:map.act3autochess_m01_1": {
+   "path": "/img/map/map_act3autochess_m01_1.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/3/3a/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA01_%E5%9C%BA%E5%9C%B01_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m02_1": {
+   "path": "/img/map/map_act3autochess_m02_1.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/e/ee/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA02_%E5%9C%BA%E5%9C%B01_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m02_2": {
+   "path": "/img/map/map_act3autochess_m02_2.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/c9/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA02_%E5%9C%BA%E5%9C%B02_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m02_3": {
+   "path": "/img/map/map_act3autochess_m02_3.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/c0/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA02_%E5%9C%BA%E5%9C%B03_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m03_1": {
+   "path": "/img/map/map_act3autochess_m03_1.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/5/50/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA03_%E5%9C%BA%E5%9C%B01_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m03_2": {
+   "path": "/img/map/map_act3autochess_m03_2.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/5/50/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA03_%E5%9C%BA%E5%9C%B02_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m01_2": {
+   "path": "/img/map/map_act3autochess_m01_2.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/1d/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA01_%E5%9C%BA%E5%9C%B02_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m03_3": {
+   "path": "/img/map/map_act3autochess_m03_3.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/f/fb/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA03_%E5%9C%BA%E5%9C%B03_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m01_3": {
+   "path": "/img/map/map_act3autochess_m01_3.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/4e/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA01_%E5%9C%BA%E5%9C%B03_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m04_2": {
+   "path": "/img/map/map_act3autochess_m04_2.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/a/ac/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA04_%E5%9C%BA%E5%9C%B02_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m05_1": {
+   "path": "/img/map/map_act3autochess_m05_1.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/0/04/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA05_%E5%9C%BA%E5%9C%B01_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m05_2": {
+   "path": "/img/map/map_act3autochess_m05_2.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/c3/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA05_%E5%9C%BA%E5%9C%B02_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m05_3": {
+   "path": "/img/map/map_act3autochess_m05_3.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/b3/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA05_%E5%9C%BA%E5%9C%B03_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m06_1": {
+   "path": "/img/map/map_act3autochess_m06_1.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/7/7a/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA06_%E5%9C%BA%E5%9C%B01_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m06_2": {
+   "path": "/img/map/map_act3autochess_m06_2.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/f/f3/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA06_%E5%9C%BA%E5%9C%B02_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m04_1": {
+   "path": "/img/map/map_act3autochess_m04_1.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/4/42/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA04_%E5%9C%BA%E5%9C%B01_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m06_3": {
+   "path": "/img/map/map_act3autochess_m06_3.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/7/7f/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA06_%E5%9C%BA%E5%9C%B03_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m09_2": {
+   "path": "/img/map/map_act3autochess_m09_2.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/cf/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA09_%E5%9C%BA%E5%9C%B02_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m09_3": {
+   "path": "/img/map/map_act3autochess_m09_3.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/b/b3/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA09_%E5%9C%BA%E5%9C%B03_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m10_1": {
+   "path": "/img/map/map_act3autochess_m10_1.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/7/7b/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA10_%E5%9C%BA%E5%9C%B01_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m04_3": {
+   "path": "/img/map/map_act3autochess_m04_3.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/1/13/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA04_%E5%9C%BA%E5%9C%B03_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m10_2": {
+   "path": "/img/map/map_act3autochess_m10_2.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/7/73/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA10_%E5%9C%BA%E5%9C%B02_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m10_3": {
+   "path": "/img/map/map_act3autochess_m10_3.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/5/5a/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA10_%E5%9C%BA%E5%9C%B03_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m11_1": {
+   "path": "/img/map/map_act3autochess_m11_1.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/c6/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA11_%E5%9C%BA%E5%9C%B01_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m11_2": {
+   "path": "/img/map/map_act3autochess_m11_2.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/e/e6/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA11_%E5%9C%BA%E5%9C%B02_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m12_1": {
+   "path": "/img/map/map_act3autochess_m12_1.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/6/6c/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA12_%E5%9C%BA%E5%9C%B01_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m11_3": {
+   "path": "/img/map/map_act3autochess_m11_3.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/3/31/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA11_%E5%9C%BA%E5%9C%B03_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m09_1": {
+   "path": "/img/map/map_act3autochess_m09_1.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/8/8e/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA09_%E5%9C%BA%E5%9C%B01_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m12_2": {
+   "path": "/img/map/map_act3autochess_m12_2.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/c/c4/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA12_%E5%9C%BA%E5%9C%B02_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "map:map.act3autochess_m12_3": {
+   "path": "/img/map/map_act3autochess_m12_3.webp",
+   "source": "PRTS",
+   "sourceUrl": "https://media.prts.wiki/5/57/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA12_%E5%9C%BA%E5%9C%B03_%E5%9C%B0%E5%9B%BE.png"
+  }
+ }
+}

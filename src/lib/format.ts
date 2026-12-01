@@ -20,7 +20,7 @@ export const profRank = (p: string | null) => { const i = PROF_ORDER.indexOf(p ?
 export const ROMAN = ['', 'Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ'];
 export const tierLabel = (t: number) => ROMAN[t] ?? String(t);
 
-export const PHASE_LABEL: Record<string, string> = { open: '开放期', revision: '修订期', terminated: '终止期', ended: '已结束' };
+export const PHASE_LABEL: Record<string, string> = { open: '开放期', revision: '修订期', terminated: '终止期', ended: '已结束', archived: '旧版本存档' };
 
 export const DATE_LABEL: Record<string, string> = {
   plannedOpen: '计划开放', actualOpen: '实际开放', seasonEnd: '赛季结束', contentUpdate: '序列内容更新',

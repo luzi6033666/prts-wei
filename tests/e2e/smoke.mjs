@@ -48,7 +48,7 @@ const PAGES = [
   '/regulation-s1/wiki/', '/alliance-2/wiki/', '/alliance-1/wiki/',
   '/regulation-s1/guides/ban/',
   '/regulation-s1/guides/run/', '/regulation-s1/guides/run/018/', '/regulation-s1/guides/run/010/', '/regulation-s1/guides/core-stacks/',
-  '/regulation-s1/bonds/egirShip/', '/regulation-s1/guides/bonds/egirShip/', '/regulation-s1/guides/bonds/kazimierzShip/', '/alliance-1/guides/run/', '/alliance-1/guides/core-stacks/', '/regulation-s1/guides/updates/', '/alliance-1/guides/updates/', '/regulation-s1/guides/multi/', '/alliance-1/guides/multi/', '/regulation-s1/equipment/trap_1073_acarm073/', '/regulation-s1/equipment/trap_1040_acarm040/', '/regulation-s1/strategies/', '/regulation-s1/equipment/', '/regulation-s1/bonds/yanShip/',
+  '/regulation-s1/bonds/egirShip/', '/regulation-s1/guides/bonds/egirShip/', '/regulation-s1/guides/bonds/kazimierzShip/', '/alliance-1/guides/run/', '/alliance-1/guides/core-stacks/', '/regulation-s1/guides/updates/', '/alliance-1/guides/updates/', '/regulation-s1/guides/multi/', '/alliance-1/guides/multi/', '/regulation-s1/equipment/trap_1073_acarm073/', '/regulation-s1/equipment/trap_1040_acarm040/', '/regulation-s1/strategies/', '/regulation-s1/equipment/', '/regulation-s1/bonds/yanShip/', '/regulation-s1-1108/', '/regulation-s1-1108/bonds/sargonShip/', '/regulation-s1-1108/guides/', '/regulation-s1-1108/guides/multi/',
 ];
 
 const { chromium } = await loadPlaywright();
@@ -276,6 +276,13 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   const choose = await page.locator('footer a', { hasText: '提 issue' }).getAttribute('href');
   if (gh !== 'https://github.com/luzi6033666/prts-wei' || choose !== 'https://github.com/luzi6033666/prts-wei/issues/new/choose') fail(tag, 'footer', 'GitHub links broken: ' + gh + ' / ' + choose);
   if (!report?.startsWith('https://github.com/luzi6033666/prts-wei/issues/new?template=data-error.yml') || !report.includes(encodeURIComponent('/regulation-s1/modes/'))) fail(tag, 'footer', 'GitHub / report links missing: ' + report);
+  // archive version: banner, picker label, and a link to the same page in the current version
+  await page.goto(BASE + '/regulation-s1-1108/bonds/sargonShip/', { waitUntil: 'networkidle' });
+  if (!(await page.locator('#archive-banner').count())) fail(tag, 'archive', 'archive banner missing');
+  if ((await page.locator('#version-link').getAttribute('href')) !== '/regulation-s1/bonds/sargonShip/') fail(tag, 'archive', 'version link should keep the page');
+  if (!(await page.locator('select[aria-label="切换赛季"] option[value="regulation-s1-1108"]').first().textContent())?.includes('12.02 调整前')) fail(tag, 'archive', 'picker label missing');
+  await page.goto(BASE + '/regulation-s1/bonds/sargonShip/', { waitUntil: 'networkidle' });
+  if (await page.locator('#archive-banner').count()) fail(tag, 'archive', 'banner shown on the current version');
   await page.goto(BASE + '/regulation-s1/', { waitUntil: 'networkidle' });
   const homePost = await page.locator('#home-updates a[href*="/guides/updates/"]').nth(1).getAttribute('href');
   if (!/\/guides\/updates\/(\d{4}-\d{2}-\d{2}|undated)\/#/.test(homePost ?? '')) fail(tag, 'updates', 'home post link should point into a day page: ' + homePost);

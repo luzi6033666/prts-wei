@@ -11,7 +11,7 @@ function read<T>(...p: string[]): T {
   return JSON.parse(fs.readFileSync(path.join(DATA_DIR, ...p), 'utf8')) as T;
 }
 
-export interface SeasonIndexEntry { id: string; name: string; sequence: string | null; phase: string; isCurrent: boolean; dataVersion: string; counts: Record<string, number> }
+export interface SeasonIndexEntry { id: string; name: string; sequence: string | null; phase: string; isCurrent: boolean; dataVersion: string; counts: Record<string, number>; /** archive versions: shown after the name, e.g. 序列Ⅰ（12.02 调整前） */ label?: string }
 export interface DataIndex { current: string; generatedAt: string; seasons: SeasonIndexEntry[] }
 
 let indexCache: DataIndex | null = null;

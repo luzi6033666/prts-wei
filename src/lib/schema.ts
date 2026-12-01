@@ -197,9 +197,11 @@ export type Mode = z.infer<typeof Mode>;
 
 const DatedValue = z.object({ value: z.string().nullable(), confidence: Confidence.nullable(), note: z.string().optional(), sources: z.array(z.string()) });
 export const Season = z.object({
-  id: z.string(), name: z.string(), subtitle: z.string(), sequence: z.string().nullable(), phase: z.enum(['open', 'revision', 'terminated', 'ended']),
+  id: z.string(), name: z.string(), subtitle: z.string(), sequence: z.string().nullable(), phase: z.enum(['open', 'revision', 'terminated', 'ended', 'archived']),
   isCurrent: z.boolean(), server: z.string(), actId: z.string(), versionId: z.string().nullable(),
   dataVersion: z.string(), clientVersion: z.string(), note: z.string().optional(),
+  /** archive version frozen by scripts/build/archive_season.py (e.g. the data before an in-season balance update) */
+  archive: z.object({ of: z.string(), label: z.string(), from: z.string().nullable(), until: z.string().nullable(), note: z.string(), commit: z.string() }).optional(),
   dates: z.record(z.string(), DatedValue),
   constants: z.object({
     maxBoard: z.number().nullable().optional(), maxDeck: z.number().nullable().optional(), maxDeckEquipment: z.number().nullable().optional(),

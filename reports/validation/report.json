@@ -1,7 +1,20 @@
 {
- "generatedAt": "2026-12-01T11:44:48.542Z",
+ "generatedAt": "2026-12-01T12:46:48.369Z",
  "summary": {
   "regulation-s1": {
+   "bonds": 26,
+   "operators": 143,
+   "strategies": 61,
+   "equipment": 70,
+   "events": 146,
+   "modes": 26,
+   "bosses": 16,
+   "enemies": 261,
+   "maps": 10,
+   "diyCandidates": 75,
+   "aliases": 81
+  },
+  "regulation-s1-1108": {
    "bonds": 26,
    "operators": 143,
    "strategies": 61,
@@ -34,7 +47,7 @@
  "counts": {
   "error": 0,
   "warn": 3,
-  "info": 147
+  "info": 155
  },
  "findings": [
   {
@@ -95,6 +108,62 @@
   {
    "level": "info",
    "season": "regulation-s1",
+   "check": "diy-disputed",
+   "message": "bond assignment depends on the matching rule",
+   "id": "diy.char_1041_angel2"
+  },
+  {
+   "level": "info",
+   "season": "regulation-s1-1108",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "event.115"
+  },
+  {
+   "level": "info",
+   "season": "regulation-s1-1108",
+   "check": "diy-community-split",
+   "message": "community images disagree with each other; derived bond matches at least one (D): 社区两图有分歧（6456357 列萨尔贡，6467449 未列）",
+   "id": "diy.char_4056_titi"
+  },
+  {
+   "level": "info",
+   "season": "regulation-s1-1108",
+   "check": "diy-disputed",
+   "message": "bond assignment depends on the matching rule",
+   "id": "diy.char_1028_texas2"
+  },
+  {
+   "level": "info",
+   "season": "regulation-s1-1108",
+   "check": "diy-disputed",
+   "message": "bond assignment depends on the matching rule",
+   "id": "diy.char_103_angel"
+  },
+  {
+   "level": "info",
+   "season": "regulation-s1-1108",
+   "check": "diy-disputed",
+   "message": "bond assignment depends on the matching rule",
+   "id": "diy.char_450_necras"
+  },
+  {
+   "level": "info",
+   "season": "regulation-s1-1108",
+   "check": "diy-disputed",
+   "message": "bond assignment depends on the matching rule",
+   "id": "diy.char_213_mostma"
+  },
+  {
+   "level": "info",
+   "season": "regulation-s1-1108",
+   "check": "diy-disputed",
+   "message": "bond assignment depends on the matching rule",
+   "id": "diy.char_1020_reed2"
+  },
+  {
+   "level": "info",
+   "season": "regulation-s1-1108",
    "check": "diy-disputed",
    "message": "bond assignment depends on the matching rule",
    "id": "diy.char_1041_angel2"

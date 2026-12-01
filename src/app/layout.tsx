@@ -22,7 +22,7 @@ export const viewport: Viewport = { themeColor: [{ media: '(prefers-color-scheme
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const idx = getIndex();
-  const seasons = idx.seasons.map((s) => ({ id: s.id, name: s.name, sequence: s.sequence, isCurrent: s.isCurrent, phase: s.phase }));
+  const seasons = idx.seasons.map((s) => ({ id: s.id, name: s.name, sequence: s.sequence, isCurrent: s.isCurrent, phase: s.phase, label: s.label }));
   return (
     <html lang="zh-CN" className={mono.variable} suppressHydrationWarning>
       <head>

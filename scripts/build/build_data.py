@@ -552,11 +552,28 @@ def build_season(S):
     return season
 
 
+def archived_seasons():
+    """Archive versions written by scripts/build/archive_season.py: frozen, never rebuilt, listed from their season.json."""
+    sd = os.path.join(OUT, 'seasons')
+    out = []
+    for sid in sorted(os.listdir(sd)):
+        p = os.path.join(sd, sid, 'season.json')
+        if os.path.exists(p) and jload(p).get('archive'):
+            out.append(jload(p))
+    return out
+
+
 def main():
     built = [build_season(S) for S in SEASONS]
-    jdump({'current': 'regulation-s1', 'generatedAt': VERIFIED_AT,
-           'seasons': [{'id': s['id'], 'name': s['name'], 'sequence': s['sequence'], 'phase': s['phase'],
-                        'isCurrent': s['isCurrent'], 'dataVersion': s['dataVersion'], 'counts': s['counts']} for s in built]},
+    archives = archived_seasons()
+    listed = []
+    for s in built:  # each archive right after the season it was taken from, newest first
+        listed.append(s)
+        listed += sorted((x for x in archives if x['archive']['of'] == s['id']), key=lambda x: x['archive'].get('until') or '', reverse=True)
+    listed += [x for x in archives if x not in listed]
+    entry = lambda s: {'id': s['id'], 'name': s['name'], 'sequence': s['sequence'], 'phase': s['phase'], 'isCurrent': s['isCurrent'],
+                       'dataVersion': s['dataVersion'], 'counts': s['counts'], **({'label': s['archive']['label']} if s.get('archive') else {})}
+    jdump({'current': 'regulation-s1', 'generatedAt': VERIFIED_AT, 'seasons': [entry(s) for s in listed]},
           os.path.join(OUT, 'index.json'))
     for s in built:
         print(s['id'], s['counts'], 'issues:', len(s['buildIssues']))

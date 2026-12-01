@@ -1,0 +1,6097 @@
+{
+ "_meta": {
+  "generatedBy": "scripts/build/build_diy.py",
+  "gamedataCommit": "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
+  "issues": [],
+  "note": "候选名单 = character_table 全部可获得的 6★ − 本赛季固定名单 + 系统特派干员；玩家实际能选哪些取决于其持有情况。"
+ },
+ "seasonId": "regulation-s1-1108",
+ "rules": [
+  {
+   "id": "slots",
+   "title": "槽位",
+   "status": "confirmed",
+   "confidence": "B",
+   "crossVerified": true,
+   "text": "第Ⅴ阶 6 个、第Ⅵ阶 6 个自选槽位，共 12 个。",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charShopChessDatas (chessType=DIY)"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ]
+  },
+  {
+   "id": "per-run-limit",
+   "title": "每局可带人数",
+   "status": "confirmed",
+   "confidence": "B",
+   "crossVerified": true,
+   "text": "每局开始时从每阶各选 0~2 名已配置的自选干员，最多 4 名，没选的这局不会出现。在选完开局策略之后选。",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "constData.diyCharLimitForLevels"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-prts-main"
+    }
+   ]
+  },
+  {
+   "id": "eligibility",
+   "title": "谁可以被自选",
+   "status": "confirmed",
+   "confidence": "B",
+   "crossVerified": true,
+   "text": "玩家自己持有的 6★ 干员，不是固定名单，看持有情况。两阶的槽位都只收 6★（游戏数据里 12 个槽位都限定 6★），PRTS 原文“玩家可以选择自身持有的6★干员加入自选编队”。",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ]
+  },
+  {
+   "id": "exclude-fixed",
+   "title": "已在固定名单中的干员不可自选",
+   "status": "confirmed",
+   "confidence": "C",
+   "crossVerified": false,
+   "text": "已经在本赛季固定名单里的干员不能自选（固定名单里有 76 名 6★，已从候选中去掉）。",
+   "sources": [
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ]
+  },
+  {
+   "id": "system-chars",
+   "title": "罗德岛特派高级资深干员",
+   "status": "confirmed",
+   "confidence": "B",
+   "crossVerified": true,
+   "text": "系统提供的 9 名“罗德岛特派高级资深干员”也能自选，不用持有。技能的携带规则和系统补位时一样（PRTS 原文，细节见 PRTS）。",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "constData.systemCustomChar"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ]
+  },
+  {
+   "id": "states",
+   "title": "养成状态",
+   "status": "confirmed",
+   "confidence": "B",
+   "crossVerified": true,
+   "text": "初始：精英2 Lv.1，技能 4 级，无模组；精锐（三合一）：精英2 Lv.60，技能 7 级，模组 Stg.1（Ⅴ阶）/ Stg.3（Ⅵ阶）。与同阶固定干员相同。装备栏 2。",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.chess_char_*_diy*"
+    },
+    {
+     "sourceId": "src-prts-main"
+    }
+   ]
+  },
+  {
+   "id": "owned-bonus",
+   "title": "自持有加成",
+   "status": "inferred",
+   "confidence": "C",
+   "crossVerified": false,
+   "text": "PRTS 写明“自身已持有的干员”会按实际养成状态获得额外属性加成（精英1 Lv.1：攻/防 +5%；精英2 Lv.1：攻 +10%、防 +5%、生命 +5%；精英2 Lv.60：三项各 +10%），潜能按自身持有状态。自选干员必然为自持有（系统干员除外），推断同样适用；未见单独说明。",
+   "sources": [
+    {
+     "sourceId": "src-prts-main"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ]
+  },
+  {
+   "id": "price",
+   "title": "价格",
+   "status": "inferred",
+   "confidence": "B",
+   "crossVerified": false,
+   "text": "游戏数据里没有自选干员单独的价格，商店按阶定价，Ⅴ/Ⅵ阶都是买 4、卖 1，推断自选槽位一样。",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "shopCharChessInfoData"
+    }
+   ]
+  },
+  {
+   "id": "trait",
+   "title": "特质",
+   "status": "confirmed",
+   "confidence": "B",
+   "crossVerified": true,
+   "text": "自选干员没有卫戍协议特质：游戏数据里自选棋子的特质描述是占位值 \"error\"（精锐态为空），PRTS 原文“甄选加入的干员不会拥有任何特质”。",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.chess_char_*_diy*_a.desc"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ]
+  },
+  {
+   "id": "bonds",
+   "title": "盟约归属",
+   "status": "inferred",
+   "confidence": "C",
+   "crossVerified": true,
+   "text": "只分配核心盟约（阵营），不分配附加盟约。对不上任何核心盟约时分配【协防干员】（PRTS 原文，游戏数据里的兜底盟约也是它）。阵营怎么对上盟约是这里推导的：干员的主阵营和每个副阵营各取最具体的一级（小队 > 组织 > 国家/地区），去本赛季启用的核心盟约的阵营列表里找，可能对上多个盟约。例：炎 = yan/sui/lungmen/lee/lgd；陈（lungmen/lgd）→ 炎；能天使（lungmen/penguin）→ 对不上 → 协防干员。",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.mainPower/subPower"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "bondInfoDict.powerIdList"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ]
+  },
+  {
+   "id": "bonds-evidence",
+   "title": "盟约推导的依据与存疑点",
+   "status": "inferred",
+   "confidence": "C",
+   "crossVerified": true,
+   "text": "森空岛两张图片（转录，玩家经验）列出自选干员所属盟约：6467449《自选干员所属盟约》、6456357《自选六星阵营一图流》。和这里的规则逐人比对：两图都一致 31 人，两图有分歧 1 人，两图都不一致 0 人（缇缇：6456357 列萨尔贡，6467449 未列，这里推导为 萨尔贡）。6456357 多用昵称（火陈、水陈、大姨等），昵称是对照 6467449 的正式名对应的，因此两图并非完全独立；熊大/熊二分别指星熊还是斩业星熊不确定，按两人整体比对（两人都列于炎）；6467449 末尾称“其余均为协防”，6456357 对阿戈尔/卡西米尔/伊比利亚写“无外援”，两图未列出的干员按协防干员比对。若改用“阵营各级字段都参与匹配”的写法，企鹅物流（penguin）与塔拉（tara）成员会被算作炎/维多利亚，与帖子不符，因此未采用；这些干员在名单中标为“存疑”并给出另一种写法的结果。固定名单中的 6★ 干员盟约由设计者指定，用本规则复算有 1 人不一致，仅作参考。",
+   "sources": [
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.bondIds"
+    }
+   ]
+  },
+  {
+   "id": "banned-bond",
+   "title": "盟约被禁用时",
+   "status": "confirmed",
+   "confidence": "C",
+   "crossVerified": true,
+   "text": "若自选干员所属核心盟约在本局被禁用（缺席），则无法选择该干员。拥有两个核心盟约的干员在其中一个被禁用时能否选择：未知。",
+   "sources": [
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-prts-main"
+    }
+   ]
+  },
+  {
+   "id": "skill",
+   "title": "技能与模组",
+   "status": "unknown",
+   "confidence": "D",
+   "crossVerified": false,
+   "text": "玩家自己的干员在自选编队里带哪个技能、模组怎么选：游戏数据里对应的表是空的（由服务器下发），PRTS 也没写。训练关卡的预设都是 2 技能、潜能 6、带模组，但只说明训练关卡。未知。",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessInfoDict / trainingData.trainingDiyChessDict"
+    }
+   ]
+  }
+ ],
+ "slots": [
+  {
+   "chessId": "chess_char_5_diy1_a",
+   "goldenChessId": "chess_char_5_diy1_b",
+   "tier": 5,
+   "index": 1,
+   "rarityRequired": "TIER_6",
+   "states": {
+    "base": {
+     "elite": 2,
+     "level": 1,
+     "skillLevel": 4,
+     "moduleLevel": 0,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2
+    },
+    "elite": {
+     "elite": 2,
+     "level": 60,
+     "skillLevel": 7,
+     "moduleLevel": 1,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2,
+     "upgradeFrom": 3
+    }
+   },
+   "bondIdsInTable": [],
+   "descInTable": "error",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charShopChessDatas.chess_char_5_diy1_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.chess_char_5_diy1_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict.chess_char_5_diy1_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "shopCharChessInfoData.5"
+    }
+   ]
+  },
+  {
+   "chessId": "chess_char_5_diy2_a",
+   "goldenChessId": "chess_char_5_diy2_b",
+   "tier": 5,
+   "index": 2,
+   "rarityRequired": "TIER_6",
+   "states": {
+    "base": {
+     "elite": 2,
+     "level": 1,
+     "skillLevel": 4,
+     "moduleLevel": 0,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2
+    },
+    "elite": {
+     "elite": 2,
+     "level": 60,
+     "skillLevel": 7,
+     "moduleLevel": 1,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2,
+     "upgradeFrom": 3
+    }
+   },
+   "bondIdsInTable": [],
+   "descInTable": "error",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charShopChessDatas.chess_char_5_diy2_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.chess_char_5_diy2_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict.chess_char_5_diy2_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "shopCharChessInfoData.5"
+    }
+   ]
+  },
+  {
+   "chessId": "chess_char_5_diy3_a",
+   "goldenChessId": "chess_char_5_diy3_b",
+   "tier": 5,
+   "index": 3,
+   "rarityRequired": "TIER_6",
+   "states": {
+    "base": {
+     "elite": 2,
+     "level": 1,
+     "skillLevel": 4,
+     "moduleLevel": 0,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2
+    },
+    "elite": {
+     "elite": 2,
+     "level": 60,
+     "skillLevel": 7,
+     "moduleLevel": 1,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2,
+     "upgradeFrom": 3
+    }
+   },
+   "bondIdsInTable": [],
+   "descInTable": "error",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charShopChessDatas.chess_char_5_diy3_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.chess_char_5_diy3_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict.chess_char_5_diy3_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "shopCharChessInfoData.5"
+    }
+   ]
+  },
+  {
+   "chessId": "chess_char_5_diy4_a",
+   "goldenChessId": "chess_char_5_diy4_b",
+   "tier": 5,
+   "index": 4,
+   "rarityRequired": "TIER_6",
+   "states": {
+    "base": {
+     "elite": 2,
+     "level": 1,
+     "skillLevel": 4,
+     "moduleLevel": 0,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2
+    },
+    "elite": {
+     "elite": 2,
+     "level": 60,
+     "skillLevel": 7,
+     "moduleLevel": 1,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2,
+     "upgradeFrom": 3
+    }
+   },
+   "bondIdsInTable": [],
+   "descInTable": "error",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charShopChessDatas.chess_char_5_diy4_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.chess_char_5_diy4_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict.chess_char_5_diy4_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "shopCharChessInfoData.5"
+    }
+   ]
+  },
+  {
+   "chessId": "chess_char_5_diy5_a",
+   "goldenChessId": "chess_char_5_diy5_b",
+   "tier": 5,
+   "index": 5,
+   "rarityRequired": "TIER_6",
+   "states": {
+    "base": {
+     "elite": 2,
+     "level": 1,
+     "skillLevel": 4,
+     "moduleLevel": 0,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2
+    },
+    "elite": {
+     "elite": 2,
+     "level": 60,
+     "skillLevel": 7,
+     "moduleLevel": 1,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2,
+     "upgradeFrom": 3
+    }
+   },
+   "bondIdsInTable": [],
+   "descInTable": "error",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charShopChessDatas.chess_char_5_diy5_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.chess_char_5_diy5_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict.chess_char_5_diy5_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "shopCharChessInfoData.5"
+    }
+   ]
+  },
+  {
+   "chessId": "chess_char_5_diy6_a",
+   "goldenChessId": "chess_char_5_diy6_b",
+   "tier": 5,
+   "index": 6,
+   "rarityRequired": "TIER_6",
+   "states": {
+    "base": {
+     "elite": 2,
+     "level": 1,
+     "skillLevel": 4,
+     "moduleLevel": 0,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2
+    },
+    "elite": {
+     "elite": 2,
+     "level": 60,
+     "skillLevel": 7,
+     "moduleLevel": 1,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2,
+     "upgradeFrom": 3
+    }
+   },
+   "bondIdsInTable": [],
+   "descInTable": "error",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charShopChessDatas.chess_char_5_diy6_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.chess_char_5_diy6_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict.chess_char_5_diy6_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "shopCharChessInfoData.5"
+    }
+   ]
+  },
+  {
+   "chessId": "chess_char_6_diy1_a",
+   "goldenChessId": "chess_char_6_diy1_b",
+   "tier": 6,
+   "index": 1,
+   "rarityRequired": "TIER_6",
+   "states": {
+    "base": {
+     "elite": 2,
+     "level": 1,
+     "skillLevel": 4,
+     "moduleLevel": 0,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2
+    },
+    "elite": {
+     "elite": 2,
+     "level": 60,
+     "skillLevel": 7,
+     "moduleLevel": 3,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2,
+     "upgradeFrom": 3
+    }
+   },
+   "bondIdsInTable": [],
+   "descInTable": "error",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charShopChessDatas.chess_char_6_diy1_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.chess_char_6_diy1_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict.chess_char_6_diy1_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "shopCharChessInfoData.6"
+    }
+   ]
+  },
+  {
+   "chessId": "chess_char_6_diy2_a",
+   "goldenChessId": "chess_char_6_diy2_b",
+   "tier": 6,
+   "index": 2,
+   "rarityRequired": "TIER_6",
+   "states": {
+    "base": {
+     "elite": 2,
+     "level": 1,
+     "skillLevel": 4,
+     "moduleLevel": 0,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2
+    },
+    "elite": {
+     "elite": 2,
+     "level": 60,
+     "skillLevel": 7,
+     "moduleLevel": 3,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2,
+     "upgradeFrom": 3
+    }
+   },
+   "bondIdsInTable": [],
+   "descInTable": "error",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charShopChessDatas.chess_char_6_diy2_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.chess_char_6_diy2_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict.chess_char_6_diy2_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "shopCharChessInfoData.6"
+    }
+   ]
+  },
+  {
+   "chessId": "chess_char_6_diy3_a",
+   "goldenChessId": "chess_char_6_diy3_b",
+   "tier": 6,
+   "index": 3,
+   "rarityRequired": "TIER_6",
+   "states": {
+    "base": {
+     "elite": 2,
+     "level": 1,
+     "skillLevel": 4,
+     "moduleLevel": 0,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2
+    },
+    "elite": {
+     "elite": 2,
+     "level": 60,
+     "skillLevel": 7,
+     "moduleLevel": 3,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2,
+     "upgradeFrom": 3
+    }
+   },
+   "bondIdsInTable": [],
+   "descInTable": "error",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charShopChessDatas.chess_char_6_diy3_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.chess_char_6_diy3_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict.chess_char_6_diy3_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "shopCharChessInfoData.6"
+    }
+   ]
+  },
+  {
+   "chessId": "chess_char_6_diy4_a",
+   "goldenChessId": "chess_char_6_diy4_b",
+   "tier": 6,
+   "index": 4,
+   "rarityRequired": "TIER_6",
+   "states": {
+    "base": {
+     "elite": 2,
+     "level": 1,
+     "skillLevel": 4,
+     "moduleLevel": 0,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2
+    },
+    "elite": {
+     "elite": 2,
+     "level": 60,
+     "skillLevel": 7,
+     "moduleLevel": 3,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2,
+     "upgradeFrom": 3
+    }
+   },
+   "bondIdsInTable": [],
+   "descInTable": "error",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charShopChessDatas.chess_char_6_diy4_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.chess_char_6_diy4_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict.chess_char_6_diy4_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "shopCharChessInfoData.6"
+    }
+   ]
+  },
+  {
+   "chessId": "chess_char_6_diy5_a",
+   "goldenChessId": "chess_char_6_diy5_b",
+   "tier": 6,
+   "index": 5,
+   "rarityRequired": "TIER_6",
+   "states": {
+    "base": {
+     "elite": 2,
+     "level": 1,
+     "skillLevel": 4,
+     "moduleLevel": 0,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2
+    },
+    "elite": {
+     "elite": 2,
+     "level": 60,
+     "skillLevel": 7,
+     "moduleLevel": 3,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2,
+     "upgradeFrom": 3
+    }
+   },
+   "bondIdsInTable": [],
+   "descInTable": "error",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charShopChessDatas.chess_char_6_diy5_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.chess_char_6_diy5_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict.chess_char_6_diy5_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "shopCharChessInfoData.6"
+    }
+   ]
+  },
+  {
+   "chessId": "chess_char_6_diy6_a",
+   "goldenChessId": "chess_char_6_diy6_b",
+   "tier": 6,
+   "index": 6,
+   "rarityRequired": "TIER_6",
+   "states": {
+    "base": {
+     "elite": 2,
+     "level": 1,
+     "skillLevel": 4,
+     "moduleLevel": 0,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2
+    },
+    "elite": {
+     "elite": 2,
+     "level": 60,
+     "skillLevel": 7,
+     "moduleLevel": 3,
+     "price": {
+      "buy": 4,
+      "sell": 1
+     },
+     "equipSlots": 2,
+     "upgradeFrom": 3
+    }
+   },
+   "bondIdsInTable": [],
+   "descInTable": "error",
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charShopChessDatas.chess_char_6_diy6_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "charChessDataDict.chess_char_6_diy6_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict.chess_char_6_diy6_a"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "shopCharChessInfoData.6"
+    }
+   ]
+  }
+ ],
+ "bondRule": {
+  "method": "most-specific-power",
+  "fallbackBondId": "bond.emptyShip",
+  "calibration": {
+   "fixedSixStars": 76,
+   "mismatchSpecific": [
+    {
+     "name": "克莱门莎",
+     "table": [
+      "egirShip"
+     ],
+     "derived": [
+      "egirShip",
+      "iberiaShip"
+     ]
+    }
+   ],
+   "mismatchUnion": [
+    {
+     "name": "克莱门莎",
+     "table": [
+      "egirShip"
+     ],
+     "derived": [
+      "egirShip",
+      "iberiaShip"
+     ]
+    }
+   ]
+  },
+  "community": {
+   "posts": [
+    {
+     "postId": "skland:6467449",
+     "image": "skimg:6467449_1",
+     "title": "自选干员所属盟约"
+    },
+    {
+     "postId": "skland:6456357",
+     "image": "skimg:6456357_0",
+     "title": "自选六星阵营一图流"
+    }
+   ],
+   "match": 31,
+   "split": [
+    {
+     "name": "缇缇",
+     "derived": [
+      "萨尔贡"
+     ],
+     "note": "社区两图有分歧（6456357 列萨尔贡，6467449 未列）",
+     "detail": "6456357 列萨尔贡，6467449 未列",
+     "posts": [
+      {
+       "postId": "skland:6467449",
+       "listed": []
+      },
+      {
+       "postId": "skland:6456357",
+       "listed": [
+        "萨尔贡"
+       ]
+      }
+     ]
+    }
+   ],
+   "mismatch": [],
+   "notListed": 43
+  }
+ },
+ "candidates": [
+  {
+   "id": "diy.char_112_siege",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_112_siege",
+   "name": "推进之王",
+   "appellation": "Siege",
+   "rarity": 6,
+   "profession": "PIONEER",
+   "professionName": "先锋",
+   "subProfessionId": "pioneer",
+   "position": "MELEE",
+   "nationId": "victoria",
+   "groupId": "glasgow",
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "victoria",
+     "groupId": "glasgow",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.victoriaShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_112_siege"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_479_sleach",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_479_sleach",
+   "name": "琴柳",
+   "appellation": "Saileach",
+   "rarity": 6,
+   "profession": "PIONEER",
+   "professionName": "先锋",
+   "subProfessionId": "bearer",
+   "position": "MELEE",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "victoria",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.victoriaShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_479_sleach"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_222_bpipe",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_222_bpipe",
+   "name": "风笛",
+   "appellation": "Bagpipe",
+   "rarity": 6,
+   "profession": "PIONEER",
+   "professionName": "先锋",
+   "subProfessionId": "charger",
+   "position": "MELEE",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "victoria",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.victoriaShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_222_bpipe"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1043_leizi2",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1043_leizi2",
+   "name": "司霆惊蛰",
+   "appellation": "Leizi the Thunderbringer",
+   "rarity": 6,
+   "profession": "WARRIOR",
+   "professionName": "近卫",
+   "subProfessionId": "librator",
+   "position": "MELEE",
+   "nationId": "yan",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-2",
+   "powers": [
+    {
+     "nationId": "yan",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": [
+    {
+     "skillIndex": 2,
+     "types": [
+      "CUSTOM_RANGE_ENEMY"
+     ]
+    }
+   ],
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1043_leizi2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4121_zuole",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4121_zuole",
+   "name": "左乐",
+   "appellation": "Zuo Le",
+   "rarity": 6,
+   "profession": "WARRIOR",
+   "professionName": "近卫",
+   "subProfessionId": "musha",
+   "position": "MELEE",
+   "nationId": "yan",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "yan",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4121_zuole"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4011_lessng",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4011_lessng",
+   "name": "止颂",
+   "appellation": "Lessing",
+   "rarity": 6,
+   "profession": "WARRIOR",
+   "professionName": "近卫",
+   "subProfessionId": "fearless",
+   "position": "MELEE",
+   "nationId": "leithanien",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "leithanien",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.lethaniaShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4011_lessng"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_017_huang",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_017_huang",
+   "name": "煌",
+   "appellation": "Blaze",
+   "rarity": 6,
+   "profession": "WARRIOR",
+   "professionName": "近卫",
+   "subProfessionId": "centurion",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": "elite",
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "rhodes",
+     "groupId": "elite",
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "yan",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    },
+    {
+     "nationId": "victoria",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip",
+    "bond.victoriaShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_017_huang"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1026_gvial2",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1026_gvial2",
+   "name": "百炼嘉维尔",
+   "appellation": "Gavial the Invincible",
+   "rarity": 6,
+   "profession": "WARRIOR",
+   "professionName": "近卫",
+   "subProfessionId": "centurion",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "sargon",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.sargonShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1026_gvial2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1050_chen3",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1050_chen3",
+   "name": "赤刃明霄陈",
+   "appellation": "Ch'en the Dawnstreak",
+   "rarity": 6,
+   "profession": "WARRIOR",
+   "professionName": "近卫",
+   "subProfessionId": "artsfghter",
+   "position": "MELEE",
+   "nationId": "yan",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "yan",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": [
+    {
+     "skillIndex": 1,
+     "types": [
+      "ALWAYS"
+     ]
+    }
+   ],
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1050_chen3"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_2024_chyue",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_2024_chyue",
+   "name": "重岳",
+   "appellation": "Chongyue",
+   "rarity": 6,
+   "profession": "WARRIOR",
+   "professionName": "近卫",
+   "subProfessionId": "fighter",
+   "position": "MELEE",
+   "nationId": "yan",
+   "groupId": "sui",
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "yan",
+     "groupId": "sui",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_2024_chyue"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_172_svrash",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_172_svrash",
+   "name": "银灰",
+   "appellation": "SilverAsh",
+   "rarity": 6,
+   "profession": "WARRIOR",
+   "professionName": "近卫",
+   "subProfessionId": "lord",
+   "position": "MELEE",
+   "nationId": "kjerag",
+   "groupId": "karlan",
+   "teamId": null,
+   "rangeId": "3-12",
+   "powers": [
+    {
+     "nationId": "kjerag",
+     "groupId": "karlan",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.kjeragShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_172_svrash"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_010_chen",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_010_chen",
+   "name": "陈",
+   "appellation": "Ch'en",
+   "rarity": 6,
+   "profession": "WARRIOR",
+   "professionName": "近卫",
+   "subProfessionId": "sword",
+   "position": "MELEE",
+   "nationId": "lungmen",
+   "groupId": "lgd",
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "lungmen",
+     "groupId": "lgd",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": [
+    {
+     "skillIndex": 2,
+     "types": [
+      "ALWAYS"
+     ]
+    }
+   ],
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_010_chen"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4039_horn",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4039_horn",
+   "name": "号角",
+   "appellation": "Horn",
+   "rarity": 6,
+   "profession": "TANK",
+   "professionName": "重装",
+   "subProfessionId": "fortress",
+   "position": "MELEE",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "4-6",
+   "powers": [
+    {
+     "nationId": "victoria",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.victoriaShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4039_horn"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_2014_nian",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_2014_nian",
+   "name": "年",
+   "appellation": "Nian",
+   "rarity": 6,
+   "profession": "TANK",
+   "professionName": "重装",
+   "subProfessionId": "protector",
+   "position": "MELEE",
+   "nationId": "yan",
+   "groupId": "sui",
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "yan",
+     "groupId": "sui",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_2014_nian"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1044_hsgma2",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1044_hsgma2",
+   "name": "斩业星熊",
+   "appellation": "Hoshiguma the Breacher",
+   "rarity": 6,
+   "profession": "TANK",
+   "professionName": "重装",
+   "subProfessionId": "artsprotector",
+   "position": "MELEE",
+   "nationId": "lungmen",
+   "groupId": "lgd",
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "lungmen",
+     "groupId": "lgd",
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "higashi",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1044_hsgma2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_136_hsguma",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_136_hsguma",
+   "name": "星熊",
+   "appellation": "Hoshiguma",
+   "rarity": 6,
+   "profession": "TANK",
+   "professionName": "重装",
+   "subProfessionId": "protector",
+   "position": "MELEE",
+   "nationId": "lungmen",
+   "groupId": "lgd",
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "lungmen",
+     "groupId": "lgd",
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "higashi",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_136_hsguma"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1013_chen2",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1013_chen2",
+   "name": "假日威龙陈",
+   "appellation": "Ch'en the Holungday",
+   "rarity": 6,
+   "profession": "SNIPER",
+   "professionName": "狙击",
+   "subProfessionId": "reaperrange",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "2-5",
+   "powers": [
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "yan",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1013_chen2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4138_narant",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4138_narant",
+   "name": "娜仁图亚",
+   "appellation": "Narantuya",
+   "rarity": 6,
+   "profession": "SNIPER",
+   "professionName": "狙击",
+   "subProfessionId": "loopshooter",
+   "position": "RANGED",
+   "nationId": "sargon",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "y-7",
+   "powers": [
+    {
+     "nationId": "sargon",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.sargonShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4138_narant"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_197_poca",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_197_poca",
+   "name": "早露",
+   "appellation": "Роса",
+   "rarity": 6,
+   "profession": "SNIPER",
+   "professionName": "狙击",
+   "subProfessionId": "siegesniper",
+   "position": "RANGED",
+   "nationId": "ursus",
+   "groupId": null,
+   "teamId": "student",
+   "rangeId": "4-3",
+   "powers": [
+    {
+     "nationId": "ursus",
+     "groupId": null,
+     "teamId": "student",
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.ursusShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_197_poca"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4080_lin",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4080_lin",
+   "name": "林",
+   "appellation": "Lin",
+   "rarity": 6,
+   "profession": "CASTER",
+   "professionName": "术师",
+   "subProfessionId": "phalanx",
+   "position": "RANGED",
+   "nationId": "lungmen",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "x-1",
+   "powers": [
+    {
+     "nationId": "lungmen",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": [
+    {
+     "skillIndex": 2,
+     "types": [
+      "CUSTOM_RANGE_ENEMY"
+     ]
+    }
+   ],
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4080_lin"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_377_gdglow",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_377_gdglow",
+   "name": "澄闪",
+   "appellation": "Goldenglow",
+   "rarity": 6,
+   "profession": "CASTER",
+   "professionName": "术师",
+   "subProfessionId": "funnel",
+   "position": "RANGED",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "3-1",
+   "powers": [
+    {
+     "nationId": "victoria",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.victoriaShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": [
+    {
+     "skillIndex": 2,
+     "types": [
+      "GLOBAL_RANGE_ENEMY"
+     ]
+    }
+   ],
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_377_gdglow"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4056_titi",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4056_titi",
+   "name": "缇缇",
+   "appellation": "Titi",
+   "rarity": 6,
+   "profession": "MEDIC",
+   "professionName": "医疗",
+   "subProfessionId": "incantationmedic",
+   "position": "RANGED",
+   "nationId": "sargon",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "3-3",
+   "powers": [
+    {
+     "nationId": "sargon",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "minos",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.sargonShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "split",
+    "communityNote": "社区两图有分歧（6456357 列萨尔贡，6467449 未列）"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4056_titi"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_2023_ling",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_2023_ling",
+   "name": "令",
+   "appellation": "Ling",
+   "rarity": 6,
+   "profession": "SUPPORT",
+   "professionName": "辅助",
+   "subProfessionId": "summoner",
+   "position": "RANGED",
+   "nationId": "yan",
+   "groupId": "sui",
+   "teamId": null,
+   "rangeId": "3-1",
+   "powers": [
+    {
+     "nationId": "yan",
+     "groupId": "sui",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_2023_ling"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4195_radian",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4195_radian",
+   "name": "电弧",
+   "appellation": "Raidian",
+   "rarity": 6,
+   "profession": "SUPPORT",
+   "professionName": "辅助",
+   "subProfessionId": "summoner",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": "elite",
+   "teamId": null,
+   "rangeId": "3-1",
+   "powers": [
+    {
+     "nationId": "rhodes",
+     "groupId": "elite",
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "ursus",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.ursusShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4195_radian"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1015_aglna2",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1015_aglna2",
+   "name": "予愿安洁莉娜",
+   "appellation": "Angelina the Mellow Wish",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "skywalker",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "2-2",
+   "powers": [
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "siracusa",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.siracusaShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1015_aglna2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_250_phatom",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_250_phatom",
+   "name": "傀影",
+   "appellation": "Phantom",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "executor",
+   "position": "MELEE",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "victoria",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.victoriaShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_250_phatom"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4246_dminon",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4246_dminon",
+   "name": "国度",
+   "appellation": "Территория",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "stalker",
+   "position": "MELEE",
+   "nationId": "ursus",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "y-1",
+   "powers": [
+    {
+     "nationId": "ursus",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.ursusShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4246_dminon"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1502_crosly",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1502_crosly",
+   "name": "弑君者",
+   "appellation": "Crownslayer",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "executor",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "siracusa",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    },
+    {
+     "nationId": "ursus",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.siracusaShip",
+    "bond.ursusShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1502_crosly"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_2027_wang",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_2027_wang",
+   "name": "望",
+   "appellation": "Wang",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "traper",
+   "position": "RANGED",
+   "nationId": "yan",
+   "groupId": "sui",
+   "teamId": null,
+   "rangeId": "3-3",
+   "powers": [
+    {
+     "nationId": "yan",
+     "groupId": "sui",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_2027_wang"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1033_swire2",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1033_swire2",
+   "name": "琳琅诗怀雅",
+   "appellation": "Swire the Elegant Wit",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "merchant",
+   "position": "MELEE",
+   "nationId": "lungmen",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "lungmen",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1033_swire2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1028_texas2",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1028_texas2",
+   "name": "缄默德克萨斯",
+   "appellation": "Texas the Omertosa",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "executor",
+   "position": "MELEE",
+   "nationId": "lungmen",
+   "groupId": "penguin",
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "lungmen",
+     "groupId": "penguin",
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "siracusa",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.siracusaShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": [
+    "bond.yanShip",
+    "bond.siracusaShip"
+   ],
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1028_texas2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_225_haak",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_225_haak",
+   "name": "阿",
+   "appellation": "Aak",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "geek",
+   "position": "RANGED",
+   "nationId": "lungmen",
+   "groupId": null,
+   "teamId": "lee",
+   "rangeId": "3-3",
+   "powers": [
+    {
+     "nationId": "lungmen",
+     "groupId": null,
+     "teamId": "lee",
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.yanShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "match"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_225_haak"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6467449"
+    },
+    {
+     "sourceId": "src-community-corpus",
+     "ref": "skland:6456357"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4087_ines",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4087_ines",
+   "name": "伊内丝",
+   "appellation": "Ines",
+   "rarity": 6,
+   "profession": "PIONEER",
+   "professionName": "先锋",
+   "subProfessionId": "agent",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": "babel",
+   "teamId": null,
+   "rangeId": "2-2",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": "babel",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4087_ines"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_362_saga",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_362_saga",
+   "name": "嵯峨",
+   "appellation": "Saga",
+   "rarity": 6,
+   "profession": "PIONEER",
+   "professionName": "先锋",
+   "subProfessionId": "pioneer",
+   "position": "MELEE",
+   "nationId": "higashi",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "higashi",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_362_saga"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4182_oblvns",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4182_oblvns",
+   "name": "丰川祥子",
+   "appellation": "Togawa Sakiko",
+   "rarity": 6,
+   "profession": "WARRIOR",
+   "professionName": "近卫",
+   "subProfessionId": "lord",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": "mujica",
+   "rangeId": "3-12",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": "mujica",
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4182_oblvns"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1032_excu2",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1032_excu2",
+   "name": "圣约送葬人",
+   "appellation": "Executor the Ex Foedere",
+   "rarity": 6,
+   "profession": "WARRIOR",
+   "professionName": "近卫",
+   "subProfessionId": "reaper",
+   "position": "MELEE",
+   "nationId": "laterano",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-3",
+   "powers": [
+    {
+     "nationId": "laterano",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": [
+    {
+     "skillIndex": 2,
+     "types": [
+      "ALWAYS"
+     ]
+    }
+   ],
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1032_excu2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4194_rmixer",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4194_rmixer",
+   "name": "信仰搅拌机",
+   "appellation": "Sankta Miksaparato",
+   "rarity": 6,
+   "profession": "TANK",
+   "professionName": "重装",
+   "subProfessionId": "shotprotector",
+   "position": "MELEE",
+   "nationId": "laterano",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "2-2",
+   "powers": [
+    {
+     "nationId": "laterano",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4194_rmixer"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_311_mudrok",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_311_mudrok",
+   "name": "泥岩",
+   "appellation": "Mudrock",
+   "rarity": 6,
+   "profession": "TANK",
+   "professionName": "重装",
+   "subProfessionId": "unyield",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_311_mudrok"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4235_thumpy",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4235_thumpy",
+   "name": "珊比",
+   "appellation": "Thumpy",
+   "rarity": 6,
+   "profession": "TANK",
+   "professionName": "重装",
+   "subProfessionId": "primprotector",
+   "position": "MELEE",
+   "nationId": "rim",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "0-1",
+   "powers": [
+    {
+     "nationId": "rim",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": [
+    {
+     "skillIndex": 2,
+     "types": [
+      "CUSTOM_RANGE_ENEMY"
+     ]
+    }
+   ],
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4235_thumpy"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_2012_typhon",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_2012_typhon",
+   "name": "提丰",
+   "appellation": "Typhon",
+   "rarity": 6,
+   "profession": "SNIPER",
+   "professionName": "狙击",
+   "subProfessionId": "siegesniper",
+   "position": "RANGED",
+   "nationId": "sami",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "4-3",
+   "powers": [
+    {
+     "nationId": "sami",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_2012_typhon"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_456_ash",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_456_ash",
+   "name": "灰烬",
+   "appellation": "Ash",
+   "rarity": 6,
+   "profession": "SNIPER",
+   "professionName": "狙击",
+   "subProfessionId": "fastshot",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": "rainbow",
+   "rangeId": "3-3",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": "rainbow",
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_456_ash"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1048_orchd2",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1048_orchd2",
+   "name": "焰狐龙梓兰",
+   "appellation": "Violet Mizutsune Orchid",
+   "rarity": 6,
+   "profession": "SNIPER",
+   "professionName": "狙击",
+   "subProfessionId": "closerange",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": "reserve6",
+   "rangeId": "3-6",
+   "powers": [
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": "reserve6",
+     "main": true
+    },
+    {
+     "nationId": "columbia",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1048_orchd2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1035_wisdel",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1035_wisdel",
+   "name": "维什戴尔",
+   "appellation": "Wiš'adel",
+   "rarity": 6,
+   "profession": "SNIPER",
+   "professionName": "狙击",
+   "subProfessionId": "bombarder",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": "babel",
+   "teamId": null,
+   "rangeId": "3-9",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": "babel",
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": [
+    {
+     "skillIndex": 2,
+     "types": [
+      "ALWAYS"
+     ]
+    }
+   ],
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1035_wisdel"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_103_angel",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_103_angel",
+   "name": "能天使",
+   "appellation": "Exusiai",
+   "rarity": 6,
+   "profession": "SNIPER",
+   "professionName": "狙击",
+   "subProfessionId": "fastshot",
+   "position": "RANGED",
+   "nationId": "lungmen",
+   "groupId": "penguin",
+   "teamId": null,
+   "rangeId": "3-3",
+   "powers": [
+    {
+     "nationId": "lungmen",
+     "groupId": "penguin",
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "laterano",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": [
+    "bond.yanShip"
+   ],
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_103_angel"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4117_ray",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4117_ray",
+   "name": "莱伊",
+   "appellation": "Ray",
+   "rarity": 6,
+   "profession": "SNIPER",
+   "professionName": "狙击",
+   "subProfessionId": "hunter",
+   "position": "RANGED",
+   "nationId": "rim",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "4-9",
+   "powers": [
+    {
+     "nationId": "rim",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4117_ray"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_300_phenxi",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_300_phenxi",
+   "name": "菲亚梅塔",
+   "appellation": "Fiammetta",
+   "rarity": 6,
+   "profession": "SNIPER",
+   "professionName": "狙击",
+   "subProfessionId": "aoesniper",
+   "position": "RANGED",
+   "nationId": "laterano",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "3-10",
+   "powers": [
+    {
+     "nationId": "laterano",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_300_phenxi"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_340_shwaz",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_340_shwaz",
+   "name": "黑",
+   "appellation": "Schwarz",
+   "rarity": 6,
+   "profession": "SNIPER",
+   "professionName": "狙击",
+   "subProfessionId": "closerange",
+   "position": "RANGED",
+   "nationId": "columbia",
+   "groupId": "siesta",
+   "teamId": null,
+   "rangeId": "3-6",
+   "powers": [
+    {
+     "nationId": "columbia",
+     "groupId": "siesta",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_340_shwaz"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_134_ifrit",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_134_ifrit",
+   "name": "伊芙利特",
+   "appellation": "Ifrit",
+   "rarity": 6,
+   "profession": "CASTER",
+   "professionName": "术师",
+   "subProfessionId": "blastcaster",
+   "position": "RANGED",
+   "nationId": "columbia",
+   "groupId": "rhine",
+   "teamId": null,
+   "rangeId": "5-1",
+   "powers": [
+    {
+     "nationId": "columbia",
+     "groupId": "rhine",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_134_ifrit"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_2013_cerber",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_2013_cerber",
+   "name": "刻俄柏",
+   "appellation": "Ceobe",
+   "rarity": 6,
+   "profession": "CASTER",
+   "professionName": "术师",
+   "subProfessionId": "corecaster",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "3-1",
+   "powers": [
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "bolivar",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_2013_cerber"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_450_necras",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_450_necras",
+   "name": "死芒",
+   "appellation": "Necrass",
+   "rarity": 6,
+   "profession": "CASTER",
+   "professionName": "术师",
+   "subProfessionId": "soulcaster",
+   "position": "RANGED",
+   "nationId": "victoria",
+   "groupId": "tara",
+   "teamId": null,
+   "rangeId": "3-1",
+   "powers": [
+    {
+     "nationId": "victoria",
+     "groupId": "tara",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": [
+    "bond.victoriaShip"
+   ],
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_450_necras"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4141_marcil",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4141_marcil",
+   "name": "玛露西尔",
+   "appellation": "Marcille",
+   "rarity": 6,
+   "profession": "CASTER",
+   "professionName": "术师",
+   "subProfessionId": "splashcaster",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": "laios",
+   "rangeId": "3-6",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": "laios",
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": [
+    {
+     "skillIndex": 1,
+     "types": [
+      "MARCIL_S2"
+     ]
+    }
+   ],
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4141_marcil"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_213_mostma",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_213_mostma",
+   "name": "莫斯提马",
+   "appellation": "Mostima",
+   "rarity": 6,
+   "profession": "CASTER",
+   "professionName": "术师",
+   "subProfessionId": "splashcaster",
+   "position": "RANGED",
+   "nationId": "laterano",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "3-6",
+   "powers": [
+    {
+     "nationId": "laterano",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "lungmen",
+     "groupId": "penguin",
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": [
+    "bond.yanShip"
+   ],
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_213_mostma"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4229_aphris",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4229_aphris",
+   "name": "谬因",
+   "appellation": "Aphrissa",
+   "rarity": 6,
+   "profession": "CASTER",
+   "professionName": "术师",
+   "subProfessionId": "blastcaster",
+   "position": "RANGED",
+   "nationId": "columbia",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "5-1",
+   "powers": [
+    {
+     "nationId": "columbia",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": [
+    {
+     "skillIndex": 2,
+     "types": [
+      "ALWAYS"
+     ]
+    }
+   ],
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4229_aphris"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_003_kalts",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_003_kalts",
+   "name": "凯尔希",
+   "appellation": "Kal'tsit",
+   "rarity": 6,
+   "profession": "MEDIC",
+   "professionName": "医疗",
+   "subProfessionId": "physician",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "3-10",
+   "powers": [
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": null,
+     "groupId": "babel",
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_003_kalts"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1052_kalts2",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1052_kalts2",
+   "name": "凯尔希·思衡托",
+   "appellation": "Kal'tsit·Esperanta",
+   "rarity": 6,
+   "profession": "MEDIC",
+   "professionName": "医疗",
+   "subProfessionId": "watchman",
+   "position": "RANGED",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "y-6",
+   "powers": [
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": [
+    {
+     "skillIndex": 1,
+     "types": [
+      "SKILL_RANGE_ENEMY",
+      "SKILL_RANGE_ALLY"
+     ]
+    }
+   ],
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1052_kalts2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1020_reed2",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1020_reed2",
+   "name": "焰影苇草",
+   "appellation": "Reed The Flame Shadow",
+   "rarity": 6,
+   "profession": "MEDIC",
+   "professionName": "医疗",
+   "subProfessionId": "incantationmedic",
+   "position": "RANGED",
+   "nationId": "victoria",
+   "groupId": "tara",
+   "teamId": null,
+   "rangeId": "3-3",
+   "powers": [
+    {
+     "nationId": "victoria",
+     "groupId": "tara",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": [
+    "bond.victoriaShip"
+   ],
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1020_reed2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_147_shining",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_147_shining",
+   "name": "闪灵",
+   "appellation": "Shining",
+   "rarity": 6,
+   "profession": "MEDIC",
+   "professionName": "医疗",
+   "subProfessionId": "physician",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": "followers",
+   "rangeId": "3-3",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": "followers",
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_147_shining"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_245_cello",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_245_cello",
+   "name": "塑心",
+   "appellation": "Virtuosa",
+   "rarity": 6,
+   "profession": "SUPPORT",
+   "professionName": "辅助",
+   "subProfessionId": "ritualist",
+   "position": "RANGED",
+   "nationId": "laterano",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "y-2",
+   "powers": [
+    {
+     "nationId": "laterano",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_245_cello"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4212_nasti",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4212_nasti",
+   "name": "娜斯提",
+   "appellation": "Nasti",
+   "rarity": 6,
+   "profession": "SUPPORT",
+   "professionName": "辅助",
+   "subProfessionId": "craftsman",
+   "position": "MELEE",
+   "nationId": "columbia",
+   "groupId": "rhine",
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "columbia",
+     "groupId": "rhine",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4212_nasti"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_248_mgllan",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_248_mgllan",
+   "name": "麦哲伦",
+   "appellation": "Magallan",
+   "rarity": 6,
+   "profession": "SUPPORT",
+   "professionName": "辅助",
+   "subProfessionId": "summoner",
+   "position": "RANGED",
+   "nationId": "columbia",
+   "groupId": "rhine",
+   "teamId": null,
+   "rangeId": "3-1",
+   "powers": [
+    {
+     "nationId": "columbia",
+     "groupId": "rhine",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_248_mgllan"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4048_doroth",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4048_doroth",
+   "name": "多萝西",
+   "appellation": "Dorothy",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "traper",
+   "position": "RANGED",
+   "nationId": "columbia",
+   "groupId": "rhine",
+   "teamId": null,
+   "rangeId": "3-3",
+   "powers": [
+    {
+     "nationId": "columbia",
+     "groupId": "rhine",
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4048_doroth"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1041_angel2",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1041_angel2",
+   "name": "新约能天使",
+   "appellation": "Exusiai the New Covenant",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "geek",
+   "position": "RANGED",
+   "nationId": "lungmen",
+   "groupId": "penguin",
+   "teamId": null,
+   "rangeId": "3-3",
+   "powers": [
+    {
+     "nationId": "lungmen",
+     "groupId": "penguin",
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": "laterano",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": [
+    "bond.yanShip"
+   ],
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1041_angel2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4217_makoto",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4217_makoto",
+   "name": "结城理",
+   "appellation": "Makoto Yuki",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "dollkeeper",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": "sees",
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": "sees",
+     "main": true
+    },
+    {
+     "nationId": "laterano",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": [
+    {
+     "skillIndex": 2,
+     "types": [
+      "INVALID_IN_SKILL",
+      "ATTACK_RANGE_ENEMY",
+      "SKILL_RANGE_ENEMY"
+     ]
+    }
+   ],
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4217_makoto"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4123_ela",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4123_ela",
+   "name": "艾拉",
+   "appellation": "Ela",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "traper",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": "rainbow",
+   "rangeId": "3-3",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": "rainbow",
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4123_ela"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4132_ascln",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_4132_ascln",
+   "name": "阿斯卡纶",
+   "appellation": "Ascalon",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "stalker",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": "sweep",
+   "teamId": null,
+   "rangeId": "y-1",
+   "powers": [
+    {
+     "nationId": "rhodes",
+     "groupId": "sweep",
+     "teamId": null,
+     "main": true
+    },
+    {
+     "nationId": null,
+     "groupId": "babel",
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4132_ascln"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_1029_yato2",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_1029_yato2",
+   "name": "麒麟R夜刀",
+   "appellation": "Kirin R Yato",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "executor",
+   "position": "MELEE",
+   "nationId": "rhodes",
+   "groupId": null,
+   "teamId": "action4",
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": "rhodes",
+     "groupId": null,
+     "teamId": "action4",
+     "main": true
+    },
+    {
+     "nationId": "higashi",
+     "groupId": null,
+     "teamId": null,
+     "main": false
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_1029_yato2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_608_acpion",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_608_acpion",
+   "name": "郁金香",
+   "appellation": "Tulip",
+   "rarity": 6,
+   "profession": "PIONEER",
+   "professionName": "先锋",
+   "subProfessionId": "pioneer",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": true,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_608_acpion"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "constData.systemCustomChar"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_609_acguad",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_609_acguad",
+   "name": "Sharp",
+   "appellation": "Sharp",
+   "rarity": 6,
+   "profession": "WARRIOR",
+   "professionName": "近卫",
+   "subProfessionId": "fearless",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": true,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_609_acguad"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "constData.systemCustomChar"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_617_sharp2",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_617_sharp2",
+   "name": "领主·Sharp",
+   "appellation": "Lord/Sharp",
+   "rarity": 6,
+   "profession": "WARRIOR",
+   "professionName": "近卫",
+   "subProfessionId": "lord",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "3-12",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": true,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_617_sharp2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "constData.systemCustomChar"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_610_acfend",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_610_acfend",
+   "name": "Mechanist",
+   "appellation": "Mechanist",
+   "rarity": 6,
+   "profession": "TANK",
+   "professionName": "重装",
+   "subProfessionId": "protector",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "0-1",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": true,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": false,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_610_acfend"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "constData.systemCustomChar"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_611_acnipe",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_611_acnipe",
+   "name": "Stormeye",
+   "appellation": "Stormeye",
+   "rarity": 6,
+   "profession": "SNIPER",
+   "professionName": "狙击",
+   "subProfessionId": "fastshot",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "3-3",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": true,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_611_acnipe"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "constData.systemCustomChar"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_612_accast",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_612_accast",
+   "name": "Pith",
+   "appellation": "Pith",
+   "rarity": 6,
+   "profession": "CASTER",
+   "professionName": "术师",
+   "subProfessionId": "splashcaster",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "3-6",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": true,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_612_accast"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "constData.systemCustomChar"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_613_acmedc",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_613_acmedc",
+   "name": "Touch",
+   "appellation": "Touch",
+   "rarity": 6,
+   "profession": "MEDIC",
+   "professionName": "医疗",
+   "subProfessionId": "physician",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "3-3",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": true,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": true,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_613_acmedc"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "constData.systemCustomChar"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_614_acsupo",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_614_acsupo",
+   "name": "Raidian",
+   "appellation": "Raidian",
+   "rarity": 6,
+   "profession": "SUPPORT",
+   "professionName": "辅助",
+   "subProfessionId": "slower",
+   "position": "RANGED",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "y-2",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": true,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": false,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_614_acsupo"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "constData.systemCustomChar"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_615_acspec",
+   "seasonId": "regulation-s1-1108",
+   "charId": "char_615_acspec",
+   "name": "Misery",
+   "appellation": "Misery",
+   "rarity": 6,
+   "profession": "SPECIAL",
+   "professionName": "特种",
+   "subProfessionId": "executor",
+   "position": "MELEE",
+   "nationId": null,
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "1-1",
+   "powers": [
+    {
+     "nationId": null,
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.emptyShip"
+   ],
+   "bondVia": "fallback",
+   "altBondIds": null,
+   "isSystem": true,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": false,
+    "community": "not-listed"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_615_acspec"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "constData.systemCustomChar"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  }
+ ],
+ "ranges": {
+  "0-1": [
+   [
+    0,
+    0
+   ]
+  ],
+  "1-1": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "1-2": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -1,
+    0
+   ]
+  ],
+  "1-3": [
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -1,
+    1
+   ]
+  ],
+  "2-2": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "2-5": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ]
+  ],
+  "3-1": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ]
+  ],
+  "3-10": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    -1,
+    4
+   ]
+  ],
+  "3-12": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ]
+  ],
+  "3-3": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ]
+  ],
+  "3-6": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ]
+  ],
+  "3-9": [
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -2,
+    1
+   ],
+   [
+    -2,
+    2
+   ]
+  ],
+  "4-3": [
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    -1,
+    4
+   ],
+   [
+    -2,
+    2
+   ],
+   [
+    -2,
+    3
+   ]
+  ],
+  "4-6": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    -1,
+    4
+   ]
+  ],
+  "4-9": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ]
+  ],
+  "5-1": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ]
+  ],
+  "x-1": [
+   [
+    2,
+    0
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -2,
+    0
+   ]
+  ],
+  "y-1": [
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ]
+  ],
+  "y-2": [
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ]
+  ],
+  "y-6": [
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -2,
+    1
+   ]
+  ],
+  "y-7": [
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    3
+   ]
+  ]
+ },
+ "counts": {
+  "slots": 12,
+  "candidates": 75,
+  "system": 9,
+  "faction": 32,
+  "disputed": 6,
+  "byBond": {
+   "bond.victoriaShip": 7,
+   "bond.yanShip": 15,
+   "bond.lethaniaShip": 1,
+   "bond.sargonShip": 3,
+   "bond.kjeragShip": 1,
+   "bond.ursusShip": 4,
+   "bond.siracusaShip": 3,
+   "bond.emptyShip": 43
+  }
+ }
+}

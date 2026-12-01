@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getView, isSeason, seasonParams } from '@/lib/view';
 import { PHASE_LABEL } from '@/lib/format';
+import VersionLink from '@/components/VersionLink';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
@@ -11,7 +12,8 @@ export async function generateMetadata({ params }: { params: Promise<{ season: s
   const { season } = await params;
   if (!isSeason(season)) return {};
   const s = getView(season).d.season;
-  return s.isCurrent ? {} : { title: { template: `%s · ${s.name}（历史） · 卫戍协议研究所`, default: `${s.name}（历史）` } };
+  const tag = s.archive ? s.archive.label : '历史';
+  return s.isCurrent ? {} : { title: { template: `%s · ${s.name}（${tag}） · 卫戍协议研究所`, default: `${s.name}（${tag}）` } };
 }
 
 export default async function SeasonLayout({ children, params }: { children: ReactNode; params: Promise<{ season: string }> }) {
@@ -20,7 +22,15 @@ export default async function SeasonLayout({ children, params }: { children: Rea
   const s = getView(season).d.season;
   return (
     <>
-      {!s.isCurrent && (
+      {s.archive && (
+        <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-[var(--r-md)] bg-panel2 px-4 py-2.5 text-sm" role="note" id="archive-banner">
+          <span className="tg y">旧版本存档</span>
+          <strong>{s.name} {s.archive.label}</strong>
+          <span className="text-muted">{s.archive.note}，只供查阅。</span>
+          <VersionLink to={s.archive.of} className="lnk ml-auto">看现行版本 →</VersionLink>
+        </div>
+      )}
+      {!s.isCurrent && !s.archive && (
         <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-[var(--r-md)] bg-panel2 px-4 py-2.5 text-sm" role="note">
           <span className="tg y">历史赛季</span>
           <strong>{s.name}</strong>

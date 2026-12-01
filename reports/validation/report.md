@@ -1,14 +1,15 @@
 # 数据质量检查报告
 
-生成时间：2026-12-01T11:44:48.543Z
+生成时间：2026-12-01T12:46:48.370Z
 
 | 赛季 | 盟约 | 干员 | 策略 | 装备 | 机变 | 模式 |
 |---|---|---|---|---|---|---|
 | regulation-s1 | 26 | 143 | 61 | 70 | 146 | 26 |
+| regulation-s1-1108 | 26 | 143 | 61 | 70 | 146 | 26 |
 | alliance-2 | 23 | 121 | 40 | 59 | 173 | 9 |
 | alliance-1 | 18 | 96 | 30 | 46 | 93 | 7 |
 
-**错误 0 · 警告 3 · 提示 147**
+**错误 0 · 警告 3 · 提示 155**
 
 ## info · regulation-s1 · phase-unknown（1）
 
@@ -23,6 +24,23 @@
 - `diy.char_4056_titi` community images disagree with each other; derived bond matches at least one (D): 社区两图有分歧（6456357 列萨尔贡，6467449 未列）
 
 ## info · regulation-s1 · diy-disputed（6）
+
+- `diy.char_1028_texas2` bond assignment depends on the matching rule
+- `diy.char_103_angel` bond assignment depends on the matching rule
+- `diy.char_450_necras` bond assignment depends on the matching rule
+- `diy.char_213_mostma` bond assignment depends on the matching rule
+- `diy.char_1020_reed2` bond assignment depends on the matching rule
+- `diy.char_1041_angel2` bond assignment depends on the matching rule
+
+## info · regulation-s1-1108 · not-cross-verified（1）
+
+- `event.115` single-source entity
+
+## info · regulation-s1-1108 · diy-community-split（1）
+
+- `diy.char_4056_titi` community images disagree with each other; derived bond matches at least one (D): 社区两图有分歧（6456357 列萨尔贡，6467449 未列）
+
+## info · regulation-s1-1108 · diy-disputed（6）
 
 - `diy.char_1028_texas2` bond assignment depends on the matching rule
 - `diy.char_103_angel` bond assignment depends on the matching rule

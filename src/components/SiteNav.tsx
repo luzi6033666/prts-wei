@@ -4,7 +4,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import ThemeToggle from './ThemeToggle';
 
-export interface NavSeason { id: string; name: string; sequence: string | null; isCurrent: boolean; phase: string }
+export interface NavSeason { id: string; name: string; sequence: string | null; isCurrent: boolean; phase: string; label?: string }
 
 /** Every season is 卫戍协议: the picker drops that prefix so the part that differs fits a phone header. */
 const shortSeason = (name: string) => name.replace(/^卫戍协议\s*[·：:]\s*/, '');
@@ -106,7 +106,7 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
                 + (sObj && !sObj.isCurrent ? 'border-warn text-warn' : 'border-line2 hover:border-field')}
             >
               {seasons.map((s) => (
-                <option key={s.id} value={s.id}>{shortSeason(s.name)}{s.sequence ? ' 序列' + s.sequence : ''}{s.isCurrent ? '' : '（历史）'}</option>
+                <option key={s.id} value={s.id}>{shortSeason(s.name)}{s.label ? ' ' + s.label : (s.sequence ? ' 序列' + s.sequence : '') + (s.isCurrent ? '' : '（历史）')}</option>
               ))}
             </select>
   );

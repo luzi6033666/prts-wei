@@ -21,6 +21,25 @@
    }
   },
   {
+   "id": "regulation-s1-1108",
+   "name": "卫戍协议·规程",
+   "sequence": "Ⅰ",
+   "phase": "archived",
+   "isCurrent": false,
+   "dataVersion": "26-11-06-12-56-09",
+   "counts": {
+    "coreBonds": 10,
+    "additionalBonds": 16,
+    "operators": 143,
+    "recruitableOperators": 141,
+    "strategies": 61,
+    "equipment": 70,
+    "events": 146,
+    "modes": 26
+   },
+   "label": "序列Ⅰ（12.02 调整前）"
+  },
+  {
    "id": "alliance-2",
    "name": "卫戍协议：盟约（下半）",
    "sequence": null,
