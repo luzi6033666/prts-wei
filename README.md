@@ -52,7 +52,7 @@ npm run build    # 静态构建，输出到 out/
 
 ## 版权与许可
 
-- 代码（`src/`、`scripts/`、`tests/` 和配置文件）按 [MIT 许可](LICENSE) 开源。MIT 只管代码，下面这些内容不在其中。
+- 代码（`src/`、`scripts/`、`tests/` 和配置文件）按 [MIT 许可](LICENSE) 开源。MIT 只管代码，下面这些内容不在其中（见 [NOTICE.md](NOTICE.md)）。
 - 游戏内容、名称和美术素材的版权归上海鹰角网络。站内只用小尺寸缩略图，不用立绘原图。
 - 来自 PRTS 的文本按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 使用，改写和拆分后的部分同样适用这个许可。
 - 攻略区引文的版权归原作者，页面上都注明了出处。作者不希望被收录的，提 issue 即可，会尽快删除。
