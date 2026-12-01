@@ -2,6 +2,7 @@
   "name": "protocol-lab",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "build:data": "python3 scripts/build/build_data.py && python3 scripts/build/build_enemies.py && python3 scripts/build/build_diy.py",
     "validate:data": "tsx scripts/validate/validate-data.ts",
