@@ -1,172 +1,290 @@
+<!-- 卫戍协议·规程/PRTS盟约记录/盟约报告 · revision 456456 · 2026-12-02T10:15:44Z -->
 ==S.W.E.E.P.盟约报告==
+{{cbox2|mdi=true|lv=0|icon=arrow-top-right-thick|text=如需'''交叉查询参战干员的盟约与特质'''，您也可以查阅访问[https://static.prts.wiki/app/spdatabase/index.html 盟约·特质查询]页面。}}
 === 核心盟约 ===
-{{卫戍协议/盟约|盟约=炎|人数=3|效果=【炎】干员攻击力{{color|#0098DC|+(23+0.9×层数)%}}<br><在场{{color|#0098DC|6}}名不同的【炎】干员>战斗开始时，【炎】干员每次攻击时造成攻击力6%的随机元素损伤；全场敌人元素损伤恢复速度增加{{color|#0098DC|(40+0.3×层数)%}}|干员={{干员头像|拜松|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|矩|60px|noinfo=1|extext=Ⅱ}}{{干员头像|风絮|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|乌有|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|余|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|仇白|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|黍|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|老鲤|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|烛煌|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|夕|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_yan_2,['atk_base', 'ep_break_recover_speed_base'],['atk_per_stack', 'ep_break_recover_speed_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=炎
+|人数=3
+|效果=【炎】干员攻击力{{color|#0098DC|+(23+0.9×层数)%}}<br><在场{{color|#0098DC|6}}名不同的【炎】干员>战斗开始时，【炎】干员每次攻击时造成攻击力{{color|#0098DC|20%}}的随机元素损伤；全场敌人元素损伤恢复速度增加{{color|#0098DC|(80+1.5×层数)%}}<hr>
+※损伤恢复速度加速会影响凋亡损伤爆发与狂躁损伤爆发的触发频率，不会影响一次爆发的总伤害<!--<br>※可随机的元素类型包括神经、侵蚀、灼燃、凋亡、狂躁，概率均等-->
+|干员={{干员头像|拜松|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|截云|60px|noinfo=1|extext=Ⅱ}}{{干员头像|风絮|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|诗怀雅|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|余|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|仇白|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|黍|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|老鲤|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|烛煌|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|夕|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_yan_2,['atk_base', 'ep_break_recover_speed_base'],['atk_per_stack', 'ep_break_recover_speed_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=萨尔贡|人数=3|效果=【萨尔贡】干员开启技能时，所有【萨尔贡】干员攻击速度+12（至多{{color|#0098DC|+300}}），持续{{color|#0098DC|(5+0.22×层数)}}秒<br><在场{{color|#0098DC|6}}名不同的【萨尔贡】干员>【萨尔贡】干员每次开启技能时，在攻击范围内制造一个流沙地面。位于流沙地面上的敌人受到{{color|#0098DC|(20+0.025×层数)%}}的{{术语|ba.slowdown|迟钝}}效果，每5秒造成一次{{color|#0098DC|(5000+25×层数)}}点法术伤害并束缚1秒；【萨尔贡】干员技能持续期间，攻击范围内的流沙地面使敌人的{{术语|ba.slowdown|迟钝}}效果变为2倍，每秒受到{{color|#0098DC|(800+4×层数)}}点法术伤害|干员={{干员头像|艾丝黛尔|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|泡泡|60px|noinfo=1|extext=Ⅱ}}{{干员头像|莎草|60px|noinfo=1|extext=Ⅱ}}{{干员头像|卡涅利安|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|至简|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|森蚺|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|异客|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|佩佩|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|鸿雪|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|真言|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_sargon_2,['base_time', 'act3autochess_bond_eff_sargon_power[tile_buff][slow].slow_base', 'act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].magic_damage_base', 'act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_base'],['time_per_stack', 'act3autochess_bond_eff_sargon_power[tile_buff][slow].slow_per_stack', 'act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].magic_damage_per_stack', 'act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=萨尔贡
+|人数=3
+|效果=【萨尔贡】干员开启技能时，所有【萨尔贡】干员攻击速度+12（至多{{color|#0098DC|+300}}），持续{{color|#0098DC|(5+0.22×层数)}}秒<br><在场{{color|#0098DC|6}}名不同的【萨尔贡】干员>【萨尔贡】干员每次开启技能时，在攻击范围内制造一个流沙地面。位于流沙地面上的敌人受到{{color|#0098DC|(20+0.025×层数)%}}的{{术语|ba.slowdown|迟钝}}效果，每5秒造成一次{{color|#0098DC|(5000+25×层数)}}点法术伤害并束缚1秒；【萨尔贡】干员技能持续期间，攻击范围内的流沙地面使敌人的{{术语|ba.slowdown|迟钝}}效果变为2倍，每秒受到{{color|#0098DC|(1200+8×层数)}}点法术伤害<hr>
+※施加的迟钝效果与[[可露希尔]]的迟钝效果间取最高<br>※产生的伤害为无来源的环境法术伤害
+|干员={{干员头像|艾丝黛尔|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|泡泡|60px|noinfo=1|extext=Ⅱ}}{{干员头像|莎草|60px|noinfo=1|extext=Ⅱ}}{{干员头像|卡涅利安|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|至简|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|森蚺|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|异客|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|佩佩|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|鸿雪|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|真言|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_sargon_2,['base_time', 'act3autochess_bond_eff_sargon_power[tile_buff][slow].slow_base', 'act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].magic_damage_base', 'act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_base'],['time_per_stack', 'act3autochess_bond_eff_sargon_power[tile_buff][slow].slow_per_stack', 'act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].magic_damage_per_stack', 'act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=维多利亚|人数=3|效果={{color|#0098DC|携带装备}}的【维多利亚】干员伤害提升至{{color|#0098DC|(125+0.8×层数)%}}<br><每叠加{{color|#0098DC|25}}层>获得一件带有随机特殊效果的维式重锤<br><在场{{color|#0098DC|6}}名不同【维多利亚】干员>【维多利亚】干员每携带1件装备攻击力{{color|#0098DC|+40%}}，携带进阶装备改为{{color|#0098DC|+80%}}|干员={{干员头像|慕斯|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|Miss.Christine|60px|noinfo=1|extext=Ⅱ}}{{干员头像|哈洛德|60px|noinfo=1|extext=Ⅱ}}{{干员头像|水灯心|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|凯瑟琳|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|涤火杰西卡|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|白铁|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|维娜·维多利亚|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|烛煌|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|酒神|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_victoria,['base_damage_scale'],['damage_scale_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=维多利亚
+|人数=3
+|效果={{color|#0098DC|携带装备}}的【维多利亚】干员伤害提升至{{color|#0098DC|(125+0.8×层数)%}}<br><每叠加{{color|#0098DC|25}}层>获得一件带有随机特殊效果的维式重锤<br><在场{{color|#0098DC|6}}名不同【维多利亚】干员>【维多利亚】干员每携带1件装备攻击力{{color|#0098DC|+40%}}，携带进阶装备改为{{color|#0098DC|+80%}}
+|干员={{干员头像|慕斯|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|Miss.Christine|60px|noinfo=1|extext=Ⅱ}}{{干员头像|哈洛德|60px|noinfo=1|extext=Ⅱ}}{{干员头像|水灯心|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|凯瑟琳|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|涤火杰西卡|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|白铁|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|维娜·维多利亚|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|烛煌|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|酒神|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_victoria,['base_damage_scale'],['damage_scale_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=谢拉格|人数=3|效果=【谢拉格】干员伤害提升至{{color|#0098DC|125%}}，对寒冷和冻结敌人额外提升至{{color|#0098DC|(135+1×层数)%}}<br><每叠加{{color|#0098DC|100}}层>获得一件谢拉格不融冰<br><在场{{color|#0098DC|6}}名不同的【谢拉格】干员>战斗开始时召唤可自主行动的雪山巨人，其攻击力和生命值随谢拉格层数提升而提升。雪山巨人将在巨人和雪山形态转换，雪山形态可以阻挡敌人并造成溅射伤害，雪山形态攻击被冻结的敌人时造成高额法术伤害并解除目标的冻结状态；巨人形态可以移动并对敌人造成远程溅射伤害|干员={{干员头像|角峰|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|雪猎|60px|noinfo=1|extext=Ⅱ}}{{干员头像|哈洛德|60px|noinfo=1|extext=Ⅱ}}{{干员头像|极光|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|耶拉|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|初雪|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|灵知|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|圣聆初雪|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|凛御银灰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|锏|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_kjerag_2,['base_ex_damage_scale'],['ex_damage_scale_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=谢拉格
+|人数=3
+|效果=【谢拉格】干员伤害提升至{{color|#0098DC|125%}}，对寒冷和冻结敌人额外提升至{{color|#0098DC|(135+1×层数)%}}<br><每叠加{{color|#0098DC|100}}层>获得一件谢拉格不融冰<br><在场{{color|#0098DC|6}}名不同的【谢拉格】干员>战场上每{{color|#0098DC|25}}秒吹过一阵寒风，使场上敌人寒冷{{color|#0098DC|(20+0.1×层数)}}秒<br><!--<选择耶拉策略，且在场{{color|#0098DC|6}}名不同的【谢拉格】干员>将寒风替换为战斗开始时召唤可自主行动的“不眠雪山”，其攻击力和生命值随谢拉格层数提升而提升。“不眠雪山”将在巨人和雪山形态转换，雪山形态可以阻挡敌人并造成溅射伤害，雪山形态攻击被冻结的敌人时造成高额法术伤害并解除目标的冻结状态；巨人形态可以移动并对敌人造成远程溅射伤害<hr>
+※有关“不眠雪山”的详细信息，参见[[“不眠雪山”]]-->
+|干员={{干员头像|角峰|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|雪猎|60px|noinfo=1|extext=Ⅱ}}{{干员头像|哈洛德|60px|noinfo=1|extext=Ⅱ}}{{干员头像|极光|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|耶拉|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|初雪|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|灵知|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|圣聆初雪|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|凛御银灰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|锏|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_kjerag_2,['base_ex_damage_scale'],['ex_damage_scale_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=阿戈尔|人数=3|效果=【阿戈尔】干员生命值{{color|#0098DC|+(35+1×层数)%}}<br>战斗开始时【阿戈尔】干员依次吞噬身前一格干员造成{{color|#FF6237|5000}}点物理伤害并获得其{{color|#0098DC|基础攻击力}}和{{color|#0098DC|阻挡数}}，并叠加等于被吞噬者等阶的盟约层数{{color|#727272|（【阿戈尔】之间优先对更靠左和靠上的干员发起吞噬）}}<br><在场{{color|#0098DC|6}}名不同【阿戈尔】干员>前3名【阿戈尔】干员首次被击倒时{{color|#0098DC|立刻复活}}|干员={{干员头像|幽灵鲨|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|安哲拉|60px|noinfo=1|extext=Ⅱ}}{{干员头像|深巡|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|斯卡蒂|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|归溟幽灵鲨|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|水月|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|歌蕾蒂娅|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|乌尔比安|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|浊心斯卡蒂|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|克莱门莎|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_egir,['base_max_hp'],['max_hp_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=阿戈尔
+|人数=3
+|效果=【阿戈尔】干员生命值{{color|#0098DC|+(35+1×层数)%}}<br>战斗开始时【阿戈尔】干员依次吞噬身前一格干员造成{{color|#FF6237|5000}}点物理伤害并获得其{{color|#0098DC|基础攻击力}}和{{color|#0098DC|阻挡数}}，并叠加等于被吞噬者等阶的盟约层数{{color|#727272|（【阿戈尔】之间优先对更靠左和靠上的干员发起吞噬）}}<br><在场{{color|#0098DC|6}}名不同【阿戈尔】干员>前3名【阿戈尔】干员首次被击倒时{{color|#0098DC|立刻复活}}<hr>
+※从最先部署（更靠左和靠上的）的【阿戈尔】干员开始，其对其“身前一格干员”与“有自身标记的【阿戈尔】干员的身前一格干员”付与自身标记（不会向“自身”/“自身已付与过标记的单位”/“已将标记付与自身的单位”<!--原理未知-->付与自身标记）；该付与来源获得所有标记单位的基础攻击力（最终加算）和阻挡数。所有【阿戈尔】干员完成标记后，每个标记令目标受到一次5000点物理流失的【吞噬】效果；每个被【吞噬】的目标仅1次叠加等同于自身等阶的【阿戈尔】盟约层数（下回合刷新次数）<br>※标记按付与顺序触发【吞噬】效果，目标首次被击倒后解除自身被付与但还未触发的【吞噬】效果<br>※【吞噬】产生的伤害为物理{{特殊机制|流失}}，伤害来源为被付与目标自身；单位被【吞噬】击杀时，击杀来源始终为对应标记的付与来源<br>※“复活”的实现方式为：受益者因{{术语|ba.addash|移动}}之外的原因退场时下次部署的再部署时间和费用归零
+|干员={{干员头像|幽灵鲨|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|安哲拉|60px|noinfo=1|extext=Ⅱ}}{{干员头像|深巡|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|斯卡蒂|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|归溟幽灵鲨|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|水月|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|歌蕾蒂娅|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|乌尔比安|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|浊心斯卡蒂|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|克莱门莎|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_egir,['base_max_hp'],['max_hp_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=叙拉古|人数=3|效果=【叙拉古】干员部署后攻击速度{{color|#0098DC|+(25+0.8×层数)}}，持续{{color|#0098DC|(32+0.4×层数)}}秒<br><在场{{color|#0098DC|6}}名不同的【叙拉古】干员>每次攻击时有30%概率为敌人随机附加一个异常状态，持续{{color|#0098DC|(1+0.0018×层数)}}秒；敌人存在2种或以上异常状态时，每秒对自身及周围一定范围内的敌人造成{{color|#0098DC|(800+10×层数)}}点真实伤害|干员={{干员头像|拉普兰德|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|复奏|60px|noinfo=1|extext=Ⅱ}}{{干员头像|奥斯塔|60px|noinfo=1|extext=Ⅱ}}{{干员头像|忍冬|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|伺夜|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|斥罪|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|安洁莉娜|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|铃兰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|贝洛内|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|荒芜拉普兰德|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_siracusa_2,['base_attack_speed', 'base_duration', 'ab_buff_duration_base', 'damage_value_base'],['attack_speed_per_stack', 'duration_per_stack', 'ab_buff_duration_per_stack', 'damage_value_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=叙拉古
+|人数=3
+|效果=【叙拉古】干员部署后攻击速度{{color|#0098DC|+(25+0.8×层数)}}，持续{{color|#0098DC|(32+0.4×层数)}}秒<br><在场{{color|#0098DC|6}}名不同的【叙拉古】干员>【叙拉古】干员部署后进入等时长的隐匿状态，隐匿期间及脱离隐匿{{color|#0098DC|10}}秒内攻击时有{{color|#0098DC|3%}}概率造成{{color|#0098DC|(5000+50×层数)}}点真实伤害并恐惧目标{{color|#0098DC|3}}秒。<!--<选择裁度策略，且在场{{color|#0098DC|6}}名不同的【叙拉古】干员>将上述6人效果替换为每次攻击时有{{color|#0098DC|65%}}概率为敌人随机附加一个异常状态{{color|gray|（存在0.2秒冷却）}}，持续{{color|#0098DC|min(1.5+0.003×层数,100)}}秒；敌人存在2种或以上异常状态时，每秒对自身及周围一定范围内的敌人造成{{color|#0098DC|(1400+12×层数)}}点真实伤害<hr>
+※随机异常的实现方式为，每次干员普通攻击/阻挡攻击成功造成伤害后随机施加以下效果之一：X秒的{{异常效果|晕眩}}、X秒的{{异常效果|寒冷}}、X秒的{{异常效果|恐惧}}、X秒的{{特殊机制|源向诱导}}、X秒的{{特殊机制|可抵抗缚地}}、1层{{术语|ba.palsy|麻痹}}（持续时间无限）<br>※裁度的6人替换效果生效后，将每秒检测每个敌方单位是否持有{{异常效果|晕眩}}、{{异常效果|寒冷}}、{{异常效果|恐惧}}、{{异常效果|诱导}}、{{异常效果|麻痹}}、{{异常效果|缚地}}中的任意两种（持有{{异常效果|冻结}}的单位也会被视为持有{{异常效果|寒冷}}），若符合条件，对半径1.1（中点判定）内的所有可选敌方单位造成无来源的真实溅射伤害。-->
+|干员={{干员头像|拉普兰德|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|复奏|60px|noinfo=1|extext=Ⅱ}}{{干员头像|奥斯塔|60px|noinfo=1|extext=Ⅱ}}{{干员头像|忍冬|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|伺夜|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|斥罪|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|安洁莉娜|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|铃兰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|贝洛内|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|荒芜拉普兰德|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_siracusa_2,['base_attack_speed', 'base_duration', 'ab_buff_duration_base', 'damage_value_base'],['attack_speed_per_stack', 'duration_per_stack', 'ab_buff_duration_per_stack', 'damage_value_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=卡西米尔|人数=3|效果=每次有干员部署时【卡西米尔】干员攻击力+20%（至多{{color|#0098DC|+(50+1×层数)%}}），持续至战斗结束<br><在场{{color|#0098DC|6}}名不同的【卡西米尔】干员>【卡西米尔】地面干员被击倒时离场并召唤整备区最右侧【卡西米尔】干员加入战斗（不改变当前盟约的激活状态）；【卡西米尔】干员开启技能或部署后30秒内攻击时附带攻击力{{color|#0098DC|65%}}的真实伤害|干员={{干员头像|野鬃|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|砾|60px|noinfo=1|extext=Ⅱ}}{{干员头像|瑕光|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|历阵锐枪芬|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|远牙|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|玛恩纳|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|薇薇安娜|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|焰尾|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|耀骑士临光|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|锏|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_kazimierz_2,['base_max_atk_when_born'],['max_atk_when_born_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=卡西米尔
+|人数=3
+|效果=每次有干员部署时【卡西米尔】干员攻击力+20%（至多{{color|#0098DC|+(50+1×层数)%}}），持续至战斗结束<br><在场{{color|#0098DC|6}}名不同的【卡西米尔】干员>【卡西米尔】地面干员被击倒时离场并召唤整备区最右侧【卡西米尔】干员加入战斗（不改变当前盟约的激活状态）；【卡西米尔】干员开启技能或部署后30秒内攻击时附带攻击力{{color|#0098DC|55%}}的真实伤害<hr>
+※附加伤害无法触发盟约的附伤效果，其产生的伤害也为真实附加伤害。
+|干员={{干员头像|野鬃|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|砾|60px|noinfo=1|extext=Ⅱ}}{{干员头像|瑕光|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|历阵锐枪芬|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|远牙|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|玛恩纳|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|薇薇安娜|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|焰尾|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|耀骑士临光|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|锏|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_kazimierz_2,['base_max_atk_when_born'],['max_atk_when_born_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=乌萨斯|人数=3|效果=【乌萨斯】干员攻击力{{color|#0098DC|+(35+0.75×层数)%}}，生命值{{color|#0098DC|+(10+0.3×层数)%}}，【乌萨斯】干员击倒其他单位时为【乌萨斯】叠加2层临时层数<br><在场{{color|#0098DC|6}}名不同的【乌萨斯】干员>【乌萨斯】干员受到伤害的{{color|#0098DC|(15+0.05×层数)%}}转化为10秒的生命流失，当伤害来源被击倒时不再流失生命；阻挡敌人期间，敌人每秒受到相当于攻击力{{color|#0098DC|(50+0.25×层数)%}}的法术伤害；【乌萨斯】干员击倒其他单位时叠加的临时层数提升至4层|干员={{干员头像|折桠|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|烈夏|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|真理|60px|noinfo=1|extext=Ⅱ}}{{干员头像|乌啾|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|奥尔佳|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|赫拉格|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|维伊|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|怒潮凛冬|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|冻河|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|塔露拉|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_ursus,['atk_base', 'hp_base', 'damage_one_minus_base', 'atk_scale_base'],['atk_per_stack', 'hp_per_stack', 'damage_one_minus_per_stack', 'atk_scale_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=乌萨斯
+|人数=3
+|效果=【乌萨斯】干员攻击力{{color|#0098DC|+(35+0.75×层数)%}}，生命值{{color|#0098DC|+(10+0.3×层数)%}}，【乌萨斯】干员击倒其他单位时为【乌萨斯】叠加2层临时层数<br><在场{{color|#0098DC|6}}名不同的【乌萨斯】干员>【乌萨斯】干员受到伤害的{{color|#0098DC|(15+0.05×层数)%}}转化为10秒的生命流失，当伤害来源被击倒时不再流失生命；阻挡敌人期间，敌人每秒受到相当于攻击力{{color|#0098DC|(50+0.25×层数)%}}的法术伤害；【乌萨斯】干员击倒其他单位时叠加的临时层数提升至4层
+|干员={{干员头像|折桠|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|烈夏|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|真理|60px|noinfo=1|extext=Ⅱ}}{{干员头像|乌啾|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|奥尔佳|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|赫拉格|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|维伊|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|怒潮凛冬|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|冻河|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|塔露拉|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_ursus,['atk_base', 'hp_base', 'damage_one_minus_base', 'atk_scale_base'],['atk_per_stack', 'hp_per_stack', 'damage_one_minus_per_stack', 'atk_scale_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=伊比利亚|人数=3|效果=【伊比利亚】干员或炼金单元每次造成伤害时，使目标每秒受到{{color|#0098DC|(11+0.06×层数)%}}攻击力（至多叠加10次）的持续法术伤害，持续10秒<br><在场{{color|#0098DC|6}}名不同的【伊比利亚】干员>【伊比利亚】干员或炼金单元造成伤害时附带的持续法术伤害提升至2倍，并使目标移动速度-4%（至多-80%），持续10秒；【伊比利亚】干员或炼金单元每次造成伤害时有20%概率弹射到周围一定范围内的敌人造成300%攻击力的法术伤害|干员={{干员头像|深靛|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|蓝毒|60px|noinfo=1|extext=Ⅱ}}{{干员头像|瑰盐|60px|noinfo=1|extext=Ⅱ}}{{干员头像|海沫|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|旅骨|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|温蒂|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|流明|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|艾丽妮|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|棘刺|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|引星棘刺|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_iberia,['dot_atk_scale_base'],['dot_atk_scale_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=伊比利亚
+|人数=3
+|效果=【伊比利亚】干员或炼金单元每次造成伤害时，使目标每秒受到{{color|#0098DC|(11+0.06×层数)%}}攻击力（至多叠加10次）的持续法术伤害，持续10秒<br><在场{{color|#0098DC|6}}名不同的【伊比利亚】干员>【伊比利亚】干员或炼金单元造成伤害时附带的持续法术伤害提升至2倍，并使目标移动速度-4%（至多-80%），持续10秒；【伊比利亚】干员或炼金单元每次造成伤害时有20%概率弹射到周围一定范围内的敌人造成300%攻击力的法术伤害<hr>
+※盟约对“炼金单元的伤害”的判定为“无来源伤害，但可追溯到弹道、天赋、技能、攻击的来源是【伊比利亚】干员”{{popup|内容=举例来说，干员'''蓝毒'''天赋与攻击施加的神经毒素效果会造成'''无来源'''法术伤害，但可以追溯到“这次无来源伤害的Buff，由'''蓝毒'''的攻击施加”，因此视为'''蓝毒'''的“炼金单元的伤害”}}；因“炼金单元的伤害”触发的持续法术伤害/弹射效果视为由这个追溯所得的来源干员触发的盟约效果<br>※持续伤害效果在盟约干员在场期间产生的伤害实际为法术{{特殊机制|流失|流失}}{{popup|内容=因此不受无敌、脆弱、术法充盈、闪避、伤害减免等机制影响，但也无法被[[“碎铳之簧”]]的机制传导伤害给[[假想敌：铳]]，无法触发例如谢拉格不融冰、灼燃维式重锤等装备的特殊效果。}}；盟约干员离场后，正常造成法术持续伤害<!--；不论如何，造成的伤害不触发受击回复--><br>※溅射效果判定半径1.7（中点判定），造成预计算的法术持续伤害
+|干员={{干员头像|深靛|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|蓝毒|60px|noinfo=1|extext=Ⅱ}}{{干员头像|瑰盐|60px|noinfo=1|extext=Ⅱ}}{{干员头像|海沫|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|旅骨|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|温蒂|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|流明|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|艾丽妮|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|棘刺|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|引星棘刺|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_iberia,['dot_atk_scale_base'],['dot_atk_scale_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=莱塔尼亚|人数=3|效果=【莱塔尼亚】干员和召唤物攻击力{{color|#0098DC|+(30+1×层数)%}}，场上敌人被击倒时在附近召唤“一个小节”（场上最多存在10个）<br><在场{{color|#0098DC|6}}名不同的【莱塔尼亚】干员>召唤“一个小节”时{{color|#0098DC|(30+0.1×层数)%概率}}改为召唤“一个乐部”，在场时使【莱塔尼亚】干员攻速+20；场上【莱塔尼亚】召唤物上限提升至20；场上我方干员被击倒时会额外召唤“一个小节”|干员={{干员头像|地灵|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|折光|60px|noinfo=1|extext=Ⅱ}}{{干员头像|复奏|60px|noinfo=1|extext=Ⅱ}}{{干员头像|车尔尼|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|卡涅利安|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|黑键|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|艾雅法拉|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|纯烬艾雅法拉|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|薇薇安娜|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|锏|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_lethania,['atk_base', 'big_prob_base'],['atk_per_stack', 'big_prob_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=莱塔尼亚
+|人数=3
+|效果=【莱塔尼亚】干员和召唤物攻击力{{color|#0098DC|+(30+1×层数)%}}，场上敌人被击倒时在附近召唤“一个小节”（场上最多存在10个）<br><在场{{color|#0098DC|6}}名不同的【莱塔尼亚】干员>召唤“一个小节”时{{color|#0098DC|(30+0.1×层数)%概率}}改为召唤“一个乐部”，在场时使【莱塔尼亚】干员攻速+20；场上【莱塔尼亚】召唤物上限提升至20；场上我方干员被击倒时会额外召唤“一个小节”<hr>
+※文本所述的“召唤物”特指[[“一个小节”]]与[[“一个乐部”]]，有关两种召唤物的详细信息，请参见相应页面。
+|干员={{干员头像|地灵|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|折光|60px|noinfo=1|extext=Ⅱ}}{{干员头像|复奏|60px|noinfo=1|extext=Ⅱ}}{{干员头像|车尔尼|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|卡涅利安|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|黑键|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|艾雅法拉|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|纯烬艾雅法拉|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|薇薇安娜|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|锏|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_lethania,['atk_base', 'big_prob_base'],['atk_per_stack', 'big_prob_per_stack']--><!--
 -->
 
 === 附加盟约 ===
-{{卫戍协议/盟约|盟约=精准|人数=2|效果=【精准】干员攻击力{{color|#0098DC|+(10+1.2×层数)%}}<br><在场{{color|#0098DC|3}}名不同【精准】干员>生效范围变为【精准】干员和所有远程干员，且攻击无视{{color|#0098DC|30%}}防御力和法术抗性|干员={{干员头像|灰喉|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|雪猎|60px|noinfo=1|extext=Ⅱ}}{{干员头像|承曦格雷伊|60px|noinfo=1|extext=Ⅱ}}{{干员头像|旅骨|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|伺夜|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|空弦|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|黑键|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|远牙|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|霍尔海雅|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|迷迭香|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|鸿雪|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|蕾缪安|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_preci,['base_atk'],['atk_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=精准
+|人数=2
+|效果=【精准】干员攻击力{{color|#0098DC|+(10+1.2×层数)%}}<br><在场{{color|#0098DC|3}}名不同【精准】干员>生效范围变为【精准】干员和所有远程干员，且攻击无视{{color|#0098DC|30%}}防御力和法术抗性<hr>
+※“远程干员”指部署类型为'''远程位'''或'''全部位'''的干员。
+|干员={{干员头像|灰喉|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|雪猎|60px|noinfo=1|extext=Ⅱ}}{{干员头像|承曦格雷伊|60px|noinfo=1|extext=Ⅱ}}{{干员头像|折光|60px|noinfo=1|extext=Ⅱ}}{{干员头像|截云|60px|noinfo=1|extext=Ⅱ}}{{干员头像|旅骨|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|伺夜|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|空弦|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|远牙|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|霍尔海雅|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|迷迭香|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|鸿雪|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|蕾缪安|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_preci,['base_atk'],['atk_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=迅捷|人数=2|效果=【迅捷】干员技能结束时有{{color|#0098DC|(20+0.35×层数)%}}概率立刻回复{{color|#0098DC|12}}点技力<br><达到{{color|#0098DC|40}}层>所有干员技能结束时有等概率额外回复{{color|#0098DC|15}}点技力|干员={{干员头像|陨星|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|波登可|60px|noinfo=1|extext=Ⅱ}}{{干员头像|卡涅利安|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|忍冬|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|青枳|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|灵知|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|W|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|焰尾|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|冻河|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|引星棘刺|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|烛煌|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|妮芙|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_swift,['base_prob'],['prob_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=迅捷
+|人数=2
+|效果=【迅捷】干员技能结束时有{{color|#0098DC|(20+0.35×层数)%}}概率立刻回复{{color|#0098DC|12}}点技力<br><达到{{color|#0098DC|40}}层>所有干员技能结束时有等概率额外回复{{color|#0098DC|15}}点技力<hr>
+※产生的技力增加无视{{异常效果|阻回}}
+|干员={{干员头像|陨星|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|波登可|60px|noinfo=1|extext=Ⅱ}}{{干员头像|卡涅利安|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|忍冬|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|初雪|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|青枳|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|W|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|焰尾|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|冻河|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|溯光星源|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|引星棘刺|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|烛煌|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|妮芙|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|蕾缪安|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_swift,['base_prob'],['prob_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=灵巧|人数=2|效果=【灵巧】干员及周围4格的干员攻击速度{{color|#0098DC|+(10+1×层数)}}<br><达到{{color|#0098DC|40}}层>生效范围变为【灵巧】干员周围8格|干员={{干员头像|霜叶|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|云迹|60px|noinfo=1|extext=Ⅱ}}{{干员头像|承曦格雷伊|60px|noinfo=1|extext=Ⅱ}}{{干员头像|水灯心|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|奥尔佳|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|水月|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|仇白|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|华法琳|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|佩佩|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|凛御银灰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|隐德来希|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|帕拉斯|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_skillful,['base_attack_speed'],['attack_speed_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=灵巧
+|人数=2
+|效果=【灵巧】干员及周围4格的干员攻击速度{{color|#0098DC|+(10+1×层数)}}<br><达到{{color|#0098DC|40}}层>生效范围变为【灵巧】干员周围8格
+|干员={{干员头像|霜叶|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|卡达|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|陨星|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|云迹|60px|noinfo=1|extext=Ⅱ}}{{干员头像|承曦格雷伊|60px|noinfo=1|extext=Ⅱ}}{{干员头像|水灯心|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|奥尔佳|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|海沫|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|水月|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|仇白|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|华法琳|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|佩佩|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|凛御银灰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|隐德来希|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|帕拉斯|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_skillful,['base_attack_speed'],['attack_speed_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=坚守|人数=2|效果=所有干员生命值{{color|#0098DC|+(25+1.2×层数)%}}<br><在场{{color|#0098DC|3}}名不同【坚守】干员>场上非【坚守】干员受到伤害时，所受伤害的{{color|#0098DC|40%}}由【坚守】干员平均承担；【坚守】干员受到伤害时，伤害来源受到{{color|#0098DC|(850+10×层数)}}点法术伤害{{color|#727272|（每0.2秒至多触发1次）}}和持续5秒的{{color|#0098DC|40%}}的脆弱效果|干员={{干员头像|角峰|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|摆渡人|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|泡泡|60px|noinfo=1|extext=Ⅱ}}{{干员头像|蛇屠箱|60px|noinfo=1|extext=Ⅱ}}{{干员头像|车尔尼|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|深巡|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|罗比菈塔|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|青枳|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|温蒂|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|余|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|涤火杰西卡|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|塞雷娅|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|机械师|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_stead,['base_max_hp', 'base_damage_value'],['max_hp_per_stack', 'damage_value_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=坚守
+|人数=2
+|效果=所有干员生命值{{color|#0098DC|+(25+1.2×层数)%}}<br><在场{{color|#0098DC|3}}名不同【坚守】干员>场上非【坚守】干员受到伤害时，所受伤害的{{color|#0098DC|40%}}由【坚守】干员平均承担；【坚守】干员受到伤害时，伤害来源受到{{color|#0098DC|(850+10×层数)}}点法术伤害{{color|#727272|（每0.2秒至多触发1次）}}和持续5秒的{{color|#0098DC|40%}}的脆弱效果<hr>
+※平均承担伤害的逻辑为：玩家的干员受到伤害时，对同玩家的所有【坚守】干员造成(当次伤害×40%/【坚守】干员数量)的无来源、无途径的真实伤害，随后将伤害降低至60%（场上不存在存活的【坚守】干员时，不会减少伤害）。<br>※反伤效果产生的伤害为无来源的法术普通伤害，后于脆弱产生。
+|干员={{干员头像|角峰|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|摆渡人|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|拜松|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|泡泡|60px|noinfo=1|extext=Ⅱ}}{{干员头像|蛇屠箱|60px|noinfo=1|extext=Ⅱ}}{{干员头像|车尔尼|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|深巡|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|罗比菈塔|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|青枳|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|温蒂|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|涤火杰西卡|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|塞雷娅|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|机械师|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_stead,['base_max_hp', 'base_damage_value'],['max_hp_per_stack', 'damage_value_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=助力|人数=2|效果=所有干员防御力{{color|#0098DC|+(15+1.2×层数)%}}，再部署时间{{color|#0098DC|-30%}}<br>休整期结束时，使当前所有已激活的盟约层数{{color|#0098DC|+2}}<br><在场{{color|#0098DC|3}}名不同【助力】干员>改为层数{{color|#0098DC|+4}}|干员={{干员头像|野鬃|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|夏栎|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|星源|60px|noinfo=1|extext=Ⅱ}}{{干员头像|安哲拉|60px|noinfo=1|extext=Ⅱ}}{{干员头像|罗比菈塔|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|白铁|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|淬羽赫默|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|迷迭香|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|帕拉斯|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_deput,['base_def'],['def_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=助力
+|人数=2
+|效果=所有干员防御力{{color|#0098DC|+(15+1.2×层数)%}}，再部署时间{{color|#0098DC|-30%}}<br>休整期结束时，使当前所有已激活的盟约层数{{color|#0098DC|+2}}<br><在场{{color|#0098DC|3}}名不同【助力】干员>改为层数{{color|#0098DC|+4}}<hr>
+※不同精锐状态的同名干员也可视作“不同干员”参与计算人数，但无法参与激活盟约。
+|干员={{干员头像|野鬃|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|夏栎|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|星源|60px|noinfo=1|extext=Ⅱ}}{{干员头像|安哲拉|60px|noinfo=1|extext=Ⅱ}}{{干员头像|罗比菈塔|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|白铁|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|淬羽赫默|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|迷迭香|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|帕拉斯|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_deput,['base_def'],['def_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=远见|人数=2|效果=<每叠加{{color|#0098DC|10}}层>获得一次{{color|#0098DC|2}}资金<br><首次到达{{color|#0098DC|80}}层>所有【远见】干员购买价格永久-1资金<br><首次到达{{color|#0098DC|150}}层>所有【远见】干员购买价格额外永久-1资金<br>整备区的【远见】干员也可用于激活盟约|干员={{干员头像|渡桥|60px|noinfo=1|extext=Ⅱ}}{{干员头像|空弦|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|历阵锐枪芬|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|凯瑟琳|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|寒檀|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|纯烬艾雅法拉|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|黍|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|逻各斯|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|妮芙|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_visi,[],[]--><!--
+{{卫戍协议/盟约
+|盟约=远见
+|人数=2
+|效果=<每叠加{{color|#0098DC|10}}层>获得一次{{color|#0098DC|2}}资金<br><首次到达{{color|#0098DC|80}}层>所有【远见】干员购买价格永久-1资金<br><首次到达{{color|#0098DC|150}}层>所有【远见】干员购买价格额外永久-1资金<br>整备区的【远见】干员也可用于激活盟约
+|干员={{干员头像|渡桥|60px|noinfo=1|extext=Ⅱ}}{{干员头像|空弦|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|历阵锐枪芬|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|凯瑟琳|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|寒檀|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|纯烬艾雅法拉|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|黍|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|逻各斯|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|妮芙|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_visi,[],[]--><!--
 -->
-{{卫戍协议/盟约|盟约=奇迹|人数=2|效果=刷新调度中心时，有{{color|#0098DC|(18+0.25×层数)%}}概率使下次刷新不消耗资金<br><首次到达{{color|#0098DC|100}}层>调度中心刷新时至少出现一名等同于当前调度中心等级的干员<br>整备区的【奇迹】干员也可用于激活盟约|干员={{干员头像|复奏|60px|noinfo=1|extext=Ⅱ}}{{干员头像|云迹|60px|noinfo=1|extext=Ⅱ}}{{干员头像|星极|60px|noinfo=1|extext=Ⅱ}}{{干员头像|耶拉|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|吉星|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|安洁莉娜|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|怒潮凛冬|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|维娜·维多利亚|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|阿米娅|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|遥|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_mira,['baseprob'],['prob']--><!--
+{{卫戍协议/盟约
+|盟约=奇迹
+|人数=2
+|效果=刷新调度中心时，有{{color|#0098DC|(18+0.25×层数)%}}概率使下次刷新不消耗资金<br><首次到达{{color|#0098DC|100}}层>调度中心刷新时至少出现一名等同于当前调度中心等级的干员<br>整备区的【奇迹】干员也可用于激活盟约
+|干员={{干员头像|复奏|60px|noinfo=1|extext=Ⅱ}}{{干员头像|云迹|60px|noinfo=1|extext=Ⅱ}}{{干员头像|星极|60px|noinfo=1|extext=Ⅱ}}{{干员头像|星源|60px|noinfo=1|extext=Ⅱ}}{{干员头像|耶拉|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|吉星|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|安洁莉娜|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|怒潮凛冬|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|维娜·维多利亚|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|阿米娅|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|遥|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_mira,['baseprob'],['prob']--><!--
 -->
-{{卫戍协议/盟约|盟约=投资人|人数=3|效果=干员的“获得时”类特质每次触发2次<br><达到{{color|#0098DC|100}}层>“获得时”类特质每次触发3次<br>整备区的【投资人】干员也可用于激活盟约|干员={{干员头像|锡人|60px|noinfo=1|extext=Ⅱ}}{{干员头像|山|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|凛御银灰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|老鲤|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|可露希尔|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}}}<!--bondeffect_invest,[],[]--><!--
+{{卫戍协议/盟约
+|盟约=投资人
+|人数=3
+|效果=干员的“获得时”类特质每次触发2次<br><达到{{color|#0098DC|100}}层>“获得时”类特质每次触发3次<br>整备区的【投资人】干员也可用于激活盟约
+|干员={{干员头像|锡人|60px|noinfo=1|extext=Ⅱ}}{{干员头像|山|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|凛御银灰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|老鲤|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|可露希尔|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}}}<!--bondeffect_invest,[],[]--><!--
 -->
-{{卫戍协议/盟约|盟约=突袭|人数=2|效果=【突袭】干员10秒内未进行攻击或技能就绪时，若范围内没有敌人，则保留技力立即再部署至一名地面敌人周围，期间攻击力和生命值{{color|#0098DC|+(25+1×层数)%}}<br><达到{{color|#0098DC|50}}层>所有干员攻击速度{{color|#0098DC|+50}}|干员={{干员头像|杰克|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|铸铁|60px|noinfo=1|extext=Ⅱ}}{{干员头像|斯卡蒂|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|瑕光|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|伊桑|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|赫拉格|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|赫德雷|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|贝洛内|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|耀骑士临光|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|史尔特尔|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_raid,['base_atk'],['atk_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=突袭
+|人数=2
+|效果=【突袭】干员10秒内未进行攻击或技能就绪时，若范围内没有敌人，则保留技力立即再部署至一名地面敌人周围，期间攻击力和生命值{{color|#0098DC|+(25+1×层数)%}}<br><达到{{color|#0098DC|50}}层>所有干员攻击速度{{color|#0098DC|+50}}
+|干员={{干员头像|杰克|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|铸铁|60px|noinfo=1|extext=Ⅱ}}{{干员头像|斯卡蒂|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|瑕光|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|伊桑|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|赫拉格|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|赫德雷|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|贝洛内|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|耀骑士临光|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|史尔特尔|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_raid,['base_atk'],['atk_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=不屈|人数=2|效果={{color|#0098DC|地面干员}}被击倒时，有{{color|#0098DC|(18+0.4×层数)%}}概率立刻重新部署<br><在场{{color|#0098DC|3}}名不同【不屈】干员>{{color|#0098DC|地面干员}}被击倒时使场上所有干员技力{{color|#0098DC|+5}}|干员={{干员头像|折桠|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|摆渡人|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|砾|60px|noinfo=1|extext=Ⅱ}}{{干员头像|宴|60px|noinfo=1|extext=Ⅱ}}{{干员头像|海沫|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|风丸|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|森蚺|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|归溟幽灵鲨|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|斥罪|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|隐德来希|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|史尔特尔|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_indom,['base_prob'],['prob_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=不屈
+|人数=2
+|效果={{color|#0098DC|地面干员}}被击倒时，有{{color|#0098DC|(18+0.4×层数)%}}概率立刻重新部署<br><在场{{color|#0098DC|3}}名不同【不屈】干员>{{color|#0098DC|地面干员}}被击倒时使场上所有干员技力{{color|#0098DC|+5}}
+|干员={{干员头像|折桠|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|摆渡人|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|幽灵鲨|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|砾|60px|noinfo=1|extext=Ⅱ}}{{干员头像|宴|60px|noinfo=1|extext=Ⅱ}}{{干员头像|风丸|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|森蚺|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|斥罪|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|隐德来希|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|史尔特尔|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_indom,['base_prob'],['prob_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=调和|人数=1|效果=激活时可以使场上核心盟约的{{color|#0098DC|激活人数+1}}，【调和】干员{{color|#0098DC|享受}}已激活的核心盟约的效果|干员={{干员头像|盟约·辅助干员|60px|noinfo=1|extext=巫役}}{{干员头像|魔王|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_mani,[],[]--><!--
+{{卫戍协议/盟约
+|盟约=调和
+|人数=1
+|效果=激活时可以使场上核心盟约的{{color|#0098DC|激活人数+1}}，{{修正lite|战斗中|原因=7}}【调和】干员{{color|#0098DC|享受}}已激活的核心盟约的效果
+|干员={{干员头像|盟约·辅助干员|60px|noinfo=1|extext=巫役}}{{干员头像|魔王|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_mani,[],[]--><!--
 -->
-{{卫戍协议/盟约|盟约=协防干员|人数=2|效果=所有干员受到的物理和法术伤害{{color|#0098DC|-20%}}；【协防干员】伤害提升至{{color|#0098DC|120%}}，精锐【协防干员】造成伤害提升至{{color|#0098DC|140%}}|干员={{干员头像|初雪|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|夜莺|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|塞雷娅|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|Mon3tr|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|“暴躁铁皮”|60px|noinfo=1|extext=不屈者}}{{干员头像|机械师|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|塔露拉|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|缪尔赛思|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_empty,[],[]--><!--
+{{卫戍协议/盟约
+|盟约=协防干员
+|人数=2
+|效果=所有干员受到的物理和法术伤害{{color|#0098DC|-20%}}；【协防干员】伤害提升至{{color|#0098DC|120%}}，精锐【协防干员】造成伤害提升至{{color|#0098DC|140%}}
+|干员={{干员头像|镜匠|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|初雪|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|夜莺|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|塞雷娅|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|Mon3tr|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|“暴躁铁皮”|60px|noinfo=1|extext=不屈者}}{{干员头像|机械师|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|塔露拉|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|缪尔赛思|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_empty,[],[]--><!--
 -->
-{{卫戍协议/盟约|盟约=独行|人数=1|效果=<在场{{color|#0098DC|1}}名【独行】干员>【独行】干员攻击力和生命值{{color|#0098DC|+60%}}，初始技力{{color|#0098DC|+15}}{{color|#727272|（在场2名及以上【独行】干员时失效）}}|干员={{干员头像|艾丝黛尔|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|地灵|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|水灯心|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}}}<!--bondeffect_solo,[],[]--><!--
+{{卫戍协议/盟约
+|盟约=独行
+|人数=1
+|效果=<在场{{color|#0098DC|1}}名【独行】干员>【独行】干员攻击力和生命值{{color|#0098DC|+60%}}，初始技力{{color|#0098DC|+15}}{{color|#727272|（在场{{修正lite|不同名的|原文=2名及以上|原因=6}}【独行】干员时失效）}}
+|干员={{干员头像|拉普兰德|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|艾丝黛尔|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|地灵|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|水灯心|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|艾丽妮|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}}}<!--bondeffect_solo,[],[]--><!--
 -->
-{{卫戍协议/盟约|盟约=绝技|人数=2|效果=<在场{{color|#0098DC|2}}名精锐状态的干员>精锐状态的干员攻击力{{color|#0098DC|+30%}}<br><在场{{color|#0098DC|5}}名精锐状态的干员>精锐状态的干员技力消耗{{color|#0098DC|-30%}}<br>{{color|#727272|（所有干员的精锐状态均可激活盟约）}}|干员=}}<!--bondeffect_sunt,[],[]--><!--
+{{卫戍协议/盟约
+|盟约=绝技
+|人数=2
+|效果=<在场{{color|#0098DC|2}}名精锐状态的干员>精锐状态的干员攻击力{{color|#0098DC|+30%}}<br><在场{{color|#0098DC|5}}名精锐状态的干员>精锐状态的干员技力消耗{{color|#0098DC|-30%}}<br>{{color|#727272|（所有干员的精锐状态均可激活盟约）}}<hr>
+※此盟约可由复数同名干员参与激活。<br>※技力消耗降低后向上取整（始终不会令消耗低于1）。
+|干员=}}<!--bondeffect_sunt,[],[]--><!--
 -->
-{{卫戍协议/盟约|盟约=聚合|人数=2|效果=【聚合】干员攻击范围内的我方单位每秒回复攻击力{{color|#0098DC|(16+0.12×层数)%}}的生命值和攻击力{{color|#0098DC|(8+0.06×层数)%}}的元素损伤<br><在场{{color|#0098DC|3}}名【聚合】干员>【聚合】干员攻击范围内的所有干员获得{{color|#0098DC|(15+0.08×层数)%}}的庇护|干员={{干员头像|褐果|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|莎草|60px|noinfo=1|extext=Ⅱ}}{{干员头像|波登可|60px|noinfo=1|extext=Ⅱ}}{{干员头像|瑰盐|60px|noinfo=1|extext=Ⅱ}}{{干员头像|乌啾|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|风絮|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|流明|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|夜莺|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|华法琳|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|纯烬艾雅法拉|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|浊心斯卡蒂|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|遥|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_doc,['heal_base', 'ep_heal_base', 'damage_res_base'],['heal_per_stack', 'ep_heal_per_stack', 'damage_res_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=聚合
+|人数=2
+|效果=【聚合】干员攻击范围内的我方单位每秒回复攻击力{{color|#0098DC|(16+0.12×层数)%}}的生命值和攻击力{{color|#0098DC|(8+0.06×层数)%}}的元素损伤<br><在场{{color|#0098DC|3}}名【聚合】干员>【聚合】干员攻击范围内的所有干员获得{{color|#0098DC|(15+0.08×层数)%}}的庇护<hr>
+※缓慢恢复的效果可叠加；【聚合】干员离场后不会继续生效。
+|干员={{干员头像|褐果|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|莎草|60px|noinfo=1|extext=Ⅱ}}{{干员头像|波登可|60px|noinfo=1|extext=Ⅱ}}{{干员头像|瑰盐|60px|noinfo=1|extext=Ⅱ}}{{干员头像|乌啾|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|风絮|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|流明|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|夜莺|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|华法琳|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|纯烬艾雅法拉|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|铃兰|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|浊心斯卡蒂|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|遥|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_doc,['heal_base', 'ep_heal_base', 'damage_res_base'],['heal_per_stack', 'ep_heal_per_stack', 'damage_res_per_stack']--><!--
 -->
-{{卫戍协议/盟约|盟约=奥术|人数=2|效果=【奥术】干员造成伤害时额外附加一次{{color|#0098DC|(20+0.4×层数)%}}攻击力的法术伤害<br><在场{{color|#0098DC|3}}名不同【奥术】干员>场上所有敌人每次受到伤害时法术抗性-1（至多{{color|#0098DC|(-30-0.05×层数)}}）；【奥术】干员攻击范围内的敌人{{术语|ba.invisible|隐匿}}效果失效|干员={{干员头像|卡达|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|Miss.Christine|60px|noinfo=1|extext=Ⅱ}}{{干员头像|伊桑|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|艾雅法拉|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|维伊|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|霍尔海雅|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|异客|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|棘刺|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|圣聆初雪|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|薇薇安娜|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|溯光星源|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|逻各斯|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|塔露拉|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|夕|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_arcane,['atk_base', 'magic_res_max_base'],['atk_per_stack', 'magic_res_max_per_stack']--><!--
+{{卫戍协议/盟约
+|盟约=奥术
+|人数=2
+|效果=【奥术】干员造成伤害时额外附加一次{{color|#0098DC|(20+0.4×层数)%}}攻击力的法术伤害<br><在场{{color|#0098DC|3}}名不同【奥术】干员>场上所有敌人每次受到伤害时法术抗性-1（至多{{color|#0098DC|(-30-0.05×层数)}}）；【奥术】干员攻击范围内的敌人{{术语|ba.invisible|隐匿}}效果失效<hr>
+※附加伤害无法触发盟约的附伤效果，其产生的伤害也为法术附加伤害。<br>※元素伤害无法触发法术抗性降低效果。
+|干员={{干员头像|卡达|60px|noinfo=1|extext={{color|#c5c5c5|Ⅰ}}}}{{干员头像|Miss.Christine|60px|noinfo=1|extext=Ⅱ}}{{干员头像|真理|60px|noinfo=1|extext=Ⅱ}}{{干员头像|伊桑|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|艾雅法拉|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|霍尔海雅|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|异客|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|棘刺|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|圣聆初雪|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|薇薇安娜|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|溯光星源|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|逻各斯|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|塔露拉|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|夕|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}{{干员头像|荒芜拉普兰德|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_arcane,['atk_base', 'magic_res_max_base'],['atk_per_stack', 'magic_res_max_per_stack']--><!--
 -->
 
+<!-- 卫戍协议·规程/PRTS盟约记录/策略报告 · revision 456459 · 2026-12-02T10:22:24Z -->
 ==S.W.E.E.P.策略报告==
+===泛用型策略===
 {{:卫戍协议/策略
 |发起人=阿米娅
 |策略=众志合一
 |血量=25
 |效果={{color|#40B196|被动效果}}：场上存在3、4或5种以上激活盟约时，所有干员攻击力、生命上限分别{{color|#0098DC|+20%}}/{{color|#0098DC|30%}}/{{color|#0098DC|40%}}
-|解锁条件=
+|备注=※数值加成均为直接乘算。<br>※其他玩家在无法查看到选择此策略的玩家场地的情况下，可受益于此策略的被动效果（疑似BUG）
 }}
 {{:卫戍协议/策略
 |发起人=歌利亚
 |策略=坚不可摧
 |血量=40
 |效果={{color|#40B196|被动效果}}：初始目标生命值为{{color|#0098DC|40}}点
-|解锁条件=
 }}
 {{:卫戍协议/策略
 |发起人=大帝
 |策略=加急调派
 |血量=26
 |效果={{color|#40B196|被动效果}}：我方干员每次部署后都会使自身在本场战斗内的再部署时间{{color|#0098DC|-50%}}
-|解锁条件=
+|备注=※其他玩家在无法查看到选择此策略的玩家场地的情况下，可受益于此策略的被动效果（疑似BUG）
 }}
 {{:卫戍协议/策略
 |发起人=卡莱莎
 |策略=食腐之蝶
 |血量=26
 |效果={{color|#40B196|被动效果}}：我方干员被击倒时，场上剩余我方单位攻击力{{color|#0098DC|+20%}}（最大{{color|#0098DC|+200%}}，持续至被击倒或战斗结束）
-|解锁条件=
+|备注=※其他玩家在无法查看到选择此策略的玩家场地的情况下，可受益于此策略的被动效果（疑似BUG）
 }}
 {{:卫戍协议/策略
 |发起人=伊奥莱塔·罗素
 |策略=统御号令
 |血量=29
 |效果={{color|#40B196|被动效果}}：战斗开始时，场上每有1名精锐干员，精锐干员的攻击力、生命上限{{color|#0098DC|+10%}}
-|解锁条件=
+|备注=※其他玩家在无法查看到选择此策略的玩家场地的情况下，可受益于此策略的被动效果（疑似BUG）
 }}
 {{:卫戍协议/策略
 |发起人=百炼嘉维尔
 |策略=意志鼓舞
 |血量=27
 |效果={{color|#40B196|拖拽使用（消耗0）}}：选择一名我方干员，下次战斗开始时立即击倒并复活，并获得额外2次复活次数
-|解锁条件=
+|备注=※使用后，战斗中被选择干员不存在的情况下，场地上所有干员均可受益于技能效果（疑似BUG）
 }}
 {{:卫戍协议/策略
 |发起人=天空盒
 |策略=内部货源
 |血量=28
 |效果={{color|#40B196|点击使用（消耗0）}}：下一件购买的装备价格{{color|#0098DC|-1}}（最多减至0）
-|解锁条件=
+|备注=※可叠加
 }}
 {{:卫戍协议/策略
 |发起人=风丸
 |策略=纸片替身
 |血量=25
 |效果={{color|#40B196|拖拽使用（消耗0）}}：选择一名调度中心内的干员，使其变为相同等阶的随机干员{{color|gray|（每回合限2次）}}
-|解锁条件=
 }}
 {{:卫戍协议/策略
 |发起人=妮芙
 |策略=溃心领域
 |血量=28
-|效果={{color|#40B196|拖拽使用（消耗0）}}：选择一个可用地块，战斗开始后首次经过该地块的敌人获得恐惧，持续3秒{{color|gray|（每回合限1次）}}<br>{{color|#40B196|第4、8、12回合时升级，增加使用次数}}
-|解锁条件=
+|效果={{color|#40B196|拖拽使用（消耗0）}}：选择一个可用地块，{{修正lite|本场战斗中每个敌人首次踏上该地块时获得恐惧|原文=战斗开始后首次经过该地块的敌人获得恐惧|原因=6}}，持续3秒{{color|gray|（每回合限1次）}}<br>{{color|#40B196|第4、8、12回合时升级，增加使用次数}}
+|备注=※可用地块指自己场地上可通行的地面地块；每个“溃心领域”地块单独对每个敌人进行“首次”判定。<br>※【策略升级】每次升级+1回合内使用次数
 }}
 {{:卫戍协议/策略
 |发起人=夕
 |策略=幻画为真
 |血量=28
 |效果={{color|#40B196|拖拽使用（消耗0）}}：选择一名我方干员，获得他的复制体，包括精锐状态和携带的装备{{color|#ff6237|（每场模拟限1次）}}
-|解锁条件=
+|备注=※实际效果为根据该干员的状态和装备，获得一个相同精锐状态的干员和若干相同精锐状态的装备，部分特质效果可能无法正常生效（存疑）
 }}
 {{:卫戍协议/策略
 |发起人=但书
 |策略=条文修正
 |血量=26
 |效果={{color|#40B196|第4回合解锁}}<br>{{color|#40B196|拖拽使用（消耗0）}}：选择一名我方干员，使该干员已激活的所有盟约层数{{color|#0098DC|+9}}{{color|gray|（冷却3回合）}}
-|解锁条件=
+|备注=※【策略升级】未解锁-已解锁
 }}
 {{:卫戍协议/策略
 |发起人=大嘴莫布
 |策略=全场聚焦
 |血量=26
 |效果={{color|#40B196|拖拽使用（消耗1）}}：选择一名我方干员，下次战斗开始时变为精锐干员，持续至战斗结束
-|解锁条件=
+|备注=※可影响干员叠层特质，可受【绝技】盟约的加成，但不会改变【绝技】盟约的激活状态（存疑）。
 }}
 {{:卫戍协议/策略
 |发起人=杰西卡
 |策略=集结指示
 |血量=22
 |效果={{color|#40B196|被动效果}}：在第4、7、10、13回合进入休整期时获得1个{{color|#0098DC|<寻呼模块>}}<br>{{color|gray|<寻呼模块>：装备时销毁，在调度中心出现至多3名拥有该干员第一盟约的其他干员，免费获取其中1名（等阶不高于当前调度中心）}}
-|解锁条件=
 }}
 {{:卫戍协议/策略
 |发起人=华法琳
 |策略=重点监护
 |血量=24
 |效果={{color|#40B196|被动效果}}：战斗开始时，使场上每个不同等阶的1个随机我方干员所属的已激活盟约层数{{color|#0098DC|+1}}<br>{{color|#40B196|调度中心等级达到3级、5级时升级使盟约层数额外+1}}
-|解锁条件=
 }}
 {{:卫戍协议/策略
 |发起人=桑葚
 |策略=药枚实验
 |血量=24
 |效果={{color|#40B196|拖拽使用（消耗0）}}：选择一名我方干员，在下次战斗开始时获得效果：每次攻击时有{{color|#0098DC|20%}}的概率获得1层护盾（最多1层）<br>{{color|#40B196|第7回合时效果升级}}
-|解锁条件=
+|备注=※使用后，战斗中被选择干员不存在的情况下，场地上所有干员均可受益于技能效果（疑似BUG）<br>※多个干员持有此技能效果时，仅有位于场地最右侧的干员可获取护盾<br>※【策略升级】概率提升至35%
 }}
 {{:卫戍协议/策略
 |发起人=奥达
 |策略=全力熔铸
 |血量=26
 |效果={{color|#40B196|被动效果}}：在第3、6、9、12、14回合进入休整期时获得1件当前调度中心等级的随机装备
-|解锁条件=
 }}
 {{:卫戍协议/策略
 |发起人=陈
@@ -174,6 +292,7 @@
 |血量=26
 |效果={{color|#40B196|被动效果}}：所有干员造成的物理和法术伤害变为{{color|#0098DC|弱点伤害}}{{color|gray|（根据敌人的防御力和法术抗性变更伤害类型）}}，精锐干员额外获得攻击力{{color|#0098DC|+16%}}，攻击速度{{color|#0098DC|+16}}
 |解锁条件=通关任意模拟1次解锁
+|备注=※其他玩家在无法查看到选择此策略的玩家场地的情况下，可受益于此策略的被动效果（疑似BUG）
 }}
 {{:卫戍协议/策略
 |发起人=老鲤
@@ -181,6 +300,7 @@
 |血量=27
 |效果={{color|#40B196|被动效果}}：第1、2回合的资金暂存至第3回合发放；第3回合进入休整期时，获得2、4阶随机干员各1名
 |解锁条件=通关任意模拟2次解锁
+|备注=※资金相关的实际效果为“第1、2回合获得的基础资金改为0，第3回合获得的基础资金改为15”，资金发放量与难度无关。
 }}
 {{:卫戍协议/策略
 |发起人=芬
@@ -202,6 +322,7 @@
 |血量=29
 |效果={{color|#40B196|被动效果}}：第1回合获得1名可以装备4件装备的特殊干员{{color|#0098DC|<“暴躁铁皮”>}}
 |解锁条件=通关任意模拟5次解锁
+|备注=※有关该干员的详细信息，参见[[“暴躁铁皮”|{{color|orange|“暴躁铁皮”}}]]
 }}
 {{:卫戍协议/策略
 |发起人=寻宝人
@@ -209,6 +330,7 @@
 |血量=22
 |效果={{color|#40B196|拖拽使用（消耗1）}}：选择一个可用地块，部署1个{{color|#ff6237|<“模拟宝藏”>}}{{color|gray|（冷却3回合）}}<br>{{color|gray|<“模拟宝藏”>：被敌人触碰就会永久消失，战斗结束时若仍存在则获得额外1资金}}
 |解锁条件=通关任意模拟5次解锁
+|备注=※模拟宝藏的本质为“每场战斗添加一个悬赏单位，保护到战斗结束时获得1资金”；某一模拟宝藏退场后，该模拟宝藏不会再出现在战斗中<br>※不论如何，模拟宝藏不会出现联防阶段中。
 }}
 {{:卫戍协议/策略
 |发起人=缪尔赛思
@@ -221,8 +343,9 @@
 |发起人=Misery
 |策略=消解空间
 |血量=27
-|效果={{color|#40B196|拖拽使用（消耗0）}}：选择一名我方干员，下场战斗开始后首次受到伤害时使其击倒，并召唤整备区最右侧干员
+|效果={{color|#40B196|拖拽使用（消耗0）}}：选择一名我方干员，下场战斗开始后{{修正lite|受到伤害时|原文=首次受到伤害时|原因=6}}使其击倒，并召唤整备区最右侧干员
 |解锁条件=通关任意模拟8次解锁
+|备注=※使用后，战斗中被选择干员不存在的情况下，场地上所有干员均可受益于技能效果（疑似BUG）<br>※被击倒时，优先触发卫戍复活机制（复活甲、【不屈】盟约等效果）。
 }}
 {{:卫戍协议/策略
 |发起人=“变形者集群”
@@ -258,6 +381,7 @@
 |血量=24
 |效果={{color|#40B196|第4回合解锁}}<br>{{color|#40B196|拖拽使用（消耗0）}}：选择一名我方干员，立即使其变为更高一阶的随机干员（最高不超过6阶）
 |解锁条件=通关【险境模拟】解锁
+|备注=※【策略升级】未解锁-已解锁
 }}
 {{:卫戍协议/策略
 |发起人=信仰搅拌机
@@ -265,6 +389,7 @@
 |血量=27
 |效果={{color|#40B196|第4回合解锁}}<br>{{color|#40B196|点击使用（消耗0）}}：自身目标生命值降至与场上最低的玩家相同并获得等同损失生命值的资金（至多{{color|#0098DC|10}}资金），在{{color|#0098DC|<休整期结束时>}}为该玩家回复等额目标生命值
 |解锁条件=通关任意联合模拟5次解锁
+|备注=※个人模拟中不可使用。<br>※【策略升级】未解锁-已解锁
 }}
 {{:卫戍协议/策略
 |发起人=“追随者们”
@@ -272,6 +397,7 @@
 |血量=21
 |效果={{color|#40B196|被动效果}}：每次进入休整期时，从2个随机指令中选择1个并替换当前指令
 |解锁条件=通关任意联合模拟10次解锁
+|备注=※仅替换指令，不替换策略，只要策略仍为“追随者们”，每次进入休整期时都始终会重新选择指令。<br>※不会随机到未解锁版本的无效指令（即使目前不满足解锁条件）；选择溃心领域指令时，自动根据当前回合数更换为相应等级的溃心领域指令。
 }}
 {{:卫戍协议/策略
 |发起人=坎诺特
@@ -286,6 +412,7 @@
 |血量=29
 |效果={{color|#40B196|被动效果}}：从第5回合起，你和队友遭遇的部分敌人可能会替换为{{color|#ff6237|<鸭爵>、<高普尼克>、<流泪小子>、<圆仔>}}，击倒这些敌人可以获得{{color|#0098DC|1}}资金奖励（包括联防阶段）
 |解锁条件=消耗资金累计达到200时解锁
+|备注=※触发时，固定替换本轮次最后应当出现的1~2组的敌人{{popup|内容=轮次敌人按组分类，每组可能包含多个敌人。触发该效果时有机会替换复数个敌人。}}为{{color|#ff6237|<鸭爵>、<高普尼克>、<流泪小子>、<圆仔>}}中的一种。这些敌人为悬赏敌人。
 }}
 {{:卫戍协议/策略
 |发起人=琳琅诗怀雅
@@ -293,6 +420,7 @@
 |血量=24
 |效果={{color|#40B196|消耗资金达到60时解锁}}<br>{{color|#40B196|点击使用（消耗0）}}：随机获取当前调度中心内的1名干员<br>{{color|#40B196|消耗资金达到120时升级为获取2名}}
 |解锁条件=消耗资金累计达到1000时解锁
+|备注=※【策略升级】未解锁-1级-2级；同一回合中已使用1级指令后升级时可继续使用2级指令
 }}
 {{:卫戍协议/策略
 |发起人=巫恋
@@ -300,6 +428,7 @@
 |血量=25
 |效果={{color|#40B196|被动效果}}：每回合首次出售初始干员时，改为与调度中心中随机1名干员交换
 |解锁条件=累计出售任意干员达到50个解锁
+|备注=※效果触发前，场上所有干员的基础售出价格变为0，但拥有特殊售出价格的干员不受此影响（疑似BUG）
 }}
 {{:卫戍协议/策略
 |发起人=三船光平
@@ -321,6 +450,7 @@
 |血量=30
 |效果={{color|#40B196|点击使用（消耗3）}}：进行一次{{color|#0098DC|特殊刷新}}：此次刷新出现的干员优先为已部署在场上的干员{{color|#ff6237|（每场模拟限1次）}}
 |解锁条件=累计刷新调度中心200次解锁
+|备注=※可因此刷新出[[“暴躁铁皮”|{{color|orange|“暴躁铁皮”}}]]、[[盟约·辅助干员|{{color|orange|盟约·辅助干员}}]]。
 }}
 {{:卫戍协议/策略
 |发起人=Mechanist
@@ -335,6 +465,7 @@
 |血量=23
 |效果={{color|#40B196|拖拽使用（消耗1）}}：选择调度中心的一件装备使其{{color|#ff6237|立刻销毁}}，并在下次战斗开始时使场上所有还有空栏位的干员暂时获得该装备直到战斗结束（无法对{{color|#ff6237|<装备时销毁>}}的装备使用）
 |解锁条件=累计获得任意装备100个解锁
+|备注=※效果为令干员获得对应装备的{{特殊机制|影子装备}}，部分装备效果可能无法被复制、生效。
 }}
 {{:卫戍协议/策略
 |发起人=拜松
@@ -349,6 +480,7 @@
 |血量=24
 |效果={{color|#40B196|被动效果}}：第1回合获得1名可以造成神经、灼燃、凋亡损伤的特殊干员，其属于【调和】盟约<br>{{color|gray|【调和】：激活时使场上核心盟约的激活人数+1，【调和】干员享受已激活的核心盟约的效果}}
 |解锁条件=通关时的结算阵容中，包含任意【调和】干员解锁
+|备注=※有关该干员的详细信息，参见[[盟约·辅助干员|{{color|orange|盟约·辅助干员}}]]
 }}
 {{:卫戍协议/策略
 |发起人=坚雷
@@ -364,6 +496,8 @@
 |效果={{color|#40B196|被动效果}}：每回合首次晋升精锐干员时，获得1次额外的晋升奖励
 |解锁条件=通关时的结算阵容中，包含任意2名【奇迹】干员解锁
 }}
+
+===盟约型策略===
 {{:卫戍协议/策略
 |发起人=望
 |策略=黑白相易
@@ -398,6 +532,7 @@
 |血量=25
 |效果={{color|#40B196|被动效果}}：每购买3名【维多利亚】干员，获得1件随机装备（等阶不高于当前调度中心）<br>{{color|#ff6237|<在场6名不同【维多利亚】干员> 效果替换为【维多利亚】干员技能开启后，周围八格干员同时享受该干员携带的装备效果，持续一定时间}}
 |解锁条件=多场模拟中【维多利亚】盟约累计200层解锁
+|备注=※“享受装备效果”的机制为向周围“未持有自己影子装备”的干员提供一件拥有“自身携带的所有非影子装备的装备效果”的{{特殊机制|影子装备}}，部分装备效果可能无法被复制、生效。
 }}
 {{:卫戍协议/策略
 |发起人=哈洛德
@@ -412,6 +547,7 @@
 |血量=23
 |效果={{color|#40B196|调度中心等级达到4级解锁}}<br>{{color|#40B196|点击使用（消耗1）}}：获得1名【阿戈尔】干员（等阶不高于当前调度中心）<br>{{color|#ff6237|<在场6名不同【阿戈尔】干员> 效果替换为前3名【阿戈尔】干员首次被击倒时召唤整备区最右侧一名可部署至当前位置的【阿戈尔】干员}}
 |解锁条件=多场模拟中【阿戈尔】盟约累计200层解锁
+|备注=※【策略升级】未解锁-已解锁
 }}
 {{:卫戍协议/策略
 |发起人=克莱门莎
@@ -419,6 +555,7 @@
 |血量=26
 |效果={{color|#40B196|被动效果}}：【阿戈尔】干员被击倒时，使已激活的【阿戈尔】盟约叠加等同于该干员等阶的层数
 |解锁条件=通关时的结算阵容中，包含5名【阿戈尔】干员解锁
+|备注=※其他玩家在无法查看到选择此策略的玩家场地的情况下，若其已激活阿戈尔，则也可受益于此策略的被动效果（疑似BUG）
 }}
 {{:卫戍协议/策略
 |发起人=焰尾
@@ -438,7 +575,7 @@
 |发起人=耶拉
 |策略=不融信念
 |血量=23
-|效果={{color|#40B196|被动效果}}：在第4、7、10、13回合进入休整期时获得1个{{color|#0098DC|<谢拉格不融冰>}}<br>{{color|gray|<谢拉格不融冰>：造成伤害时有12%概率对目标施加1.5秒的{{术语|ba.cold|寒冷}}}}<br>{{color|#ff6237|<在场6名不同【谢拉格】干员> 效果替换为战场上每25秒吹过一阵寒风使敌人受到寒冷效果}}
+|效果={{color|#40B196|被动效果}}：在第4、7、10、13回合进入休整期时获得1个{{color|#0098DC|<谢拉格不融冰>}}<br>{{color|gray|<谢拉格不融冰>：造成伤害时有12%概率对目标施加1.5秒的{{术语|ba.cold|寒冷}}}}<br>{{color|#ff6237|<在场6名不同【谢拉格】干员> 效果替换为战斗开始时召唤可自主行动的“不眠雪山”，其攻击力和生命值随谢拉格层数提升而提升}}
 |解锁条件=累计获得50名【谢拉格】干员解锁
 }}
 {{:卫戍协议/策略
@@ -452,8 +589,9 @@
 |发起人=裁度
 |策略=量体裁衣
 |血量=26
-|效果={{color|#40B196|被动效果}}：每回合首次主动刷新后获得{{color|#0098DC|1}}资金<br>{{color|#ff6237|<在场6名不同【叙拉古】干员> 效果替换为【叙拉古】干员部署后进入隐匿状态，在隐匿状态和脱离隐匿10秒内对敌人攻击时有概率造成真实伤害并恐惧目标}}
+|效果={{color|#40B196|被动效果}}：每回合首次主动刷新后获得{{color|#0098DC|1}}资金<br>{{color|#ff6237|<在场6名不同【叙拉古】干员> 效果替换为每次攻击时有65%概率为敌人随机附加一个异常状态，持续(1.5+0.003×层数)秒；敌人存在2种或以上异常状态时，每秒对自身及周围一定范围内的敌人造成(1400+12×层数)点真实伤害}}
 |解锁条件=累计获得50名【叙拉古】干员解锁
+|备注=※随机异常的施加存在0.2s的冷却<br>※随机异常的实现方式为，每次干员普通攻击/阻挡攻击成功造成伤害后随机施加以下效果之一：X秒的{{异常效果|晕眩}}、X秒的{{异常效果|寒冷}}、X秒的{{异常效果|恐惧}}、X秒的{{特殊机制|源向诱导}}、X秒的{{特殊机制|可抵抗缚地}}、1层{{术语|ba.palsy|麻痹}}（持续时间无限）<br>※裁度的6人替换效果生效后，将每秒检测每个敌方单位是否持有{{异常效果|晕眩}}、{{异常效果|寒冷}}、{{异常效果|恐惧}}、{{异常效果|诱导}}、{{异常效果|麻痹}}、{{异常效果|缚地}}中的任意两种（持有{{异常效果|冻结}}的单位也会被视为持有{{异常效果|寒冷}}），若符合条件，对半径1.1（中点判定）内的所有可选敌方单位造成无来源的真实溅射伤害。
 }}
 {{:卫戍协议/策略
 |发起人=贾维
@@ -484,352 +622,384 @@
 |解锁条件=通关时的结算阵容中，包含6名【伊比利亚】干员解锁
 }}
 
+<!-- 卫戍协议·规程/PRTS盟约记录/敌方资料 · revision 456441 · 2026-12-02T08:14:34Z -->
 ==敌方资料==
+===更新记录===
+'''11月6日'''
+* [[灼藤]]的基础攻击力变为{{变动数值|400|-}}。
+* [[元核孽生者]]的基础攻击力变为{{变动数值|400|-}}，【孽生者的神经毒素】造成攻击力{{变动数值|5%|-}}的神经损伤<!--，赘生甲壳进入自身半径0.5范围内时，自身受到最大生命值{{变动数值|20%|-}}的真实伤害-->。
+* [[萨卡兹子裔责罚者]]的基础攻击力变为{{变动数值|900|-}}。
+* [[萨卡兹子裔惩戒者]]的基础攻击力变为{{变动数值|1100|-}}。
+* [[萨卡兹子裔集恨者]]的基础攻击力变为{{变动数值|800|-}}。
+* [[萨卡兹子裔集怒者]]的基础攻击力变为{{变动数值|950|-}}。
+* [[神勇的帕拉杜利斯]]的基础生命值变为{{变动数值|28000|-}}，攻击力变为{{变动数值|1200|-}}。
+* [[马特奥的近卫]]的直击爆破弹倍率变为{{变动数值|50%|-}}。
+*'''最终攻势'''与'''{{color|red|隐秘核心}}'''中的部分敌人存在数值变动：
+** [[假想敌：铳]]的'''最终攻势'''中，[[愧悔魂灵圣杯]]的基础生命值变为{{变动数值|60000|-}}。
+** [[假想敌：茧]]的'''最终攻势'''中，[[恶尘源石虫]]的自爆倍率变为{{变动数值|250%|-}}。
+** [[假想敌：铳]]在'''同盟模拟'''中的技能【最终之罚】的初始冷却和周期冷却均变为{{变动数值|999秒|+}}。
+** [[盐风主教昆图斯]]在'''独立模拟'''与'''同盟模拟'''中的基础攻击力变为{{变动数值|480|+}}，法术抗性变为{{变动数值|40|-}}，技能【物种爆发】的初始冷却和周期冷却均变为{{变动数值|999秒|+}}。
+** [[阿利斯泰尔，帝国余晖]]在'''独立模拟'''与'''同盟模拟'''中的技能【王权号令】的技力消耗变为{{变动数值|10SP|-}}，技能【斥退】的初始冷却和周期冷却均变为{{变动数值|999秒|+}}，且额外拥有{{异常效果|沉睡|抗性}}。
+** [[“萨米的意志”]]在'''独立模拟'''与'''同盟模拟'''中的技能【叹息】的初始冷却和周期冷却均变为{{变动数值|999秒|+}}，基础攻击力变为{{变动数值|650|-}}，防御力变为{{变动数值|500|-}}，法术抗性变为{{变动数值|35|-}}，50%血以下受到的物理/法术伤害变为{{变动数值|-30%|-}}。
+** [[矩兽]]在'''独立模拟'''与'''同盟模拟'''中的基础攻击力变为{{变动数值|655|-}}，占用阻挡数变为{{变动数值|2|-}}，常态/非移动时受到的物理/法术伤害变为{{变动数值|-50%/-20%|-}}。
+** [[假想敌：械]]在'''{{color|red|隐秘核心}}'''中召唤的[[量变之械]]基础生命值变为{{变动数值|6000|+}}，攻击力变为{{变动数值|610|+}}。
+'''12月2日'''
+* [[马特奥的近卫]]的技能周期冷却变为{{变动数值|15|+}}秒，直击爆破弹倍率变为{{变动数值|40%|-}}。
+* [[萨卡兹子裔链术师]]和[[萨卡兹子裔链术师组长]]每次跳跃攻击倍率降低至跳跃前的{{变动数值|60%|-}}。
+* [[聚焦魂灵残迹]]的激光每秒对宽度0.65的区域内所有我方单位造成自身攻击力{{变动数值|20%|-}}的法术伤害；技能期间，自身攻击力每秒+{{变动数值|20%|-}}，最多提升至+(消耗充能数×25)%。
+* [[棱镜魂灵残迹]]的激光每秒对宽度0.65的区域内所有我方单位造成自身攻击力{{变动数值|20%|-}}的法术伤害；技能期间，自身攻击力每秒+{{变动数值|40%|-}}，最多提升至+(消耗充能数×40)%。
+* [[假想敌：械]]的'''最终攻势'''与'''{{color|red|隐秘核心}}'''中，[[乌萨斯突击者队长]]的基础生命值变为{{变动数值|24000|+}}
+* [[假想敌：铳]]在'''独立模拟'''与'''同盟模拟'''中攻击半径变为{{变动数值|0.8|-}}
+*:※卫戍协议中的[[阿利斯泰尔，帝国余晖]]和[[“萨米的意志”]]为特殊版本，拥有与普通版本不同的受击判定区域（为长4.95宽2.95的长方形，向上偏移1）。
+** 领袖敌人的生命值变动可参阅下方[[#领袖]]章节的表格。
+
 === 领袖 ===
-{| class="wikitable mw-collapsible mw-collapsed prts-table-dark" style="display:table;text-align:center;background:#454b50;width:min(850px, 100%);color:white;white-space:normal;margin:0;"
+*12月2日版本更新后，领袖属性发生了变化。
+{| class="wikitable mw-collapsible prts-table-dark" style="display:table;text-align:center;background:#454b50;width:min(850px, 100%);white-space:normal;margin:0;"
 |-
 ! colspan=5 style="background:#454b50;color:white;" | 领袖属性
 |-
-! 敌人
-! style="width:20%" | 标准模拟
-! style="width:20%" | 险境模拟
-! style="width:20%" | 绝境模拟
-! style="width:20%" | 终极模拟
+! style="background:#232425;" | 敌人
+! style="background:#232425;width:20%" | 标准模拟
+! style="background:#232425;width:20%" | 险境模拟
+! style="background:#232425;width:20%" | 绝境模拟
+! style="background:#232425;width:20%" | 终极模拟
 |-
-| colspan=5 style="font-size:90%;color:#c9c9c9;padding:3px 0;" | 险境模拟、绝境模拟、终极模拟：{{color|#ff9a9a|'''红色数值'''}}为隐秘核心的数值
+| colspan=5 style="font-size:90%;color:#c9c9c9;padding:3px 0;" | 险境模拟、绝境模拟、终极模拟：{{color|#ff9a9a|'''红色数值'''}}为隐秘核心的数值；{{color|#9aa4b0|<s>灰色删除线</s>}}为更新前数值
 |-
 | {{敌人头像|假想敌：胄|px=60}}<br>假想敌：胄
-| 283,680
-| 945,600<br>{{color|#ff9a9a|'''1,641,600'''}}
-| 2,364,000<br>{{color|#ff9a9a|'''4,104,000'''}}
-| 3,940,000<br>{{color|#ff9a9a|'''6,840,000'''}}
+| {{color|#9aa4b0|<s>283,680</s>}} 312,048
+| {{color|#9aa4b0|<s>945,600</s>}} 1,040,160<br>{{color|#9aa4b0|<s>1,641,600</s>}} {{color|#ff9a9a|'''1,723,680'''}}
+| {{color|#9aa4b0|<s>2,364,000</s>}} 2,600,400<br>{{color|#9aa4b0|<s>4,104,000</s>}} {{color|#ff9a9a|'''4,309,200'''}}
+| {{color|#9aa4b0|<s>3,940,000</s>}} 6,501,000<br>{{color|#9aa4b0|<s>6,840,000</s>}} {{color|#ff9a9a|'''10,773,000'''}}
 |-
 | {{敌人头像|假想敌：铳|px=60}}<br>假想敌：铳
-| 162,000
-| 540,000<br>{{color|#ff9a9a|'''1,435,200'''}}
-| 1,350,000<br>{{color|#ff9a9a|'''3,588,000'''}}
-| 2,250,000<br>{{color|#ff9a9a|'''5,980,000'''}}
+| {{color|#9aa4b0|<s>162,000</s>}} 145,800
+| {{color|#9aa4b0|<s>540,000</s>}} 486,000<br>{{color|#9aa4b0|<s>1,435,200</s>}} {{color|#ff9a9a|'''1,291,680'''}}
+| {{color|#9aa4b0|<s>1,350,000</s>}} 1,215,000<br>{{color|#9aa4b0|<s>3,588,000</s>}} {{color|#ff9a9a|'''3,229,200'''}}
+| {{color|#9aa4b0|<s>2,250,000</s>}} 3,037,500<br>{{color|#9aa4b0|<s>5,980,000</s>}} {{color|#ff9a9a|'''8,073,000'''}}
 |-
 | {{敌人头像|假想敌：管|px=60}}<br>假想敌：管
-| 302,400
-| 1,008,000<br>{{color|#ff9a9a|'''1,732,800'''}}
-| 2,520,000<br>{{color|#ff9a9a|'''4,332,000'''}}
-| 4,200,000<br>{{color|#ff9a9a|'''7,220,000'''}}
+| {{color|#9aa4b0|<s>302,400</s>}} 317,520
+| {{color|#9aa4b0|<s>1,008,000</s>}} 1,058,400<br>{{color|#9aa4b0|<s>1,732,800</s>}} {{color|#ff9a9a|'''2,252,640'''}}
+| {{color|#9aa4b0|<s>2,520,000</s>}} 2,646,000<br>{{color|#9aa4b0|<s>4,332,000</s>}} {{color|#ff9a9a|'''5,631,600'''}}
+| {{color|#9aa4b0|<s>4,200,000</s>}} 6,615,000<br>{{color|#9aa4b0|<s>7,220,000</s>}} {{color|#ff9a9a|'''14,079,000'''}}
 |-
 | {{敌人头像|盐风主教昆图斯|px=60}}<br>盐风主教昆图斯
 | 314,640
 | 1,048,800
 | 2,622,000
-| 4,370,000
+| {{color|#9aa4b0|<s>4,370,000</s>}} 6,555,000
 |-
 | {{敌人头像|阿利斯泰尔，帝国余晖|px=60}}<br>阿利斯泰尔，帝国余晖
-| 266,400
-| 888,000
-| 2,220,000
-| 3,700,000
+| {{color|#9aa4b0|<s>266,400</s>}} 279,720
+| {{color|#9aa4b0|<s>888,000</s>}} 932,400
+| {{color|#9aa4b0|<s>2,220,000</s>}} 2,331,000
+| {{color|#9aa4b0|<s>3,700,000</s>}} 5,827,500
 |-
 | {{敌人头像|“萨米的意志”|px=60}}<br>“萨米的意志”
-| 290,880
-| 969,600
-| 2,424,000
-| 4,040,000
+| {{color|#9aa4b0|<s>290,880</s>}} 319,968
+| {{color|#9aa4b0|<s>969,600</s>}} 1,066,560
+| {{color|#9aa4b0|<s>2,424,000</s>}} 2,666,400
+| {{color|#9aa4b0|<s>4,040,000</s>}} 6,666,000
 |-
 | {{敌人头像|假想敌：械|px=60}}<br>假想敌：械
-| 239,400
-| 798,000<br>{{color|#ff9a9a|'''1,254,000'''}}
-| 1,995,000<br>{{color|#ff9a9a|'''3,135,000'''}}
-| 3,325,000<br>{{color|#ff9a9a|'''5,225,000'''}}
+| {{color|#9aa4b0|<s>239,400</s>}} 191,520
+| {{color|#9aa4b0|<s>798,000</s>}} 638,400<br>{{color|#9aa4b0|<s>1,254,000</s>}} {{color|#ff9a9a|'''1,316,700'''}}
+| {{color|#9aa4b0|<s>1,995,000</s>}} 1,596,000<br>{{color|#9aa4b0|<s>3,135,000</s>}} {{color|#ff9a9a|'''3,291,750'''}}
+| {{color|#9aa4b0|<s>3,325,000</s>}} 3,990,000<br>{{color|#9aa4b0|<s>5,225,000</s>}} {{color|#ff9a9a|'''8,229,375'''}}
 |-
 | {{敌人头像|假想敌：茧|px=60}}<br>假想敌：茧
 | 298,800
-| 996,000<br>{{color|#ff9a9a|'''1,892,400'''}}
-| 2,490,000<br>{{color|#ff9a9a|'''4,731,000'''}}
-| 4,150,000<br>{{color|#ff9a9a|'''7,885,000'''}}
+| 996,000<br>{{color|#9aa4b0|<s>1,892,400</s>}} {{color|#ff9a9a|'''1,703,160'''}}
+| 2,490,000<br>{{color|#9aa4b0|<s>4,731,000</s>}} {{color|#ff9a9a|'''4,257,900'''}}
+| {{color|#9aa4b0|<s>4,150,000</s>}} 6,225,000<br>{{color|#9aa4b0|<s>7,885,000</s>}} {{color|#ff9a9a|'''10,644,750'''}}
 |-
 | {{敌人头像|假想敌：鳍|px=60}}<br>假想敌：鳍
-| 151,200
-| 504,000<br>{{color|#ff9a9a|'''1,482,000'''}}
-| 1,260,000<br>{{color|#ff9a9a|'''3,705,000'''}}
-| 2,100,000<br>{{color|#ff9a9a|'''6,175,000'''}}
+| {{color|#9aa4b0|<s>151,200</s>}} 166,320
+| {{color|#9aa4b0|<s>504,000</s>}} 554,400<br>{{color|#9aa4b0|<s>1,482,000</s>}} {{color|#ff9a9a|'''1,311,500'''}}
+| {{color|#9aa4b0|<s>1,260,000</s>}} 1,386,000<br>{{color|#9aa4b0|<s>3,705,000</s>}} {{color|#ff9a9a|'''3,278,750'''}}
+| {{color|#9aa4b0|<s>2,100,000</s>}} 3,465,000<br>{{color|#9aa4b0|<s>6,175,000</s>}} {{color|#ff9a9a|'''8,196,875'''}}
 |-
 | {{敌人头像|矩兽|px=60}}<br>矩兽
-| 140,400
-| 468,000
-| 1,170,000
-| 1,950,000
+| {{color|#9aa4b0|<s>140,400</s>}} 119,340
+| {{color|#9aa4b0|<s>468,000</s>}} 397,800
+| {{color|#9aa4b0|<s>1,170,000</s>}} 994,500
+| {{color|#9aa4b0|<s>1,950,000</s>}} 2,486,250
 |}
-{| class="wikitable mw-collapsible mw-collapsed prts-table-dark" style="display:table;text-align:center;background:#454b50;width:min(850px, 100%);color:white;white-space:normal;margin:0;font-size:90%;"
+{| class="wikitable mw-collapsible prts-table-dark" style="display:table;text-align:center;background:#454b50;width:min(850px, 100%);white-space:normal;margin:0;"
 |-
 ! colspan=11 style="background:#454b50;color:white;" | 领袖属性（极速模拟、规程等级1～20）
 |-
-! 模式
-! {{敌人头像|假想敌：胄|px=40}}<br>假想敌：胄
-! {{敌人头像|假想敌：铳|px=40}}<br>假想敌：铳
-! {{敌人头像|假想敌：管|px=40}}<br>假想敌：管
-! {{敌人头像|盐风主教昆图斯|px=40}}<br>盐风主教昆图斯
-! {{敌人头像|阿利斯泰尔，帝国余晖|px=40}}<br>阿利斯泰尔，帝国余晖
-! {{敌人头像|“萨米的意志”|px=40}}<br>“萨米的意志”
-! {{敌人头像|假想敌：械|px=40}}<br>假想敌：械
-! {{敌人头像|假想敌：茧|px=40}}<br>假想敌：茧
-! {{敌人头像|假想敌：鳍|px=40}}<br>假想敌：鳍
-! {{敌人头像|矩兽|px=40}}<br>矩兽
+! style="background:#232425;" |模式
+! style="background:#232425;" |{{敌人头像|假想敌：胄|px=40}}<br>假想敌：胄
+! style="background:#232425;" |{{敌人头像|假想敌：铳|px=40}}<br>假想敌：铳
+! style="background:#232425;" |{{敌人头像|假想敌：管|px=40}}<br>假想敌：管
+! style="background:#232425;" |{{敌人头像|盐风主教昆图斯|px=40}}<br>盐风主教昆图斯
+! style="background:#232425;" |{{敌人头像|阿利斯泰尔，帝国余晖|px=40}}<br>阿利斯泰尔，帝国余晖
+! style="background:#232425;" |{{敌人头像|“萨米的意志”|px=40}}<br>“萨米的意志”
+! style="background:#232425;" |{{敌人头像|假想敌：械|px=40}}<br>假想敌：械
+! style="background:#232425;" |{{敌人头像|假想敌：茧|px=40}}<br>假想敌：茧
+! style="background:#232425;" |{{敌人头像|假想敌：鳍|px=40}}<br>假想敌：鳍
+! style="background:#232425;" |{{敌人头像|矩兽|px=40}}<br>矩兽
 |-
-| colspan=11 style="font-size:90%;color:#c9c9c9;padding:3px 0;" | 规程等级5～规程等级20：{{color|#ff9a9a|'''红色数值'''}}为隐秘核心的数值
+| colspan=11 style="font-size:90%;color:#c9c9c9;padding:3px 0;" | 规程等级5～规程等级20：{{color|#ff9a9a|'''红色数值'''}}为隐秘核心的数值；{{color|#9aa4b0|<s>灰色删除线</s>}}为更新前数值
 |-
 | 极速模拟
-| 226,944
-| 129,600
-| 241,920
+| {{color|#9aa4b0|<s>226,944</s>}} 249,638
+| {{color|#9aa4b0|<s>129,600</s>}} 116,640
+| {{color|#9aa4b0|<s>241,920</s>}} 254,016
 | 251,712
-| 213,120
-| 232,704
-| 191,520
+| {{color|#9aa4b0|<s>213,120</s>}} 223,776
+| {{color|#9aa4b0|<s>232,704</s>}} 255,974
+| {{color|#9aa4b0|<s>191,520</s>}} 153,216
 | 239,040
-| 120,960
-| 112,320
+| {{color|#9aa4b0|<s>120,960</s>}} 133,056
+| {{color|#9aa4b0|<s>112,320</s>}} 95,472
 |-
 | 规程等级1
-| 283,680
-| 162,000
-| 302,400
+| {{color|#9aa4b0|<s>283,680</s>}} 312,048
+| {{color|#9aa4b0|<s>162,000</s>}} 145,800
+| {{color|#9aa4b0|<s>302,400</s>}} 317,520
 | 314,640
-| 266,400
-| 290,880
-| 239,400
+| {{color|#9aa4b0|<s>266,400</s>}} 279,720
+| {{color|#9aa4b0|<s>290,880</s>}} 319,968
+| {{color|#9aa4b0|<s>239,400</s>}} 191,520
 | 298,800
-| 151,200
-| 140,400
+| {{color|#9aa4b0|<s>151,200</s>}} 166,320
+| {{color|#9aa4b0|<s>140,400</s>}} 119,340
 |-
 | 规程等级2
-| 378,240
-| 216,000
-| 403,200
+| {{color|#9aa4b0|<s>378,240</s>}} 416,064
+| {{color|#9aa4b0|<s>216,000</s>}} 194,400
+| {{color|#9aa4b0|<s>403,200</s>}} 423,360
 | 419,520
-| 355,200
-| 387,840
-| 319,200
+| {{color|#9aa4b0|<s>355,200</s>}} 372,960
+| {{color|#9aa4b0|<s>387,840</s>}} 426,624
+| {{color|#9aa4b0|<s>319,200</s>}} 255,360
 | 398,400
-| 201,600
-| 187,200
+| {{color|#9aa4b0|<s>201,600</s>}} 221,760
+| {{color|#9aa4b0|<s>187,200</s>}} 159,120
 |-
 | 规程等级3
-| 472,800
-| 270,000
-| 504,000
+| {{color|#9aa4b0|<s>472,800</s>}} 520,080
+| {{color|#9aa4b0|<s>270,000</s>}} 243,000
+| {{color|#9aa4b0|<s>504,000</s>}} 529,200
 | 524,400
-| 444,000
-| 484,800
-| 399,000
+| {{color|#9aa4b0|<s>444,000</s>}} 466,200
+| {{color|#9aa4b0|<s>484,800</s>}} 533,280
+| {{color|#9aa4b0|<s>399,000</s>}} 319,200
 | 498,000
-| 252,000
-| 234,000
+| {{color|#9aa4b0|<s>252,000</s>}} 277,200
+| {{color|#9aa4b0|<s>234,000</s>}} 198,900
 |-
 | 规程等级4
-| 567,360
-| 324,000
-| 604,800
+| {{color|#9aa4b0|<s>567,360</s>}} 624,096
+| {{color|#9aa4b0|<s>324,000</s>}} 291,600
+| {{color|#9aa4b0|<s>604,800</s>}} 635,040
 | 629,280
-| 532,800
-| 581,760
-| 478,800
+| {{color|#9aa4b0|<s>532,800</s>}} 559,440
+| {{color|#9aa4b0|<s>581,760</s>}} 639,936
+| {{color|#9aa4b0|<s>478,800</s>}} 383,040
 | 597,600
-| 302,400
-| 280,800
+| {{color|#9aa4b0|<s>302,400</s>}} 332,640
+| {{color|#9aa4b0|<s>280,800</s>}} 238,680
 |-
 | 规程等级5
-| 661,920<br>{{color|#ff9a9a|'''1,149,120'''}}
-| 378,000<br>{{color|#ff9a9a|'''1,004,640'''}}
-| 705,600<br>{{color|#ff9a9a|'''1,212,960'''}}
+| {{color|#9aa4b0|<s>661,920</s>}} 728,112<br>{{color|#9aa4b0|<s>1,149,120</s>}} {{color|#ff9a9a|'''1,206,576'''}}
+| {{color|#9aa4b0|<s>378,000</s>}} 340,200<br>{{color|#9aa4b0|<s>1,004,640</s>}} {{color|#ff9a9a|'''904,176'''}}
+| {{color|#9aa4b0|<s>705,600</s>}} 740,880<br>{{color|#9aa4b0|<s>1,212,960</s>}} {{color|#ff9a9a|'''1,576,848'''}}
 | 734,160
-| 621,600
-| 678,720
-| 558,600<br>{{color|#ff9a9a|'''877,800'''}}
-| 697,200<br>{{color|#ff9a9a|'''1,324,680'''}}
-| 352,800<br>{{color|#ff9a9a|'''1,037,400'''}}
-| 327,600
+| {{color|#9aa4b0|<s>621,600</s>}} 652,680
+| {{color|#9aa4b0|<s>678,720</s>}} 746,592
+| {{color|#9aa4b0|<s>558,600</s>}} 446,880<br>{{color|#9aa4b0|<s>877,800</s>}} {{color|#ff9a9a|'''921,690'''}}
+| 697,200<br>{{color|#9aa4b0|<s>1,324,680</s>}} {{color|#ff9a9a|'''1,192,212'''}}
+| {{color|#9aa4b0|<s>352,800</s>}} 388,080<br>{{color|#9aa4b0|<s>1,037,400</s>}} {{color|#ff9a9a|'''918,050'''}}
+| {{color|#9aa4b0|<s>327,600</s>}} 278,460
 |-
 | 规程等级6
-| 756,480<br>{{color|#ff9a9a|'''1,313,280'''}}
-| 432,000<br>{{color|#ff9a9a|'''1,148,160'''}}
-| 806,400<br>{{color|#ff9a9a|'''1,386,240'''}}
+| {{color|#9aa4b0|<s>756,480</s>}} 832,128<br>{{color|#9aa4b0|<s>1,313,280</s>}} {{color|#ff9a9a|'''1,378,944'''}}
+| {{color|#9aa4b0|<s>432,000</s>}} 388,800<br>{{color|#9aa4b0|<s>1,148,160</s>}} {{color|#ff9a9a|'''1,033,344'''}}
+| {{color|#9aa4b0|<s>806,400</s>}} 846,720<br>{{color|#9aa4b0|<s>1,386,240</s>}} {{color|#ff9a9a|'''1,802,112'''}}
 | 839,040
-| 710,400
-| 775,680
-| 638,400<br>{{color|#ff9a9a|'''1,003,200'''}}
-| 796,800<br>{{color|#ff9a9a|'''1,513,920'''}}
-| 403,200<br>{{color|#ff9a9a|'''1,185,600'''}}
-| 374,400
+| {{color|#9aa4b0|<s>710,400</s>}} 745,920
+| {{color|#9aa4b0|<s>775,680</s>}} 853,248
+| {{color|#9aa4b0|<s>638,400</s>}} 510,720<br>{{color|#9aa4b0|<s>1,003,200</s>}} {{color|#ff9a9a|'''1,053,360'''}}
+| 796,800<br>{{color|#9aa4b0|<s>1,513,920</s>}} {{color|#ff9a9a|'''1,362,528'''}}
+| {{color|#9aa4b0|<s>403,200</s>}} 443,520<br>{{color|#9aa4b0|<s>1,185,600</s>}} {{color|#ff9a9a|'''1,049,200'''}}
+| {{color|#9aa4b0|<s>374,400</s>}} 318,240
 |-
 | 规程等级7
-| 851,040<br>{{color|#ff9a9a|'''1,477,440'''}}
-| 486,000<br>{{color|#ff9a9a|'''1,291,680'''}}
-| 907,200<br>{{color|#ff9a9a|'''1,559,520'''}}
+| {{color|#9aa4b0|<s>851,040</s>}} 936,144<br>{{color|#9aa4b0|<s>1,477,440</s>}} {{color|#ff9a9a|'''1,551,312'''}}
+| {{color|#9aa4b0|<s>486,000</s>}} 437,400<br>{{color|#9aa4b0|<s>1,291,680</s>}} {{color|#ff9a9a|'''1,162,512'''}}
+| {{color|#9aa4b0|<s>907,200</s>}} 952,560<br>{{color|#9aa4b0|<s>1,559,520</s>}} {{color|#ff9a9a|'''2,027,376'''}}
 | 943,920
-| 799,200
-| 872,640
-| 718,200<br>{{color|#ff9a9a|'''1,128,600'''}}
-| 896,400<br>{{color|#ff9a9a|'''1,703,160'''}}
-| 453,600<br>{{color|#ff9a9a|'''1,333,800'''}}
-| 421,200
+| {{color|#9aa4b0|<s>799,200</s>}} 839,160
+| {{color|#9aa4b0|<s>872,640</s>}} 959,904
+| {{color|#9aa4b0|<s>718,200</s>}} 574,560<br>{{color|#9aa4b0|<s>1,128,600</s>}} {{color|#ff9a9a|'''1,185,030'''}}
+| 896,400<br>{{color|#9aa4b0|<s>1,703,160</s>}} {{color|#ff9a9a|'''1,532,844'''}}
+| {{color|#9aa4b0|<s>453,600</s>}} 498,960<br>{{color|#9aa4b0|<s>1,333,800</s>}} {{color|#ff9a9a|'''1,180,350'''}}
+| {{color|#9aa4b0|<s>421,200</s>}} 358,020
 |-
 | 规程等级8
-| 945,600<br>{{color|#ff9a9a|'''1,641,600'''}}
-| 540,000<br>{{color|#ff9a9a|'''1,435,200'''}}
-| 1,008,000<br>{{color|#ff9a9a|'''1,732,800'''}}
+| {{color|#9aa4b0|<s>945,600</s>}} 1,040,160<br>{{color|#9aa4b0|<s>1,641,600</s>}} {{color|#ff9a9a|'''1,723,680'''}}
+| {{color|#9aa4b0|<s>540,000</s>}} 486,000<br>{{color|#9aa4b0|<s>1,435,200</s>}} {{color|#ff9a9a|'''1,291,680'''}}
+| {{color|#9aa4b0|<s>1,008,000</s>}} 1,058,400<br>{{color|#9aa4b0|<s>1,732,800</s>}} {{color|#ff9a9a|'''2,252,640'''}}
 | 1,048,800
-| 888,000
-| 969,600
-| 798,000<br>{{color|#ff9a9a|'''1,254,000'''}}
-| 996,000<br>{{color|#ff9a9a|'''1,892,400'''}}
-| 504,000<br>{{color|#ff9a9a|'''1,482,000'''}}
-| 468,000
+| {{color|#9aa4b0|<s>888,000</s>}} 932,400
+| {{color|#9aa4b0|<s>969,600</s>}} 1,066,560
+| {{color|#9aa4b0|<s>798,000</s>}} 638,400<br>{{color|#9aa4b0|<s>1,254,000</s>}} {{color|#ff9a9a|'''1,316,700'''}}
+| 996,000<br>{{color|#9aa4b0|<s>1,892,400</s>}} {{color|#ff9a9a|'''1,703,160'''}}
+| {{color|#9aa4b0|<s>504,000</s>}} 554,400<br>{{color|#9aa4b0|<s>1,482,000</s>}} {{color|#ff9a9a|'''1,311,500'''}}
+| {{color|#9aa4b0|<s>468,000</s>}} 397,800
 |-
 | 规程等级9
-| 1,182,000<br>{{color|#ff9a9a|'''2,052,000'''}}
-| 675,000<br>{{color|#ff9a9a|'''1,794,000'''}}
-| 1,260,000<br>{{color|#ff9a9a|'''2,166,000'''}}
+| {{color|#9aa4b0|<s>1,182,000</s>}} 1,300,200<br>{{color|#9aa4b0|<s>2,052,000</s>}} {{color|#ff9a9a|'''2,154,600'''}}
+| {{color|#9aa4b0|<s>675,000</s>}} 607,500<br>{{color|#9aa4b0|<s>1,794,000</s>}} {{color|#ff9a9a|'''1,614,600'''}}
+| {{color|#9aa4b0|<s>1,260,000</s>}} 1,323,000<br>{{color|#9aa4b0|<s>2,166,000</s>}} {{color|#ff9a9a|'''2,815,800'''}}
 | 1,311,000
-| 1,110,000
-| 1,212,000
-| 997,500<br>{{color|#ff9a9a|'''1,567,500'''}}
-| 1,245,000<br>{{color|#ff9a9a|'''2,365,500'''}}
-| 630,000<br>{{color|#ff9a9a|'''1,852,500'''}}
-| 585,000
+| {{color|#9aa4b0|<s>1,110,000</s>}} 1,165,500
+| {{color|#9aa4b0|<s>1,212,000</s>}} 1,333,200
+| {{color|#9aa4b0|<s>997,500</s>}} 798,000<br>{{color|#9aa4b0|<s>1,567,500</s>}} {{color|#ff9a9a|'''1,645,875'''}}
+| 1,245,000<br>{{color|#9aa4b0|<s>2,365,500</s>}} {{color|#ff9a9a|'''2,128,950'''}}
+| {{color|#9aa4b0|<s>630,000</s>}} 693,000<br>{{color|#9aa4b0|<s>1,852,500</s>}} {{color|#ff9a9a|'''1,639,375'''}}
+| {{color|#9aa4b0|<s>585,000</s>}} 497,250
 |-
 | 规程等级10
-| 1,418,400<br>{{color|#ff9a9a|'''2,462,400'''}}
-| 810,000<br>{{color|#ff9a9a|'''2,152,800'''}}
-| 1,512,000<br>{{color|#ff9a9a|'''2,599,200'''}}
+| {{color|#9aa4b0|<s>1,418,400</s>}} 1,560,240<br>{{color|#9aa4b0|<s>2,462,400</s>}} {{color|#ff9a9a|'''2,585,520'''}}
+| {{color|#9aa4b0|<s>810,000</s>}} 729,000<br>{{color|#9aa4b0|<s>2,152,800</s>}} {{color|#ff9a9a|'''1,937,520'''}}
+| {{color|#9aa4b0|<s>1,512,000</s>}} 1,587,600<br>{{color|#9aa4b0|<s>2,599,200</s>}} {{color|#ff9a9a|'''3,378,960'''}}
 | 1,573,200
-| 1,332,000
-| 1,454,400
-| 1,197,000<br>{{color|#ff9a9a|'''1,881,000'''}}
-| 1,494,000<br>{{color|#ff9a9a|'''2,838,600'''}}
-| 756,000<br>{{color|#ff9a9a|'''2,223,000'''}}
-| 702,000
+| {{color|#9aa4b0|<s>1,332,000</s>}} 1,398,600
+| {{color|#9aa4b0|<s>1,454,400</s>}} 1,599,840
+| {{color|#9aa4b0|<s>1,197,000</s>}} 957,600<br>{{color|#9aa4b0|<s>1,881,000</s>}} {{color|#ff9a9a|'''1,975,050'''}}
+| 1,494,000<br>{{color|#9aa4b0|<s>2,838,600</s>}} {{color|#ff9a9a|'''2,554,740'''}}
+| {{color|#9aa4b0|<s>756,000</s>}} 831,600<br>{{color|#9aa4b0|<s>2,223,000</s>}} {{color|#ff9a9a|'''1,967,250'''}}
+| {{color|#9aa4b0|<s>702,000</s>}} 596,700
 |-
 | 规程等级11
-| 1,654,800<br>{{color|#ff9a9a|'''2,872,800'''}}
-| 945,000<br>{{color|#ff9a9a|'''2,511,600'''}}
-| 1,764,000<br>{{color|#ff9a9a|'''3,032,400'''}}
+| {{color|#9aa4b0|<s>1,654,800</s>}} 1,820,280<br>{{color|#9aa4b0|<s>2,872,800</s>}} {{color|#ff9a9a|'''3,016,440'''}}
+| {{color|#9aa4b0|<s>945,000</s>}} 850,500<br>{{color|#9aa4b0|<s>2,511,600</s>}} {{color|#ff9a9a|'''2,260,440'''}}
+| {{color|#9aa4b0|<s>1,764,000</s>}} 1,852,200<br>{{color|#9aa4b0|<s>3,032,400</s>}} {{color|#ff9a9a|'''3,942,120'''}}
 | 1,835,400
-| 1,554,000
-| 1,696,800
-| 1,396,500<br>{{color|#ff9a9a|'''2,194,500'''}}
-| 1,743,000<br>{{color|#ff9a9a|'''3,311,700'''}}
-| 882,000<br>{{color|#ff9a9a|'''2,593,500'''}}
-| 819,000
+| {{color|#9aa4b0|<s>1,554,000</s>}} 1,631,700
+| {{color|#9aa4b0|<s>1,696,800</s>}} 1,866,480
+| {{color|#9aa4b0|<s>1,396,500</s>}} 1,117,200<br>{{color|#9aa4b0|<s>2,194,500</s>}} {{color|#ff9a9a|'''2,304,225'''}}
+| 1,743,000<br>{{color|#9aa4b0|<s>3,311,700</s>}} {{color|#ff9a9a|'''2,980,530'''}}
+| {{color|#9aa4b0|<s>882,000</s>}} 970,200<br>{{color|#9aa4b0|<s>2,593,500</s>}} {{color|#ff9a9a|'''2,295,125'''}}
+| {{color|#9aa4b0|<s>819,000</s>}} 696,150
 |-
 | 规程等级12
-| 1,891,200<br>{{color|#ff9a9a|'''3,283,200'''}}
-| 1,080,000<br>{{color|#ff9a9a|'''2,870,400'''}}
-| 2,016,000<br>{{color|#ff9a9a|'''3,465,600'''}}
+| {{color|#9aa4b0|<s>1,891,200</s>}} 2,080,320<br>{{color|#9aa4b0|<s>3,283,200</s>}} {{color|#ff9a9a|'''3,447,360'''}}
+| {{color|#9aa4b0|<s>1,080,000</s>}} 972,000<br>{{color|#9aa4b0|<s>2,870,400</s>}} {{color|#ff9a9a|'''2,583,360'''}}
+| {{color|#9aa4b0|<s>2,016,000</s>}} 2,116,800<br>{{color|#9aa4b0|<s>3,465,600</s>}} {{color|#ff9a9a|'''4,505,280'''}}
 | 2,097,600
-| 1,776,000
-| 1,939,200
-| 1,596,000<br>{{color|#ff9a9a|'''2,508,000'''}}
-| 1,992,000<br>{{color|#ff9a9a|'''3,784,800'''}}
-| 1,008,000<br>{{color|#ff9a9a|'''2,964,000'''}}
-| 936,000
+| {{color|#9aa4b0|<s>1,776,000</s>}} 1,864,800
+| {{color|#9aa4b0|<s>1,939,200</s>}} 2,133,120
+| {{color|#9aa4b0|<s>1,596,000</s>}} 1,276,800<br>{{color|#9aa4b0|<s>2,508,000</s>}} {{color|#ff9a9a|'''2,633,400'''}}
+| 1,992,000<br>{{color|#9aa4b0|<s>3,784,800</s>}} {{color|#ff9a9a|'''3,406,320'''}}
+| {{color|#9aa4b0|<s>1,008,000</s>}} 1,108,800<br>{{color|#9aa4b0|<s>2,964,000</s>}} {{color|#ff9a9a|'''2,623,000'''}}
+| {{color|#9aa4b0|<s>936,000</s>}} 795,600
 |-
 | 规程等级13
-| 2,127,600<br>{{color|#ff9a9a|'''3,693,600'''}}
-| 1,215,000<br>{{color|#ff9a9a|'''3,229,200'''}}
-| 2,268,000<br>{{color|#ff9a9a|'''3,898,800'''}}
+| {{color|#9aa4b0|<s>2,127,600</s>}} 2,340,360<br>{{color|#9aa4b0|<s>3,693,600</s>}} {{color|#ff9a9a|'''3,878,280'''}}
+| {{color|#9aa4b0|<s>1,215,000</s>}} 1,093,500<br>{{color|#9aa4b0|<s>3,229,200</s>}} {{color|#ff9a9a|'''2,906,280'''}}
+| {{color|#9aa4b0|<s>2,268,000</s>}} 2,381,400<br>{{color|#9aa4b0|<s>3,898,800</s>}} {{color|#ff9a9a|'''5,068,440'''}}
 | 2,359,800
-| 1,998,000
-| 2,181,600
-| 1,795,500<br>{{color|#ff9a9a|'''2,821,500'''}}
-| 2,241,000<br>{{color|#ff9a9a|'''4,257,900'''}}
-| 1,134,000<br>{{color|#ff9a9a|'''3,334,500'''}}
-| 1,053,000
+| {{color|#9aa4b0|<s>1,998,000</s>}} 2,097,900
+| {{color|#9aa4b0|<s>2,181,600</s>}} 2,399,760
+| {{color|#9aa4b0|<s>1,795,500</s>}} 1,436,400<br>{{color|#9aa4b0|<s>2,821,500</s>}} {{color|#ff9a9a|'''2,962,575'''}}
+| 2,241,000<br>{{color|#9aa4b0|<s>4,257,900</s>}} {{color|#ff9a9a|'''3,832,110'''}}
+| {{color|#9aa4b0|<s>1,134,000</s>}} 1,247,400<br>{{color|#9aa4b0|<s>3,334,500</s>}} {{color|#ff9a9a|'''2,950,875'''}}
+| {{color|#9aa4b0|<s>1,053,000</s>}} 895,050
 |-
 | 规程等级14
-| 2,364,000<br>{{color|#ff9a9a|'''4,104,000'''}}
-| 1,350,000<br>{{color|#ff9a9a|'''3,588,000'''}}
-| 2,520,000<br>{{color|#ff9a9a|'''4,332,000'''}}
+| {{color|#9aa4b0|<s>2,364,000</s>}} 2,600,400<br>{{color|#9aa4b0|<s>4,104,000</s>}} {{color|#ff9a9a|'''4,309,200'''}}
+| {{color|#9aa4b0|<s>1,350,000</s>}} 1,215,000<br>{{color|#9aa4b0|<s>3,588,000</s>}} {{color|#ff9a9a|'''3,229,200'''}}
+| {{color|#9aa4b0|<s>2,520,000</s>}} 2,646,000<br>{{color|#9aa4b0|<s>4,332,000</s>}} {{color|#ff9a9a|'''5,631,600'''}}
 | 2,622,000
-| 2,220,000
-| 2,424,000
-| 1,995,000<br>{{color|#ff9a9a|'''3,135,000'''}}
-| 2,490,000<br>{{color|#ff9a9a|'''4,731,000'''}}
-| 1,260,000<br>{{color|#ff9a9a|'''3,705,000'''}}
-| 1,170,000
+| {{color|#9aa4b0|<s>2,220,000</s>}} 2,331,000
+| {{color|#9aa4b0|<s>2,424,000</s>}} 2,666,400
+| {{color|#9aa4b0|<s>1,995,000</s>}} 1,596,000<br>{{color|#9aa4b0|<s>3,135,000</s>}} {{color|#ff9a9a|'''3,291,750'''}}
+| 2,490,000<br>{{color|#9aa4b0|<s>4,731,000</s>}} {{color|#ff9a9a|'''4,257,900'''}}
+| {{color|#9aa4b0|<s>1,260,000</s>}} 1,386,000<br>{{color|#9aa4b0|<s>3,705,000</s>}} {{color|#ff9a9a|'''3,278,750'''}}
+| {{color|#9aa4b0|<s>1,170,000</s>}} 994,500
 |-
 | 规程等级15
-| 2,626,667<br>{{color|#ff9a9a|'''4,560,000'''}}
-| 1,500,000<br>{{color|#ff9a9a|'''3,986,667'''}}
-| 2,800,000<br>{{color|#ff9a9a|'''4,813,333'''}}
+| {{color|#9aa4b0|<s>2,626,667</s>}} 2,889,333<br>{{color|#9aa4b0|<s>4,560,000</s>}} {{color|#ff9a9a|'''4,788,000'''}}
+| {{color|#9aa4b0|<s>1,500,000</s>}} 1,350,000<br>{{color|#9aa4b0|<s>3,986,667</s>}} {{color|#ff9a9a|'''3,588,000'''}}
+| {{color|#9aa4b0|<s>2,800,000</s>}} 2,940,000<br>{{color|#9aa4b0|<s>4,813,333</s>}} {{color|#ff9a9a|'''6,257,333'''}}
 | 2,913,333
-| 2,466,667
-| 2,693,333
-| 2,216,667<br>{{color|#ff9a9a|'''3,483,333'''}}
-| 2,766,667<br>{{color|#ff9a9a|'''5,256,667'''}}
-| 1,400,000<br>{{color|#ff9a9a|'''4,116,667'''}}
-| 1,300,000
+| {{color|#9aa4b0|<s>2,466,667</s>}} 2,590,000
+| {{color|#9aa4b0|<s>2,693,333</s>}} 2,962,667
+| {{color|#9aa4b0|<s>2,216,667</s>}} 1,773,333<br>{{color|#9aa4b0|<s>3,483,333</s>}} {{color|#ff9a9a|'''3,657,500'''}}
+| 2,766,667<br>{{color|#9aa4b0|<s>5,256,667</s>}} {{color|#ff9a9a|'''4,731,000'''}}
+| {{color|#9aa4b0|<s>1,400,000</s>}} 1,540,000<br>{{color|#9aa4b0|<s>4,116,667</s>}} {{color|#ff9a9a|'''3,643,056'''}}
+| {{color|#9aa4b0|<s>1,300,000</s>}} 1,105,000
 |-
 | 规程等级16
-| 2,889,333<br>{{color|#ff9a9a|'''5,016,000'''}}
-| 1,650,000<br>{{color|#ff9a9a|'''4,385,333'''}}
-| 3,080,000<br>{{color|#ff9a9a|'''5,294,667'''}}
+| {{color|#9aa4b0|<s>2,889,333</s>}} 3,178,267<br>{{color|#9aa4b0|<s>5,016,000</s>}} {{color|#ff9a9a|'''5,266,800'''}}
+| {{color|#9aa4b0|<s>1,650,000</s>}} 1,485,000<br>{{color|#9aa4b0|<s>4,385,333</s>}} {{color|#ff9a9a|'''3,946,800'''}}
+| {{color|#9aa4b0|<s>3,080,000</s>}} 3,234,000<br>{{color|#9aa4b0|<s>5,294,667</s>}} {{color|#ff9a9a|'''6,883,067'''}}
 | 3,204,667
-| 2,713,333
-| 2,962,667
-| 2,438,333<br>{{color|#ff9a9a|'''3,831,667'''}}
-| 3,043,333<br>{{color|#ff9a9a|'''5,782,333'''}}
-| 1,540,000<br>{{color|#ff9a9a|'''4,528,333'''}}
-| 1,430,000
+| {{color|#9aa4b0|<s>2,713,333</s>}} 2,849,000
+| {{color|#9aa4b0|<s>2,962,667</s>}} 3,258,933
+| {{color|#9aa4b0|<s>2,438,333</s>}} 1,950,667<br>{{color|#9aa4b0|<s>3,831,667</s>}} {{color|#ff9a9a|'''4,023,250'''}}
+| 3,043,333<br>{{color|#9aa4b0|<s>5,782,333</s>}} {{color|#ff9a9a|'''5,204,100'''}}
+| {{color|#9aa4b0|<s>1,540,000</s>}} 1,694,000<br>{{color|#9aa4b0|<s>4,528,333</s>}} {{color|#ff9a9a|'''4,007,361'''}}
+| {{color|#9aa4b0|<s>1,430,000</s>}} 1,215,500
 |-
 | 规程等级17
-| 3,152,000<br>{{color|#ff9a9a|'''5,472,000'''}}
-| 1,800,000<br>{{color|#ff9a9a|'''4,784,000'''}}
-| 3,360,000<br>{{color|#ff9a9a|'''5,776,000'''}}
+| {{color|#9aa4b0|<s>3,152,000</s>}} 3,467,200<br>{{color|#9aa4b0|<s>5,472,000</s>}} {{color|#ff9a9a|'''5,745,600'''}}
+| {{color|#9aa4b0|<s>1,800,000</s>}} 1,620,000<br>{{color|#9aa4b0|<s>4,784,000</s>}} {{color|#ff9a9a|'''4,305,600'''}}
+| {{color|#9aa4b0|<s>3,360,000</s>}} 3,528,000<br>{{color|#9aa4b0|<s>5,776,000</s>}} {{color|#ff9a9a|'''7,508,800'''}}
 | 3,496,000
-| 2,960,000
-| 3,232,000
-| 2,660,000<br>{{color|#ff9a9a|'''4,180,000'''}}
-| 3,320,000<br>{{color|#ff9a9a|'''6,308,000'''}}
-| 1,680,000<br>{{color|#ff9a9a|'''4,940,000'''}}
-| 1,560,000
+| {{color|#9aa4b0|<s>2,960,000</s>}} 3,108,000
+| {{color|#9aa4b0|<s>3,232,000</s>}} 3,555,200
+| {{color|#9aa4b0|<s>2,660,000</s>}} 2,128,000<br>{{color|#9aa4b0|<s>4,180,000</s>}} {{color|#ff9a9a|'''4,389,000'''}}
+| 3,320,000<br>{{color|#9aa4b0|<s>6,308,000</s>}} {{color|#ff9a9a|'''5,677,200'''}}
+| {{color|#9aa4b0|<s>1,680,000</s>}} 1,848,000<br>{{color|#9aa4b0|<s>4,940,000</s>}} {{color|#ff9a9a|'''4,371,667'''}}
+| {{color|#9aa4b0|<s>1,560,000</s>}} 1,326,000
 |-
 | 规程等级18
-| 3,414,667<br>{{color|#ff9a9a|'''5,928,000'''}}
-| 1,950,000<br>{{color|#ff9a9a|'''5,182,667'''}}
-| 3,640,000<br>{{color|#ff9a9a|'''6,257,333'''}}
+| {{color|#9aa4b0|<s>3,414,667</s>}} 3,756,133<br>{{color|#9aa4b0|<s>5,928,000</s>}} {{color|#ff9a9a|'''6,224,400'''}}
+| {{color|#9aa4b0|<s>1,950,000</s>}} 1,755,000<br>{{color|#9aa4b0|<s>5,182,667</s>}} {{color|#ff9a9a|'''4,664,400'''}}
+| {{color|#9aa4b0|<s>3,640,000</s>}} 3,822,000<br>{{color|#9aa4b0|<s>6,257,333</s>}} {{color|#ff9a9a|'''8,134,533'''}}
 | 3,787,333
-| 3,206,667
-| 3,501,333
-| 2,881,667<br>{{color|#ff9a9a|'''4,528,333'''}}
-| 3,596,667<br>{{color|#ff9a9a|'''6,833,667'''}}
-| 1,820,000<br>{{color|#ff9a9a|'''5,351,667'''}}
-| 1,690,000
+| {{color|#9aa4b0|<s>3,206,667</s>}} 3,367,000
+| {{color|#9aa4b0|<s>3,501,333</s>}} 3,851,467
+| {{color|#9aa4b0|<s>2,881,667</s>}} 2,305,333<br>{{color|#9aa4b0|<s>4,528,333</s>}} {{color|#ff9a9a|'''4,754,750'''}}
+| 3,596,667<br>{{color|#9aa4b0|<s>6,833,667</s>}} {{color|#ff9a9a|'''6,150,300'''}}
+| {{color|#9aa4b0|<s>1,820,000</s>}} 2,002,000<br>{{color|#9aa4b0|<s>5,351,667</s>}} {{color|#ff9a9a|'''4,735,972'''}}
+| {{color|#9aa4b0|<s>1,690,000</s>}} 1,436,500
 |-
 | 规程等级19
-| 3,677,333<br>{{color|#ff9a9a|'''6,384,000'''}}
-| 2,100,000<br>{{color|#ff9a9a|'''5,581,333'''}}
-| 3,920,000<br>{{color|#ff9a9a|'''6,738,667'''}}
+| {{color|#9aa4b0|<s>3,677,333</s>}} 4,045,067<br>{{color|#9aa4b0|<s>6,384,000</s>}} {{color|#ff9a9a|'''6,703,200'''}}
+| {{color|#9aa4b0|<s>2,100,000</s>}} 1,890,000<br>{{color|#9aa4b0|<s>5,581,333</s>}} {{color|#ff9a9a|'''5,023,200'''}}
+| {{color|#9aa4b0|<s>3,920,000</s>}} 4,116,000<br>{{color|#9aa4b0|<s>6,738,667</s>}} {{color|#ff9a9a|'''8,760,267'''}}
 | 4,078,667
-| 3,453,333
-| 3,770,667
-| 3,103,333<br>{{color|#ff9a9a|'''4,876,667'''}}
-| 3,873,333<br>{{color|#ff9a9a|'''7,359,333'''}}
-| 1,960,000<br>{{color|#ff9a9a|'''5,763,333'''}}
-| 1,820,000
+| {{color|#9aa4b0|<s>3,453,333</s>}} 3,626,000
+| {{color|#9aa4b0|<s>3,770,667</s>}} 4,147,733
+| {{color|#9aa4b0|<s>3,103,333</s>}} 2,482,667<br>{{color|#9aa4b0|<s>4,876,667</s>}} {{color|#ff9a9a|'''5,120,500'''}}
+| 3,873,333<br>{{color|#9aa4b0|<s>7,359,333</s>}} {{color|#ff9a9a|'''6,623,400'''}}
+| {{color|#9aa4b0|<s>1,960,000</s>}} 2,156,000<br>{{color|#9aa4b0|<s>5,763,333</s>}} {{color|#ff9a9a|'''5,100,278'''}}
+| {{color|#9aa4b0|<s>1,820,000</s>}} 1,547,000
 |-
 | 规程等级20
-| 3,940,000<br>{{color|#ff9a9a|'''6,840,000'''}}
-| 2,250,000<br>{{color|#ff9a9a|'''5,980,000'''}}
-| 4,200,000<br>{{color|#ff9a9a|'''7,220,000'''}}
+| {{color|#9aa4b0|<s>3,940,000</s>}} 4,334,000<br>{{color|#9aa4b0|<s>6,840,000</s>}} {{color|#ff9a9a|'''7,182,000'''}}
+| {{color|#9aa4b0|<s>2,250,000</s>}} 2,025,000<br>{{color|#9aa4b0|<s>5,980,000</s>}} {{color|#ff9a9a|'''5,382,000'''}}
+| {{color|#9aa4b0|<s>4,200,000</s>}} 4,410,000<br>{{color|#9aa4b0|<s>7,220,000</s>}} {{color|#ff9a9a|'''9,386,000'''}}
 | 4,370,000
-| 3,700,000
-| 4,040,000
-| 3,325,000<br>{{color|#ff9a9a|'''5,225,000'''}}
-| 4,150,000<br>{{color|#ff9a9a|'''7,885,000'''}}
-| 2,100,000<br>{{color|#ff9a9a|'''6,175,000'''}}
-| 1,950,000
+| {{color|#9aa4b0|<s>3,700,000</s>}} 3,885,000
+| {{color|#9aa4b0|<s>4,040,000</s>}} 4,444,000
+| {{color|#9aa4b0|<s>3,325,000</s>}} 2,660,000<br>{{color|#9aa4b0|<s>5,225,000</s>}} {{color|#ff9a9a|'''5,486,250'''}}
+| 4,150,000<br>{{color|#9aa4b0|<s>7,885,000</s>}} {{color|#ff9a9a|'''7,096,500'''}}
+| {{color|#9aa4b0|<s>2,100,000</s>}} 2,310,000<br>{{color|#9aa4b0|<s>6,175,000</s>}} {{color|#ff9a9a|'''5,464,583'''}}
+| {{color|#9aa4b0|<s>1,950,000</s>}} 1,657,500
 |}
+
 === 战术特训敌人 ===
-{| class="wikitable mw-collapsible mw-collapsed" style="display:table;text-align:center;background:#454b50;width:min(850px, 100%);white-space:normal;margin:0;"
+{| class="wikitable mw-collapsible" style="display:table;text-align:center;background:#454b50;width:min(850px, 100%);white-space:normal;margin:0;"
 |-
 | colspan=2 style="color:white"| 特训敌人
 |-
@@ -864,18 +1034,16 @@
 |-
 |}
 
+<!-- 卫戍协议·规程/PRTS盟约记录/干员数据库 · revision 456012 · 2026-12-01T08:59:35Z -->
 ==干员数据库==
-{| class="wikitable mw-collapsible mw-collapsed" style="display:table;text-align:center;background:#0c1d1d;color:white;width:100%;max-width:850px;white-space:normal;"
-|-
-! colspan=4 style="background:#115959;color:white;" |参战干员一览
-|-
-| colspan=4 style="padding:0" |
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
+{{cbox2|mdi=true|lv=0|icon=arrow-top-right-thick|text=如需'''交叉查询参战干员的盟约与特质'''，您也可以查阅访问[https://static.prts.wiki/app/spdatabase/index.html 盟约·特质查询]页面。}}
+===Ⅰ阶干员===
+{| class="wikitable mw-collapsible" style="width:100%;text-align:center;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
 ! colspan=4 style="background:#000;text-align:left;color:white;"| {{color|#c5c5c5|Ⅰ}}阶干员
 |- style="background:#115959;"
-| width=20% | '''预设/原型干员'''
+| width=25% | '''预设/原型干员'''
 | width=18% | '''盟约'''
-| width=62% | '''特质'''
+| width=57% | '''特质'''
 {{卫戍协议/参战干员|干员=折桠|盟约1=乌萨斯|盟约2=不屈|特质类型=持续叠加|特质1=<进入休整期时>转化{{color|#0098DC|2}}层【乌萨斯】临时层数为固定层数|特质2=<进入休整期时>转化{{color|#0098DC|4}}层【乌萨斯】临时层数为固定层数}}
 {{卫戍协议/参战干员|干员=艾丝黛尔|盟约1=萨尔贡|盟约2=独行|特质类型=持续叠加|特质1=<战斗中>每次开启技能时使已激活的【萨尔贡】层数{{color|#0098DC|+1}}（每回合至多叠加2层）|特质2=<战斗中>每次开启技能时使已激活的【萨尔贡】层数{{color|#0098DC|+2}}（每回合至多叠加4层）}}
 {{卫戍协议/参战干员|干员=幽灵鲨|盟约1=阿戈尔|特质类型=持续叠加|特质1=<战斗中>部署时使已激活的【阿戈尔】层数{{color|#0098DC|+1}}（每回合至多叠加1层）|特质2=<战斗中>部署时使已激活的【阿戈尔】层数{{color|#0098DC|+2}}（每回合至多叠加2层）}}
@@ -896,9 +1064,8 @@
 {{卫戍协议/参战干员|干员=拉普兰德|盟约1=叙拉古|特质类型=单次叠加|特质1=<获得时>【叙拉古】层数{{color|#0098DC|+2}}|特质2=<获得时>【叙拉古】层数{{color|#0098DC|+4}}}}
 {{卫戍协议/参战干员|干员=地灵|盟约1=莱塔尼亚|盟约2=独行|特质类型=持续叠加|特质1=<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数{{color|#0098DC|+1}}（每回合至多叠加1层）|特质2=<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数{{color|#0098DC|+2}}（每回合至多叠加2层）}}
 |}
-|-
-| colspan=4 style="padding:0" |
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
+===Ⅱ阶干员===
+{| class="wikitable mw-collapsible" style="width:100%;text-align:center;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
 ! colspan=4 style="background:#000;text-align:left;color:white;"| {{color|#FFF|Ⅱ}}阶干员
 |- style="background:#115959;"
 | width=20% | '''预设/原型干员'''
@@ -929,9 +1096,8 @@
 {{卫戍协议/参战干员|干员=星源|盟约1=助力|特质类型=持续叠加|特质1=<休整期结束时>使当前已激活且层数最多的盟约层数{{color|#0098DC|+2}}（此干员在整备区也生效）|特质2=<休整期结束时>使当前已激活且层数最多的盟约层数{{color|#0098DC|+4}}（此干员在整备区也生效）}}
 {{卫戍协议/参战干员|干员=安哲拉|盟约1=阿戈尔|盟约2=助力|特质类型=持续叠加|特质1=<战斗中>每击倒一名敌人或我方干员使已激活的【阿戈尔】【助力】层数{{color|#0098DC|+3}}（每回合至多叠加9层）|特质2=<战斗中>每击倒一名敌人或我方干员使已激活的【阿戈尔】【助力】层数{{color|#0098DC|+6}}（每回合至多叠加18层）}}
 |}
-|-
-| colspan=4 style="padding:0" |
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
+===Ⅲ阶干员===
+{| class="wikitable mw-collapsible" style="width:100%;text-align:center;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
 ! colspan=4 style="background:#000;text-align:left;color:white;"| {{color|#46efbc|Ⅲ}}阶干员
 |- style="background:#115959;"
 | width=20% | '''预设/原型干员'''
@@ -940,7 +1106,7 @@
 {{卫戍协议/参战干员|干员=车尔尼|盟约1=莱塔尼亚|盟约2=坚守|特质类型=整备能力|特质1=<获得时>获得一件“莱塔尼亚小鼓”|特质2=<获得时>获得两件“莱塔尼亚小鼓”}}
 {{卫戍协议/参战干员|干员=卡涅利安|原型=Pith(卫戍协议)|盟约1=莱塔尼亚|盟约2=萨尔贡|盟约3=迅捷|特质类型=整备能力|特质1=<获得时>获得一件“迅捷作战粮”|特质2=<获得时>获得两件“迅捷作战粮”}}
 {{卫戍协议/参战干员|干员=乌啾|盟约1=乌萨斯|盟约2=聚合|特质类型=持续叠加|特质1=<进入休整期时>场上每有一名【乌萨斯】干员，转化{{color|#0098DC|1}}层【乌萨斯】临时层数为固定层数|特质2=<进入休整期时>场上每有一名【乌萨斯】干员，转化{{color|#0098DC|2}}层【乌萨斯】临时层数为固定层数}}
-{{卫戍协议/参战干员|干员=海沫|盟约1=伊比利亚|盟约2=不屈|特质类型=整备能力|特质1=<休整期结束时>自身售出价格{{color|#0098DC|+1}}（自身售出价格至多为4）|特质2=<休整期结束时>自身售出价格{{color|#0098DC|+2}}（自身售出价格至多为8）}}
+{{卫戍协议/参战干员|干员=海沫|盟约1=伊比利亚|盟约2=不屈|特质类型=整备能力|特质1=<休整期结束时>自身售出价格{{color|#0098DC|+1}}（自身售出价格至多为4）<br>{{color|#777777|（※售价为自身基础售价+该特质叠加次数×1）}}|特质2=<休整期结束时>自身售出价格{{color|#0098DC|+2}}（自身售出价格至多为8）<br>{{color|#777777|（※售价为自身基础售价+该特质叠加次数×2，海沫合并为精锐状态时，继承初始状态海沫的特质叠加次数）}}}}
 {{卫戍协议/参战干员|干员=旅骨|盟约1=伊比利亚|盟约2=精准|特质类型=持续叠加|特质1=<休整期结束时>使自身及身前一格干员已激活的盟约叠加等同于其售出价格的层数|特质2=<休整期结束时>使自身及身前一格干员已激活的盟约叠加等同于其售出价格2倍的层数}}
 {{卫戍协议/参战干员|干员=风絮|盟约1=炎|盟约2=聚合|特质类型=持续叠加|特质1=<休整期结束时> 本回合每获得过一名干员，使已激活的【炎】【聚合】层数{{color|#0098DC|+2}}（每回合至多叠加16层）|特质2=<休整期结束时> 本回合每获得过一名干员，使已激活的【炎】【聚合】层数{{color|#0098DC|+4}}（每回合至多叠加32层）}}
 {{卫戍协议/参战干员|干员=极光|盟约1=谢拉格|特质类型=单次叠加|特质1=<获得时> 【谢拉格】层数{{color|#0098DC|+1}}（每次触发后升级，至多叠加12层）}}
@@ -965,9 +1131,9 @@
 {{卫戍协议/参战干员|干员=奥尔佳|盟约1=乌萨斯|盟约2=灵巧|特质类型=整备能力|特质1=<获得时>获得一件乌萨斯呼吸器|特质2=<获得时>获得两件乌萨斯呼吸器}}
 {{卫戍协议/参战干员|干员=青枳|盟约1=坚守|盟约2=迅捷|特质类型=持续叠加|特质1=<进入休整期时>使自身及身后一格干员已激活的盟约层数{{color|#0098DC|+3}}|特质2=<进入休整期时>使自身及身后一格干员已激活的盟约层数{{color|#0098DC|+6}}}}
 |}
-|-
-| colspan=4 style="padding:0" |
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
+
+===Ⅳ阶干员===
+{| class="wikitable mw-collapsible" style="width:100%;text-align:center;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
 ! colspan=4 style="background:#000;text-align:left;color:white;"| {{color|#33c9da|Ⅳ}}阶干员
 |- style="background:#115959;"
 | width=20% | '''预设/原型干员'''
@@ -1001,9 +1167,8 @@
 {{卫戍协议/参战干员|干员=华法琳|盟约1=灵巧|盟约2=聚合|特质类型=持续叠加|特质1=<战斗开始时>使身前一格干员获得特质“<开启技能时>使自身已激活的盟约层数{{color|#0098DC|+1}}（每回合至多叠加7层）”|特质2=<战斗开始时>使身前一格干员获得特质“<开启技能时>使自身已激活的盟约层数{{color|#0098DC|+2}}（每回合至多叠加14层）”}}
 {{卫戍协议/参战干员|干员=寒檀|盟约1=远见|特质类型=持续叠加|特质1=<休整期结束时><休整期开始时>使已激活的【远见】层数{{color|#0098DC|+3}}|特质2=<休整期结束时><休整期开始时>使已激活的【远见】层数{{color|#0098DC|+6}}}}
 |}
-|-
-| colspan=4 style="padding:0" |
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
+===Ⅴ阶干员===
+{| class="wikitable mw-collapsible" style="width:100%;text-align:center;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
 ! colspan=4 style="background:#000;text-align:left;color:white;"| {{color|#f6c60f|Ⅴ}}阶干员
 |- style="background:#115959;"
 | width=20% | '''预设/原型干员'''
@@ -1036,9 +1201,8 @@
 {{卫戍协议/参战干员|干员=冻河|原型=Stormeye(卫戍协议)|盟约1=乌萨斯|盟约2=迅捷|特质类型=持续叠加|特质1=<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】【迅捷】层数{{color|#0098DC|+1}}（每场战斗至多叠加16层）|特质2=<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】【迅捷】层数{{color|#0098DC|+2}}（每场战斗至多叠加32层）}}
 {{卫戍协议/参战干员|干员=阿米娅|盟约1=奇迹|特质类型=持续叠加|特质1=<战斗中>身前一格干员提升盟约层数时，每次提升的层数额外{{color|#0098DC|+1}}（不受叠层上限影响）|特质2=<战斗中>身前一格干员提升盟约层数时，每次提升的层数额外{{color|#0098DC|+2}}（不受叠层上限影响）}}
 |}
-|-
-| colspan=4 style="padding:0" |
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
+===Ⅵ阶干员===
+{| class="wikitable mw-collapsible" style="width:100%;text-align:center;background-color:#0c1d1d;margin:0;display:table;color:white;white-space:normal;"
 ! colspan=4 style="background:#000;text-align:left;color:white;"| {{color|#e88c1a|Ⅵ}}阶干员
 |- style="background:#115959;"
 | width=20% | '''预设/原型干员'''
@@ -1065,15 +1229,11 @@
 {{卫戍协议/参战干员|干员=缪尔赛思|原型=郁金香(卫戍协议)|盟约1=协防干员|特质类型=整备能力|特质1=<获得时>获得一个“变形同构体”|特质2=<获得时>获得两个“变形同构体”}}
 {{卫戍协议/参战干员|干员=帕拉斯|原型=Mechanist(卫戍协议)|盟约1=灵巧|盟约2=助力|特质类型=持续叠加|特质1=<休整期结束时>使自身以及身前一格干员已激活的盟约层数+9|特质2=<休整期结束时>使自身以及身前一格干员已激活的盟约层数+18}}
 |}
-|}
 
+<!-- 卫戍协议·规程/PRTS盟约记录/机变阶段 · revision 455685 · 2026-11-30T03:29:45Z -->
 ==机变阶段==
-{| class="wikitable mw-collapsible mw-collapsed" style="display:table;white-space:normal;background-color:#454b50;text-align:center;width:100%;max-width:850px;"
-|-
-| colspan=2 style="color:white"| 机变阶段决策
-|-
-| colspan=2 style="padding:0" |
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%;background-color:#454b50;margin:0;display:table;color:white;white-space:normal;"
+===机变阶段·敌人轮选===
+{| class="wikitable mw-collapsible" style="width:100%;max-width:850px;text-align:center;background-color:#454b50;margin:0;display:table;color:white;white-space:normal;"
 |-
 !colspan=2 | 机变阶段·敌人轮选
 |-
@@ -1653,9 +1813,8 @@
 | style=padding:15px | 为自身{{color|#7493F9|下场作战}}添加1只圆仔，将其击倒者获得{{color|#7493F9|3}}资金-->
 |-
 |}
-|-
-| colspan=2 style="padding:0" |
-{| class="wikitable mw-collapsible mw-collapsed" style="width:100%;background-color:#454b50;margin:0;display:table;color:white;white-space:normal;"
+===机变阶段·联合增益/减益===
+{| class="wikitable mw-collapsible" style="width:100%;max-width:850px;text-align:center;background-color:#454b50;margin:0;display:table;color:white;white-space:normal;"
 !colspan=2 | 机变阶段·联合增益/减益
 |-
 | width=10% | 列装
@@ -1752,15 +1911,28 @@
 | 休整期结束时若整备区为空，我方所有干员无视敌人30%的防御力；若存在{{color|#7493F9|其他队友}}则他们也获得此效果
 |-
 |}
-|}
 
+<!-- 卫戍协议·规程/PRTS盟约记录/装备数据库 · revision 455678 · 2026-11-30T03:09:26Z -->
 == 装备数据库 ==
+{{#vardefine: nomerge|<span class="mc-tooltips"><span style="cursor:help;background:#cd0000;color:white;padding:0px 5px;border: 1px solid #ffffff85;border-radius:2px;box-shadow: 0 0 5px 1px #cd0000a1;">{{mdi|merge}}</span><span style="display:none" data-size="350" data-trigger="mouseenter focus">不会合并为进阶品质</span></span>}}
+{{#vardefine: mergenew|<span class="mc-tooltips"><span style="cursor:help;background:#3ca6cc;color:white;padding:0px 5px;border: 1px solid #ffffff85;border-radius:2px;box-shadow: 0 0 5px 1px #00aacca1;">{{mdi|call-merge}}</span><span style="display:none" data-size="350" data-trigger="mouseenter focus">会与特定装备组合为新装备</span></span>}}
+
+{{Cbox2|mdi=true|icon=information-variant-circle|text=<nowiki/>
+* 装备效果可对整备区的干员生效，但属性加成仅在战斗中生效。
+* 装备效果可于装备的技能栏查看（装备后可于干员的特质栏查看），其附加描述可于天赋栏查看（装备后不可查看）。
+* 如无特殊说明，同名装备的效果均可叠加且独立判定。
+}}
+{{Cbox2|mdi=true|icon=information-variant-circle|text='''你可以点击下列标志以快速筛选对应种类的装备：'''<br>
+'''{{#var:nomerge}}''' 标志表示装备不会通过合并变为进阶品质（仍可通过其他途径变为进阶品质），且通常情况下，其进阶品质无效果提升。
+'''{{#var:mergenew}}''' 标志表示装备会与其他特定装备组合为新装备，新装备会同时拥有两件基础装备的效果和额外功能。
+}}
+{{#widget:MarkerFilter}}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=1
 |名称=维式重锤
 |售价=1
-|效果=【基础】攻击力+15%<br>{{color|#b78000|【进阶】攻击力+25%}}
+|效果=【基础】攻击力+15%<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+25%|1|文本颜色=white}}}}
 |描述=一柄曾在维多利亚的工厂内铸造和平的重锤。<br>“用同样的铁与火，去终结那场战争。”
 }}
 {{:卫戍协议/道具
@@ -1768,7 +1940,7 @@
 |等阶=1
 |名称=坚守盾牌
 |售价=1
-|效果=【基础】防御力+20%<br>{{color|#b78000|【进阶】防御力+35%}}
+|效果=【基础】防御力+20%<br>{{color|#b78000|【进阶】防御力{{发光|#b78000|+35%|1|文本颜色=white}}}}
 |描述=一面属于坚守之人的盾牌。<br>“推击、拨挡、压制，主动防御的基础在于对盾的运用。”
 }}
 {{:卫戍协议/道具
@@ -1776,7 +1948,7 @@
 |等阶=1
 |名称=盟约之币
 |售价=1
-|效果=【基础】装备时销毁，并获得1资金<br>{{color|#b78000|【进阶】装备时销毁，并获得2资金}}
+|效果=【基础】装备时销毁，并获得1资金<br>{{color|#b78000|【进阶】装备时销毁，并获得{{发光|#b78000|2资金|1|文本颜色=white}}}}
 |描述=“推动协议模拟进程的基础。”
 }}
 {{:卫戍协议/道具
@@ -1784,7 +1956,7 @@
 |等阶=1
 |名称=随身身份牌
 |售价=1
-|效果=【基础】装备时销毁，并使携带者所属盟约层数+3（无需激活盟约）<br>{{color|#b78000|【进阶】装备时销毁，并使携带者所属盟约层数+6（无需激活盟约）}}
+|效果=【基础】装备时销毁，并使携带者所属盟约层数+3（无需激活盟约）<br>{{color|#b78000|【进阶】装备时销毁，并使携带者所属盟约层数{{发光|#b78000|+6|1|文本颜色=white}}（无需激活盟约）}}
 |描述=一个可以证明身份的便捷小装置。 “欢迎进入模拟战场。”
 }}
 {{:卫戍协议/道具
@@ -1792,7 +1964,7 @@
 |等阶=1
 |名称=源石溶剂
 |售价=1
-|效果=【基础】携带者每秒流失60点生命值，攻击力+40%<br>{{color|#b78000|【进阶】携带者每秒流失60点生命值，攻击力+60%}}
+|效果=【基础】携带者每秒'''{{修正lite|'''受到60点真实伤害'''|原文=流失60点生命值|原因=6}}'''，攻击力+40%<br>{{color|#b78000|【进阶】携带者每秒'''{{修正lite|'''受到60点真实伤害'''|原文=流失60点生命值|原因=6}}'''，攻击力{{发光|#b78000|+60%|1|文本颜色=white}}}}
 |描述=“经典的工业材料军事化应用案例。”
 }}
 {{:卫戍协议/道具
@@ -1800,23 +1972,25 @@
 |等阶=1
 |名称=虹彩活血饮料
 |售价=1
-|效果=【基础】携带者无法被治疗，每秒回复75点生命值<br>{{color|#b78000|【进阶】携带者无法被治疗，每秒回复150点生命值}}
+|效果=【基础】携带者无法被治疗，每秒回复75点生命值<br>{{color|#b78000|【进阶】携带者无法被治疗，每秒回复{{发光|#b78000|150点|1|文本颜色=white}}生命值}}
 |描述=“罐体下方用极小的字写着：高血压者禁用。”
+|备注=※携带者获得{{异常效果|禁疗|color=cyan}}；此装备产生的生命值回复来自于装备者自身，且无视{{异常效果|禁疗|color=cyan}}
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=1
 |名称=雪祀之衣
 |售价=1
-|效果=【基础】生命上限+15%，使携带者更不容易受到攻击且阻挡数-1<br>{{color|#b78000|【进阶】生命上限+25%，使携带者更不容易受到攻击且阻挡数-1}}
+|效果=【基础】生命上限+15%，使携带者更不容易受到攻击且阻挡数-1<br>{{color|#b78000|【进阶】生命上限{{发光|#b78000|+25%|1|文本颜色=white}}，使携带者更不容易受到攻击且阻挡数-1}}
 |描述=“无论是否下雪都能保证穿戴者和环境融为一体。”
+|备注=※携带者嘲讽等级-1
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=2
 |名称=不屈弹射器
 |售价=1
-|效果=【基础】再部署时间-30%，生命上限-30%<br>{{color|#b78000|【进阶】再部署时间-50%，生命上限-30%}}
+|效果=【基础】再部署时间-30%，生命上限-30%<br>{{color|#b78000|【进阶】再部署时间{{发光|#b78000|-50%|1|文本颜色=white}}，生命上限-30%}}
 |描述=一台属于不屈之人的弹射器。<br>“它能让你在各个平台间快速移动，前提是你学会使用它，而不是摔个佩洛啃泥。”
 }}
 {{:卫戍协议/道具
@@ -1824,7 +1998,7 @@
 |等阶=2
 |名称=紧急调度券
 |售价=2
-|效果=【基础】装备时销毁，随机获取当前调度中心内的1名干员（调度中心中对应干员消失）<br>{{color|#b78000|【进阶】装备时销毁，随机获取当前调度中心内的2名干员（调度中心中对应干员消失）}}
+|效果=【基础】装备时销毁，随机获取当前调度中心内的1名干员（调度中心中对应干员消失）<br>{{color|#b78000|【进阶】装备时销毁，随机获取当前调度中心内的{{发光|#b78000|2名|1|文本颜色=white}}干员（调度中心中对应干员消失）}}
 |描述=“有时候成功是需要那么一点点运气……”
 }}
 {{:卫戍协议/道具
@@ -1832,15 +2006,16 @@
 |等阶=2
 |名称=战栗维式重锤
 |售价=2
-|效果=【基础】攻击力+20%；若携带者是地面干员则攻击时有10%概率使目标战栗2秒<br>{{color|#b78000|【进阶】攻击力+35%；若携带者是地面干员则攻击时有10%概率使目标战栗2秒}}
+|效果=【基础】攻击力+20%；若携带者是地面干员则攻击时有10%概率使目标战栗2秒<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+35%|1|文本颜色=white}}；若携带者是地面干员则攻击时有10%概率使目标战栗2秒}}
 |描述=一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的威名更盛。<br>“用同样的铁与火，去终结那场战争。”
+|备注=※“地面干员”指部署类型为'''近战位'''或'''全部位'''的干员。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=2
 |名称=萨尔贡浓茶
 |售价=2
-|效果=【基础】技力自然回复速度+0.15/秒<br>{{color|#b78000|【进阶】技力自然回复速度+0.25/秒}}
+|效果=【基础】技力自然回复速度+0.15/秒<br>{{color|#b78000|【进阶】技力自然回复速度{{发光|#b78000|+0.25/秒|1|文本颜色=white}}}}
 |描述=一种曾在萨尔贡的荒漠中救人性命的浓茶。<br>“别畏惧苦涩，它能让你保持清醒，清醒地活下去。”
 }}
 {{:卫戍协议/道具
@@ -1848,7 +2023,7 @@
 |等阶=2
 |名称=精打细算玩偶
 |售价=3
-|效果=【基础】装备时销毁，之后每回合开始时额外获得1资金<br>{{color|#b78000|【进阶】装备时销毁，之后每回合开始时额外获得2资金}}
+|效果=【基础】装备时销毁，之后每回合开始时额外获得1资金<br>{{color|#b78000|【进阶】装备时销毁，之后每回合开始时额外获得{{发光|#b78000|2资金|1|文本颜色=white}}}}
 |描述=“她总是想为你多省一点。”
 }}
 {{:卫戍协议/道具
@@ -1856,17 +2031,16 @@
 |等阶=2
 |名称=简易通讯机
 |售价=2
-|效果=【基础】装备时销毁，随机获得1名拥有该干员第一盟约的干员<br>{{color|#b78000|【进阶】装备时销毁，随机获得2名拥有该干员第一盟约的干员}}
-|描述=“我已到达接头地点。”<!--
-|备注=※仅能获得不高于当前调度中心等级的干员<br>※若无法获得任何拥有该干员第一盟约的干员，改为获得该干员
--->
+|效果=【基础】装备时销毁，随机获得1名拥有该干员第一盟约的干员<br>{{color|#b78000|【进阶】装备时销毁，随机获得{{发光|#b78000|2名|1|文本颜色=white}}拥有该干员第一盟约的干员}}
+|描述=“我已到达接头地点。”
+|备注=※可获得干员须不高于当前调度中心等级，且非策略提供的特殊干员{{popup|内容=包括[[“暴躁铁皮”]]、[[盟约·辅助干员]]}}。<br>※若无可获得干员，改为获得该干员的同名干员。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=2
 |名称=见钱眼开玩偶
 |售价=1
-|效果=【基础】装备时销毁，下回合额外获得2资金<br>{{color|#b78000|【进阶】装备时销毁，下回合额外获得4资金}}
+|效果=【基础】装备时销毁，下回合额外获得2资金<br>{{color|#b78000|【进阶】装备时销毁，下回合额外获得{{发光|#b78000|4资金|1|文本颜色=white}}}}
 |描述=“看到你的钱包，她总是很开心。”
 }}
 {{:卫戍协议/道具
@@ -1874,63 +2048,70 @@
 |等阶=2
 |名称=卫戍推荐信
 |售价=2
-|效果=【基础】休整期结束时，使携带者所属的已激活盟约层数+1<br>{{color|#b78000|【进阶】休整期结束时，使携带者所属的已激活盟约层数+2}}
+|效果=【基础】休整期结束时，使携带者所属的已激活盟约层数+1<br>{{color|#b78000|【进阶】休整期结束时，使携带者所属的已激活盟约层数{{发光|#b78000|+2|1|文本颜色=white}}}}
 |描述=“该干员代表了所属盟约的最高水平，本文件可作为其能力证明。”
+|备注=※此装备的效果无法作为{{特殊机制|影子装备|color=cyan}}生效
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=2
 |名称=聚合急救箱
 |售价=2
-|效果=【基础】攻击范围内每个友方干员首次生命值低于50%时，立刻治疗其35%最大生命值<br>{{color|#b78000|【进阶】攻击范围内每个友方干员首次生命值低于50%时，立刻治疗其50%最大生命值}}
+|效果=【基础】攻击范围内每个友方干员首次生命值低于50%时，立刻治疗其35%最大生命值<br>{{color|#b78000|【进阶】攻击范围内每个友方干员首次生命值低于50%时，立刻治疗其{{发光|#b78000|50%|1|文本颜色=white}}最大生命值}}
 |描述=一款配置严谨的紧急医疗箱。 “请注意，严重躯体撕裂和骨折不在其治疗范围内。”
+|备注=※聚合急救箱以“携带装备者→触发效果者”的方式记录“首次”，因此同一单位携带多个聚合急救箱时无法多次触发聚合急救箱。但不同单位携带时不受影响（可以多次触发）。<br>※产生的治疗效果来源于装备者。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=2
 |名称=灵巧涡轮手套
 |售价=2
-|效果=【基础】部署后每秒攻击速度+2（最多叠加20次），受到伤害时失去该效果<br>{{color|#b78000|【进阶】部署后每秒攻击速度+3（最多叠加20次），受到伤害时失去该效果}}
+|效果=【基础】部署后每秒攻击速度+2（最多叠加20次），受到伤害时失去该效果<br>{{color|#b78000|【进阶】部署后每秒攻击速度{{发光|#b78000|+3|1|文本颜色=white}}（最多叠加20次），受到伤害时失去该效果}}
 |描述=一双能让手中武器变轻的手套。 “近身战考核中禁用的装备之一，其对佩戴者能力的提升可见一斑。”
+|备注=※“受到伤害”判定以当次伤害是否最终导致生命值降低为准，未降低的情况下不会失去此装备的效果。<br>※作为{{特殊机制|影子装备|color=cyan}}“失去该效果”时，仅清空攻击速度加成并禁止继续叠加（不会导致影子装备消失）
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=3
 |名称=叙拉古正装
 |售价=2
-|效果=【基础】攻击速度+15，携带者部署方向左右两侧的我方干员攻击速度+10<br>{{color|#b78000|【进阶】攻击速度+25，携带者部署方向左右两侧的我方干员攻击速度+15}}
+|效果=【基础】攻击速度+15，携带者部署方向左右两侧的我方干员攻击速度+10<br>{{color|#b78000|【进阶】攻击速度{{发光|#b78000|+25|1|文本颜色=white}}，携带者部署方向左右两侧的我方干员攻击速度{{发光|#b78000|+15|1|文本颜色=white}}}}
 |描述=一套彰显家族成员身份的正式着装。 “在这里，服装有言语不能说明的意义。”
+|备注=※装备效果为光环效果（不对自身生效），且无视{{异常效果|孤立|color=cyan}}
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=3
 |名称=精准狙击镜
 |售价=2
-|效果=【基础】攻击距离自身3格及以上的目标时，伤害提高30%<br>{{color|#b78000|【进阶】攻击距离自身3格及以上的目标时，伤害提高50%}}
+|效果=【基础】'''{{修正lite|'''对距离自身超过3格的目标造成伤害时'''|原文=攻击距离自身3格及以上的目标时|原因=6}}'''，伤害提高30%<br>{{color|#b78000|【进阶】'''{{修正lite|'''对距离自身超过3格的目标造成伤害时'''|原文=攻击距离自身3格及以上的目标时|原因=6}}'''，伤害提高{{发光|#b78000|50%|1|文本颜色=white}}}}
 |描述=一个属于精准之人的狙击镜。<br>“定住身形，盯紧目标，钉死敌人。”
+|备注=※多个精准狙击镜间效果乘算；判断时，以双方中点间直线距离＞3为准。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=3
 |名称=炎国短刀
 |售价=2
-|效果=【基础】每开启一次技能，获得5%的攻击力加成（最多叠加10次）<br>{{color|#b78000|【进阶】每开启一次技能，获得8%的攻击力加成（最多叠加10次）}}
+|效果=【基础】每开启一次技能，获得5%的攻击力加成（最多叠加10次）<br>{{color|#b78000|【进阶】每开启一次技能，获得{{发光|#b78000|8%|1|文本颜色=white}}的攻击力加成（最多叠加10次）}}
 |描述=一把曾在炎国的江湖上铲除不义的短刀。<br>“拔刀之前，先想清楚是否值得。拔出刀后，就不可再犹豫。”
+|备注=※每一把炎国短刀提供的攻击力加成单独处理。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=3
 |名称=迅捷作战粮
 |售价=2
-|效果=【基础】部署时，获得3点技力；每有一个同盟约的其他干员，额外获得3点技力<br>{{color|#b78000|【进阶】部署时，获得6点技力；每有一个同盟约的其他干员，额外获得6点技力}}
+|效果=【基础】部署时，获得3点技力；每有一个同盟约的其他干员，额外获得3点技力<br>{{color|#b78000|【进阶】部署时，获得{{发光|#b78000|6点|1|文本颜色=white}}技力；每有一个同盟约的其他干员，额外获得{{发光|#b78000|6点|1|文本颜色=white}}技力}}
 |描述=一份属于迅捷之人的作战粮。<br>“它的作用是提供能量，不是满足口腹之欲。”
+|备注=※获得技力效果无视{{异常效果|阻回|color=cyan}}
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=3
 |名称=歌利亚头盔
 |售价=2
-|效果=【基础】生命上限+25%；部署时若身前一格没有其他干员，生命上限额外+15%<br>{{color|#b78000|【进阶】生命上限+45%；部署时若身前一格没有其他干员，生命上限额外+25%}}
+|效果=【基础】生命上限+25%；部署时若身前一格没有其他干员，生命上限额外+15%<br>{{color|#b78000|【进阶】生命上限{{发光|#b78000|+45%|1|文本颜色=white}}；部署时若身前一格没有其他干员，生命上限额外{{发光|#b78000|+25%|1|文本颜色=white}}}}
 |描述=“锅炉工先生经常看着这个头盔发呆，他在想什么呢？”
 }}
 {{:卫戍协议/道具
@@ -1938,7 +2119,7 @@
 |等阶=3
 |名称=阿戈尔重刃
 |售价=2
-|效果=【基础】攻击力+40%，攻击速度-10<br>{{color|#b78000|【进阶】攻击力+60%，攻击速度-10}}
+|效果=【基础】攻击力+40%，攻击速度-10<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+60%|1|文本颜色=white}}，攻击速度-10}}
 |描述=一把曾在阿戈尔的漩涡里击碎浪涛的重刃。<br>“直面那些你必将战胜的目标，证明你比它们更强大。”
 }}
 {{:卫戍协议/道具
@@ -1946,23 +2127,25 @@
 |等阶=3
 |名称=奥术法阵
 |售价=1
-|效果=【基础】法术抗性+20，攻击使目标失去特殊能力5秒<br>{{color|#b78000|【进阶】法术抗性+30，攻击使目标失去特殊能力5秒}}
+|效果=【基础】法术抗性+20，攻击使目标失去特殊能力5秒<br>{{color|#b78000|【进阶】法术抗性{{发光|#b78000|+30|1|文本颜色=white}}，攻击使目标失去特殊能力5秒}}
 |描述=“赶紧把术师们派到战场上去！”
+|备注=※于每次输出伤害时对目标施加{{异常效果|沉默|color=cyan}}（晚于伤害计算）。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=3
 |名称=坚固维式重锤
 |售价=2
-|效果=【基础】攻击力+25%；首次受到致命伤害时生命值不低于1，持续8秒<br>{{color|#b78000|【进阶】攻击力+45%；首次受到致命伤害时生命值不低于1，持续8秒}}
+|效果=【基础】攻击力+25%；首次受到致命伤害时生命值不低于1，持续8秒<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+45%|1|文本颜色=white}}；首次受到致命伤害时生命值不低于1，持续8秒}}
 |描述=一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的质地更硬。<br>“用同样的铁与火，去终结那场战争。”
+|备注=※触发效果的8秒内，干员持有{{异常效果|不死|color=cyan}}；已持有{{异常效果|不死|color=cyan}}的情况下不会触发此装备。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=3
 |名称=加速维式重锤
 |售价=2
-|效果=【基础】攻击力+25%；攻击速度+30<br>{{color|#b78000|【进阶】攻击力+45%；攻击速度+30}}
+|效果=【基础】攻击力+25%；攻击速度+30<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+45%|1|文本颜色=white}}；攻击速度+30}}
 |描述=一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的势头更猛。<br>“用同样的铁与火，去终结那场战争。”
 }}
 {{:卫戍协议/道具
@@ -1970,15 +2153,16 @@
 |等阶=3
 |名称=突袭手雷
 |售价=1
-|效果=【基础】每次部署后的10秒内，攻击时使目标晕眩2秒<br>{{color|#b78000|【进阶】每次部署后的15秒内，攻击时使目标晕眩2秒}}
+|效果=【基础】每次部署后的10秒内，攻击时使目标晕眩2秒<br>{{color|#b78000|【进阶】每次部署后的{{发光|#b78000|15秒|1|文本颜色=white}}内，攻击时使目标晕眩2秒}}
 |描述=一枚属于突袭之人的手雷。<br>“就是现在！！！”
+|备注=※此装备的效果无法作为{{特殊机制|影子装备|color=cyan}}生效
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=3
 |名称=驮兽储蓄罐
 |售价=3
-|效果=【基础】装备时销毁，并随机获得1~6资金<br>{{color|#b78000|【进阶】装备时销毁，并随机获得2~12资金}}
+|效果=【基础】装备时销毁，并随机获得1~6资金<br>{{color|#b78000|【进阶】装备时销毁，并随机获得{{发光|#b78000|2~12资金|1|文本颜色=white}}}}
 |描述=“不忍心打碎它的人太多，结果他们只能让钱永远存在里面了。”
 }}
 {{:卫戍协议/道具
@@ -1986,30 +2170,34 @@
 |等阶=3
 |名称=乌萨斯呼吸器
 |售价=2
-|效果=【基础】阻挡数+1，攻击力+20%，每次再部署时上述加成效果叠加（最多叠加2次）<br>{{color|#b78000|【进阶】阻挡数+1，攻击力+30%，每次再部署时上述加成效果叠加（最多叠加3次）}}
+|效果=【基础】阻挡数+1，攻击力+20%，每次再部署时上述加成效果叠加（最多叠加2次）<br>{{color|#b78000|【进阶】阻挡数+1，攻击力{{发光|#b78000|+30%|1|文本颜色=white}}，每次再部署时上述加成效果叠加（最多叠加{{发光|#b78000|3次|1|文本颜色=white}}）}}
 |描述=一款为乌萨斯军队配发的标准化呼吸器。 “据说长期使用会让你免疫血腥和铁锈的味道。”
+|备注=※装备效果作为{{特殊机制|影子装备|color=cyan}}生效时，此效果不再考虑再部署次数（相当于仅有阻挡数+1与攻击力+20%/+30%的效果）。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=3
 |名称=多功能补剂
 |售价=2
-|效果=【基础】携带者每次造成伤害时，自身所属已激活盟约临时层数+1（每场战斗最多叠加12层）<br>{{color|#b78000|【进阶】携带者每次造成伤害时，自身所属已激活盟约临时层数+2（每场战斗最多叠加24层）}}
+|效果=【基础】携带者每次造成伤害时，自身所属已激活盟约临时层数+1（每场战斗最多叠加12层）<br>{{color|#b78000|【进阶】携带者每次造成伤害时，自身所属已激活盟约临时层数{{发光|#b78000|+2|1|文本颜色=white}}（每场战斗最多叠加{{发光|#b78000|24层|1|文本颜色=white}}）}}
 |描述=“虽然它被批准进入市场的原因依然是个谜，但效果是毋庸置疑的。”
+|备注=※于每次输出伤害时触发效果；装备的临时层数获得可叠加，但临时层数上限不可叠加（存疑）
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=3
 |名称=伊比利亚骨刺刀
 |售价=2
-|效果=【基础】携带者每次造成伤害时，额外造成1次相当于自身攻击力25%的法术伤害<br>{{color|#b78000|【进阶】携带者每次造成伤害时，额外造成2次相当于自身攻击力25%的法术伤害}}
+|效果=【基础】携带者每次造成伤害时，额外造成1次相当于自身攻击力25%的法术伤害<br>{{color|#b78000|【进阶】携带者每次造成伤害时，额外造成{{发光|#b78000|2次|1|文本颜色=white}}相当于自身攻击力25%的法术伤害}}
 |描述=一柄在海上和盐漠里都征战过多年的砍刀。 “能在船舷上砍出豁口，自然也能劈开敌人的骨头。”
+|备注=※此装备仅能在干员造成非附加伤害的情况下额外造成伤害，额外造成的伤害也是法术附加伤害。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=3
 |名称=定期存折
 |售价=2
+|角标={{#var:nomerge}}
 |效果=【基础&进阶】装备时销毁，获得0资金（持有时每回合+1）
 |描述=“风险最小化不是保守，而是稳健与希望的同义词。”
 }}
@@ -2018,14 +2206,17 @@
 |等阶=3
 |名称=不退者之盾
 |售价=2
+|角标={{#var:nomerge}} {{#var:mergenew}}
 |效果=【基础&进阶】免疫晕眩、冻结等特殊状态，{{color|orange|若与“不退者力场”同时持有则组合为“不退者卫护系统”}}
 |描述=“将敌对力量阻隔在外。”
+|备注=※携带时，持有{{异常效果|冻结|免疫|color=cyan}}、{{异常效果|沉默|免疫|color=cyan}}、{{异常效果|晕眩|免疫|color=cyan}}、{{异常效果|浮空|免疫|color=cyan}}、{{异常效果|沉睡|免疫|color=cyan}}（对{{异常效果|小睡|color=cyan}}无效）。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=4
 |名称=寻呼模块
 |售价=4
+|角标={{#var:nomerge}}
 |效果=【基础&进阶】装备时销毁，在调度中心出现至多3名拥有该干员第一盟约的干员，免费获取其中1名（不高于当前调度中心等级）
 |描述=“呼叫调度中心，呼叫调度中心，我们已准备好接收指令。”
 }}
@@ -2034,23 +2225,25 @@
 |等阶=4
 |名称=蜂鸣器
 |售价=1
-|效果=【基础】更容易受到攻击，生命上限+40%<br>{{color|#b78000|【进阶】更容易受到攻击，生命上限+60%}}
+|效果=【基础】更容易受到攻击，生命上限+40%<br>{{color|#b78000|【进阶】更容易受到攻击，生命上限{{发光|#b78000|+60%|1|文本颜色=white}}}}
 |描述=“你们去救伤员，我来对付这些混蛋！”
+|备注=※携带者嘲讽等级+1
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=4
 |名称=伪装服
 |售价=1
-|效果=【基础】首次受到伤害后获得隐匿，持续15秒<br>{{color|#b78000|【进阶】首次受到伤害后获得隐匿，持续25秒}}
+|效果=【基础】首次受到伤害后获得隐匿，持续15秒<br>{{color|#b78000|【进阶】首次受到伤害后获得隐匿，持续{{发光|#b78000|25秒|1|文本颜色=white}}}}
 |描述=“我会让你们记住这份教训，我将让你们永远对暗处怀有恐惧。”
+|备注=※傀儡师切换形态后可再次触发装备效果
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=4
 |名称=卡西米尔竞技旗
 |售价=2
-|效果=【基础】部署后15秒内造成的伤害提升至135%，随后逐渐衰减<br>{{color|#b78000|【进阶】部署后15秒内造成的伤害提升至160%，随后逐渐衰减}}
+|效果=【基础】部署后15秒内造成的伤害提升至135%，随后逐渐衰减<br>{{color|#b78000|【进阶】部署后15秒内造成的伤害提升至{{发光|#b78000|160%|1|文本颜色=white}}，随后逐渐衰减}}
 |描述=一面代表卡西米尔骑士竞技的旗帜。 “看见它仿佛就能听到山呼海啸般的助威声。”
 }}
 {{:卫戍协议/道具
@@ -2058,7 +2251,7 @@
 |等阶=4
 |名称=灼燃维式重锤
 |售价=2
-|效果=【基础】攻击力+30%；造成法术伤害时附带相当于10%伤害的灼燃损伤<br>{{color|#b78000|【进阶】攻击力+50%；造成法术伤害时附带相当于10%伤害的灼燃损伤}}
+|效果=【基础】攻击力+30%；造成法术伤害时附带相当于10%伤害的灼燃损伤<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+50%|1|文本颜色=white}}；造成法术伤害时附带相当于10%伤害的灼燃损伤}}
 |描述=一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的火焰更旺。<br>“用同样的铁与火，去终结那场战争。”
 }}
 {{:卫戍协议/道具
@@ -2066,7 +2259,7 @@
 |等阶=4
 |名称=护盾无人机
 |售价=2
-|效果=【基础】治疗时有10%概率使目标获得1层护盾（最多1层）<br>{{color|#b78000|【进阶】治疗时有15%概率使目标获得1层护盾（最多1层）}}
+|效果=【基础】治疗时有10%概率使目标获得1层护盾（最多1层）<br>{{color|#b78000|【进阶】治疗时有{{发光|#b78000|15%|1|文本颜色=white}}概率使目标获得1层护盾（最多1层）}}
 |描述=“你可以用它来挡住一些攻击，它并不介意。”
 }}
 {{:卫戍协议/道具
@@ -2074,23 +2267,25 @@
 |等阶=4
 |名称=M3茧甲
 |售价=2
-|效果=【基础】战斗阶段被击倒时立刻复活（一场战斗仅1次）<br>{{color|#b78000|【进阶】战斗阶段被击倒时立刻复活（一场战斗仅2次）}}
+|效果=【基础】战斗阶段被击倒时立刻复活（一场战斗仅1次）<br>{{color|#b78000|【进阶】战斗阶段被击倒时立刻复活（一场战斗仅{{发光|#b78000|2次|1|文本颜色=white}}）}}
 |描述=“她听懂了你说的那句谢谢，她很高兴能救下你。”
+|备注=※多个M3茧甲效果间不可叠加（即使为{{特殊机制|影子装备|color=cyan}}）。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=4
 |名称=莱塔尼亚小鼓
 |售价=2
-|效果=【基础】携带者攻击范围内每次有单位被击倒时回复2技力<br>{{color|#b78000|【进阶】携带者攻击范围内每次有单位被击倒时回复4技力}}
+|效果=【基础】携带者攻击范围内每次有单位被击倒时回复2技力<br>{{color|#b78000|【进阶】携带者攻击范围内每次有单位被击倒时回复{{发光|#b78000|4技力|1|文本颜色=white}}}}
 |描述=一面莱塔尼亚乐团里常见的小军鼓。 “二四反拍，行进式，哦，是法术能量要爆发出来了。”
+|备注=※可触发的单位包括敌方和我方；单位因坠落而死亡时也可触发效果。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=4
 |名称=谢拉格不融冰
 |售价=2
-|效果=【基础】造成伤害时有12%概率对目标施加1.5秒的寒冷<br>{{color|#b78000|【进阶】造成伤害时有20%概率对目标施加1.5秒的寒冷}}
+|效果=【基础】造成伤害时有12%概率对目标施加1.5秒的寒冷<br>{{color|#b78000|【进阶】造成伤害时有{{发光|#b78000|20%|1|文本颜色=white}}概率对目标施加1.5秒的寒冷}}
 |描述="一块曾在谢拉格的山峰上见证日月升落的不融冰。<br>“让自己冷静下来，如同冰川，不可被撼动，却能摧毁一切。”"
 }}
 {{:卫戍协议/道具
@@ -2098,15 +2293,16 @@
 |等阶=4
 |名称=可靠怀表
 |售价=2
-|效果=【基础】携带者技能开启所需技力-20%，但技能期间攻击速度-25%<br>{{color|#b78000|【进阶】携带者技能开启所需技力-40%，但技能期间攻击速度-25%}}
+|效果=【基础】携带者技能开启所需技力-20%，但技能期间攻击速度-25%<br>{{color|#b78000|【进阶】携带者技能开启所需技力{{发光|#b78000|-40%|1|文本颜色=white}}，但技能期间攻击速度-25%}}
 |描述=“我就说怎么感觉最近时间过得这么快。”
+|备注=※攻击速度降低效果的算法为直接乘算；每个单位只能享受一次可靠怀表的技力降低效果（即使为{{特殊机制|影子装备|color=cyan}}），但攻击速度降低可叠加
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=4
 |名称=一次性促销券
 |售价=2
-|效果=【基础】装备时销毁，在调度中心出现3件装备，免费获取其中1件（不高于当前调度中心等级）<br>{{color|#b78000|【进阶】装备时销毁，在调度中心出现6件装备，免费获取其中2件（不高于当前调度中心等级）}}
+|效果=【基础】装备时销毁，在调度中心出现3件装备，免费获取其中1件（不高于当前调度中心等级）<br>{{color|#b78000|【进阶】装备时销毁，在调度中心出现{{发光|#b78000|6件|1|文本颜色=white}}装备，免费获取其中{{发光|#b78000|2件|1|文本颜色=white}}（不高于当前调度中心等级）}}
 |描述=“别再问清仓甩卖是真心话还是经营手段了。”
 }}
 {{:卫戍协议/道具
@@ -2114,38 +2310,46 @@
 |等阶=4
 |名称=驱逐者警棍
 |售价=2
+|角标={{#var:nomerge}} {{#var:mergenew}}
 |效果=【基础&进阶】携带者对受到晕眩、冻结、恐惧等异常效果影响的敌人造成的伤害提升30%，{{color|orange|若与“驱逐者瓦斯”同时持有则组合为“驱逐者防暴装备”}}
 |描述=“皮肤与骨骼的叠加痛苦。”
+|备注=※实际检测对方是否持有[[可抵抗状态|{{color|cyan|可抵抗状态}}]]，与异常效果无关。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=4
 |名称=动能单手弩
 |售价=2
+|角标={{#var:nomerge}} {{#var:mergenew}}
 |效果=【基础&进阶】造成伤害时有30%概率使该次攻击力提升至130%；{{color|orange|若与“动能加速器”同时持有则组合为“动能轰击弩”}}
 |描述=“对射击行为的重构。”
+|备注=※于计算伤害时提高攻击力倍率，预计算伤害无法享受此效果。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=4
 |名称=汲取者之喙
 |售价=2
+|角标={{#var:nomerge}} {{#var:mergenew}}
 |效果=【基础&进阶】每次造成伤害时回复相当于造成伤害5%的生命值；{{color|orange|若与“汲取者之心”同时持有则组合为“汲取者之镰”}}
 |描述=“收获与采集的愉悦。”
+|备注=※产生的回复效果来源于装备者自身，且无视{{异常效果|禁疗|color=cyan}}
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=5
 |名称=双模机械臂
 |售价=3
-|效果=【基础】攻击力+30%，自身造成物理和法术伤害时，伤害类型转化为弱点伤害<br>{{color|#b78000|【进阶】攻击力+50%，自身造成物理和法术伤害时，伤害类型转化为弱点伤害}}
+|效果=【基础】攻击力+30%，自身造成物理和法术伤害时，伤害类型转化为弱点伤害<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+50%|1|文本颜色=white}}，自身造成物理和法术伤害时，伤害类型转化为弱点伤害}}
 |描述=“是的，这台设备能帮上你不小的忙，但要获得胜利，还是得靠你自己。”
+|备注=※预计算伤害无法受益于弱点伤害机制。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=5
 |名称=信标
 |售价=3
+|角标={{#var:nomerge}}
 |效果=【基础&进阶】装备时目标干员和本装备销毁，在调度中心出现2名与目标干员同等阶的干员，免费获取其中1名<br>{{color|orange|若在同盟模拟中且存在其他队友，下个休整期向相应盟约人数最多的队友发送1个原干员}}<br>{{color|#727272|相应盟约人数相同则随机发送<br>无法装备给自编干员}}
 }}
 {{:卫戍协议/道具
@@ -2153,6 +2357,7 @@
 |等阶=5
 |名称=拟态物质
 |售价=4
+|角标={{#var:nomerge}}
 |效果=【基础&进阶】装备时销毁，若已拥有至少2名该初始干员，则再获得1名该初始干员；否则随机获得1名同阶干员
 |描述=“这是一份礼物，你可以让它变成任何你想要的样子。”
 }}
@@ -2161,7 +2366,7 @@
 |等阶=5
 |名称=博士投影
 |售价=5
-|效果=【基础】装备后下个回合开始时销毁，并使该干员晋升为精锐干员<br>{{color|#b78000|【进阶】装备时销毁，立即使该干员晋升为精锐干员}}
+|效果=【基础】装备后下个回合开始时销毁，并使该干员晋升为精锐干员<br>{{color|#b78000|【进阶】{{发光|#b78000|装备时销毁，立即|1|文本颜色=white}}使该干员晋升为精锐干员}}
 |描述=“仔细听，博士正在布置任务。”
 }}
 {{:卫戍协议/道具
@@ -2169,6 +2374,7 @@
 |等阶=5
 |名称=天马之盔
 |售价=3
+|角标={{#var:nomerge}} {{#var:mergenew}}
 |效果=【基础&进阶】生命上限+60%，{{color|orange|若与“天马之枪”同时持有则组合为“天马之耀”}}
 |描述=“见证过无数勇士与英豪的诞生。”
 }}
@@ -2177,15 +2383,16 @@
 |等阶=5
 |名称=电流维式重锤
 |售价=2
-|效果=【基础】攻击力+30%；造成伤害时有5%概率使目标获得1层麻痹，且对麻痹的敌人造成伤害时无视其30%防御和法术抗性<br>{{color|#b78000|【进阶】攻击力+50%；造成伤害时有5%概率使目标获得1层麻痹，且对麻痹的敌人造成伤害时无视其30%防御和法术抗性}}
+|效果=【基础】攻击力+30%；造成伤害时有5%概率使目标获得1层麻痹，且对麻痹的敌人造成伤害时无视其30%防御和法术抗性<br>{{color|#b78000|【进阶】攻击力{{发光|#b78000|+50%|1|文本颜色=white}}；造成伤害时有5%概率使目标获得1层麻痹，且对麻痹的敌人造成伤害时无视其30%防御和法术抗性}}
 |描述=一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的能量更强。 “用同样的铁与火，去终结那场战争。”
+|备注=※干员每次计算伤害时，若目标持有{{异常效果|麻痹|color=cyan}}，则更新装备效果的物理贯穿（百分比）与法术贯穿（百分比），计算后清除该加成；预计算伤害始终无法享受此效果。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=5
 |名称=佣兵名牌
 |售价=2
-|效果=【基础】每有一种激活的盟约，使携带者攻击力+6%、生命上限+6%（最多叠加8次）<br>{{color|#b78000|【进阶】每有一种激活的盟约，使携带者攻击力+12%、生命上限+12%（最多叠加8次）}}
+|效果=【基础】每有一种激活的盟约，使携带者攻击力+6%、生命上限+6%（最多叠加8次）<br>{{color|#b78000|【进阶】每有一种激活的盟约，使携带者攻击力{{发光|#b78000|+12%|1|文本颜色=white}}、生命上限{{发光|#b78000|+12%|1|文本颜色=white}}（最多叠加8次）}}
 |描述=“老实说吧，我们的人员更偏向于……在更多元化的环境下作战。”
 }}
 {{:卫戍协议/道具
@@ -2193,6 +2400,7 @@
 |等阶=5
 |名称=人事部记录
 |售价=3
+|角标={{#var:nomerge}}
 |效果=【基础&进阶】装备时销毁，立刻特殊刷新1次调度中心，优先出现拥有该干员第一盟约的干员（不高于当前调度中心等级）
 |描述=“你正是我们需要的人才。”
 }}
@@ -2201,14 +2409,16 @@
 |等阶=5
 |名称=瓶装烈性反应
 |售价=2
-|效果=【基础】携带者对处于元素爆发状态的敌人造成的伤害额外增加30%<br>{{color|#b78000|【进阶】携带者对处于元素爆发状态的敌人造成的伤害额外增加50%}}
+|效果=【基础】携带者对处于元素爆发状态的敌人造成的伤害额外增加30%<br>{{color|#b78000|【进阶】携带者对处于元素爆发状态的敌人造成的伤害额外增加{{发光|#b78000|50%|1|文本颜色=white}}}}
 |描述=“被里面的东西打到的话可不是只是不舒服而已。”
+|备注=※多个瓶装烈性反应间效果累乘。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=5
 |名称=不退者力场
 |售价=3
+|角标={{#var:nomerge}} {{#var:mergenew}}
 |效果=【基础&进阶】阻挡数+2，每阻挡一个单位自身生命上限和防御力提升20%，{{color|orange|若与“不退者之盾”同时持有则组合为“不退者卫护系统”}}
 |描述=“将邪恶能量消弭于内。”
 }}
@@ -2217,22 +2427,27 @@
 |等阶=5
 |名称=驱逐者瓦斯
 |售价=3
+|角标={{#var:nomerge}} {{#var:mergenew}}
 |效果=【基础&进阶】携带者攻击范围内的敌人受到的晕眩、冻结、恐惧等异常状态影响时间提高100%，{{color|orange|若与“驱逐者警棍”同时持有则组合为“驱逐者防暴装备”}}
 |描述=“物理和精神的双重冲击。”
+|备注=※装备效果为提高攻击范围内敌人的[[数值范围|{{color|cyan|一减状态抵抗率}}]]（直接乘算，光环效果），同名效果（“驱逐者瓦斯”/“驱逐者防暴装备”）间不可叠加。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=5
 |名称=投机骰子
 |售价=3
+|角标={{#var:nomerge}}
 |效果=【基础&进阶】装备时销毁，从3个指令中选择1个替换当前指令
 |描述=“科学的训练方法固然重要，但有时候运气才是左右战局的关键。”
+|备注=※仅替换指令，不会替换策略<br>※不会随机到未解锁版本的无效指令（即使目前不满足解锁条件）；选择溃心领域指令时，自动根据当前回合数更换为相应等级的溃心领域指令。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=6
 |名称=天马之枪
 |售价=3
+|角标={{#var:nomerge}} {{#var:mergenew}}
 |效果=【基础&进阶】攻击力+50%，{{color|orange|若与“天马之盔”同时持有则组合为“天马之耀”}}
 |描述=“造就了无数血肉与精神的溃散。”
 }}
@@ -2241,6 +2456,7 @@
 |等阶=6
 |名称=人事部文档
 |售价=4
+|角标={{#var:nomerge}}
 |效果=【基础&进阶】装备时销毁，最大可部署人数变为9
 |描述=“新来的这家伙肯定能帮上忙，不是吗？”
 }}
@@ -2249,14 +2465,36 @@
 |等阶=6
 |名称=变形同构体
 |售价=3
+|角标={{#var:nomerge}}
 |效果=【基础&进阶】携带者获得额外盟约（由另一件携带装备而定）<br>{{color|#727272|具体对应关系可在模拟中查看本装备天赋栏}}
 |描述=“变形者集群，我们早已见识到了你都能做到些什么……”
+|备注={{简易折叠|id=Transformation|折叠文字='''额外盟约对应关系'''|内容=<poem>“炎国短刀”→【炎】盟约
+“维式重锤”系列装备→【维多利亚】盟约
+“阿戈尔重刃”→【阿戈尔】盟约
+“萨尔贡浓茶”→【萨尔贡】盟约
+“伊比利亚骨刺刀”→【伊比利亚】盟约
+“莱塔尼亚小鼓”→【莱塔尼亚】盟约
+“谢拉格不融冰”→【谢拉格】盟约
+“乌萨斯呼吸器”→【乌萨斯】盟约
+“卡西米尔竞技旗”→【卡西米尔】盟约
+“叙拉古正装”→【叙拉古】盟约
+“精准狙击镜”→【精准】盟约
+“突袭手雷”→【突袭】盟约
+“坚守盾牌”→【坚守】盟约
+“不屈弹射器”→【不屈】盟约
+“迅捷作战粮”→【迅捷】盟约
+“灵巧涡轮手套”→【灵巧】盟约
+“奥术法阵”→【奥术】盟约
+“聚合急救箱”→【聚合】盟约</poem>
+<div class="mw-customtoggle-Transformation mw-collapsible mw-collapsed" style="padding: 4px 10px; background: #bdbdbd; max-width: 1000px;" id="mw-customcollapsible-Transformation">'''收起''' {{mdi|chevron-up}}</div>}}
+|备注=※此装备的效果无法作为{{特殊机制|影子装备|color=cyan}}生效
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=6
 |名称=动能加速器
 |售价=3
+|角标={{#var:nomerge}} {{#var:mergenew}}
 |效果=【基础&进阶】每次攻击或治疗时攻击速度+2（最高60层）；{{color|orange|若与“动能单手弩”同时持有则组合为“动能轰击弩”}}
 |描述=“对速度本质的求索。”
 }}
@@ -2265,6 +2503,7 @@
 |等阶=6
 |名称=汲取者之心
 |售价=3
+|角标={{#var:nomerge}} {{#var:mergenew}}
 |效果=【基础&进阶】攻击力+30%，攻击速度+30，每秒流失1%最大生命值（不会降至0）；{{color|orange|若与“汲取者之喙”同时持有则组合为“汲取者之镰”}}
 |描述=“汲取与吸收的渴望。”
 }}
@@ -2273,51 +2512,111 @@
 |等阶=6
 |名称=终极维式重锤
 |售价=3
+|角标={{#var:nomerge}}
 |效果=【基础&进阶】携带者获得当前场上所有维式重锤特殊效果，且每有一种带有特殊效果的维式重锤自身攻击力额外+20%
 |描述=一柄曾在维多利亚的工厂内铸造和平的重锤，如今它已被打造成至臻之形。 “用同样的铁与火，去终结那场战争。”
+|备注=※获得“所有维式重锤特殊效果”的方式为：若场上有任何干员装备着维式重锤，自身获得对应的装备特殊效果（不包括数据加成）。<br>※上述效果不属于{{特殊机制|影子装备|color=cyan}}机制，且可能与该机制有所冲突。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=6
 |名称=不退者卫护系统
 |售价=6
+|角标={{#var:nomerge}}
 |效果=【基础&进阶】免疫晕眩、冻结等特殊状态，阻挡数+2，每阻挡一个单位自身生命上限和防御力提升20%；{{color|orange|携带者开启技能时对自身周围范围内敌人产生一次诱导，持续3秒}}
 |描述=“愿你成为在战场上，直至最后也能骄傲站立着的传奇。”
+|备注=※携带时，持有{{异常效果|冻结|免疫|color=cyan}}、{{异常效果|沉默|免疫|color=cyan}}、{{异常效果|晕眩|免疫|color=cyan}}、{{异常效果|浮空|免疫|color=cyan}}、{{异常效果|沉睡|免疫|color=cyan}}（对{{异常效果|小睡|color=cyan}}无效）。<br>※每次技能开启时，对半径1.5（碰撞判定，存疑）内的所有敌方单位施加3秒的{{特殊机制|源向诱导|color=cyan}}
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=6
 |名称=动能轰击弩
 |售价=6
+|角标={{#var:nomerge}}
 |效果=【基础&进阶】造成伤害时有30%概率使攻击力提升至130%；每次攻击后攻击速度+2（最高60层），{{color|orange|攻击速度叠加达到上限后每次攻击时有30%概率对攻击范围内随机敌人造成自身攻击力100%的范围物理伤害}}
 |描述=“决定一场战斗走向的，也许就是一支精准命中的弩箭。”
+|备注=※于计算伤害时提高攻击力倍率，预计算伤害无法享受攻击力倍率效果。<br>※“叠加到上限”指此装备效果的层数达到上限，作为{{特殊机制|影子装备|color=cyan}}时每个单位独立处理。
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=6
 |名称=汲取者之镰
 |售价=6
+|角标={{#var:nomerge}}
 |效果=【基础&进阶】攻击力+30%，攻击速度+30，每秒流失1%最大生命值（不会降至0），每次造成伤害时回复相当于造成伤害5%的生命值；{{color|orange|携带者处于技能期间时上述效果翻倍且自身无法被治疗}}
 |描述=“掠夺与占有的冲动。”
+|备注=※产生的回复效果来源于装备者自身，且无视{{异常效果|禁疗|color=cyan}}<br>※技能期间，获得{{异常效果|禁疗|color=cyan}}
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=6
 |名称=驱逐者防暴装备
 |售价=6
+|角标={{#var:nomerge}}
 |效果=【基础&进阶】携带者攻击范围内的敌人受到的晕眩、冻结、恐惧等异常状态影响时间提高100%，且对受这类异常状态影响的敌人造成伤害提升30%；{{color|orange|携带者处于技能期间时，每次施加这类异常状态时有50%概率将其传递给附近另一名敌人}}
 |描述=“能让人一瞬间就陷入失能的究极非杀伤性武器。”
+|备注=※装备前半段效果为提高攻击范围内敌人的[[数值范围|{{color|cyan|一减状态抵抗率}}]]（直接乘算，光环效果），同名效果（“驱逐者瓦斯”/“驱逐者防暴装备”）间不可叠加。<br>※增伤效果实际检测对方是否持有[[可抵抗状态|{{color|cyan|可抵抗状态}}]]，与异常效果无关。<br>※携带者技能期间，将会为全场敌方单位施加【防暴】（效果不可叠加）：每当携带者对该敌人成功了施加包含{{异常效果|晕眩|color=cyan}}/{{异常效果|寒冷|color=cyan}}/{{异常效果|冻结|color=cyan}}/{{异常效果|恐惧|color=cyan}}/{{异常效果|诱导|color=cyan}}/{{异常效果|麻痹|color=cyan}}/{{异常效果|缚地|color=cyan}}的buff时，都有概率触发传递效果；成功触发传递效果时，根据该Buff携带的异常效果，为1.0半径（中点判定）内的另一名随机敌方单位创建下述对应的一个Buff（同时存在多个异常状态时，按下述顺序为优先级创建）：晕眩→3秒晕眩Buff；恐惧→3秒恐惧Buff；诱导→3秒{{特殊机制|源向诱导|color=cyan}}Buff；寒冷/冻结→3秒寒冷Buff；麻痹→一层麻痹；缚地→3秒{{特殊机制|可抵抗缚地|color=cyan}}
 }}
 {{:卫戍协议/道具
 |类型=装备
 |等阶=6
 |名称=天马之耀
 |售价=6
+|角标={{#var:nomerge}}
 |效果=【基础&进阶】生命上限+60%，{{color|orange|每秒恢复8%最大生命值}}；攻击力+50%，{{color|orange|造成伤害时额外造成攻击力30%真实伤害}}
 |描述=“代表着无数光辉与英勇的故事。”
+|备注=※此装备仅在造成非附加伤害的情况下额外造成伤害，且产生的伤害为真实附加伤害。
 }}
 
+<!-- 卫戍协议·规程/PRTS盟约记录 · revision 455679 · 2026-11-30T03:09:29Z -->
+在此查看由PRTS整理的各项《卫戍协议·规程》相关内容集合：
+* 记录了防守方（我方）盟约的'''[[卫戍协议·规程/PRTS盟约记录/盟约报告|S.W.E.E.P.盟约报告]]'''。
+* 记录了防守方（我方）策略的'''[[卫戍协议·规程/PRTS盟约记录/策略报告|S.W.E.E.P.策略报告]]'''。
+* 记录了进攻方（敌方）的'''[[卫戍协议·规程/PRTS盟约记录/敌方资料|敌方资料]]'''。
+* 记录了物资调配处选调的干员的'''[[卫戍协议·规程/PRTS盟约记录/干员数据库|干员数据库]]'''。
+* 记录了机变阶段敌人轮选与联合增益/减益的'''[[卫戍协议·规程/PRTS盟约记录/机变阶段|机变阶段]]'''。
+* 记录了物资调配处投放的装备的'''[[卫戍协议·规程/PRTS盟约记录/装备数据库|装备数据库]]'''。
+* 记录了模拟中出现的播报文本的'''[[卫戍协议·规程/PRTS盟约记录#战地广播|战地广播]]'''。
+* 记载了在本次活动过场界面中出现的所有特殊提示文本的'''[[卫戍协议·规程/PRTS盟约记录#专属贴士|专属贴士]]'''。
+
 == 战地广播 ==
+{| class="wikitable fullline" style="width:80%; text-align:center; white-space:normal; display:table;"
+|-
+<!-- 
+|{{color|#2da186|''×××#0000''博士}}对敌方领袖造成的伤害超过20%!
+|-
+|{{color|#2da186|''×××#0000''博士}}对敌方领袖造成的伤害超过50%!
+|-
+|{{color|#2da186|''×××#0000''博士}}对敌方领袖造成的伤害超过80%!
+|-
+|{{color|#2da186|''×××#0000''博士}}完美作战！
+|-
+|{{color|#2da186|''×××#0000''博士}}将调度中心等级提升为2级
+|-
+|{{color|#2da186|''×××#0000''博士}}将调度中心等级提升为3级
+|-
+|{{color|#2da186|''×××#0000''博士}}将调度中心等级提升为4级
+|-
+|{{color|#2da186|''×××#0000''博士}}将调度中心等级提升为5级
+|-
+|{{color|#2da186|''×××#0000''博士}}将调度中心等级提升为6级
+|-
+|{{color|#2da186|''×××#0000''博士}}的''××''干员晋升为精锐
+|-
+-->
+|{{color|#2da186|''×××#0000''博士}}给你回复了''××''点目标生命值
+|-
+|{{color|#2da186|''×××#0000''博士}}给你赠送了''××××''
+<!-- 不知道是不是真的会出现，暂且不展示吧
+|-
+|{{color|#2da186|''×××#0000''博士}}的''××''干员造成的伤害量达到200000
+|-
+|{{color|#2da186|''×××#0000''博士}}的''××''干员造成的伤害量达到500000
+|-
+|{{color|#2da186|''×××#0000''博士}}的''××''干员造成的伤害量达到1000000
+-->
+|}
+本赛季起，部分原本位于屏幕上方的播报内容转移至界面左侧的信息栏，这些图标等价于下述的播报内容。
 {| class="wikitable fullline" style="width:80%; text-align:center; white-space:normal; display:table;"
 |-
 |{{color|#2da186|''×××#0000''博士}}对敌方领袖造成的伤害超过20%!
@@ -2340,17 +2639,6 @@
 |-
 |{{color|#2da186|''×××#0000''博士}}的''××''干员晋升为精锐
 |-
-|{{color|#2da186|''×××#0000''博士}}给你回复了''××''点目标生命值
-|-
-|{{color|#2da186|''×××#0000''博士}}给你赠送了''××××''
-<!-- 不知道是不是真的会出现，暂且不展示吧
-|-
-|{{color|#2da186|''×××#0000''博士}}的''××''干员造成的伤害量达到200000
-|-
-|{{color|#2da186|''×××#0000''博士}}的''××''干员造成的伤害量达到500000
-|-
-|{{color|#2da186|''×××#0000''博士}}的''××''干员造成的伤害量达到1000000
--->
 |}
 
 == 专属贴士 ==

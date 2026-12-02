@@ -11,7 +11,7 @@ Usage: python3 scripts/build/build_data.py
 import json, os, re, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from traits import parse_trait
-from prts_state import PRTS_VERSION
+from prts_state import PRTS_VERSION, section_fresh, numbers_agree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(ROOT, 'raw')
@@ -42,6 +42,11 @@ def jdump(obj, p):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8') as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
+
+
+def fmt_num(v):
+    """1.0 -> '1', 0.25 -> '0.25' (numbers filled into game text)"""
+    return str(int(v)) if isinstance(v, (int, float)) and float(v).is_integer() else str(v)
 
 
 def strip(s):
@@ -323,20 +328,11 @@ def build_season(S):
                            'base': look(d['descParamBase']), 'perStack': look(d['descParamPerStack']),
                            'max': d.get('descParamMax') or None})
         text = (p or {}).get('effect')
-        ob = (VO['bondInfoDict'].get(bid) or {}) if VO else {}
-        stale = bool(VO) and (not ob or ob.get('desc') != b.get('desc') or _bb(VO['effectBuffInfoDataDict'], ob.get('effectId')) != bb)
-        if stale and text:
-            text = None
-            issues.append(f'bond {b["name"]}: changed since {S["prtsVersion"]}; PRTS text not used until PRTS is re-fetched')
-        milestones = []
-        for m in re.finditer(r'<(在场(\d+)名[^>]*|每叠加(\d+)层|达到(\d+)层)>', text or strip(b.get('desc')) or ''):
-            if m.group(2): milestones.append({'type': 'people', 'value': int(m.group(2)), 'label': m.group(1)})
-            elif m.group(3): milestones.append({'type': 'every_layers', 'value': int(m.group(3)), 'label': m.group(1)})
-            else: milestones.append({'type': 'reach_layers', 'value': int(m.group(4)), 'label': m.group(1)})
         # numeric cross-check: PRTS formula numbers vs blackboard
-        check = None
-        if text and params:
-            nums = set(re.findall(r'\((\d+(?:\.\d+)?)\+(\d+(?:\.\d+)?)×层数\)', text))
+        def formula_check(t):
+            if not (t and params):
+                return None
+            nums = set(re.findall(r'\((\d+(?:\.\d+)?)\+(\d+(?:\.\d+)?)×层数\)', t))
             exp = set()
             for pr in params:
                 if isinstance(pr['base'], (int, float)) and isinstance(pr['perStack'], (int, float)):
@@ -346,9 +342,23 @@ def build_season(S):
                 a_, b_ = float(a_), float(b_)
                 if any((abs(x * 100 - a_) < 1e-6 and abs(y * 100 - b_) < 1e-6) or (abs(x - a_) < 1e-6 and abs(y - b_) < 1e-6) for x, y in exp):
                     ok += 1
-            check = {'formulas': len(nums), 'matched': ok}
-            if ok < len(nums):
-                issues.append(f'bond {b["name"]}: PRTS formula numbers not all matched blackboard ({ok}/{len(nums)})')
+            return {'formulas': len(nums), 'matched': ok}
+        check = formula_check(text)
+        # changed by the latest update: PRTS's text only if its section was edited since and its numbers agree
+        ob = (VO['bondInfoDict'].get(bid) or {}) if VO else {}
+        changed = bool(VO) and (not ob or ob.get('desc') != b.get('desc') or _bb(VO['effectBuffInfoDataDict'], ob.get('effectId')) != bb)
+        caught_up = section_fresh('盟约报告') and numbers_agree(b.get('desc'), text) and (not check or check['matched'] == check['formulas'])
+        stale = changed and not caught_up
+        if stale and text:
+            text, check = None, None
+            issues.append(f'bond {b["name"]}: changed in the latest update and PRTS has not caught up; game text used')
+        elif check and check['matched'] < check['formulas']:
+            issues.append(f'bond {b["name"]}: PRTS formula numbers not all matched blackboard ({check["matched"]}/{check["formulas"]})')
+        milestones = []
+        for m in re.finditer(r'<(在场(\d+)名[^>]*|每叠加(\d+)层|达到(\d+)层)>', text or strip(b.get('desc')) or ''):
+            if m.group(2): milestones.append({'type': 'people', 'value': int(m.group(2)), 'label': m.group(1)})
+            elif m.group(3): milestones.append({'type': 'every_layers', 'value': int(m.group(3)), 'label': m.group(1)})
+            else: milestones.append({'type': 'reach_layers', 'value': int(m.group(4)), 'label': m.group(1)})
         members = sorted({chess_to_op[c] for c in (b.get('chessIdList') or []) if c in chess_to_op})
         cross = bool(p) and str(p['activation_count']) == str(b['activeCount']) and sorted(ops[m]['name'] for m in members) == sorted(x['name'] for x in p['members'])
         kind = 'core' if gb.get('bondType') == 'SEASON' or gb.get('isPower') else 'additional'
@@ -465,9 +475,17 @@ def build_season(S):
             oi = VO['effectInfoDataDict']
             stale = (oi.get(oa.get('effectId'), {}).get('effectDesc') != ea.get('effectDesc') or oi.get(og.get('effectId'), {}).get('effectDesc') != eg.get('effectDesc')
                      or _bb(VO['effectBuffInfoDataDict'], oa.get('effectId')) != bbs)
-            if stale and p:
+            if stale and p and not (section_fresh('装备数据库') and numbers_agree(ea.get('effectDesc'), p.get('effect'))):
                 p = None
-                issues.append(f'equipment {name}: changed since {S["prtsVersion"]}; PRTS text not used until PRTS is re-fetched')
+                issues.append(f'equipment {name}: changed in the latest update and PRTS has not caught up; game text used')
+        # the game writes some numbers as display tags, e.g. 定期存折 “获得{showtag_value_1}资金”: fill them from the effect
+        def fill(t, params=bbs):
+            if not t: return t
+            out_ = re.sub(r'\{showtag_([a-z_]+?)_\d+\}', lambda m: fmt_num(params[m.group(1)]) if m.group(1) in params else m.group(0), t)
+            if re.search(r'\{showtag_', out_): issues.append(f'equipment {name}: unfilled display tag in {out_!r}')
+            return out_
+        ea = {**ea, 'effectDesc': fill(ea.get('effectDesc'))}
+        eg = {**eg, 'effectDesc': fill(eg.get('effectDesc'), _bb(ebuf, g.get('effectId')) if g else bbs)}
         equipment[item_to_eq[iid]] = {
             'id': item_to_eq[iid], 'seasonId': sid, 'name': name, 'trapId': t['trapId'], 'type': t.get('itemType'),
             'tier': t['itemLevel'], 'price': a.get('purchasePrice'), 'hideInShop': t.get('hideInShop'),

@@ -1,9 +1,9 @@
 {
  "_meta": {
   "source_repo": "https://github.com/Kengxxiao/ArknightsGameData",
-  "commit": "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
+  "commit": "9a71210244df6a1db918b9637a43418c4727a5fd",
   "file": "zh_CN/gamedata/excel/character_table.json",
-  "accessed": "2026-11-13",
+  "accessed": "2026-12-02",
   "note": "character_table 中 rarity=TIER_6 且职业为八大职业的全部条目（含不可获得的系统干员），只保留阵营/职业字段；用于自选干员候选与盟约推导",
   "rangeTable": "zh_CN/gamedata/excel/range_table.json（同一提交），只保留上述干员各精英阶段用到的范围"
  },
@@ -1410,6 +1410,31 @@
    "mainPower": {
     "nationId": "victoria",
     "groupId": "tara",
+    "teamId": null
+   },
+   "subPower": null,
+   "isNotObtainable": false,
+   "itemObtainApproach": "招募寻访",
+   "rangeIdByPhase": [
+    "3-6",
+    "3-1",
+    "3-1"
+   ]
+  },
+  "char_4152_morphs": {
+   "name": "莫菲丝",
+   "appellation": "Morpheus",
+   "displayNumber": "VC30",
+   "rarity": "TIER_6",
+   "profession": "CASTER",
+   "subProfessionId": "soulcaster",
+   "position": "RANGED",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "mainPower": {
+    "nationId": "victoria",
+    "groupId": null,
     "teamId": null
    },
    "subPower": null,

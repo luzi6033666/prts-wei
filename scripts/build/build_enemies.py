@@ -39,7 +39,7 @@ VER = max(AC['global']['versionInfoDict'].values(), key=lambda v: v['sortId'])['
 S = AC['season'][VER]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prts_state import PRTS_VERSION
-# the version block PRTS still describes; leader HP that changed since is not compared with PRTS's old numbers
+# the version block before the latest update: where PRTS still shows its HP, PRTS has not caught up (not a mismatch)
 SO = AC['season'].get(PRTS_VERSION) if PRTS_VERSION and PRTS_VERSION != VER else None
 G = AC['global']
 SUB = jload(RAW, 'gamedata', 'enemy_subset.json')
@@ -128,6 +128,11 @@ def prts_battlefields():
         devices += [m for m in re.findall(r'\|装置名称=([^\n|]+)', body) if m not in devices]
         terrain = [{'name': re.sub(r'\[\[|\]\]', '', m.group(1)), 'text': m.group(2).strip()} for m in re.finditer(r"'''(.+?)'''<br>([^\n]+)", body)]
         notes = [m for m in re.findall(r'\|备注=(.+)', body)]
+        # since 2026-11-20 PRTS names special ground inside the device notes instead (“位于<沼泽地段>的单位…”)
+        for n in notes:
+            for t in re.findall(r'<([^<>\s]{2,8}(?:地段|地带|区域))>', n):
+                if t not in [x['name'] for x in terrain]:
+                    terrain.append({'name': t, 'text': re.sub(r'<br\s*/?>', ' ', n).strip()})
         fields = len(re.findall(r'^场地\d+=', body, flags=re.M))
         out['#' + num] = {'modeText': mode_lines, 'devices': devices, 'terrain': terrain, 'deviceNotes': [re.sub(r'\{\{color\|[^|]+\|(.*?)\}\}', r'\1', n) for n in notes], 'fieldTabs': fields}
     return out
@@ -220,7 +225,8 @@ def build_bosses():
         for mid, v in hp.items():
             if mid not in p:
                 continue
-            if old_hp is not None and old_hp.get(mid) != v:
+            pv_ = p[mid][1] if b['isHidingBoss'] else p[mid][0]
+            if old_hp is not None and old_hp.get(mid) != v and pv_ == old_hp.get(mid):  # PRTS still shows the old value
                 stale += 1
                 continue
             pv = p[mid][1] if b['isHidingBoss'] else p[mid][0]

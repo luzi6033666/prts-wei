@@ -84,7 +84,7 @@ export default async function Page({ params }: P) {
     <div>
       <PageHead kicker="BATTLEFIELD" title={'战场 ' + m.code}
         sub={<span className="flex flex-wrap items-center gap-2">
-          {m.specialTerrain.map((t) => <Tag key={t.tileKey} tone="yellow">{t.name ?? t.tileKey}</Tag>)}
+          {m.specialTerrain.map((t) => <Tag key={t.tileKey} tone="yellow">{t.name ?? '特殊地块'}</Tag>)}
           {(m.prts?.devices ?? []).map((x) => <Tag key={x}><span className="inline-flex items-center gap-1">{deviceKey.get(x) && <DeviceIcon k={deviceKey.get(x)!} size={14} />}{x}</span></Tag>)}
           <a className="lnk text-xs" href={'/' + season + '/maps/'}>← 地图一览</a>
         </span>} />

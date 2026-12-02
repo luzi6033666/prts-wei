@@ -1,10 +1,10 @@
 {
  "_meta": {
   "source_repo": "https://github.com/Kengxxiao/ArknightsGameData",
-  "commit": "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
+  "commit": "9a71210244df6a1db918b9637a43418c4727a5fd",
   "file": "zh_CN/gamedata/levels/activities/act3autochess/level_act3autochess_h0X_*.json",
-  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/6f63c14e27b847ef74b53b00fe51fc322b3cd7ff/zh_CN/gamedata/levels/activities/act3autochess/level_act3autochess_h0X_*.json",
-  "accessed": "2026-11-12",
+  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9a71210244df6a1db918b9637a43418c4727a5fd/zh_CN/gamedata/levels/activities/act3autochess/level_act3autochess_h0X_*.json",
+  "accessed": "2026-12-02",
   "note": "enemyDbRefs of boss round levels; overwritten = fields with m_defined=true"
  },
  "levels": {
@@ -210,6 +210,7 @@
     "level": 0,
     "useDb": true,
     "overwritten": {
+     "rangeRadius": 0.8,
      "skills": [
       {
        "prefabKey": "1",
@@ -1801,16 +1802,20 @@
     "overwritten": null
    },
    {
-    "id": "enemy_10196_ubba_2",
+    "id": "enemy_9029_acfnc",
     "level": 0,
     "useDb": true,
     "overwritten": null
    },
    {
-    "id": "enemy_9029_acfnc",
+    "id": "enemy_1111_ucommd_2",
     "level": 0,
     "useDb": true,
-    "overwritten": null
+    "overwritten": {
+     "attributes": {
+      "maxHp": 24000
+     }
+    }
    }
   ],
   "level_act3autochess_h07_08_s": [
@@ -1881,10 +1886,14 @@
     "overwritten": null
    },
    {
-    "id": "enemy_10196_ubba_2",
+    "id": "enemy_1111_ucommd_2",
     "level": 0,
     "useDb": true,
-    "overwritten": null
+    "overwritten": {
+     "attributes": {
+      "maxHp": 24000
+     }
+    }
    }
   ],
   "level_act3autochess_h07_09": [
@@ -2637,6 +2646,7 @@
     "level": 0,
     "useDb": true,
     "overwritten": {
+     "rangeRadius": 0.8,
      "skills": [
       {
        "prefabKey": "1",
@@ -3049,10 +3059,14 @@
     "overwritten": null
    },
    {
-    "id": "enemy_10196_ubba_2",
+    "id": "enemy_1111_ucommd_2",
     "level": 0,
     "useDb": true,
-    "overwritten": null
+    "overwritten": {
+     "attributes": {
+      "maxHp": 24000
+     }
+    }
    }
   ],
   "level_act3autochess_h08_04_s": [
@@ -3140,10 +3154,14 @@
     "overwritten": null
    },
    {
-    "id": "enemy_10196_ubba_2",
+    "id": "enemy_1111_ucommd_2",
     "level": 0,
     "useDb": true,
-    "overwritten": null
+    "overwritten": {
+     "attributes": {
+      "maxHp": 24000
+     }
+    }
    }
   ],
   "level_act3autochess_h08_05": [

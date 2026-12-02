@@ -4,8 +4,8 @@
   "commit": "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
   "file": "zh_CN/gamedata/excel/character_table.json",
   "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/6f63c14e27b847ef74b53b00fe51fc322b3cd7ff/zh_CN/gamedata/excel/character_table.json",
-  "full_file_sha256": "eb6fff6fb3ce605bd60db2206a644625a3d145b4c46fa126f218cd51df4f1f1d",
-  "full_file_bytes": 15587673,
+  "full_file_sha256": "f33a2c26f49ae2267088d32074dc018a9ec93cb2159dc90617a3ae601ba2e8e5",
+  "full_file_bytes": 15698022,
   "subset_rule": "talents[*].candidates[*].{name,description} of every trapId listed in data/seasons/*/equipment.json",
   "equipment_checked": 91,
   "with_talents": 25

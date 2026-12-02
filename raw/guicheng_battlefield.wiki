@@ -20,17 +20,17 @@
 * 该地图也可出现于【{{color|#e85a1a|'''险境模拟'''}}】及【规程等级5】~【规程等级8】中。
 * 地图装置：[[阻隔工事]]
 <tabber>
-场地1=
+常规场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场01 场地1 地图.png|600px]]
 |}
 |-|
-场地2=
+联防场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场01 场地2 地图.png|600px]]
 |}
 |-|
-场地3=
+最终领袖场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场01 场地3 地图.png|600px]]
 |}
@@ -119,17 +119,17 @@ S;;确认队友的作战情况也有助于博士制定战术，这一次我们�
 ==#02==
 * 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
 <tabber>
-场地1=
+常规场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场02 场地1 地图.png|600px]]
 |}
 |-|
-场地2=
+联防场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场02 场地2 地图.png|600px]]
 |}
 |-|
-场地3=
+最终领袖场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场02 场地3 地图.png|600px]]
 |}
@@ -139,17 +139,17 @@ S;;确认队友的作战情况也有助于博士制定战术，这一次我们�
 * 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
 * 地图装置：[[阻隔工事]]、[[射击台]]
 <tabber>
-场地1=
+常规场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场03 场地1 地图.png|600px]]
 |}
 |-|
-场地2=
+联防场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场03 场地2 地图.png|600px]]
 |}
 |-|
-场地3=
+最终领袖场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场03 场地3 地图.png|600px]]
 |}
@@ -160,20 +160,20 @@ S;;确认队友的作战情况也有助于博士制定战术，这一次我们�
 * 地图装置：[[阻隔工事]]
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 !特殊地形效果
-|colspan=5|'''活性源石'''<br>部署的友军和经过的敌军获得攻击力和攻击速度提升的效果，但会持续失去生命
+|colspan=5|'''活性源石'''<br>部署于其上的我军和经过的敌军在5分钟内<br>每秒受到70真实伤害，攻击力提升20%，攻击速度增加20
 |}
 <tabber>
-场地1=
+常规场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场04 场地1 地图.png|600px]]
 |}
 |-|
-场地2=
+联防场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场04 场地2 地图.png|600px]]
 |}
 |-|
-场地3=
+最终领袖场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场04 场地3 地图.png|600px]]
 |}
@@ -182,17 +182,17 @@ S;;确认队友的作战情况也有助于博士制定战术，这一次我们�
 ==#05==
 * 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
 <tabber>
-场地1=
+常规场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场05 场地1 地图.png|600px]]
 |}
 |-|
-场地2=
+联防场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场05 场地2 地图.png|600px]]
 |}
 |-|
-场地3=
+最终领袖场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场05 场地3 地图.png|600px]]
 |}
@@ -209,22 +209,18 @@ S;;确认队友的作战情况也有助于博士制定战术，这一次我们�
 ==#06==
 * 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
 * 地图装置：[[阻隔工事]]
-{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
-!特殊地形效果
-|colspan=5|'''沼泽地段'''<br>置于其中的干员攻击速度逐渐降低，经过的敌人攻击速度和移动速度逐渐降低
-|}
 <tabber>
-场地1=
+常规场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场06 场地1 地图.png|600px]]
 |}
 |-|
-场地2=
+联防场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场06 场地2 地图.png|600px]]
 |}
 |-|
-场地3=
+最终领袖场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场06 场地3 地图.png|600px]]
 |}
@@ -232,6 +228,7 @@ S;;确认队友的作战情况也有助于博士制定战术，这一次我们�
 ===环境调控装置===
 {{关卡装置
 |装置名称=沼泽控制
+|备注=位于<沼泽地段>的单位每3秒获得一个沼泽Buff：<br>攻击速度-5%、移动速度-5%<br>最多叠加10层。<br>单位离开<沼泽地段>的场合立刻清空沼泽Buff。
 }}
 
 ==#09==
@@ -242,17 +239,17 @@ S;;确认队友的作战情况也有助于博士制定战术，这一次我们�
 |colspan=5|'''[[隐匿模块]]'''<br>位于其上的单位和敌人获得隐匿
 |}
 <tabber>
-场地1=
+常规场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场09 场地1 地图.png|600px]]
 |}
 |-|
-场地2=
+联防场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场09 场地2 地图.png|600px]]
 |}
 |-|
-场地3=
+最终领袖场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场09 场地3 地图.png|600px]]
 |}
@@ -261,17 +258,17 @@ S;;确认队友的作战情况也有助于博士制定战术，这一次我们�
 ==#10==
 * 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
 <tabber>
-场地1=
+常规场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场10 场地1 地图.png|600px]]
 |}
 |-|
-场地2=
+联防场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场10 场地2 地图.png|600px]]
 |}
 |-|
-场地3=
+最终领袖场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场10 场地3 地图.png|600px]]
 |}
@@ -281,22 +278,23 @@ S;;确认队友的作战情况也有助于博士制定战术，这一次我们�
 |装置名称=盐坨子炮
 |装置等级=1
 |装置技能=吃盐坨子吧！
+|备注=※每轮开始时重置生命值（包括被击毁的情况）
 }}
 
 ==#11==
 * 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
 <tabber>
-场地1=
+常规场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场11 场地1 地图.png|600px]]
 |}
 |-|
-场地2=
+联防场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场11 场地2 地图.png|600px]]
 |}
 |-|
-场地3=
+最终领袖场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场11 场地3 地图.png|600px]]
 |}
@@ -306,20 +304,20 @@ S;;确认队友的作战情况也有助于博士制定战术，这一次我们�
 * 该地图可出现于【{{color|#e85a1a|'''险境模拟'''}}】、【{{color|#e73118|'''绝境模拟'''}}】、【{{color|#ff0024|'''终极模拟'''}}】及【规程等级5】~【规程等级20】中。
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 !特殊地形效果
-|colspan=5|'''[[优化模块]]'''<br>位于其上的干员攻击速度提升；经过的敌人移动速度提升
+|colspan=5|'''[[优化模块]]'''<br>位于其上的干员攻击速度+25；经过的敌人移动速度提升至250%
 |}
 <tabber>
-场地1=
+常规场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场12 场地1 地图.png|600px]]
 |}
 |-|
-场地2=
+联防场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场12 场地2 地图.png|600px]]
 |}
 |-|
-场地3=
+最终领袖场地=
 {|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
 |style="padding:0"|[[文件:卫戍协议规程 战场12 场地3 地图.png|600px]]
 |}

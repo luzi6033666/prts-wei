@@ -44,7 +44,7 @@
    ],
    "deviceNotes": [],
    "terrain": [],
-   "fieldTabs": 3,
+   "fieldTabs": 0,
    "modesMatch": true
   },
   "specialTerrain": [],
@@ -843,8 +843,8 @@
     "ref": "#01"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
+  "crossVerified": false,
+  "confidence": "C",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -903,7 +903,7 @@
    "devices": [],
    "deviceNotes": [],
    "terrain": [],
-   "fieldTabs": 3,
+   "fieldTabs": 0,
    "modesMatch": true
   },
   "specialTerrain": [],
@@ -1902,8 +1902,8 @@
     "ref": "#02"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
+  "crossVerified": false,
+  "confidence": "C",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -1965,7 +1965,7 @@
    ],
    "deviceNotes": [],
    "terrain": [],
-   "fieldTabs": 3,
+   "fieldTabs": 0,
    "modesMatch": true
   },
   "specialTerrain": [],
@@ -2892,8 +2892,8 @@
     "ref": "#03"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
+  "crossVerified": false,
+  "confidence": "C",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -2956,10 +2956,10 @@
    "terrain": [
     {
      "name": "活性源石",
-     "text": "部署的友军和经过的敌军获得攻击力和攻击速度提升的效果，但会持续失去生命"
+     "text": "部署于其上的我军和经过的敌军在5分钟内<br>每秒受到70真实伤害，攻击力提升20%，攻击速度增加20"
     }
    ],
-   "fieldTabs": 3,
+   "fieldTabs": 0,
    "modesMatch": true
   },
   "specialTerrain": [
@@ -3811,8 +3811,8 @@
     "ref": "#04"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
+  "crossVerified": false,
+  "confidence": "C",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -3875,7 +3875,7 @@
     "同向移动的敌人移速提升50%"
    ],
    "terrain": [],
-   "fieldTabs": 3,
+   "fieldTabs": 0,
    "modesMatch": true
   },
   "specialTerrain": [],
@@ -4681,8 +4681,8 @@
     "ref": "#05"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
+  "crossVerified": false,
+  "confidence": "C",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -4742,14 +4742,16 @@
     "阻隔工事",
     "沼泽控制"
    ],
-   "deviceNotes": [],
+   "deviceNotes": [
+    "位于<沼泽地段>的单位每3秒获得一个沼泽Buff：<br>攻击速度-5%、移动速度-5%<br>最多叠加10层。<br>单位离开<沼泽地段>的场合立刻清空沼泽Buff。"
+   ],
    "terrain": [
     {
      "name": "沼泽地段",
-     "text": "置于其中的干员攻击速度逐渐降低，经过的敌人攻击速度和移动速度逐渐降低"
+     "text": "位于<沼泽地段>的单位每3秒获得一个沼泽Buff： 攻击速度-5%、移动速度-5% 最多叠加10层。 单位离开<沼泽地段>的场合立刻清空沼泽Buff。"
     }
    ],
-   "fieldTabs": 3,
+   "fieldTabs": 0,
    "modesMatch": true
   },
   "specialTerrain": [
@@ -5574,8 +5576,8 @@
     "ref": "#06"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
+  "crossVerified": false,
+  "confidence": "C",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -5641,7 +5643,7 @@
      "text": "位于其上的单位和敌人获得隐匿"
     }
    ],
-   "fieldTabs": 3,
+   "fieldTabs": 0,
    "modesMatch": true
   },
   "specialTerrain": [
@@ -6442,8 +6444,8 @@
     "ref": "#09"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
+  "crossVerified": false,
+  "confidence": "C",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -6502,9 +6504,11 @@
    "devices": [
     "盐坨子炮"
    ],
-   "deviceNotes": [],
+   "deviceNotes": [
+    "※每轮开始时重置生命值（包括被击毁的情况）"
+   ],
    "terrain": [],
-   "fieldTabs": 3,
+   "fieldTabs": 0,
    "modesMatch": true
   },
   "specialTerrain": [],
@@ -7259,8 +7263,8 @@
     "ref": "#10"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
+  "crossVerified": false,
+  "confidence": "C",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -7319,7 +7323,7 @@
    "devices": [],
    "deviceNotes": [],
    "terrain": [],
-   "fieldTabs": 3,
+   "fieldTabs": 0,
    "modesMatch": true
   },
   "specialTerrain": [],
@@ -8034,8 +8038,8 @@
     "ref": "#11"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
+  "crossVerified": false,
+  "confidence": "C",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -8096,10 +8100,10 @@
    "terrain": [
     {
      "name": "优化模块",
-     "text": "位于其上的干员攻击速度提升；经过的敌人移动速度提升"
+     "text": "位于其上的干员攻击速度+25；经过的敌人移动速度提升至250%"
     }
    ],
-   "fieldTabs": 3,
+   "fieldTabs": 0,
    "modesMatch": true
   },
   "specialTerrain": [
@@ -8825,8 +8829,8 @@
     "ref": "#12"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
+  "crossVerified": false,
+  "confidence": "C",
   "verifiedAt": "2026-12-02"
  }
 ]

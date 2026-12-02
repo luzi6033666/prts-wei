@@ -1,6 +1,6 @@
 # 数据质量检查报告
 
-生成时间：2026-12-02T00:30:22.824Z
+生成时间：2026-12-02T11:51:15.313Z
 
 | 赛季 | 盟约 | 干员 | 策略 | 装备 | 机变 | 模式 |
 |---|---|---|---|---|---|---|
@@ -9,25 +9,14 @@
 | alliance-2 | 23 | 121 | 40 | 59 | 173 | 9 |
 | alliance-1 | 18 | 96 | 30 | 46 | 93 | 7 |
 
-**错误 0 · 警告 65 · 提示 155**
+**错误 0 · 警告 60 · 提示 155**
 
 ## info · regulation-s1 · phase-unknown（1）
 
 - 修订期日期未公布：上线后需关注官方公告并更新 season 定义
 
-## warn · regulation-s1 · not-cross-verified（54）
+## warn · regulation-s1 · not-cross-verified（49）
 
-- `bond.yanShip` single-source entity
-- `bond.arcaneShip` single-source entity
-- `bond.docShip` single-source entity
-- `bond.emptyShip` single-source entity
-- `bond.indomShip` single-source entity
-- `bond.miraShip` single-source entity
-- `bond.preciShip` single-source entity
-- `bond.skillfulShip` single-source entity
-- `bond.soloShip` single-source entity
-- `bond.steadShip` single-source entity
-- `bond.swiftShip` single-source entity
 - `op.char_140_whitew` single-source entity
 - `op.char_143_ghost` single-source entity
 - `op.char_219_meteo` single-source entity
@@ -51,13 +40,24 @@
 - `op.char_4009_irene` single-source entity
 - `op.char_1038_whitw2` single-source entity
 - `op.char_4193_lemuen` single-source entity
+- `strat.band_dance` single-source entity
+- `strat.band_breakaway` single-source entity
 - `strat.band_bonus` single-source entity
 - `strat.band_kjerag2` single-source entity
 - `strat.band_siracusa` single-source entity
 - `strat.band_iberia` single-source entity
 - `event.115` single-source entity
 - `boss.boss_1` single-source entity
-- …另有 14 条，见 report.json
+- `boss.boss_2` single-source entity
+- `boss.boss_3` single-source entity
+- `boss.boss_6` single-source entity
+- `boss.boss_7` single-source entity
+- `boss.boss_11` single-source entity
+- `boss.boss_13` single-source entity
+- `boss.boss_17` single-source entity
+- `enemy.enemy_1401_pogpro_2` single-source entity
+- `map.act3autochess_m01` single-source entity
+- …另有 9 条，见 report.json
 
 ## warn · regulation-s1 · trait-unparsed（1）
 

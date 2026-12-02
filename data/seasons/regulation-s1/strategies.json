@@ -419,8 +419,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
+  "crossVerified": false,
+  "confidence": "C",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
@@ -1332,8 +1332,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
+  "crossVerified": false,
+  "confidence": "C",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []

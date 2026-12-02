@@ -30,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             <div className="cut pnl p-3">
               <div className="flex flex-wrap items-baseline gap-2">
                 <span className="num text-lg text-accent">{m.code}</span>
-                {m.specialTerrain.map((t) => <Tag key={t.tileKey} tone="yellow">{t.name ?? t.tileKey}</Tag>)}
+                {m.specialTerrain.map((t) => <Tag key={t.tileKey} tone="yellow">{t.name ?? '特殊地块'}</Tag>)}
                 {(m.prts?.devices ?? []).map((x) => <Tag key={x}><span className="inline-flex items-center gap-1">{deviceKey.get(x) && <DeviceIcon k={deviceKey.get(x)!} size={14} />}{x}</span></Tag>)}
               </div>
               <div className="mt-1 text-xs text-muted">{modesText(m.modeIds, d.modes)}</div>

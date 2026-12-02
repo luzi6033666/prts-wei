@@ -1,13 +1,13 @@
 {
  "_meta": {
   "source_repo": "https://github.com/Kengxxiao/ArknightsGameData",
-  "commit": "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
+  "commit": "9a71210244df6a1db918b9637a43418c4727a5fd",
   "file": "zh_CN/gamedata/battle/buff_template_data.json",
-  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/6f63c14e27b847ef74b53b00fe51fc322b3cd7ff/zh_CN/gamedata/battle/buff_template_data.json",
-  "full_file_sha256": "d74f6a7174f5d8d3d45876854cdd0e62e2722a3e3bb17bbed9610d4fa02d26cc",
-  "full_file_bytes": 30929538,
-  "full_file_templates": 9181,
-  "accessed": "2026-11-12 UTC+8",
+  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9a71210244df6a1db918b9637a43418c4727a5fd/zh_CN/gamedata/battle/buff_template_data.json",
+  "full_file_sha256": "e5ba32f7e9953e352bd4f813ffa45de61674e18aae18f5e8e40a4d22583fcdf2",
+  "full_file_bytes": 31640923,
+  "full_file_templates": 9325,
+  "accessed": "2026-12-02 UTC+8",
   "subset_rule": "templates whose key contains \"autochess\", any template key referenced as a blackboard valueStr anywhere in activity_table V3_1 (bond/equipment/strategy/garrison effects), and their templateKey/buffKey closure",
   "subset_count": 336,
   "referenced_but_absent": [
@@ -2074,7 +2074,8 @@
       "_buffOwner": "MODIFIER_TARGET",
       "_isDerivedBuff": false,
       "_loadFromBlackboard": false,
-      "_finishDerivedBuffIfParentFinish": false
+      "_finishDerivedBuffIfParentFinish": false,
+      "_failIfNotAdded": false
      }
     ]
    }
@@ -2412,7 +2413,8 @@
       "_buffOwner": "MODIFIER_TARGET",
       "_isDerivedBuff": false,
       "_loadFromBlackboard": false,
-      "_finishDerivedBuffIfParentFinish": false
+      "_finishDerivedBuffIfParentFinish": false,
+      "_failIfNotAdded": false
      }
     ]
    }
@@ -2429,7 +2431,8 @@
       "_buffOwner": "BUFF_OWNER",
       "_isDerivedBuff": true,
       "_loadFromBlackboard": false,
-      "_finishDerivedBuffIfParentFinish": true
+      "_finishDerivedBuffIfParentFinish": true,
+      "_failIfNotAdded": false
      }
     ]
    }
@@ -2657,6 +2660,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -2798,7 +2802,8 @@
       "_targetType": "BUFF_SOURCE",
       "_attributeType": "ATK",
       "_scaleVar": "real_atk_scale",
-      "_blackboardKey": "current_atk"
+      "_blackboardKey": "current_atk",
+      "_useRawValue": false
      },
      {
       "$type": "Torappu.Battle.Action.Nodes+EmitProjectile, Assembly-CSharp",
@@ -3679,6 +3684,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -3775,6 +3781,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -4632,6 +4639,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -4777,7 +4785,8 @@
       "_buffOwner": "BUFF_OWNER",
       "_isDerivedBuff": true,
       "_loadFromBlackboard": false,
-      "_finishDerivedBuffIfParentFinish": true
+      "_finishDerivedBuffIfParentFinish": true,
+      "_failIfNotAdded": false
      }
     ]
    }
@@ -5481,6 +5490,7 @@
          "containSomeAbnormalFlags": false,
          "excludeAbnormalFlag": "STUNNED",
          "containAbnormalFlag": "STUNNED",
+         "excludedBuffKeys": null,
          "purposeMask": "NONE",
          "professionMask": "NONE",
          "checkUnitType": false,
@@ -5590,6 +5600,7 @@
          "containSomeAbnormalFlags": false,
          "excludeAbnormalFlag": "STUNNED",
          "containAbnormalFlag": "STUNNED",
+         "excludedBuffKeys": null,
          "purposeMask": "NONE",
          "professionMask": "NONE",
          "checkUnitType": false,
@@ -6082,6 +6093,7 @@
                  "containSomeAbnormalFlags": false,
                  "excludeAbnormalFlag": "STUNNED",
                  "containAbnormalFlag": "STUNNED",
+                 "excludedBuffKeys": null,
                  "purposeMask": "NONE",
                  "professionMask": "NONE",
                  "checkUnitType": false,
@@ -6191,6 +6203,7 @@
                  "containSomeAbnormalFlags": false,
                  "excludeAbnormalFlag": "STUNNED",
                  "containAbnormalFlag": "STUNNED",
+                 "excludedBuffKeys": null,
                  "purposeMask": "NONE",
                  "professionMask": "NONE",
                  "checkUnitType": false,
@@ -6914,6 +6927,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -7540,6 +7554,7 @@
          "containSomeAbnormalFlags": false,
          "excludeAbnormalFlag": "STUNNED",
          "containAbnormalFlag": "STUNNED",
+         "excludedBuffKeys": null,
          "purposeMask": "NONE",
          "professionMask": "NONE",
          "checkUnitType": false,
@@ -7657,6 +7672,7 @@
          "containSomeAbnormalFlags": false,
          "excludeAbnormalFlag": "STUNNED",
          "containAbnormalFlag": "STUNNED",
+         "excludedBuffKeys": null,
          "purposeMask": "NONE",
          "professionMask": "NONE",
          "checkUnitType": false,
@@ -7949,6 +7965,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -8343,6 +8360,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -9054,7 +9072,8 @@
       "_buffOwner": "MODIFIER_SOURCE",
       "_isDerivedBuff": false,
       "_loadFromBlackboard": false,
-      "_finishDerivedBuffIfParentFinish": false
+      "_finishDerivedBuffIfParentFinish": false,
+      "_failIfNotAdded": false
      },
      {
       "$type": "Torappu.Battle.Action.Nodes+FixedValueDamage, Assembly-CSharp",
@@ -10436,6 +10455,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -10986,7 +11006,8 @@
       "_buffOwner": "BUFF_OWNER",
       "_isDerivedBuff": true,
       "_loadFromBlackboard": false,
-      "_finishDerivedBuffIfParentFinish": true
+      "_finishDerivedBuffIfParentFinish": true,
+      "_failIfNotAdded": false
      }
     ]
    }
@@ -11335,7 +11356,8 @@
          "$type": "Torappu.Battle.Action.Nodes+CheckAbnormalCombo, Assembly-CSharp",
          "_abnormalCombo": "SLEEPING",
          "_targetType": "BUFF_OWNER",
-         "_isUnset": false
+         "_isUnset": false,
+         "_strictCombo": false
         },
         "_succeedNodes": [
          {
@@ -11507,7 +11529,8 @@
         "$type": "Torappu.Battle.Action.Nodes+CheckAbnormalCombo, Assembly-CSharp",
         "_abnormalCombo": "SLEEPING",
         "_targetType": "BUFF_OWNER",
-        "_isUnset": false
+        "_isUnset": false,
+        "_strictCombo": false
        },
        {
         "$type": "Torappu.Battle.Action.Nodes+AssignValueToBB, Assembly-CSharp",
@@ -12221,7 +12244,8 @@
       "_targetType": "BUFF_OWNER",
       "_attributeType": "ATK",
       "_scaleVar": "",
-      "_blackboardKey": "atk_value"
+      "_blackboardKey": "atk_value",
+      "_useRawValue": false
      },
      {
       "$type": "Torappu.Battle.Action.Nodes+FixedValueDamage, Assembly-CSharp",
@@ -12402,6 +12426,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -12944,7 +12969,8 @@
       "_targetType": "BUFF_OWNER",
       "_attributeType": "ATK",
       "_scaleVar": "scale",
-      "_blackboardKey": "pure_atk"
+      "_blackboardKey": "pure_atk",
+      "_useRawValue": false
      },
      {
       "$type": "Torappu.Battle.Action.Nodes+FixedValueDamage, Assembly-CSharp",
@@ -13035,7 +13061,8 @@
         "_targetType": "BUFF_OWNER",
         "_attributeType": "COST",
         "_scaleVar": "scale",
-        "_blackboardKey": "cost_value"
+        "_blackboardKey": "cost_value",
+        "_useRawValue": false
        },
        {
         "$type": "Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams, Assembly-CSharp",
@@ -13073,7 +13100,8 @@
         "_targetType": "BUFF_OWNER",
         "_attributeType": "COST",
         "_scaleVar": "scale",
-        "_blackboardKey": "cost_value"
+        "_blackboardKey": "cost_value",
+        "_useRawValue": false
        },
        {
         "$type": "Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams, Assembly-CSharp",
@@ -13636,6 +13664,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "WARRIOR, SNIPER, TANK, MEDIC, SUPPORT, CASTER, SPECIAL, PIONEER",
        "checkUnitType": false,
@@ -15439,6 +15468,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -16945,6 +16975,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -17612,6 +17643,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -18205,7 +18237,8 @@
       "_buffOwner": "MODIFIER_TARGET",
       "_isDerivedBuff": false,
       "_loadFromBlackboard": false,
-      "_finishDerivedBuffIfParentFinish": false
+      "_finishDerivedBuffIfParentFinish": false,
+      "_failIfNotAdded": false
      },
      {
       "$type": "Torappu.Battle.Action.Nodes+CreateEffect, Assembly-CSharp",
@@ -20300,7 +20333,8 @@
         "$type": "Torappu.Battle.Action.Nodes+CheckAbnormalCombo, Assembly-CSharp",
         "_abnormalCombo": "SLEEPING",
         "_targetType": "MODIFIER_TARGET",
-        "_isUnset": false
+        "_isUnset": false,
+        "_strictCombo": false
        },
        {
         "$type": "Torappu.Battle.Action.Nodes+DamageScale, Assembly-CSharp",
@@ -20672,7 +20706,8 @@
        "$type": "Torappu.Battle.Action.Nodes+CheckAbnormalCombo, Assembly-CSharp",
        "_abnormalCombo": "SLEEPING",
        "_targetType": "BUFF_OWNER",
-       "_isUnset": false
+       "_isUnset": false,
+       "_strictCombo": false
       },
       "_succeedNodes": [
        {
@@ -20892,7 +20927,8 @@
        "$type": "Torappu.Battle.Action.Nodes+CheckAbnormalCombo, Assembly-CSharp",
        "_abnormalCombo": "SLEEPING",
        "_targetType": "BUFF_OWNER",
-       "_isUnset": false
+       "_isUnset": false,
+       "_strictCombo": false
       },
       "_succeedNodes": [
        {
@@ -21241,7 +21277,8 @@
       "_buffOwner": "BUFF_OWNER",
       "_isDerivedBuff": false,
       "_loadFromBlackboard": false,
-      "_finishDerivedBuffIfParentFinish": false
+      "_finishDerivedBuffIfParentFinish": false,
+      "_failIfNotAdded": false
      },
      {
       "$type": "Torappu.Battle.Action.Nodes+AssignValueToBB, Assembly-CSharp",
@@ -21756,7 +21793,8 @@
         "_buffOwner": "BUFF_OWNER",
         "_isDerivedBuff": true,
         "_loadFromBlackboard": true,
-        "_finishDerivedBuffIfParentFinish": true
+        "_finishDerivedBuffIfParentFinish": true,
+        "_failIfNotAdded": false
        }
       ],
       "_failNodes": null
@@ -21769,7 +21807,8 @@
       "_targetType": "BUFF_SOURCE",
       "_attributeType": "ATK",
       "_scaleVar": "",
-      "_blackboardKey": "atk_value"
+      "_blackboardKey": "atk_value",
+      "_useRawValue": false
      },
      {
       "$type": "Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams, Assembly-CSharp",
@@ -21944,6 +21983,7 @@
          "containSomeAbnormalFlags": false,
          "excludeAbnormalFlag": "STUNNED",
          "containAbnormalFlag": "STUNNED",
+         "excludedBuffKeys": null,
          "purposeMask": "NONE",
          "professionMask": "NONE",
          "checkUnitType": false,
@@ -22053,6 +22093,7 @@
          "containSomeAbnormalFlags": false,
          "excludeAbnormalFlag": "STUNNED",
          "containAbnormalFlag": "STUNNED",
+         "excludedBuffKeys": null,
          "purposeMask": "NONE",
          "professionMask": "NONE",
          "checkUnitType": false,
@@ -22823,6 +22864,7 @@
                  "containSomeAbnormalFlags": false,
                  "excludeAbnormalFlag": "STUNNED",
                  "containAbnormalFlag": "STUNNED",
+                 "excludedBuffKeys": null,
                  "purposeMask": "NONE",
                  "professionMask": "NONE",
                  "checkUnitType": false,
@@ -22932,6 +22974,7 @@
                  "containSomeAbnormalFlags": false,
                  "excludeAbnormalFlag": "STUNNED",
                  "containAbnormalFlag": "STUNNED",
+                 "excludedBuffKeys": null,
                  "purposeMask": "NONE",
                  "professionMask": "NONE",
                  "checkUnitType": false,
@@ -23305,6 +23348,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -23921,6 +23965,7 @@
          "containSomeAbnormalFlags": false,
          "excludeAbnormalFlag": "STUNNED",
          "containAbnormalFlag": "STUNNED",
+         "excludedBuffKeys": null,
          "purposeMask": "NONE",
          "professionMask": "NONE",
          "checkUnitType": false,
@@ -24269,6 +24314,7 @@
          "containSomeAbnormalFlags": false,
          "excludeAbnormalFlag": "STUNNED",
          "containAbnormalFlag": "STUNNED",
+         "excludedBuffKeys": null,
          "purposeMask": "NONE",
          "professionMask": "NONE",
          "checkUnitType": false,
@@ -24463,7 +24509,8 @@
         "_targetType": "BUFF_SOURCE",
         "_attributeType": "ATK",
         "_scaleVar": "",
-        "_blackboardKey": "atk_cache"
+        "_blackboardKey": "atk_cache",
+        "_useRawValue": false
        }
       ],
       "_failNodes": [
@@ -24584,6 +24631,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -27706,7 +27754,8 @@
     "ON_AFTER_OUTPUT_DAMAGE": [
      {
       "$type": "Torappu.Battle.Action.Nodes+AssignPlayTimeToBB, Assembly-CSharp",
-      "_blackboardKey": "cur_time"
+      "_blackboardKey": "cur_time",
+      "_clock": "FIXED_PLAY_TIME"
      },
      {
       "$type": "Torappu.Battle.Action.Nodes+FilterByBlackboardValue, Assembly-CSharp",
@@ -27837,7 +27886,8 @@
      },
      {
       "$type": "Torappu.Battle.Action.Nodes+AssignPlayTimeToBB, Assembly-CSharp",
-      "_blackboardKey": "next_time"
+      "_blackboardKey": "next_time",
+      "_clock": "FIXED_PLAY_TIME"
      },
      {
       "$type": "Torappu.Battle.Action.Nodes+BlackboardAdd, Assembly-CSharp",
@@ -28030,6 +28080,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -29100,6 +29151,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -31100,7 +31152,8 @@
         "_buffOwner": "MODIFIER_TARGET",
         "_isDerivedBuff": false,
         "_loadFromBlackboard": false,
-        "_finishDerivedBuffIfParentFinish": false
+        "_finishDerivedBuffIfParentFinish": false,
+        "_failIfNotAdded": false
        }
       ],
       "_isAnd": false
@@ -31695,6 +31748,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -32013,6 +32067,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -32616,6 +32671,7 @@
        "containSomeAbnormalFlags": false,
        "excludeAbnormalFlag": "STUNNED",
        "containAbnormalFlag": "STUNNED",
+       "excludedBuffKeys": null,
        "purposeMask": "NONE",
        "professionMask": "NONE",
        "checkUnitType": false,
@@ -33337,6 +33393,7 @@
          "containSomeAbnormalFlags": false,
          "excludeAbnormalFlag": "STUNNED",
          "containAbnormalFlag": "STUNNED",
+         "excludedBuffKeys": null,
          "purposeMask": "NONE",
          "professionMask": "NONE",
          "checkUnitType": false,
@@ -33462,6 +33519,7 @@
            "containSomeAbnormalFlags": false,
            "excludeAbnormalFlag": "STUNNED",
            "containAbnormalFlag": "STUNNED",
+           "excludedBuffKeys": null,
            "purposeMask": "NONE",
            "professionMask": "NONE",
            "checkUnitType": false,
@@ -33583,6 +33641,7 @@
              "containSomeAbnormalFlags": false,
              "excludeAbnormalFlag": "STUNNED",
              "containAbnormalFlag": "STUNNED",
+             "excludedBuffKeys": null,
              "purposeMask": "NONE",
              "professionMask": "NONE",
              "checkUnitType": false,
@@ -34180,6 +34239,7 @@
          "containSomeAbnormalFlags": false,
          "excludeAbnormalFlag": "STUNNED",
          "containAbnormalFlag": "STUNNED",
+         "excludedBuffKeys": null,
          "purposeMask": "NONE",
          "professionMask": "NONE",
          "checkUnitType": false,
@@ -34355,6 +34415,7 @@
            "containSomeAbnormalFlags": false,
            "excludeAbnormalFlag": "STUNNED",
            "containAbnormalFlag": "STUNNED",
+           "excludedBuffKeys": null,
            "purposeMask": "NONE",
            "professionMask": "NONE",
            "checkUnitType": false,
@@ -34526,6 +34587,7 @@
              "containSomeAbnormalFlags": false,
              "excludeAbnormalFlag": "STUNNED",
              "containAbnormalFlag": "STUNNED",
+             "excludedBuffKeys": null,
              "purposeMask": "NONE",
              "professionMask": "NONE",
              "checkUnitType": false,
@@ -34756,16 +34818,8 @@
       "$type": "Torappu.Battle.Action.Nodes+IfConditions, Assembly-CSharp",
       "_conditionsNode": [
        {
-        "$type": "Torappu.Battle.Action.Nodes+CheckBlocked, Assembly-CSharp",
-        "_targetType": "BUFF_OWNER",
-        "_checkBlockedBySource": false,
-        "_checkBlockedBySourceToken": false,
-        "_sourceType": "BUFF_SOURCE",
-        "_checkBlockedCount": true
-       },
-       {
         "$type": "Torappu.Battle.Action.Nodes+FilterEPBreakRecoveryType, Assembly-CSharp",
-        "_target": "TARGET",
+        "_target": "BUFF_OWNER",
         "_recoveryType": "WATER",
         "_skipInEPBreakRecoveryCheck": false,
         "_readTypeFromBb": true,
@@ -34940,13 +34994,6 @@
       "_updateOverrideMap": true
      }
     ],
-    "ON_OWNER_BLOCKEE_CHANGED": [
-     {
-      "$type": "Torappu.Battle.Action.Nodes+TriggerBuff, Assembly-CSharp",
-      "_force": true,
-      "_triggerDerivedBuffs": false
-     }
-    ],
     "ON_BUFF_DISABLE": [
      {
       "$type": "Torappu.Battle.Action.Nodes+FinishDerivedBuff, Assembly-CSharp",
@@ -35099,6 +35146,7 @@
            "containSomeAbnormalFlags": false,
            "excludeAbnormalFlag": "STUNNED",
            "containAbnormalFlag": "STUNNED",
+           "excludedBuffKeys": null,
            "purposeMask": "NONE",
            "professionMask": "NONE",
            "checkUnitType": false,
@@ -35224,6 +35272,7 @@
              "containSomeAbnormalFlags": false,
              "excludeAbnormalFlag": "STUNNED",
              "containAbnormalFlag": "STUNNED",
+             "excludedBuffKeys": null,
              "purposeMask": "NONE",
              "professionMask": "NONE",
              "checkUnitType": false,
@@ -35345,6 +35394,7 @@
                "containSomeAbnormalFlags": false,
                "excludeAbnormalFlag": "STUNNED",
                "containAbnormalFlag": "STUNNED",
+               "excludedBuffKeys": null,
                "purposeMask": "NONE",
                "professionMask": "NONE",
                "checkUnitType": false,
@@ -35722,7 +35772,8 @@
       "_buffOwner": "BUFF_OWNER",
       "_isDerivedBuff": false,
       "_loadFromBlackboard": false,
-      "_finishDerivedBuffIfParentFinish": false
+      "_finishDerivedBuffIfParentFinish": false,
+      "_failIfNotAdded": false
      }
     ]
    }
@@ -36310,6 +36361,7 @@
          "containSomeAbnormalFlags": false,
          "excludeAbnormalFlag": "STUNNED",
          "containAbnormalFlag": "STUNNED",
+         "excludedBuffKeys": null,
          "purposeMask": "NONE",
          "professionMask": "NONE",
          "checkUnitType": false,
@@ -36435,6 +36487,7 @@
            "containSomeAbnormalFlags": false,
            "excludeAbnormalFlag": "STUNNED",
            "containAbnormalFlag": "STUNNED",
+           "excludedBuffKeys": null,
            "purposeMask": "NONE",
            "professionMask": "NONE",
            "checkUnitType": false,
@@ -36556,6 +36609,7 @@
              "containSomeAbnormalFlags": false,
              "excludeAbnormalFlag": "STUNNED",
              "containAbnormalFlag": "STUNNED",
+             "excludedBuffKeys": null,
              "purposeMask": "NONE",
              "professionMask": "NONE",
              "checkUnitType": false,
@@ -37388,7 +37442,8 @@
         "_buffOwner": "BUFF_OWNER",
         "_isDerivedBuff": true,
         "_loadFromBlackboard": false,
-        "_finishDerivedBuffIfParentFinish": false
+        "_finishDerivedBuffIfParentFinish": false,
+        "_failIfNotAdded": false
        }
       ]
      },
@@ -37427,7 +37482,8 @@
       "_buffOwner": "BUFF_OWNER",
       "_isDerivedBuff": true,
       "_loadFromBlackboard": false,
-      "_finishDerivedBuffIfParentFinish": false
+      "_finishDerivedBuffIfParentFinish": false,
+      "_failIfNotAdded": false
      },
      {
       "$type": "Torappu.Battle.Action.Nodes+CheckAbnormalFlag, Assembly-CSharp",
@@ -37508,7 +37564,8 @@
         "_buffOwner": "BUFF_OWNER",
         "_isDerivedBuff": true,
         "_loadFromBlackboard": false,
-        "_finishDerivedBuffIfParentFinish": false
+        "_finishDerivedBuffIfParentFinish": false,
+        "_failIfNotAdded": false
        }
       ]
      }
@@ -37581,7 +37638,8 @@
         "_buffOwner": "BUFF_OWNER",
         "_isDerivedBuff": true,
         "_loadFromBlackboard": false,
-        "_finishDerivedBuffIfParentFinish": false
+        "_finishDerivedBuffIfParentFinish": false,
+        "_failIfNotAdded": false
        }
       ]
      },
@@ -37644,7 +37702,8 @@
         "_buffOwner": "BUFF_OWNER",
         "_isDerivedBuff": true,
         "_loadFromBlackboard": false,
-        "_finishDerivedBuffIfParentFinish": false
+        "_finishDerivedBuffIfParentFinish": false,
+        "_failIfNotAdded": false
        }
       ],
       "_failNodes": [
@@ -37679,7 +37738,8 @@
         "_buffOwner": "BUFF_OWNER",
         "_isDerivedBuff": true,
         "_loadFromBlackboard": false,
-        "_finishDerivedBuffIfParentFinish": false
+        "_finishDerivedBuffIfParentFinish": false,
+        "_failIfNotAdded": false
        }
       ],
       "_failNodes": [
@@ -37981,7 +38041,8 @@
       "_buffOwner": "BUFF_OWNER",
       "_isDerivedBuff": false,
       "_loadFromBlackboard": false,
-      "_finishDerivedBuffIfParentFinish": false
+      "_finishDerivedBuffIfParentFinish": false,
+      "_failIfNotAdded": false
      },
      {
       "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
@@ -38059,7 +38120,8 @@
       "_buffOwner": "BUFF_OWNER",
       "_isDerivedBuff": false,
       "_loadFromBlackboard": false,
-      "_finishDerivedBuffIfParentFinish": false
+      "_finishDerivedBuffIfParentFinish": false,
+      "_failIfNotAdded": false
      }
     ],
     "ON_ABILITY_FINISH": [
@@ -38575,6 +38637,7 @@
          "containSomeAbnormalFlags": false,
          "excludeAbnormalFlag": "STUNNED",
          "containAbnormalFlag": "STUNNED",
+         "excludedBuffKeys": null,
          "purposeMask": "NONE",
          "professionMask": "NONE",
          "checkUnitType": true,

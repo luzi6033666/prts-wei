@@ -1,10 +1,10 @@
 {
  "_meta": {
   "source_repo": "https://github.com/Kengxxiao/ArknightsGameData",
-  "commit": "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
+  "commit": "9a71210244df6a1db918b9637a43418c4727a5fd",
   "file": "zh_CN/gamedata/excel/enemy_handbook_table.json + levels/enemydata/enemy_database.json",
-  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/6f63c14e27b847ef74b53b00fe51fc322b3cd7ff/zh_CN/gamedata/excel/enemy_handbook_table.json + levels/enemydata/enemy_database.json",
-  "accessed": "2026-11-12",
+  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9a71210244df6a1db918b9637a43418c4727a5fd/zh_CN/gamedata/excel/enemy_handbook_table.json + levels/enemydata/enemy_database.json",
+  "accessed": "2026-12-02",
   "note": "subset: every enemy referenced by the season (bosses, special enemies + attached, enemyInfoDict, bounty effects, autochess overrides)",
   "files": [
    "excel/enemy_handbook_table.json",
@@ -1315,7 +1315,7 @@
    "sortId": 1095,
    "name": "开天汽水瓶",
    "enemyLevel": "NORMAL",
-   "description": "按照说明书用力摇晃三百秒再撬开瓶盖，它就会以气贯长虹之势飞向天空。别担心，瓶身由高韧度亚克力制成，绝不会摔碎。\n至于里面的汽水……真有人买它是为了喝汽水吗？",
+   "description": "按照说明书用力摇晃三百秒再撬开瓶盖，它就会以气贯长虹之势飞向天空。别担心，瓶身由高韧度亚克力制成，绝不会摔碎。\r\n至于里面的汽水……真有人买它是为了喝汽水吗？",
    "attackType": null,
    "ability": null,
    "isInvalidKilled": false,
@@ -1345,7 +1345,7 @@
    "sortId": 1097,
    "name": "遮天面包机",
    "enemyLevel": "NORMAL",
-   "description": "伴随着清脆的提示音，新鲜烤好的吐司会直接落入你的盘中。\n有它在的餐厅，一般会要求顾客脱帽。不是出于什么礼节，而是因为它总是把帽子识别成盘子。",
+   "description": "伴随着清脆的提示音，新鲜烤好的吐司会直接落入你的盘中。\r\n有它在的餐厅，一般会要求顾客脱帽。不是出于什么礼节，而是因为它总是把帽子识别成盘子。",
    "attackType": null,
    "ability": null,
    "isInvalidKilled": false,
@@ -1525,7 +1525,7 @@
    "sortId": 1157,
    "name": "搏命养家者",
    "enemyLevel": "ELITE",
-   "description": "隶属于“二十二号仓库”安保公司的雇员。他每一次挥动拳头，心里都在默念自己重病孩子的名字。\n“你犯了错，士兵。你在集团军里混不下去了，但我们可以给你提供另一个机会……”",
+   "description": "隶属于“二十二号仓库”安保公司的雇员。他每一次挥动拳头，心里都在默念自己重病孩子的名字。\r\n“你犯了错，士兵。你在集团军里混不下去了，但我们可以给你提供另一个机会……”",
    "attackType": null,
    "ability": null,
    "isInvalidKilled": false,
@@ -1631,9 +1631,9 @@
    "enemyIndex": "TO17",
    "enemyTags": null,
    "sortId": 1221,
-   "name": "炫目刀技厨师\n",
+   "name": "炫目刀技厨师\r\n",
    "enemyLevel": "ELITE",
-   "description": "和蔼可亲的女士，带着妈妈的妈妈传给她的装备而来，想为这次的庆典再增添一些温情。\n曾经的切胡萝卜大赛全国冠军。看着她炫目的刀法，大家不敢不多分一个冰淇淋给她。",
+   "description": "和蔼可亲的女士，带着妈妈的妈妈传给她的装备而来，想为这次的庆典再增添一些温情。\r\n曾经的切胡萝卜大赛全国冠军。看着她炫目的刀法，大家不敢不多分一个冰淇淋给她。",
    "attackType": null,
    "ability": null,
    "isInvalidKilled": false,
@@ -1949,7 +1949,7 @@
    "enemyId": "enemy_1050_lslime",
    "enemyIndex": "UM1",
    "enemyTags": null,
-   "sortId": 1442,
+   "sortId": 1461,
    "name": "“庞贝”",
    "enemyLevel": "BOSS",
    "description": "巨型的野生被感染生物。在特殊的高温环境中诞生的变异生物个体。不仅它的外观可怖，它自身的高温也让任何人不敢轻易靠近。从古至今就有不少对于巨型生物的目击报告，但若是能亲眼看见这么巨大的感染生物，恐怕永远都无法忘记吧……",
@@ -5772,6 +5772,27 @@
    ],
    "invisibleDetail": false
   },
+  "enemy_1401_pogpro_2": {
+   "enemyId": "enemy_1401_pogpro_2",
+   "enemyIndex": "R19",
+   "enemyTags": null,
+   "sortId": 769,
+   "name": "联合政府军犬pro",
+   "enemyLevel": "NORMAL",
+   "description": "经哥伦比亚训练后，由玻利瓦尔联合政府采购的特种猎犬。在军队内部推广时遭遇了一定的阻力。",
+   "attackType": null,
+   "ability": null,
+   "isInvalidKilled": false,
+   "overrideKillCntInfos": {},
+   "hideInHandbook": false,
+   "hideInStage": true,
+   "abilityList": [],
+   "linkEnemies": [],
+   "damageType": [
+    "PHYSIC"
+   ],
+   "invisibleDetail": false
+  },
   "enemy_1402_tgshd_2": {
    "enemyId": "enemy_1402_tgshd_2",
    "enemyIndex": "R21",
@@ -5881,32 +5902,6 @@
    "linkEnemies": [],
    "damageType": [
     "MAGIC"
-   ],
-   "invisibleDetail": false
-  },
-  "enemy_1405_boomer_2": {
-   "enemyId": "enemy_1405_boomer_2",
-   "enemyIndex": "R27",
-   "enemyTags": null,
-   "sortId": 777,
-   "name": "无畏掷弹兵",
-   "enemyLevel": "NORMAL",
-   "description": "战斗方式异于常人的特种战斗人员。其余兵种给他们起的诨名是“炮灰”，却不知自己在上级眼里也一样。",
-   "attackType": null,
-   "ability": null,
-   "isInvalidKilled": false,
-   "overrideKillCntInfos": {},
-   "hideInHandbook": false,
-   "hideInStage": true,
-   "abilityList": [
-    {
-     "text": "未被阻挡状态下首次受到伤害时，向上下左右各发出一枚爆破弹，之后移动速度提升且重量下降",
-     "textFormat": "SILENCE"
-    }
-   ],
-   "linkEnemies": [],
-   "damageType": [
-    "PHYSIC"
    ],
    "invisibleDetail": false
   },
@@ -6568,7 +6563,7 @@
    "enemyId": "enemy_1500_skulsr",
    "enemyIndex": "SS",
    "enemyTags": null,
-   "sortId": 1443,
+   "sortId": 1462,
    "name": "碎骨",
    "enemyLevel": "BOSS",
    "description": "整合运动突击部队干部，手持有源石爆破物及其发射器，但报告说其行动能力优秀，在近身作战中仍有巨大威胁。在龙门外环区域被多次目击。有情报显示他正在参与该区域的某项特殊行动。",
@@ -6624,7 +6619,7 @@
    "enemyId": "enemy_1502_crowns",
    "enemyIndex": "CS",
    "enemyTags": null,
-   "sortId": 1444,
+   "sortId": 1463,
    "name": "弑君者",
    "enemyLevel": "BOSS",
    "description": "整合运动干部，从事敌后活动与突袭暗杀行动，擅长近身攻击与突破防御阵线进行奇袭。渗透能力与隐蔽能力优秀，针对她所进行的多次行动均无功而返。",
@@ -6650,7 +6645,7 @@
    "enemyId": "enemy_1504_cqbw",
    "enemyIndex": "W",
    "enemyTags": null,
-   "sortId": 1446,
+   "sortId": 1465,
    "name": "W",
    "enemyLevel": "BOSS",
    "description": "整合运动干部，萨卡兹雇佣兵，携带形似拉特兰铳的武器，但几乎只是用爆破物和投掷物进行攻击。常使用大量活性源石爆破物在侧面战场进行破坏。行动非常诡异，让人摸不着头脑……",
@@ -6680,7 +6675,7 @@
    "enemyId": "enemy_1509_mousek",
    "enemyIndex": "MK",
    "enemyTags": null,
-   "sortId": 1450,
+   "sortId": 1469,
    "name": "“鼠王”",
    "enemyLevel": "BOSS",
    "description": "林，灰色的林，贫民窟的鼠王，他肩负着诸多称号，一如他的脚下拖曳着整座城市的阴影。不要触碰任何一条红线，当你为自己的僭越而犹豫的瞬间，你所担忧的事实将会在突兀的风沙中无声显现。",
@@ -6718,7 +6713,7 @@
    "enemyId": "enemy_1511_mdrock",
    "enemyIndex": "MR",
    "enemyTags": null,
-   "sortId": 1453,
+   "sortId": 1472,
    "name": "泥岩",
    "enemyLevel": "BOSS",
    "description": "年龄不详，性别不详，履历不详，在莱塔尼亚诸城之间的荒野间流浪的感染者组织领袖，曾是整合运动的一员，如今被迫走上战场的泥岩究竟抱着何种念想？",
@@ -6756,7 +6751,7 @@
    "enemyId": "enemy_1512_mcmstr",
    "enemyIndex": "BU",
    "enemyTags": null,
-   "sortId": 1454,
+   "sortId": 1473,
    "name": "“巨大的丑东西”",
    "enemyLevel": "BOSS",
    "description": "祖玛玛的得意之作，庞大的机械怪兽，由大祭司驾驶。攻击方式远近兼顾，并且能够轻易地破坏巨蕈与木桩。正常工程师恐怕难以想象为何这样拼装的机器能够动起来，然而它就是这样动了起来。",
@@ -6802,7 +6797,7 @@
    "enemyId": "enemy_1513_dekght",
    "enemyIndex": "DK1",
    "enemyTags": null,
-   "sortId": 1455,
+   "sortId": 1474,
    "name": "腐败骑士",
    "enemyLevel": "BOSS",
    "description": "散发着恐怖气息的断角萨卡兹骑士，有明显过度使用药物的痕迹。使用战锤作战。拥有粉碎敌人的可怕力量，眼中只有目标。当凋零溃退时，他将肩负起完成使命的职责，大幅提升作战能力。他踏出的每一步都是为了散播腐败。",
@@ -6838,7 +6833,7 @@
    "enemyId": "enemy_1513_dekght_2",
    "enemyIndex": "DK2",
    "enemyTags": null,
-   "sortId": 1456,
+   "sortId": 1475,
    "name": "凋零骑士",
    "enemyLevel": "BOSS",
    "description": "散发着恐怖气息的断角萨卡兹骑士，有明显过度使用药物的痕迹。使用咒弓作战。能同时射击多个目标，并栽下凋零法术的种子。当腐败溃退时，他将肩负起完成使命的职责，大幅提升作战能力。与之敌对的骑士终将归于凋零。",
@@ -6874,7 +6869,7 @@
    "enemyId": "enemy_1516_jakill",
    "enemyIndex": "JAK",
    "enemyTags": null,
-   "sortId": 1459,
+   "sortId": 1478,
    "name": "杰斯顿·威廉姆斯",
    "enemyLevel": "BOSS",
    "description": "装扮成狱警混入监狱的杀手，杰斯顿·威廉姆斯。言谈举止都相当讲究，与人交战时也尽显风度。",
@@ -6932,7 +6927,7 @@
    "enemyId": "enemy_1517_xi",
    "enemyIndex": "DSK",
    "enemyTags": null,
-   "sortId": 1460,
+   "sortId": 1479,
    "name": "“自在”",
    "enemyLevel": "BOSS",
    "description": "夕绘出的怪物，威严，冷傲，与其主如出一辙。“有兽色青，形似重峦，其数十一，戴月披烟。”",
@@ -6986,7 +6981,7 @@
    "enemyId": "enemy_1521_dslily",
    "enemyIndex": "SVK",
    "enemyTags": null,
-   "sortId": 1463,
+   "sortId": 1482,
    "name": "盐风主教昆图斯",
    "enemyLevel": "BOSS",
    "description": "混入灾后伊比利亚的深海教会成员之一，真诚地用自己的理念篡改了律法，追求着个体的完美姿态，却根本无法参透海洋的意愿。话说回来，谁又能呢？",
@@ -7028,7 +7023,7 @@
    "enemyId": "enemy_1525_blkswb",
    "enemyIndex": "BJ",
    "enemyTags": null,
-   "sortId": 1467,
+   "sortId": 1486,
    "name": "锏",
    "enemyLevel": "BOSS",
    "description": "卡西米尔骑士竞赛三届冠军，不会使用法术的莱塔尼亚残次品，天生的武者——黑骑士。",
@@ -7090,7 +7085,7 @@
    "enemyId": "enemy_1535_wlfmster",
    "enemyIndex": "ZA",
    "enemyTags": null,
-   "sortId": 1476,
+   "sortId": 1495,
    "name": "扎罗，“狼之主”",
    "enemyLevel": "BOSS",
    "description": "狼之主，自荒野中诞生，却将目光投向人世。自视甚高，机关算尽，然功亏一篑，满盘皆输。如今，该有人承受他的怒火了。",
@@ -7148,7 +7143,7 @@
    "enemyId": "enemy_1539_reid",
    "enemyIndex": "A15",
    "enemyTags": null,
-   "sortId": 1482,
+   "sortId": 1501,
    "name": "“复仇者”",
    "enemyLevel": "BOSS",
    "description": "曾经遭遇过的整合运动干部，使用令人印象深刻的炙热长刀进行攻击。那个曾在59区废墟被你击败的劲敌，将重新出现在你面前，划出复仇的烈焰。",
@@ -7182,7 +7177,7 @@
    "enemyId": "enemy_1559_vtlionk",
    "enemyIndex": "ALS",
    "enemyTags": null,
-   "sortId": 1501,
+   "sortId": 1520,
    "name": "阿利斯泰尔，帝国余晖",
    "enemyLevel": "BOSS",
    "description": "帝国最后的余晖，生锈冠冕下的幽灵。反驳他，反驳维多利亚无上的荣光与权力，他会审视，他可以宽恕。",
@@ -7224,7 +7219,7 @@
    "enemyId": "enemy_2001_duckmi",
    "enemyIndex": "DLD",
    "enemyTags": null,
-   "sortId": 1283,
+   "sortId": 1302,
    "name": "鸭爵",
    "enemyLevel": "ELITE",
    "description": "哥伦比亚著名投资人，企业家，“鸭之力”大师。神出鬼没，爱好是和别人逗乐子……",
@@ -7254,7 +7249,7 @@
    "enemyId": "enemy_2002_bearmi",
    "enemyIndex": "GPN",
    "enemyTags": null,
-   "sortId": 1285,
+   "sortId": 1304,
    "name": "高普尼克",
    "enemyLevel": "ELITE",
    "description": "鸭爵雇佣的乌萨斯保安，力大无穷但是脑袋不太好使，主要负责给鸭爵提行李。",
@@ -7275,7 +7270,7 @@
    "enemyId": "enemy_2003_rockman",
    "enemyIndex": "WDG",
    "enemyTags": null,
-   "sortId": 1543,
+   "sortId": 1563,
    "name": "迷路的巨像",
    "enemyLevel": "BOSS",
    "description": "莱塔尼亚某个高塔术师的实验造物，这台巨像本来是作为“仆从”而制造，但是年迈的高塔术师忘记告诉他应该服务谁……",
@@ -7301,7 +7296,7 @@
    "enemyId": "enemy_2004_balloon",
    "enemyIndex": "JTM",
    "enemyTags": null,
-   "sortId": 1544,
+   "sortId": 1564,
    "name": "喷气人",
    "enemyLevel": "BOSS",
    "description": "哥伦比亚人茶余饭后的笑话之一，一个背着自制喷气背包，自称“超级神偷”的怪人，偷过最值钱的东西是一头驮兽。不过他能自制喷气背包，说不定是个高手。",
@@ -7327,7 +7322,7 @@
    "enemyId": "enemy_2005_axetro",
    "enemyIndex": "FSK",
    "enemyTags": null,
-   "sortId": 1545,
+   "sortId": 1565,
    "name": "“遗弃者”",
    "enemyLevel": "BOSS",
    "description": "“救援人员发现了一位被源石严重侵蚀的保安...已经变成了一个恐怖的怪物...现场一片狼藉...伤亡无法统计...去向不明”——雷姆必拓矿业记录",
@@ -7353,7 +7348,7 @@
    "enemyId": "enemy_2008_flking",
    "enemyIndex": "GST",
    "enemyTags": null,
-   "sortId": 1548,
+   "sortId": 1568,
    "name": "“墓碑”",
    "enemyLevel": "BOSS",
    "description": "一位残忍、对你穷追不舍的杀手，这片大地孕育的暴力最终会降生到每一个施暴者身上。",
@@ -7383,7 +7378,7 @@
    "enemyId": "enemy_2009_csaudc",
    "enemyIndex": "CS1",
    "enemyTags": null,
-   "sortId": 1292,
+   "sortId": 1311,
    "name": "骇笑看客",
    "enemyLevel": "ELITE",
    "description": "猩红剧团的忠实观众，不分昼夜地享受着戏剧，其自身已经与这剧团一样不可理喻。",
@@ -7409,7 +7404,7 @@
    "enemyId": "enemy_2016_csphtm",
    "enemyIndex": "PTM",
    "enemyTags": null,
-   "sortId": 1552,
+   "sortId": 1572,
    "name": "卢西恩，“猩红血钻”",
    "enemyLevel": "BOSS",
    "description": "剧团之灾卢西恩，代号傀影。曾经剧团最受瞩目的新星，剧团长尚未完成的得意之作，即便在与剧团反目，深陷疯狂的如今，血钻的称号仍为他保留。",
@@ -7441,7 +7436,7 @@
    "enemyId": "enemy_2021_syfish",
    "enemyIndex": "SY1",
    "enemyTags": null,
-   "sortId": 1297,
+   "sortId": 1316,
    "name": "骨海漂流体",
    "enemyLevel": "NORMAL",
    "description": "从大群骨骸中诞生的恐鱼，常常成群而动，一边寻找尸骨吞食养分，一边任由其他恐鱼捕食。",
@@ -7467,7 +7462,7 @@
    "enemyId": "enemy_2025_syufo",
    "enemyIndex": "SY5",
    "enemyTags": null,
-   "sortId": 1301,
+   "sortId": 1320,
    "name": "掠海漂移体",
    "enemyLevel": "ELITE",
    "description": "一种已初步适应天空环境的恐鱼，能够在不受阻碍的情况下一直在海面上滑行。这一分支持续进化后，或许能够衍生出永久居住在天空的后代。",
@@ -7497,7 +7492,7 @@
    "enemyId": "enemy_2034_sythef",
    "enemyIndex": "THF",
    "enemyTags": null,
-   "sortId": 1287,
+   "sortId": 1306,
    "name": "流泪小子",
    "enemyLevel": "ELITE",
    "description": "唯唯诺诺的佩洛，离开家庭后正在寻找自己的新生活……不过别人是记不住那么多的，别人只知道他一直在流泪。",
@@ -7527,7 +7522,7 @@
    "enemyId": "enemy_2048_smgrd",
    "enemyIndex": "DB",
    "enemyTags": null,
-   "sortId": 1568,
+   "sortId": 1588,
    "name": "“邪魔的利刃”",
    "enemyLevel": "BOSS",
    "description": "“皇帝的利刃”生要见人，死要见国度，决不允许以此等失控的状态存在于世。它将被生前所有同僚猎杀，直至彻底消亡。",
@@ -7557,7 +7552,7 @@
    "enemyId": "enemy_2050_smsha",
    "enemyIndex": "FSP",
    "enemyTags": null,
-   "sortId": 1570,
+   "sortId": 1590,
    "name": "陷落雪祀",
    "enemyLevel": "BOSS",
    "description": "肉体被转化，脱离人类范畴的萨米部落酋长。若是放任它继续游荡，便会成为“寒灾”。",
@@ -7587,7 +7582,7 @@
    "enemyId": "enemy_2052_smgia",
    "enemyIndex": "WVC",
    "enemyTags": null,
-   "sortId": 1572,
+   "sortId": 1592,
    "name": "纠缠藤蔓",
    "enemyLevel": "BOSS",
    "description": "受到自然呼唤而活化的植物傀儡，会对任何非萨米实体产生强烈反应。但由于藤蔓结构不稳定，很容易受到火焰影响。",
@@ -7617,7 +7612,7 @@
    "enemyId": "enemy_2054_smdeer",
    "enemyIndex": "SAM",
    "enemyTags": null,
-   "sortId": 1574,
+   "sortId": 1594,
    "name": "“萨米的意志”",
    "enemyLevel": "BOSS",
    "description": "因萨米的一个念想从土石和冰雪中诞生，在这个念想得到满足前，它将在此矗立，阻挡一切生灵的去路。",
@@ -7656,7 +7651,7 @@
    "enemyId": "enemy_2085_skzjxd",
    "enemyIndex": "FAT",
    "enemyTags": null,
-   "sortId": 1289,
+   "sortId": 1308,
    "name": "圆仔",
    "enemyLevel": "ELITE",
    "description": "鸭爵的合伙人和徒弟，伶牙俐齿的投机者。常在可疑的电视节目里做客，总说自己懂得流转的道理，所以并不计较财产的得失。",
@@ -7686,7 +7681,7 @@
    "enemyId": "enemy_2124_dyjsfg",
    "enemyIndex": "JU",
    "enemyTags": null,
-   "sortId": 1614,
+   "sortId": 1634,
    "name": "矩兽",
    "enemyLevel": "BOSS",
    "description": "溯合制序，止攻泯灾，刚而难曲，以矩名之。",
@@ -7726,7 +7721,7 @@
    "enemyId": "enemy_2135_shkrbt",
    "enemyIndex": "BF2",
    "enemyTags": null,
-   "sortId": 1337,
+   "sortId": 1356,
    "name": "聆风猎手",
    "enemyLevel": "ELITE",
    "description": "生活在黑流树海中的活跃“居民”。他们狂热地练习着一种追踪敌人的狩猎技巧，这似乎是因为他们的村落曾被侵略者用漫天的炮火犁成一片片废墟，直到他们中有一名刺客大师领悟了这门技艺。",
@@ -7752,7 +7747,7 @@
    "enemyId": "enemy_9006_actoxi",
    "enemyIndex": "SP01",
    "enemyTags": null,
-   "sortId": 1796,
+   "sortId": 1816,
    "name": "假想敌：蚀裂",
    "enemyLevel": "ELITE",
    "description": "参照源石的侵蚀性质而设计的假想敌。自然界中的源石侵蚀其他物质，一如矿石病患者体内，源石侵蚀机体组织。与源石共存的可能性究竟是否存在？我们希望在模拟的战斗中找到答案。",
@@ -7778,7 +7773,7 @@
    "enemyId": "enemy_9007_acelem",
    "enemyIndex": "SP02",
    "enemyTags": null,
-   "sortId": 1797,
+   "sortId": 1817,
    "name": "假想敌：淤困",
    "enemyLevel": "ELITE",
    "description": "参照源石的流体形态而设计的假想敌。无人知晓源石为何以此种形式呈现，但这极有可能是下一次源石灾害爆发的前兆。必须在模拟的战斗中找到方法，来消灭它、控制它，或是利用它。",
@@ -7812,7 +7807,7 @@
    "enemyId": "enemy_9008_acbunn",
    "enemyIndex": "SP03",
    "enemyTags": null,
-   "sortId": 1798,
+   "sortId": 1818,
    "name": "假想敌：骨刺",
    "enemyLevel": "ELITE",
    "description": "参照源石晶簇的结构而设计的假想敌。金属机械的构造使误差与瑕疵难以避免，但至少晶簇那危险而尖锐的印象得以保留。必须在模拟的战斗中克服深层的恐惧本能。",
@@ -7842,7 +7837,7 @@
    "enemyId": "enemy_9009_acfort",
    "enemyIndex": "SP04",
    "enemyTags": null,
-   "sortId": 1799,
+   "sortId": 1819,
    "name": "假想敌：黑云",
    "enemyLevel": "ELITE",
    "description": "参照源石尘降前出现的天灾云而设计的假想敌。天灾是文明长久的敌人，天灾云之下的源石聚合体是死亡的象征。必须在模拟的战斗中找到应对天灾的更多方法。",
@@ -7872,7 +7867,7 @@
    "enemyId": "enemy_9010_acpupp",
    "enemyIndex": "SP05",
    "enemyTags": null,
-   "sortId": 1800,
+   "sortId": 1820,
    "name": "假想敌：再生",
    "enemyLevel": "ELITE",
    "description": "参照从源石中诞生的怪物而设计的假想敌。我们曾在罗德岛本舰与这样的敌人交战，它们不断地再生、爬起，借逝去者的外形施以杀戮。必须在模拟的战斗中找到更多的应对措施。",
@@ -7902,7 +7897,7 @@
    "enemyId": "enemy_9011_acrefr",
    "enemyIndex": "SP06",
    "enemyTags": null,
-   "sortId": 1801,
+   "sortId": 1821,
    "name": "假想敌：镜膜",
    "enemyLevel": "ELITE",
    "description": "参照被源石占据的机械而设计的假想敌。我们曾在罗德岛本舰与这样的机械造物交战，源石夺走了我们的造物，赋予它们更危险的能力。必须在模拟的战斗中找到破解这一困境的更多办法。",
@@ -7932,7 +7927,7 @@
    "enemyId": "enemy_9013_acstmk",
    "enemyIndex": "SP08",
    "enemyTags": null,
-   "sortId": 1803,
+   "sortId": 1823,
    "name": "假想敌：胄",
    "enemyLevel": "BOSS",
    "description": "被源石完全侵蚀的蒸汽甲胄，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，曾经的勇气、信念与荣耀皆归于晶尘，只留被晶簇撕裂的甲胄仍向那余晖落幕之地前行。",
@@ -7987,10 +7982,10 @@
    "enemyId": "enemy_9013_acstmk_2",
    "enemyIndex": "SP08",
    "enemyTags": null,
-   "sortId": 1814,
+   "sortId": 1834,
    "name": "假想敌：胄",
    "enemyLevel": "BOSS",
-   "description": "被源石完全侵蚀的蒸汽甲胄，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，曾经的勇气、信念与荣耀皆归于晶尘，只留被晶簇撕裂的甲胄仍向那余晖落幕之地前行。\n将出现于隐秘核心回合并展开最终攻势。",
+   "description": "被源石完全侵蚀的蒸汽甲胄，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，曾经的勇气、信念与荣耀皆归于晶尘，只留被晶簇撕裂的甲胄仍向那余晖落幕之地前行。\r\n将出现于隐秘核心回合并展开最终攻势。",
    "attackType": null,
    "ability": null,
    "isInvalidKilled": false,
@@ -8034,10 +8029,10 @@
    "enemyId": "enemy_9017_achunt",
    "enemyIndex": "SP12",
    "enemyTags": null,
-   "sortId": 1807,
+   "sortId": 1827,
    "name": "假想敌：铳",
    "enemyLevel": "BOSS",
-   "description": "被源石占据重塑的圣卫铳骑，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，夺去一切我们尊崇的事物并取而代之，当所有的秩序被粉碎，它即是秩序。\n",
+   "description": "被源石占据重塑的圣卫铳骑，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，夺去一切我们尊崇的事物并取而代之，当所有的秩序被粉碎，它即是秩序。\r\n",
    "attackType": null,
    "ability": null,
    "isInvalidKilled": false,
@@ -8090,10 +8085,10 @@
    "enemyId": "enemy_9017_achunt_2",
    "enemyIndex": "SP12",
    "enemyTags": null,
-   "sortId": 1815,
+   "sortId": 1835,
    "name": "假想敌：铳",
    "enemyLevel": "BOSS",
-   "description": "被源石占据重塑的圣卫铳骑，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，夺去一切我们尊崇的事物并取而代之，当所有的秩序被粉碎，它即是秩序。\n将出现于隐秘核心回合并展开最终攻势。",
+   "description": "被源石占据重塑的圣卫铳骑，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，夺去一切我们尊崇的事物并取而代之，当所有的秩序被粉碎，它即是秩序。\r\n将出现于隐秘核心回合并展开最终攻势。",
    "attackType": null,
    "ability": null,
    "isInvalidKilled": false,
@@ -8146,7 +8141,7 @@
    "enemyId": "enemy_9021_acduml",
    "enemyIndex": "SP16",
    "enemyTags": null,
-   "sortId": 1811,
+   "sortId": 1831,
    "name": "假想敌：管",
    "enemyLevel": "BOSS",
    "description": "由源石创造再现的“女皇之声”，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，淹没一切赞美与斥责。晶体棱面泛起的余音，不过是源石的另一个名字。",
@@ -8191,10 +8186,10 @@
    "enemyId": "enemy_9021_acduml_2",
    "enemyIndex": "SP16",
    "enemyTags": null,
-   "sortId": 1816,
+   "sortId": 1836,
    "name": "假想敌：管",
    "enemyLevel": "BOSS",
-   "description": "由源石创造再现的“女皇之声”，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，淹没一切赞美与斥责。晶体棱面泛起的余音，不过是源石的另一个名字。\n将出现于隐秘核心回合并展开最终攻势。",
+   "description": "由源石创造再现的“女皇之声”，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，淹没一切赞美与斥责。晶体棱面泛起的余音，不过是源石的另一个名字。\r\n将出现于隐秘核心回合并展开最终攻势。",
    "attackType": null,
    "ability": null,
    "isInvalidKilled": false,
@@ -8236,7 +8231,7 @@
    "enemyId": "enemy_9029_acfnc",
    "enemyIndex": "SP28",
    "enemyTags": null,
-   "sortId": 1830,
+   "sortId": 1850,
    "name": "假想敌：械",
    "enemyLevel": "BOSS",
    "description": "由源石构建出的巨型自行机甲，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，一切过去的荣光与牺牲，在此刻化作无上的暴力与痛苦，在人们的眼前轰鸣不止。",
@@ -8289,7 +8284,7 @@
    "enemyId": "enemy_9029_acfnc_2",
    "enemyIndex": "SP28",
    "enemyTags": null,
-   "sortId": 1831,
+   "sortId": 1851,
    "name": "假想敌：械",
    "enemyLevel": "BOSS",
    "description": "由源石构建出的巨型自行机甲，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，一切过去的荣光与牺牲，在此刻化作无上的暴力与痛苦，在人们的眼前轰鸣不止。",
@@ -8342,7 +8337,7 @@
    "enemyId": "enemy_9030_acpara",
    "enemyIndex": "SP20",
    "enemyTags": null,
-   "sortId": 1822,
+   "sortId": 1842,
    "name": "萨卡兹子裔寄生者",
    "enemyLevel": "ELITE",
    "description": "受到血魔大君活体血液赐福的萨卡兹王庭军特种术师。他们代表着大君的意志，扩散着恶意的赐福，将活体血液的能量播撒到目所能及之处。",
@@ -8370,7 +8365,7 @@
    "enemyId": "enemy_9031_acrefd",
    "enemyIndex": "SP21",
    "enemyTags": null,
-   "sortId": 1823,
+   "sortId": 1843,
    "name": "假想敌：镜波",
    "enemyLevel": "NORMAL",
    "description": "参照被源石占据的可动雷达而设计的假想敌。在与机械造物的战斗中，敌方曾通过雷达扫描出的信息占据战略优势，我们必须通过模拟来找出应对信息战的方法。",
@@ -8400,7 +8395,7 @@
    "enemyId": "enemy_9032_aclionk",
    "enemyIndex": "ALS",
    "enemyTags": null,
-   "sortId": 1817,
+   "sortId": 1837,
    "name": "阿利斯泰尔，帝国余晖",
    "enemyLevel": "BOSS",
    "description": "帝国最后的余晖，生锈冠冕下的幽灵。反驳他，反驳维多利亚无上的荣光与权力，他会审视，他可以宽恕。",
@@ -8442,7 +8437,7 @@
    "enemyId": "enemy_9033_acdeer",
    "enemyIndex": "SAM",
    "enemyTags": null,
-   "sortId": 1818,
+   "sortId": 1838,
    "name": "“萨米的意志”",
    "enemyLevel": "BOSS",
    "description": "因萨米的一个念想从土石和冰雪中诞生，在这个念想得到满足前，它将在此矗立，阻挡一切生灵的去路。",
@@ -8477,7 +8472,7 @@
    "enemyId": "enemy_9034_acblk",
    "enemyIndex": "SP22",
    "enemyTags": null,
-   "sortId": 1824,
+   "sortId": 1844,
    "name": "假想敌：影役",
    "enemyLevel": "ELITE",
    "description": "参照源石的污染力量而设计的假想敌。源石带来的危机潜藏在各个角落，任何时候都不能掉以轻心，必须在污染临近之前予以识别和处理。",
@@ -8507,7 +8502,7 @@
    "enemyId": "enemy_9035_acspider",
    "enemyIndex": "SP29",
    "enemyTags": null,
-   "sortId": 1832,
+   "sortId": 1852,
    "name": "假想敌：茧",
    "enemyLevel": "BOSS",
    "description": "受源石侵蚀而巨化的荒漠昆虫，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，生存机理所设定的成长路径被它强行扭曲，从而制造出恐惧与贪欲的代表物。",
@@ -8555,7 +8550,7 @@
    "enemyId": "enemy_9035_acspider_2",
    "enemyIndex": "SP29",
    "enemyTags": null,
-   "sortId": 1833,
+   "sortId": 1853,
    "name": "假想敌：茧",
    "enemyLevel": "BOSS",
    "description": "受源石侵蚀而巨化的荒漠昆虫，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，生存机理所设定的成长路径被它强行扭曲，从而制造出恐惧与贪欲的代表物。",
@@ -8603,7 +8598,7 @@
    "enemyId": "enemy_9037_aceel",
    "enemyIndex": "SP31",
    "enemyTags": null,
-   "sortId": 1835,
+   "sortId": 1855,
    "name": "假想敌：鳍",
    "enemyLevel": "BOSS",
    "description": "受源石侵蚀而产生突变进化的恐鱼，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石的污染渗透进生物的本质，将合理从进化的过程中剥离，诞生出虚妄的生命。",
@@ -8653,7 +8648,7 @@
    "enemyId": "enemy_9037_aceel_2",
    "enemyIndex": "SP31",
    "enemyTags": null,
-   "sortId": 1836,
+   "sortId": 1856,
    "name": "假想敌：鳍",
    "enemyLevel": "BOSS",
    "description": "受源石侵蚀而产生突变进化的恐鱼，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石的污染渗透进生物的本质，将合理从进化的过程中剥离，诞生出虚妄的生命。",
@@ -8703,7 +8698,7 @@
    "enemyId": "enemy_9039_acrefm",
    "enemyIndex": "SP24",
    "enemyTags": null,
-   "sortId": 1826,
+   "sortId": 1846,
    "name": "假想敌：镜眼",
    "enemyLevel": "ELITE",
    "description": "参照被源石占据的镜面机械而设计的假想敌。人们往往忽略了视觉干扰在战场上的巨大作用，即便是非致命性武器，也值得我们全力研究对抗策略。",
@@ -8733,7 +8728,7 @@
    "enemyId": "enemy_9040_accrit",
    "enemyIndex": "SP25",
    "enemyTags": null,
-   "sortId": 1827,
+   "sortId": 1847,
    "name": "假想敌：丛生",
    "enemyLevel": "ELITE",
    "description": "参照被源石寄生的活体植物而设计的假想敌。一旦天灾云对环境造成这种程度的改变，想要复原就可谓难如登天，因此我们必须在情况失控之前做好最坏打算。",
@@ -18803,6 +18798,35 @@
     }
    }
   ],
+  "enemy_1401_pogpro_2": [
+   {
+    "level": 0,
+    "enemyData": {
+     "name": "联合政府军犬pro",
+     "description": "经哥伦比亚训练后，由玻利瓦尔联合政府采购的特种猎犬，<@eb.key>行动速度很快</>。",
+     "prefabKey": "enemy_1401_pogpro_2",
+     "attributes": {
+      "maxHp": 3500,
+      "atk": 380,
+      "def": 100,
+      "magicResistance": 20.0,
+      "moveSpeed": 1.9,
+      "attackSpeed": 100.0,
+      "baseAttackTime": 1.4,
+      "hpRecoveryPerSec": 0.0,
+      "spRecoveryPerSec": 0.0,
+      "massLevel": 0
+     },
+     "applyWay": "MELEE",
+     "motion": "WALK",
+     "enemyTags": [
+      "infection"
+     ],
+     "lifePointReduce": 1,
+     "rangeRadius": -1.0
+    }
+   }
+  ],
   "enemy_1402_tgshd_2": [
    {
     "level": 0,
@@ -18962,66 +18986,6 @@
         {
          "key": "duration",
          "value": 2.0,
-         "valueStr": null
-        }
-       ]
-      }
-     ]
-    }
-   }
-  ],
-  "enemy_1405_boomer_2": [
-   {
-    "level": 0,
-    "enemyData": {
-     "name": "无畏掷弹兵",
-     "description": "未被阻挡下首次受到伤害时，向四方向各发出一枚<@eb.key>爆破弹</>，之后<@eb.key>移动速度提升</>且<@eb.key>重量下降 </>。",
-     "prefabKey": "enemy_1405_boomer_2",
-     "attributes": {
-      "maxHp": 5000,
-      "atk": 550,
-      "def": 900,
-      "magicResistance": 60.0,
-      "moveSpeed": 0.7,
-      "attackSpeed": 100.0,
-      "baseAttackTime": 2.8,
-      "hpRecoveryPerSec": 0.0,
-      "spRecoveryPerSec": 0.0,
-      "massLevel": 3
-     },
-     "applyWay": "MELEE",
-     "motion": "WALK",
-     "enemyTags": [],
-     "lifePointReduce": 1,
-     "rangeRadius": -1.0,
-     "talentBlackboard": [
-      {
-       "key": "Light.move_speed",
-       "value": 0.7,
-       "valueStr": null
-      },
-      {
-       "key": "Light.mass_level",
-       "value": -2.0,
-       "valueStr": null
-      }
-     ],
-     "skills": [
-      {
-       "prefabKey": "Bomb",
-       "priority": 0,
-       "cooldown": 0.0,
-       "initCooldown": 0.0,
-       "spCost": 0,
-       "blackboard": [
-        {
-         "key": "atk_scale",
-         "value": 2.0,
-         "valueStr": null
-        },
-        {
-         "key": "projectile_range",
-         "value": 1.1,
          "valueStr": null
         }
        ]
@@ -26126,7 +26090,7 @@
      {
       "prefabKey": "CrossBomb",
       "priority": 0,
-      "cooldown": 10.0,
+      "cooldown": 15.0,
       "initCooldown": 2.0,
       "spCost": 0,
       "blackboard": [
@@ -26137,7 +26101,7 @@
        },
        {
         "key": "atk_scale",
-        "value": 0.5,
+        "value": 0.4,
         "valueStr": null
        },
        {
@@ -26157,7 +26121,7 @@
      {
       "prefabKey": "CrossBomb",
       "priority": 0,
-      "cooldown": 10.0,
+      "cooldown": 15.0,
       "initCooldown": 2.0,
       "spCost": 0,
       "blackboard": [
@@ -26173,7 +26137,7 @@
        },
        {
         "key": "atk_scale",
-        "value": 0.5,
+        "value": 0.4,
         "valueStr": null
        }
       ]
@@ -26188,7 +26152,7 @@
      {
       "prefabKey": "CrossBomb",
       "priority": 0,
-      "cooldown": 10.0,
+      "cooldown": 15.0,
       "initCooldown": 2.0,
       "spCost": 0,
       "blackboard": [
@@ -26204,7 +26168,7 @@
        },
        {
         "key": "atk_scale",
-        "value": 0.5,
+        "value": 0.4,
         "valueStr": null
        }
       ]
@@ -26339,6 +26303,236 @@
      "maxHp": 28000,
      "atk": 1200
     }
+   }
+  },
+  "enemy_1429_lrwzrd": {
+   "level": 0,
+   "overwritten": {
+    "skills": [
+     {
+      "prefabKey": "Laser",
+      "priority": 0,
+      "cooldown": 15.0,
+      "initCooldown": 0.0,
+      "spCost": 0,
+      "blackboard": [
+       {
+        "key": "atk_ladder",
+        "value": 0.25,
+        "valueStr": null
+       },
+       {
+        "key": "atk_scale",
+        "value": 0.2,
+        "valueStr": null
+       },
+       {
+        "key": "atk_step",
+        "value": 0.2,
+        "valueStr": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "enemy_1429_lrwzrd_2": {
+   "level": 0,
+   "overwritten": {
+    "skills": [
+     {
+      "prefabKey": "Laser",
+      "priority": 0,
+      "cooldown": 15.0,
+      "initCooldown": 0.0,
+      "spCost": 0,
+      "blackboard": [
+       {
+        "key": "atk_ladder",
+        "value": 0.4,
+        "valueStr": null
+       },
+       {
+        "key": "atk_scale",
+        "value": 0.2,
+        "valueStr": null
+       },
+       {
+        "key": "atk_step",
+        "value": 0.4,
+        "valueStr": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "enemy_1225_dkmage": {
+   "level": 0,
+   "overwritten": {
+    "talentBlackboard": [
+     {
+      "key": "epdamage.attack@ep_damage_ratio",
+      "value": 0.3,
+      "valueStr": null
+     },
+     {
+      "key": "epdamage.attack@max_target",
+      "value": 4.0,
+      "valueStr": null
+     },
+     {
+      "key": "epdamage.attack@chain.atk_scale",
+      "value": 0.6,
+      "valueStr": null
+     },
+     {
+      "key": "deathrattle.enemy_key",
+      "value": 0.0,
+      "valueStr": "enemy_1221_dzomg"
+     },
+     {
+      "key": "deathrattle.delay",
+      "value": 1.0,
+      "valueStr": null
+     },
+     {
+      "key": "epdamage.attack@projectile_range",
+      "value": 1.6,
+      "valueStr": null
+     }
+    ]
+   }
+  },
+  "enemy_1225_dkmage_2": {
+   "level": 0,
+   "overwritten": {
+    "talentBlackboard": [
+     {
+      "key": "epdamage.attack@ep_damage_ratio",
+      "value": 0.3,
+      "valueStr": null
+     },
+     {
+      "key": "epdamage.attack@max_target",
+      "value": 4.0,
+      "valueStr": null
+     },
+     {
+      "key": "epdamage.attack@chain.atk_scale",
+      "value": 0.6,
+      "valueStr": null
+     },
+     {
+      "key": "deathrattle.enemy_key",
+      "value": 0.0,
+      "valueStr": "enemy_1221_dzomg_2"
+     },
+     {
+      "key": "deathrattle.delay",
+      "value": 1.0,
+      "valueStr": null
+     },
+     {
+      "key": "epdamage.attack@projectile_range",
+      "value": 1.6,
+      "valueStr": null
+     }
+    ]
+   }
+  },
+  "enemy_1437_dsfull": {
+   "level": 0,
+   "overwritten": {
+    "talentBlackboard": [
+     {
+      "key": "0.prob1",
+      "value": 0.0,
+      "valueStr": null
+     },
+     {
+      "key": "0.prob2",
+      "value": 0.5,
+      "valueStr": null
+     },
+     {
+      "key": "0.move_speed",
+      "value": 2.0,
+      "valueStr": null
+     },
+     {
+      "key": "0.enemy_1",
+      "value": 0.0,
+      "valueStr": "enemy_1434_dsshel"
+     },
+     {
+      "key": "0.enemy_2",
+      "value": 0.0,
+      "valueStr": "enemy_1436_dsdivi"
+     },
+     {
+      "key": "0.enemy_3",
+      "value": 0.0,
+      "valueStr": "enemy_1433_dsbasi"
+     },
+     {
+      "key": "0.cnt",
+      "value": 1.0,
+      "valueStr": null
+     },
+     {
+      "key": "0.",
+      "value": 0.0,
+      "valueStr": null
+     }
+    ]
+   }
+  },
+  "enemy_1437_dsfull_2": {
+   "level": 0,
+   "overwritten": {
+    "talentBlackboard": [
+     {
+      "key": "0.prob1",
+      "value": 0.0,
+      "valueStr": null
+     },
+     {
+      "key": "0.prob2",
+      "value": 0.7,
+      "valueStr": null
+     },
+     {
+      "key": "0.move_speed",
+      "value": 2.0,
+      "valueStr": null
+     },
+     {
+      "key": "0.enemy_1",
+      "value": 0.0,
+      "valueStr": "enemy_1434_dsshel"
+     },
+     {
+      "key": "0.enemy_2",
+      "value": 0.0,
+      "valueStr": "enemy_1436_dsdivi_2"
+     },
+     {
+      "key": "0.enemy_3",
+      "value": 0.0,
+      "valueStr": "enemy_1433_dsbasi_2"
+     },
+     {
+      "key": "0.cnt",
+      "value": 1.0,
+      "valueStr": null
+     },
+     {
+      "key": "0.",
+      "value": 0.0,
+      "valueStr": null
+     }
+    ]
    }
   }
  },

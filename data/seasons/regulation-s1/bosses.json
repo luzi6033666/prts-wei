@@ -259,8 +259,7 @@
   "hpCheck": {
    "compared": 0,
    "matched": 0,
-   "mismatches": [],
-   "prtsStale": 25
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -573,8 +572,7 @@
   "hpCheck": {
    "compared": 0,
    "matched": 0,
-   "mismatches": [],
-   "prtsStale": 25
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -879,8 +877,7 @@
   "hpCheck": {
    "compared": 0,
    "matched": 0,
-   "mismatches": [],
-   "prtsStale": 25
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -1181,10 +1178,9 @@
    }
   ],
   "hpCheck": {
-   "compared": 24,
-   "matched": 24,
-   "mismatches": [],
-   "prtsStale": 1
+   "compared": 3,
+   "matched": 3,
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -1501,8 +1497,7 @@
   "hpCheck": {
    "compared": 0,
    "matched": 0,
-   "mismatches": [],
-   "prtsStale": 25
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -1814,8 +1809,7 @@
   "hpCheck": {
    "compared": 0,
    "matched": 0,
-   "mismatches": [],
-   "prtsStale": 25
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -2100,10 +2094,9 @@
    }
   ],
   "hpCheck": {
-   "compared": 0,
-   "matched": 0,
-   "mismatches": [],
-   "prtsStale": 25
+   "compared": 3,
+   "matched": 3,
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -2151,10 +2144,14 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h08_01"
+   },
+   {
+    "sourceId": "src-prts-record",
+    "ref": "敌方资料·领袖（隐秘核心红色数值）"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -2379,10 +2376,9 @@
    }
   ],
   "hpCheck": {
-   "compared": 0,
-   "matched": 0,
-   "mismatches": [],
-   "prtsStale": 25
+   "compared": 3,
+   "matched": 3,
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -2434,10 +2430,14 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h08_02"
+   },
+   {
+    "sourceId": "src-prts-record",
+    "ref": "敌方资料·领袖（隐秘核心红色数值）"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -2650,10 +2650,9 @@
    }
   ],
   "hpCheck": {
-   "compared": 0,
-   "matched": 0,
-   "mismatches": [],
-   "prtsStale": 25
+   "compared": 3,
+   "matched": 3,
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -2703,10 +2702,14 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h08_03"
+   },
+   {
+    "sourceId": "src-prts-record",
+    "ref": "敌方资料·领袖（隐秘核心红色数值）"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -2964,8 +2967,7 @@
   "hpCheck": {
    "compared": 0,
    "matched": 0,
-   "mismatches": [],
-   "prtsStale": 25
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -3271,10 +3273,9 @@
    }
   ],
   "hpCheck": {
-   "compared": 24,
-   "matched": 24,
-   "mismatches": [],
-   "prtsStale": 1
+   "compared": 3,
+   "matched": 3,
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -3588,8 +3589,7 @@
   "hpCheck": {
    "compared": 0,
    "matched": 0,
-   "mismatches": [],
-   "prtsStale": 25
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -3861,10 +3861,9 @@
    }
   ],
   "hpCheck": {
-   "compared": 0,
-   "matched": 0,
-   "mismatches": [],
-   "prtsStale": 25
+   "compared": 3,
+   "matched": 3,
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -3915,10 +3914,14 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h08_04"
+   },
+   {
+    "sourceId": "src-prts-record",
+    "ref": "敌方资料·领袖（隐秘核心红色数值）"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -4135,10 +4138,9 @@
    }
   ],
   "hpCheck": {
-   "compared": 0,
-   "matched": 0,
-   "mismatches": [],
-   "prtsStale": 25
+   "compared": 3,
+   "matched": 3,
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -4187,10 +4189,14 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h08_05"
+   },
+   {
+    "sourceId": "src-prts-record",
+    "ref": "敌方资料·领袖（隐秘核心红色数值）"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -4411,10 +4417,9 @@
    }
   ],
   "hpCheck": {
-   "compared": 0,
-   "matched": 0,
-   "mismatches": [],
-   "prtsStale": 25
+   "compared": 3,
+   "matched": 3,
+   "mismatches": []
   },
   "stats": {
    "level": 0,
@@ -4462,10 +4467,14 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h08_06"
+   },
+   {
+    "sourceId": "src-prts-record",
+    "ref": "敌方资料·领袖（隐秘核心红色数值）"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -4711,8 +4720,7 @@
   "hpCheck": {
    "compared": 0,
    "matched": 0,
-   "mismatches": [],
-   "prtsStale": 25
+   "mismatches": []
   },
   "stats": {
    "level": 0,

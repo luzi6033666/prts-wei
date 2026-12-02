@@ -1409,6 +1409,7 @@
   "trait text differs PRTS vs gamedata: 宴",
   "trait text differs PRTS vs gamedata: 铸铁",
   "operator 截云 not in PRTS",
+  "trait text differs PRTS vs gamedata: 海沫",
   "trait text differs PRTS vs gamedata: 极光",
   "trait text differs PRTS vs gamedata: 忍冬",
   "operator 诗怀雅 not in PRTS",
@@ -1428,12 +1429,7 @@
   "trait text differs PRTS vs gamedata: 史尔特尔",
   "trait text differs PRTS vs gamedata: 锏",
   "trait text differs PRTS vs gamedata: 蕾缪安",
-  "bond 炎: changed since V3_1; PRTS text not used until PRTS is re-fetched",
-  "bond 萨尔贡: changed since V3_1; PRTS text not used until PRTS is re-fetched",
-  "bond 谢拉格: changed since V3_1; PRTS text not used until PRTS is re-fetched",
-  "bond 叙拉古: changed since V3_1; PRTS text not used until PRTS is re-fetched",
-  "bond 卡西米尔: changed since V3_1; PRTS text not used until PRTS is re-fetched",
-  "equipment 定期存折: changed since V3_1; PRTS text not used until PRTS is re-fetched",
+  "equipment 定期存折: changed in the latest update and PRTS has not caught up; game text used",
   "event 圆仔·悬赏: PRTS text differs from gamedata"
  ]
 }

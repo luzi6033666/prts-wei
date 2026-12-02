@@ -1,10 +1,13 @@
 
-import json, hashlib, re, sys
-BT='/tmp/kg/buff_template_data.json'
+import json, hashlib, re, sys, os, datetime
+# usage: extract_buff_subset.py <path to zh_CN/gamedata/battle/buff_template_data.json at the pinned commit>
+RAWGD=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BT=sys.argv[1] if len(sys.argv)>1 else '/tmp/kg/buff_template_data.json'
 d=json.load(open(BT))
 raw=open(BT,'rb').read()
-ac=json.load(open('/root/prts-wei/raw/gamedata/autochess_current.json'))
-v=ac['season']['V3_1']
+ac=json.load(open(os.path.join(RAWGD,'autochess_current.json')))
+COMMIT=ac['_meta']['commit']
+v=ac['season'][max(ac['global']['versionInfoDict'].values(), key=lambda x: x['sortId'])['versionId']]  # newest version block
 roots=set()
 outer=set()
 for eid,lst in v['effectBuffInfoDataDict'].items():
@@ -42,8 +45,8 @@ while todo:
         if a not in seen: seen.add(a); todo.append(a)
 sub={k:d[k] for k in sorted(seen)}
 missing=sorted(k for k in roots if k not in d and ('autochess' in k or k in outer))
-out={'_meta':{'source_repo':'https://github.com/Kengxxiao/ArknightsGameData','commit':'6f63c14e27b847ef74b53b00fe51fc322b3cd7ff','file':'zh_CN/gamedata/battle/buff_template_data.json','raw_url':'https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/6f63c14e27b847ef74b53b00fe51fc322b3cd7ff/zh_CN/gamedata/battle/buff_template_data.json','full_file_sha256':hashlib.sha256(raw).hexdigest(),'full_file_bytes':len(raw),'full_file_templates':len(d),'accessed':'2026-11-12 UTC+8','subset_rule':'templates whose key contains "autochess", any template key referenced as a blackboard valueStr anywhere in activity_table V3_1 (bond/equipment/strategy/garrison effects), and their templateKey/buffKey closure','subset_count':len(sub),'referenced_but_absent':missing,'outer_effect_keys_not_templates':sorted(k for k in outer if k not in d)},'templates':sub}
-json.dump(out,open('/root/prts-wei/raw/gamedata/buff_template_autochess_subset.json','w'),ensure_ascii=False,indent=1)
+out={'_meta':{'source_repo':'https://github.com/Kengxxiao/ArknightsGameData','commit':COMMIT,'file':'zh_CN/gamedata/battle/buff_template_data.json','raw_url':'https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/'+COMMIT+'/zh_CN/gamedata/battle/buff_template_data.json','full_file_sha256':hashlib.sha256(raw).hexdigest(),'full_file_bytes':len(raw),'full_file_templates':len(d),'accessed':datetime.date.today().isoformat()+' UTC+8','subset_rule':'templates whose key contains "autochess", any template key referenced as a blackboard valueStr anywhere in activity_table V3_1 (bond/equipment/strategy/garrison effects), and their templateKey/buffKey closure','subset_count':len(sub),'referenced_but_absent':missing,'outer_effect_keys_not_templates':sorted(k for k in outer if k not in d)},'templates':sub}
+json.dump(out,open(os.path.join(RAWGD,'buff_template_autochess_subset.json'),'w'),ensure_ascii=False,indent=1)
 print(len(sub),'absent:',len(missing),missing[:80])
 print('outer non-template',sorted(k for k in outer if k not in d))
 print('outer template',sorted(k for k in outer if k in d))

@@ -52,7 +52,7 @@ case "${1:-}" in
   land)
     MSG=${2:?commit message}
     cd "$WT"
-    git add -A src scripts tests public data DESIGN.md package.json reports .github README.md LICENSE NOTICE.md .gitignore docs 2>/dev/null || true
+    git add -A src scripts tests public data raw DESIGN.md package.json reports .github README.md LICENSE NOTICE.md .gitignore docs 2>/dev/null || true  # raw: game data / PRTS pins (the corpus links are ignored)
     git commit -q -m "$MSG"
     SHA=$(git rev-parse HEAD)
     exec 9>"$LOCK"

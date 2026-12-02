@@ -2,12 +2,12 @@
  "_meta": {
   "source_commit": "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
   "source_files": [
-   "character_table.json",
-   "char_patch_table.json"
+   "9a71210244_character_table.json",
+   "9a71210244_char_patch_table.json"
   ],
   "generated_date": "2026-11-16",
   "description": "Subset of character attributes (maxLevel, phases[*].attributesKeyFrames: level, data.atk, data.blockCnt) for operators in data/seasons/*/operators.json.",
-  "operator_count": 219
+  "operator_count": 221
  },
  "char_002_amiya": {
   "phases": [
@@ -8610,6 +8610,67 @@
    }
   ]
  },
+ "char_4078_bdhkgt": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 364,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 520,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 520,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 651,
+       "blockCnt": 1
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 651,
+       "blockCnt": 1
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 835,
+       "blockCnt": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
  "char_4079_haini": {
   "phases": [
    {
@@ -10189,6 +10250,67 @@
       "level": 80,
       "data": {
        "atk": 760,
+       "blockCnt": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "char_4169_caledo": {
+  "phases": [
+   {
+    "maxLevel": 50,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 249,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 50,
+      "data": {
+       "atk": 357,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 70,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 357,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 70,
+      "data": {
+       "atk": 476,
+       "blockCnt": 3
+      }
+     }
+    ]
+   },
+   {
+    "maxLevel": 80,
+    "attributesKeyFrames": [
+     {
+      "level": 1,
+      "data": {
+       "atk": 476,
+       "blockCnt": 3
+      }
+     },
+     {
+      "level": 80,
+      "data": {
+       "atk": 595,
        "blockCnt": 3
       }
      }
