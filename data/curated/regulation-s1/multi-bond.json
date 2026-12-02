@@ -6,7 +6,7 @@
   "dropped": {
    "bond": 7,
    "strategy": 7,
-   "noClaims": 44,
+   "noClaims": 47,
    "conversion": 1
   }
  },
@@ -792,10 +792,10 @@
   },
   {
    "id": "multi.arcane_doc_preci_sargon_skillful.band_support",
-   "name": "精灵萨聚奥",
+   "name": "雅拉速本千层精灵萨聚奥",
    "aliases": [
-    "精灵萨基奥",
-    "雅拉速本千层精灵萨聚奥"
+    "精灵萨聚奥",
+    "精灵萨基奥"
    ],
    "bondIds": [
     "bond.sargonShip",
@@ -949,7 +949,7 @@
    "sources": [
     {
      "sourceId": "src-bili-BV131sJ66EPp",
-     "ref": "bili:BV131sJ66EPp"
+     "ref": "biliasr:BV131sJ66EPp_0"
     },
     {
      "sourceId": "src-bili-BV1VNWB6oECu",
@@ -5036,6 +5036,86 @@
    ]
   },
   {
+   "id": "multi.mira_skillful_stead_victoria.band_mech",
+   "name": "改版后大丑",
+   "aliases": [],
+   "bondIds": [
+    "bond.victoriaShip",
+    "bond.skillfulShip",
+    "bond.miraShip",
+    "bond.steadShip"
+   ],
+   "strategyId": "strat.band_mech",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "bili:BV1pmkez4EZw",
+     "url": "https://www.bilibili.com/video/BV1pmkez4EZw",
+     "title": "四十秒教会你改版后大丑如何爽拿六十播报（甚至更高）",
+     "author": "无茶冰红茶",
+     "date": "2026-12-02",
+     "platform": "B 站",
+     "type": "archetype",
+     "statement": "改版后大丑高播报流派：前期拿高悬赏速本，六回合升五本后找灵巧、奇迹（或远见）及维多利亚、坚守体系配合大丑输出。",
+     "quote": "前期第一件事就是拿尽量高悬赏速本"
+    },
+    {
+     "postId": "bili:BV1pmkez4EZw",
+     "url": "https://www.bilibili.com/video/BV1pmkez4EZw",
+     "title": "四十秒教会你改版后大丑如何爽拿六十播报（甚至更高）",
+     "author": "无茶冰红茶",
+     "date": "2026-12-02",
+     "platform": "B 站",
+     "type": "operator_value",
+     "statement": "镜匠配合大丑开协防在前期战力极强，道中基本无人能打过大丑。",
+     "quote": "前期因为为了ban电话大丑给了个协防镜匠但最bt的是这个镜匠特别能打"
+    },
+    {
+     "postId": "bili:BV1pmkez4EZw",
+     "url": "https://www.bilibili.com/video/BV1pmkez4EZw",
+     "title": "四十秒教会你改版后大丑如何爽拿六十播报（甚至更高）",
+     "author": "无茶冰红茶",
+     "date": "2026-12-02",
+     "platform": "B 站",
+     "type": "operator_value",
+     "statement": "佩佩配合推王的叠层与效果最强，表现远胜于云迹。",
+     "quote": "这把佩佩被ban了，不然佩佩敲推王最强远大于云迹"
+    },
+    {
+     "postId": "bili:BV1pmkez4EZw",
+     "url": "https://www.bilibili.com/video/BV1pmkez4EZw",
+     "title": "四十秒教会你改版后大丑如何爽拿六十播报（甚至更高）",
+     "author": "无茶冰红茶",
+     "date": "2026-12-02",
+     "platform": "B 站",
+     "type": "mechanic",
+     "statement": "后期让塞雷娅面朝dj放置，配合推王与dj可一回合叠加64层维多利亚与坚守。",
+     "quote": "dj和推王给维奇迹坚守，后期塞雷娅面朝dj一回合64层维＋坚守"
+    },
+    {
+     "postId": "bili:BV1pmkez4EZw",
+     "url": "https://www.bilibili.com/video/BV1pmkez4EZw",
+     "title": "四十秒教会你改版后大丑如何爽拿六十播报（甚至更高）",
+     "author": "无茶冰红茶",
+     "date": "2026-12-02",
+     "platform": "B 站",
+     "type": "timeline",
+     "statement": "后期奇迹层数高了后找博头将大丑精二，并为其装配多个金装备即可打出十万级伤害。",
+     "quote": "奇迹高了找博头精二大丑，大丑一个球五个金装备"
+    }
+   ],
+   "evidence": [
+    "改版后大丑：依据帖子[bili:BV1pmkez4EZw]结论及原文「维奇迹坚守」「后期塞雷娅面朝dj一回合64层维＋坚守」「找灵巧、奇迹（或远见）及维多利亚、坚守体系」，未提及使用任何策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1pmkez4EZw",
+     "ref": "bili:BV1pmkez4EZw"
+    }
+   ]
+  },
+  {
    "id": "multi.doc_preci_skillful.band_mech",
    "name": "二本精灵流大丑",
    "aliases": [],
@@ -6639,6 +6719,75 @@
    ]
   },
   {
+   "id": "multi.egir_indom_skillful.band_mech",
+   "name": "阿戈尔大丑",
+   "aliases": [],
+   "bondIds": [
+    "bond.egirShip",
+    "bond.skillfulShip",
+    "bond.indomShip"
+   ],
+   "strategyId": "strat.band_mech",
+   "conversions": [
+    {
+     "op": "大丑",
+     "opId": null,
+     "bondId": "bond.egirShip",
+     "quote": "灵巧叠层并转职阿戈尔的大丑",
+     "postId": "skland:6534137"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skland:6534137",
+     "url": "https://www.skland.com/article?id=6534137",
+     "title": "阿戈尔大丑科研进展",
+     "author": "伊万三次方",
+     "date": "2026-12-02",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "阿戈尔大丑以转职阿戈尔并吃灵巧叠层的大丑或克莱门莎为输出终端，但整体强度不如更新前二本大丑或纯阿戈尔。",
+     "quote": "阿戈尔大丑输出终端有两个，一个是灵巧叠层并转职阿戈尔的大丑，一个是克莱门莎"
+    },
+    {
+     "postId": "skland:6534137",
+     "url": "https://www.skland.com/article?id=6534137",
+     "title": "阿戈尔大丑科研进展",
+     "author": "伊万三次方",
+     "date": "2026-12-02",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "鲨鲨带不屈后使不屈叠开更顺畅，极端情况下2回合即可开出3不屈。",
+     "quote": "鲨鲨带不屈之后确实让不屈更顺了，符合预测，极端情况下2回合开出三不屈"
+    },
+    {
+     "postId": "skland:6529330",
+     "url": "https://www.skland.com/article?id=6529330",
+     "title": "阿戈尔大丑科研中",
+     "author": "伊万三次方",
+     "date": "2026-12-01",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "阿戈尔大丑流前期用暴躁铁皮扛压速本，中期作吞噬材料补阻挡与层数，后期找缪尔赛思和骰子转职。",
+     "quote": "前期大丑顶住速本开阿戈尔盟约，中期把大丑当鱼饲料提供阻挡和额外层数，后期找缪缪给大丑转职阿戈尔、找骰子转其他盟约"
+    }
+   ],
+   "evidence": [
+    "阿戈尔大丑：依据流派名及帖子[skland:6534137]原文「灵巧叠层并转职阿戈尔的大丑」「2回合开出三不屈」，以及帖子[skland:6529330]提及前期用「暴躁铁皮」扛压速本。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6534137",
+     "ref": "skland:6534137"
+    },
+    {
+     "sourceId": "src-skland-6529330",
+     "ref": "skland:6529330"
+    }
+   ]
+  },
+  {
    "id": "multi.preci_skillful_stead.band_damaztic",
    "name": "大变精灵坚",
    "aliases": [],
@@ -7196,6 +7345,142 @@
     {
      "sourceId": "src-skland-6526680",
      "ref": "skimg2:6526680_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.doc_iberia_skillful.band_ioleta",
+   "name": "6伊比利亚3聚合2灵巧",
+   "aliases": [],
+   "bondIds": [
+    "bond.iberiaShip",
+    "bond.docShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": "strat.band_ioleta",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6533731",
+     "url": "https://www.skland.com/article?id=6533731",
+     "title": "卫戌协议记录：「规程等级20」6伊比利亚3聚合2灵巧",
+     "author": "芙又柚",
+     "date": "2026-12-02",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "前期拿霜叶、云迹、陨星等灵巧干员过渡，前排霜叶配抗伤，后排双陨星或双云迹配治疗。",
+     "quote": "前期遇到灵巧干员就拿，参考：霜叶、云迹、陨星"
+    },
+    {
+     "postId": "skland:6533731",
+     "url": "https://www.skland.com/article?id=6533731",
+     "title": "卫戌协议记录：「规程等级20」6伊比利亚3聚合2灵巧",
+     "author": "芙又柚",
+     "date": "2026-12-02",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "升本找流明和温蒂开齐6伊比利亚后将商店升满，满本后拿骰子转罗素或增伤策略，关底将温蒂替换为伊比利亚输出位。",
+     "quote": "升商店找流明和温蒂，开齐6伊比利亚后，就可以把商店升满了"
+    }
+   ],
+   "evidence": [
+    "6伊比利亚3聚合2灵巧：依据流派名直接包含的伊比利亚、聚合、灵巧，以及帖子[skland:6533731]结论「满本后拿骰子转罗素或增伤策略」对应发起人伊奥莱塔·罗素的策略「统御号令」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6533731",
+     "ref": "skland:6533731"
+    }
+   ]
+  },
+  {
+   "id": "multi.kazimierz_skillful",
+   "name": "灵巧卡西米尔",
+   "aliases": [],
+   "bondIds": [
+    "bond.kazimierzShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "bili:BV1ndkizfENv",
+     "url": "https://www.bilibili.com/video/BV1ndkizfENv",
+     "title": "【卫戍协议：规程】也许新版本卡西米尔反而加强了",
+     "author": "曾苍洛翌_曾",
+     "date": "2026-12-03",
+     "platform": "B 站",
+     "type": "archetype",
+     "statement": "新版本灵巧大量下放使灵巧卡西米尔成为可行强力玩法；无转职时3不屈、6卡、灵巧需三选二，有转职则强度质变。",
+     "quote": "现版本灵巧大量下放再加上隐德来希改为优质叠层手我认为灵巧卡已经是不错的一个玩法了"
+    },
+    {
+     "postId": "bili:BV1ndkizfENv",
+     "url": "https://www.bilibili.com/video/BV1ndkizfENv",
+     "title": "【卫戍协议：规程】也许新版本卡西米尔反而加强了",
+     "author": "曾苍洛翌_曾",
+     "date": "2026-12-03",
+     "platform": "B 站",
+     "type": "operator_value",
+     "statement": "新版本隐德来希改为优质叠层手，大幅提升了卡西米尔与灵巧的适配度。",
+     "quote": "由于新版本是灵巧版本尤其是隐德来希的加强，卡西米尔和灵巧的适配度进一步上升"
+    }
+   ],
+   "evidence": [
+    "灵巧卡西米尔：依据流派名及帖子[bili:BV1ndkizfENv]原文「卡西米尔和灵巧的适配度进一步上升」，未提及任何策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1ndkizfENv",
+     "ref": "bili:BV1ndkizfENv"
+    }
+   ]
+  },
+  {
+   "id": "multi.egir_yan.band_bonus",
+   "name": "炎阿戈尔双盟约",
+   "aliases": [],
+   "bondIds": [
+    "bond.yanShip",
+    "bond.egirShip"
+   ],
+   "strategyId": "strat.band_bonus",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6535595",
+     "url": "https://www.skland.com/article?id=6535595",
+     "title": "卫戍协议炎和阿戈尔双盟约",
+     "author": "Aegir",
+     "date": "2026-12-03",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "10回合前按灵巧炎运营并抓短刀和阿戈尔船锚，10-11回合上五本用复奏找克莱门莎、小特、浊蒂与缪尔赛思。",
+     "quote": "10-11回合左右上五本，用复奏找克莱门莎，小特，浊蒂，缪尔赛思"
+    },
+    {
+     "postId": "skland:6535595",
+     "url": "https://www.skland.com/article?id=6535595",
+     "title": "卫戍协议炎和阿戈尔双盟约",
+     "author": "Aegir",
+     "date": "2026-12-03",
+     "platform": "森空岛",
+     "type": "mechanic",
+     "statement": "阿戈尔吞噬优先度高于大炎局内加攻，但大炎加攻仅作用于基础攻击力，无法实现互相放大。",
+     "quote": "虽然阿戈尔吞噬优先度大于大炎的局内加攻，但是大炎加攻只会作用在基础攻击力上，并不能左脚踩右脚上天"
+    }
+   ],
+   "evidence": [
+    "炎阿戈尔双盟约：依据流派名与帖子[skland:6535595]提及的「大炎」「阿戈尔」，以及原文「用复奏找克莱门莎」对应发起人复奏的策略「二重奏」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6535595",
+     "ref": "skland:6535595"
     }
    ]
   }

@@ -5828,5 +5828,65 @@
   "grade": "D",
   "accessedAt": "2026-12-02",
   "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+ },
+ {
+  "id": "src-bili-BV1pmkez4EZw",
+  "name": "B 站 · 四十秒教会你改版后大丑如何爽拿六十播报（甚至更高） · 无茶冰红茶",
+  "url": "https://www.bilibili.com/video/BV1pmkez4EZw",
+  "type": "player_video",
+  "version": "2026-12-02",
+  "grade": "D",
+  "accessedAt": "2026-12-03",
+  "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+ },
+ {
+  "id": "src-skland-6534137",
+  "name": "森空岛 · 阿戈尔大丑科研进展 · 伊万三次方",
+  "url": "https://www.skland.com/article",
+  "type": "player_post",
+  "version": "2026-12-02",
+  "grade": "D",
+  "accessedAt": "2026-12-03",
+  "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+ },
+ {
+  "id": "src-skland-6529330",
+  "name": "森空岛 · 阿戈尔大丑科研中 · 伊万三次方",
+  "url": "https://www.skland.com/article",
+  "type": "player_post",
+  "version": "2026-12-01",
+  "grade": "D",
+  "accessedAt": "2026-12-01",
+  "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+ },
+ {
+  "id": "src-skland-6533731",
+  "name": "森空岛 · 卫戌协议记录：「规程等级20」6伊比利亚3聚合2灵巧 · 芙又柚",
+  "url": "https://www.skland.com/article",
+  "type": "player_post",
+  "version": "2026-12-02",
+  "grade": "D",
+  "accessedAt": "2026-12-03",
+  "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+ },
+ {
+  "id": "src-bili-BV1ndkizfENv",
+  "name": "B 站 · 【卫戍协议：规程】也许新版本卡西米尔反而加强了 · 曾苍洛翌_曾",
+  "url": "https://www.bilibili.com/video/BV1ndkizfENv",
+  "type": "player_video",
+  "version": "2026-12-03",
+  "grade": "D",
+  "accessedAt": "2026-12-03",
+  "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+ },
+ {
+  "id": "src-skland-6535595",
+  "name": "森空岛 · 卫戍协议炎和阿戈尔双盟约 · Aegir",
+  "url": "https://www.skland.com/article",
+  "type": "player_post",
+  "version": "2026-12-03",
+  "grade": "D",
+  "accessedAt": "2026-12-03",
+  "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
  }
 ]
