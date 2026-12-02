@@ -15,7 +15,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SEASON_ID = 'regulation-s1'
-SEASON_KEY = 'V3_1'
+SEASON_KEY = None  # newest version block, read in main() (V3_1 until 2026-12-02, then V3_1_1)
 RAW = os.path.join(ROOT, 'raw')
 GD = os.path.join(RAW, 'gamedata', 'autochess_current.json')
 SUBSET = os.path.join(RAW, 'gamedata', 'diy_subset.json')
@@ -23,9 +23,11 @@ PRTS_OPS = os.path.join(RAW, 'prts_operator_pages.json')
 COMMUNITY_T = os.path.join(RAW, 'community', 'transcripts', '6467449_1.md')
 COMMUNITY_T2 = os.path.join(RAW, 'community', 'transcripts', '6456357_0.md')
 OUT = os.path.join(ROOT, 'data', 'seasons', SEASON_ID, 'diy.json')
-CT_CACHE = '/tmp/agd/6f63c14e27_character_table.json'
-RT_CACHE = '/tmp/agd/6f63c14e27_range_table.json'
-COMMIT = '6f63c14e27b847ef74b53b00fe51fc322b3cd7ff'
+# --refresh re-pins the subset from the full tables of the commit raw/gamedata/autochess_current.json is pinned to
+COMMIT = json.load(open(GD, encoding='utf-8'))['_meta']['commit']
+_AGD = os.environ.get('AGD_CACHE', '/tmp/agd')
+CT_CACHE = os.path.join(_AGD, COMMIT[:10] + '_character_table.json')
+RT_CACHE = os.path.join(_AGD, COMMIT[:10] + '_range_table.json')
 PROFS = ['PIONEER', 'WARRIOR', 'TANK', 'SNIPER', 'CASTER', 'MEDIC', 'SUPPORT', 'SPECIAL']
 VERIFIED = '2026-11-13'
 KEEP = ['name', 'appellation', 'displayNumber', 'rarity', 'profession', 'subProfessionId', 'position',
@@ -47,7 +49,7 @@ def refresh_subset():
     ranges = {rid: [[g['row'], g['col']] for g in rt[rid]['grids']]
               for rid in sorted({r for x in chars.values() for r in x['rangeIdByPhase'] if r and r in rt})}
     meta = {'source_repo': 'https://github.com/Kengxxiao/ArknightsGameData', 'commit': COMMIT,
-            'file': 'zh_CN/gamedata/excel/character_table.json', 'accessed': '2026-11-13',
+            'file': 'zh_CN/gamedata/excel/character_table.json', 'accessed': __import__('datetime').date.today().isoformat(),
             'note': 'character_table 中 rarity=TIER_6 且职业为八大职业的全部条目（含不可获得的系统干员），只保留阵营/职业字段；用于自选干员候选与盟约推导'}
     meta['rangeTable'] = 'zh_CN/gamedata/excel/range_table.json（同一提交），只保留上述干员各精英阶段用到的范围'
     json.dump({'_meta': meta, 'chars': chars, 'ranges': ranges}, open(SUBSET, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -148,6 +150,8 @@ def main():
     if '--refresh' in sys.argv or not os.path.exists(SUBSET):
         refresh_subset()
     gd = json.load(open(GD, encoding='utf-8'))
+    global SEASON_KEY
+    SEASON_KEY = max(gd['global']['versionInfoDict'].values(), key=lambda v: v['sortId'])['versionId']
     sub = json.load(open(SUBSET, encoding='utf-8'))
     chars = sub['chars']
     S = gd['season'][SEASON_KEY]

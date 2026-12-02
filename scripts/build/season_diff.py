@@ -3,11 +3,13 @@
 
     python3 scripts/build/season_diff.py regulation-s1-1108 regulation-s1            # summary on stdout
     python3 scripts/build/season_diff.py regulation-s1-1108 regulation-s1 --out data/derived/regulation-s1/changes.json
+    python3 scripts/build/season_diff.py --auto    # current season vs its newest archive -> data/derived/<current>/changes.json
+                                                   # (part of npm run build:data; nothing is written without an archive)
 
 Only game data is compared (data/seasons/<id>), field by field; nothing is interpreted. Each entry keeps the value
 before and after, so a page can show the old and new text side by side.
 """
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SEASONS = os.path.join(ROOT, 'data', 'seasons')
@@ -16,7 +18,8 @@ SEASONS = os.path.join(ROOT, 'data', 'seasons')
 KINDS = {
     'bonds': (lambda d: d, ['name', 'kind', 'activation', 'effect', 'memberIds']),
     'operators': (lambda d: d, ['name', 'tier', 'rarity', 'bondIds', 'trait', 'states', 'isSpecial']),
-    'strategies': (lambda d: d, ['name', 'initiator', 'bandType', 'initialHp', 'effect', 'skill', 'params', 'inactiveModeIds', 'unlock']),
+    # params left out: internal ids there are renumbered between versions (e.g. a gifted unit's chess id)
+    'strategies': (lambda d: d, ['name', 'initiator', 'bandType', 'initialHp', 'effect', 'skill', 'inactiveModeIds', 'unlock']),
     'equipment': (lambda d: d, ['name', 'tier', 'price', 'hideInShop', 'effect', 'params', 'giveBondId', 'themeBondId', 'fuse']),
     'modes': (lambda d: d, ['name', 'difficulty', 'unlockText', 'activeBondIds', 'shopLevels']),
     'bosses': (lambda d: d, ['name', 'weight', 'abilities', 'damageType', 'hp', 'hpUnusedModeIds', 'stats']),
@@ -45,6 +48,17 @@ def strip_season(x, sid):
     return x
 
 
+def norm(x):
+    """whitespace inside game text changes between data versions without any change in meaning"""
+    if isinstance(x, str):
+        return re.sub(r'\s+', '', x)
+    if isinstance(x, dict):
+        return {k: norm(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [norm(v) for v in x]
+    return x
+
+
 def compare(old, new, fields, key='id'):
     o = {x[key]: x for x in old}
     n = {x[key]: x for x in new}
@@ -57,7 +71,7 @@ def compare(old, new, fields, key='id'):
         diff = {}
         for f in fields:
             a, b = o[k].get(f), n[k].get(f)
-            if a != b:
+            if norm(a) != norm(b):
                 diff[f] = {'before': a, 'after': b}
         if diff:
             out['changed'].append({'id': k, 'name': n[k].get('name'), 'fields': diff})
@@ -68,9 +82,28 @@ def compare(old, new, fields, key='id'):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('old'); ap.add_argument('new'); ap.add_argument('--out')
+    ap.add_argument('old', nargs='?'); ap.add_argument('new', nargs='?'); ap.add_argument('--out'); ap.add_argument('--auto', action='store_true')
     a = ap.parse_args()
-    res = {'old': a.old, 'new': a.new, 'kinds': {}}
+    if a.auto:
+        with open(os.path.join(ROOT, 'data', 'index.json'), encoding='utf-8') as fh:
+            cur = json.load(fh)['current']
+        arch = []
+        for sid in os.listdir(SEASONS):
+            s = load(sid, 'season')
+            if s and (s.get('archive') or {}).get('of') == cur:
+                arch.append((s['archive'].get('until') or '', sid, s['archive']))
+        out = os.path.join(ROOT, 'data', 'derived', cur, 'changes.json')
+        if not arch:
+            if os.path.exists(out):
+                os.remove(out)
+            print('no archive of', cur, '- no change list'); return
+        _, a.old, meta = max(arch)
+        a.new, a.out = cur, out
+    else:
+        meta = None
+        if not (a.old and a.new):
+            sys.exit(__doc__)
+    res = {'old': a.old, 'new': a.new, **({'archive': meta} if meta else {}), 'kinds': {}}
     for kind, (get, fields) in KINDS.items():
         o, n = load(a.old, kind), load(a.new, kind)
         if o is None or n is None:

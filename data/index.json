@@ -1,6 +1,6 @@
 {
  "current": "regulation-s1",
- "generatedAt": "2026-11-12",
+ "generatedAt": "2026-12-02",
  "seasons": [
   {
    "id": "regulation-s1",
@@ -8,12 +8,12 @@
    "sequence": "Ⅰ",
    "phase": "open",
    "isCurrent": true,
-   "dataVersion": "26-11-06-12-56-09",
+   "dataVersion": "26-11-27-15-06-12",
    "counts": {
     "coreBonds": 10,
     "additionalBonds": 16,
-    "operators": 143,
-    "recruitableOperators": 141,
+    "operators": 144,
+    "recruitableOperators": 142,
     "strategies": 61,
     "equipment": 70,
     "events": 146,

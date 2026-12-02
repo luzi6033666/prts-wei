@@ -1,3 +1,4 @@
+import PreUpdateNote from '@/components/PreUpdateNote';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { GuideZoneNote, PageHead } from '@/components/ui';
@@ -26,6 +27,7 @@ export default async function Page({ params }: P) {
   return (
     <div>
       <PageHead kicker="COMMUNITY · 社区流派" title={it.name} sub={<GuideZoneNote kinds={['exp']}>玩家经验，据一图流等原作整理改写，没实测过</GuideZoneNote>} />
+      <PreUpdateNote season={season} />
       <GuideChecks season={season} no={decodeURIComponent(slug)} />
       <ArchetypeTabs season={season} id={it.id} active="guide" />
       {(() => { const g = loadGuide(season, it.id); return !g ? <p className="text-sm text-muted">这个流派还没有整理成文的攻略，逐条结论见「逐条引文」。</p> : <Section title={isPartial(g) ? '打法线索（不完整）' : '玩法攻略'} note={(isPartial(g) ? '线索 / 不完整 · ' : '') + '据一图流等原作整理改写'}><GuideArticle season={season} g={g} /></Section>; })()}

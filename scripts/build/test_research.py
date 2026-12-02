@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 import build_research as br
+import nicknames
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -46,6 +47,9 @@ class ResearchLayer(unittest.TestCase):
 
     def test_op_refs_resolve_only_to_real_entities(self):
         ops = {o['id'] for o in br.load(br.SEASON_DIR / 'operators.json')}
+        # operators who left the roster in an in-season update are real entries of the archived version
+        for a in nicknames.archived_versions(br.SEASON_DIR.name):
+            ops |= {o['id'] for o in br.load(br.SEASON_DIR.parent / a / 'operators.json')}
         seen = 0
         for a in self.out['run-guides.json']['archetypes']:
             names = list((a.get('finalLineup') or {}).get('operators', []))

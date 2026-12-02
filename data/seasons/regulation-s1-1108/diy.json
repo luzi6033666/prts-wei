@@ -16,7 +16,7 @@
    "text": "第Ⅴ阶 6 个、第Ⅵ阶 6 个自选槽位，共 12 个。",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charShopChessDatas (chessType=DIY)"
     },
     {
@@ -33,7 +33,7 @@
    "text": "每局开始时从每阶各选 0~2 名已配置的自选干员，最多 4 名，没选的这局不会出现。在选完开局策略之后选。",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "constData.diyCharLimitForLevels"
     },
     {
@@ -53,7 +53,7 @@
    "text": "玩家自己持有的 6★ 干员，不是固定名单，看持有情况。两阶的槽位都只收 6★（游戏数据里 12 个槽位都限定 6★），PRTS 原文“玩家可以选择自身持有的6★干员加入自选编队”。",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -83,7 +83,7 @@
    "text": "系统提供的 9 名“罗德岛特派高级资深干员”也能自选，不用持有。技能的携带规则和系统补位时一样（PRTS 原文，细节见 PRTS）。",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "constData.systemCustomChar"
     },
     {
@@ -100,7 +100,7 @@
    "text": "初始：精英2 Lv.1，技能 4 级，无模组；精锐（三合一）：精英2 Lv.60，技能 7 级，模组 Stg.1（Ⅴ阶）/ Stg.3（Ⅵ阶）。与同阶固定干员相同。装备栏 2。",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.chess_char_*_diy*"
     },
     {
@@ -133,7 +133,7 @@
    "text": "游戏数据里没有自选干员单独的价格，商店按阶定价，Ⅴ/Ⅵ阶都是买 4、卖 1，推断自选槽位一样。",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "shopCharChessInfoData"
     }
    ]
@@ -147,7 +147,7 @@
    "text": "自选干员没有卫戍协议特质：游戏数据里自选棋子的特质描述是占位值 \"error\"（精锐态为空），PRTS 原文“甄选加入的干员不会拥有任何特质”。",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.chess_char_*_diy*_a.desc"
     },
     {
@@ -164,11 +164,11 @@
    "text": "只分配核心盟约（阵营），不分配附加盟约。对不上任何核心盟约时分配【协防干员】（PRTS 原文，游戏数据里的兜底盟约也是它）。阵营怎么对上盟约是这里推导的：干员的主阵营和每个副阵营各取最具体的一级（小队 > 组织 > 国家/地区），去本赛季启用的核心盟约的阵营列表里找，可能对上多个盟约。例：炎 = yan/sui/lungmen/lee/lgd；陈（lungmen/lgd）→ 炎；能天使（lungmen/penguin）→ 对不上 → 协防干员。",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.mainPower/subPower"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "bondInfoDict.powerIdList"
     },
     {
@@ -201,7 +201,7 @@
      "ref": "skland:6456357"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.bondIds"
     }
    ]
@@ -231,7 +231,7 @@
    "text": "玩家自己的干员在自选编队里带哪个技能、模组怎么选：游戏数据里对应的表是空的（由服务器下发），PRTS 也没写。训练关卡的预设都是 2 技能、潜能 6、带模组，但只说明训练关卡。未知。",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessInfoDict / trainingData.trainingDiyChessDict"
     }
    ]
@@ -273,19 +273,19 @@
    "descInTable": "error",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charShopChessDatas.chess_char_5_diy1_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.chess_char_5_diy1_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict.chess_char_5_diy1_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "shopCharChessInfoData.5"
     }
    ]
@@ -325,19 +325,19 @@
    "descInTable": "error",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charShopChessDatas.chess_char_5_diy2_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.chess_char_5_diy2_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict.chess_char_5_diy2_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "shopCharChessInfoData.5"
     }
    ]
@@ -377,19 +377,19 @@
    "descInTable": "error",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charShopChessDatas.chess_char_5_diy3_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.chess_char_5_diy3_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict.chess_char_5_diy3_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "shopCharChessInfoData.5"
     }
    ]
@@ -429,19 +429,19 @@
    "descInTable": "error",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charShopChessDatas.chess_char_5_diy4_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.chess_char_5_diy4_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict.chess_char_5_diy4_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "shopCharChessInfoData.5"
     }
    ]
@@ -481,19 +481,19 @@
    "descInTable": "error",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charShopChessDatas.chess_char_5_diy5_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.chess_char_5_diy5_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict.chess_char_5_diy5_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "shopCharChessInfoData.5"
     }
    ]
@@ -533,19 +533,19 @@
    "descInTable": "error",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charShopChessDatas.chess_char_5_diy6_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.chess_char_5_diy6_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict.chess_char_5_diy6_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "shopCharChessInfoData.5"
     }
    ]
@@ -585,19 +585,19 @@
    "descInTable": "error",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charShopChessDatas.chess_char_6_diy1_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.chess_char_6_diy1_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict.chess_char_6_diy1_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "shopCharChessInfoData.6"
     }
    ]
@@ -637,19 +637,19 @@
    "descInTable": "error",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charShopChessDatas.chess_char_6_diy2_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.chess_char_6_diy2_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict.chess_char_6_diy2_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "shopCharChessInfoData.6"
     }
    ]
@@ -689,19 +689,19 @@
    "descInTable": "error",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charShopChessDatas.chess_char_6_diy3_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.chess_char_6_diy3_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict.chess_char_6_diy3_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "shopCharChessInfoData.6"
     }
    ]
@@ -741,19 +741,19 @@
    "descInTable": "error",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charShopChessDatas.chess_char_6_diy4_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.chess_char_6_diy4_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict.chess_char_6_diy4_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "shopCharChessInfoData.6"
     }
    ]
@@ -793,19 +793,19 @@
    "descInTable": "error",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charShopChessDatas.chess_char_6_diy5_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.chess_char_6_diy5_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict.chess_char_6_diy5_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "shopCharChessInfoData.6"
     }
    ]
@@ -845,19 +845,19 @@
    "descInTable": "error",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charShopChessDatas.chess_char_6_diy6_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "charChessDataDict.chess_char_6_diy6_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict.chess_char_6_diy6_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "shopCharChessInfoData.6"
     }
    ]
@@ -970,11 +970,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_112_siege"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1029,11 +1029,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_479_sleach"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1088,11 +1088,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_222_bpipe"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1154,11 +1154,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1043_leizi2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1213,11 +1213,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4121_zuole"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1272,11 +1272,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4011_lessng"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1344,11 +1344,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_017_huang"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1409,11 +1409,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1026_gvial2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1481,11 +1481,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1050_chen3"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1540,11 +1540,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_2024_chyue"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1599,11 +1599,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_172_svrash"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1665,11 +1665,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_010_chen"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1724,11 +1724,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4039_horn"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1783,11 +1783,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_2014_nian"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1848,11 +1848,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1044_hsgma2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1913,11 +1913,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_136_hsguma"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -1978,11 +1978,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1013_chen2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2037,11 +2037,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4138_narant"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2096,11 +2096,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_197_poca"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2162,11 +2162,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4080_lin"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2228,11 +2228,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_377_gdglow"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2294,11 +2294,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4056_titi"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2349,11 +2349,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_2023_ling"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2414,11 +2414,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4195_radian"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2479,11 +2479,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1015_aglna2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2538,11 +2538,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_250_phatom"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2597,11 +2597,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4246_dminon"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2669,11 +2669,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1502_crosly"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2728,11 +2728,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_2027_wang"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2787,11 +2787,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1033_swire2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2855,11 +2855,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1028_texas2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2914,11 +2914,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_225_haak"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -2973,11 +2973,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4087_ines"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3024,11 +3024,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_362_saga"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3075,11 +3075,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4182_oblvns"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3133,11 +3133,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1032_excu2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3184,11 +3184,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4194_rmixer"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3235,11 +3235,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_311_mudrok"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3293,11 +3293,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4235_thumpy"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3344,11 +3344,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_2012_typhon"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3395,11 +3395,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_456_ash"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3452,11 +3452,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1048_orchd2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3516,11 +3516,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1035_wisdel"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3575,11 +3575,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_103_angel"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3626,11 +3626,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4117_ray"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3677,11 +3677,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_300_phenxi"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3728,11 +3728,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_340_shwaz"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3779,11 +3779,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_134_ifrit"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3836,11 +3836,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_2013_cerber"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3889,11 +3889,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_450_necras"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -3947,11 +3947,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4141_marcil"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4006,11 +4006,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_213_mostma"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4064,11 +4064,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4229_aphris"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4121,11 +4121,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_003_kalts"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4180,11 +4180,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1052_kalts2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4233,11 +4233,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1020_reed2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4284,11 +4284,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_147_shining"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4335,11 +4335,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_245_cello"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4386,11 +4386,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4212_nasti"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4437,11 +4437,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_248_mgllan"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4488,11 +4488,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4048_doroth"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4547,11 +4547,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1041_angel2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4613,11 +4613,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4217_makoto"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4664,11 +4664,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4123_ela"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4721,11 +4721,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_4132_ascln"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4778,11 +4778,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_1029_yato2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "diyChessDict"
     },
     {
@@ -4829,11 +4829,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_608_acpion"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "constData.systemCustomChar"
     },
     {
@@ -4880,11 +4880,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_609_acguad"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "constData.systemCustomChar"
     },
     {
@@ -4931,11 +4931,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_617_sharp2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "constData.systemCustomChar"
     },
     {
@@ -4982,11 +4982,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_610_acfend"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "constData.systemCustomChar"
     },
     {
@@ -5033,11 +5033,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_611_acnipe"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "constData.systemCustomChar"
     },
     {
@@ -5084,11 +5084,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_612_accast"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "constData.systemCustomChar"
     },
     {
@@ -5135,11 +5135,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_613_acmedc"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "constData.systemCustomChar"
     },
     {
@@ -5186,11 +5186,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_614_acsupo"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "constData.systemCustomChar"
     },
     {
@@ -5237,11 +5237,11 @@
    },
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "character_table.char_615_acspec"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "constData.systemCustomChar"
     },
     {

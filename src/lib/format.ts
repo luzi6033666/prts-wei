@@ -23,7 +23,7 @@ export const tierLabel = (t: number) => ROMAN[t] ?? String(t);
 export const PHASE_LABEL: Record<string, string> = { open: '开放期', revision: '修订期', terminated: '终止期', ended: '已结束', archived: '旧版本存档' };
 
 export const DATE_LABEL: Record<string, string> = {
-  plannedOpen: '计划开放', actualOpen: '实际开放', seasonEnd: '赛季结束', contentUpdate: '序列内容更新',
+  balanceUpdate: '更新调整', plannedOpen: '计划开放', actualOpen: '实际开放', seasonEnd: '赛季结束', contentUpdate: '序列内容更新',
   revisionPeriod: '修订期开始', terminationPeriod: '终止期开始',
 };
 export const DATE_ORDER = ['plannedOpen', 'actualOpen', 'contentUpdate', 'revisionPeriod', 'terminationPeriod', 'seasonEnd'];

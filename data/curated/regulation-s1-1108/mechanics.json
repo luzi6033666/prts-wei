@@ -20,15 +20,15 @@
    "confidence": "C",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_yan"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#attr_common_global_buff"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_preci"
     },
     {
@@ -49,11 +49,11 @@
    "confidence": "C",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_egir"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_egir"
     },
     {
@@ -78,15 +78,15 @@
    "confidence": "C",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_victoria"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_kjerag"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_assis"
     },
     {
@@ -112,23 +112,23 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa[buff]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_skillful"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_raid[all]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#attr_common_global_buff"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_sargon_2"
     },
     {
@@ -152,11 +152,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_preci"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_arcane_power[enemy]"
     },
     {
@@ -183,19 +183,19 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_yan"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_ursus"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa[buff]"
     }
    ],
@@ -212,7 +212,7 @@
    "confidence": "D",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectDescParamDataDict"
     },
     {
@@ -233,11 +233,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_01_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict"
     },
     {
@@ -263,23 +263,23 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_gar_effect_bondstackmax"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_gar_effect_bondstackmax[add]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_156_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_157_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_227_a"
     }
    ],
@@ -301,11 +301,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_equip_acarm131_global_buff"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_gar_effect_bondstackmax[add]"
     }
    ],
@@ -324,15 +324,15 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_gar_effect_ex_bond_cnt"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_114_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_235_a"
     }
    ],
@@ -355,23 +355,23 @@
    "confidence": "C",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_ursus"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_equip_acarm131_global_buff"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_184_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_21_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_13_a"
     }
    ],
@@ -391,19 +391,19 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_ursus"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_gar_effect_ursusexbondcnt"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_23_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_23_b"
     }
    ],
@@ -443,11 +443,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_invest"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.investShip"
     },
     {
@@ -472,15 +472,15 @@
    "confidence": "D",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_77_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_77_b"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.aceffect_band_97"
     },
     {
@@ -516,23 +516,23 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.aceffect_band_62"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.aceffect_band_66"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.aceffect_band_67"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_victoria_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_egir_2"
     }
    ],
@@ -554,19 +554,19 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_yan[enemy]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_arcane_power[enemy]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_lethania[summoner]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa_power[enemy]"
     }
    ],
@@ -583,19 +583,19 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_yan"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_ursus"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_kazimierz"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict"
     }
    ],
@@ -612,11 +612,11 @@
    "confidence": "C",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_yan"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.yanShip"
     },
     {
@@ -642,11 +642,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.investShip"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.suntShip"
     },
     {
@@ -670,19 +670,19 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_mani"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.maniShip"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_yan"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_ursus"
     }
    ],
@@ -721,19 +721,19 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_egir"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_victoria_power[share_equip]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_227_a"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict.garrison_157_a"
     },
     {
@@ -756,11 +756,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_egir"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_egir[eat_mark]"
     },
     {
@@ -799,7 +799,7 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_kazimierz"
     }
    ],
@@ -816,11 +816,11 @@
    "confidence": "C",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_gar_event_battlestart"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_egir"
     },
     {
@@ -843,11 +843,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_indom[lowland]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_swift"
     }
    ],
@@ -868,15 +868,15 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa_power"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_iberia[enemy]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_stead[ex]"
     }
    ],
@@ -899,11 +899,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict"
     }
    ],
@@ -920,7 +920,7 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "[uc]lua/hotfixes/AutoChess*Hotfixer.lua"
     }
    ],
@@ -939,19 +939,19 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_yan"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_yan_power"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_yan[enemy]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_yan_2"
     }
    ],
@@ -970,23 +970,23 @@
    "confidence": "C",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_sargon_power"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_sargon_power[tile_buff][slow]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_sargon_power[tile_buff][mag_damage]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#slow_down_internal"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_sargon_2"
     }
    ],
@@ -1006,15 +1006,15 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_victoria"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_victoria"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.victoriaShip"
     }
    ],
@@ -1033,15 +1033,15 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_kjerag"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_kjerag_power"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_kjerag_2"
     }
    ],
@@ -1061,19 +1061,19 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_egir"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_egir[max_hp]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_egir[eat_mark]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_egir"
     }
    ],
@@ -1093,27 +1093,27 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa[buff]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa_power"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#abnormal_buff[random_creator]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_siracusa_power[enemy]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_siracusa_2"
     }
    ],
@@ -1133,23 +1133,23 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_kazimierz"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_kazimierz_power"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_kazimierz_power[ex_damage]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_kazimierz_power[switch]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_kazimierz_2"
     }
    ],
@@ -1168,23 +1168,23 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_ursus"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_ursus_power"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_ursus_power[bleed]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_ursus_power[block_enemy]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_ursus"
     }
    ],
@@ -1203,15 +1203,15 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_iberia[enemy]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_iberia[enemy][dot]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_iberia"
     }
    ],
@@ -1230,19 +1230,19 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_lethania"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_lethania[summoned]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_lethania[summoner]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_lethania"
     }
    ],
@@ -1261,11 +1261,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_preci"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_preci"
     }
    ],
@@ -1284,11 +1284,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_swift"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_swift"
     }
    ],
@@ -1307,11 +1307,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_skillful"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_skillful"
     }
    ],
@@ -1330,19 +1330,19 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_stead"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_stead[ex]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_stead[other]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_stead"
     }
    ],
@@ -1361,11 +1361,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_deput"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_deput"
     }
    ],
@@ -1384,7 +1384,7 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_visi"
     },
     {
@@ -1407,7 +1407,7 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_mira"
     },
     {
@@ -1430,7 +1430,7 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_invest"
     },
     {
@@ -1453,23 +1453,23 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_raid"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_raid[skill]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_raid[all]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_raid[attack]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_raid"
     }
    ],
@@ -1488,15 +1488,15 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_indom"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_indom[lowland]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_indom"
     }
    ],
@@ -1516,11 +1516,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_mani"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.maniShip"
     }
    ],
@@ -1539,11 +1539,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act1autochess_bond_eff_assis"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_empty"
     }
    ],
@@ -1562,11 +1562,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act2autochess_bond_eff_solo"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_solo"
     }
    ],
@@ -1585,11 +1585,11 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act2autochess_bond_eff_sunt"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_sunt"
     }
    ],
@@ -1608,15 +1608,15 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_doc"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_doc[aura]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_doc"
     }
    ],
@@ -1635,15 +1635,15 @@
    "confidence": "B",
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_arcane"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "buff_template_data.json#act3autochess_bond_eff_arcane_power[enemy]"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_arcane"
     }
    ],

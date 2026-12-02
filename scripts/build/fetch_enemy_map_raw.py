@@ -22,7 +22,9 @@ CACHE = os.environ.get('AGD_CACHE', '/tmp/agd')
 AC = json.load(open(os.path.join(RAW, 'autochess_current.json'), encoding='utf-8'))
 COMMIT = AC['_meta']['commit']
 BASE = 'https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/' + COMMIT + '/zh_CN/gamedata/'
-SEASON = AC['season']['V3_1']
+# the newest version block (V3_1 until 2026-12-02, then V3_1_1); older blocks stay in the file unchanged
+VER = max(AC['global']['versionInfoDict'].values(), key=lambda v: v['sortId'])['versionId']
+SEASON = AC['season'][VER]
 GLOBAL = AC['global']
 LEVEL_DIR = 'levels/activities/act3autochess/'
 

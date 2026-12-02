@@ -2,7 +2,7 @@
  "_meta": {
   "season": "regulation-s1",
   "note": "游戏美术素材版权归上海鹰角网络科技有限公司所有；本站为非商业同人资料站，干员/策略/装备/敌人图标为仅作识别用途的小尺寸缩略图，地图为 PRTS 战场一览的地图截图。",
-  "generatedAt": "2026-11-18T09:22:06.646Z",
+  "generatedAt": "2026-12-02T00:26:10.022Z",
   "sources": {
    "yuanyan": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac",
    "prts": "https://prts.wiki/"
@@ -3043,6 +3043,26 @@
    "path": "/img/map/map_act3autochess_m12_3.webp",
    "source": "PRTS",
    "sourceUrl": "https://media.prts.wiki/5/57/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%E8%A7%84%E7%A8%8B_%E6%88%98%E5%9C%BA12_%E5%9C%BA%E5%9C%B03_%E5%9C%B0%E5%9B%BE.png"
+  },
+  "op:op.char_4169_caledo": {
+   "path": "/img/op/op_char_4169_caledo.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4169_caledo.png"
+  },
+  "op:op.char_4078_bdhkgt": {
+   "path": "/img/op/op_char_4078_bdhkgt.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_4078_bdhkgt.png"
+  },
+  "op:op.char_308_swire": {
+   "path": "/img/op/op_char_308_swire.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/avatar/char_308_swire.png"
+  },
+  "enemy:enemy_1401_pogpro_2": {
+   "path": "/img/enemy/enemy_1401_pogpro_2.webp",
+   "source": "yuanyan3060/ArknightsGameResource",
+   "sourceUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/62fe51e6cd7faa5c1698e05f8cf63ed61cf6a7ac/enemy/enemy_1401_pogpro_2.png"
   }
  }
 }

@@ -84,10 +84,10 @@ describe('多盟约同时激活', () => {
 
 describe('盟约叠层计算', () => {
   const ctx = () => defaultContext(d);
-  it('休整期结束时固定叠层：慕斯 +1 / 精锐 +2（确定触发）', () => {
+  it('休整期结束时固定叠层：慕斯 +3 / 精锐 +6（确定触发；12.02 调整前是 +1 / +2）', () => {
     const b = operatorStacking(op('慕斯'), false, ctx()).byBond[bond('维多利亚')];
-    expect(b).toMatchObject({ floor: 1, typical: 1, ceiling: 1, reliability: 'fixed' });
-    expect(operatorStacking(op('慕斯'), true, ctx()).byBond[bond('维多利亚')].typical).toBe(2);
+    expect(b).toMatchObject({ floor: 3, typical: 3, ceiling: 3, reliability: 'fixed' });
+    expect(operatorStacking(op('慕斯'), true, ctx()).byBond[bond('维多利亚')].typical).toBe(6);
   });
   it('获得时一次性叠层：灰喉 +2，投资人激活时触发 2 次', () => {
     expect(operatorStacking(op('灰喉'), false, ctx()).byBond[bond('精准')].oneShot).toBe(2);

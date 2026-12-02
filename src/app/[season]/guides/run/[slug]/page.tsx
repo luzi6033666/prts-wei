@@ -1,3 +1,4 @@
+import PreUpdateNote from '@/components/PreUpdateNote';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { GuideZoneNote, Missing, PageHead, Section, TechText } from '@/components/ui';
@@ -39,6 +40,7 @@ export default async function Page({ params }: P) {
         title={a.name}
         sub={<GuideZoneNote kinds={['exp']}>玩家经验整理，没实测过；每条附原帖原句，语料没说的标未知</GuideZoneNote>}
       />
+      <PreUpdateNote season={season} />
       <GuideChecks season={season} no={decodeURIComponent(slug)} />
       <ArchetypeTabs season={season} id={a.archetypeId} active="run" />
       {a.unknown.length > 0 && (

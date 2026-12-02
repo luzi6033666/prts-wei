@@ -1,8 +1,10 @@
 {
  "_meta": {
   "generatedBy": "scripts/build/build_diy.py",
-  "gamedataCommit": "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
-  "issues": [],
+  "gamedataCommit": "9a71210244df6a1db918b9637a43418c4727a5fd",
+  "issues": [
+   "莫菲丝: no PRTS operator page (may be unreleased on CN)"
+  ],
   "note": "候选名单 = character_table 全部可获得的 6★ − 本赛季固定名单 + 系统特派干员；玩家实际能选哪些取决于其持有情况。"
  },
  "seasonId": "regulation-s1",
@@ -190,7 +192,7 @@
    "status": "inferred",
    "confidence": "C",
    "crossVerified": true,
-   "text": "森空岛两张图片（转录，玩家经验）列出自选干员所属盟约：6467449《自选干员所属盟约》、6456357《自选六星阵营一图流》。和这里的规则逐人比对：两图都一致 31 人，两图有分歧 1 人，两图都不一致 0 人（缇缇：6456357 列萨尔贡，6467449 未列，这里推导为 萨尔贡）。6456357 多用昵称（火陈、水陈、大姨等），昵称是对照 6467449 的正式名对应的，因此两图并非完全独立；熊大/熊二分别指星熊还是斩业星熊不确定，按两人整体比对（两人都列于炎）；6467449 末尾称“其余均为协防”，6456357 对阿戈尔/卡西米尔/伊比利亚写“无外援”，两图未列出的干员按协防干员比对。若改用“阵营各级字段都参与匹配”的写法，企鹅物流（penguin）与塔拉（tara）成员会被算作炎/维多利亚，与帖子不符，因此未采用；这些干员在名单中标为“存疑”并给出另一种写法的结果。固定名单中的 6★ 干员盟约由设计者指定，用本规则复算有 1 人不一致，仅作参考。",
+   "text": "森空岛两张图片（转录，玩家经验）列出自选干员所属盟约：6467449《自选干员所属盟约》、6456357《自选六星阵营一图流》。和这里的规则逐人比对：两图都一致 31 人，两图有分歧 1 人，两图都不一致 1 人（缇缇：6456357 列萨尔贡，6467449 未列，这里推导为 萨尔贡；莫菲丝：6467449 未列，6456357 未列，这里推导为 维多利亚）。6456357 多用昵称（火陈、水陈、大姨等），昵称是对照 6467449 的正式名对应的，因此两图并非完全独立；熊大/熊二分别指星熊还是斩业星熊不确定，按两人整体比对（两人都列于炎）；6467449 末尾称“其余均为协防”，6456357 对阿戈尔/卡西米尔/伊比利亚写“无外援”，两图未列出的干员按协防干员比对。若改用“阵营各级字段都参与匹配”的写法，企鹅物流（penguin）与塔拉（tara）成员会被算作炎/维多利亚，与帖子不符，因此未采用；这些干员在名单中标为“存疑”并给出另一种写法的结果。固定名单中的 6★ 干员盟约由设计者指定，用本规则复算有 1 人不一致，仅作参考。",
    "sources": [
     {
      "sourceId": "src-community-corpus",
@@ -929,7 +931,26 @@
      ]
     }
    ],
-   "mismatch": [],
+   "mismatch": [
+    {
+     "name": "莫菲丝",
+     "derived": [
+      "维多利亚"
+     ],
+     "note": "社区两图均与推导不同（6467449 未列，6456357 未列）",
+     "detail": "6467449 未列，6456357 未列",
+     "posts": [
+      {
+       "postId": "skland:6467449",
+       "listed": []
+      },
+      {
+       "postId": "skland:6456357",
+       "listed": []
+      }
+     ]
+    }
+   ],
    "notListed": 43
   }
  },
@@ -2249,6 +2270,58 @@
    ],
    "confidence": "C",
    "crossVerified": true,
+   "verifiedAt": "2026-11-13"
+  },
+  {
+   "id": "diy.char_4152_morphs",
+   "seasonId": "regulation-s1",
+   "charId": "char_4152_morphs",
+   "name": "莫菲丝",
+   "appellation": "Morpheus",
+   "rarity": 6,
+   "profession": "CASTER",
+   "professionName": "术师",
+   "subProfessionId": "soulcaster",
+   "position": "RANGED",
+   "nationId": "victoria",
+   "groupId": null,
+   "teamId": null,
+   "rangeId": "3-1",
+   "powers": [
+    {
+     "nationId": "victoria",
+     "groupId": null,
+     "teamId": null,
+     "main": true
+    }
+   ],
+   "bondIds": [
+    "bond.victoriaShip"
+   ],
+   "bondVia": "faction",
+   "altBondIds": null,
+   "isSystem": false,
+   "skillTriggers": null,
+   "checks": {
+    "prtsPage": false,
+    "community": "mismatch",
+    "communityNote": "社区两图均与推导不同（6467449 未列，6456357 未列）"
+   },
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "character_table.char_4152_morphs"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "diyChessDict"
+    },
+    {
+     "sourceId": "src-prts-overview"
+    }
+   ],
+   "confidence": "C",
+   "crossVerified": false,
    "verifiedAt": "2026-11-13"
   },
   {
@@ -6079,12 +6152,12 @@
  },
  "counts": {
   "slots": 12,
-  "candidates": 75,
+  "candidates": 76,
   "system": 9,
-  "faction": 32,
+  "faction": 33,
   "disputed": 6,
   "byBond": {
-   "bond.victoriaShip": 7,
+   "bond.victoriaShip": 8,
    "bond.yanShip": 15,
    "bond.lethaniaShip": 1,
    "bond.sargonShip": 3,

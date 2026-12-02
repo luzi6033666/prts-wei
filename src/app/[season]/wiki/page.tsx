@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
@@ -45,6 +47,8 @@ export default async function Page({ params }: { params: Promise<{ season: strin
     ['地图', 'maps', d.maps?.length || null],
     ['模式', 'modes', d.modes.length],
     ['关系图', 'graph', null],
+    // an in-season update with an archived earlier version: what changed (scripts/build/season_diff.py --auto)
+    ...(fs.existsSync(path.join(process.cwd(), 'data', 'derived', season, 'changes.json')) ? [['版本变化', 'changes', null] as [string, string, number | null]] : []),
   ];
 
   // a few of the game's own pictures per area (none where the game has none: 机变, 模式, 关系图, 自选)

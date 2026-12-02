@@ -7,6 +7,7 @@ import { loadCurated } from '@/lib/data';
 import { loadDerived } from '@/lib/derived';
 import { href } from '@/lib/format';
 import { names, OpLink, BondLink } from './common';
+import { archivesOf } from '@/lib/data';
 import { Prov, Tag } from '@/components/ui';
 
 interface Ref { raw: string | null; id: string | null; role?: string | null }
@@ -80,7 +81,7 @@ function EngineCompare({ season, it }: { season: string; it: CommunityItem }) {
   return (
     <div className="mt-1 text-[11px] text-muted">
       与引擎{label}推荐阵容对比：社区关键干员 {ids.length} 名中 {hit.length} 名出现在引擎方案里
-      {ids.length > hit.length && <>；引擎未选：{ids.filter((x) => !engineOps.has(x)).map((x) => op.get(x)?.name).join('、')}</>}
+      {ids.length > hit.length && <>；引擎未选：{ids.filter((x) => !engineOps.has(x)).map((x) => op.get(x)?.name ?? archivesOf(season).map((a) => names(a).op.get(x)?.name).find(Boolean) ?? x).join('、')}</>}
     </div>
   );
 }

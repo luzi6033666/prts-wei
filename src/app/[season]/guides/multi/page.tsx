@@ -1,3 +1,4 @@
+import PreUpdateNote from '@/components/PreUpdateNote';
 import type { Metadata } from 'next';
 import { BondChip } from '@/components/BondChip';
 import { Thumb } from '@/components/Thumb';
@@ -48,7 +49,8 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const { d } = getView(season);
   const f = loadMultiBond(season);
   const lu = loadMultiLineups(season);
-  if (!f) return (<div><PageHead kicker="GUIDES" title="多盟约流派" /><Missing reason="该赛季没有多盟约流派数据" /></div>);
+  if (!f) return (<div><PageHead kicker="GUIDES" title="多盟约流派" />
+      <PreUpdateNote season={season} /><Missing reason="该赛季没有多盟约流派数据" /></div>);
   const op = new Map(d.operators.map((o) => [o.id, o]));
   const st = new Map(d.strategies.map((x) => [x.id, x]));
   const items: MultiCardData[] = [...f.items].sort((a, b) => b.claims.length - a.claims.length).map((it) => {

@@ -1,3 +1,4 @@
+import PreUpdateNote from '@/components/PreUpdateNote';
 import type { Metadata } from 'next';
 import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { names } from '@/components/analysis/common';
@@ -12,7 +13,8 @@ export const generateStaticParams = seasonParams;
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;
   const f = loadRunGuides(season);
-  if (!f) return (<div><PageHead kicker="GUIDES" title="道中运营" /><Missing reason="该赛季没有收录社区语料" /></div>);
+  if (!f) return (<div><PageHead kicker="GUIDES" title="道中运营" />
+      <PreUpdateNote season={season} /><Missing reason="该赛季没有收录社区语料" /></div>);
   const { bond } = names(season);
   const egir = bond.get(EGIR_BOND);
   return (

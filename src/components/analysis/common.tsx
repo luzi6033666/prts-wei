@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { loadSeason } from '@/lib/data';
+import { archivesOf, loadSeason } from '@/lib/data';
 import { href, tierLabel } from '@/lib/format';
 import { BondChip } from '@/components/BondChip';
 import { Prov, Tag } from '@/components/ui';
@@ -33,7 +33,14 @@ export function EngineNote({ children }: { children?: ReactNode }) {
 export function OpLink({ season, id }: { season: string; id: string }) {
   const { op } = names(season);
   const o = op.get(id);
-  if (!o) return <span className="text-dim">{id}</span>;
+  if (!o) {
+    // left the roster in an in-season update (e.g. guides written before it): link to the archived version that has them
+    for (const a of archivesOf(season)) {
+      const x = names(a).op.get(id);
+      if (x) return <a href={href.op(a, id)} className="chip pl-0" title={'这一版已不在名单里，链接到' + (loadSeason(a).season.archive?.label ?? '旧版本') + '的存档'}><Thumb season={a} kind="op" id={id} size={20} /><small>{tierLabel(x.tier)}</small>{x.name}<small className="text-dim">已暂离</small></a>;
+    }
+    return <span className="text-dim">{id}</span>;
+  }
   return <a href={href.op(season, id)} className="chip pl-0"><Thumb season={season} kind="op" id={id} size={20} /><small>{tierLabel(o.tier)}</small>{o.name}</a>;
 }
 

@@ -49,7 +49,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -88,7 +88,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -144,7 +144,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -191,7 +191,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -238,7 +238,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -283,7 +283,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -329,7 +329,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -372,7 +372,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -421,7 +421,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -464,7 +464,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -527,7 +527,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -573,7 +573,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -650,7 +650,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [
    "equip.trap_1075_acarm075"
   ],
@@ -722,7 +722,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -767,7 +767,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -835,7 +835,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -895,7 +895,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -972,7 +972,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -1049,7 +1049,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [
    "equip.trap_1109_acarm109"
   ],
@@ -1117,7 +1117,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -1176,7 +1176,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": [
    "op.char_618_acrbot"
@@ -1235,7 +1235,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -1278,7 +1278,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -1334,7 +1334,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -1405,7 +1405,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [
    "equip.trap_1073_acarm073"
   ],
@@ -1462,7 +1462,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -1508,7 +1508,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -1556,7 +1556,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -1597,7 +1597,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -1667,7 +1667,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -1714,7 +1714,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -1770,7 +1770,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -1832,7 +1832,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -1898,7 +1898,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -1945,7 +1945,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2012,7 +2012,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2060,7 +2060,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2114,7 +2114,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2166,7 +2166,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2213,7 +2213,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2272,7 +2272,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2299,7 +2299,7 @@
      "round": 1.0,
      "count": 1.0,
      "type": "char",
-     "chess": "chess_char_3_23_a"
+     "chess": "chess_char_3_22_a"
     }
    ]
   },
@@ -2334,7 +2334,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2391,7 +2391,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2401,7 +2401,7 @@
   "name": "二重奏",
   "initiator": "复奏",
   "bandType": "GENERAL",
-  "initialHp": 24,
+  "initialHp": 18,
   "effect": "被动效果：每回合首次晋升精锐干员时，获得1次额外的晋升奖励",
   "skill": {
    "type": "PASSIVE",
@@ -2437,9 +2437,9 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2524,7 +2524,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2574,7 +2574,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2660,7 +2660,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2724,7 +2724,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2813,7 +2813,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2877,7 +2877,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -2971,7 +2971,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -3047,7 +3047,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -3140,7 +3140,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -3203,7 +3203,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -3214,7 +3214,7 @@
   "initiator": "耶拉",
   "bandType": "BONDRELEVANT",
   "initialHp": 23,
-  "effect": "被动效果：在第4、7、10、13回合进入休整期时获得1个<谢拉格不融冰>\n<谢拉格不融冰>：造成伤害时有12%概率对目标施加1.5秒的寒冷\n<在场6名不同【谢拉格】干员> 效果替换为战场上每25秒吹过一阵寒风使敌人受到寒冷效果",
+  "effect": "被动效果：在第4、7、10、13回合进入休整期时获得1名【谢拉格】干员<耶拉>\n<在场6名不同【谢拉格】干员> 效果替换为战斗开始时召唤可自主行动的“不眠雪山”，其攻击力和生命值随谢拉格层数提升而提升",
   "skill": {
    "type": "PASSIVE",
    "cost": 0,
@@ -3229,31 +3229,31 @@
     {
      "round": 4.0,
      "count": 1.0,
-     "type": "equip",
-     "chess": "chess_item_4_10_e_a"
+     "type": "char",
+     "chess": "chess_char_3_08_a"
     },
     {
      "round": 7.0,
      "count": 1.0,
-     "type": "equip",
-     "chess": "chess_item_4_10_e_a"
+     "type": "char",
+     "chess": "chess_char_3_08_a"
     },
     {
      "round": 10.0,
      "count": 1.0,
-     "type": "equip",
-     "chess": "chess_item_4_10_e_a"
+     "type": "char",
+     "chess": "chess_char_3_08_a"
     },
     {
      "round": 13.0,
      "count": 1.0,
-     "type": "equip",
-     "chess": "chess_item_4_10_e_a"
+     "type": "char",
+     "chess": "chess_char_3_08_a"
     }
    ],
    "auto_chess_effect_replace": [
     {
-     "bondeffect_kjerag_2": "bondeffect_kjerag"
+     "bondeffect_kjerag": "bondeffect_kjerag_2"
     }
    ]
   },
@@ -3273,23 +3273,7 @@
      "prep_start"
     ],
     "event": "prep_start",
-    "raw": "被动效果：在第4、7、10、13回合进入休整期时获得1个<谢拉格不融冰>"
-   },
-   {
-    "kind": "debuff",
-    "triggers": [
-     "passive"
-    ],
-    "event": null,
-    "raw": "<谢拉格不融冰>：造成伤害时有12%概率对目标施加1.5秒的寒冷"
-   },
-   {
-    "kind": "debuff",
-    "triggers": [
-     "passive"
-    ],
-    "event": null,
-    "raw": "<在场6名不同【谢拉格】干员> 效果替换为战场上每25秒吹过一阵寒风使敌人受到寒冷效果",
+    "raw": "被动效果：在第4、7、10、13回合进入休整期时获得1名【谢拉格】干员<耶拉>",
     "bondIds": [
      "bond.kjeragShip"
     ]
@@ -3298,17 +3282,14 @@
   "bondEffectReplacements": [
    {
     "bondId": "bond.kjeragShip",
-    "fromEffectId": "bondeffect_kjerag_2",
-    "toEffectId": "bondeffect_kjerag",
+    "fromEffectId": "bondeffect_kjerag",
+    "toEffectId": "bondeffect_kjerag_2",
     "params": {
-     "key": "act1autochess_bond_eff_kjerag",
+     "key": "act3autochess_bond_eff_kjerag_power",
      "base_damage_scale": 1.25,
      "base_ex_damage_scale": 1.35,
      "ex_damage_scale_per_stack": 0.01,
-     "power_bond_char_cnt": 6.0,
-     "bond_eff_kjerag[storm].interval": 25.0,
-     "bond_eff_kjerag[storm].base_time": 20.0,
-     "bond_eff_kjerag[storm].time_per_stack": 0.1
+     "power_bond_char_cnt": 6.0
     },
     "paramsAvailable": true
    }
@@ -3323,13 +3304,13 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12",
-  "equipmentRefIds": [
-   "equip.trap_1062_acarm062"
-  ],
-  "operatorRefIds": []
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02",
+  "equipmentRefIds": [],
+  "operatorRefIds": [
+   "op.char_4013_kjera"
+  ]
  },
  {
   "id": "strat.band_kjerag",
@@ -3390,7 +3371,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -3401,7 +3382,7 @@
   "initiator": "裁度",
   "bandType": "BONDRELEVANT",
   "initialHp": 26,
-  "effect": "被动效果：每回合首次主动刷新后获得1资金\n<在场6名不同【叙拉古】干员> 效果替换为【叙拉古】干员部署后进入隐匿状态，在隐匿状态和脱离隐匿10秒内对敌人攻击时有概率造成真实伤害并恐惧目标",
+  "effect": "被动效果：每回合首次主动刷新后获得1资金\n<在场6名不同【叙拉古】干员> 效果替换为【叙拉古】干员每次攻击时有一定概率为敌人随机附加一个异常状态，持续一定时间（受层数影响）；敌人存在2种或以上异常状态时，每秒对自身及周围的敌人造成真实伤害",
   "skill": {
    "type": "PASSIVE",
    "cost": 0,
@@ -3421,7 +3402,7 @@
    ],
    "auto_chess_effect_replace": [
     {
-     "bondeffect_siracusa_2": "bondeffect_siracusa"
+     "bondeffect_siracusa": "bondeffect_siracusa_2"
     }
    ]
   },
@@ -3447,21 +3428,22 @@
   "bondEffectReplacements": [
    {
     "bondId": "bond.siracusaShip",
-    "fromEffectId": "bondeffect_siracusa_2",
-    "toEffectId": "bondeffect_siracusa",
+    "fromEffectId": "bondeffect_siracusa",
+    "toEffectId": "bondeffect_siracusa_2",
     "params": {
-     "key": "act2autochess_bond_eff_siracusa",
+     "key": "act3autochess_bond_eff_siracusa",
      "base_duration": 32.0,
      "duration_per_stack": 0.4,
      "base_attack_speed": 25.0,
      "attack_speed_per_stack": 0.8,
      "power_bond_char_cnt": 6.0,
-     "ex_bond_char_cnt": 6.0,
-     "end_duration": 10.0,
-     "prob": 0.03,
-     "base_damage": 5000.0,
-     "damage_per_stack": 50.0,
-     "fear": 3.0
+     "prob": 0.65,
+     "ab_buff_duration_per_stack": 0.003,
+     "ab_buff_duration_base": 1.5,
+     "ab_buff_duration_max": 100.0,
+     "abnormal_buff_count_limit": 2.0,
+     "damage_value_per_stack": 12.0,
+     "damage_value_base": 1400.0
     },
     "paramsAvailable": true
    }
@@ -3476,9 +3458,9 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -3541,7 +3523,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -3608,7 +3590,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -3677,7 +3659,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  },
@@ -3688,17 +3670,24 @@
   "initiator": "引星棘刺",
   "bandType": "BONDRELEVANT",
   "initialHp": 23,
-  "effect": "【伊比利亚】盟约激活人数达到4时解锁\n拖拽使用（消耗1）：选择一名调度中心内的干员，使其替换为不高于该干员等阶的【伊比利亚】干员（每回合限2次）",
+  "effect": "拖拽使用（消耗1）：选择一名调度中心内的干员，使其替换为不高于该干员等阶的【伊比利亚】干员（每回合限2次）",
   "skill": {
-   "type": "NONE",
-   "cost": 0,
-   "availType": "DEFAULT",
-   "availCount": 0,
-   "targetType": null,
-   "targetFilter": null,
-   "targetTip": null
+   "type": "ACTIVE",
+   "cost": 1,
+   "availType": "ROUND_RESET",
+   "availCount": 2,
+   "targetType": "SHOP_SLOT",
+   "targetFilter": "CHAR",
+   "targetTip": "AUTO_CHESS_BANDSKILL_TIPS_OPEARTOR_SHOP"
   },
-  "params": {},
+  "params": {
+   "skill_remove_gain_bond_char": [
+    {
+     "bond": "iberiaShip",
+     "in_shop": 1.0
+    }
+   ]
+  },
   "relatedBondIds": [
    "bond.iberiaShip"
   ],
@@ -3718,9 +3707,9 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12",
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02",
   "equipmentRefIds": [],
   "operatorRefIds": []
  }

@@ -1,3 +1,4 @@
+import PreUpdateNote from '@/components/PreUpdateNote';
 import ClampQuote from '@/components/ClampQuote';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -50,6 +51,7 @@ export default async function Page({ params }: P) {
           </span>
           <GuideZoneNote kinds={['exp', 'calc']}>玩家原话自动摘自攻略动态，引擎阵容只算盟约激活和叠层。<b className="text-warn">没人工复查过</b>。</GuideZoneNote>
         </>} />
+      <PreUpdateNote season={season} />
 
       {it.conversions.length > 0 && (
         <Section title="玩家提到的转职">

@@ -1,23 +1,75 @@
 # 数据质量检查报告
 
-生成时间：2026-12-01T23:39:36.930Z
+生成时间：2026-12-02T00:30:22.824Z
 
 | 赛季 | 盟约 | 干员 | 策略 | 装备 | 机变 | 模式 |
 |---|---|---|---|---|---|---|
-| regulation-s1 | 26 | 143 | 61 | 70 | 146 | 26 |
+| regulation-s1 | 26 | 144 | 61 | 70 | 146 | 26 |
 | regulation-s1-1108 | 26 | 143 | 61 | 70 | 146 | 26 |
 | alliance-2 | 23 | 121 | 40 | 59 | 173 | 9 |
 | alliance-1 | 18 | 96 | 30 | 46 | 93 | 7 |
 
-**错误 0 · 警告 3 · 提示 155**
+**错误 0 · 警告 65 · 提示 155**
 
 ## info · regulation-s1 · phase-unknown（1）
 
 - 修订期日期未公布：上线后需关注官方公告并更新 season 定义
 
-## warn · regulation-s1 · not-cross-verified（1）
+## warn · regulation-s1 · not-cross-verified（54）
 
+- `bond.yanShip` single-source entity
+- `bond.arcaneShip` single-source entity
+- `bond.docShip` single-source entity
+- `bond.emptyShip` single-source entity
+- `bond.indomShip` single-source entity
+- `bond.miraShip` single-source entity
+- `bond.preciShip` single-source entity
+- `bond.skillfulShip` single-source entity
+- `bond.soloShip` single-source entity
+- `bond.steadShip` single-source entity
+- `bond.swiftShip` single-source entity
+- `op.char_140_whitew` single-source entity
+- `op.char_143_ghost` single-source entity
+- `op.char_219_meteo` single-source entity
+- `op.char_325_bison` single-source entity
+- `op.char_328_cammou` single-source entity
+- `op.char_4169_caledo` single-source entity
+- `op.char_135_halo` single-source entity
+- `op.char_195_glassb` single-source entity
+- `op.char_4078_bdhkgt` single-source entity
+- `op.char_499_kaitou` single-source entity
+- `op.char_174_slbell` single-source entity
+- `op.char_308_swire` single-source entity
+- `op.char_4066_highmo` single-source entity
+- `op.char_1023_ghost2` single-source entity
+- `op.char_2026_yu` single-source entity
+- `op.char_206_gnosis` single-source entity
+- `op.char_4046_ebnhlz` single-source entity
+- `op.char_4226_veen` single-source entity
+- `op.char_1047_halo2` single-source entity
+- `op.char_358_lisa` single-source entity
+- `op.char_4009_irene` single-source entity
+- `op.char_1038_whitw2` single-source entity
+- `op.char_4193_lemuen` single-source entity
+- `strat.band_bonus` single-source entity
+- `strat.band_kjerag2` single-source entity
+- `strat.band_siracusa` single-source entity
+- `strat.band_iberia` single-source entity
 - `event.115` single-source entity
+- `boss.boss_1` single-source entity
+- …另有 14 条，见 report.json
+
+## warn · regulation-s1 · trait-unparsed（1）
+
+- `op.char_4169_caledo` stacking trait without parsed stacking component
+
+## warn · regulation-s1 · diy-no-prts（1）
+
+- `diy.char_4152_morphs` no PRTS operator page (may be unreleased on CN server)
+
+## warn · regulation-s1 · diy-community-mismatch（1）
+
+- `diy.char_4152_morphs` derived bond differs from every community image (D): 社区两图均与推导不同（6467449 未列，6456357 未列）
 
 ## info · regulation-s1 · diy-community-split（1）
 
@@ -31,6 +83,18 @@
 - `diy.char_213_mostma` bond assignment depends on the matching rule
 - `diy.char_1020_reed2` bond assignment depends on the matching rule
 - `diy.char_1041_angel2` bond assignment depends on the matching rule
+
+## warn · regulation-s1 · diy-build-issue（1）
+
+- 莫菲丝: no PRTS operator page (may be unreleased on CN)
+
+## warn · regulation-s1 · curated-ref-archived（5）
+
+- community.json: op.char_455_nothin is only in an archived version (left the roster in an in-season update)
+- guides.json: op.char_455_nothin is only in an archived version (left the roster in an in-season update)
+- guides.json: op.char_4221_ju is only in an archived version (left the roster in an in-season update)
+- run-guides.json: op.char_455_nothin is only in an archived version (left the roster in an in-season update)
+- run-guides.json: op.char_4221_ju is only in an archived version (left the roster in an in-season update)
 
 ## info · regulation-s1-1108 · not-cross-verified（1）
 

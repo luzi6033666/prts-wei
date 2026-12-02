@@ -28,7 +28,7 @@
     "description": "一柄曾在维多利亚的工厂内铸造和平的重锤。\n“用同样的铁与火，去终结那场战争。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_1_01_e_a"
       },
       {
@@ -69,7 +69,7 @@
     "description": "一面属于坚守之人的盾牌。\n“推击、拨挡、压制，主动防御的基础在于对盾的运用。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_1_02_e_a"
       },
       {
@@ -128,7 +128,7 @@
     "description": "“推动协议模拟进程的基础。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_1_03_e_a"
       },
       {
@@ -212,7 +212,7 @@
     "description": "一个可以证明身份的便捷小装置。 “欢迎进入模拟战场。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_1_04_e_a"
       },
       {
@@ -254,7 +254,7 @@
     "description": "“经典的工业材料军事化应用案例。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_1_05_e_a"
       },
       {
@@ -295,7 +295,7 @@
     "description": "“罐体下方用极小的字写着：高血压者禁用。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_1_06_e_a"
       },
       {
@@ -338,7 +338,7 @@
     "description": "“无论是否下雪都能保证穿戴者和环境融为一体。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_1_07_e_a"
       },
       {
@@ -382,7 +382,7 @@
     "description": "一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的威名更盛。\n“用同样的铁与火，去终结那场战争。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_2_03_e_a"
       },
       {
@@ -441,7 +441,7 @@
     "description": "一种曾在萨尔贡的荒漠中救人性命的浓茶。\n“别畏惧苦涩，它能让你保持清醒，清醒地活下去。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_2_04_e_a"
       },
       {
@@ -501,7 +501,7 @@
     "description": "一台属于不屈之人的弹射器。\n“它能让你在各个平台间快速移动，前提是你学会使用它，而不是摔个佩洛啃泥。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_2_01_e_a"
       },
       {
@@ -559,7 +559,7 @@
     "description": "“她总是想为你多省一点。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_2_05_e_a"
       },
       {
@@ -608,7 +608,7 @@
     "description": "“我已到达接头地点。”<!--",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_2_06_e_a"
       },
       {
@@ -666,7 +666,7 @@
     "description": "“有时候成功是需要那么一点点运气……”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_2_02_e_a"
       },
       {
@@ -724,7 +724,7 @@
     "description": "“看到你的钱包，她总是很开心。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_2_07_e_a"
       },
       {
@@ -808,7 +808,7 @@
     "description": "“该干员代表了所属盟约的最高水平，本文件可作为其能力证明。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_2_08_e_a"
       },
       {
@@ -850,7 +850,7 @@
     "description": "一双能让手中武器变轻的手套。 “近身战考核中禁用的装备之一，其对佩戴者能力的提升可见一斑。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_2_10_e_a"
       },
       {
@@ -893,7 +893,7 @@
     "description": "一款配置严谨的紧急医疗箱。 “请注意，严重躯体撕裂和骨折不在其治疗范围内。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_2_09_e_a"
       },
       {
@@ -936,7 +936,7 @@
     "description": "一把曾在炎国的江湖上铲除不义的短刀。\n“拔刀之前，先想清楚是否值得。拔出刀后，就不可再犹豫。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_03_e_a"
       },
       {
@@ -979,7 +979,7 @@
     "description": "一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的质地更硬。\n“用同样的铁与火，去终结那场战争。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_08_e_a"
       },
       {
@@ -1022,7 +1022,7 @@
     "description": "一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的势头更猛。\n“用同样的铁与火，去终结那场战争。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_09_e_a"
       },
       {
@@ -1064,7 +1064,7 @@
     "description": "一把曾在阿戈尔的漩涡里击碎浪涛的重刃。\n“直面那些你必将战胜的目标，证明你比它们更强大。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_06_e_a"
       },
       {
@@ -1106,7 +1106,7 @@
     "description": "“赶紧把术师们派到战场上去！”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_07_e_a"
       },
       {
@@ -1148,7 +1148,7 @@
     "description": "“锅炉工先生经常看着这个头盔发呆，他在想什么呢？”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_05_e_a"
       },
       {
@@ -1207,7 +1207,7 @@
     "description": "一份属于迅捷之人的作战粮。\n“它的作用是提供能量，不是满足口腹之欲。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_04_e_a"
       },
       {
@@ -1249,7 +1249,7 @@
     "description": "一个属于精准之人的狙击镜。\n“定住身形，盯紧目标，钉死敌人。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_02_e_a"
       },
       {
@@ -1291,7 +1291,7 @@
     "description": "一枚属于突袭之人的手雷。\n“就是现在！！！”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_10_e_a"
       },
       {
@@ -1333,7 +1333,7 @@
     "description": "一套彰显家族成员身份的正式着装。 “在这里，服装有言语不能说明的意义。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_01_e_a"
       },
       {
@@ -1384,7 +1384,7 @@
     "description": "“风险最小化不是保守，而是稳健与希望的同义词。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_15_e_a"
       },
       {
@@ -1476,7 +1476,7 @@
     "description": "“虽然它被批准进入市场的原因依然是个谜，但效果是毋庸置疑的。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_13_e_a"
       },
       {
@@ -1518,7 +1518,7 @@
     "description": "一柄在海上和盐漠里都征战过多年的砍刀。 “能在船舷上砍出豁口，自然也能劈开敌人的骨头。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_14_e_a"
       },
       {
@@ -1561,7 +1561,7 @@
     "description": "一款为乌萨斯军队配发的标准化呼吸器。 “据说长期使用会让你免疫血腥和铁锈的味道。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_12_e_a"
       },
       {
@@ -1605,7 +1605,7 @@
     "description": "“将敌对力量阻隔在外。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_16_e_a"
       },
       {
@@ -1664,7 +1664,7 @@
     "description": "“不忍心打碎它的人太多，结果他们只能让钱永远存在里面了。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_3_11_e_a"
       },
       {
@@ -1707,7 +1707,7 @@
     "description": "一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的火焰更旺。\n“用同样的铁与火，去终结那场战争。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_4_05_e_a"
       },
       {
@@ -1749,7 +1749,7 @@
     "description": "“你们去救伤员，我来对付这些混蛋！”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_4_02_e_a"
       },
       {
@@ -1790,7 +1790,7 @@
     "description": "“我会让你们记住这份教训，我将让你们永远对暗处怀有恐惧。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_4_03_e_a"
       },
       {
@@ -1832,7 +1832,7 @@
     "description": "“你可以用它来挡住一些攻击，它并不介意。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_4_07_e_a"
       },
       {
@@ -1892,7 +1892,7 @@
     "description": "\"一块曾在谢拉格的山峰上见证日月升落的不融冰。\n“让自己冷静下来，如同冰川，不可被撼动，却能摧毁一切。”\"",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_4_10_e_a"
       },
       {
@@ -1933,7 +1933,7 @@
     "description": "“她听懂了你说的那句谢谢，她很高兴能救下你。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_4_08_e_a"
       },
       {
@@ -1974,7 +1974,7 @@
     "description": "“呼叫调度中心，呼叫调度中心，我们已准备好接收指令。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_4_01_e_a"
       },
       {
@@ -2018,7 +2018,7 @@
     "description": "一面代表卡西米尔骑士竞技的旗帜。 “看见它仿佛就能听到山呼海啸般的助威声。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_4_04_e_a"
       },
       {
@@ -2059,7 +2059,7 @@
     "description": "“别再问清仓甩卖是真心话还是经营手段了。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_4_15_e_a"
       },
       {
@@ -2119,7 +2119,7 @@
     "description": "一面莱塔尼亚乐团里常见的小军鼓。 “二四反拍，行进式，哦，是法术能量要爆发出来了。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_4_09_e_a"
       },
       {
@@ -2180,7 +2180,7 @@
     "description": "“我就说怎么感觉最近时间过得这么快。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_4_11_e_a"
       },
       {
@@ -2224,7 +2224,7 @@
     "description": "“皮肤与骨骼的叠加痛苦。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_4_12_e_a"
       },
       {
@@ -2269,7 +2269,7 @@
     "description": "“对射击行为的重构。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_4_13_e_a"
       },
       {
@@ -2313,7 +2313,7 @@
     "description": "“收获与采集的愉悦。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_4_14_e_a"
       },
       {
@@ -2372,7 +2372,7 @@
     "description": "“是的，这台设备能帮上你不小的忙，但要获得胜利，还是得靠你自己。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_5_01_e_a"
       },
       {
@@ -2419,7 +2419,7 @@
     "description": "“这是一份礼物，你可以让它变成任何你想要的样子。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_5_03_e_a"
       },
       {
@@ -2457,7 +2457,7 @@
     "description": "“仔细听，博士正在布置任务。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_5_04_e_a"
       },
       {
@@ -2498,7 +2498,7 @@
     "description": null,
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_5_02_e_a"
       },
       {
@@ -2542,7 +2542,7 @@
     "description": "“见证过无数勇士与英豪的诞生。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_5_05_e_a"
       },
       {
@@ -2582,7 +2582,7 @@
     "description": "“科学的训练方法固然重要，但有时候运气才是左右战局的关键。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_5_06_e_a"
       },
       {
@@ -2627,7 +2627,7 @@
     "description": "一柄曾在维多利亚的工厂内铸造和平的重锤，如今它的能量更强。 “用同样的铁与火，去终结那场战争。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_5_07_e_a"
       },
       {
@@ -2670,7 +2670,7 @@
     "description": "“老实说吧，我们的人员更偏向于……在更多元化的环境下作战。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_5_08_e_a"
       },
       {
@@ -2717,7 +2717,7 @@
     "description": "“你正是我们需要的人才。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_5_09_e_a"
       },
       {
@@ -2762,7 +2762,7 @@
     "description": "“物理和精神的双重冲击。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_5_12_e_a"
       },
       {
@@ -2808,7 +2808,7 @@
     "description": "“将邪恶能量消弭于内。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_5_11_e_a"
       },
       {
@@ -2849,7 +2849,7 @@
     "description": "“被里面的东西打到的话可不是只是不舒服而已。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_5_10_e_a"
       },
       {
@@ -2898,7 +2898,7 @@
     "description": "“新来的这家伙肯定能帮上忙，不是吗？”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_6_02_e_a"
       },
       {
@@ -2936,14 +2936,14 @@
     "description": "“变形者集群，我们早已见识到了你都能做到些什么……”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_6_03_e_a"
       },
       {
         "sourceId": "src-prts-record"
       },
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "character_table.trap_1073_acarm073.talents"
       }
     ],
@@ -3121,7 +3121,7 @@
     "description": "“造就了无数血肉与精神的溃散。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_6_01_e_a"
       },
       {
@@ -3166,7 +3166,7 @@
     "description": "“能让人一瞬间就陷入失能的究极非杀伤性武器。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_6_05_e_a"
       },
       {
@@ -3213,7 +3213,7 @@
     "description": "“愿你成为在战场上，直至最后也能骄傲站立着的传奇。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_6_06_e_a"
       },
       {
@@ -3258,7 +3258,7 @@
     "description": "“对速度本质的求索。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_6_07_e_a"
       },
       {
@@ -3306,7 +3306,7 @@
     "description": "“决定一场战斗走向的，也许就是一支精准命中的弩箭。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_6_08_e_a"
       },
       {
@@ -3352,7 +3352,7 @@
     "description": "“汲取与吸收的渴望。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_6_09_e_a"
       },
       {
@@ -3397,7 +3397,7 @@
     "description": "“掠夺与占有的冲动。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_6_10_e_a"
       },
       {
@@ -3451,7 +3451,7 @@
     "description": "一柄曾在维多利亚的工厂内铸造和平的重锤，如今它已被打造成至臻之形。 “用同样的铁与火，去终结那场战争。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_6_11_e_a"
       },
       {
@@ -3495,7 +3495,7 @@
     "description": "“代表着无数光辉与英勇的故事。”",
     "sources": [
       {
-        "sourceId": "src-gd-kengxxiao",
+        "sourceId": "src-gd-kengxxiao-1108",
         "ref": "trapShopChessDatas.chess_item_6_12_e_a"
       },
       {

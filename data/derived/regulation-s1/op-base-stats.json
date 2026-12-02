@@ -238,6 +238,21 @@
    "blockCnt": 3
   }
  },
+ "char_4169_caledo": {
+  "name": "镜匠",
+  "base": {
+   "elite": 1,
+   "level": 55,
+   "atk": 450,
+   "blockCnt": 3
+  },
+  "elite": {
+   "elite": 2,
+   "level": 50,
+   "atk": 550,
+   "blockCnt": 3
+  }
+ },
  "char_4207_branch": {
   "name": "折桠",
   "base": {
@@ -508,6 +523,21 @@
    "blockCnt": 1
   }
  },
+ "char_4078_bdhkgt": {
+  "name": "截云",
+  "base": {
+   "elite": 1,
+   "level": 60,
+   "atk": 632,
+   "blockCnt": 1
+  },
+  "elite": {
+   "elite": 2,
+   "level": 55,
+   "atk": 777,
+   "blockCnt": 1
+  }
+ },
  "char_4114_harold": {
   "name": "哈洛德",
   "base": {
@@ -628,21 +658,6 @@
    "blockCnt": 1
   }
  },
- "char_4221_ju": {
-  "name": "矩",
-  "base": {
-   "elite": 1,
-   "level": 60,
-   "atk": 783,
-   "blockCnt": 1
-  },
-  "elite": {
-   "elite": 2,
-   "level": 55,
-   "atk": 933,
-   "blockCnt": 1
-  }
- },
  "char_499_kaitou": {
   "name": "折光",
   "base": {
@@ -701,6 +716,21 @@
    "level": 60,
    "atk": 957,
    "blockCnt": 1
+  }
+ },
+ "char_308_swire": {
+  "name": "诗怀雅",
+  "base": {
+   "elite": 2,
+   "level": 1,
+   "atk": 551,
+   "blockCnt": 2
+  },
+  "elite": {
+   "elite": 2,
+   "level": 60,
+   "atk": 629,
+   "blockCnt": 2
   }
  },
  "char_332_archet": {
@@ -1000,21 +1030,6 @@
    "elite": 2,
    "level": 60,
    "atk": 434,
-   "blockCnt": 1
-  }
- },
- "char_455_nothin": {
-  "name": "乌有",
-  "base": {
-   "elite": 2,
-   "level": 1,
-   "atk": 601,
-   "blockCnt": 1
-  },
-  "elite": {
-   "elite": 2,
-   "level": 60,
-   "atk": 694,
    "blockCnt": 1
   }
  },

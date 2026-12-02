@@ -11,15 +11,17 @@ Usage: python3 scripts/build/build_data.py
 import json, os, re, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from traits import parse_trait
+from prts_state import PRTS_VERSION
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(ROOT, 'raw')
 OUT = os.path.join(ROOT, 'data')
 CACHE = os.environ.get('AGD_CACHE', '/tmp/agd')
-def _accessed_date():
-    """Verification date = when the pinned raw sources were fetched (raw/gamedata/*._meta.accessed), not the build date."""
+def _accessed_date(gamedata='autochess_current.json'):
+    """Verification date = when the season's pinned raw sources were fetched (raw/gamedata/<file>._meta.accessed), not the
+    build date; each season keeps its own, so re-pinning the current season leaves the older seasons untouched."""
     try:
-        m = json.load(open(os.path.join(RAW, 'gamedata', 'autochess_current.json'), encoding='utf-8'))['_meta']['accessed']
+        m = json.load(open(os.path.join(RAW, 'gamedata', gamedata), encoding='utf-8'))['_meta']['accessed']
         return m[:10]
     except Exception:
         return '2026-11-12'
@@ -85,11 +87,13 @@ SEASONS = [
     {
         'id': 'regulation-s1', 'name': '卫戍协议·规程', 'subtitle': 'STRONGHOLD PROTOCOL: REGULATION',
         'sequence': 'Ⅰ', 'phase': 'open', 'isCurrent': True, 'server': 'CN',
-        'actId': 'act3autochess', 'versionId': 'V3_1',
+        'actId': 'act3autochess', 'versionId': 'V3_1_1',  # 2026-12-02 更新调整后的版本块（V3_1 是调整前，存档 regulation-s1-1108）
         'gamedata': 'autochess_current.json', 'prts': 'guicheng_record.json',
         'gdSource': 'src-gd-kengxxiao', 'prtsSource': 'src-prts-record',
-        'dataVersion': '26-11-06-12-56-09', 'clientVersion': '2.7.91',
+        'dataVersion': '26-11-27-15-06-12', 'clientVersion': '2.8.01',
+        'prtsVersion': PRTS_VERSION,  # see prts_state.py
         'dates': {
+            'balanceUpdate': {'value': '2026-12-02T07:00:00+08:00', 'confidence': 'A', 'note': '序列Ⅰ首次更新调整。停机维护 06:00–12:00；游戏数据里调整后的版本块 V3_1_1 从 07:00 起生效', 'sources': ['src-official-6239', 'src-gd-kengxxiao']},
             'plannedOpen': {'value': '2026-11-08T16:00:00+08:00', 'confidence': 'A', 'sources': ['src-official-0787']},
             'actualOpen': {'value': '2026-11-08T17:45:00+08:00', 'confidence': 'B', 'note': '服务器延迟开启；时刻取自官网维护结束公告的列表时间，正文无具体时刻', 'sources': ['src-official-0786', 'src-official-5197']},
             'seasonEnd': {'value': '2027-11-07T03:59:00+08:00', 'confidence': 'C', 'note': '只见于 PRTS 活动信息模板，官方没公布；游戏数据里的结束时间是 2099 年，只是常驻活动的占位值', 'sources': ['src-prts-main']},
@@ -185,6 +189,16 @@ def build_season(S):
     sid = S['id']
     GD, PR = S['gdSource'], S['prtsSource']
     issues = []
+    # S['prtsVersion']: the PRTS parse still describes that older version block of the same file. For a bond, equipment
+    # or event whose game text or numbers changed between the two blocks, PRTS's text is out of date: show the game's
+    # own text and mark it (prtsStale).
+    VO = gd_all['season'][S['prtsVersion']] if S.get('prtsVersion') and S['prtsVersion'] != S['versionId'] else None
+    def _bb(effects, eid):
+        out = {}
+        for e in (effects.get(eid) or []):
+            for x in e.get('blackboard', []):
+                out[x['key']] = x['value'] if x.get('valueStr') is None else x['valueStr']
+        return out
 
     gbond = G.get('bondInfoDict', {})
     eff_desc = V.get('effectDescParamDataDict', {})
@@ -309,8 +323,13 @@ def build_season(S):
                            'base': look(d['descParamBase']), 'perStack': look(d['descParamPerStack']),
                            'max': d.get('descParamMax') or None})
         text = (p or {}).get('effect')
+        ob = (VO['bondInfoDict'].get(bid) or {}) if VO else {}
+        stale = bool(VO) and (not ob or ob.get('desc') != b.get('desc') or _bb(VO['effectBuffInfoDataDict'], ob.get('effectId')) != bb)
+        if stale and text:
+            text = None
+            issues.append(f'bond {b["name"]}: changed since {S["prtsVersion"]}; PRTS text not used until PRTS is re-fetched')
         milestones = []
-        for m in re.finditer(r'<(在场(\d+)名[^>]*|每叠加(\d+)层|达到(\d+)层)>', text or ''):
+        for m in re.finditer(r'<(在场(\d+)名[^>]*|每叠加(\d+)层|达到(\d+)层)>', text or strip(b.get('desc')) or ''):
             if m.group(2): milestones.append({'type': 'people', 'value': int(m.group(2)), 'label': m.group(1)})
             elif m.group(3): milestones.append({'type': 'every_layers', 'value': int(m.group(3)), 'label': m.group(1)})
             else: milestones.append({'type': 'reach_layers', 'value': int(m.group(4)), 'label': m.group(1)})
@@ -340,7 +359,7 @@ def build_season(S):
                            'phaseCounts': dp.get('bondPhaseCountList') or [], 'activeType': b.get('activeType'),
                            'activeInDeck': b.get('isActiveInDeck'), 'noStack': b.get('noStack')},
             'effect': {'text': text, 'textGame': strip(b.get('desc')), 'effectId': eid, 'params': params,
-                       'blackboard': bb, 'milestones': milestones, 'formulaCheck': check},
+                       'blackboard': bb, 'milestones': milestones, 'formulaCheck': check, **({'prtsStale': True} if stale else {})},
             'memberIds': members,
             'sources': [src(GD, f'bondInfoDict.{bid}'), *([src(PR)] if p else [])],
             'crossVerified': cross, 'confidence': 'B' if cross else 'C', 'verifiedAt': VERIFIED_AT,
@@ -413,7 +432,7 @@ def build_season(S):
             'inactiveModeIds': ['mode.' + m for m in (b.get('inactiveModeIdList') or [])],
             'components': parse_trait(desc_body),
             'bondEffectReplacements': replacements(b['effectId']),
-            'unlock': strip(gband.get(bid, {}).get('unlockDesc')) or ((p or {}).get('unlock') or None),
+            'unlock': (lambda u: u if u and re.search(r'[\u4e00-\u9fff]', u) else None)(strip(gband.get(bid, {}).get('unlockDesc'))) or ((p or {}).get('unlock') or None),
             'sources': [src(GD, f'bandDataListDict.{bid}'), *([src(PR)] if p else [])],
             'crossVerified': cross, 'confidence': 'B' if cross else 'C', 'verifiedAt': VERIFIED_AT,
         }
@@ -441,6 +460,14 @@ def build_season(S):
         for e in ebuf.get(a.get('effectId'), []) or []:
             for x in e.get('blackboard', []):
                 bbs[x['key']] = x['value'] if x.get('valueStr') is None else x['valueStr']
+        if VO:
+            oa = VO['trapChessDataDict'].get(iid, {}); og = VO['trapChessDataDict'].get(t.get('goldenItemId') or '', {})
+            oi = VO['effectInfoDataDict']
+            stale = (oi.get(oa.get('effectId'), {}).get('effectDesc') != ea.get('effectDesc') or oi.get(og.get('effectId'), {}).get('effectDesc') != eg.get('effectDesc')
+                     or _bb(VO['effectBuffInfoDataDict'], oa.get('effectId')) != bbs)
+            if stale and p:
+                p = None
+                issues.append(f'equipment {name}: changed since {S["prtsVersion"]}; PRTS text not used until PRTS is re-fetched')
         equipment[item_to_eq[iid]] = {
             'id': item_to_eq[iid], 'seasonId': sid, 'name': name, 'trapId': t['trapId'], 'type': t.get('itemType'),
             'tier': t['itemLevel'], 'price': a.get('purchasePrice'), 'hideInShop': t.get('hideInShop'),
@@ -501,10 +528,16 @@ def build_season(S):
         cands_ = einfo_by_name.get(e['name'], [])
         g = next((c for c in cands_ if norm_(strip(c[1].get('effectDesc'))) == norm_(e['effect'])), cands_[0] if cands_ else None)
         same = bool(g) and re.sub(r'\s', '', strip(g[1].get('effectDesc')) or '') == re.sub(r'\s', '', e['effect'] or '')
+        eff_ = e['effect']
         if g and not same:
-            issues.append(f'event {e["name"]}: PRTS text differs from gamedata')
+            og_ = (VO['effectInfoDataDict'].get(g[0]) or {}) if VO else {}
+            if VO and og_.get('effectDesc') != g[1].get('effectDesc'):  # the game changed this event since PRTS's version
+                eff_ = strip(g[1].get('effectDesc'))
+                issues.append(f'event {e["name"]}: changed since {S["prtsVersion"]}; game text used')
+            else:
+                issues.append(f'event {e["name"]}: PRTS text differs from gamedata')
         events.append({'id': f"event.{len(events) + 1:03d}", 'seasonId': sid, 'group': e['group'], 'name': e['name'],
-                       'effect': e['effect'], 'bondIds': sorted({bond_by_name[n] for n in re.findall(r'【([^】]+)】', e['effect'] or '') if n in bond_by_name}),
+                       'effect': eff_, 'bondIds': sorted({bond_by_name[n] for n in re.findall(r'【([^】]+)】', eff_ or '') if n in bond_by_name}),
                        'effectId': g[0] if g else None, 'goldReward': (g[1].get('enemyPrice') or None) if g else None,
                        'sources': [*([src(GD, f'effectInfoDataDict.{g[0]}')] if g else []), src(PR)],
                        'crossVerified': same, 'confidence': 'B' if same else 'C', 'verifiedAt': VERIFIED_AT})
@@ -564,7 +597,12 @@ def archived_seasons():
 
 
 def main():
-    built = [build_season(S) for S in SEASONS]
+    global VERIFIED_AT
+    built = []
+    for S in SEASONS:
+        VERIFIED_AT = _accessed_date(S['gamedata'])
+        built.append(build_season(S))
+    VERIFIED_AT = _accessed_date()
     archives = archived_seasons()
     listed = []
     for s in built:  # each archive right after the season it was taken from, newest first

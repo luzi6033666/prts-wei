@@ -26,6 +26,17 @@ def norm(s):
     return _STRIP.sub('', str(s or '')).lower()
 
 
+def archived_versions(season, root=ROOT):
+    """ids of the archive versions taken from this season (data/seasons/<id>/season.json with archive.of == season)"""
+    sd = os.path.join(root, 'data', 'seasons')
+    out = []
+    for a in sorted(os.listdir(sd)) if os.path.isdir(sd) else []:
+        s = _load(os.path.join(sd, a, 'season.json'), {})
+        if (s.get('archive') or {}).get('of') == season:
+            out.append(a)
+    return out
+
+
 def _load(path, default):
     if not os.path.exists(path):
         return default
@@ -69,6 +80,13 @@ class Resolver:
         for e in equips:
             self.label[e['id']] = e['name']
             put(e['name'], e['id'], e['name'], 'name')
+        # operators who left the roster in an in-season update are still named in guides written before it: resolve
+        # them to their id in the archived version (scripts/build/archive_season.py), after everything current
+        for a in archived_versions(season, root):
+            for o in _load(os.path.join(root, 'data', 'seasons', a, 'operators.json'), []):
+                if o['id'] not in self.label:
+                    self.label[o['id']] = o['name']
+                    put(o['name'], o['id'], o['name'], 'name')
         # English appellations (operators / diy) after all Chinese names
         for o in ops:
             if o.get('appellation'):

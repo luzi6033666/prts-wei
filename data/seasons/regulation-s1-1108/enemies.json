@@ -184,11 +184,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1000_gopro_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -266,11 +266,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1006_shield_3"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -355,11 +355,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1010_demon"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -444,11 +444,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1010_demon_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -534,11 +534,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10124_uashld_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -644,11 +644,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1043_zomsbr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -731,11 +731,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1045_hammer"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -818,11 +818,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1045_hammer_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -896,11 +896,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1046_agent"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -990,11 +990,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1061_zomshd"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -1075,11 +1075,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1071_dftman"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -1164,11 +1164,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1072_dlancer"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -1257,11 +1257,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1116_liprr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -1354,11 +1354,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1116_liprr_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -1446,11 +1446,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1118_lidbox_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -1535,11 +1535,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1119_vofsd"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -1631,11 +1631,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1121_lifbos"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -1727,11 +1727,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1121_lifbos_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -1817,11 +1817,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1249_lysdb_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -1909,11 +1909,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1251_lysyta"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -1993,11 +1993,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1251_lysyta_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -2077,11 +2077,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1252_lysytb_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -2161,11 +2161,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1254_lypa_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -2255,11 +2255,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1320_wdrrl_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -2335,11 +2335,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1325_cbgpro"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -2418,11 +2418,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1325_cbgpro_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -2504,11 +2504,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1328_cbjedi"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -2590,11 +2590,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1329_cbshld"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -2676,11 +2676,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1329_cbshld_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -2778,11 +2778,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1381_winman"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -2868,11 +2868,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1381_winman_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -2954,11 +2954,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1387_winshd"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -3042,11 +3042,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1402_tgshd_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -3144,11 +3144,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1422_lrsldr_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -3233,11 +3233,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1425_lrcmra_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -3348,15 +3348,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1005_yokai"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_10_4"
     },
     {
@@ -3474,11 +3474,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1005_yokai_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -3568,11 +3568,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1005_yokai_3"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -3662,11 +3662,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10083_hlbird"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -3775,15 +3775,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10084_hlegle"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_3_2_e"
     },
     {
@@ -3880,11 +3880,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1017_defdrn"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -3969,11 +3969,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1041_lazerd"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -4074,15 +4074,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1041_lazerd_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_10_7,enemyeffect_3_2"
     },
     {
@@ -4172,11 +4172,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1042_frostd"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -4260,11 +4260,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1112_emppnt"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -4351,11 +4351,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1355_mrfly"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -4442,11 +4442,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1355_mrfly_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -4539,11 +4539,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1407_hummbd"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -4643,15 +4643,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_9009_acfort"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyInitial_4"
     },
     {
@@ -4763,15 +4763,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1195_sfyin"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_11_4"
     },
     {
@@ -4861,11 +4861,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1195_sfyin_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -4981,15 +4981,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1197_sfshu"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_20_2"
     },
     {
@@ -5088,11 +5088,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1197_sfshu_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -5182,11 +5182,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1199_sfjin"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -5276,11 +5276,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1207_sfji"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -5373,11 +5373,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1288_duskls"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -5470,11 +5470,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1288_duskls_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -5562,11 +5562,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1292_duskld"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -5666,15 +5666,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_9010_acpupp"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyInitial_5"
     },
     {
@@ -5764,11 +5764,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10065_ftzlc"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -5873,15 +5873,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10067_ftsjc"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_12_7"
     },
     {
@@ -5978,15 +5978,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1148_dssbr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_12_4"
     },
     {
@@ -6074,11 +6074,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1148_dssbr_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -6162,11 +6162,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1158_divman"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -6250,11 +6250,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1160_hvyslr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -6338,11 +6338,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1160_hvyslr_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -6436,15 +6436,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1161_tidmag"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_12_5"
     },
     {
@@ -6533,11 +6533,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1161_tidmag_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -6622,11 +6622,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1229_darmy"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -6711,11 +6711,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1229_darmy_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -6802,11 +6802,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1275_dwlock_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -6888,11 +6888,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1305_mhslim"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -6982,11 +6982,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1305_mhslim_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -7087,15 +7087,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1439_dslntf"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_3_3"
     },
     {
@@ -7184,11 +7184,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2021_syfish"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -7276,11 +7276,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2025_syufo"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -7384,15 +7384,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_9007_acelem"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyInitial_2"
     },
     {
@@ -7482,11 +7482,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10122_uacann_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -7574,11 +7574,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1234_dsubrl"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -7666,11 +7666,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1234_dsubrl_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -7768,15 +7768,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1267_nhpbr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_20_1"
     },
     {
@@ -7894,15 +7894,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1267_nhpbr_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_13_4"
     },
     {
@@ -7997,15 +7997,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1270_nhstlk"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_13_5"
     },
     {
@@ -8100,11 +8100,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1270_nhstlk_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -8206,15 +8206,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1272_nhtank"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_13_6"
     },
     {
@@ -8320,15 +8320,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1272_nhtank_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_13_8"
     },
     {
@@ -8420,11 +8420,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1433_dsbasi"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -8520,11 +8520,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1433_dsbasi_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -8627,15 +8627,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_9006_actoxi"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyInitial_1,enemyeffect_13_7"
     },
     {
@@ -8729,11 +8729,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10031_cnvsld"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -8827,11 +8827,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10034_cnvsax"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -8917,11 +8917,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10042_prtrop"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -9010,11 +9010,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10042_prtrop_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -9096,11 +9096,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10043_sailor"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -9193,15 +9193,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1009_lurker"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_20_3"
     },
     {
@@ -9298,15 +9298,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1019_jshoot"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_14_4"
     },
     {
@@ -9410,11 +9410,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1019_jshoot_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -9499,11 +9499,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1283_sgkill"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -9614,15 +9614,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1299_ymkilr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_14_6,enemyeffect_3_4,enemyeffect_4"
     },
     {
@@ -9714,11 +9714,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1299_ymkilr_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -9804,11 +9804,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1389_winbab_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -9923,15 +9923,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1404_msnip"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_14_7,enemyeffect_3_5_e"
     },
     {
@@ -10035,15 +10035,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_9008_acbunn"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyInitial_3"
     },
     {
@@ -10136,11 +10136,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_9034_acblk"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -10224,11 +10224,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1165_duhond"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -10312,11 +10312,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1166_dusbr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -10408,11 +10408,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1166_dusbr_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -10504,15 +10504,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1168_dumage"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_15_5"
     },
     {
@@ -10613,15 +10613,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1169_duphlx"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_15_4"
     },
     {
@@ -10717,11 +10717,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1169_duphlx_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -10809,11 +10809,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1170_dushld"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -10914,15 +10914,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1170_dushld_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_15_7"
     },
     {
@@ -11016,11 +11016,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1172_dugago"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -11120,15 +11120,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1174_duholy"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_15_6"
     },
     {
@@ -11228,11 +11228,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1174_duholy_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -11319,11 +11319,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1175_dushdo_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -11423,15 +11423,15 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_9011_acrefr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyInitial_6"
     },
     {
@@ -11521,11 +11521,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_9031_acrefd"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -11614,11 +11614,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_9039_acrefm"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -11710,11 +11710,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10163_mnctur_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -11798,11 +11798,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1064_snsbr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -11888,11 +11888,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1067_snslime_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -11978,11 +11978,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1191_krgrg"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -12068,11 +12068,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1191_krgrg_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -12151,11 +12151,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1213_mtrsnp"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -12238,11 +12238,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1216_cansld"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -12328,11 +12328,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1219_mtrbty"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -12416,11 +12416,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1309_mhboar_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -12504,11 +12504,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1373_ltnhor"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -12592,11 +12592,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1373_ltnhor_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -12685,11 +12685,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1375_ltnclr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -12778,11 +12778,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1375_ltnclr_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -12866,11 +12866,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1376_ltndru"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -12954,11 +12954,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1376_ltndru_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -13037,11 +13037,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1385_winbom"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -13120,11 +13120,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1385_winbom_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -13210,11 +13210,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1388_wingnt"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -13300,11 +13300,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1388_wingnt_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -13384,11 +13384,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1403_gunsho"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -13468,11 +13468,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1403_gunsho_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -13552,11 +13552,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1405_boomer_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -13639,11 +13639,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1406_chghmr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -13730,11 +13730,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1409_bdguad_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -13814,11 +13814,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1428_lrsoul"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -13903,11 +13903,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1429_lrwzrd"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -13992,11 +13992,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1429_lrwzrd_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -14086,11 +14086,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1431_lrmzrd"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -14180,11 +14180,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1431_lrmzrd_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -14269,11 +14269,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_9040_accrit"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -14354,11 +14354,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1103_wdkght_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -14441,11 +14441,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1104_lfkght"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -14531,11 +14531,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1104_lfkght_3"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -14618,11 +14618,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1131_sbeast"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -14705,11 +14705,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1131_sbeast_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -14792,11 +14792,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1132_sarchn"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -14879,11 +14879,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1132_sarchn_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -14973,11 +14973,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1133_harchn"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -15067,11 +15067,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1133_harchn_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -15158,11 +15158,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1222_dpvt"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -15249,11 +15249,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1222_dpvt_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -15340,11 +15340,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1223_dmech"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -15431,11 +15431,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1223_dmech_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -15520,11 +15520,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1224_dsuply"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -15609,11 +15609,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1224_dsuply_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -15703,11 +15703,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1225_dkmage"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -15797,11 +15797,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1225_dkmage_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -15893,11 +15893,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1226_dklord"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -15989,11 +15989,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1226_dklord_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -16082,11 +16082,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1360_dfello"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -16173,11 +16173,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1361_dthrow"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -16264,11 +16264,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1361_dthrow_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -16360,11 +16360,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1362_dfat"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -16456,11 +16456,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1362_dfat_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -16555,11 +16555,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1363_spnshd_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -16642,11 +16642,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1436_dsdivi"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -16729,11 +16729,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1436_dsdivi_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -16821,11 +16821,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1437_dsfull"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -16913,11 +16913,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1437_dsfull_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -17006,11 +17006,11 @@
    ],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_9030_acpara"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
@@ -17085,11 +17085,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10001_trslim"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_19_2"
     },
     {
@@ -17161,11 +17161,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10003_trwlpl_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_16_5"
     },
     {
@@ -17242,11 +17242,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10018_sgrobh"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_20_4"
     },
     {
@@ -17315,11 +17315,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1001_bigbo"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_13"
     },
     {
@@ -17402,11 +17402,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10040_cnvbln"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_19_1"
     },
     {
@@ -17486,11 +17486,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10044_wintun"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_19_5"
     },
     {
@@ -17570,11 +17570,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10045_parrot"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_19_4"
     },
     {
@@ -17656,11 +17656,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10054_cjhot"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_20_6"
     },
     {
@@ -17736,11 +17736,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1006_shield"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_3_4_e"
     },
     {
@@ -17812,11 +17812,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10073_mpcar"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_18_2"
     },
     {
@@ -17895,11 +17895,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10077_mpbarr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_20_7"
     },
     {
@@ -17970,11 +17970,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1007_slime"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_5_1"
     },
     {
@@ -18055,11 +18055,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10081_mpplai"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_16_12"
     },
     {
@@ -18135,11 +18135,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10087_hlchgr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_18_4"
     },
     {
@@ -18217,11 +18217,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10094_crstf"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_18_1"
     },
     {
@@ -18307,11 +18307,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10097_crshd"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_16_11"
     },
     {
@@ -18397,11 +18397,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10098_crhro"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_18_6"
     },
     {
@@ -18483,11 +18483,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10099_crvln"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_19_6"
     },
     {
@@ -18560,11 +18560,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10112_ymgds"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_17_3"
     },
     {
@@ -18641,11 +18641,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10116_ymgtop"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_17_5"
     },
     {
@@ -18728,11 +18728,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10118_ymgprc"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_19"
     },
     {
@@ -18815,11 +18815,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10123_uareap"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_16_7"
     },
     {
@@ -18898,11 +18898,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10127_rkmbst_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_16_10"
     },
     {
@@ -18978,11 +18978,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10138_xdsnow"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_17_1"
     },
     {
@@ -19058,11 +19058,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10141_xdpeng_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_16_9"
     },
     {
@@ -19144,11 +19144,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10146_nscola"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_10_6"
     },
     {
@@ -19230,11 +19230,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10147_nsbomb"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_13_9"
     },
     {
@@ -19310,11 +19310,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10156_mncrer"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_17_2"
     },
     {
@@ -19400,11 +19400,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10159_mntrjn"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_16_8"
     },
     {
@@ -19484,11 +19484,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10162_mnctpt"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_17_6"
     },
     {
@@ -19577,11 +19577,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10196_ubba"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_18_7"
     },
     {
@@ -19657,11 +19657,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1021_bslime"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_18_3"
     },
     {
@@ -19737,11 +19737,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_10229_agactr_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_17_7"
     },
     {
@@ -19815,11 +19815,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1023_jmage"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_14_5"
     },
     {
@@ -19893,11 +19893,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1025_reveng"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_18_5"
     },
     {
@@ -19978,11 +19978,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1026_aghost"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_3_3_e"
     },
     {
@@ -20066,11 +20066,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1040_bombd"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_10_5"
     },
     {
@@ -20155,11 +20155,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1050_lslime"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_12"
     },
     {
@@ -20235,11 +20235,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1062_rager_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_16_3"
     },
     {
@@ -20309,11 +20309,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1092_mdgint"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_16_1"
     },
     {
@@ -20397,11 +20397,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1162_magmot"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_12_6"
     },
     {
@@ -20475,11 +20475,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1165_duhond_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_19_3"
     },
     {
@@ -20560,11 +20560,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1172_dugago_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_15_8"
     },
     {
@@ -20641,11 +20641,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1183_mlasrt"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_20_5"
     },
     {
@@ -20726,11 +20726,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1203_sfhu"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_11_5"
     },
     {
@@ -20811,11 +20811,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1203_sfhu_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_11_7"
     },
     {
@@ -20896,11 +20896,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1207_sfji_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_11_8"
     },
     {
@@ -20981,11 +20981,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1209_sfden"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_11_6"
     },
     {
@@ -21066,11 +21066,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1273_stmgun_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_16_6"
     },
     {
@@ -21146,11 +21146,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1283_sgkill_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_14_8"
     },
     {
@@ -21229,11 +21229,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1302_ymtro_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_16_2"
     },
     {
@@ -21320,11 +21320,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1321_wdarft"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_10_8"
     },
     {
@@ -21404,11 +21404,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1413_mmstck"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_17_4"
     },
     {
@@ -21486,11 +21486,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1415_mmkabi_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_16_4"
     },
     {
@@ -21571,11 +21571,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1439_dslntf_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_12_8"
     },
     {
@@ -21655,11 +21655,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1500_skulsr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_1"
     },
     {
@@ -21735,11 +21735,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1501_demonk"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_2"
     },
     {
@@ -21813,11 +21813,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1502_crowns"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_3"
     },
     {
@@ -21899,11 +21899,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1504_cqbw"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_10"
     },
     {
@@ -21992,11 +21992,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1509_mousek"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_11"
     },
     {
@@ -22085,11 +22085,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1511_mdrock"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_4"
     },
     {
@@ -22186,11 +22186,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1512_mcmstr"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_20"
     },
     {
@@ -22275,11 +22275,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1513_dekght"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_5"
     },
     {
@@ -22364,11 +22364,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1513_dekght_2"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_6"
     },
     {
@@ -22476,11 +22476,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1516_jakill"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_9"
     },
     {
@@ -22589,11 +22589,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1517_xi"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_14"
     },
     {
@@ -22707,11 +22707,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1525_blkswb"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_15"
     },
     {
@@ -22820,11 +22820,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1535_wlfmster"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_16"
     },
     {
@@ -22907,11 +22907,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_1539_reid"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_21"
     },
     {
@@ -22991,11 +22991,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2001_duckmi"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_5"
     },
     {
@@ -23068,11 +23068,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2002_bearmi"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_6"
     },
     {
@@ -23150,11 +23150,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2003_rockman"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_18"
     },
     {
@@ -23230,11 +23230,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2004_balloon"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_8"
     },
     {
@@ -23308,11 +23308,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2005_axetro"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_7"
     },
     {
@@ -23392,11 +23392,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2008_flking"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_17"
     },
     {
@@ -23470,11 +23470,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2009_csaudc"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_12_9"
     },
     {
@@ -23551,11 +23551,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2034_sythef"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_7"
     },
     {
@@ -23635,11 +23635,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2048_smgrd"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_22"
     },
     {
@@ -23720,11 +23720,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2050_smsha"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_23"
     },
     {
@@ -23805,11 +23805,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2052_smgia"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_b_24"
     },
     {
@@ -23890,11 +23890,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2085_skzjxd"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_8"
     },
     {
@@ -23970,11 +23970,11 @@
    "prtsListedIn": [],
    "sources": [
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "enemy_handbook_table.enemyData.enemy_2135_shkrbt"
     },
     {
-     "sourceId": "src-gd-kengxxiao",
+     "sourceId": "src-gd-kengxxiao-1108",
      "ref": "effectBuffInfoDataDict.enemyeffect_16_13"
     },
     {

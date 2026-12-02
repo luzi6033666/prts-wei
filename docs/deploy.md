@@ -40,10 +40,11 @@ npm run deploy   # 自动读取 ~/.config/protocol-lab/secrets.env（CLOUDFLARE_
 
 1. 更新前：`python3 scripts/build/archive_season.py regulation-s1 regulation-s1-<开放日MMDD> --label "序列Ⅰ（MM.DD 调整前）" --from-date … --until … --note …`，把站上展示的数据（data/seasons、curated、derived、图片清单）原样冻结成一个存档版本，`build_data.py` 只把它列进索引，不会重建。落地后给两个仓库打同名 tag，并把 `out/` 打包放进 `/root/backups/`。
 2. 更新开始后：在 `data/notice.json` 给现行赛季加一条“数据待更新”提示，页首和首页都会显示。
-3. 新的解包数据公开后（Kengxxiao 仓库出现新的 `[CN UPDATE]` 提交）：按下面“数据更新流程”换成新提交、重新抽取，并在 `build_data.py` 的 SEASONS 里更新 dataVersion、clientVersion 和日期。
-4. `python3 scripts/build/season_diff.py <存档> regulation-s1` 列出盟约、干员（所属盟约、特质）、策略、装备、模式、领袖、敌人、地图、机变和自选候选的变化，逐条对照官方公告。
-5. 跑全部测试，`npm run build:multi` 全量重算多盟约阵容；社区攻略里用到的盟约成员如果变了，测试会报，要逐条看。
-6. 删掉 `data/notice.json` 里的提示，落地部署。
+3. 新的解包数据公开后（Kengxxiao 仓库出现新的 `[CN UPDATE]` 提交）：`python3 scripts/build/refresh_gamedata.py <完整提交号> "<提交说明>"` 把 raw/gamedata 下全部子集换到新提交（完整文件缓存在 `/root/.cache/agd`）。赛季中途的调整会在同一个活动里新增版本块（2026-12-02：V3_1 → V3_1_1），各脚本自动取 `versionInfoDict` 里 sortId 最大的那个。然后在 `build_data.py` 的 SEASONS 里更新 versionId、dataVersion、clientVersion，在 dates 里记下调整时间，并在 `data/sources.json` 更新解包来源（存档用的旧提交另记一个来源，`archive_season.py --source` 可以改指向）。
+4. PRTS 通常晚几天才更新。`scripts/build/prts_state.py` 写着 PRTS 解析对应的旧版本块；版本块之间变了的盟约、装备、机变和领袖生命值改用游戏原文，不拿 PRTS 的旧文字和旧数值比对。PRTS 跟上后重新抓取、解析，把它设为 None。
+5. `npm run build:data` 会顺带运行 `season_diff.py --auto`，生成现行赛季对最新存档的变化清单（`data/derived/<赛季>/changes.json`），网站的「版本变化」页（`/<赛季>/changes/`）就用它。逐条对照官方公告。
+6. 离开名单的干员仍会出现在调整前写的攻略里：`nicknames.py` 会从存档里认出他们，页面上的干员链接会指向存档版本并标“已暂离”，校验只给警告。
+7. 跑全部测试，`npm run build:multi` 全量重算多盟约阵容（约 13 分钟）。把 `data/notice.json` 的提示改成“已更新”并链到版本变化页，过一段时间再删。
 
 ## 原始语料（不在公开仓库里）
 

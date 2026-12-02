@@ -48,7 +48,7 @@ const PAGES = [
   '/regulation-s1/wiki/', '/alliance-2/wiki/', '/alliance-1/wiki/',
   '/regulation-s1/guides/ban/',
   '/regulation-s1/guides/run/', '/regulation-s1/guides/run/018/', '/regulation-s1/guides/run/010/', '/regulation-s1/guides/core-stacks/',
-  '/regulation-s1/bonds/egirShip/', '/regulation-s1/guides/bonds/egirShip/', '/regulation-s1/guides/bonds/kazimierzShip/', '/alliance-1/guides/run/', '/alliance-1/guides/core-stacks/', '/regulation-s1/guides/updates/', '/alliance-1/guides/updates/', '/regulation-s1/guides/multi/', '/alliance-1/guides/multi/', '/regulation-s1/equipment/trap_1073_acarm073/', '/regulation-s1/equipment/trap_1040_acarm040/', '/regulation-s1/strategies/', '/regulation-s1/equipment/', '/regulation-s1/bonds/yanShip/', '/regulation-s1-1108/', '/regulation-s1-1108/bonds/sargonShip/', '/regulation-s1-1108/guides/', '/regulation-s1-1108/guides/multi/',
+  '/regulation-s1/bonds/egirShip/', '/regulation-s1/guides/bonds/egirShip/', '/regulation-s1/guides/bonds/kazimierzShip/', '/alliance-1/guides/run/', '/alliance-1/guides/core-stacks/', '/regulation-s1/guides/updates/', '/alliance-1/guides/updates/', '/regulation-s1/guides/multi/', '/alliance-1/guides/multi/', '/regulation-s1/equipment/trap_1073_acarm073/', '/regulation-s1/equipment/trap_1040_acarm040/', '/regulation-s1/strategies/', '/regulation-s1/equipment/', '/regulation-s1/bonds/yanShip/', '/regulation-s1-1108/', '/regulation-s1-1108/bonds/sargonShip/', '/regulation-s1-1108/guides/', '/regulation-s1-1108/guides/multi/', '/regulation-s1/changes/',
 ];
 
 const { chromium } = await loadPlaywright();
@@ -79,6 +79,8 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
       '/regulation-s1/wiki/': ['#zone-wiki'], '/regulation-s1/guides/': ['[data-zone="guide"]'], '/regulation-s1/guides/run/': ['[data-zone="guide"]', '[data-prov="text"]'],
       '/sources/': ['tr[data-grade="D"] [data-prov="exp"]'], '/regulation-s1/bonds/sargonShip/': ['[data-check]'], '/': ['img[src^="/img/season/"]', '#home-maps img[src^="/img/map/"]'], '/regulation-s1/modes/': ['#trophy img[src^="/img/trophy/"]'], '/regulation-s1/guides/core-stacks/': ['[data-zone="guide"]'],
       '/regulation-s1/guides/community/027/': ['#guide-checks'],
+      // 12.02 in-season update: the change list, and the note on pages built from earlier player posts
+      '/regulation-s1/changes/': ['#bonds .bchip', '#operators a[href*="/operators/"]', '#bosses'], '/regulation-s1/guides/community/': ['#pre-update-note'],
     }[p] ?? [];
     for (const sel of need) if (!(await page.locator(sel).count())) fail(tag, p, 'missing ' + sel);
     if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, tag + p.replace(/[^a-z0-9]+/gi, '_') + '.png') }); }

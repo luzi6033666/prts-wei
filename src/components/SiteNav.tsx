@@ -34,7 +34,8 @@ const SECONDARY: Record<Section, [string, string][]> = {
   global: [],
 };
 const GLOBAL_LINKS: [string, string][] = [['/search/', '搜索'], ['/sources/', '来源'], ['/data-status/', '数据状态'], ['/methodology/', '方法']];
-const WIKI_KEYS = new Set(['wiki', 'bonds', 'operators', 'strategies', 'equipment', 'enemies', 'maps', 'diy', 'events', 'modes']);
+// 'changes' (版本变化) belongs to 图鉴 but is reached from the overview and the notices, not the second row
+const WIKI_KEYS = new Set(['wiki', 'bonds', 'operators', 'strategies', 'equipment', 'enemies', 'maps', 'diy', 'events', 'modes', 'changes']);
 const START_SUBS = new Set(['', 'guides/ban']);
 const TOOL_SUBS = new Set(['calculator', 'guides/combos', 'guides/stacking', 'graph']);
 

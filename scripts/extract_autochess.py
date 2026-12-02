@@ -9,9 +9,12 @@ are copied verbatim, only wrapped with a _meta header.
 import json, os, sys, urllib.request, datetime
 
 REPO = "Kengxxiao/ArknightsGameData"
-CUR = "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff"   # [CN UPDATE] Client:2.7.91 Data:26-11-06-12-56-09-07186384
+# the commit to pin; scripts/build/refresh_gamedata.py passes the new one in AGD_COMMIT / AGD_COMMIT_MESSAGE
+CUR = os.environ.get("AGD_COMMIT", "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff")
+CUR_MESSAGE = os.environ.get("AGD_COMMIT_MESSAGE", "[CN UPDATE] Client:2.7.91 Data:26-11-06-12-56-09-07186384")
 OLD = "fe7d8d05ed"                                  # last commit still containing act1/act2autochess (盟约)
-CACHE = sys.argv[1] if len(sys.argv) > 1 else "/tmp/agd"
+ARGS = [x for x in sys.argv[1:] if not x.startswith("--")]
+CACHE = ARGS[0] if ARGS else os.environ.get("AGD_CACHE", "/tmp/agd")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "raw", "gamedata")
 ACCESSED = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M UTC+8")
@@ -94,7 +97,7 @@ def main():
         v["startTime_cn"], v["endTime_cn"] = ts(v["startTime"]), ts(v["endTime"])
     dump("autochess_current.json", {
         "_meta": meta(CUR, acts["act3autochess"], {
-            "commit_message": "[CN UPDATE] Client:2.7.91 Data:26-11-06-12-56-09-07186384",
+            "commit_message": CUR_MESSAGE,
             "data_version_txt": ver, "paths": {
                 "season": "activity.AUTOCHESS.act3autochess (keyed by versionId, e.g. V3_1)",
                 "global": "autoChessData"}}),
@@ -103,6 +106,8 @@ def main():
     for vid, s in cur.items():
         char_map[vid] = {"chars": char_rows(s, ct), "equips": trap_rows(s, ct)}
     dump("char_map.json", char_map)
+    if "--current-only" in sys.argv:  # the 盟约 seasons are pinned to an older commit and do not change
+        return
 
     # previous season (盟约), from last snapshot that still contains it
     o = load(OLD, "activity_table.json")

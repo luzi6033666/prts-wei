@@ -1,3 +1,4 @@
+import PreUpdateNote from '@/components/PreUpdateNote';
 import type { Metadata } from 'next';
 import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { BondLink, names } from '@/components/analysis/common';
@@ -13,7 +14,8 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const { season } = await params;
   const f = loadCoreBondStacks(season);
   const { d } = names(season);
-  if (!f) return (<div><PageHead kicker="GUIDES" title="大盟约适合叠什么小盟约" /><Missing reason="该赛季没有收录社区语料" /></div>);
+  if (!f) return (<div><PageHead kicker="GUIDES" title="大盟约适合叠什么小盟约" />
+      <PreUpdateNote season={season} /><Missing reason="该赛季没有收录社区语料" /></div>);
   const core = d.bonds.filter((b) => b.kind === 'core' && f.bonds[b.id]);
   const guideUrl = (id: string) => `/${season}/guides/bonds/${encodeURIComponent(id.slice(id.indexOf('.') + 1))}/#core-stacks`;
   return (

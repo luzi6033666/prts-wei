@@ -244,13 +244,22 @@ for (const { id: sid } of index.seasons) {
     }
   }
 
-  // curated research files
+  // curated research files. A reference to an entity that left the roster in an in-season update (still present in an
+  // archived version of this season, scripts/build/archive_season.py) is expected in guides written before it.
+  const archived = new Set<string>();
+  for (const { id: a } of index.seasons) {
+    const sj = read('seasons', a, 'season.json') as { archive?: { of: string } };
+    if (sj.archive?.of === sid) for (const f of ['operators', 'bonds', 'strategies', 'equipment']) for (const x of read('seasons', a, f + '.json') as { id: string }[]) archived.add(x.id);
+  }
   const cdir = path.join(DATA, 'curated', sid);
   if (fs.existsSync(cdir)) for (const f of fs.readdirSync(cdir).filter((x) => x.endsWith('.json') && x !== 'sources-extra.json')) {
     const refs = new Set<string>();
     const body = JSON.parse(fs.readFileSync(path.join(cdir, f), 'utf8'));
     walkIds(body, refs);
-    for (const ref of refs) if (!ids.has(ref)) add('error', sid, 'curated-dangling-ref', `${f}: reference to missing entity ${ref}`);
+    for (const ref of refs) if (!ids.has(ref)) {
+      if (archived.has(ref)) add('warn', sid, 'curated-ref-archived', `${f}: ${ref} is only in an archived version (left the roster in an in-season update)`);
+      else add('error', sid, 'curated-dangling-ref', `${f}: reference to missing entity ${ref}`);
+    }
     const items: { confidence?: string; sources?: unknown[]; id?: string }[] = Array.isArray(body) ? body : body.items ?? [];
     for (const it of items) {
       for (const s of (it.sources ?? []) as { sourceId?: string }[]) if (s.sourceId && !sourceIds.has(s.sourceId)) add('error', sid, 'curated-unknown-source', `${f}: source ${s.sourceId} not registered`, it.id);

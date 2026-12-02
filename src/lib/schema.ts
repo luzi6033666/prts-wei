@@ -43,6 +43,8 @@ export const Bond = z.object({
     blackboard: z.record(z.string(), z.union([z.number(), z.string()])),
     milestones: z.array(z.object({ type: z.enum(['people', 'every_layers', 'reach_layers']), value: z.number(), label: z.string() })),
     formulaCheck: z.object({ formulas: z.number(), matched: z.number() }).nullable(),
+    /** the game changed this effect after the version PRTS describes (scripts/build/prts_state.py): text is null, show textGame */
+    prtsStale: z.boolean().optional(),
   }),
   memberIds: z.array(z.string()),
   equipmentRefIds: z.array(z.string()),

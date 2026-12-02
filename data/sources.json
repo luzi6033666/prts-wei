@@ -1,5 +1,14 @@
 [
  {
+  "id": "src-official-6239",
+  "name": "官网《[明日方舟]12月02日06:00版本更新停机维护公告》",
+  "url": "https://ak.hypergryph.com/news/6239",
+  "type": "official",
+  "version": "2026-11-30",
+  "grade": "A",
+  "accessedAt": "2026-12-01"
+ },
+ {
   "id": "src-official-0787",
   "name": "官网《[活动预告]2026感谢庆典即将开启》",
   "url": "https://ak.hypergryph.com/news/0787",
@@ -47,12 +56,22 @@
  {
   "id": "src-gd-kengxxiao",
   "name": "Kengxxiao/ArknightsGameData（解包主源）",
+  "url": "https://github.com/Kengxxiao/ArknightsGameData/tree/9a71210244df6a1db918b9637a43418c4727a5fd",
+  "type": "unpacked",
+  "version": "9a71210244df · Client 2.8.01 · Data 26-11-27-15-06-12",
+  "grade": "B",
+  "accessedAt": "2026-12-02",
+  "note": "客户端配置表；与 PRTS 一致时记 B。表内数值不等于实际运行行为"
+ },
+ {
+  "id": "src-gd-kengxxiao-1108",
+  "name": "Kengxxiao/ArknightsGameData（规程序列Ⅰ 12.02 调整前）",
   "url": "https://github.com/Kengxxiao/ArknightsGameData/tree/6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
   "type": "unpacked",
   "version": "6f63c14e27b8 · Client 2.7.91 · Data 26-11-06-12-56-09",
   "grade": "B",
   "accessedAt": "2026-11-12",
-  "note": "客户端配置表；与 PRTS 一致时记 B。表内数值不等于实际运行行为"
+  "note": "存档版本 regulation-s1-1108 的解包来源；调整后的提交里 V3_1 版本块与它逐字相同"
  },
  {
   "id": "src-gd-kengxxiao-prev",

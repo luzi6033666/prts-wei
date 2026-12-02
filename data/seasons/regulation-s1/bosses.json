@@ -52,31 +52,31 @@
    "MAGIC"
   ],
   "hp": {
-   "mode.mode_multi_funny": 283680,
-   "mode.mode_multi_normal": 945600,
-   "mode.mode_multi_hard": 2364000,
-   "mode.mode_multi_abyss": 3940000,
-   "mode.mode_single_funny": 226944,
-   "mode.mode_single_1": 283680,
-   "mode.mode_single_2": 378240,
-   "mode.mode_single_3": 472800,
-   "mode.mode_single_4": 567360,
-   "mode.mode_single_5": 661920,
-   "mode.mode_single_6": 756480,
-   "mode.mode_single_7": 851040,
-   "mode.mode_single_8": 945600,
-   "mode.mode_single_9": 1182000,
-   "mode.mode_single_10": 1418400,
-   "mode.mode_single_11": 1654800,
-   "mode.mode_single_12": 1891200,
-   "mode.mode_single_13": 2127600,
-   "mode.mode_single_14": 2364000,
-   "mode.mode_single_15": 2626667,
-   "mode.mode_single_16": 2889333,
-   "mode.mode_single_17": 3152000,
-   "mode.mode_single_18": 3414667,
-   "mode.mode_single_19": 3677333,
-   "mode.mode_single_20": 3940000
+   "mode.mode_multi_funny": 312048,
+   "mode.mode_multi_normal": 1040160,
+   "mode.mode_multi_hard": 2600400,
+   "mode.mode_multi_abyss": 6501000,
+   "mode.mode_single_funny": 249638,
+   "mode.mode_single_1": 312048,
+   "mode.mode_single_2": 416064,
+   "mode.mode_single_3": 520080,
+   "mode.mode_single_4": 624096,
+   "mode.mode_single_5": 728112,
+   "mode.mode_single_6": 832128,
+   "mode.mode_single_7": 936144,
+   "mode.mode_single_8": 1040160,
+   "mode.mode_single_9": 1300200,
+   "mode.mode_single_10": 1560240,
+   "mode.mode_single_11": 1820280,
+   "mode.mode_single_12": 2080320,
+   "mode.mode_single_13": 2340360,
+   "mode.mode_single_14": 2600400,
+   "mode.mode_single_15": 2889333,
+   "mode.mode_single_16": 3178267,
+   "mode.mode_single_17": 3467200,
+   "mode.mode_single_18": 3756133,
+   "mode.mode_single_19": 4045067,
+   "mode.mode_single_20": 4334000
   },
   "hpUnusedModeIds": [],
   "appearances": [
@@ -257,9 +257,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 25,
-   "matched": 25,
-   "mismatches": []
+   "compared": 0,
+   "matched": 0,
+   "mismatches": [],
+   "prtsStale": 25
   },
   "stats": {
    "level": 0,
@@ -294,7 +295,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_1"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_1"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -307,15 +308,11 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_01"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_2",
@@ -369,31 +366,31 @@
    "PHYSIC"
   ],
   "hp": {
-   "mode.mode_multi_funny": 162000,
-   "mode.mode_multi_normal": 540000,
-   "mode.mode_multi_hard": 1350000,
-   "mode.mode_multi_abyss": 2250000,
-   "mode.mode_single_funny": 129600,
-   "mode.mode_single_1": 162000,
-   "mode.mode_single_2": 216000,
-   "mode.mode_single_3": 270000,
-   "mode.mode_single_4": 324000,
-   "mode.mode_single_5": 378000,
-   "mode.mode_single_6": 432000,
-   "mode.mode_single_7": 486000,
-   "mode.mode_single_8": 540000,
-   "mode.mode_single_9": 675000,
-   "mode.mode_single_10": 810000,
-   "mode.mode_single_11": 945000,
-   "mode.mode_single_12": 1080000,
-   "mode.mode_single_13": 1215000,
-   "mode.mode_single_14": 1350000,
-   "mode.mode_single_15": 1500000,
-   "mode.mode_single_16": 1650000,
-   "mode.mode_single_17": 1800000,
-   "mode.mode_single_18": 1950000,
-   "mode.mode_single_19": 2100000,
-   "mode.mode_single_20": 2250000
+   "mode.mode_multi_funny": 145800,
+   "mode.mode_multi_normal": 486000,
+   "mode.mode_multi_hard": 1215000,
+   "mode.mode_multi_abyss": 3037500,
+   "mode.mode_single_funny": 116640,
+   "mode.mode_single_1": 145800,
+   "mode.mode_single_2": 194400,
+   "mode.mode_single_3": 243000,
+   "mode.mode_single_4": 291600,
+   "mode.mode_single_5": 340200,
+   "mode.mode_single_6": 388800,
+   "mode.mode_single_7": 437400,
+   "mode.mode_single_8": 486000,
+   "mode.mode_single_9": 607500,
+   "mode.mode_single_10": 729000,
+   "mode.mode_single_11": 850500,
+   "mode.mode_single_12": 972000,
+   "mode.mode_single_13": 1093500,
+   "mode.mode_single_14": 1215000,
+   "mode.mode_single_15": 1350000,
+   "mode.mode_single_16": 1485000,
+   "mode.mode_single_17": 1620000,
+   "mode.mode_single_18": 1755000,
+   "mode.mode_single_19": 1890000,
+   "mode.mode_single_20": 2025000
   },
   "hpUnusedModeIds": [],
   "appearances": [
@@ -574,9 +571,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 25,
-   "matched": 25,
-   "mismatches": []
+   "compared": 0,
+   "matched": 0,
+   "mismatches": [],
+   "prtsStale": 25
   },
   "stats": {
    "level": 0,
@@ -615,7 +613,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_2"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_2"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -628,15 +626,11 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_02"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_3",
@@ -678,31 +672,31 @@
    "MAGIC"
   ],
   "hp": {
-   "mode.mode_multi_funny": 302400,
-   "mode.mode_multi_normal": 1008000,
-   "mode.mode_multi_hard": 2520000,
-   "mode.mode_multi_abyss": 4200000,
-   "mode.mode_single_funny": 241920,
-   "mode.mode_single_1": 302400,
-   "mode.mode_single_2": 403200,
-   "mode.mode_single_3": 504000,
-   "mode.mode_single_4": 604800,
-   "mode.mode_single_5": 705600,
-   "mode.mode_single_6": 806400,
-   "mode.mode_single_7": 907200,
-   "mode.mode_single_8": 1008000,
-   "mode.mode_single_9": 1260000,
-   "mode.mode_single_10": 1512000,
-   "mode.mode_single_11": 1764000,
-   "mode.mode_single_12": 2016000,
-   "mode.mode_single_13": 2268000,
-   "mode.mode_single_14": 2520000,
-   "mode.mode_single_15": 2800000,
-   "mode.mode_single_16": 3080000,
-   "mode.mode_single_17": 3360000,
-   "mode.mode_single_18": 3640000,
-   "mode.mode_single_19": 3920000,
-   "mode.mode_single_20": 4200000
+   "mode.mode_multi_funny": 317520,
+   "mode.mode_multi_normal": 1058400,
+   "mode.mode_multi_hard": 2646000,
+   "mode.mode_multi_abyss": 6615000,
+   "mode.mode_single_funny": 254016,
+   "mode.mode_single_1": 317520,
+   "mode.mode_single_2": 423360,
+   "mode.mode_single_3": 529200,
+   "mode.mode_single_4": 635040,
+   "mode.mode_single_5": 740880,
+   "mode.mode_single_6": 846720,
+   "mode.mode_single_7": 952560,
+   "mode.mode_single_8": 1058400,
+   "mode.mode_single_9": 1323000,
+   "mode.mode_single_10": 1587600,
+   "mode.mode_single_11": 1852200,
+   "mode.mode_single_12": 2116800,
+   "mode.mode_single_13": 2381400,
+   "mode.mode_single_14": 2646000,
+   "mode.mode_single_15": 2940000,
+   "mode.mode_single_16": 3234000,
+   "mode.mode_single_17": 3528000,
+   "mode.mode_single_18": 3822000,
+   "mode.mode_single_19": 4116000,
+   "mode.mode_single_20": 4410000
   },
   "hpUnusedModeIds": [],
   "appearances": [
@@ -883,9 +877,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 25,
-   "matched": 25,
-   "mismatches": []
+   "compared": 0,
+   "matched": 0,
+   "mismatches": [],
+   "prtsStale": 25
   },
   "stats": {
    "level": 0,
@@ -922,7 +917,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_3"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_3"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -935,15 +930,11 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_03"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_4",
@@ -988,7 +979,7 @@
    "mode.mode_multi_funny": 314640,
    "mode.mode_multi_normal": 1048800,
    "mode.mode_multi_hard": 2622000,
-   "mode.mode_multi_abyss": 4370000,
+   "mode.mode_multi_abyss": 6555000,
    "mode.mode_single_funny": 251712,
    "mode.mode_single_1": 314640,
    "mode.mode_single_2": 419520,
@@ -1190,9 +1181,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 25,
-   "matched": 25,
-   "mismatches": []
+   "compared": 24,
+   "matched": 24,
+   "mismatches": [],
+   "prtsStale": 1
   },
   "stats": {
    "level": 0,
@@ -1243,7 +1235,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_4"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_4"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -1264,7 +1256,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_6",
@@ -1302,31 +1294,31 @@
    "PHYSIC"
   ],
   "hp": {
-   "mode.mode_multi_funny": 266400,
-   "mode.mode_multi_normal": 888000,
-   "mode.mode_multi_hard": 2220000,
-   "mode.mode_multi_abyss": 3700000,
-   "mode.mode_single_funny": 213120,
-   "mode.mode_single_1": 266400,
-   "mode.mode_single_2": 355200,
-   "mode.mode_single_3": 444000,
-   "mode.mode_single_4": 532800,
-   "mode.mode_single_5": 621600,
-   "mode.mode_single_6": 710400,
-   "mode.mode_single_7": 799200,
-   "mode.mode_single_8": 888000,
-   "mode.mode_single_9": 1110000,
-   "mode.mode_single_10": 1332000,
-   "mode.mode_single_11": 1554000,
-   "mode.mode_single_12": 1776000,
-   "mode.mode_single_13": 1998000,
-   "mode.mode_single_14": 2220000,
-   "mode.mode_single_15": 2466667,
-   "mode.mode_single_16": 2713333,
-   "mode.mode_single_17": 2960000,
-   "mode.mode_single_18": 3206667,
-   "mode.mode_single_19": 3453333,
-   "mode.mode_single_20": 3700000
+   "mode.mode_multi_funny": 279720,
+   "mode.mode_multi_normal": 932400,
+   "mode.mode_multi_hard": 2331000,
+   "mode.mode_multi_abyss": 5827500,
+   "mode.mode_single_funny": 223776,
+   "mode.mode_single_1": 279720,
+   "mode.mode_single_2": 372960,
+   "mode.mode_single_3": 466200,
+   "mode.mode_single_4": 559440,
+   "mode.mode_single_5": 652680,
+   "mode.mode_single_6": 745920,
+   "mode.mode_single_7": 839160,
+   "mode.mode_single_8": 932400,
+   "mode.mode_single_9": 1165500,
+   "mode.mode_single_10": 1398600,
+   "mode.mode_single_11": 1631700,
+   "mode.mode_single_12": 1864800,
+   "mode.mode_single_13": 2097900,
+   "mode.mode_single_14": 2331000,
+   "mode.mode_single_15": 2590000,
+   "mode.mode_single_16": 2849000,
+   "mode.mode_single_17": 3108000,
+   "mode.mode_single_18": 3367000,
+   "mode.mode_single_19": 3626000,
+   "mode.mode_single_20": 3885000
   },
   "hpUnusedModeIds": [],
   "appearances": [
@@ -1507,9 +1499,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 25,
-   "matched": 25,
-   "mismatches": []
+   "compared": 0,
+   "matched": 0,
+   "mismatches": [],
+   "prtsStale": 25
   },
   "stats": {
    "level": 0,
@@ -1555,7 +1548,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_6"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_6"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -1568,15 +1561,11 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_06"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_7",
@@ -1611,31 +1600,31 @@
    "MAGIC"
   ],
   "hp": {
-   "mode.mode_multi_funny": 290880,
-   "mode.mode_multi_normal": 969600,
-   "mode.mode_multi_hard": 2424000,
-   "mode.mode_multi_abyss": 4040000,
-   "mode.mode_single_funny": 232704,
-   "mode.mode_single_1": 290880,
-   "mode.mode_single_2": 387840,
-   "mode.mode_single_3": 484800,
-   "mode.mode_single_4": 581760,
-   "mode.mode_single_5": 678720,
-   "mode.mode_single_6": 775680,
-   "mode.mode_single_7": 872640,
-   "mode.mode_single_8": 969600,
-   "mode.mode_single_9": 1212000,
-   "mode.mode_single_10": 1454400,
-   "mode.mode_single_11": 1696800,
-   "mode.mode_single_12": 1939200,
-   "mode.mode_single_13": 2181600,
-   "mode.mode_single_14": 2424000,
-   "mode.mode_single_15": 2693333,
-   "mode.mode_single_16": 2962667,
-   "mode.mode_single_17": 3232000,
-   "mode.mode_single_18": 3501333,
-   "mode.mode_single_19": 3770667,
-   "mode.mode_single_20": 4040000
+   "mode.mode_multi_funny": 319968,
+   "mode.mode_multi_normal": 1066560,
+   "mode.mode_multi_hard": 2666400,
+   "mode.mode_multi_abyss": 6666000,
+   "mode.mode_single_funny": 255974,
+   "mode.mode_single_1": 319968,
+   "mode.mode_single_2": 426624,
+   "mode.mode_single_3": 533280,
+   "mode.mode_single_4": 639936,
+   "mode.mode_single_5": 746592,
+   "mode.mode_single_6": 853248,
+   "mode.mode_single_7": 959904,
+   "mode.mode_single_8": 1066560,
+   "mode.mode_single_9": 1333200,
+   "mode.mode_single_10": 1599840,
+   "mode.mode_single_11": 1866480,
+   "mode.mode_single_12": 2133120,
+   "mode.mode_single_13": 2399760,
+   "mode.mode_single_14": 2666400,
+   "mode.mode_single_15": 2962667,
+   "mode.mode_single_16": 3258933,
+   "mode.mode_single_17": 3555200,
+   "mode.mode_single_18": 3851467,
+   "mode.mode_single_19": 4147733,
+   "mode.mode_single_20": 4444000
   },
   "hpUnusedModeIds": [],
   "appearances": [
@@ -1823,9 +1812,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 25,
-   "matched": 25,
-   "mismatches": []
+   "compared": 0,
+   "matched": 0,
+   "mismatches": [],
+   "prtsStale": 25
   },
   "stats": {
    "level": 0,
@@ -1876,7 +1866,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_7"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_7"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -1889,15 +1879,11 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_07"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_8",
@@ -1912,7 +1898,7 @@
   "isHidingBoss": true,
   "hiddenCoreOf": "boss.boss_1",
   "hiddenCoreId": null,
-  "description": "被源石完全侵蚀的蒸汽甲胄，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，曾经的勇气、信念与荣耀皆归于晶尘，只留被晶簇撕裂的甲胄仍向那余晖落幕之地前行。\n将出现于隐秘核心回合并展开最终攻势。",
+  "description": "被源石完全侵蚀的蒸汽甲胄，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，曾经的勇气、信念与荣耀皆归于晶尘，只留被晶簇撕裂的甲胄仍向那余晖落幕之地前行。\r\n将出现于隐秘核心回合并展开最终攻势。",
   "abilities": [
    {
     "text": "随机选择目标进行法术攻击",
@@ -1944,31 +1930,31 @@
    "MAGIC"
   ],
   "hp": {
-   "mode.mode_multi_funny": 492480,
-   "mode.mode_multi_normal": 1641600,
-   "mode.mode_multi_hard": 4104000,
-   "mode.mode_multi_abyss": 6840000,
-   "mode.mode_single_funny": 393984,
-   "mode.mode_single_1": 492480,
-   "mode.mode_single_2": 656640,
-   "mode.mode_single_3": 820800,
-   "mode.mode_single_4": 984960,
-   "mode.mode_single_5": 1149120,
-   "mode.mode_single_6": 1313280,
-   "mode.mode_single_7": 1477440,
-   "mode.mode_single_8": 1641600,
-   "mode.mode_single_9": 2052000,
-   "mode.mode_single_10": 2462400,
-   "mode.mode_single_11": 2872800,
-   "mode.mode_single_12": 3283200,
-   "mode.mode_single_13": 3693600,
-   "mode.mode_single_14": 4104000,
-   "mode.mode_single_15": 4560000,
-   "mode.mode_single_16": 5016000,
-   "mode.mode_single_17": 5472000,
-   "mode.mode_single_18": 5928000,
-   "mode.mode_single_19": 6384000,
-   "mode.mode_single_20": 6840000
+   "mode.mode_multi_funny": 517104,
+   "mode.mode_multi_normal": 1723680,
+   "mode.mode_multi_hard": 4309200,
+   "mode.mode_multi_abyss": 10773000,
+   "mode.mode_single_funny": 413683,
+   "mode.mode_single_1": 517104,
+   "mode.mode_single_2": 689472,
+   "mode.mode_single_3": 861840,
+   "mode.mode_single_4": 1034208,
+   "mode.mode_single_5": 1206576,
+   "mode.mode_single_6": 1378944,
+   "mode.mode_single_7": 1551312,
+   "mode.mode_single_8": 1723680,
+   "mode.mode_single_9": 2154600,
+   "mode.mode_single_10": 2585520,
+   "mode.mode_single_11": 3016440,
+   "mode.mode_single_12": 3447360,
+   "mode.mode_single_13": 3878280,
+   "mode.mode_single_14": 4309200,
+   "mode.mode_single_15": 4788000,
+   "mode.mode_single_16": 5266800,
+   "mode.mode_single_17": 5745600,
+   "mode.mode_single_18": 6224400,
+   "mode.mode_single_19": 6703200,
+   "mode.mode_single_20": 7182000
   },
   "hpUnusedModeIds": [
    "mode.mode_multi_funny",
@@ -2114,9 +2100,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 19,
-   "matched": 19,
-   "mismatches": []
+   "compared": 0,
+   "matched": 0,
+   "mismatches": [],
+   "prtsStale": 25
   },
   "stats": {
    "level": 0,
@@ -2151,7 +2138,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_8"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_8"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -2164,15 +2151,11 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h08_01"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "敌方资料·领袖（隐秘核心红色数值）"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_9",
@@ -2187,7 +2170,7 @@
   "isHidingBoss": true,
   "hiddenCoreOf": "boss.boss_2",
   "hiddenCoreId": null,
-  "description": "被源石占据重塑的圣卫铳骑，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，夺去一切我们尊崇的事物并取而代之，当所有的秩序被粉碎，它即是秩序。\n将出现于隐秘核心回合并展开最终攻势。",
+  "description": "被源石占据重塑的圣卫铳骑，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，夺去一切我们尊崇的事物并取而代之，当所有的秩序被粉碎，它即是秩序。\r\n将出现于隐秘核心回合并展开最终攻势。",
   "abilities": [
    {
     "text": "优先攻击防御力最高的单位",
@@ -2226,31 +2209,31 @@
    "PHYSIC"
   ],
   "hp": {
-   "mode.mode_multi_funny": 430560,
-   "mode.mode_multi_normal": 1435200,
-   "mode.mode_multi_hard": 3588000,
-   "mode.mode_multi_abyss": 5980000,
-   "mode.mode_single_funny": 344448,
-   "mode.mode_single_1": 430560,
-   "mode.mode_single_2": 574080,
-   "mode.mode_single_3": 717600,
-   "mode.mode_single_4": 861120,
-   "mode.mode_single_5": 1004640,
-   "mode.mode_single_6": 1148160,
-   "mode.mode_single_7": 1291680,
-   "mode.mode_single_8": 1435200,
-   "mode.mode_single_9": 1794000,
-   "mode.mode_single_10": 2152800,
-   "mode.mode_single_11": 2511600,
-   "mode.mode_single_12": 2870400,
-   "mode.mode_single_13": 3229200,
-   "mode.mode_single_14": 3588000,
-   "mode.mode_single_15": 3986667,
-   "mode.mode_single_16": 4385333,
-   "mode.mode_single_17": 4784000,
-   "mode.mode_single_18": 5182667,
-   "mode.mode_single_19": 5581333,
-   "mode.mode_single_20": 5980000
+   "mode.mode_multi_funny": 387504,
+   "mode.mode_multi_normal": 1291680,
+   "mode.mode_multi_hard": 3229200,
+   "mode.mode_multi_abyss": 8073000,
+   "mode.mode_single_funny": 310003,
+   "mode.mode_single_1": 387504,
+   "mode.mode_single_2": 516672,
+   "mode.mode_single_3": 645840,
+   "mode.mode_single_4": 775008,
+   "mode.mode_single_5": 904176,
+   "mode.mode_single_6": 1033344,
+   "mode.mode_single_7": 1162512,
+   "mode.mode_single_8": 1291680,
+   "mode.mode_single_9": 1614600,
+   "mode.mode_single_10": 1937520,
+   "mode.mode_single_11": 2260440,
+   "mode.mode_single_12": 2583360,
+   "mode.mode_single_13": 2906280,
+   "mode.mode_single_14": 3229200,
+   "mode.mode_single_15": 3588000,
+   "mode.mode_single_16": 3946800,
+   "mode.mode_single_17": 4305600,
+   "mode.mode_single_18": 4664400,
+   "mode.mode_single_19": 5023200,
+   "mode.mode_single_20": 5382000
   },
   "hpUnusedModeIds": [
    "mode.mode_multi_funny",
@@ -2396,9 +2379,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 19,
-   "matched": 19,
-   "mismatches": []
+   "compared": 0,
+   "matched": 0,
+   "mismatches": [],
+   "prtsStale": 25
   },
   "stats": {
    "level": 0,
@@ -2437,7 +2421,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_9"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_9"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -2450,15 +2434,11 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h08_02"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "敌方资料·领袖（隐秘核心红色数值）"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_10",
@@ -2473,7 +2453,7 @@
   "isHidingBoss": true,
   "hiddenCoreOf": "boss.boss_3",
   "hiddenCoreId": null,
-  "description": "由源石创造再现的“女皇之声”，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，淹没一切赞美与斥责。晶体棱面泛起的余音，不过是源石的另一个名字。\n将出现于隐秘核心回合并展开最终攻势。",
+  "description": "由源石创造再现的“女皇之声”，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，淹没一切赞美与斥责。晶体棱面泛起的余音，不过是源石的另一个名字。\r\n将出现于隐秘核心回合并展开最终攻势。",
   "abilities": [
    {
     "text": "在场时持续召唤【暗色的喟叹】形态<“余音”>；生命值低于一定比例时，召唤间隔缩短",
@@ -2500,31 +2480,31 @@
    "MAGIC"
   ],
   "hp": {
-   "mode.mode_multi_funny": 519840,
-   "mode.mode_multi_normal": 1732800,
-   "mode.mode_multi_hard": 4332000,
-   "mode.mode_multi_abyss": 7220000,
-   "mode.mode_single_funny": 415872,
-   "mode.mode_single_1": 519840,
-   "mode.mode_single_2": 693120,
-   "mode.mode_single_3": 866400,
-   "mode.mode_single_4": 1039680,
-   "mode.mode_single_5": 1212960,
-   "mode.mode_single_6": 1386240,
-   "mode.mode_single_7": 1559520,
-   "mode.mode_single_8": 1732800,
-   "mode.mode_single_9": 2166000,
-   "mode.mode_single_10": 2599200,
-   "mode.mode_single_11": 3032400,
-   "mode.mode_single_12": 3465600,
-   "mode.mode_single_13": 3898800,
-   "mode.mode_single_14": 4332000,
-   "mode.mode_single_15": 4813333,
-   "mode.mode_single_16": 5294667,
-   "mode.mode_single_17": 5776000,
-   "mode.mode_single_18": 6257333,
-   "mode.mode_single_19": 6738667,
-   "mode.mode_single_20": 7220000
+   "mode.mode_multi_funny": 675792,
+   "mode.mode_multi_normal": 2252640,
+   "mode.mode_multi_hard": 5631600,
+   "mode.mode_multi_abyss": 14079000,
+   "mode.mode_single_funny": 540634,
+   "mode.mode_single_1": 675792,
+   "mode.mode_single_2": 901056,
+   "mode.mode_single_3": 1126320,
+   "mode.mode_single_4": 1351584,
+   "mode.mode_single_5": 1576848,
+   "mode.mode_single_6": 1802112,
+   "mode.mode_single_7": 2027376,
+   "mode.mode_single_8": 2252640,
+   "mode.mode_single_9": 2815800,
+   "mode.mode_single_10": 3378960,
+   "mode.mode_single_11": 3942120,
+   "mode.mode_single_12": 4505280,
+   "mode.mode_single_13": 5068440,
+   "mode.mode_single_14": 5631600,
+   "mode.mode_single_15": 6257333,
+   "mode.mode_single_16": 6883067,
+   "mode.mode_single_17": 7508800,
+   "mode.mode_single_18": 8134533,
+   "mode.mode_single_19": 8760267,
+   "mode.mode_single_20": 9386000
   },
   "hpUnusedModeIds": [
    "mode.mode_multi_funny",
@@ -2670,9 +2650,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 19,
-   "matched": 19,
-   "mismatches": []
+   "compared": 0,
+   "matched": 0,
+   "mismatches": [],
+   "prtsStale": 25
   },
   "stats": {
    "level": 0,
@@ -2709,7 +2690,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_10"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_10"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -2722,15 +2703,11 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h08_03"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "敌方资料·领袖（隐秘核心红色数值）"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_11",
@@ -2780,31 +2757,31 @@
    "PHYSIC"
   ],
   "hp": {
-   "mode.mode_multi_funny": 239400,
-   "mode.mode_multi_normal": 798000,
-   "mode.mode_multi_hard": 1995000,
-   "mode.mode_multi_abyss": 3325000,
-   "mode.mode_single_funny": 191520,
-   "mode.mode_single_1": 239400,
-   "mode.mode_single_2": 319200,
-   "mode.mode_single_3": 399000,
-   "mode.mode_single_4": 478800,
-   "mode.mode_single_5": 558600,
-   "mode.mode_single_6": 638400,
-   "mode.mode_single_7": 718200,
-   "mode.mode_single_8": 798000,
-   "mode.mode_single_9": 997500,
-   "mode.mode_single_10": 1197000,
-   "mode.mode_single_11": 1396500,
-   "mode.mode_single_12": 1596000,
-   "mode.mode_single_13": 1795500,
-   "mode.mode_single_14": 1995000,
-   "mode.mode_single_15": 2216667,
-   "mode.mode_single_16": 2438333,
-   "mode.mode_single_17": 2660000,
-   "mode.mode_single_18": 2881667,
-   "mode.mode_single_19": 3103333,
-   "mode.mode_single_20": 3325000
+   "mode.mode_multi_funny": 191520,
+   "mode.mode_multi_normal": 638400,
+   "mode.mode_multi_hard": 1596000,
+   "mode.mode_multi_abyss": 3990000,
+   "mode.mode_single_funny": 153216,
+   "mode.mode_single_1": 191520,
+   "mode.mode_single_2": 255360,
+   "mode.mode_single_3": 319200,
+   "mode.mode_single_4": 383040,
+   "mode.mode_single_5": 446880,
+   "mode.mode_single_6": 510720,
+   "mode.mode_single_7": 574560,
+   "mode.mode_single_8": 638400,
+   "mode.mode_single_9": 798000,
+   "mode.mode_single_10": 957600,
+   "mode.mode_single_11": 1117200,
+   "mode.mode_single_12": 1276800,
+   "mode.mode_single_13": 1436400,
+   "mode.mode_single_14": 1596000,
+   "mode.mode_single_15": 1773333,
+   "mode.mode_single_16": 1950667,
+   "mode.mode_single_17": 2128000,
+   "mode.mode_single_18": 2305333,
+   "mode.mode_single_19": 2482667,
+   "mode.mode_single_20": 2660000
   },
   "hpUnusedModeIds": [],
   "appearances": [
@@ -2985,9 +2962,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 25,
-   "matched": 25,
-   "mismatches": []
+   "compared": 0,
+   "matched": 0,
+   "mismatches": [],
+   "prtsStale": 25
   },
   "stats": {
    "level": 0,
@@ -3025,7 +3003,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_11"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_11"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -3038,15 +3016,11 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_08"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_12",
@@ -3095,7 +3069,7 @@
    "mode.mode_multi_funny": 298800,
    "mode.mode_multi_normal": 996000,
    "mode.mode_multi_hard": 2490000,
-   "mode.mode_multi_abyss": 4150000,
+   "mode.mode_multi_abyss": 6225000,
    "mode.mode_single_funny": 239040,
    "mode.mode_single_1": 298800,
    "mode.mode_single_2": 398400,
@@ -3297,9 +3271,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 25,
-   "matched": 25,
-   "mismatches": []
+   "compared": 24,
+   "matched": 24,
+   "mismatches": [],
+   "prtsStale": 1
   },
   "stats": {
    "level": 0,
@@ -3335,7 +3310,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_12"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_12"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -3356,7 +3331,7 @@
   ],
   "crossVerified": true,
   "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_13",
@@ -3406,31 +3381,31 @@
    "MAGIC"
   ],
   "hp": {
-   "mode.mode_multi_funny": 151200,
-   "mode.mode_multi_normal": 504000,
-   "mode.mode_multi_hard": 1260000,
-   "mode.mode_multi_abyss": 2100000,
-   "mode.mode_single_funny": 120960,
-   "mode.mode_single_1": 151200,
-   "mode.mode_single_2": 201600,
-   "mode.mode_single_3": 252000,
-   "mode.mode_single_4": 302400,
-   "mode.mode_single_5": 352800,
-   "mode.mode_single_6": 403200,
-   "mode.mode_single_7": 453600,
-   "mode.mode_single_8": 504000,
-   "mode.mode_single_9": 630000,
-   "mode.mode_single_10": 756000,
-   "mode.mode_single_11": 882000,
-   "mode.mode_single_12": 1008000,
-   "mode.mode_single_13": 1134000,
-   "mode.mode_single_14": 1260000,
-   "mode.mode_single_15": 1400000,
-   "mode.mode_single_16": 1540000,
-   "mode.mode_single_17": 1680000,
-   "mode.mode_single_18": 1820000,
-   "mode.mode_single_19": 1960000,
-   "mode.mode_single_20": 2100000
+   "mode.mode_multi_funny": 166320,
+   "mode.mode_multi_normal": 554400,
+   "mode.mode_multi_hard": 1386000,
+   "mode.mode_multi_abyss": 3465000,
+   "mode.mode_single_funny": 133056,
+   "mode.mode_single_1": 166320,
+   "mode.mode_single_2": 221760,
+   "mode.mode_single_3": 277200,
+   "mode.mode_single_4": 332640,
+   "mode.mode_single_5": 388080,
+   "mode.mode_single_6": 443520,
+   "mode.mode_single_7": 498960,
+   "mode.mode_single_8": 554400,
+   "mode.mode_single_9": 693000,
+   "mode.mode_single_10": 831600,
+   "mode.mode_single_11": 970200,
+   "mode.mode_single_12": 1108800,
+   "mode.mode_single_13": 1247400,
+   "mode.mode_single_14": 1386000,
+   "mode.mode_single_15": 1540000,
+   "mode.mode_single_16": 1694000,
+   "mode.mode_single_17": 1848000,
+   "mode.mode_single_18": 2002000,
+   "mode.mode_single_19": 2156000,
+   "mode.mode_single_20": 2310000
   },
   "hpUnusedModeIds": [],
   "appearances": [
@@ -3611,9 +3586,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 25,
-   "matched": 25,
-   "mismatches": []
+   "compared": 0,
+   "matched": 0,
+   "mismatches": [],
+   "prtsStale": 25
   },
   "stats": {
    "level": 0,
@@ -3648,7 +3624,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_13"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_13"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -3661,15 +3637,11 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_10"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_14",
@@ -3719,31 +3691,31 @@
    "PHYSIC"
   ],
   "hp": {
-   "mode.mode_multi_funny": 376200,
-   "mode.mode_multi_normal": 1254000,
-   "mode.mode_multi_hard": 3135000,
-   "mode.mode_multi_abyss": 5225000,
-   "mode.mode_single_funny": 300960,
-   "mode.mode_single_1": 376200,
-   "mode.mode_single_2": 501600,
-   "mode.mode_single_3": 627000,
-   "mode.mode_single_4": 752400,
-   "mode.mode_single_5": 877800,
-   "mode.mode_single_6": 1003200,
-   "mode.mode_single_7": 1128600,
-   "mode.mode_single_8": 1254000,
-   "mode.mode_single_9": 1567500,
-   "mode.mode_single_10": 1881000,
-   "mode.mode_single_11": 2194500,
-   "mode.mode_single_12": 2508000,
-   "mode.mode_single_13": 2821500,
-   "mode.mode_single_14": 3135000,
-   "mode.mode_single_15": 3483333,
-   "mode.mode_single_16": 3831667,
-   "mode.mode_single_17": 4180000,
-   "mode.mode_single_18": 4528333,
-   "mode.mode_single_19": 4876667,
-   "mode.mode_single_20": 5225000
+   "mode.mode_multi_funny": 395010,
+   "mode.mode_multi_normal": 1316700,
+   "mode.mode_multi_hard": 3291750,
+   "mode.mode_multi_abyss": 8229375,
+   "mode.mode_single_funny": 316008,
+   "mode.mode_single_1": 395010,
+   "mode.mode_single_2": 526680,
+   "mode.mode_single_3": 658350,
+   "mode.mode_single_4": 790020,
+   "mode.mode_single_5": 921690,
+   "mode.mode_single_6": 1053360,
+   "mode.mode_single_7": 1185030,
+   "mode.mode_single_8": 1316700,
+   "mode.mode_single_9": 1645875,
+   "mode.mode_single_10": 1975050,
+   "mode.mode_single_11": 2304225,
+   "mode.mode_single_12": 2633400,
+   "mode.mode_single_13": 2962575,
+   "mode.mode_single_14": 3291750,
+   "mode.mode_single_15": 3657500,
+   "mode.mode_single_16": 4023250,
+   "mode.mode_single_17": 4389000,
+   "mode.mode_single_18": 4754750,
+   "mode.mode_single_19": 5120500,
+   "mode.mode_single_20": 5486250
   },
   "hpUnusedModeIds": [
    "mode.mode_multi_funny",
@@ -3889,9 +3861,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 19,
-   "matched": 19,
-   "mismatches": []
+   "compared": 0,
+   "matched": 0,
+   "mismatches": [],
+   "prtsStale": 25
   },
   "stats": {
    "level": 0,
@@ -3929,7 +3902,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_14"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_14"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -3942,15 +3915,11 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h08_04"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "敌方资料·领袖（隐秘核心红色数值）"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_15",
@@ -3996,31 +3965,31 @@
    "PHYSIC"
   ],
   "hp": {
-   "mode.mode_multi_funny": 567720,
-   "mode.mode_multi_normal": 1892400,
-   "mode.mode_multi_hard": 4731000,
-   "mode.mode_multi_abyss": 7885000,
-   "mode.mode_single_funny": 454176,
-   "mode.mode_single_1": 567720,
-   "mode.mode_single_2": 756960,
-   "mode.mode_single_3": 946200,
-   "mode.mode_single_4": 1135440,
-   "mode.mode_single_5": 1324680,
-   "mode.mode_single_6": 1513920,
-   "mode.mode_single_7": 1703160,
-   "mode.mode_single_8": 1892400,
-   "mode.mode_single_9": 2365500,
-   "mode.mode_single_10": 2838600,
-   "mode.mode_single_11": 3311700,
-   "mode.mode_single_12": 3784800,
-   "mode.mode_single_13": 4257900,
-   "mode.mode_single_14": 4731000,
-   "mode.mode_single_15": 5256667,
-   "mode.mode_single_16": 5782333,
-   "mode.mode_single_17": 6308000,
-   "mode.mode_single_18": 6833667,
-   "mode.mode_single_19": 7359333,
-   "mode.mode_single_20": 7885000
+   "mode.mode_multi_funny": 510948,
+   "mode.mode_multi_normal": 1703160,
+   "mode.mode_multi_hard": 4257900,
+   "mode.mode_multi_abyss": 10644750,
+   "mode.mode_single_funny": 408758,
+   "mode.mode_single_1": 510948,
+   "mode.mode_single_2": 681264,
+   "mode.mode_single_3": 851580,
+   "mode.mode_single_4": 1021896,
+   "mode.mode_single_5": 1192212,
+   "mode.mode_single_6": 1362528,
+   "mode.mode_single_7": 1532844,
+   "mode.mode_single_8": 1703160,
+   "mode.mode_single_9": 2128950,
+   "mode.mode_single_10": 2554740,
+   "mode.mode_single_11": 2980530,
+   "mode.mode_single_12": 3406320,
+   "mode.mode_single_13": 3832110,
+   "mode.mode_single_14": 4257900,
+   "mode.mode_single_15": 4731000,
+   "mode.mode_single_16": 5204100,
+   "mode.mode_single_17": 5677200,
+   "mode.mode_single_18": 6150300,
+   "mode.mode_single_19": 6623400,
+   "mode.mode_single_20": 7096500
   },
   "hpUnusedModeIds": [
    "mode.mode_multi_funny",
@@ -4166,9 +4135,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 19,
-   "matched": 19,
-   "mismatches": []
+   "compared": 0,
+   "matched": 0,
+   "mismatches": [],
+   "prtsStale": 25
   },
   "stats": {
    "level": 0,
@@ -4204,7 +4174,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_15"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_15"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -4217,15 +4187,11 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h08_05"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "敌方资料·领袖（隐秘核心红色数值）"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_16",
@@ -4275,31 +4241,31 @@
    "MAGIC"
   ],
   "hp": {
-   "mode.mode_multi_funny": 444600,
-   "mode.mode_multi_normal": 1482000,
-   "mode.mode_multi_hard": 3705000,
-   "mode.mode_multi_abyss": 6175000,
-   "mode.mode_single_funny": 355680,
-   "mode.mode_single_1": 444600,
-   "mode.mode_single_2": 592800,
-   "mode.mode_single_3": 741000,
-   "mode.mode_single_4": 889200,
-   "mode.mode_single_5": 1037400,
-   "mode.mode_single_6": 1185600,
-   "mode.mode_single_7": 1333800,
-   "mode.mode_single_8": 1482000,
-   "mode.mode_single_9": 1852500,
-   "mode.mode_single_10": 2223000,
-   "mode.mode_single_11": 2593500,
-   "mode.mode_single_12": 2964000,
-   "mode.mode_single_13": 3334500,
-   "mode.mode_single_14": 3705000,
-   "mode.mode_single_15": 4116667,
-   "mode.mode_single_16": 4528333,
-   "mode.mode_single_17": 4940000,
-   "mode.mode_single_18": 5351667,
-   "mode.mode_single_19": 5763333,
-   "mode.mode_single_20": 6175000
+   "mode.mode_multi_funny": 393450,
+   "mode.mode_multi_normal": 1311500,
+   "mode.mode_multi_hard": 3278750,
+   "mode.mode_multi_abyss": 8196875,
+   "mode.mode_single_funny": 314760,
+   "mode.mode_single_1": 393450,
+   "mode.mode_single_2": 524600,
+   "mode.mode_single_3": 655750,
+   "mode.mode_single_4": 786900,
+   "mode.mode_single_5": 918050,
+   "mode.mode_single_6": 1049200,
+   "mode.mode_single_7": 1180350,
+   "mode.mode_single_8": 1311500,
+   "mode.mode_single_9": 1639375,
+   "mode.mode_single_10": 1967250,
+   "mode.mode_single_11": 2295125,
+   "mode.mode_single_12": 2623000,
+   "mode.mode_single_13": 2950875,
+   "mode.mode_single_14": 3278750,
+   "mode.mode_single_15": 3643056,
+   "mode.mode_single_16": 4007361,
+   "mode.mode_single_17": 4371667,
+   "mode.mode_single_18": 4735972,
+   "mode.mode_single_19": 5100278,
+   "mode.mode_single_20": 5464583
   },
   "hpUnusedModeIds": [
    "mode.mode_multi_funny",
@@ -4445,9 +4411,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 19,
-   "matched": 19,
-   "mismatches": []
+   "compared": 0,
+   "matched": 0,
+   "mismatches": [],
+   "prtsStale": 25
   },
   "stats": {
    "level": 0,
@@ -4482,7 +4449,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_16"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_16"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -4495,15 +4462,11 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h08_06"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "敌方资料·领袖（隐秘核心红色数值）"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02"
  },
  {
   "id": "boss.boss_17",
@@ -4541,31 +4504,31 @@
    "PHYSIC"
   ],
   "hp": {
-   "mode.mode_multi_funny": 140400,
-   "mode.mode_multi_normal": 468000,
-   "mode.mode_multi_hard": 1170000,
-   "mode.mode_multi_abyss": 1950000,
-   "mode.mode_single_funny": 112320,
-   "mode.mode_single_1": 140400,
-   "mode.mode_single_2": 187200,
-   "mode.mode_single_3": 234000,
-   "mode.mode_single_4": 280800,
-   "mode.mode_single_5": 327600,
-   "mode.mode_single_6": 374400,
-   "mode.mode_single_7": 421200,
-   "mode.mode_single_8": 468000,
-   "mode.mode_single_9": 585000,
-   "mode.mode_single_10": 702000,
-   "mode.mode_single_11": 819000,
-   "mode.mode_single_12": 936000,
-   "mode.mode_single_13": 1053000,
-   "mode.mode_single_14": 1170000,
-   "mode.mode_single_15": 1300000,
-   "mode.mode_single_16": 1430000,
-   "mode.mode_single_17": 1560000,
-   "mode.mode_single_18": 1690000,
-   "mode.mode_single_19": 1820000,
-   "mode.mode_single_20": 1950000
+   "mode.mode_multi_funny": 119340,
+   "mode.mode_multi_normal": 397800,
+   "mode.mode_multi_hard": 994500,
+   "mode.mode_multi_abyss": 2486250,
+   "mode.mode_single_funny": 95472,
+   "mode.mode_single_1": 119340,
+   "mode.mode_single_2": 159120,
+   "mode.mode_single_3": 198900,
+   "mode.mode_single_4": 238680,
+   "mode.mode_single_5": 278460,
+   "mode.mode_single_6": 318240,
+   "mode.mode_single_7": 358020,
+   "mode.mode_single_8": 397800,
+   "mode.mode_single_9": 497250,
+   "mode.mode_single_10": 596700,
+   "mode.mode_single_11": 696150,
+   "mode.mode_single_12": 795600,
+   "mode.mode_single_13": 895050,
+   "mode.mode_single_14": 994500,
+   "mode.mode_single_15": 1105000,
+   "mode.mode_single_16": 1215500,
+   "mode.mode_single_17": 1326000,
+   "mode.mode_single_18": 1436500,
+   "mode.mode_single_19": 1547000,
+   "mode.mode_single_20": 1657500
   },
   "hpUnusedModeIds": [],
   "appearances": [
@@ -4746,9 +4709,10 @@
    }
   ],
   "hpCheck": {
-   "compared": 25,
-   "matched": 25,
-   "mismatches": []
+   "compared": 0,
+   "matched": 0,
+   "mismatches": [],
+   "prtsStale": 25
   },
   "stats": {
    "level": 0,
@@ -4794,7 +4758,7 @@
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
-    "ref": "activity_table act3autochess.V3_1.bossInfoDict.boss_17"
+    "ref": "activity_table act3autochess.V3_1_1.bossInfoDict.boss_17"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -4807,14 +4771,10 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_11"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
-  "verifiedAt": "2026-11-12"
+  "crossVerified": false,
+  "confidence": "C",
+  "verifiedAt": "2026-12-02"
  }
 ]

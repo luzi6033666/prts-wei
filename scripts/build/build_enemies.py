@@ -13,7 +13,7 @@ Coordinates in maps.json: r = row counted from the TOP of the screen (= index in
 left. Level files store positions bottom-up: position.row = height - 1 - r (checked against every route's start/end tile).
 Usage: python3 scripts/build/build_enemies.py
 """
-import json, os, re, glob
+import json, os, re, glob, sys
 from collections import OrderedDict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -34,7 +34,13 @@ def jdump(obj, p):
 
 
 AC = jload(RAW, 'gamedata', 'autochess_current.json')
-S = AC['season']['V3_1']
+# the newest version block (V3_1 until 2026-12-02, then V3_1_1); older blocks stay in the file unchanged
+VER = max(AC['global']['versionInfoDict'].values(), key=lambda v: v['sortId'])['versionId']
+S = AC['season'][VER]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from prts_state import PRTS_VERSION
+# the version block PRTS still describes; leader HP that changed since is not compared with PRTS's old numbers
+SO = AC['season'].get(PRTS_VERSION) if PRTS_VERSION and PRTS_VERSION != VER else None
 G = AC['global']
 SUB = jload(RAW, 'gamedata', 'enemy_subset.json')
 HB, DB, OVR, UNITS = SUB['handbook'], SUB['database'], SUB['autochessOverrides'], SUB['units']
@@ -209,9 +215,13 @@ def build_bosses():
         hp = OrderedDict((mode_id(k), v) for k, v in b['bloodDataDict'].items())
         # cross-check with PRTS: base value for normal leaders, red 隐秘核心 value for hidden ones
         p = prts.get(h['name'], {})
-        compared, matched, mism = 0, 0, []
+        compared, matched, mism, stale = 0, 0, [], 0
+        old_hp = {mode_id(k): v for k, v in ((SO['bossInfoDict'].get(bid) or {}).get('bloodDataDict') or {}).items()} if SO else None
         for mid, v in hp.items():
             if mid not in p:
+                continue
+            if old_hp is not None and old_hp.get(mid) != v:
+                stale += 1
                 continue
             pv = p[mid][1] if b['isHidingBoss'] else p[mid][0]
             if pv is None:
@@ -231,7 +241,7 @@ def build_bosses():
                     if o not in overrides:
                         overrides.append(o)
         cross = compared > 0 and matched == compared
-        refs = [{'sourceId': GD, 'ref': 'activity_table act3autochess.V3_1.bossInfoDict.' + bid},
+        refs = [{'sourceId': GD, 'ref': 'activity_table act3autochess.' + VER + '.bossInfoDict.' + bid},
                 {'sourceId': GD, 'ref': 'activity_table autoChessData.bossInfoDict.' + bid},
                 {'sourceId': GD, 'ref': 'enemy_handbook_table.enemyData.' + g['enemyId']},
                 {'sourceId': GD, 'ref': 'battleDataDict / levels/activities/act3autochess/' + (ap[0]['levelId'] if ap else '—')}]
@@ -247,7 +257,7 @@ def build_bosses():
             'hp': hp,
             'hpUnusedModeIds': [m for m in hp if m not in used],
             'appearances': ap,
-            'hpCheck': {'compared': compared, 'matched': matched, 'mismatches': mism},
+            'hpCheck': {'compared': compared, 'matched': matched, 'mismatches': mism, **({'prtsStale': stale} if stale else {})},
             'stats': ({**stat_block(g['enemyId']), 'levelOverrides': overrides} if stat_block(g['enemyId']) else None),
             **provenance(refs, cross),
         })
@@ -318,7 +328,7 @@ def build_enemies():
         ov = OVR.get(eid)
         refs = [{'sourceId': GD, 'ref': 'enemy_handbook_table.enemyData.' + eid}]
         if e['special']:
-            refs.append({'sourceId': GD, 'ref': 'act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict'})
+            refs.append({'sourceId': GD, 'ref': 'act3autochess.' + VER + '.enemyInfoDict / specialEnemyInfoDict'})
         if e['bounty']:
             refs.append({'sourceId': GD, 'ref': 'effectBuffInfoDataDict.' + ','.join(sorted({b['effectId'] for b in e['bounty']}))})
         if listed:
@@ -450,7 +460,7 @@ def build_maps():
         modes = [mode_id(m) for m in st['mode']]
         prts_modes = prts_mode_set(p['modeText']) if p else set()
         cross = bool(p) and prts_modes == set(modes) and p['fieldTabs'] == len(fields)
-        refs = [{'sourceId': GD, 'ref': 'act3autochess.V3_1.stageDatasDict.' + sid},
+        refs = [{'sourceId': GD, 'ref': 'act3autochess.' + VER + '.stageDatasDict.' + sid},
                 {'sourceId': GD, 'ref': 'levels/activities/act3autochess/level_' + sid + '/*_sub_*.json'}]
         if p:
             refs.append({'sourceId': 'src-prts-battlefield', 'ref': code})

@@ -189,7 +189,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -198,7 +198,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1006_shield_3",
@@ -271,7 +271,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -280,7 +280,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1010_demon",
@@ -360,7 +360,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -369,7 +369,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1010_demon_2",
@@ -449,7 +449,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -458,7 +458,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10124_uashld_2",
@@ -539,7 +539,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -548,7 +548,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1043_zomsbr",
@@ -582,6 +582,10 @@
       },
       {
        "enemyId": "enemy_10034_cnvsax",
+       "as": "normal"
+      },
+      {
+       "enemyId": "enemy_9034_acblk",
        "as": "normal"
       }
      ]
@@ -649,7 +653,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -658,7 +662,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1045_hammer",
@@ -736,7 +740,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -745,7 +749,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1045_hammer_2",
@@ -823,7 +827,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -832,7 +836,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1046_agent",
@@ -901,7 +905,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -910,7 +914,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1061_zomshd",
@@ -995,7 +999,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -1004,7 +1008,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1071_dftman",
@@ -1080,7 +1084,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -1089,7 +1093,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1072_dlancer",
@@ -1169,7 +1173,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -1178,7 +1182,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1116_liprr",
@@ -1262,7 +1266,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -1271,7 +1275,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1116_liprr_2",
@@ -1359,7 +1363,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -1368,7 +1372,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1118_lidbox_2",
@@ -1415,7 +1419,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 1.0,
+    "enemyBattleEffectivenessFactor": 0.8,
     "extraEnemyKeyList": null,
     "extraEnemyIdentifier": 0
    },
@@ -1451,7 +1455,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -1460,7 +1464,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1119_vofsd",
@@ -1540,7 +1544,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -1549,7 +1553,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1121_lifbos",
@@ -1636,7 +1640,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -1645,7 +1649,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1121_lifbos_2",
@@ -1732,7 +1736,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -1741,7 +1745,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1249_lysdb_2",
@@ -1822,7 +1826,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -1831,7 +1835,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1251_lysyta",
@@ -1914,7 +1918,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -1923,7 +1927,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1251_lysyta_2",
@@ -1998,7 +2002,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -2007,7 +2011,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1252_lysytb_2",
@@ -2082,7 +2086,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -2091,7 +2095,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1254_lypa_2",
@@ -2166,7 +2170,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -2175,7 +2179,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1320_wdrrl_2",
@@ -2260,7 +2264,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -2269,7 +2273,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1325_cbgpro",
@@ -2340,7 +2344,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -2349,7 +2353,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1325_cbgpro_2",
@@ -2423,7 +2427,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -2432,7 +2436,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1328_cbjedi",
@@ -2509,7 +2513,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -2518,7 +2522,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1329_cbshld",
@@ -2595,7 +2599,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -2604,7 +2608,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1329_cbshld_2",
@@ -2681,7 +2685,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -2690,7 +2694,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1381_winman",
@@ -2783,7 +2787,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -2792,7 +2796,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1381_winman_2",
@@ -2873,7 +2877,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -2882,7 +2886,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1387_winshd",
@@ -2959,7 +2963,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -2968,7 +2972,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1402_tgshd_2",
@@ -3047,7 +3051,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -3056,7 +3060,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1422_lrsldr_2",
@@ -3149,7 +3153,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -3158,7 +3162,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1425_lrcmra_2",
@@ -3238,7 +3242,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -3247,7 +3251,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1005_yokai",
@@ -3353,7 +3357,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -3370,7 +3374,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1005_yokai_2",
@@ -3442,7 +3446,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": true,
-    "enemyBattleEffectivenessFactor": 0.7,
+    "enemyBattleEffectivenessFactor": 0.47,
     "extraEnemyKeyList": null,
     "extraEnemyIdentifier": 0
    },
@@ -3479,7 +3483,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -3488,7 +3492,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1005_yokai_3",
@@ -3573,7 +3577,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -3582,7 +3586,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10083_hlbird",
@@ -3667,7 +3671,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -3676,7 +3680,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10084_hlegle",
@@ -3780,7 +3784,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -3797,7 +3801,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1017_defdrn",
@@ -3849,7 +3853,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": true,
-    "enemyBattleEffectivenessFactor": 0.9,
+    "enemyBattleEffectivenessFactor": 0.55,
     "extraEnemyKeyList": null,
     "extraEnemyIdentifier": 0
    },
@@ -3885,7 +3889,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -3894,7 +3898,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1041_lazerd",
@@ -3974,7 +3978,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -3983,7 +3987,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1041_lazerd_2",
@@ -4079,7 +4083,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -4096,7 +4100,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1042_frostd",
@@ -4177,7 +4181,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -4186,7 +4190,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1112_emppnt",
@@ -4265,7 +4269,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -4274,7 +4278,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1355_mrfly",
@@ -4356,7 +4360,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -4365,7 +4369,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1355_mrfly_2",
@@ -4447,7 +4451,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -4456,7 +4460,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1407_hummbd",
@@ -4544,7 +4548,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -4553,7 +4557,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_9009_acfort",
@@ -4648,7 +4652,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -4665,7 +4669,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1195_sfyin",
@@ -4768,7 +4772,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -4785,7 +4789,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1195_sfyin_2",
@@ -4828,7 +4832,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 0.47,
+    "enemyBattleEffectivenessFactor": 0.55,
     "extraEnemyKeyList": [
      "enemy_1196_msfyin_2"
     ],
@@ -4866,7 +4870,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -4875,7 +4879,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1197_sfshu",
@@ -4986,7 +4990,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -5003,7 +5007,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1197_sfshu_2",
@@ -5055,7 +5059,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 0.3,
+    "enemyBattleEffectivenessFactor": 0.45,
     "extraEnemyKeyList": [
      "enemy_1198_msfshu_2"
     ],
@@ -5093,7 +5097,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -5102,7 +5106,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1199_sfjin",
@@ -5149,7 +5153,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 0.2,
+    "enemyBattleEffectivenessFactor": 0.3,
     "extraEnemyKeyList": [
      "enemy_1200_msfjin"
     ],
@@ -5187,7 +5191,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -5196,7 +5200,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1207_sfji",
@@ -5281,7 +5285,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -5290,7 +5294,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1288_duskls",
@@ -5378,7 +5382,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -5387,7 +5391,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1288_duskls_2",
@@ -5475,7 +5479,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -5484,7 +5488,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1292_duskld",
@@ -5567,7 +5571,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -5576,7 +5580,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_9010_acpupp",
@@ -5671,7 +5675,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -5688,7 +5692,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10065_ftzlc",
@@ -5769,7 +5773,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -5778,7 +5782,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10067_ftsjc",
@@ -5878,7 +5882,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -5895,7 +5899,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1148_dssbr",
@@ -5983,7 +5987,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -6000,7 +6004,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1148_dssbr_2",
@@ -6079,7 +6083,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -6088,7 +6092,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1158_divman",
@@ -6167,7 +6171,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -6176,7 +6180,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1160_hvyslr",
@@ -6255,7 +6259,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -6264,7 +6268,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1160_hvyslr_2",
@@ -6343,7 +6347,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -6352,7 +6356,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1161_tidmag",
@@ -6441,7 +6445,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -6458,7 +6462,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1161_tidmag_2",
@@ -6538,7 +6542,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -6547,7 +6551,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1229_darmy",
@@ -6627,7 +6631,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -6636,7 +6640,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1229_darmy_2",
@@ -6716,7 +6720,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -6725,7 +6729,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1275_dwlock_2",
@@ -6807,7 +6811,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -6816,7 +6820,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1305_mhslim",
@@ -6893,7 +6897,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -6902,7 +6906,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1305_mhslim_2",
@@ -6987,7 +6991,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -6996,7 +7000,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1439_dslntf",
@@ -7092,7 +7096,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -7109,7 +7113,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2021_syfish",
@@ -7153,7 +7157,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 0.4,
+    "enemyBattleEffectivenessFactor": 0.7,
     "extraEnemyKeyList": null,
     "extraEnemyIdentifier": 0
    },
@@ -7189,7 +7193,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -7198,7 +7202,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2025_syufo",
@@ -7281,7 +7285,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -7290,7 +7294,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_9007_acelem",
@@ -7389,7 +7393,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -7406,7 +7410,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10122_uacann_2",
@@ -7487,7 +7491,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -7496,7 +7500,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1234_dsubrl",
@@ -7579,7 +7583,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -7588,7 +7592,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1234_dsubrl_2",
@@ -7671,7 +7675,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -7680,7 +7684,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1267_nhpbr",
@@ -7773,7 +7777,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -7790,7 +7794,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1267_nhpbr_2",
@@ -7899,7 +7903,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -7916,7 +7920,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1270_nhstlk",
@@ -8002,7 +8006,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -8019,7 +8023,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1270_nhstlk_2",
@@ -8105,7 +8109,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -8114,7 +8118,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1272_nhtank",
@@ -8211,7 +8215,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -8228,7 +8232,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1272_nhtank_2",
@@ -8325,7 +8329,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -8342,7 +8346,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1433_dsbasi",
@@ -8425,7 +8429,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -8434,7 +8438,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1433_dsbasi_2",
@@ -8525,7 +8529,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -8534,7 +8538,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_9006_actoxi",
@@ -8632,7 +8636,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -8649,7 +8653,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10031_cnvsld",
@@ -8734,7 +8738,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -8743,7 +8747,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10034_cnvsax",
@@ -8832,7 +8836,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -8841,7 +8845,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10042_prtrop",
@@ -8922,7 +8926,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -8931,7 +8935,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10042_prtrop_2",
@@ -9015,7 +9019,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -9024,7 +9028,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10043_sailor",
@@ -9101,7 +9105,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -9110,7 +9114,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1009_lurker",
@@ -9141,10 +9145,6 @@
      "attachedTo": [
       {
        "enemyId": "enemy_1404_msnip",
-       "as": "normal"
-      },
-      {
-       "enemyId": "enemy_9034_acblk",
        "as": "normal"
       }
      ]
@@ -9198,7 +9198,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -9215,7 +9215,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1019_jshoot",
@@ -9303,7 +9303,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -9320,7 +9320,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1019_jshoot_2",
@@ -9415,7 +9415,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -9424,7 +9424,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1283_sgkill",
@@ -9504,7 +9504,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -9513,7 +9513,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1299_ymkilr",
@@ -9619,7 +9619,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -9636,7 +9636,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1299_ymkilr_2",
@@ -9719,7 +9719,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -9728,7 +9728,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1389_winbab_2",
@@ -9809,7 +9809,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -9818,7 +9818,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1404_msnip",
@@ -9928,7 +9928,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -9945,7 +9945,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_9008_acbunn",
@@ -10040,7 +10040,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -10057,7 +10057,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_9034_acblk",
@@ -10091,7 +10091,7 @@
      "randomWeight": 10,
      "isInFirstHalf": false,
      "attachedNormal": [
-      "enemy_1009_lurker"
+      "enemy_1043_zomsbr"
      ],
      "attachedElite": [
       "enemy_1019_jshoot_2"
@@ -10141,7 +10141,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -10150,7 +10150,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1165_duhond",
@@ -10229,7 +10229,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -10238,7 +10238,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1166_dusbr",
@@ -10317,7 +10317,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -10326,7 +10326,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1166_dusbr_2",
@@ -10378,7 +10378,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 0.9,
+    "enemyBattleEffectivenessFactor": 0.86,
     "extraEnemyKeyList": null,
     "extraEnemyIdentifier": 0
    },
@@ -10413,7 +10413,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -10422,7 +10422,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1168_dumage",
@@ -10474,7 +10474,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 1.0,
+    "enemyBattleEffectivenessFactor": 0.7,
     "extraEnemyKeyList": null,
     "extraEnemyIdentifier": 0
    },
@@ -10509,7 +10509,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -10526,7 +10526,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1169_duphlx",
@@ -10583,7 +10583,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 1.0,
+    "enemyBattleEffectivenessFactor": 0.7,
     "extraEnemyKeyList": null,
     "extraEnemyIdentifier": 0
    },
@@ -10618,7 +10618,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -10635,7 +10635,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1169_duphlx_2",
@@ -10722,7 +10722,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -10731,7 +10731,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1170_dushld",
@@ -10779,7 +10779,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 1.1,
+    "enemyBattleEffectivenessFactor": 1.0,
     "extraEnemyKeyList": null,
     "extraEnemyIdentifier": 0
    },
@@ -10814,7 +10814,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -10823,7 +10823,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1170_dushld_2",
@@ -10884,7 +10884,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 1.1,
+    "enemyBattleEffectivenessFactor": 0.95,
     "extraEnemyKeyList": null,
     "extraEnemyIdentifier": 0
    },
@@ -10919,7 +10919,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -10936,7 +10936,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1172_dugago",
@@ -11021,7 +11021,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -11030,7 +11030,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1174_duholy",
@@ -11090,7 +11090,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 1.0,
+    "enemyBattleEffectivenessFactor": 0.6,
     "extraEnemyKeyList": null,
     "extraEnemyIdentifier": 0
    },
@@ -11125,7 +11125,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -11142,7 +11142,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1174_duholy_2",
@@ -11233,7 +11233,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -11242,7 +11242,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1175_dushdo_2",
@@ -11289,7 +11289,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 0.6,
+    "enemyBattleEffectivenessFactor": 0.5,
     "extraEnemyKeyList": null,
     "extraEnemyIdentifier": 0
    },
@@ -11324,7 +11324,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -11333,7 +11333,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_9011_acrefr",
@@ -11389,7 +11389,7 @@
    "randomAttr": {
     "level": 0,
     "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 0.8,
+    "enemyBattleEffectivenessFactor": 0.75,
     "extraEnemyKeyList": null,
     "extraEnemyIdentifier": 0
    },
@@ -11428,7 +11428,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-gd-kengxxiao",
@@ -11445,7 +11445,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_9031_acrefd",
@@ -11526,7 +11526,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -11535,7 +11535,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_9039_acrefm",
@@ -11619,7 +11619,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -11628,103 +11628,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
-  },
-  {
-   "id": "enemy.enemy_10163_mnctur_2",
-   "seasonId": "regulation-s1",
-   "enemyId": "enemy_10163_mnctur_2",
-   "name": "神勇的帕拉杜利斯",
-   "enemyIndex": "MIN19",
-   "enemyLevel": "ELITE",
-   "description": "两位米诺斯公民合演的英雄帕拉杜利斯。他们已是饰演帕拉杜利斯的熟手，配合更为熟练，在发起冲锋时也更能展现出帕拉杜利斯的英勇姿态。而且，在后方没有视野的公民发力导致两人撞墙时，前方的公民也已经习惯了这种头晕目眩的感觉。",
-   "abilities": [
-    {
-     "text": "移动方向前方有我方单位时发起冲锋，击中我方单位时造成大量物理伤害",
-     "title": false
-    },
-    {
-     "text": "入戏状态下冲锋会越过我方单位，直至命中地形，随后自身会受到真实伤害并晕眩",
-     "title": false
-    }
-   ],
-   "damageType": [
-    "PHYSIC"
-   ],
-   "categories": [
-    "special"
-   ],
-   "special": [
-    {
-     "type": "CRITIC",
-     "typeName": "特训敌人·致命",
-     "role": "attached",
-     "attachedTo": [
-      {
-       "enemyId": "enemy_9040_accrit",
-       "as": "elite"
-      }
-     ]
-    }
-   ],
-   "bounty": [],
-   "rewardType": null,
-   "randomAttr": {
-    "level": 0,
-    "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 0.2,
-    "extraEnemyKeyList": null,
-    "extraEnemyIdentifier": 0
-   },
-   "stats": {
-    "level": 0,
-    "attrs": {
-     "maxHp": 44000,
-     "atk": 1900,
-     "def": 1600,
-     "magicResistance": 30.0,
-     "moveSpeed": 0.8,
-     "attackSpeed": 100.0,
-     "baseAttackTime": 4.0,
-     "massLevel": 5,
-     "hpRecoveryPerSec": 0.0,
-     "epDamageResistance": 0.0,
-     "epResistance": 0.0
-    },
-    "immune": [
-     "恐惧",
-     "牵引"
-    ],
-    "applyWay": "MELEE",
-    "motion": "WALK",
-    "rangeRadius": -1.0,
-    "lifePointReduce": 1,
-    "enemyTags": [],
-    "autochessOverride": {
-     "maxHp": 28000,
-     "atk": 1200
-    }
-   },
-   "prtsListedIn": [
-    "致命"
-   ],
-   "sources": [
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "enemy_handbook_table.enemyData.enemy_10163_mnctur_2"
-    },
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
-    },
-    {
-     "sourceId": "src-prts-record",
-     "ref": "敌方资料·战术特训敌人（致命）"
-    }
-   ],
-   "crossVerified": true,
-   "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1064_snsbr",
@@ -11803,7 +11707,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -11812,7 +11716,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1067_snslime_2",
@@ -11893,7 +11797,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -11902,7 +11806,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1191_krgrg",
@@ -11983,7 +11887,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -11992,7 +11896,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1191_krgrg_2",
@@ -12073,7 +11977,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -12082,7 +11986,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1213_mtrsnp",
@@ -12156,7 +12060,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -12165,7 +12069,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1216_cansld",
@@ -12243,7 +12147,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -12252,7 +12156,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1219_mtrbty",
@@ -12333,7 +12237,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -12342,7 +12246,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1309_mhboar_2",
@@ -12376,7 +12280,7 @@
      "attachedTo": [
       {
        "enemyId": "enemy_9040_accrit",
-       "as": "normal"
+       "as": "elite"
       }
      ]
     }
@@ -12421,7 +12325,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -12430,7 +12334,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1373_ltnhor",
@@ -12509,7 +12413,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -12518,7 +12422,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1373_ltnhor_2",
@@ -12597,7 +12501,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -12606,7 +12510,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1375_ltnclr",
@@ -12690,7 +12594,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -12699,7 +12603,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1375_ltnclr_2",
@@ -12783,7 +12687,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -12792,7 +12696,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1376_ltndru",
@@ -12871,7 +12775,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -12880,7 +12784,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1376_ltndru_2",
@@ -12959,7 +12863,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -12968,7 +12872,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1385_winbom",
@@ -13042,7 +12946,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -13051,7 +12955,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1385_winbom_2",
@@ -13125,7 +13029,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -13134,7 +13038,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1388_wingnt",
@@ -13215,7 +13119,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -13224,7 +13128,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1388_wingnt_2",
@@ -13305,7 +13209,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -13314,7 +13218,86 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
+  },
+  {
+   "id": "enemy.enemy_1401_pogpro_2",
+   "seasonId": "regulation-s1",
+   "enemyId": "enemy_1401_pogpro_2",
+   "name": "联合政府军犬pro",
+   "enemyIndex": "R19",
+   "enemyLevel": "NORMAL",
+   "description": "经哥伦比亚训练后，由玻利瓦尔联合政府采购的特种猎犬。在军队内部推广时遭遇了一定的阻力。",
+   "abilities": [],
+   "damageType": [
+    "PHYSIC"
+   ],
+   "categories": [
+    "special"
+   ],
+   "special": [
+    {
+     "type": "CRITIC",
+     "typeName": "特训敌人·致命",
+     "role": "attached",
+     "attachedTo": [
+      {
+       "enemyId": "enemy_1409_bdguad_2",
+       "as": "normal"
+      },
+      {
+       "enemyId": "enemy_9040_accrit",
+       "as": "normal"
+      }
+     ]
+    }
+   ],
+   "bounty": [],
+   "rewardType": null,
+   "randomAttr": {
+    "level": 0,
+    "isFlyEnemy": false,
+    "enemyBattleEffectivenessFactor": 1.0,
+    "extraEnemyKeyList": null,
+    "extraEnemyIdentifier": 0
+   },
+   "stats": {
+    "level": 0,
+    "attrs": {
+     "maxHp": 3500,
+     "atk": 380,
+     "def": 100,
+     "magicResistance": 20.0,
+     "moveSpeed": 1.9,
+     "attackSpeed": 100.0,
+     "baseAttackTime": 1.4,
+     "massLevel": 0,
+     "hpRecoveryPerSec": 0.0
+    },
+    "immune": [],
+    "applyWay": "MELEE",
+    "motion": "WALK",
+    "rangeRadius": -1.0,
+    "lifePointReduce": 1,
+    "enemyTags": [
+     "infection"
+    ],
+    "autochessOverride": null
+   },
+   "prtsListedIn": [],
+   "sources": [
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "enemy_handbook_table.enemyData.enemy_1401_pogpro_2"
+    },
+    {
+     "sourceId": "src-gd-kengxxiao",
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
+    }
+   ],
+   "crossVerified": false,
+   "confidence": "C",
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1403_gunsho",
@@ -13389,7 +13372,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -13398,7 +13381,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1403_gunsho_2",
@@ -13473,7 +13456,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -13482,91 +13465,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
-  },
-  {
-   "id": "enemy.enemy_1405_boomer_2",
-   "seasonId": "regulation-s1",
-   "enemyId": "enemy_1405_boomer_2",
-   "name": "无畏掷弹兵",
-   "enemyIndex": "R27",
-   "enemyLevel": "NORMAL",
-   "description": "战斗方式异于常人的特种战斗人员。其余兵种给他们起的诨名是“炮灰”，却不知自己在上级眼里也一样。",
-   "abilities": [
-    {
-     "text": "未被阻挡状态下首次受到伤害时，向上下左右各发出一枚爆破弹，之后移动速度提升且重量下降",
-     "title": false
-    }
-   ],
-   "damageType": [
-    "PHYSIC"
-   ],
-   "categories": [
-    "special"
-   ],
-   "special": [
-    {
-     "type": "CRITIC",
-     "typeName": "特训敌人·致命",
-     "role": "attached",
-     "attachedTo": [
-      {
-       "enemyId": "enemy_1409_bdguad_2",
-       "as": "normal"
-      }
-     ]
-    }
-   ],
-   "bounty": [],
-   "rewardType": null,
-   "randomAttr": {
-    "level": 0,
-    "isFlyEnemy": false,
-    "enemyBattleEffectivenessFactor": 0.25,
-    "extraEnemyKeyList": null,
-    "extraEnemyIdentifier": 0
-   },
-   "stats": {
-    "level": 0,
-    "attrs": {
-     "maxHp": 5000,
-     "atk": 550,
-     "def": 900,
-     "magicResistance": 60.0,
-     "moveSpeed": 0.7,
-     "attackSpeed": 100.0,
-     "baseAttackTime": 2.8,
-     "massLevel": 3,
-     "hpRecoveryPerSec": 0.0
-    },
-    "immune": [],
-    "applyWay": "MELEE",
-    "motion": "WALK",
-    "rangeRadius": -1.0,
-    "lifePointReduce": 1,
-    "enemyTags": [],
-    "autochessOverride": null
-   },
-   "prtsListedIn": [
-    "致命"
-   ],
-   "sources": [
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "enemy_handbook_table.enemyData.enemy_1405_boomer_2"
-    },
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
-    },
-    {
-     "sourceId": "src-prts-record",
-     "ref": "敌方资料·战术特训敌人（致命）"
-    }
-   ],
-   "crossVerified": true,
-   "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1406_chghmr",
@@ -13644,7 +13543,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -13653,7 +13552,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1409_bdguad_2",
@@ -13687,7 +13586,7 @@
      "randomWeight": 10,
      "isInFirstHalf": false,
      "attachedNormal": [
-      "enemy_1405_boomer_2"
+      "enemy_1401_pogpro_2"
      ],
      "attachedElite": [
       "enemy_1403_gunsho_2"
@@ -13735,7 +13634,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -13744,7 +13643,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1428_lrsoul",
@@ -13819,7 +13718,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -13828,7 +13727,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1429_lrwzrd",
@@ -13908,7 +13807,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -13917,7 +13816,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1429_lrwzrd_2",
@@ -13997,7 +13896,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -14006,7 +13905,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1431_lrmzrd",
@@ -14039,7 +13938,7 @@
      "typeName": "特训敌人·致命",
      "role": "main",
      "randomWeight": 10,
-     "isInFirstHalf": true,
+     "isInFirstHalf": false,
      "attachedNormal": [
       "enemy_1428_lrsoul"
      ],
@@ -14091,7 +13990,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -14100,7 +13999,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1431_lrmzrd_2",
@@ -14132,7 +14031,7 @@
      "type": "CRITIC",
      "typeName": "特训敌人·致命",
      "role": "main",
-     "randomWeight": 10,
+     "randomWeight": 0,
      "isInFirstHalf": false,
      "attachedNormal": [
       "enemy_1428_lrsoul"
@@ -14185,7 +14084,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -14194,7 +14093,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_9040_accrit",
@@ -14224,10 +14123,10 @@
      "randomWeight": 10,
      "isInFirstHalf": false,
      "attachedNormal": [
-      "enemy_1309_mhboar_2"
+      "enemy_1401_pogpro_2"
      ],
      "attachedElite": [
-      "enemy_10163_mnctur_2"
+      "enemy_1309_mhboar_2"
      ],
      "attachedTo": []
     }
@@ -14274,7 +14173,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -14283,7 +14182,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1103_wdkght_2",
@@ -14359,7 +14258,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -14368,7 +14267,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1104_lfkght",
@@ -14446,7 +14345,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -14455,7 +14354,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1104_lfkght_3",
@@ -14486,7 +14385,7 @@
      "type": "REBORN",
      "typeName": "特训敌人·复苏",
      "role": "main",
-     "randomWeight": 10,
+     "randomWeight": 0,
      "isInFirstHalf": false,
      "attachedNormal": [
       "enemy_1104_lfkght"
@@ -14536,7 +14435,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -14545,7 +14444,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1131_sbeast",
@@ -14623,7 +14522,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -14632,7 +14531,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1131_sbeast_2",
@@ -14710,7 +14609,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -14719,7 +14618,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1132_sarchn",
@@ -14797,7 +14696,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -14806,7 +14705,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1132_sarchn_2",
@@ -14884,7 +14783,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -14893,7 +14792,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1133_harchn",
@@ -14978,7 +14877,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -14987,7 +14886,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1133_harchn_2",
@@ -15072,7 +14971,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -15081,7 +14980,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1222_dpvt",
@@ -15163,7 +15062,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -15172,7 +15071,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1222_dpvt_2",
@@ -15254,7 +15153,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -15263,7 +15162,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1223_dmech",
@@ -15345,7 +15244,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -15354,7 +15253,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1223_dmech_2",
@@ -15436,7 +15335,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -15445,7 +15344,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1224_dsuply",
@@ -15525,7 +15424,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -15534,7 +15433,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1224_dsuply_2",
@@ -15614,7 +15513,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -15623,7 +15522,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1225_dkmage",
@@ -15708,7 +15607,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -15717,7 +15616,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1225_dkmage_2",
@@ -15802,7 +15701,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -15811,7 +15710,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1226_dklord",
@@ -15898,7 +15797,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -15907,7 +15806,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1226_dklord_2",
@@ -15994,7 +15893,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -16003,7 +15902,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1360_dfello",
@@ -16087,7 +15986,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -16096,7 +15995,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1361_dthrow",
@@ -16178,7 +16077,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -16187,7 +16086,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1361_dthrow_2",
@@ -16269,7 +16168,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -16278,7 +16177,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1362_dfat",
@@ -16365,7 +16264,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -16374,7 +16273,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1362_dfat_2",
@@ -16461,7 +16360,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -16470,7 +16369,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1363_spnshd_2",
@@ -16560,7 +16459,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -16569,7 +16468,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1436_dsdivi",
@@ -16647,7 +16546,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -16656,7 +16555,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1436_dsdivi_2",
@@ -16734,7 +16633,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -16743,7 +16642,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1437_dsfull",
@@ -16826,7 +16725,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -16835,7 +16734,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1437_dsfull_2",
@@ -16918,7 +16817,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -16927,7 +16826,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_9030_acpara",
@@ -17011,7 +16910,7 @@
     },
     {
      "sourceId": "src-gd-kengxxiao",
-     "ref": "act3autochess.V3_1.enemyInfoDict / specialEnemyInfoDict"
+     "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
     },
     {
      "sourceId": "src-prts-record",
@@ -17020,7 +16919,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10001_trslim",
@@ -17099,7 +16998,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10003_trwlpl_2",
@@ -17175,7 +17074,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10018_sgrobh",
@@ -17256,7 +17155,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1001_bigbo",
@@ -17329,7 +17228,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10040_cnvbln",
@@ -17416,7 +17315,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10044_wintun",
@@ -17500,7 +17399,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10045_parrot",
@@ -17584,7 +17483,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10054_cjhot",
@@ -17670,7 +17569,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1006_shield",
@@ -17750,7 +17649,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10073_mpcar",
@@ -17826,7 +17725,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10077_mpbarr",
@@ -17909,7 +17808,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1007_slime",
@@ -17984,7 +17883,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10081_mpplai",
@@ -18069,7 +17968,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10087_hlchgr",
@@ -18149,7 +18048,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10094_crstf",
@@ -18231,7 +18130,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10097_crshd",
@@ -18321,7 +18220,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10098_crhro",
@@ -18411,7 +18310,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10099_crvln",
@@ -18497,7 +18396,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10112_ymgds",
@@ -18574,7 +18473,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10116_ymgtop",
@@ -18655,7 +18554,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10118_ymgprc",
@@ -18742,7 +18641,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10123_uareap",
@@ -18829,7 +18728,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10127_rkmbst_2",
@@ -18912,7 +18811,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10138_xdsnow",
@@ -18992,7 +18891,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10141_xdpeng_2",
@@ -19072,7 +18971,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10146_nscola",
@@ -19081,7 +18980,7 @@
    "name": "开天汽水瓶",
    "enemyIndex": "AS01",
    "enemyLevel": "NORMAL",
-   "description": "按照说明书用力摇晃三百秒再撬开瓶盖，它就会以气贯长虹之势飞向天空。别担心，瓶身由高韧度亚克力制成，绝不会摔碎。\n至于里面的汽水……真有人买它是为了喝汽水吗？",
+   "description": "按照说明书用力摇晃三百秒再撬开瓶盖，它就会以气贯长虹之势飞向天空。别担心，瓶身由高韧度亚克力制成，绝不会摔碎。\r\n至于里面的汽水……真有人买它是为了喝汽水吗？",
    "abilities": [
     {
      "text": "飞行单位",
@@ -19158,7 +19057,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10147_nsbomb",
@@ -19167,7 +19066,7 @@
    "name": "遮天面包机",
    "enemyIndex": "AS03",
    "enemyLevel": "NORMAL",
-   "description": "伴随着清脆的提示音，新鲜烤好的吐司会直接落入你的盘中。\n有它在的餐厅，一般会要求顾客脱帽。不是出于什么礼节，而是因为它总是把帽子识别成盘子。",
+   "description": "伴随着清脆的提示音，新鲜烤好的吐司会直接落入你的盘中。\r\n有它在的餐厅，一般会要求顾客脱帽。不是出于什么礼节，而是因为它总是把帽子识别成盘子。",
    "abilities": [
     {
      "text": "飞行单位",
@@ -19244,7 +19143,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10156_mncrer",
@@ -19324,7 +19223,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10159_mntrjn",
@@ -19414,7 +19313,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10162_mnctpt",
@@ -19498,7 +19397,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10196_ubba",
@@ -19507,7 +19406,7 @@
    "name": "搏命养家者",
    "enemyIndex": "SW7",
    "enemyLevel": "ELITE",
-   "description": "隶属于“二十二号仓库”安保公司的雇员。他每一次挥动拳头，心里都在默念自己重病孩子的名字。\n“你犯了错，士兵。你在集团军里混不下去了，但我们可以给你提供另一个机会……”",
+   "description": "隶属于“二十二号仓库”安保公司的雇员。他每一次挥动拳头，心里都在默念自己重病孩子的名字。\r\n“你犯了错，士兵。你在集团军里混不下去了，但我们可以给你提供另一个机会……”",
    "abilities": [
     {
      "text": "警戒触发后，增加移动速度并在较大范围内寻找触发警戒的单位",
@@ -19591,7 +19490,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1021_bslime",
@@ -19671,7 +19570,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_10229_agactr_2",
@@ -19680,7 +19579,7 @@
    "name": "炫目刀技厨师",
    "enemyIndex": "TO17",
    "enemyLevel": "ELITE",
-   "description": "和蔼可亲的女士，带着妈妈的妈妈传给她的装备而来，想为这次的庆典再增添一些温情。\n曾经的切胡萝卜大赛全国冠军。看着她炫目的刀法，大家不敢不多分一个冰淇淋给她。",
+   "description": "和蔼可亲的女士，带着妈妈的妈妈传给她的装备而来，想为这次的庆典再增添一些温情。\r\n曾经的切胡萝卜大赛全国冠军。看着她炫目的刀法，大家不敢不多分一个冰淇淋给她。",
    "abilities": [
     {
      "text": "使自身周围一定范围内地面敌人的攻击速度和法术抗性提升",
@@ -19751,7 +19650,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1023_jmage",
@@ -19829,7 +19728,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1025_reveng",
@@ -19907,7 +19806,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1026_aghost",
@@ -19992,7 +19891,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1040_bombd",
@@ -20080,7 +19979,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1050_lslime",
@@ -20169,7 +20068,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1062_rager_2",
@@ -20249,7 +20148,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1092_mdgint",
@@ -20323,7 +20222,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1162_magmot",
@@ -20411,7 +20310,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1165_duhond_2",
@@ -20489,7 +20388,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1172_dugago_2",
@@ -20574,7 +20473,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1183_mlasrt",
@@ -20655,7 +20554,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1203_sfhu",
@@ -20740,7 +20639,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1203_sfhu_2",
@@ -20825,7 +20724,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1207_sfji_2",
@@ -20910,7 +20809,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1209_sfden",
@@ -20995,7 +20894,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1273_stmgun_2",
@@ -21080,7 +20979,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1283_sgkill_2",
@@ -21160,7 +21059,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1302_ymtro_2",
@@ -21243,7 +21142,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1321_wdarft",
@@ -21334,7 +21233,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1413_mmstck",
@@ -21418,7 +21317,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1415_mmkabi_2",
@@ -21500,7 +21399,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1439_dslntf_2",
@@ -21585,7 +21484,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1500_skulsr",
@@ -21669,7 +21568,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1501_demonk",
@@ -21749,7 +21648,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1502_crowns",
@@ -21827,7 +21726,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1504_cqbw",
@@ -21913,7 +21812,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1509_mousek",
@@ -22006,7 +21905,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1511_mdrock",
@@ -22099,7 +21998,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1512_mcmstr",
@@ -22200,7 +22099,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1513_dekght",
@@ -22289,7 +22188,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1513_dekght_2",
@@ -22378,7 +22277,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1516_jakill",
@@ -22490,7 +22389,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1517_xi",
@@ -22603,7 +22502,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1525_blkswb",
@@ -22721,7 +22620,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1535_wlfmster",
@@ -22834,7 +22733,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_1539_reid",
@@ -22921,7 +22820,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2001_duckmi",
@@ -23005,7 +22904,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2002_bearmi",
@@ -23082,7 +22981,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2003_rockman",
@@ -23164,7 +23063,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2004_balloon",
@@ -23244,7 +23143,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2005_axetro",
@@ -23322,7 +23221,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2008_flking",
@@ -23406,7 +23305,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2009_csaudc",
@@ -23484,7 +23383,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2034_sythef",
@@ -23565,7 +23464,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2048_smgrd",
@@ -23649,7 +23548,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2050_smsha",
@@ -23734,7 +23633,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2052_smgia",
@@ -23819,7 +23718,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2085_skzjxd",
@@ -23904,7 +23803,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   },
   {
    "id": "enemy.enemy_2135_shkrbt",
@@ -23984,7 +23883,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-11-12"
+   "verifiedAt": "2026-12-02"
   }
  ]
 }

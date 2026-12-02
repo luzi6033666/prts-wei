@@ -26,7 +26,7 @@
       "confidence": "B",
       "sources": [
         {
-          "sourceId": "src-gd-kengxxiao",
+          "sourceId": "src-gd-kengxxiao-1108",
           "ref": "bond.indomShip"
         },
         {
@@ -52,7 +52,7 @@
       "confidence": "B",
       "sources": [
         {
-          "sourceId": "src-gd-kengxxiao",
+          "sourceId": "src-gd-kengxxiao-1108",
           "ref": "bond.miraShip"
         },
         {
@@ -76,7 +76,7 @@
       "confidence": "C",
       "sources": [
         {
-          "sourceId": "src-gd-kengxxiao",
+          "sourceId": "src-gd-kengxxiao-1108",
           "ref": "autochess_current.json：未见资金上限字段"
         },
         {
@@ -105,7 +105,7 @@
       "confidence": "B",
       "sources": [
         {
-          "sourceId": "src-gd-kengxxiao",
+          "sourceId": "src-gd-kengxxiao-1108",
           "ref": "op.char_618_acrbot"
         },
         {
@@ -113,7 +113,7 @@
           "ref": "op.char_618_acrbot"
         },
         {
-          "sourceId": "src-gd-kengxxiao",
+          "sourceId": "src-gd-kengxxiao-1108",
           "ref": "strat.band_mech"
         },
         {

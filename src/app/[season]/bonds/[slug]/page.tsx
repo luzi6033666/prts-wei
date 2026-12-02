@@ -236,9 +236,16 @@ export default async function Page({ params }: P) {
         sub={<span className="flex flex-wrap gap-2"><Tag tone="accent">{b.kind === 'core' ? '核心盟约' : '附加盟约'}</Tag><Tag>{b.activation.count} 人激活</Tag><Tag>成员 {b.memberIds.length}</Tag><Tag>出现在 {modesUsing.length}/{d.modes.length} 个模式</Tag></span>}
         right={<Link href={'/' + season + '/graph/?focus=' + encodeURIComponent(b.id)} className="border border-line2 px-2 py-1 text-xs hover:border-accent hover:text-accent">在关系图中查看 →</Link>}
       />
-      <Panel title="效果" code="EFF" right={<span className="text-[11px] text-dim">PRTS 公式文本，数值已与解包参数对应</span>}>
-        <GameText text={b.effect.text} className="text-sm" />
-      </Panel>
+      {b.effect.text ? (
+        <Panel title="效果" code="EFF" right={<span className="text-[11px] text-dim">PRTS 公式文本，数值已与解包参数对应</span>}>
+          <GameText text={b.effect.text} className="text-sm" />
+        </Panel>
+      ) : (
+        <Panel title="效果" code="EFF" right={<span className="text-[11px] text-dim">游戏原文</span>}>
+          <GameText text={b.effect.textGame} className="text-sm" />
+          {b.effect.prtsStale && <p className="mt-2 text-xs text-muted">这个盟约在最近的更新里改过，PRTS 还没更新带公式的写法，先显示游戏原文。数值暂时对不上句子，原始数值在页面下方的“开发者数据”里。<a className="lnk" href={'/' + season + '/changes/#bonds'}>看改了什么 →</a></p>}
+        </Panel>
+      )}
       <DetailTabs
         defaultTab="data"
         playNote="推算与玩家经验"

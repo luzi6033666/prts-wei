@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { loadSeasonForTest } from './helpers';
 import { checksForGuide, loadCoreBondStacks, loadGuideChecks, loadRunGuides, orderedPairs, runHref, runSlug } from '@/lib/research';
-import { loadCurated } from '@/lib/data';
+import { archivesOf, loadCurated, loadSeason } from '@/lib/data';
 import { scanCard, type PlaybookLike } from '@/engine/banPlan';
 import { suggestPlacement } from '@/engine/placement';
 import { EGIR_VIDEO_REFS } from '@/engine/bondEffects';
@@ -53,6 +53,8 @@ describe('研究层：道中运营（D，逐字引文）', () => {
   });
   it('干员名只对应到真实条目；对应不上的保持未确认', () => {
     const ops = new Set(d.operators.map((o) => o.id));
+    // operators who left the roster in an in-season update (e.g. 乌有 on 12.02) are real entries of the archived version
+    for (const a of archivesOf(S)) for (const o of loadSeason(a).operators) ops.add(o.id);
     for (const a of f.archetypes) for (const [name, r] of Object.entries(a.opRefs)) {
       if (r.id) expect(ops.has(r.id), name).toBe(true);
       if (r.via === 'unresolved') expect(r.id).toBeNull();

@@ -29,7 +29,7 @@ export default async function SeasonLayout({ children, params }: { children: Rea
           <span className="tg y">旧版本存档</span>
           <strong>{s.name} {s.archive.label}</strong>
           <span className="text-muted">{s.archive.note}，只供查阅。</span>
-          <VersionLink to={s.archive.of} className="lnk ml-auto">看现行版本 →</VersionLink>
+          <span className="ml-auto flex gap-3"><a href={'/' + s.archive.of + '/changes/'} className="lnk">之后改了什么</a><VersionLink to={s.archive.of} className="lnk">看现行版本 →</VersionLink></span>
         </div>
       )}
       {!s.isCurrent && !s.archive && (

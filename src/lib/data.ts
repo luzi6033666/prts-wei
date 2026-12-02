@@ -50,6 +50,11 @@ export function loadDiy(seasonId: string): DiyFile | null {
   return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')) as DiyFile) : null;
 }
 
+/** archive versions taken from this season (scripts/build/archive_season.py), newest first */
+export function archivesOf(season: string): string[] {
+  return getIndex().seasons.filter((s) => s.id !== season && loadSeason(s.id).season.archive?.of === season).map((s) => s.id);
+}
+
 export function loadCurrent(): SeasonData {
   return loadSeason(getIndex().current);
 }

@@ -16,12 +16,16 @@ DATA = os.path.join(ROOT, 'data')
 SEASON_KEYS = {'seasonId', 'season'}  # keys whose value names the season
 
 
-def retag(x, src, dst):
-    """Point every seasonId / season field that names the source season at the archive."""
+def retag(x, src, dst, sources=None):
+    """Point every seasonId / season field that names the source season at the archive, and every sourceId listed in
+    `sources` (old id -> archive id, e.g. the unpacked-data source pinned to the pre-update commit) at its archive id."""
+    sources = sources or {}
     if isinstance(x, dict):
-        return {k: (dst if k in SEASON_KEYS and v == src else retag(v, src, dst)) for k, v in x.items()}
+        return {k: (dst if k in SEASON_KEYS and v == src else sources[v] if k in ('sourceId', 'gdSource') and v in sources
+                    else [sources.get(i, i) for i in v] if k == 'sources' and isinstance(v, list) and all(isinstance(i, str) for i in v)
+                    else retag(v, src, dst, sources)) for k, v in x.items()}
     if isinstance(x, list):
-        return [retag(v, src, dst) for v in x]
+        return [retag(v, src, dst, sources) for v in x]
     return x
 
 
@@ -46,7 +50,10 @@ def main():
     ap.add_argument('src'); ap.add_argument('dst')
     ap.add_argument('--label', required=True); ap.add_argument('--note', required=True)
     ap.add_argument('--from-date'); ap.add_argument('--until')
+    ap.add_argument('--source', action='append', default=[], metavar='OLD=NEW',
+                    help='re-point a source id, e.g. src-gd-kengxxiao=src-gd-kengxxiao-1108 (add NEW to data/sources.json)')
     a = ap.parse_args()
+    sources = dict(x.split('=', 1) for x in a.source)
     if os.path.exists(os.path.join(DATA, 'seasons', a.dst)):
         sys.exit(f'{a.dst} exists already; an archive is written once')
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
@@ -60,7 +67,7 @@ def main():
             for f in fn:
                 if f.endswith('.json'):
                     p = os.path.join(dp, f)
-                    dump(retag(load(p), a.src, a.dst), p, p)
+                    dump(retag(load(p), a.src, a.dst, sources), p, p)
 
     sp = os.path.join(DATA, 'seasons', a.dst, 'season.json')
     season = load(sp)
