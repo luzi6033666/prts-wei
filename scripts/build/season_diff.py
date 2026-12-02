@@ -25,7 +25,12 @@ KINDS = {
     'bosses': (lambda d: d, ['name', 'weight', 'abilities', 'damageType', 'hp', 'hpUnusedModeIds', 'stats']),
     'enemies': (lambda d: d.get('enemies', []), ['name', 'damageType', 'categories', 'special', 'stats']),
     'maps': (lambda d: d, ['name', 'modeIds', 'weight', 'weightShare']),
-    'events': (lambda d: d.get('events', []) if isinstance(d, dict) else d, ['name', 'type', 'effect', 'modeIds', 'weight']),
+}
+# parts of a field that come from PRTS (player-edited wording, formulas) rather than the game: PRTS edits between two
+# fetches are not changes of the game, so they are left out of the comparison (the values shown keep them)
+GAME_ONLY = {
+    'bonds': {'effect': ('textGame', 'blackboard', 'params')},
+    'equipment': {'effect': ('base', 'advanced')},
 }
 # diy.json: candidates who can be picked for the self-chosen slots (the fixed roster changes them too)
 DIY_FIELDS = ['name', 'bondIds', 'altBondIds', 'isSystem']
@@ -59,7 +64,7 @@ def norm(x):
     return x
 
 
-def compare(old, new, fields, key='id'):
+def compare(old, new, fields, key='id', game_only=None):
     o = {x[key]: x for x in old}
     n = {x[key]: x for x in new}
     out = {'added': [], 'removed': [], 'changed': []}
@@ -71,7 +76,9 @@ def compare(old, new, fields, key='id'):
         diff = {}
         for f in fields:
             a, b = o[k].get(f), n[k].get(f)
-            if norm(a) != norm(b):
+            keep = (game_only or {}).get(f)
+            pa, pb = ({x: a.get(x) for x in keep} if keep and isinstance(a, dict) else a), ({x: b.get(x) for x in keep} if keep and isinstance(b, dict) else b)
+            if norm(pa) != norm(pb):
                 diff[f] = {'before': a, 'after': b}
         if diff:
             out['changed'].append({'id': k, 'name': n[k].get('name'), 'fields': diff})
@@ -108,7 +115,7 @@ def main():
         o, n = load(a.old, kind), load(a.new, kind)
         if o is None or n is None:
             continue
-        res['kinds'][kind] = compare(strip_season(get(o), a.old), strip_season(get(n), a.new), fields)
+        res['kinds'][kind] = compare(strip_season(get(o), a.old), strip_season(get(n), a.new), fields, game_only=GAME_ONLY.get(kind))
     od, nd = load(a.old, 'diy'), load(a.new, 'diy')
     if od and nd:
         res['kinds']['diy'] = compare(od.get('candidates', []), nd.get('candidates', []), DIY_FIELDS)

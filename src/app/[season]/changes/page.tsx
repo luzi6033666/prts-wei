@@ -34,6 +34,10 @@ function BeforeAfter({ before, after }: { before: ReactNode; after: ReactNode })
   );
 }
 const Card = ({ children }: { children: ReactNode }) => <div className="rounded-[var(--r-lg)] border border-line bg-panel p-3">{children}</div>;
+/** the game writes some numbers as display tags ({showtag_value_1}); fill them from the effect's parameters, as the build
+ *  does for current data, so an archived text compares with the current one */
+const fillTags = (t: unknown, params: Record<string, unknown> | undefined) => typeof t === 'string' && params
+  ? t.replace(/\{showtag_([a-z_]+?)_\d+\}/g, (m, k: string) => (typeof params[k] === 'number' ? String(params[k]) : m)) : t;
 const text = (x: unknown) => (typeof x === 'string' && x ? <GameText text={x} /> : <span className="text-dim">—</span>);
 
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
@@ -148,6 +152,8 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             })}
             {k('equipment').changed.map((x) => {
               const ef = x.fields.effect as { before: { base: string; advanced: string }; after: { base: string; advanced: string } } | undefined;
+              const pa = x.fields.params as { before: Record<string, unknown>; after: Record<string, unknown> } | undefined;
+              if (ef && pa) { ef.before.base = fillTags(ef.before.base, pa.before) as string; ef.after.base = fillTags(ef.after.base, pa.after) as string; }
               return (
                 <Card key={x.id}>
                   <a className="inline-flex items-center gap-1 lnk font-medium" href={href.equip(season, x.id)}><Thumb season={season} kind="equip" id={x.id} />{x.name}</a>
