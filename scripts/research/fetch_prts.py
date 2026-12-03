@@ -11,9 +11,12 @@
                                  section only once it was edited after the update (scripts/build/prts_state.py)
   raw/parsed/guicheng_record.json   parse_prts.py output
 
-PRTS text is CC BY-NC-SA 4.0 (credited on /sources/). Run again whenever PRTS catches up with a game update.
+PRTS text is CC BY-NC-SA 4.0 (credited on /sources/). Run again whenever PRTS catches up with a game update; the
+daily scripts/research/refresh.sh does. Everything is written to a temporary folder first and only moved into raw/ when
+the parse finds about as many bonds, operators, strategies, equipment and events as before, so an error page or a
+half-edited page never replaces good text (exit status 2 then).
 """
-import json, os, subprocess, sys, urllib.parse, urllib.request
+import json, os, shutil, subprocess, sys, tempfile, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(ROOT, 'raw')
@@ -36,24 +39,52 @@ def page(title):
     return rev['slots']['main']['*'], {'title': title, 'revid': rev['revid'], 'timestamp': rev['timestamp']}
 
 
+def counts(p):
+    try:
+        with open(p, encoding='utf-8') as f:
+            d = json.load(f)
+        return {k: len(d.get(k) or []) for k in ('bonds', 'operators', 'strategies', 'equipment', 'jibian')}
+    except (OSError, ValueError):
+        return {}
+
+
 def main():
+    tmp = tempfile.mkdtemp(prefix='prts-')
     pages, parts = {}, []
     for name, title in RECORD:
         text, info = page(title)
         pages[name] = info
         parts.append(f'<!-- {title} · revision {info["revid"]} · {info["timestamp"]} -->\n{text.strip()}\n')
         print(f'{name:6} {info["revid"]} {info["timestamp"]} {len(text)} chars')
-    with open(os.path.join(RAW, 'guicheng_record.wiki'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(tmp, 'guicheng_record.wiki'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(parts))
     text, info = page(BATTLEFIELD)
     pages['战场一览'] = info
-    with open(os.path.join(RAW, 'guicheng_battlefield.wiki'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(tmp, 'guicheng_battlefield.wiki'), 'w', encoding='utf-8') as f:
         f.write(text)
     print(f'战场一览 {info["revid"]} {info["timestamp"]} {len(text)} chars')
-    with open(os.path.join(RAW, 'prts_pages.json'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(tmp, 'prts_pages.json'), 'w', encoding='utf-8') as f:
         json.dump(pages, f, ensure_ascii=False, indent=1)
     subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'research', 'parse_prts.py'),
-                    os.path.join(RAW, 'guicheng_record.wiki'), os.path.join(RAW, 'parsed', 'guicheng_record.json')], check=True)
+                    os.path.join(tmp, 'guicheng_record.wiki'), os.path.join(tmp, 'parsed.json')], check=True, stdout=subprocess.DEVNULL)
+    # sanity: a fetch that parses to clearly fewer entries than the pinned copy is not taken
+    old, new = counts(os.path.join(RAW, 'parsed', 'guicheng_record.json')), counts(os.path.join(tmp, 'parsed.json'))
+    try:
+        with open(os.path.join(RAW, 'prts_pages.json'), encoding='utf-8') as f:
+            pinned = json.load(f)
+    except (OSError, ValueError):
+        pinned = {}
+    print('changed:', ', '.join(f'{k}（{v["timestamp"][:10]}）' for k, v in pages.items() if pinned.get(k, {}).get('revid') != v['revid']) or 'none')
+    short = {k: (old[k], new.get(k, 0)) for k in old if new.get(k, 0) < 0.9 * old[k]}
+    if short or len(text) < 1000:
+        print('!! PRTS parse came out short, keeping the pinned copy:', short or 'battlefield page empty')
+        shutil.rmtree(tmp, ignore_errors=True)
+        sys.exit(2)
+    for name, dest in (('guicheng_record.wiki', 'guicheng_record.wiki'), ('guicheng_battlefield.wiki', 'guicheng_battlefield.wiki'),
+                       ('prts_pages.json', 'prts_pages.json'), ('parsed.json', os.path.join('parsed', 'guicheng_record.json'))):
+        shutil.move(os.path.join(tmp, name), os.path.join(RAW, dest))
+    shutil.rmtree(tmp, ignore_errors=True)
+    print('parsed:', new)
 
 
 if __name__ == '__main__':

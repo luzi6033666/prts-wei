@@ -320,8 +320,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -486,8 +486,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -1457,8 +1457,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -1619,8 +1619,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -1781,8 +1781,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -2466,10 +2466,13 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "character_table/skill_table"
+   },
+   {
+    "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -3535,8 +3538,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -3826,8 +3829,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -5298,10 +5301,13 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "character_table/skill_table"
+   },
+   {
+    "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -6713,8 +6719,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -7016,8 +7022,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -7306,10 +7312,13 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "character_table/skill_table"
+   },
+   {
+    "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": [
    "equip.trap_1066_acarm066"
@@ -8444,8 +8453,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -10778,8 +10787,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -12011,8 +12020,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -12140,8 +12149,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -13269,8 +13278,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -14308,8 +14317,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -15685,8 +15694,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -16589,8 +16598,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -16889,8 +16898,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -19274,8 +19283,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },
@@ -21121,8 +21130,8 @@
     "sourceId": "src-prts-record"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02",
   "equipmentRefIds": []
  },

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T22:46:45.670Z",
+ "generatedAt": "2026-12-03T11:18:49.286Z",
  "summary": {
   "regulation-s1": {
    "bonds": 26,
@@ -46,7 +46,7 @@
  },
  "counts": {
   "error": 0,
-  "warn": 60,
+  "warn": 28,
   "info": 155
  },
  "findings": [
@@ -55,167 +55,6 @@
    "season": "regulation-s1",
    "check": "phase-unknown",
    "message": "修订期日期未公布：上线后需关注官方公告并更新 season 定义"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_140_whitew"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_143_ghost"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_219_meteo"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_325_bison"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_328_cammou"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_4169_caledo"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_135_halo"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_195_glassb"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_4078_bdhkgt"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_499_kaitou"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_174_slbell"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_308_swire"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_4066_highmo"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_1023_ghost2"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_2026_yu"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_206_gnosis"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_4046_ebnhlz"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_4226_veen"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_1047_halo2"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_358_lisa"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_4009_irene"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_1038_whitw2"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "op.char_4193_lemuen"
   },
   {
    "level": "warn",
@@ -272,69 +111,6 @@
    "check": "trait-unparsed",
    "message": "stacking trait without parsed stacking component",
    "id": "op.char_4169_caledo"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "boss.boss_1"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "boss.boss_2"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "boss.boss_3"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "boss.boss_6"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "boss.boss_7"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "boss.boss_11"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "boss.boss_13"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "boss.boss_17"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "enemy.enemy_1401_pogpro_2"
   },
   {
    "level": "warn",

@@ -1,6 +1,6 @@
 # 数据质量检查报告
 
-生成时间：2026-12-02T22:46:45.670Z
+生成时间：2026-12-03T11:18:49.286Z
 
 | 赛季 | 盟约 | 干员 | 策略 | 装备 | 机变 | 模式 |
 |---|---|---|---|---|---|---|
@@ -9,37 +9,14 @@
 | alliance-2 | 23 | 121 | 40 | 59 | 173 | 9 |
 | alliance-1 | 18 | 96 | 30 | 46 | 93 | 7 |
 
-**错误 0 · 警告 60 · 提示 155**
+**错误 0 · 警告 28 · 提示 155**
 
 ## info · regulation-s1 · phase-unknown（1）
 
 - 修订期日期未公布：上线后需关注官方公告并更新 season 定义
 
-## warn · regulation-s1 · not-cross-verified（49）
+## warn · regulation-s1 · not-cross-verified（17）
 
-- `op.char_140_whitew` single-source entity
-- `op.char_143_ghost` single-source entity
-- `op.char_219_meteo` single-source entity
-- `op.char_325_bison` single-source entity
-- `op.char_328_cammou` single-source entity
-- `op.char_4169_caledo` single-source entity
-- `op.char_135_halo` single-source entity
-- `op.char_195_glassb` single-source entity
-- `op.char_4078_bdhkgt` single-source entity
-- `op.char_499_kaitou` single-source entity
-- `op.char_174_slbell` single-source entity
-- `op.char_308_swire` single-source entity
-- `op.char_4066_highmo` single-source entity
-- `op.char_1023_ghost2` single-source entity
-- `op.char_2026_yu` single-source entity
-- `op.char_206_gnosis` single-source entity
-- `op.char_4046_ebnhlz` single-source entity
-- `op.char_4226_veen` single-source entity
-- `op.char_1047_halo2` single-source entity
-- `op.char_358_lisa` single-source entity
-- `op.char_4009_irene` single-source entity
-- `op.char_1038_whitw2` single-source entity
-- `op.char_4193_lemuen` single-source entity
 - `strat.band_dance` single-source entity
 - `strat.band_breakaway` single-source entity
 - `strat.band_bonus` single-source entity
@@ -47,17 +24,16 @@
 - `strat.band_siracusa` single-source entity
 - `strat.band_iberia` single-source entity
 - `event.115` single-source entity
-- `boss.boss_1` single-source entity
-- `boss.boss_2` single-source entity
-- `boss.boss_3` single-source entity
-- `boss.boss_6` single-source entity
-- `boss.boss_7` single-source entity
-- `boss.boss_11` single-source entity
-- `boss.boss_13` single-source entity
-- `boss.boss_17` single-source entity
-- `enemy.enemy_1401_pogpro_2` single-source entity
 - `map.act3autochess_m01` single-source entity
-- …另有 9 条，见 report.json
+- `map.act3autochess_m02` single-source entity
+- `map.act3autochess_m03` single-source entity
+- `map.act3autochess_m04` single-source entity
+- `map.act3autochess_m05` single-source entity
+- `map.act3autochess_m06` single-source entity
+- `map.act3autochess_m09` single-source entity
+- `map.act3autochess_m10` single-source entity
+- `map.act3autochess_m11` single-source entity
+- `map.act3autochess_m12` single-source entity
 
 ## warn · regulation-s1 · trait-unparsed（1）
 

@@ -13284,7 +13284,9 @@
     ],
     "autochessOverride": null
    },
-   "prtsListedIn": [],
+   "prtsListedIn": [
+    "致命"
+   ],
    "sources": [
     {
      "sourceId": "src-gd-kengxxiao",
@@ -13293,10 +13295,14 @@
     {
      "sourceId": "src-gd-kengxxiao",
      "ref": "act3autochess.V3_1_1.enemyInfoDict / specialEnemyInfoDict"
+    },
+    {
+     "sourceId": "src-prts-record",
+     "ref": "敌方资料·战术特训敌人（致命）"
     }
    ],
-   "crossVerified": false,
-   "confidence": "C",
+   "crossVerified": true,
+   "confidence": "B",
    "verifiedAt": "2026-12-02"
   },
   {

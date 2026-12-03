@@ -74,6 +74,9 @@ def prts_bosses():
     num = lambda s: int(s.replace(',', ''))
 
     def cell(line):
+        # since the 2026-12-02 update PRTS shows the old value struck through before the new one: drop it
+        line = re.sub(r'\{\{color\|[^|{}]*\|<s>[^<]*</s>\}\}', '', line)
+        line = re.sub(r'<s>[^<]*</s>', '', line)
         b = re.match(r'\|\s*([\d,]+)', line)
         red = re.search(r"'''([\d,]+)'''", line)
         return (num(b.group(1)) if b else None, num(red.group(1)) if red else None)
@@ -91,7 +94,7 @@ def prts_bosses():
                 out.setdefault(name, {})[by_label[lab]] = cell(lines[i + 1 + j])
             i += 5
             continue
-        m = re.match(r'^! \{\{敌人头像\|(.+?)\|px=40\}\}', ln)
+        m = re.match(r'^!(?:[^|{]*\|)?\s*\{\{敌人头像\|(.+?)\|px=40\}\}', ln)  # header cells may carry a style= part
         if m:
             names2.append(m.group(1))
         m = re.match(r'^\| (极速模拟|规程等级\d+)\s*$', ln)

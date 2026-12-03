@@ -257,8 +257,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 0,
-   "matched": 0,
+   "compared": 25,
+   "matched": 25,
    "mismatches": []
   },
   "stats": {
@@ -307,10 +307,14 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_01"
+   },
+   {
+    "sourceId": "src-prts-record",
+    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -570,8 +574,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 0,
-   "matched": 0,
+   "compared": 25,
+   "matched": 25,
    "mismatches": []
   },
   "stats": {
@@ -624,10 +628,14 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_02"
+   },
+   {
+    "sourceId": "src-prts-record",
+    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -875,8 +883,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 0,
-   "matched": 0,
+   "compared": 25,
+   "matched": 25,
    "mismatches": []
   },
   "stats": {
@@ -927,10 +935,14 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_03"
+   },
+   {
+    "sourceId": "src-prts-record",
+    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -1178,8 +1190,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 3,
-   "matched": 3,
+   "compared": 25,
+   "matched": 25,
    "mismatches": []
   },
   "stats": {
@@ -1495,8 +1507,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 0,
-   "matched": 0,
+   "compared": 25,
+   "matched": 25,
    "mismatches": []
   },
   "stats": {
@@ -1556,10 +1568,14 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_06"
+   },
+   {
+    "sourceId": "src-prts-record",
+    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -1807,8 +1823,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 0,
-   "matched": 0,
+   "compared": 25,
+   "matched": 25,
    "mismatches": []
   },
   "stats": {
@@ -1873,10 +1889,14 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_07"
+   },
+   {
+    "sourceId": "src-prts-record",
+    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -2094,8 +2114,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 3,
-   "matched": 3,
+   "compared": 19,
+   "matched": 19,
    "mismatches": []
   },
   "stats": {
@@ -2376,8 +2396,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 3,
-   "matched": 3,
+   "compared": 19,
+   "matched": 19,
    "mismatches": []
   },
   "stats": {
@@ -2650,8 +2670,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 3,
-   "matched": 3,
+   "compared": 19,
+   "matched": 19,
    "mismatches": []
   },
   "stats": {
@@ -2965,8 +2985,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 0,
-   "matched": 0,
+   "compared": 25,
+   "matched": 25,
    "mismatches": []
   },
   "stats": {
@@ -3018,10 +3038,14 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_08"
+   },
+   {
+    "sourceId": "src-prts-record",
+    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -3273,8 +3297,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 3,
-   "matched": 3,
+   "compared": 25,
+   "matched": 25,
    "mismatches": []
   },
   "stats": {
@@ -3587,8 +3611,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 0,
-   "matched": 0,
+   "compared": 25,
+   "matched": 25,
    "mismatches": []
   },
   "stats": {
@@ -3637,10 +3661,14 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_10"
+   },
+   {
+    "sourceId": "src-prts-record",
+    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02"
  },
  {
@@ -3861,8 +3889,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 3,
-   "matched": 3,
+   "compared": 19,
+   "matched": 19,
    "mismatches": []
   },
   "stats": {
@@ -4138,8 +4166,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 3,
-   "matched": 3,
+   "compared": 19,
+   "matched": 19,
    "mismatches": []
   },
   "stats": {
@@ -4417,8 +4445,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 3,
-   "matched": 3,
+   "compared": 19,
+   "matched": 19,
    "mismatches": []
   },
   "stats": {
@@ -4718,8 +4746,8 @@
    }
   ],
   "hpCheck": {
-   "compared": 0,
-   "matched": 0,
+   "compared": 25,
+   "matched": 25,
    "mismatches": []
   },
   "stats": {
@@ -4779,10 +4807,14 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "battleDataDict / levels/activities/act3autochess/level_act3autochess_h07_11"
+   },
+   {
+    "sourceId": "src-prts-record",
+    "ref": "敌方资料·领袖（常规数值）"
    }
   ],
-  "crossVerified": false,
-  "confidence": "C",
+  "crossVerified": true,
+  "confidence": "B",
   "verifiedAt": "2026-12-02"
  }
 ]

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Scheduled community refresh: crawl -> agy extraction of NEW posts -> tests -> build -> deploy -> commit/push.
+# Scheduled refresh: PRTS pages -> crawl -> agy extraction of NEW posts -> tests -> build -> deploy -> commit/push.
 # Publishes only when every gate passes; on any failure the data files are restored and nothing is deployed.
 # usage: scripts/research/refresh.sh [--dry]    (--dry: stop after the gates, no deploy / commit)
 set -uo pipefail
@@ -26,8 +26,13 @@ RAW_MULTI=(community/multi_bond)
 # put files back to their committed version, or remove them when they were never committed ($1: git or rgit)
 reset_paths() { local g=$1; shift; for f in "$@"; do if $g ls-files --error-unmatch "$f" >/dev/null 2>&1; then $g checkout -- "$f"; else rm -f "${f/#community/raw/community}"; fi; done; }
 restore_multi() { git checkout -- "${MULTI[@]}" 2>/dev/null; rgit checkout -- "${RAW_MULTI[@]}" 2>/dev/null; rm -f raw/community/multi_bond/*.tmp; }
+# PRTS pages (scripts/research/fetch_prts.py) and what build:data makes of them
+PRTS_FILES=(raw/guicheng_record.wiki raw/guicheng_battlefield.wiki raw/prts_pages.json raw/parsed/guicheng_record.json)
+PRTS_OUT=(data/seasons data/index.json data/derived/regulation-s1/changes.json)
+restore_prts() { git checkout -- "${PRTS_FILES[@]}" "${PRTS_OUT[@]}" 2>/dev/null; }
 restore() {
   echo "!! $1 — restoring data files, nothing deployed"
+  restore_prts
   reset_paths git "${DATA[@]}"
   reset_paths rgit "${RAW_DATA[@]}"
   restore_multi
@@ -66,10 +71,30 @@ if [ -n "$(git status --porcelain -- src scripts tests package.json)" ]; then
   echo "!! working tree has uncommitted source changes; skipping this run"; exit 1
 fi
 
+# PRTS catches up with a game update section by section over several days; prts_state.py decides per item whether its
+# text can be used. Re-fetch it every run and rebuild the season data when a page changed. Not a gate for the rest:
+# if the fetch or the rebuild fails, PRTS's files go back to the committed version and the run carries on.
+PRTS_CHANGED=0
+if python3 scripts/research/fetch_prts.py > /tmp/prts-fetch.log 2>&1; then
+  if [ -n "$(git status --porcelain -- raw/guicheng_record.wiki raw/guicheng_battlefield.wiki)" ]; then
+    if npm run -s build:data > /tmp/prts-build.log 2>&1 && npm run -s validate:data > /dev/null 2>&1; then
+      PRTS_CHANGED=1
+      echo "PRTS pages $(grep '^changed:' /tmp/prts-fetch.log)"
+      echo "season data rebuilt ($(git status --porcelain -- data/seasons | wc -l) files changed)"
+    else
+      restore_prts; echo "!! rebuilding from the new PRTS pages failed; keeping the previous version"; tail -5 /tmp/prts-build.log
+    fi
+  else
+    restore_prts   # the pages did not change (a fresh fetch only rewrites the same text)
+  fi
+else
+  restore_prts; echo "!! PRTS fetch failed or came out short; keeping the previous version"; tail -3 /tmp/prts-fetch.log
+fi
+
 OUT=$(python3 scripts/research/refresh.py) || { echo "$OUT"; restore "refresh.py failed"; }
 echo "$OUT"
 NEW=$(echo "$OUT" | sed -n 's/^REFRESH new_posts=\([0-9]*\).*/\1/p' | tail -1)
-if [ "${NEW:-0}" = "0" ]; then
+if [ "${NEW:-0}" = "0" ] && [ "$PRTS_CHANGED" = 0 ]; then
   if [ -z "$(git status --porcelain -- "${DATA[@]}")" ] && [ -z "$(rgit status --porcelain -- community/updates/state.json)" ]; then
     # nothing was processed: drop the crawler's stat-only churn, keep the nightly transcripts / image parses
     rgit checkout -- community/skland_posts.json community/bili_videos.json 2>/dev/null
@@ -96,10 +121,15 @@ npx vitest run >/dev/null 2>&1 || restore "vitest failed"
 npm run -s build >/dev/null 2>&1 || restore "build failed"
 [ -f "out/regulation-s1/guides/updates/index.html" ] || restore "updates page missing from build"
 
-if [ "${1:-}" = "--dry" ]; then echo "dry run: gates passed, $NEW new posts; not deploying"; exit 0; fi
+if [ "${1:-}" = "--dry" ]; then echo "dry run: gates passed, ${NEW:-0} new posts, PRTS changed=$PRTS_CHANGED; not deploying"; exit 0; fi
 
 npm run -s deploy 2>&1 | tail -4 || restore "deploy failed"
 git add "${DATA[@]}" "${MULTI[@]}" data/derived reports/validation
-git commit -q -m "chore(updates): 攻略动态增量更新 $(date +%F)（$NEW 篇新帖，agy 抽取，引文逐字核对）" && push
-raw_commit "chore(updates): 攻略动态增量更新 $(date +%F) 的原始语料（$NEW 篇新帖）"
-echo "===== $(date '+%F %T') published $NEW new posts"
+MSG="chore(updates): 攻略动态增量更新 $(date +%F)（${NEW:-0} 篇新帖，agy 抽取，引文逐字核对）"
+if [ "$PRTS_CHANGED" = 1 ]; then
+  git add "${PRTS_FILES[@]}" "${PRTS_OUT[@]}"
+  [ "${NEW:-0}" = "0" ] && MSG="chore(prts): PRTS 规程页面更新 $(date +%F)，据此重建赛季数据" || MSG="$MSG；PRTS 页面更新"
+fi
+git commit -q -m "$MSG" && push
+raw_commit "chore(updates): 攻略动态增量更新 $(date +%F) 的原始语料（${NEW:-0} 篇新帖）"
+echo "===== $(date '+%F %T') published ${NEW:-0} new posts$([ "$PRTS_CHANGED" = 1 ] && echo ' + PRTS update')"
