@@ -27,12 +27,14 @@ def norm(s):
 
 
 def archived_versions(season, root=ROOT):
-    """ids of the archive versions taken from this season (data/seasons/<id>/season.json with archive.of == season)"""
+    """ids of the archive versions of this season's line (data/seasons/<id>/season.json with archive.of == season; for
+    an archive, the other archives of the season it was taken from)"""
     sd = os.path.join(root, 'data', 'seasons')
+    line = (_load(os.path.join(sd, season, 'season.json'), {}).get('archive') or {}).get('of') or season
     out = []
     for a in sorted(os.listdir(sd)) if os.path.isdir(sd) else []:
         s = _load(os.path.join(sd, a, 'season.json'), {})
-        if (s.get('archive') or {}).get('of') == season:
+        if a != season and (s.get('archive') or {}).get('of') == line:
             out.append(a)
     return out
 

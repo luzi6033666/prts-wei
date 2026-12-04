@@ -296,6 +296,9 @@ def accept(season, ids, note, auto=False, everything=False):
     unknown = set(ids) - {c['id'] for c in chs}
     if unknown:
         sys.exit('not among the unreviewed changes: ' + ', '.join(sorted(unknown)))
+    if not pick and load_baseline(season) is not None:
+        print(f'accepted 0 of {len(chs)} changes')   # nothing to record: leave the file (and git) alone
+        return pick
     b = load_baseline(season) or {'_note': NOTE, 'entities': {}}
     cur = projection(season)
     now = datetime.datetime.now(CN).isoformat(timespec='minutes')

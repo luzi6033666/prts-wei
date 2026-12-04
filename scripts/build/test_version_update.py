@@ -92,5 +92,23 @@ class Notices(unittest.TestCase):
         self.assertNotIn('存档', vu.notice_done('regulation-s1', V3, False)['text'])
 
 
+class ArchiveLine(unittest.TestCase):
+    """a second in-season update archives the season again; the new archive still cites operators that left in the
+    first one, so lookups go through every archive of the season (found by `version_update.py rehearse --archive`)"""
+
+    def test_archives_of_an_archive_are_its_siblings(self):
+        import json
+        import tempfile
+        import nicknames
+        with tempfile.TemporaryDirectory() as root:
+            for sid, of in (('s', None), ('s-1108', 's'), ('s-1202', 's'), ('other', None)):
+                os.makedirs(os.path.join(root, 'data', 'seasons', sid))
+                with open(os.path.join(root, 'data', 'seasons', sid, 'season.json'), 'w') as f:
+                    json.dump({'id': sid, **({'archive': {'of': of}} if of else {})}, f)
+            self.assertEqual(nicknames.archived_versions('s', root), ['s-1108', 's-1202'])
+            self.assertEqual(nicknames.archived_versions('s-1202', root), ['s-1108'])
+            self.assertEqual(nicknames.archived_versions('other', root), [])
+
+
 if __name__ == '__main__':
     unittest.main()

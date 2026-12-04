@@ -52,7 +52,10 @@ export function loadDiy(seasonId: string): DiyFile | null {
 
 /** archive versions taken from this season (scripts/build/archive_season.py), newest first */
 export function archivesOf(season: string): string[] {
-  return getIndex().seasons.filter((s) => s.id !== season && loadSeason(s.id).season.archive?.of === season).map((s) => s.id);
+  // for an archive: the other archives of the season it was taken from (an operator that left in an earlier update is
+  // only in an earlier archive; found by rehearsing a second in-season update, scripts/build/version_update.py)
+  const line = loadSeason(season).season.archive?.of ?? season;
+  return getIndex().seasons.filter((s) => s.id !== season && s.id !== line && loadSeason(s.id).season.archive?.of === line).map((s) => s.id);
 }
 
 /** a version block id (V3_1_1) → its season, label and whether it is the season's first block. Research entries name
