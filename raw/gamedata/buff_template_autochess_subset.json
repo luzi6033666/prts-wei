@@ -1,13 +1,13 @@
 {
  "_meta": {
   "source_repo": "https://github.com/Kengxxiao/ArknightsGameData",
-  "commit": "9a71210244df6a1db918b9637a43418c4727a5fd",
+  "commit": "a4a8be6de10f69f96490c0d3e7282759b8b0941c",
   "file": "zh_CN/gamedata/battle/buff_template_data.json",
-  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9a71210244df6a1db918b9637a43418c4727a5fd/zh_CN/gamedata/battle/buff_template_data.json",
+  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/a4a8be6de10f69f96490c0d3e7282759b8b0941c/zh_CN/gamedata/battle/buff_template_data.json",
   "full_file_sha256": "e5ba32f7e9953e352bd4f813ffa45de61674e18aae18f5e8e40a4d22583fcdf2",
   "full_file_bytes": 31640923,
   "full_file_templates": 9325,
-  "accessed": "2026-12-02 UTC+8",
+  "accessed": "2026-12-04 UTC+8",
   "subset_rule": "templates whose key contains \"autochess\", any template key referenced as a blackboard valueStr anywhere in activity_table V3_1 (bond/equipment/strategy/garrison effects), and their templateKey/buffKey closure",
   "subset_count": 336,
   "referenced_but_absent": [

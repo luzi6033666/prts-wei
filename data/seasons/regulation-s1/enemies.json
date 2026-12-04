@@ -198,7 +198,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1006_shield_3",
@@ -280,7 +280,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1010_demon",
@@ -369,7 +369,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1010_demon_2",
@@ -458,7 +458,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10124_uashld_2",
@@ -548,7 +548,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1043_zomsbr",
@@ -662,7 +662,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1045_hammer",
@@ -749,7 +749,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1045_hammer_2",
@@ -836,7 +836,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1046_agent",
@@ -914,7 +914,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1061_zomshd",
@@ -1008,7 +1008,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1071_dftman",
@@ -1093,7 +1093,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1072_dlancer",
@@ -1182,7 +1182,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1116_liprr",
@@ -1275,7 +1275,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1116_liprr_2",
@@ -1372,7 +1372,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1118_lidbox_2",
@@ -1464,7 +1464,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1119_vofsd",
@@ -1553,7 +1553,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1121_lifbos",
@@ -1649,7 +1649,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1121_lifbos_2",
@@ -1745,7 +1745,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1249_lysdb_2",
@@ -1835,7 +1835,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1251_lysyta",
@@ -1927,7 +1927,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1251_lysyta_2",
@@ -2011,7 +2011,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1252_lysytb_2",
@@ -2095,7 +2095,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1254_lypa_2",
@@ -2179,7 +2179,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1320_wdrrl_2",
@@ -2273,7 +2273,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1325_cbgpro",
@@ -2353,7 +2353,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1325_cbgpro_2",
@@ -2436,7 +2436,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1328_cbjedi",
@@ -2522,7 +2522,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1329_cbshld",
@@ -2608,7 +2608,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1329_cbshld_2",
@@ -2694,7 +2694,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1381_winman",
@@ -2796,7 +2796,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1381_winman_2",
@@ -2886,7 +2886,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1387_winshd",
@@ -2972,7 +2972,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1402_tgshd_2",
@@ -3060,7 +3060,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1422_lrsldr_2",
@@ -3162,7 +3162,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1425_lrcmra_2",
@@ -3251,7 +3251,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1005_yokai",
@@ -3374,7 +3374,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1005_yokai_2",
@@ -3492,7 +3492,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1005_yokai_3",
@@ -3586,7 +3586,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10083_hlbird",
@@ -3680,7 +3680,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10084_hlegle",
@@ -3801,7 +3801,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1017_defdrn",
@@ -3898,7 +3898,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1041_lazerd",
@@ -3987,7 +3987,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1041_lazerd_2",
@@ -4100,7 +4100,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1042_frostd",
@@ -4190,7 +4190,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1112_emppnt",
@@ -4278,7 +4278,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1355_mrfly",
@@ -4369,7 +4369,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1355_mrfly_2",
@@ -4460,7 +4460,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1407_hummbd",
@@ -4557,7 +4557,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_9009_acfort",
@@ -4669,7 +4669,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1195_sfyin",
@@ -4789,7 +4789,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1195_sfyin_2",
@@ -4879,7 +4879,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1197_sfshu",
@@ -5007,7 +5007,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1197_sfshu_2",
@@ -5106,7 +5106,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1199_sfjin",
@@ -5200,7 +5200,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1207_sfji",
@@ -5294,7 +5294,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1288_duskls",
@@ -5391,7 +5391,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1288_duskls_2",
@@ -5488,7 +5488,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1292_duskld",
@@ -5580,7 +5580,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_9010_acpupp",
@@ -5692,7 +5692,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10065_ftzlc",
@@ -5782,7 +5782,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10067_ftsjc",
@@ -5899,7 +5899,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1148_dssbr",
@@ -6004,7 +6004,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1148_dssbr_2",
@@ -6092,7 +6092,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1158_divman",
@@ -6180,7 +6180,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1160_hvyslr",
@@ -6268,7 +6268,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1160_hvyslr_2",
@@ -6356,7 +6356,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1161_tidmag",
@@ -6462,7 +6462,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1161_tidmag_2",
@@ -6551,7 +6551,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1229_darmy",
@@ -6640,7 +6640,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1229_darmy_2",
@@ -6729,7 +6729,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1275_dwlock_2",
@@ -6820,7 +6820,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1305_mhslim",
@@ -6906,7 +6906,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1305_mhslim_2",
@@ -7000,7 +7000,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1439_dslntf",
@@ -7113,7 +7113,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2021_syfish",
@@ -7202,7 +7202,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2025_syufo",
@@ -7294,7 +7294,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_9007_acelem",
@@ -7410,7 +7410,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10122_uacann_2",
@@ -7500,7 +7500,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1234_dsubrl",
@@ -7592,7 +7592,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1234_dsubrl_2",
@@ -7684,7 +7684,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1267_nhpbr",
@@ -7794,7 +7794,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1267_nhpbr_2",
@@ -7920,7 +7920,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1270_nhstlk",
@@ -8023,7 +8023,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1270_nhstlk_2",
@@ -8118,7 +8118,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1272_nhtank",
@@ -8232,7 +8232,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1272_nhtank_2",
@@ -8346,7 +8346,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1433_dsbasi",
@@ -8438,7 +8438,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1433_dsbasi_2",
@@ -8538,7 +8538,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_9006_actoxi",
@@ -8653,7 +8653,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10031_cnvsld",
@@ -8747,7 +8747,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10034_cnvsax",
@@ -8845,7 +8845,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10042_prtrop",
@@ -8935,7 +8935,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10042_prtrop_2",
@@ -9028,7 +9028,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10043_sailor",
@@ -9114,7 +9114,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1009_lurker",
@@ -9215,7 +9215,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1019_jshoot",
@@ -9320,7 +9320,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1019_jshoot_2",
@@ -9424,7 +9424,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1283_sgkill",
@@ -9513,7 +9513,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1299_ymkilr",
@@ -9636,7 +9636,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1299_ymkilr_2",
@@ -9728,7 +9728,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1389_winbab_2",
@@ -9818,7 +9818,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1404_msnip",
@@ -9945,7 +9945,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_9008_acbunn",
@@ -10057,7 +10057,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_9034_acblk",
@@ -10150,7 +10150,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1165_duhond",
@@ -10238,7 +10238,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1166_dusbr",
@@ -10326,7 +10326,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1166_dusbr_2",
@@ -10422,7 +10422,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1168_dumage",
@@ -10526,7 +10526,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1169_duphlx",
@@ -10635,7 +10635,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1169_duphlx_2",
@@ -10731,7 +10731,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1170_dushld",
@@ -10823,7 +10823,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1170_dushld_2",
@@ -10936,7 +10936,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1172_dugago",
@@ -11030,7 +11030,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1174_duholy",
@@ -11142,7 +11142,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1174_duholy_2",
@@ -11242,7 +11242,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1175_dushdo_2",
@@ -11333,7 +11333,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_9011_acrefr",
@@ -11445,7 +11445,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_9031_acrefd",
@@ -11535,7 +11535,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_9039_acrefm",
@@ -11628,7 +11628,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1064_snsbr",
@@ -11716,7 +11716,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1067_snslime_2",
@@ -11806,7 +11806,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1191_krgrg",
@@ -11896,7 +11896,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1191_krgrg_2",
@@ -11986,7 +11986,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1213_mtrsnp",
@@ -12069,7 +12069,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1216_cansld",
@@ -12156,7 +12156,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1219_mtrbty",
@@ -12246,7 +12246,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1309_mhboar_2",
@@ -12334,7 +12334,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1373_ltnhor",
@@ -12422,7 +12422,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1373_ltnhor_2",
@@ -12510,7 +12510,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1375_ltnclr",
@@ -12603,7 +12603,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1375_ltnclr_2",
@@ -12696,7 +12696,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1376_ltndru",
@@ -12784,7 +12784,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1376_ltndru_2",
@@ -12872,7 +12872,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1385_winbom",
@@ -12955,7 +12955,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1385_winbom_2",
@@ -13038,7 +13038,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1388_wingnt",
@@ -13128,7 +13128,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1388_wingnt_2",
@@ -13218,7 +13218,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1401_pogpro_2",
@@ -13303,7 +13303,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1403_gunsho",
@@ -13387,7 +13387,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1403_gunsho_2",
@@ -13471,7 +13471,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1406_chghmr",
@@ -13558,7 +13558,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1409_bdguad_2",
@@ -13649,7 +13649,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1428_lrsoul",
@@ -13733,7 +13733,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1429_lrwzrd",
@@ -13822,7 +13822,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1429_lrwzrd_2",
@@ -13911,7 +13911,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1431_lrmzrd",
@@ -14005,7 +14005,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1431_lrmzrd_2",
@@ -14099,7 +14099,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_9040_accrit",
@@ -14188,7 +14188,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1103_wdkght_2",
@@ -14273,7 +14273,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1104_lfkght",
@@ -14360,7 +14360,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1104_lfkght_3",
@@ -14450,7 +14450,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1131_sbeast",
@@ -14537,7 +14537,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1131_sbeast_2",
@@ -14624,7 +14624,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1132_sarchn",
@@ -14711,7 +14711,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1132_sarchn_2",
@@ -14798,7 +14798,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1133_harchn",
@@ -14892,7 +14892,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1133_harchn_2",
@@ -14986,7 +14986,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1222_dpvt",
@@ -15077,7 +15077,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1222_dpvt_2",
@@ -15168,7 +15168,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1223_dmech",
@@ -15259,7 +15259,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1223_dmech_2",
@@ -15350,7 +15350,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1224_dsuply",
@@ -15439,7 +15439,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1224_dsuply_2",
@@ -15528,7 +15528,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1225_dkmage",
@@ -15622,7 +15622,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1225_dkmage_2",
@@ -15716,7 +15716,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1226_dklord",
@@ -15812,7 +15812,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1226_dklord_2",
@@ -15908,7 +15908,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1360_dfello",
@@ -16001,7 +16001,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1361_dthrow",
@@ -16092,7 +16092,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1361_dthrow_2",
@@ -16183,7 +16183,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1362_dfat",
@@ -16279,7 +16279,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1362_dfat_2",
@@ -16375,7 +16375,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1363_spnshd_2",
@@ -16474,7 +16474,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1436_dsdivi",
@@ -16561,7 +16561,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1436_dsdivi_2",
@@ -16648,7 +16648,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1437_dsfull",
@@ -16740,7 +16740,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1437_dsfull_2",
@@ -16832,7 +16832,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_9030_acpara",
@@ -16925,7 +16925,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10001_trslim",
@@ -17004,7 +17004,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10003_trwlpl_2",
@@ -17080,7 +17080,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10018_sgrobh",
@@ -17161,7 +17161,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1001_bigbo",
@@ -17234,7 +17234,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10040_cnvbln",
@@ -17321,7 +17321,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10044_wintun",
@@ -17405,7 +17405,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10045_parrot",
@@ -17489,7 +17489,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10054_cjhot",
@@ -17575,7 +17575,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1006_shield",
@@ -17655,7 +17655,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10073_mpcar",
@@ -17731,7 +17731,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10077_mpbarr",
@@ -17814,7 +17814,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1007_slime",
@@ -17889,7 +17889,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10081_mpplai",
@@ -17974,7 +17974,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10087_hlchgr",
@@ -18054,7 +18054,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10094_crstf",
@@ -18136,7 +18136,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10097_crshd",
@@ -18226,7 +18226,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10098_crhro",
@@ -18316,7 +18316,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10099_crvln",
@@ -18402,7 +18402,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10112_ymgds",
@@ -18479,7 +18479,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10116_ymgtop",
@@ -18560,7 +18560,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10118_ymgprc",
@@ -18647,7 +18647,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10123_uareap",
@@ -18734,7 +18734,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10127_rkmbst_2",
@@ -18817,7 +18817,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10138_xdsnow",
@@ -18897,7 +18897,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10141_xdpeng_2",
@@ -18977,7 +18977,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10146_nscola",
@@ -19063,7 +19063,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10147_nsbomb",
@@ -19149,7 +19149,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10156_mncrer",
@@ -19229,7 +19229,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10159_mntrjn",
@@ -19319,7 +19319,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10162_mnctpt",
@@ -19403,7 +19403,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10196_ubba",
@@ -19496,7 +19496,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1021_bslime",
@@ -19576,7 +19576,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_10229_agactr_2",
@@ -19656,7 +19656,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1023_jmage",
@@ -19734,7 +19734,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1025_reveng",
@@ -19812,7 +19812,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1026_aghost",
@@ -19897,7 +19897,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1040_bombd",
@@ -19985,7 +19985,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1050_lslime",
@@ -20074,7 +20074,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1062_rager_2",
@@ -20154,7 +20154,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1092_mdgint",
@@ -20228,7 +20228,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1162_magmot",
@@ -20316,7 +20316,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1165_duhond_2",
@@ -20394,7 +20394,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1172_dugago_2",
@@ -20479,7 +20479,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1183_mlasrt",
@@ -20560,7 +20560,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1203_sfhu",
@@ -20645,7 +20645,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1203_sfhu_2",
@@ -20730,7 +20730,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1207_sfji_2",
@@ -20815,7 +20815,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1209_sfden",
@@ -20900,7 +20900,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1273_stmgun_2",
@@ -20985,7 +20985,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1283_sgkill_2",
@@ -21065,7 +21065,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1302_ymtro_2",
@@ -21148,7 +21148,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1321_wdarft",
@@ -21239,7 +21239,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1413_mmstck",
@@ -21323,7 +21323,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1415_mmkabi_2",
@@ -21405,7 +21405,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1439_dslntf_2",
@@ -21490,7 +21490,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1500_skulsr",
@@ -21574,7 +21574,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1501_demonk",
@@ -21654,7 +21654,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1502_crowns",
@@ -21732,7 +21732,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1504_cqbw",
@@ -21818,7 +21818,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1509_mousek",
@@ -21911,7 +21911,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1511_mdrock",
@@ -22004,7 +22004,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1512_mcmstr",
@@ -22105,7 +22105,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1513_dekght",
@@ -22194,7 +22194,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1513_dekght_2",
@@ -22283,7 +22283,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1516_jakill",
@@ -22395,7 +22395,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1517_xi",
@@ -22508,7 +22508,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1525_blkswb",
@@ -22626,7 +22626,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1535_wlfmster",
@@ -22739,7 +22739,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_1539_reid",
@@ -22826,7 +22826,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2001_duckmi",
@@ -22910,7 +22910,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2002_bearmi",
@@ -22987,7 +22987,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2003_rockman",
@@ -23069,7 +23069,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2004_balloon",
@@ -23149,7 +23149,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2005_axetro",
@@ -23227,7 +23227,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2008_flking",
@@ -23311,7 +23311,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2009_csaudc",
@@ -23389,7 +23389,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2034_sythef",
@@ -23470,7 +23470,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2048_smgrd",
@@ -23554,7 +23554,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2050_smsha",
@@ -23639,7 +23639,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2052_smgia",
@@ -23724,7 +23724,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2085_skzjxd",
@@ -23809,7 +23809,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   },
   {
    "id": "enemy.enemy_2135_shkrbt",
@@ -23889,7 +23889,7 @@
    ],
    "crossVerified": true,
    "confidence": "B",
-   "verifiedAt": "2026-12-02"
+   "verifiedAt": "2026-12-04"
   }
  ]
 }

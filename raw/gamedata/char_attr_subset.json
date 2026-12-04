@@ -2,8 +2,8 @@
  "_meta": {
   "source_commit": "6f63c14e27b847ef74b53b00fe51fc322b3cd7ff",
   "source_files": [
-   "9a71210244_character_table.json",
-   "9a71210244_char_patch_table.json"
+   "a4a8be6de1_character_table.json",
+   "a4a8be6de1_char_patch_table.json"
   ],
   "generated_date": "2026-11-16",
   "description": "Subset of character attributes (maxLevel, phases[*].attributesKeyFrames: level, data.atk, data.blockCnt) for operators in data/seasons/*/operators.json.",

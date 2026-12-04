@@ -845,7 +845,7 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-12-02"
+  "verifiedAt": "2026-12-04"
  },
  {
   "id": "map.act3autochess_m02",
@@ -1904,7 +1904,7 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-12-02"
+  "verifiedAt": "2026-12-04"
  },
  {
   "id": "map.act3autochess_m03",
@@ -2894,7 +2894,7 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-12-02"
+  "verifiedAt": "2026-12-04"
  },
  {
   "id": "map.act3autochess_m04",
@@ -3813,7 +3813,7 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-12-02"
+  "verifiedAt": "2026-12-04"
  },
  {
   "id": "map.act3autochess_m05",
@@ -4683,7 +4683,7 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-12-02"
+  "verifiedAt": "2026-12-04"
  },
  {
   "id": "map.act3autochess_m06",
@@ -5578,7 +5578,7 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-12-02"
+  "verifiedAt": "2026-12-04"
  },
  {
   "id": "map.act3autochess_m09",
@@ -6446,7 +6446,7 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-12-02"
+  "verifiedAt": "2026-12-04"
  },
  {
   "id": "map.act3autochess_m10",
@@ -7265,7 +7265,7 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-12-02"
+  "verifiedAt": "2026-12-04"
  },
  {
   "id": "map.act3autochess_m11",
@@ -8040,7 +8040,7 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-12-02"
+  "verifiedAt": "2026-12-04"
  },
  {
   "id": "map.act3autochess_m12",
@@ -8831,6 +8831,6 @@
   ],
   "crossVerified": false,
   "confidence": "C",
-  "verifiedAt": "2026-12-02"
+  "verifiedAt": "2026-12-04"
  }
 ]

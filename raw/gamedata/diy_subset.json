@@ -1,9 +1,9 @@
 {
  "_meta": {
   "source_repo": "https://github.com/Kengxxiao/ArknightsGameData",
-  "commit": "9a71210244df6a1db918b9637a43418c4727a5fd",
+  "commit": "a4a8be6de10f69f96490c0d3e7282759b8b0941c",
   "file": "zh_CN/gamedata/excel/character_table.json",
-  "accessed": "2026-12-02",
+  "accessed": "2026-12-04",
   "note": "character_table 中 rarity=TIER_6 且职业为八大职业的全部条目（含不可获得的系统干员），只保留阵营/职业字段；用于自选干员候选与盟约推导",
   "rangeTable": "zh_CN/gamedata/excel/range_table.json（同一提交），只保留上述干员各精英阶段用到的范围"
  },

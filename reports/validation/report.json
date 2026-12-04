@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T11:18:49.286Z",
+ "generatedAt": "2026-12-04T05:05:07.607Z",
  "summary": {
   "regulation-s1": {
    "bonds": 26,
@@ -46,7 +46,7 @@
  },
  "counts": {
   "error": 0,
-  "warn": 28,
+  "warn": 25,
   "info": 155
  },
  "findings": [
@@ -75,28 +75,7 @@
    "season": "regulation-s1",
    "check": "not-cross-verified",
    "message": "single-source entity",
-   "id": "strat.band_bonus"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
    "id": "strat.band_kjerag2"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "strat.band_siracusa"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "strat.band_iberia"
   },
   {
    "level": "warn",

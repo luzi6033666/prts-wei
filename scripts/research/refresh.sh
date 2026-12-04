@@ -1,6 +1,8 @@
 #!/bin/bash
 # Scheduled refresh: PRTS pages -> crawl -> agy extraction of NEW posts -> tests -> build -> deploy -> commit/push.
-# Publishes only when every gate passes; on any failure the data files are restored and nothing is deployed.
+# Publishes only when every gate passes; on any failure the data files are restored and nothing is deployed. The one
+# exception: when refresh.py fails (agy down or signed out, a crawler error) a PRTS update fetched in the same run is
+# still tested and published on its own, and this run's posts wait for the next run.
 # usage: scripts/research/refresh.sh [--dry]    (--dry: stop after the gates, no deploy / commit)
 set -uo pipefail
 export PATH="/root/.local/node22/bin:/root/.local/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
@@ -91,8 +93,17 @@ else
   restore_prts; echo "!! PRTS fetch failed or came out short; keeping the previous version"; tail -3 /tmp/prts-fetch.log
 fi
 
-OUT=$(python3 scripts/research/refresh.py) || { echo "$OUT"; restore "refresh.py failed"; }
-echo "$OUT"
+REFRESH_OK=1
+if OUT=$(python3 scripts/research/refresh.py); then
+  echo "$OUT"
+else
+  echo "$OUT"
+  [ "$PRTS_CHANGED" = 1 ] || restore "refresh.py failed"
+  echo "!! refresh.py failed — dropping this run's posts, publishing the PRTS update alone"
+  reset_paths git "${DATA[@]}"
+  reset_paths rgit "${RAW_DATA[@]}"
+  REFRESH_OK=0; OUT=""
+fi
 NEW=$(echo "$OUT" | sed -n 's/^REFRESH new_posts=\([0-9]*\).*/\1/p' | tail -1)
 if [ "${NEW:-0}" = "0" ] && [ "$PRTS_CHANGED" = 0 ]; then
   if [ -z "$(git status --porcelain -- "${DATA[@]}")" ] && [ -z "$(rgit status --porcelain -- community/updates/state.json)" ]; then
@@ -110,7 +121,9 @@ fi
 
 # 多盟约流派: classify newly seen archetype names (agy, read-only), re-check and merge, engine lineups for new archetypes.
 # Not a gate for the 攻略动态 update: on failure only the multi-bond files go back to their committed version.
-if python3 scripts/research/multi_refresh.py && npx tsx scripts/build/build-multi-bond.ts --incremental | tail -2; then
+if [ "$REFRESH_OK" = 0 ]; then
+  echo "multi-bond skipped (refresh.py failed)"
+elif python3 scripts/research/multi_refresh.py && npx tsx scripts/build/build-multi-bond.ts --incremental | tail -2; then
   echo "multi-bond refreshed"
 else
   restore_multi; echo "!! multi-bond refresh failed; keeping the previous version"
@@ -131,5 +144,9 @@ if [ "$PRTS_CHANGED" = 1 ]; then
   [ "${NEW:-0}" = "0" ] && MSG="chore(prts): PRTS 规程页面更新 $(date +%F)，据此重建赛季数据" || MSG="$MSG；PRTS 页面更新"
 fi
 git commit -q -m "$MSG" && push
-raw_commit "chore(updates): 攻略动态增量更新 $(date +%F) 的原始语料（${NEW:-0} 篇新帖）"
+if [ "$REFRESH_OK" = 1 ]; then
+  raw_commit "chore(updates): 攻略动态增量更新 $(date +%F) 的原始语料（${NEW:-0} 篇新帖）"
+else
+  raw_commit "chore(asr): 视频语音转写 / 一图流解析 $(date +%F)（refresh.py 失败，未抽取新帖）"
+fi
 echo "===== $(date '+%F %T') published ${NEW:-0} new posts$([ "$PRTS_CHANGED" = 1 ] && echo ' + PRTS update')"
