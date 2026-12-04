@@ -6,7 +6,7 @@
   "dropped": {
    "bond": 22,
    "strategy": 8,
-   "noClaims": 50,
+   "noClaims": 52,
    "conversion": 1
   }
  },
@@ -1291,9 +1291,9 @@
   },
   {
    "id": "multi.mira_skillful.band_mech",
-   "name": "暴躁铁皮大丑流",
+   "name": "二本纯灵巧大丑",
    "aliases": [
-    "二本纯灵巧大丑"
+    "暴躁铁皮大丑流"
    ],
    "bondIds": [
     "bond.skillfulShip",
@@ -2006,9 +2006,9 @@
   },
   {
    "id": "multi.doc_skillful.band_mech",
-   "name": "灵巧二本大丑",
+   "name": "灵巧聚合森蚺流",
    "aliases": [
-    "灵巧聚合森蚺流"
+    "灵巧二本大丑"
    ],
    "bondIds": [
     "bond.skillfulShip",
@@ -3132,6 +3132,113 @@
     {
      "sourceId": "src-bili-BV1CdsS6LEks",
      "ref": "biliasr:BV1CdsS6LEks_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.siracusa_swift",
+   "name": "迅捷二本叙",
+   "aliases": [
+    "二本流迅捷叙拉古"
+   ],
+   "bondIds": [
+    "bond.siracusaShip",
+    "bond.swiftShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6539692",
+     "url": "https://www.skland.com/article?id=6539692",
+     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略",
+     "author": "白樱iridescent",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "2回合升2本停至6-7回合开二奇迹，抓奥斯塔、复奏、拉普兰德、镜匠和整备区锡人，三合一找忍冬和伺夜；6/7回合升3找安洁丽娜，8/9回合升4找山和铃兰。",
+     "quote": "2回合升2，停留至6-7回合，抓奥斯塔，复奏，拉普兰德，镜匠。三合一找忍冬，伺夜"
+    },
+    {
+     "postId": "skland:6539692",
+     "url": "https://www.skland.com/article?id=6539692",
+     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略",
+     "author": "白樱iridescent",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "1技能贝洛内目前为叙拉古最强终端；道中迅捷叠层卡优先抓W，开出6叙拉古后有妮芙可上场。",
+     "quote": "道中迅捷叠层卡w可优先抓，其余高阶叠层卡都可以考虑，6叙拉古开出后有妮芙可以上"
+    },
+    {
+     "postId": "skimg2:6537988_0",
+     "url": "https://www.skland.com/article?id=6537988",
+     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-03",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "只要叙拉古不被ban就能玩迅捷二本叙，不需带外援；洁哥带X模，斥罪与贝洛内可改1技能当终端，荒芜拉普兰德用2技能，其余默认配置。",
+     "quote": "只要叙拉古不被ban就能玩，洁哥带x模，斥罪贝洛内可改1技能当终端，荒芜拉普兰德2技能，其余都是默认配置，不需要带外援"
+    },
+    {
+     "postId": "skimg2:6537988_0",
+     "url": "https://www.skland.com/article?id=6537988",
+     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-03",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "2回合升2本，主要找复奏（可抓5至6张）、阿米娅或可露希尔玩偶及电话；电话前期缺战力可用否则留给4/5本投资人，碰出伺夜或忍冬前期就稳了。",
+     "quote": "2本主要找复奏+阿米娅/可露希尔玩偶+电话，复奏可以抓5-6张，电话看情况留，前期缺战力可以直接用，不然就留给4/5本的投资人"
+    },
+    {
+     "postId": "skimg2:6537988_0",
+     "url": "https://www.skland.com/article?id=6537988",
+     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-03",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "有铃兰或凑齐3投资人即可升5本（最迟11回合），5本优先铃兰>第三个投资人>贝洛内并碰荒拉、魔王、缪缪；无卡可碰或有3个以上阿米娅玩偶再升6本。",
+     "quote": "2回合升2本，6/7回合升3本，8/9回合升4本，有铃兰或者凑齐3投资人就可以考虑升5本，找不到最迟第11回合升本"
+    },
+    {
+     "postId": "skimg2:6537988_0",
+     "url": "https://www.skland.com/article?id=6537988",
+     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-03",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "5本铃兰对着忍冬配合投资人一回合能叠24叙拉古与24迅捷；若有W、冻河、引星棘刺、妮芙等叠迅捷卡则可对着奥斯塔拿更多刷新次数。",
+     "quote": "5本铃兰>第三个投资人>贝洛内，铃兰对着忍冬配合投资人一回合24叙拉古24迅捷，如果有W/冻河/引星棘刺/妮芙等大量叠迅捷卡可以考虑对着奥斯塔多拿刷新次数"
+    },
+    {
+     "postId": "skimg2:6537988_0",
+     "url": "https://www.skland.com/article?id=6537988",
+     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-03",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "bond_opinion",
+     "statement": "最终至少需6叙拉古2迅捷，提上限可给荒拉、贝洛内、斥罪转职，优先级为谢拉格>维多利亚>3精准，缺转职球时将缪缪放铃兰身前。",
+     "quote": "最终阵容至少是6叙拉古2迅捷，3精准看有没有转职/是不是隐藏茧（3精准魔王常态奶量足矣），2奥术看有没有荒拉和雅雅/星源"
+    }
+   ],
+   "evidence": [
+    "迅捷二本叙：流派名「迅捷二本叙」对应迅捷与叙拉古，且[skimg2:6537988_0]提到「最终阵容至少是6叙拉古2迅捷」，未提及策略。",
+    "二本流迅捷叙拉古：流派名「二本流迅捷叙拉古」对应迅捷与叙拉古，且[skland:6539692]提到「道中迅捷叠层卡w可优先抓」「6叙拉古开出后有妮芙可以上」，未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6537988",
+     "ref": "skimg2:6537988_0"
+    },
+    {
+     "sourceId": "src-skland-6539692",
+     "ref": "skland:6539692"
     }
    ]
   },
@@ -7929,6 +8036,51 @@
     {
      "sourceId": "src-skland-6535595",
      "ref": "skland:6535595"
+    }
+   ]
+  },
+  {
+   "id": "multi.siracusa_victoria",
+   "name": "维叙",
+   "aliases": [],
+   "bondIds": [
+    "bond.victoriaShip",
+    "bond.siracusaShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "bili:BV1gfktzREYH",
+     "url": "https://www.bilibili.com/video/BV1gfktzREYH",
+     "title": "【卫戍协议：规程】贾维队504叙拉古215精准164维多利亚153迅捷64奥术 2人终极冰锁+假想敌：鳍",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-05",
+     "platform": "B 站",
+     "type": "mechanic",
+     "statement": "假想敌：鳍普攻带有溅射，站位时不能把贝洛内放在带盾牌的干员旁边以免被溅射致死，纯叠层干员放角落面壁即可。",
+     "quote": "dj随便找个角落面壁就行，反正是叠层用的。忘记鱼普攻有溅射导致贝洛内被dj盾牌害死了"
+    },
+    {
+     "postId": "bili:BV1gfktzREYH",
+     "url": "https://www.bilibili.com/video/BV1gfktzREYH",
+     "title": "【卫戍协议：规程】贾维队504叙拉古215精准164维多利亚153迅捷64奥术 2人终极冰锁+假想敌：鳍",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-05",
+     "platform": "B 站",
+     "type": "operator_value",
+     "statement": "血量健康缺转职球时可把缪尔赛思放铃兰身前，或把拟态物质给缪尔赛思批量造转职球，不要急着卖掉。",
+     "quote": "T13血多应该下掉贝洛内把缪缪放铃兰身前的，或者拟态物质给缪缪批发球，太困了直接卖了"
+    }
+   ],
+   "evidence": [
+    "维叙：流派名「维叙」对应维多利亚与叙拉古，[bili:BV1gfktzREYH]仅讨论干员站位与转职球处理，未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1gfktzREYH",
+     "ref": "bili:BV1gfktzREYH"
     }
    ]
   }
