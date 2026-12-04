@@ -11,7 +11,8 @@ Usage: python3 scripts/build/build_data.py
 import json, os, re, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from traits import parse_trait
-from prts_state import PRTS_VERSION, section_fresh, numbers_agree
+from prts_state import section_fresh, numbers_agree
+import versions
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(ROOT, 'raw')
@@ -92,13 +93,14 @@ SEASONS = [
     {
         'id': 'regulation-s1', 'name': '卫戍协议·规程', 'subtitle': 'STRONGHOLD PROTOCOL: REGULATION',
         'sequence': 'Ⅰ', 'phase': 'open', 'isCurrent': True, 'server': 'CN',
-        'actId': 'act3autochess', 'versionId': 'V3_1_1',  # 2026-12-02 更新调整后的版本块（V3_1 是调整前，存档 regulation-s1-1108）
+        # 'auto': the version block in force, the block before it (what PRTS may still describe), client / data
+        # version and the date of the latest in-season update all come from the pinned game data (resolve_version);
+        # notes on an update (official announcement, maintenance hours) live in data/version-notes.json
+        'actId': 'act3autochess', 'versionId': 'auto',
         'gamedata': 'autochess_current.json', 'prts': 'guicheng_record.json',
         'gdSource': 'src-gd-kengxxiao', 'prtsSource': 'src-prts-record',
-        'dataVersion': '26-11-27-15-06-12', 'clientVersion': '2.8.01',
-        'prtsVersion': PRTS_VERSION,  # see prts_state.py
+        'dataVersion': None, 'clientVersion': None,
         'dates': {
-            'balanceUpdate': {'value': '2026-12-02T07:00:00+08:00', 'confidence': 'A', 'note': '序列Ⅰ首次更新调整。停机维护 06:00–12:00；游戏数据里调整后的版本块 V3_1_1 从 07:00 起生效', 'sources': ['src-official-6239', 'src-gd-kengxxiao']},
             'plannedOpen': {'value': '2026-11-08T16:00:00+08:00', 'confidence': 'A', 'sources': ['src-official-0787']},
             'actualOpen': {'value': '2026-11-08T17:45:00+08:00', 'confidence': 'B', 'note': '服务器延迟开启；时刻取自官网维护结束公告的列表时间，正文无具体时刻', 'sources': ['src-official-0786', 'src-official-5197']},
             'seasonEnd': {'value': '2027-11-07T03:59:00+08:00', 'confidence': 'C', 'note': '只见于 PRTS 活动信息模板，官方没公布；游戏数据里的结束时间是 2099 年，只是常驻活动的占位值', 'sources': ['src-prts-main']},
@@ -146,11 +148,12 @@ if os.path.exists(_SUB):  # pinned subset committed with the repo (see _meta ins
     RANGES = _t.get('range_table', {})
     PATCH = _t.get('char_patch_table', {})
 else:  # full tables downloaded by scripts/extract_autochess.py into AGD_CACHE
-    ct = jload(os.path.join(CACHE, '6f63c14e27_character_table.json'))
-    st = jload(os.path.join(CACHE, '6f63c14e27_skill_table.json'))
-    ue = jload(os.path.join(CACHE, '6f63c14e27_uniequip_table.json'))['equipDict']
-    RANGES = jload(os.path.join(CACHE, '6f63c14e27_range_table.json'))
-    PATCH = jload(os.path.join(CACHE, '6f63c14e27_char_patch_table.json'))['patchChars']
+    _c = jload(os.path.join(RAW, 'gamedata', 'autochess_current.json'))['_meta']['commit'][:10]   # the pinned commit
+    ct = jload(os.path.join(CACHE, _c + '_character_table.json'))
+    st = jload(os.path.join(CACHE, _c + '_skill_table.json'))
+    ue = jload(os.path.join(CACHE, _c + '_uniequip_table.json'))['equipDict']
+    RANGES = jload(os.path.join(CACHE, _c + '_range_table.json'))
+    PATCH = jload(os.path.join(CACHE, _c + '_char_patch_table.json'))['patchChars']
 
 
 def char_info(char_id, tmpl_id):
@@ -184,8 +187,33 @@ def skill_info(c, idx, level):
 PHASE_NUM = {'PHASE_0': 0, 'PHASE_1': 1, 'PHASE_2': 2}
 
 
+def resolve_version(S, gd_all):
+    """Fill in a season defined with versionId 'auto' from its game data (scripts/build/versions.py): the block in force,
+    the block before it, every block that has started (season.json versions[], used to tell which guides predate an
+    update), client / data version from the upstream commit message, and dates.balanceUpdate = the start of the block
+    in force when it is not the first one. data/version-notes.json adds what the game data does not say."""
+    if S.get('versionId') != 'auto':
+        return S
+    cur, prev = versions.current(gd_all), versions.previous(gd_all)
+    client, data = versions.client_versions(gd_all)
+    if not client or not data:
+        raise SystemExit(f"{S['id']}: the pinned game data does not record its client / data version (_meta.commit_message)")
+    notes = (jload(os.path.join(OUT, 'version-notes.json')) if os.path.exists(os.path.join(OUT, 'version-notes.json')) else {}).get(S['id'], {})
+    vs = [{**v, **{k: notes[v['id']][k] for k in ('note', 'sources') if k in notes.get(v['id'], {})}} for v in versions.season_versions(gd_all)]
+    dates = dict(S['dates'])
+    if prev:
+        n = notes.get(cur['id'], {})
+        dates['balanceUpdate'] = {'value': cur['from'], 'confidence': 'A' if n.get('sources') else 'B',
+                                  'note': n.get('note') or f"游戏数据里的版本块 {cur['id']} 从这时起生效",
+                                  'sources': n.get('sources') or [S['gdSource']]}
+    up = versions.upcoming(gd_all)
+    return {**S, 'versionId': cur['id'], 'prtsVersion': prev['id'] if prev else None, 'clientVersion': client, 'dataVersion': data,
+            'versions': vs, 'dates': dates, **({'upcoming': [{'id': b['id'], 'from': b['from']} for b in up]} if up else {})}
+
+
 def build_season(S):
     gd_all = jload(os.path.join(RAW, 'gamedata', S['gamedata']))
+    S = resolve_version(S, gd_all)
     G = gd_all.get('global')
     if isinstance(G, str):  # act1 file points to the shared global block saved with act2
         G = jload(os.path.join(RAW, 'gamedata', 'autochess_mengyue_act2autochess.json'))['global']
@@ -629,7 +657,7 @@ def main():
     listed += [x for x in archives if x not in listed]
     entry = lambda s: {'id': s['id'], 'name': s['name'], 'sequence': s['sequence'], 'phase': s['phase'], 'isCurrent': s['isCurrent'],
                        'dataVersion': s['dataVersion'], 'counts': s['counts'], **({'label': s['archive']['label']} if s.get('archive') else {})}
-    jdump({'current': 'regulation-s1', 'generatedAt': VERIFIED_AT, 'seasons': [entry(s) for s in listed]},
+    jdump({'current': next(s['id'] for s in SEASONS if s['isCurrent']), 'generatedAt': VERIFIED_AT, 'seasons': [entry(s) for s in listed]},
           os.path.join(OUT, 'index.json'))
     for s in built:
         print(s['id'], s['counts'], 'issues:', len(s['buildIssues']))

@@ -37,7 +37,7 @@ export default function Page() {
             <tbody>{(['A', 'B', 'C', 'D'] as Confidence[]).map((c) => <tr key={c} data-grade={c}><td><GradeLetter c={c} /></td><td>{CONF_DESC[c].replace(/^.级：/, '')}</td><td className="text-xs text-muted">{APPLIES[c]}</td><td className="text-xs">{SHOWN[c]}</td></tr>)}</tbody>
           </table>
         </TableWrap>
-        <p className="mt-2 text-xs text-muted">独立性说明：PRTS 与 SquadPool 数据同源（版本 26-11-06-12-56-09）。交叉一致只能说明提取无误，不代表游戏实测行为，因此解包最高记为 B 级。</p>
+        <p className="mt-2 text-xs text-muted">独立性说明：PRTS 与 SquadPool 的数据同出一源（2026-11-12 核对时两者都是解包 26-11-06-12-56-09 版本）。交叉一致只能说明提取无误，不代表游戏实测行为，因此解包最高记为 B 级。</p>
         <p className="mt-1 text-xs text-muted">分级字母仅供本页核对。图鉴默认是游戏数据，攻略区默认是玩家经验与推算，例外情况才会特别标注。</p>
       </Section>
       {communityCount > 0 && (

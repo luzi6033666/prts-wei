@@ -10,12 +10,15 @@
 #                                from the worktree's build. Run `check` first.
 #
 # Edits reach the worktree the same way as before, only into this directory instead of the main checkout.
+# The version update workflow (scripts/build/version_update.py) runs the same commands in its own checkout:
+# UI_WORKTREE=/root/prts-wei-ver UI_PORT=8767, and UI_LOCK_HELD=1 when it already holds the refresh lock.
 set -euo pipefail
 export PATH="/root/.local/node22/bin:$PATH"
 MAIN=${PRTS_MAIN:-/root/prts-wei}            # the checkout the refresh runs in (also when called from the worktree copy)
 WT=${UI_WORKTREE:-/root/prts-wei-ui}
 LOCK="$HOME/.local/state/protocol-lab/refresh.lock"
-PORT=8766
+PORT=${UI_PORT:-8766}
+TAG=$(basename "$WT")                       # log names: /tmp/<worktree>-build.log …
 
 case "${1:-}" in
   setup)
@@ -28,16 +31,16 @@ case "${1:-}" in
     ;;
   reset)
     git -C "$WT" reset -q --hard
-    git -C "$WT" clean -qfd -- src scripts tests public data
+    git -C "$WT" clean -qfd -- src scripts tests public data raw/gamedata reports
     git -C "$WT" checkout -q --detach "$(git -C "$MAIN" rev-parse HEAD)"
     echo "worktree at $(git -C "$WT" log --oneline -1)"
     ;;
   check)
     cd "$WT"
     npx tsc --noEmit -p .
-    npm run build > /tmp/ui-wt-build.log 2>&1 || { tail -30 /tmp/ui-wt-build.log; exit 1; }
-    npx vitest run > /tmp/ui-wt-vitest.log 2>&1 || { tail -30 /tmp/ui-wt-vitest.log; exit 1; }
-    npm run -s test:py > /tmp/ui-wt-py.log 2>&1 || { tail -30 /tmp/ui-wt-py.log; exit 1; }
+    npm run build > /tmp/$TAG-build.log 2>&1 || { tail -30 /tmp/$TAG-build.log; exit 1; }
+    npx vitest run > /tmp/$TAG-vitest.log 2>&1 || { tail -30 /tmp/$TAG-vitest.log; exit 1; }
+    npm run -s test:py > /tmp/$TAG-py.log 2>&1 || { tail -30 /tmp/$TAG-py.log; exit 1; }
     # /tmp is wiped on reboot: put back the headless browser's NSS libraries and playwright-core (no system install)
     [ -e /tmp/chromelibs/root/usr/lib/x86_64-linux-gnu/libnss3.so ] || (mkdir -p /tmp/chromelibs /tmp/pwlibs && cd /tmp/chromelibs \
       && apt-get download libnss3 libnspr4 > /dev/null && for d in *.deb; do dpkg -x "$d" root; done)
@@ -45,8 +48,8 @@ case "${1:-}" in
     ss -ltn | grep -q ":$PORT " || setsid -f python3 -m http.server "$PORT" --directory "$WT/out" > /dev/null 2>&1 < /dev/null
     sleep 1
     BASE_URL="http://127.0.0.1:$PORT" LD_LIBRARY_PATH=/tmp/chromelibs/root/usr/lib/x86_64-linux-gnu:/tmp/pwlibs/root/usr/lib/x86_64-linux-gnu \
-      npm run -s test:e2e > /tmp/ui-wt-e2e.log 2>&1 || { tail -12 /tmp/ui-wt-e2e.log; exit 1; }
-    tail -1 /tmp/ui-wt-e2e.log
+      npm run -s test:e2e > /tmp/$TAG-e2e.log 2>&1 || { tail -12 /tmp/$TAG-e2e.log; exit 1; }
+    tail -1 /tmp/$TAG-e2e.log
     echo "check OK"
     ;;
   land)
@@ -55,6 +58,16 @@ case "${1:-}" in
     git add -A src scripts tests public data raw DESIGN.md package.json reports .github README.md LICENSE NOTICE.md .gitignore docs 2>/dev/null || true  # raw: game data / PRTS pins (the corpus links are ignored)
     git commit -q -m "$MSG"
     SHA=$(git rev-parse HEAD)
+    if [ -n "${UI_LOCK_HELD:-}" ]; then
+      # the caller holds the refresh lock and built on the main checkout's HEAD: nothing can have moved
+      git merge-base --is-ancestor "$(git -C "$MAIN" rev-parse HEAD)" "$SHA" || { echo "main checkout moved under a held lock?"; exit 1; }
+      [ -z "$(git -C "$MAIN" status --porcelain -- src scripts tests package.json)" ] || { echo "main checkout has uncommitted source changes"; exit 1; }
+      git -C "$MAIN" merge -q --ff-only "$SHA"
+      git -C "$MAIN" push -q origin HEAD
+      npm run deploy
+      echo "landed $(git -C "$MAIN" log --oneline -1)"
+      exit 0
+    fi
     exec 9>"$LOCK"
     while :; do
       BASE=$(git -C "$MAIN" rev-parse HEAD)

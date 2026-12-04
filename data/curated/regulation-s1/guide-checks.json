@@ -5,7 +5,8 @@
     "verdicts": {
       "矛盾": "游戏数据与这句说法不符",
       "无数据支持": "客户端数据与 PRTS 页面里查不到，无法核实"
-    }
+    },
+    "asOf": "asOf：这条核对最后一次按哪个版本块的游戏数据做（scripts/build/review_state.py 在版本调整后列出要重核的条目）"
   },
   "items": [
     {
@@ -33,7 +34,8 @@
           "sourceId": "src-prts-record",
           "ref": "bond.indomShip"
         }
-      ]
+      ],
+      "asOf": "V3_1_1"
     },
     {
       "id": "chk.mira-325",
@@ -59,7 +61,8 @@
           "sourceId": "src-prts-record",
           "ref": "bond.miraShip"
         }
-      ]
+      ],
+      "asOf": "V3_1_1"
     },
     {
       "id": "chk.gold-99",
@@ -83,7 +86,8 @@
           "sourceId": "src-prts-help",
           "ref": "“COST上限：99”指部署费用"
         }
-      ]
+      ],
+      "asOf": "V3_1_1"
     },
     {
       "id": "chk.acrbot",
@@ -120,7 +124,8 @@
           "sourceId": "src-prts-record",
           "ref": "strat.band_mech"
         }
-      ]
+      ],
+      "asOf": "V3_1_1"
     }
   ]
 }

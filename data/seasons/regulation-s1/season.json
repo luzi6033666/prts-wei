@@ -10,17 +10,7 @@
  "versionId": "V3_1_1",
  "dataVersion": "26-11-27-15-06-12",
  "clientVersion": "2.8.01",
- "prtsVersion": "V3_1",
  "dates": {
-  "balanceUpdate": {
-   "value": "2026-12-02T07:00:00+08:00",
-   "confidence": "A",
-   "note": "序列Ⅰ首次更新调整。停机维护 06:00–12:00；游戏数据里调整后的版本块 V3_1_1 从 07:00 起生效",
-   "sources": [
-    "src-official-6239",
-    "src-gd-kengxxiao"
-   ]
-  },
   "plannedOpen": {
    "value": "2026-11-08T16:00:00+08:00",
    "confidence": "A",
@@ -64,8 +54,37 @@
    "confidence": null,
    "note": "未公布",
    "sources": []
+  },
+  "balanceUpdate": {
+   "value": "2026-12-02T07:00:00+08:00",
+   "confidence": "A",
+   "note": "序列Ⅰ首次更新调整。停机维护 06:00–12:00；游戏数据里调整后的版本块 V3_1_1 从 07:00 起生效",
+   "sources": [
+    "src-official-6239",
+    "src-gd-kengxxiao"
+   ]
   }
  },
+ "prtsVersion": "V3_1",
+ "versions": [
+  {
+   "id": "V3_1",
+   "from": "2026-11-08T16:00:00+08:00",
+   "until": "2026-12-02T06:59:59+08:00",
+   "label": "开放"
+  },
+  {
+   "id": "V3_1_1",
+   "from": "2026-12-02T07:00:00+08:00",
+   "until": null,
+   "label": "12.02 调整",
+   "note": "序列Ⅰ首次更新调整。停机维护 06:00–12:00；游戏数据里调整后的版本块 V3_1_1 从 07:00 起生效",
+   "sources": [
+    "src-official-6239",
+    "src-gd-kengxxiao"
+   ]
+  }
+ ],
  "constants": {
   "maxBoard": 8,
   "maxDeck": 10,

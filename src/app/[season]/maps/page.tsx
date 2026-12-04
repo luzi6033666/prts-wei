@@ -45,7 +45,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
           </a>
         ))}
       </div>
-      <p className="mt-4 text-xs text-dim">每局按权重从这个模式的候选战场里抽一张（目前每张权重都是 50）。每张战场的 3 个场地各在什么情况下用，游戏数据里没写，未知。</p>
+      <p className="mt-4 text-xs text-dim">每局按权重从这个模式的候选战场里抽一张（{sameWeight ? `目前每张权重都是 ${maps[0].weight}` : '各张权重不同，卡片上标了各自的权重'}）。每张战场的 3 个场地各在什么情况下用，游戏数据里没写，未知。</p>
     </div>
   );
 }

@@ -55,6 +55,19 @@ export function archivesOf(season: string): string[] {
   return getIndex().seasons.filter((s) => s.id !== season && loadSeason(s.id).season.archive?.of === season).map((s) => s.id);
 }
 
+/** a version block id (V3_1_1) → its season, label and whether it is the season's first block. Research entries name
+ *  the block whose game data they were checked against (mechanics.json asOf). */
+let blockCache: Map<string, { seasonId: string; label: string; first: boolean }> | null = null;
+export function versionBlockInfo(id: string | null | undefined): { seasonId: string; label: string; first: boolean } | null {
+  if (!blockCache) {
+    blockCache = new Map();
+    for (const s of getIndex().seasons) {
+      (loadSeason(s.id).season.versions ?? []).forEach((v, i) => { if (!blockCache!.has(v.id)) blockCache!.set(v.id, { seasonId: s.id, label: v.label, first: i === 0 }); });
+    }
+  }
+  return id ? blockCache.get(id) ?? null : null;
+}
+
 export function loadCurrent(): SeasonData {
   return loadSeason(getIndex().current);
 }

@@ -167,6 +167,7 @@ export function resolveTargets(c: TraitComponent, ownerId: string | null, ctx: S
     case 'self_and_behind': return [...new Set([...own, ...(behind ? ctx.opBonds(behind) : [])])];
     case 'self_and_summoned': return own;
     case 'all_active_core': return [...ctx.activeBondIds].filter((b) => ctx.bonds.get(b)?.kind === 'core');
+    case 'all_active_additional': return [...ctx.activeBondIds].filter((b) => ctx.bonds.get(b)?.kind === 'additional');
     case 'all_active': return [...ctx.activeBondIds];
     case 'most_layers': return ctx.mostLayersBondId ? [ctx.mostLayersBondId] : [];
     case 'deck_each': case 'target_unit_bonds': case 'random_unit_bonds': return [];

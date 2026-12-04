@@ -6,7 +6,9 @@ import { BondChip } from '@/components/BondChip';
 import { Thumb } from '@/components/Thumb';
 import { OpLink, names } from '@/components/analysis/common';
 import { GameText, Missing, PageHead, Prov, Section, TechText } from '@/components/ui';
+import { getSources } from '@/lib/data';
 import { href } from '@/lib/format';
+import { currentBlock } from '@/lib/versions';
 import { getView, seasonParams } from '@/lib/view';
 import { enemyHref } from '@/lib/enemies';
 
@@ -54,7 +56,9 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const bonds = k('bonds').changed;
   const ops = k('operators');
   const label = c.archive?.label ?? '旧版本';
-  const official = d.season.dates.balanceUpdate?.sources?.includes('src-official-6239') ? 'https://ak.hypergryph.com/news/6239' : null;
+  // the announcement of the block in force (data/version-notes.json → season.versions[].sources), not a hard-coded post
+  const blockSources = currentBlock(d.season)?.sources ?? d.season.dates.balanceUpdate?.sources ?? [];
+  const official = getSources().find((x) => x.id.startsWith('src-official') && blockSources.includes(x.id))?.url ?? null;
   return (
     <div>
       <PageHead kicker="WIKI · 版本变化" title={(c.archive?.label.match(/（(.+?)调整前）/)?.[1].trim() ?? '') + ' 更新调整：改了什么'}

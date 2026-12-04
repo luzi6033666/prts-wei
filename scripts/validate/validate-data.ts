@@ -99,6 +99,20 @@ for (const { id: sid } of index.seasons) {
     if (!o.trait.base) add('error', sid, 'missing-effect', 'operator has no trait text', o.id);
     if (['持续叠加', '单次叠加'].includes(o.trait.type ?? '') && !o.trait.components.base.some((c) => /layers|stack|grant_trait|bond_enhance/.test(c.kind)))
       add('warn', sid, 'trait-unparsed', 'stacking trait without parsed stacking component', o.id);
+    // A new or reworded trait the parser does not understand must not reach the calculators as “no effect” (镜匠, 12.02).
+    // An error in the season in force; archived seasons keep the data of their time, so there it is only a warning.
+    // A trait that names no bond and no layers (攻击无人机敌人时攻击力提升至150%) is combat-only: the parser has nothing to take.
+    const lvl = sid === index.current ? 'error' : 'warn';
+    for (const st of ['base', 'elite'] as const) {
+      const text = o.trait[st];
+      if (!text) continue;
+      const comps = o.trait.components[st];
+      const own = text.replace(/“[^”]*”/g, '');   // quoted text is a trait granted to another unit (华法琳)
+      if (!comps.length && /层数|叠加|盟约/.test(own)) add(lvl, sid, 'trait-unparsed', `${st} trait names bonds or layers but parsed to no component: ${text}`, o.id);
+      else if (!comps.length) add('info', sid, 'trait-combat-only', `${st} trait parsed to no component (combat-only?): ${text}`, o.id);
+      else if (/层数\+\d/.test(own) && !comps.some((c) => c.kind === 'add_layers' || c.kind === 'convert_temp_layers'))
+        add(lvl, sid, 'trait-unparsed', `${st} trait raises layers but no layer component was parsed: ${text}`, o.id);
+    }
     if (!o.gameSkill.base?.name) add('warn', sid, 'missing-skill', 'original game skill not resolved', o.id);
   }
   for (const s of strats) if (!s.effect) add('error', sid, 'missing-effect', 'strategy has no effect', s.id);
@@ -211,6 +225,17 @@ for (const { id: sid } of index.seasons) {
       for (const ru of D.rules) for (const x of ru.sources) if (!sourceIds.has(x.sourceId)) add('error', sid, 'unknown-source', `source ${x.sourceId} not registered`, 'diy-rule.' + ru.id);
       for (const sl of D.slots) for (const x of sl.sources) if (!sourceIds.has(x.sourceId)) add('error', sid, 'unknown-source', `source ${x.sourceId} not registered`, sl.chessId);
       for (const m of D._meta.issues) add('warn', sid, 'diy-build-issue', m);
+    }
+  }
+
+  // Research checked against the game data names the version block it was checked against (mechanics.json asOf). In the
+  // season in force a block must be one of the season's; after an update, review_state.py lists the entries to re-check.
+  const mechPath = path.join(DATA, 'curated', sid, 'mechanics.json');
+  if (fs.existsSync(mechPath) && sid === index.current) {
+    const blocks = new Set(((read('seasons', sid, 'season.json') as { versions?: { id: string }[] }).versions ?? []).map((v) => v.id));
+    for (const it of (JSON.parse(fs.readFileSync(mechPath, 'utf8')) as { items: { id: string; asOf?: string }[] }).items) {
+      if (!it.asOf) add('error', sid, 'mechanics-asof', 'mechanics entry does not say which version block it was checked against (asOf)', it.id);
+      else if (blocks.size && !blocks.has(it.asOf)) add('error', sid, 'mechanics-asof', `asOf ${it.asOf} is not a version block of this season`, it.id);
     }
   }
 

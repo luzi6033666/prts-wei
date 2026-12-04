@@ -103,7 +103,7 @@ def stack_components(line):
            (r'当前(?:已)?激活且层数最多的盟约', 'most_layers'),
            (r'随机一个已激活的盟约', 'random_unit_bonds'),
            (r'自身及被召唤干员已激活的盟约', 'self_and_summoned'), (r'整备区每名干员已激活的盟约', 'deck_each'),
-           (r'当前已激活且层数最多的盟约', 'most_layers'), (r'已激活的核心盟约', 'all_active_core'),
+           (r'当前已激活且层数最多的盟约', 'most_layers'), (r'已激活的核心盟约', 'all_active_core'), (r'已激活的附加盟约', 'all_active_additional'),
            (r'自身已激活的盟约', 'self_bonds'), (r'自身所属已激活盟约', 'self_bonds'), (r'自身所属盟约', 'self_bonds'),
            (r'携带者所属的已激活盟约', 'carrier_bonds'), (r'携带者所属盟约', 'carrier_bonds'),
            (r'该干员已激活的所有盟约', 'target_unit_bonds'), (r'所有已激活盟约', 'all_active'),
@@ -173,7 +173,9 @@ def parse_trait(text):
     if not text:
         return []
     out = []
-    lines = [l.strip(' ；;') for l in re.split(r'\n|；\s*\n', text) if l.strip(' ；;')]
+    # a new clause starts at a line break, or at “；” followed by the next trigger tag (哈洛德, 12.02:
+    # “<获得时>自身所属盟约层数+4（无需激活盟约）；<战斗中>…”) — merging them would give the on-gain part in_battle too
+    lines = [l.strip(' ；;') for l in re.split(r'\n|；\s*\n|；\s*(?=<)', text) if l.strip(' ；;')]
     # merge "（晋升为精锐状态时…）" note lines into the previous one
     merged = []
     for l in lines:

@@ -34,10 +34,11 @@ def jdump(obj, p):
 
 
 AC = jload(RAW, 'gamedata', 'autochess_current.json')
-# the newest version block (V3_1 until 2026-12-02, then V3_1_1); older blocks stay in the file unchanged
-VER = max(AC['global']['versionInfoDict'].values(), key=lambda v: v['sortId'])['versionId']
-S = AC['season'][VER]
+# the version block in force (V3_1 until 2026-12-02, then V3_1_1; versions.py); older blocks stay in the file unchanged
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import versions  # noqa: E402
+VER = versions.current(AC)['id']
+S = AC['season'][VER]
 from prts_state import PRTS_VERSION
 # the version block before the latest update: where PRTS still shows its HP, PRTS has not caught up (not a mismatch)
 SO = AC['season'].get(PRTS_VERSION) if PRTS_VERSION and PRTS_VERSION != VER else None

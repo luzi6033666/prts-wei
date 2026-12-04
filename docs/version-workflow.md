@@ -1,0 +1,91 @@
+# 版本更新流程
+
+游戏随时会改数值和文本。2026-12-02 序列Ⅰ的更新调整导入后，数据本身是新的，但下面这些地方还停在调整前，没有一个测试报错：
+
+- 代码里的规则：特质解析没认出镜匠的“已激活的附加盟约”，引擎还只给凛御银灰身前的单位加上限；
+- 考据：mechanics.json 里 5 个盟约的 6 人效果还是旧数值；
+- 页面上写死的事实：“权重都是 50”“143 名干员”“版本 26-11-06…”；
+- 玩家攻略：调整前写的打法照样当成现行打法展示。
+
+这份文档写的是现在怎么防住这些。
+
+## 跟着版本走的东西，各由什么管
+
+| 东西 | 例子 | 怎么跟上新版本 | 漏了会怎样 |
+|---|---|---|---|
+| 游戏数据 | 盟约效果、特质、价格、权重、领袖生命 | `npm run build:data` 从解包重建，版本块由 `scripts/build/versions.py` 按时间推出 | — |
+| 代码里的游戏知识 | `traits.py` 的句式、`src/engine` 里点名盟约 / 干员的规则 | 审核闸门（下一节）把改了的实体和点名它的代码行一起列出来 | 构建失败 |
+| B 级考据 | `data/curated/<赛季>/mechanics.json`、`guide-checks.json` | 同上：点名改动实体的条目会列进报告；核对后把 `asOf` 改成新版本块 | 构建失败；`asOf` 缺失或不是本赛季的版本块，校验报错 |
+| D 级玩家内容 | 多盟约流派、社区流派、道中运营、大盟约搭配、攻略动态 | 按引用帖子的发帖日期自动判断写于哪个版本（`src/lib/eras.ts`），页顶写明多少条是调整前的，逐条标“调整前” | 不会漏：版本块一变，标注自动出现 |
+| 页面上的数量和版本号 | 干员数、权重、组合数、数据版本 | 一律从数据算；`scripts/build/test_page_facts.py` 拦住写死的数字 | 测试失败 |
+
+## 审核闸门
+
+`scripts/build/review_state.py` 把每个盟约、干员、策略、装备、模式、领袖、敌人、战场、自选候选和赛季规则在上次审核时的游戏字段存在 `data/reviews/<赛季>.json`。`npm run build` 的 prebuild 会跑 `check`：游戏数据和审核时不一样，构建就失败，什么都发不出去。
+
+```bash
+python3 scripts/build/review_state.py check
+python3 scripts/build/review_state.py report --out reports/version-review/x.md
+python3 scripts/build/review_state.py accept --auto
+python3 scripts/build/review_state.py accept bond.xxx op.char_xxx --note "核对了什么"
+```
+
+- `report` 列出每处改动的前后文本、特质解析前后的结果，以及点名它的代码行和考据条目（带 `asOf`）。
+- `accept --auto` 只收“只改数字、代码和考据都没点名”的改动，这类改动页面按数据通用地读，不用人看。
+- 其余的要人看：改代码或考据，再带说明 accept。文本改了的、赛季规则改了的，一律要人看。
+
+PRTS 的文字不进闸门（它每天都在变，由 `scripts/build/prts_state.py` 处理），所以每日刷新不会被它卡住。
+
+## 自动流程
+
+cron 每 2 小时跑一次：
+
+```
+40 */2 * * *  flock -n …/refresh.lock gamedata_watch.py; version_update.py run
+```
+
+1. `scripts/research/gamedata_watch.py` 比对 Kengxxiao/ArknightsGameData 的最新提交和站上钉住的提交，范围是本赛季活动块、版本时间表（`autoChessData.versionInfoDict`）、本赛季干员和相关 buff 模板。结果写进 `raw/gamedata/upstream_check.json`。
+2. `scripts/build/version_update.py run` 在下面两种情况下开工：上游有没审核过的差异；或者钉住的数据里提前公布的版本块已经开始，站上还显示旧的那个。它在独立的检出 `/root/prts-wei-ver` 里干活，不碰每日刷新用的主检出：
+   1. 版本块要换时，先把站上现有数据存档成 `<赛季>-<旧版本块开始日 MMDD>`（`archive_season.py`），解包来源另记一条指向旧提交；
+   2. 钉到新提交（`refresh_gamedata.py`），更新 `data/sources.json` 的解包来源；
+   3. `build:data`、`validate:data`；
+   4. 写审核报告到 `reports/version-review/<赛季>-<提交>-<版本块>.md`，再 `accept --auto`；
+   5. 闸门干净：`build:multi` 全量重算、`ui_worktree.sh check`、land（提交、推送、部署）。版本块换了的话，提示条改成“已更新”并链到版本变化页。
+   6. 闸门不干净：检出原样留着等人核对，状态记为 waiting-review，发一次告警；版本块换了的话，主检出上挂“数据待更新”提示并部署。
+3. 某一步失败会在下一轮重试，连续失败 3 次才告警，之后要 `run --force` 才会再试。上游赛季活动块整个消失或出现（新赛季），只告警，不自动处理（走 deploy.md 的“数据更新流程”）。
+
+状态在 `~/.local/state/protocol-lab/version_update.json`，日志在同目录的 `version_update.log`。`python3 scripts/build/version_update.py status` 一次列出站上显示的版本块、钉住的提交、上游情况、上一次运行的状态和主检出的闸门。
+
+告警由 `scripts/ops/alert.py` 发：同一件事只发一次，恢复时发一条“已恢复”。默认只写 `~/.local/state/protocol-lab/alerts.log`；环境里有 `PRTS_ALERT_TG_TOKEN` 和 `PRTS_ALERT_TG_CHAT`（放在 secrets.env）时同时发 Telegram。
+
+## 人工核对（waiting-review 之后）
+
+在 `/root/prts-wei-ver` 里：
+
+1. 读报告。每条“要人看”的改动，对照游戏原文：
+   - 特质或效果的句式变了：看 `traits.py` 的解析结果对不对，不对就改解析，`validate:data` 会把没解析出组件、却提到层数或盟约的特质报成错误；
+   - 点名它的引擎规则：按新文本改，补测试；
+   - 点名它的考据条目：按新数据重写结论和来源，`asOf` 改成新版本块 id（页面上会显示“按 MM.DD 调整核对”）；
+   - 新增的干员：确认头像缩略图（`scripts/build/fetch_assets.mjs`）和外号。
+2. `review_state.py accept <id…> --note "…"`，直到 `check` 干净。
+3. `python3 scripts/build/version_update.py resume`：把检出变基到主检出最新的提交上（每日刷新这期间提交的帖子和 PRTS 文本一起带上），重建数据，再过一遍闸门、`build:multi`、全部检查，然后 land、部署，提示条改成“已更新”。
+4. 官方公告逐条对一遍版本变化页（`/<赛季>/changes/`）。提示条过一段时间手动删掉。
+
+不要这次更新了：`version_update.py abandon`（站上的“数据待更新”提示要手动删）。
+
+## 写新代码时
+
+- 页面上的数量、权重、版本号从数据算，不写进文案。确实要写某个时间点的事实，写明“YYYY-MM-DD 核对时”。
+- 引擎里点名某个盟约或干员的规则，闸门会靠 id 和名字找到它；别用拼音缩写之类找不到的写法另起名字。
+- 新的玩家内容列表：条目里带 `sourceId` / `postId` / `date`，页面用 `PreUpdateNote`（传 `items`）和 `VersionChip` 标出调整前的条目。
+- 新的 B 级考据条目要带 `asOf`。
+
+## 检查清单
+
+```bash
+python3 scripts/build/version_update.py status
+python3 scripts/build/version_update.py rehearse           # 用现有数据把 1–4 步走一遍，不发布
+npm run -s validate:data && npm run -s check:versions
+npx vitest run tests/versions.test.ts
+python3 -m unittest scripts/build/test_version_update.py scripts/build/test_review_state.py scripts/build/test_page_facts.py
+```

@@ -1,4 +1,6 @@
 import PreUpdateNote from '@/components/PreUpdateNote';
+import { VersionChip } from '@/components/VersionChip';
+import { eraOfItem, updateLabel } from '@/lib/eras';
 import type { Metadata } from 'next';
 import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { names } from '@/components/analysis/common';
@@ -16,6 +18,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   if (!f) return (<div><PageHead kicker="GUIDES" title="道中运营" />
       <PreUpdateNote season={season} /><Missing reason="该赛季没有收录社区语料" /></div>);
   const { bond } = names(season);
+  const update = updateLabel(season);
   const egir = bond.get(EGIR_BOND);
   return (
     <div>
@@ -24,6 +27,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         title="道中运营"
         sub={<GuideZoneNote kinds={['exp']}>玩家经验，没实测过。每个流派四件事：几本停几回合、每阶段抓谁、最终阵容、最终站位。取自 {f.archetypes.length} 篇整理攻略，共 {f.quoteCount} 条逐字引文；语料没说的标未知</GuideZoneNote>}
       />
+      <PreUpdateNote season={season} items={f.archetypes} what="个流派" chips />
       <Section title="按流派查看" note="“节奏”列是各阶段的回合与本数，点流派名看每一阶段做什么">
         <div className="overflow-x-auto">
           <table className="tbl tbl-stack sm:min-w-[720px]" id="run-table">
@@ -33,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
                 const ops = a.finalLineup?.operators ?? [];
                 return (
                   <tr key={a.archetypeId} data-run={a.archetypeId}>
-                    <td className="sm:whitespace-nowrap"><a className="lnk" href={runHref(season, a.archetypeId)}>{a.name}</a></td>
+                    <td className="sm:whitespace-nowrap"><a className="lnk" href={runHref(season, a.archetypeId)}>{a.name}</a> <VersionChip era={eraOfItem(season, a)} label={update} /></td>
                     <td data-label="节奏" className="text-xs text-muted">{a.stayRounds.length ? a.stayRounds.map((s) => s.when).join(' → ') : <Missing reason="未知" />}</td>
                     <td data-label="最终阵容" className="text-xs">{ops.length ? ops.join('、') : <Missing reason="未知" />}</td>
                     <td data-label="语料没说" className="text-xs text-dim" title={a.unknown.join('\n') || undefined}>{a.unknown.length ? a.unknown.map((u) => u.split('：')[0]).join('、') : '—'}</td>

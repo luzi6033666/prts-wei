@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BondChip } from './BondChip';
 import { FilterBar, ResultCount, SearchBox, Select, includesCI } from './filters';
+import { VersionChip, type ChipEra } from './VersionChip';
 
 export interface CommunityRow {
   id: string; href: string; name: string; aliases: string[];
@@ -10,6 +11,8 @@ export interface CommunityRow {
   strategies: { id: string; name: string; img: string | null }[];
   bondIds: string[]; bondSrc: string; notModelled: string[];
   claims: number; sources: number; agreement: string | null;
+  /** where the archetype's sources stand against the latest balance update (src/lib/eras.ts) */
+  era: ChipEra;
 }
 
 const FIRST = 12;
@@ -22,7 +25,7 @@ function countBy(items: CommunityRow[], get: (it: CommunityRow) => string[]): [s
 }
 
 /** 社区流派 list: one list filterable by strategy (分队) or bond, instead of a table plus a per-strategy index. */
-export default function CommunityBrowser({ season, items, bonds }: { season: string; items: CommunityRow[]; bonds: Record<string, { n: string; k: string }> }) {
+export default function CommunityBrowser({ season, items, bonds, update = null }: { season: string; items: CommunityRow[]; bonds: Record<string, { n: string; k: string }>; update?: string | null }) {
   const [strat, setStrat] = useState('');
   const [bond, setBond] = useState('');
   const [q, setQ] = useState('');
@@ -74,6 +77,7 @@ export default function CommunityBrowser({ season, items, bonds }: { season: str
                     <span className="text-[15px] font-medium text-ink group-hover:text-accent">{it.name}</span>
                     {it.guide === 'guide' && <span className="tg a" title="已整理成完整攻略">攻略</span>}
                     {it.guide === 'partial' && <span className="tg y" title="来源或章节不足，达不到成套攻略的标准，只能当作打法线索参考">线索 / 不完整</span>}
+                    <VersionChip era={it.era} label={update} />
                     <span className="num ml-auto text-xs text-muted">{it.claims} 条结论 · {it.sources} 个来源</span>
                   </span>
                   {it.strategies.length > 0 && (

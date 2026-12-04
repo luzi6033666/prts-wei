@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { MECH_STATUS, MechList, asMechFile } from '@/components/MechanicsBlock';
 import { Missing, PageHead, Panel, Section } from '@/components/ui';
 import { getIndex } from '@/lib/data';
+import { loadDerived } from '@/lib/derived';
 import { loadMechanics } from '@/lib/view';
 
 export const metadata: Metadata = { title: '方法说明' };
 
 export default function Page() {
   const season = getIndex().current;
+  const pairCount = loadDerived(season)?.pairs.length;
   const mf = asMechFile(loadMechanics(season));
   const general = mf ? mf.items.filter((i) => i.subjectIds.length === 0) : [];
   const byStatus: Record<string, number> = {};
@@ -62,7 +64,7 @@ export default function Page() {
             <p>按场上不同干员计数。【远见】【投资人】整备区也算；【绝技】按精锐数；【独行】在场 2 人及以上失效。【调和】给已有成员的核心盟约 +1，默认不算入“6 名不同”阶段（未知项，可切换）。</p>
           </div>
           <div className="space-y-2">
-            <h3 className="text-sm font-medium text-ink">④ 盟约组合评分（205 组）。由以下各项相加：</h3>
+            <h3 className="text-sm font-medium text-ink">④ 盟约组合评分{pairCount ? `（${pairCount} 组）` : ''}。由以下各项相加：</h3>
             <ul className="list-disc pl-5 text-xs">
               <li>干员重合（×2.5，上限 10）；</li>
               <li>交叉叠层（双向 ×2，单向 ×0.75）；</li>

@@ -1,6 +1,6 @@
 # 数据质量检查报告
 
-生成时间：2026-12-04T06:58:56.985Z
+生成时间：2026-12-04T15:04:36.241Z
 
 | 赛季 | 盟约 | 干员 | 策略 | 装备 | 机变 | 模式 |
 |---|---|---|---|---|---|---|
@@ -9,7 +9,7 @@
 | alliance-2 | 23 | 121 | 40 | 59 | 173 | 9 |
 | alliance-1 | 18 | 96 | 30 | 46 | 93 | 7 |
 
-**错误 0 · 警告 25 · 提示 155**
+**错误 0 · 警告 42 · 提示 181**
 
 ## info · regulation-s1 · phase-unknown（1）
 
@@ -31,10 +31,6 @@
 - `map.act3autochess_m10` single-source entity
 - `map.act3autochess_m11` single-source entity
 - `map.act3autochess_m12` single-source entity
-
-## warn · regulation-s1 · trait-unparsed（1）
-
-- `op.char_4169_caledo` stacking trait without parsed stacking component
 
 ## warn · regulation-s1 · diy-no-prts（1）
 
@@ -130,9 +126,32 @@
 - `event.058` single-source entity
 - …另有 32 条，见 report.json
 
-## warn · alliance-2 · trait-unparsed（1）
+## info · alliance-2 · trait-combat-only（10）
 
+- `op.char_4100_caper` base trait parsed to no component (combat-only?): 攻击无人机敌人时攻击力提升至150%
+- `op.char_4100_caper` elite trait parsed to no component (combat-only?): 攻击无人机敌人时攻击力提升至200%
+- `op.char_4137_udflow` base trait parsed to no component (combat-only?): 攻击海怪敌人时攻击力提升至150%
+- `op.char_4137_udflow` elite trait parsed to no component (combat-only?): 攻击海怪敌人时攻击力提升至200%
+- `op.char_616_pithst` base trait parsed to no component (combat-only?): 攻击力和生命值+20%
+- `op.char_616_pithst` elite trait parsed to no component (combat-only?): 攻击力和生命值+40%
+- `op.char_4040_rockr` base trait parsed to no component (combat-only?): <获得时>随机制造1件洛洛的定制品
+- `op.char_4040_rockr` elite trait parsed to no component (combat-only?): <获得时>随机制造2件洛洛的定制品
+- `op.char_4163_rosesa` base trait parsed to no component (combat-only?): <售出时>触发场上一名拥有“休整期结束时”的干员的特质（优先触发部署位置更靠上的和更靠右的）
+- `op.char_4163_rosesa` elite trait parsed to no component (combat-only?): <售出时>触发场上一名拥有“休整期结束时”的干员的特质（优先触发部署位置更靠上的和更靠右的）
+
+## warn · alliance-2 · trait-unparsed（11）
+
+- `op.char_381_bubble` base trait names bonds or layers but parsed to no component: 【萨尔贡】【坚守】每叠加3层，本干员防御力+1%
+- `op.char_381_bubble` elite trait names bonds or layers but parsed to no component: 【萨尔贡】【坚守】每叠加3层，本干员防御力+2%
+- `op.char_4134_cetsyr` base trait names bonds or layers but parsed to no component: <战斗中>战斗中当本干员身前一格的干员因特质使层数提升时，使其额外层数+1
+- `op.char_4134_cetsyr` elite trait names bonds or layers but parsed to no component: <战斗中>战斗中当本干员身前一格的干员因特质使层数提升时，使其额外层数+2
+- `op.char_4194_rmixer` base trait names bonds or layers but parsed to no component: 【拉特兰】【坚守】每叠加3层，本干员防御力+1%
+- `op.char_4194_rmixer` elite trait names bonds or layers but parsed to no component: 【拉特兰】【坚守】每叠加3层，本干员防御力+2%
 - `op.char_4039_horn` stacking trait without parsed stacking component
+- `op.char_4039_horn` base trait names bonds or layers but parsed to no component: <休整期结束时>当前已激活且层数最多的盟约每有1名不同阶干员在场，层数+2
+- `op.char_4039_horn` elite trait names bonds or layers but parsed to no component: <休整期结束时>当前已激活且层数最多的盟约每有1名不同阶干员在场，层数+4
+- `op.char_4082_qiubai` base trait names bonds or layers but parsed to no component: 【炎】【突袭】每叠加3层，本干员攻击束缚和停顿状态的敌人造成的伤害提升1%
+- `op.char_4082_qiubai` elite trait names bonds or layers but parsed to no component: 【炎】【突袭】每叠加3层，本干员攻击束缚和停顿状态的敌人造成的伤害提升2%
 
 ## info · alliance-2 · unlisted-item（11）
 
@@ -192,9 +211,38 @@
 - `equip.trap_1111_acchal` single-source entity
 - …另有 10 条，见 report.json
 
-## warn · alliance-1 · trait-unparsed（1）
+## info · alliance-1 · trait-combat-only（16）
 
+- `op.char_4100_caper` base trait parsed to no component (combat-only?): 攻击无人机敌人时攻击力提升至150%
+- `op.char_4100_caper` elite trait parsed to no component (combat-only?): 攻击无人机敌人时攻击力提升至200%
+- `op.char_616_pithst` base trait parsed to no component (combat-only?): 攻击力和生命值+20%
+- `op.char_616_pithst` elite trait parsed to no component (combat-only?): 攻击力和生命值+40%
+- `op.char_271_spikes` base trait parsed to no component (combat-only?): 攻击无人机敌人时攻击力提升至150%
+- `op.char_271_spikes` elite trait parsed to no component (combat-only?): 攻击无人机敌人时攻击力提升至200%
+- `op.char_4040_rockr` base trait parsed to no component (combat-only?): <获得时>随机制造1件洛洛的定制品
+- `op.char_4040_rockr` elite trait parsed to no component (combat-only?): <获得时>随机制造2件洛洛的定制品
+- `op.char_4137_udflow` base trait parsed to no component (combat-only?): 攻击海怪敌人时攻击力提升至150%
+- `op.char_4137_udflow` elite trait parsed to no component (combat-only?): 攻击海怪敌人时攻击力提升至200%
+- `op.char_218_cuttle` base trait parsed to no component (combat-only?): 攻击海怪敌人时攻击力提升至150%
+- `op.char_218_cuttle` elite trait parsed to no component (combat-only?): 攻击海怪敌人时攻击力提升至200%
+- `op.char_422_aurora` base trait parsed to no component (combat-only?): <战斗中>每当范围内1名敌人进入冻结时，回复数次1.5%最大生命值
+- `op.char_422_aurora` elite trait parsed to no component (combat-only?): <战斗中>每当范围内1名敌人进入冻结时，回复数次2.5%最大生命值
+- `op.char_4163_rosesa` base trait parsed to no component (combat-only?): <售出时>触发场上一名拥有“休整期结束时”的干员的特质（优先触发部署位置更靠上的和更靠右的）
+- `op.char_4163_rosesa` elite trait parsed to no component (combat-only?): <售出时>触发场上一名拥有“休整期结束时”的干员的特质（优先触发部署位置更靠上的和更靠右的）
+
+## warn · alliance-1 · trait-unparsed（9）
+
+- `op.char_304_zebra` base trait names bonds or layers but parsed to no component: 【萨尔贡】和【坚守】每叠加3层，本干员防御力+1%
+- `op.char_304_zebra` elite trait names bonds or layers but parsed to no component: 【萨尔贡】和【坚守】每叠加3层，本干员防御力+2%
 - `op.char_422_aurora` stacking trait without parsed stacking component
+- `op.char_017_huang` base trait names bonds or layers but parsed to no component: <售出时>变为烛煌（或对应的原型干员）
+烛煌同时为【炎】【维多利亚】盟约形态
+- `op.char_017_huang` elite trait names bonds or layers but parsed to no component: <售出时>变为2个烛煌（或对应的原型干员）
+烛煌同时为【炎】【维多利亚】盟约形态
+- `op.char_4194_rmixer` base trait names bonds or layers but parsed to no component: 【拉特兰】和【坚守】每叠加3层，本干员防御力+1%
+- `op.char_4194_rmixer` elite trait names bonds or layers but parsed to no component: 【拉特兰】和【坚守】每叠加3层，本干员防御力+2%
+- `op.char_4134_cetsyr` base trait names bonds or layers but parsed to no component: <战斗中>战斗中当本干员身前一格的干员因特质使层数提升时，使其额外层数+1
+- `op.char_4134_cetsyr` elite trait names bonds or layers but parsed to no component: <战斗中>战斗中当本干员身前一格的干员因特质使层数提升时，使其额外层数+2
 
 ## info · alliance-1 · unlisted-item（6）
 

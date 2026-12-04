@@ -12,7 +12,7 @@
  *  - 华法琳: front unit gains “开启技能时 自身已激活盟约+N（每回合至多M）”     [grant_trait]
  *  - 铃兰: front unit's “获得时” effects re-trigger each prep phase            [retrigger_on_gain]
  *  - 塞雷娅: copies front unit's “休整期结束时” trait                          [copy_trait]
- *  - 凛御银灰: front 谢拉格/灵巧 unit's per-battle cap +X%                     [stack_cap_modifier]
+ *  - 凛御银灰: front 谢拉格/灵巧 unit's per-battle cap +X%; since 12.02 also her own  [stack_cap_modifier]
  *  - Mon3tr: units in the 8 surrounding tiles cap +X% (assumed: all others)    [stack_cap_modifier]
  *  - 薇薇安娜: other units sharing a bond: cap +N                              [stack_cap_modifier]
  *  - 【阿戈尔】 devour (bond text): an active 阿戈尔 unit devours whoever stands in front of it at battle start and
@@ -138,6 +138,10 @@ export function planPositions(board: Operator[], elite: Set<string>, ctx: StackC
       const pct = num(raw, /\+(\d+)%/, 30) / 100;
       for (const x of board) if (x.id !== o.id) bump(x.id, pct, 0);
       notes.push(`${o.name}：周围八格干员每场叠层上限 +${pct * 100}%（假设全员都在周围八格）`);
+    }
+    if (s.silverash && /自身及身前/.test(raw) && o.bondIds.some((b) => /kjerag|skillful/.test(b))) {
+      // 12.02: “自身及身前一格【谢拉格】【灵巧】干员…叠层上限+X%” — her own part; the front unit is handled in pairValue
+      bump(o.id, num(raw, /\+(\d+)%/, 75) / 100, 0);
     }
     if (s.viviana) {
       const add = num(raw, /上限\+(\d+)/, 7);

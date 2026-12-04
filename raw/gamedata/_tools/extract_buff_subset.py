@@ -7,7 +7,9 @@ d=json.load(open(BT))
 raw=open(BT,'rb').read()
 ac=json.load(open(os.path.join(RAWGD,'autochess_current.json')))
 COMMIT=ac['_meta']['commit']
-v=ac['season'][max(ac['global']['versionInfoDict'].values(), key=lambda x: x['sortId'])['versionId']]  # newest version block
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(RAWGD)), 'scripts', 'build'))
+import versions
+v=ac['season'][versions.current(ac)['id']]  # the version block in force (scripts/build/versions.py)
 roots=set()
 outer=set()
 for eid,lst in v['effectBuffInfoDataDict'].items():

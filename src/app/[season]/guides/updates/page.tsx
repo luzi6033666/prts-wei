@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { DayStrip, UpdatePostCard, UpdatesNote, claimTypes, dayLabel, knownArchetypes } from '@/components/analysis/updates';
 import UpdatesFilter from '@/components/UpdatesFilter';
+import { VersionChip } from '@/components/VersionChip';
 import { loadUpdates, updatesByDay } from '@/lib/research';
-import { seasonParams } from '@/lib/view';
+import { currentBlock, eraOf, hasUpdate } from '@/lib/versions';
+import { getView, seasonParams } from '@/lib/view';
 
 export const metadata: Metadata = { title: '攻略动态' };
 export const dynamicParams = false;
@@ -19,6 +21,10 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const known = knownArchetypes(season);
   const last = f._meta.runs?.[f._meta.runs.length - 1];
   const days = updatesByDay(f);
+  const S = getView(season).d.season;
+  const cb = hasUpdate(S) ? currentBlock(S) : null;
+  const label = cb?.label ?? null;
+  const since = f.posts.filter((p) => eraOf(S, p.date) === 'current').length;
   const recent: typeof days = [];
   for (const d of days) { if (recent.reduce((n, x) => n + x.posts.length, 0) >= RECENT_MIN) break; recent.push(d); }
   return (
@@ -31,15 +37,15 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <UpdatesNote last={last} />
       {f.posts.length === 0 ? <Missing reason="暂无新帖" /> : (
         <>
-          <Section title="按日期看" note={`共 ${f.posts.length} 篇，按发帖日期分页`}>
-            <DayStrip season={season} days={days.map((d) => ({ day: d.day, n: d.posts.length }))} />
+          <Section title="按日期看" note={`共 ${f.posts.length} 篇` + (label ? `，${label}后 ${since} 篇` : '') + '，按发帖日期分页'}>
+            <DayStrip season={season} days={days.map((d) => ({ day: d.day, n: d.posts.length }))} update={cb} />
           </Section>
           <Section title="最近的帖子">
             <UpdatesFilter types={claimTypes(recent.flatMap((d) => d.posts))}>
             <div className="space-y-6">
               {recent.map((d) => (
                 <div key={d.day} data-day-group>
-                  <h3 className="mb-2 flex items-baseline gap-2 text-sm font-semibold">{dayLabel(d.day)}<span className="num text-xs font-normal text-dim">{d.posts.length} 篇</span><a href={`/${season}/guides/updates/${d.day}/`} className="lnk ml-auto text-xs font-normal">这一天 →</a></h3>
+                  <h3 className="mb-2 flex items-baseline gap-2 text-sm font-semibold">{dayLabel(d.day)}<span className="num text-xs font-normal text-dim">{d.posts.length} 篇</span><VersionChip era={eraOf(S, d.day === 'undated' ? null : d.day)} label={label} /><a href={`/${season}/guides/updates/${d.day}/`} className="lnk ml-auto text-xs font-normal">这一天 →</a></h3>
                   <div className="space-y-3">{d.posts.map((p) => <UpdatePostCard key={p.postId} season={season} p={p} known={known} />)}</div>
                 </div>
               ))}

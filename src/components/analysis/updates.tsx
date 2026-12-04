@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import ClampQuote from '@/components/ClampQuote';
 import { communityHref, loadCommunity } from '@/components/analysis/community';
 import type { UpdatePost } from '@/lib/research';
@@ -44,15 +45,24 @@ export const knownArchetypes = (season: string) => new Map((loadCommunity(season
 const dayLabel = (day: string) => (day === 'undated' ? '日期未知' : day.slice(5).replace('-', '月') + '日');
 export { dayLabel };
 
-/** Date strip: every day that has posts, with how many; the current one marked. */
-export function DayStrip({ season, days, current }: { season: string; days: { day: string; n: number }[]; current?: string }) {
+/** Date strip: every day that has posts, with how many; the current one marked. After an in-season balance update,
+ *  `update` (the block in force) puts a marker after the day it started, so the days before it read as the old game. */
+export function DayStrip({ season, days, current, update }: { season: string; days: { day: string; n: number }[]; current?: string; update?: { label: string; from: string } | null }) {
+  const cut = update ? days.findIndex((d) => d.day !== 'undated' && d.day < update.from.slice(0, 10)) : -1;
   return (
     <nav aria-label="按日期看" className="flex flex-wrap gap-1.5" id="updates-days">
-      {days.map(({ day, n }) => (
-        <a key={day} href={`/${season}/guides/updates/${day}/`} aria-current={day === current ? 'page' : undefined}
+      {days.map(({ day, n }, i) => (
+        <Fragment key={day}>
+        {i === cut && update && i > 0 && (
+          <span className="self-center px-1 text-xs text-warn" id="updates-version-mark" title={`${update.label}从 ${update.from.slice(5, 16).replace('T', ' ')} 起生效，左边是调整后，右边是调整前`}>
+            ◀ {update.label}后 · 调整前 ▶
+          </span>
+        )}
+        <a href={`/${season}/guides/updates/${day}/`} aria-current={day === current ? 'page' : undefined}
           className={'rounded-[var(--r-md)] border px-2 py-1 text-xs ' + (day === current ? 'border-accent bg-panel font-medium text-ink' : 'border-line bg-panel text-muted hover:border-line2 hover:text-ink')}>
           {dayLabel(day)} <span className="num text-dim">{n}</span>
         </a>
+        </Fragment>
       ))}
     </nav>
   );

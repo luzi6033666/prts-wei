@@ -1,0 +1,12 @@
+{
+ "_note": "版本块说明（游戏数据里没有的部分）：官方公告来源、停机时段等。scripts/build/build_data.py 的 resolve_version 读它；没有条目时日期照样从游戏数据得出，只是可信度记 B、说明用默认句。键是赛季 id → 版本块 id。",
+ "regulation-s1": {
+  "V3_1_1": {
+   "note": "序列Ⅰ首次更新调整。停机维护 06:00–12:00；游戏数据里调整后的版本块 V3_1_1 从 07:00 起生效",
+   "sources": [
+    "src-official-6239",
+    "src-gd-kengxxiao"
+   ]
+  }
+ }
+}

@@ -2389,8 +2389,52 @@
    "elite": "<休整期结束时>使已激活的附加盟约层数+1（此干员在整备区也生效）",
    "eliteSameAsBase": false,
    "components": {
-    "base": [],
-    "elite": []
+    "base": [
+     {
+      "triggers": [
+       "prep_end"
+      ],
+      "event": "prep_end",
+      "raw": "<休整期结束时>使已激活的附加盟约层数+1",
+      "kind": "add_layers",
+      "target": {
+       "mode": "all_active_additional",
+       "bondIds": []
+      },
+      "amount": {
+       "kind": "fixed",
+       "value": 1
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": true,
+      "perEvent": false,
+      "worksInDeck": false
+     }
+    ],
+    "elite": [
+     {
+      "triggers": [
+       "prep_end"
+      ],
+      "event": "prep_end",
+      "raw": "<休整期结束时>使已激活的附加盟约层数+1（此干员在整备区也生效）",
+      "kind": "add_layers",
+      "target": {
+       "mode": "all_active_additional",
+       "bondIds": []
+      },
+      "amount": {
+       "kind": "fixed",
+       "value": 1
+      },
+      "cap": null,
+      "temporary": false,
+      "requiresActive": true,
+      "perEvent": false,
+      "worksInDeck": true
+     }
+    ]
    }
   },
   "states": {
@@ -5339,11 +5383,10 @@
     "base": [
      {
       "triggers": [
-       "on_gain",
-       "in_battle"
+       "on_gain"
       ],
       "event": "gain",
-      "raw": "<获得时>自身所属盟约层数+4（无需激活盟约）；<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+1%",
+      "raw": "<获得时>自身所属盟约层数+4（无需激活盟约）",
       "kind": "add_layers",
       "target": {
        "mode": "self_bonds",
@@ -5362,11 +5405,10 @@
      {
       "kind": "scale_self_by_layers",
       "triggers": [
-       "on_gain",
        "in_battle"
       ],
-      "event": "gain",
-      "raw": "<获得时>自身所属盟约层数+4（无需激活盟约）；<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+1%",
+      "event": null,
+      "raw": "<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+1%",
       "perLayers": 5,
       "bondIds": [
        "bond.victoriaShip",
@@ -5377,11 +5419,10 @@
     "elite": [
      {
       "triggers": [
-       "on_gain",
-       "in_battle"
+       "on_gain"
       ],
       "event": "gain",
-      "raw": "<获得时>自身所属盟约层数+8（无需激活盟约）；<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+2%",
+      "raw": "<获得时>自身所属盟约层数+8（无需激活盟约）",
       "kind": "add_layers",
       "target": {
        "mode": "self_bonds",
@@ -5400,11 +5441,10 @@
      {
       "kind": "scale_self_by_layers",
       "triggers": [
-       "on_gain",
        "in_battle"
       ],
-      "event": "gain",
-      "raw": "<获得时>自身所属盟约层数+8（无需激活盟约）；<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+2%",
+      "event": null,
+      "raw": "<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+2%",
       "perLayers": 5,
       "bondIds": [
        "bond.victoriaShip",

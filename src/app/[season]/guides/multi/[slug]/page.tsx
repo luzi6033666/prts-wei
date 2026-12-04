@@ -1,4 +1,7 @@
 import PreUpdateNote from '@/components/PreUpdateNote';
+import { VersionChip } from '@/components/VersionChip';
+import { updateLabel } from '@/lib/eras';
+import { eraOf } from '@/lib/versions';
 import ClampQuote from '@/components/ClampQuote';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -34,6 +37,10 @@ export default async function Page({ params }: P) {
   const eq = new Map(d.equipment.map((e) => [e.id, e]));
   const st = it.strategyId ? d.strategies.find((x) => x.id === it.strategyId) : undefined;
   const l = lu?.converted ?? lu?.base ?? null;
+  const S = d.season;
+  const update = updateLabel(season);
+  // newest version first: claims written after the latest balance update lead, the rest keep their order
+  const claimsByEra = [...it.claims].sort((a, b) => Number(eraOf(S, b.date) === 'current') - Number(eraOf(S, a.date) === 'current'));
   // other archetypes built on at least two of the same bonds, most shared first
   const related = all.filter((x) => x.id !== it.id)
     .map((x) => ({ x, n: x.bondIds.filter((b) => it.bondIds.includes(b)).length }))
@@ -51,7 +58,7 @@ export default async function Page({ params }: P) {
           </span>
           <GuideZoneNote kinds={['exp', 'calc']}>玩家原话自动摘自攻略动态，引擎阵容只算盟约激活和叠层。<b className="text-warn">没人工复查过</b>。</GuideZoneNote>
         </>} />
-      <PreUpdateNote season={season} />
+      <PreUpdateNote season={season} items={it.claims} what="条结论" chips />
 
       {it.conversions.length > 0 && (
         <Section title="玩家提到的转职">
@@ -87,13 +94,13 @@ export default async function Page({ params }: P) {
         )}
       </Section>
 
-      <Section id="claims" title={`玩家结论原文（${it.claims.length}）`} note="引号里是原帖原话，小字是 AI 的概括，以原帖为准">
+      <Section id="claims" title={`玩家结论原文（${it.claims.length}）`} note={'引号里是原帖原话，小字是 AI 的概括，以原帖为准' + (update ? `；${update}后的排在前面` : '')}>
         <ul className="space-y-3">
-          {it.claims.map((c, i) => (
+          {claimsByEra.map((c, i) => (
             <li key={i} className="rounded-[var(--r-lg)] border border-line bg-panel p-3 text-sm">
               <div className="border-l-2 border-line2 pl-2"><ClampQuote text={c.quote} /></div>
               <p className="mt-1 pl-2 text-xs text-muted"><span className="text-dim">AI 概括：</span>{c.statement}</p>
-              <p className="mt-1 pl-2 text-xs text-dim">{c.url ? <a className="lnk" href={c.url} target="_blank" rel="noopener noreferrer nofollow">{c.title || c.platform}</a> : (c.title || c.platform)} · {c.platform}{c.author ? ' · ' + c.author : ''}{c.date && <> · <span className="num">{c.date}</span></>}</p>
+              <p className="mt-1 pl-2 text-xs text-dim">{c.url ? <a className="lnk" href={c.url} target="_blank" rel="noopener noreferrer nofollow">{c.title || c.platform}</a> : (c.title || c.platform)} · {c.platform}{c.author ? ' · ' + c.author : ''}{c.date && <> · <span className="num">{c.date}</span></>} <VersionChip era={eraOf(S, c.date)} label={update} /></p>
             </li>
           ))}
         </ul>

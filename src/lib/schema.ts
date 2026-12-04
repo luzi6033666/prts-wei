@@ -54,7 +54,7 @@ export type Bond = z.infer<typeof Bond>;
 
 export const TriggerId = z.enum(['active_use', 'on_equip', 'on_gain', 'prep_end', 'prep_start', 'battle_start', 'battle_end', 'in_battle', 'on_sell', 'on_refresh', 'passive']);
 export type TriggerId = z.infer<typeof TriggerId>;
-export const TargetMode = z.enum(['explicit', 'self_bonds', 'self_and_front', 'self_and_behind', 'self_and_summoned', 'deck_each', 'most_layers', 'all_active_core', 'carrier_bonds', 'target_unit_bonds', 'all_active', 'random_unit_bonds']);
+export const TargetMode = z.enum(['explicit', 'self_bonds', 'self_and_front', 'self_and_behind', 'self_and_summoned', 'deck_each', 'most_layers', 'all_active_core', 'all_active_additional', 'carrier_bonds', 'target_unit_bonds', 'all_active', 'random_unit_bonds']);
 export type TargetMode = z.infer<typeof TargetMode>;
 
 export const TraitComponent = z.object({
@@ -202,6 +202,14 @@ export const Season = z.object({
   id: z.string(), name: z.string(), subtitle: z.string(), sequence: z.string().nullable(), phase: z.enum(['open', 'revision', 'terminated', 'ended', 'archived']),
   isCurrent: z.boolean(), server: z.string(), actId: z.string(), versionId: z.string().nullable(),
   dataVersion: z.string(), clientVersion: z.string(), note: z.string().optional(),
+  /** the block before versionId, which PRTS may still describe (scripts/build/prts_state.py); null before the first update */
+  prtsVersion: z.string().nullable().optional(),
+  /** version blocks that have started, oldest first (scripts/build/versions.py). A guide written before the start of
+   *  the last one predates the latest balance update (src/lib/versions.ts). */
+  versions: z.array(z.object({ id: z.string(), from: z.string(), until: z.string().nullable(), label: z.string(),
+    note: z.string().optional(), sources: z.array(z.string()).optional() })).optional(),
+  /** blocks already in the game data that have not started yet: the site keeps showing the block in force */
+  upcoming: z.array(z.object({ id: z.string(), from: z.string() })).optional(),
   /** archive version frozen by scripts/build/archive_season.py (e.g. the data before an in-season balance update) */
   archive: z.object({ of: z.string(), label: z.string(), from: z.string().nullable(), until: z.string().nullable(), note: z.string(), commit: z.string() }).optional(),
   dates: z.record(z.string(), DatedValue),

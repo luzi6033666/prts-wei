@@ -13,6 +13,8 @@ Rules are only stated when an unpacked field or a PRTS sentence supports them; e
 """
 import json, os, re, sys
 
+import versions  # scripts/build/versions.py (this script runs from scripts/build)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SEASON_ID = 'regulation-s1'
 SEASON_KEY = None  # newest version block, read in main() (V3_1 until 2026-12-02, then V3_1_1)
@@ -151,7 +153,7 @@ def main():
         refresh_subset()
     gd = json.load(open(GD, encoding='utf-8'))
     global SEASON_KEY
-    SEASON_KEY = max(gd['global']['versionInfoDict'].values(), key=lambda v: v['sortId'])['versionId']
+    SEASON_KEY = versions.current(gd)['id']   # the version block in force (versions.py)
     sub = json.load(open(SUBSET, encoding='utf-8'))
     chars = sub['chars']
     S = gd['season'][SEASON_KEY]

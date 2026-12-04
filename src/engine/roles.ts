@@ -8,7 +8,7 @@ export const ROLE_LABEL: Record<Role, string> = {
   activator: '激活组件', stacker: '叠层组件', carry: '输出组件', support: '辅助组件', economy: '经济组件', generic_stacker: '泛用叠层',
 };
 
-const GENERIC_MODES = new Set(['most_layers', 'deck_each', 'all_active_core', 'all_active', 'target_unit_bonds', 'random_unit_bonds']);
+const GENERIC_MODES = new Set(['most_layers', 'deck_each', 'all_active_core', 'all_active_additional', 'all_active', 'target_unit_bonds', 'random_unit_bonds']);
 
 export function operatorRoles(op: Operator, targetBondIds: string[] = []): Role[] {
   const comps = [...op.trait.components.base, ...op.trait.components.elite];

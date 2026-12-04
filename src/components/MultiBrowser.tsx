@@ -2,11 +2,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BondChip } from './BondChip';
 import { FilterBar, ResultCount, SearchBox, Seg, Select, includesCI } from './filters';
+import { VersionChip, type ChipEra } from './VersionChip';
 
 export interface MultiCardData {
   id: string; href: string; name: string; aliases: string[]; bondIds: string[];
   strat: { id: string; name: string; img: string | null } | null;
   conversion: boolean; claims: number;
+  /** claims from posts after the latest balance update, and where the archetype's posts stand against it (src/lib/eras.ts) */
+  claimsSince: number; era: ChipEra;
   /** engine lineup: faces, typical stacks per round; null with the reason when there is none */
   lineup: { faces: { name: string; img: string | null }[]; stack: number; converted: boolean } | null;
   noLineup: string | null;
@@ -16,7 +19,7 @@ export interface MultiCardData {
 const FIRST = 12;
 
 /** 多盟约流派 list: filter by a bond, by conversion, or by name / nickname; each card opens the archetype's own page. */
-export default function MultiBrowser({ season, items, bonds }: { season: string; items: MultiCardData[]; bonds: Record<string, { n: string; k: string }> }) {
+export default function MultiBrowser({ season, items, bonds, update = null }: { season: string; items: MultiCardData[]; bonds: Record<string, { n: string; k: string }>; update?: string | null }) {
   const [bond, setBond] = useState('');
   const [conv, setConv] = useState<'' | 'yes' | 'no'>('');
   const [q, setQ] = useState('');
@@ -59,7 +62,7 @@ export default function MultiBrowser({ season, items, bonds }: { season: string;
         <Seg label="转职" value={conv} onChange={setConv} options={[{ v: '', label: '全部' }, { v: 'yes', label: '要转职', title: '变形同构（大变）和森蚺（大丑）流派' }, { v: 'no', label: '不转职' }]} />
       </FilterBar>
       {filtered ? <ResultCount n={list.length} total={items.length} />
-        : <div className="num mb-2 text-[11px] text-muted">共 {items.length} 个流派，按结论条数排{!all && list.length > FIRST ? '，先列前 ' + FIRST + ' 个' : ''}</div>}
+        : <div className="num mb-2 text-[11px] text-muted">共 {items.length} 个流派，{update ? `先按 ${update}后的结论条数排，再按总条数` : '按结论条数排'}{!all && list.length > FIRST ? '，先列前 ' + FIRST + ' 个' : ''}</div>}
       {list.length === 0 ? <p className="text-sm text-muted">没有符合条件的流派。</p> : (
         <ul className="grid items-stretch gap-2 lg:grid-cols-2">
           {shown.map((it) => (
@@ -69,7 +72,8 @@ export default function MultiBrowser({ season, items, bonds }: { season: string;
                   <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                     <span className="text-[15px] font-medium text-ink group-hover:text-accent">{it.name}</span>
                     {it.aliases.length > 0 && <span className="text-xs text-dim">又名 {it.aliases.join('、')}</span>}
-                    <span className="num ml-auto text-xs text-muted">{it.claims} 条结论</span>
+                    <VersionChip era={it.era} label={update} />
+                    <span className="num ml-auto text-xs text-muted">{it.claims} 条结论{update && it.claimsSince > 0 ? `，${update}后 ${it.claimsSince} 条` : ''}</span>
                   </span>
                   <span className="flex flex-wrap items-center gap-1">
                     {it.bondIds.map(chip)}

@@ -3,28 +3,44 @@ import path from 'node:path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Missing, PageHead, Panel, Section, Stat, TableWrap, Tag } from '@/components/ui';
-import { getIndex } from '@/lib/data';
+import { assetIds, type AssetKind } from '@/lib/assets';
+import { archivesOf, getIndex, loadDiy } from '@/lib/data';
 import { href } from '@/lib/format';
 import { getView, loadValidation, seasonValidation } from '@/lib/view';
+import { currentBlock, hasUpdate } from '@/lib/versions';
 
 export const metadata: Metadata = { title: '数据状态' };
 
 /**
- * 原清单抄自 docs/research/data-completeness.md §3「尚未获取的数据（待办）」（2026-11-12）。
- * 现按 2026-11-13 的当前构建逐条核对维护（构建脚本从解包/PRTS 存档生成、npm run validate:data 校验），
- * 不再是 2026-11-12 的静态快照。状态词：已完成 / 已处理 / 等待版本更新 / 监控中 / 未知。
+ * 待办清单。原清单抄自 docs/research/data-completeness.md §3（2026-11-12）。数量和“等不等版本更新”都在构建时从当前数据算，
+ * 不写死：12.02 调整后，这里曾经还写着 143 名干员、75 名自选候选、“等待版本更新”。
+ * 状态词：已完成 / 已处理 / 等待版本更新 / 监控中 / 未知。
  */
-const PENDING: { item: string; status: string }[] = [
-  { item: '干员原本的技能与模组（character_table / skill_table / uniequip_table）', status: '已完成。143 名干员都有默认技能（普通 / 精锐，gameSkill.base / elite）和模组字段（gameSkill.module）；云迹、风絮、冻河、克莱门莎、塔露拉在解包数据里本来就没有模组。见干员页「干员原本技能」。' },
-  { item: '自选（DIY）可选干员名单', status: '已完成。12 个槽位、75 名候选，其中 32 名按阵营推出、6 名存疑，见「自选干员」页。' },
-  { item: '机变阶段 PRTS 条目与解包事件的映射', status: '已完成。机变事件逐条和解包 effectInfoDataDict 的文本对过，145/146 条与 PRTS 一致。只有圆仔·悬赏一条是单一来源，列在上方的“构建问题”里。' },
-  { item: '领袖与特训敌人的完整数值', status: '已完成。领袖 16 个、敌人 261 个、地图 10 张，含生命、攻击、防御、法抗等属性，领袖每个模式的生命值也有。' },
-  { item: '机制语义（加算/乘算、层数上限、触发优先级、同帧结算顺序）', status: '未知。配置表中不存在，不去猜。见下方「未知项」表与方法论页。' },
-  { item: '修订期禁用的策略名单', status: '等待版本更新。官方称修订期会禁用部分策略，名单待开启后确认。当前配置表只有 inactiveModeIds（按模式禁用），无修订期字段。' },
-  { item: '序列Ⅰ内容更新的内容与日期', status: '等待版本更新。当前为序列Ⅰ，配置表未收录更新条目或日期，待官方更新后补录。' },
-  { item: '开服后热更新的数值变动', status: '监控中。当前解包尚无数值热更证据，有变动会核对解包仓库提交。' },
-  { item: '图标与头像', status: '已处理。自托管的小尺寸缩略图共 551 张（≤96px webp：干员头像 143、策略发起人 61、敌人 277、装备 70），另有地图游戏内画面 30 张（910×512，每张战场 3 个场地）。干员和敌人图标取自 yuanyan3060/ArknightsGameResource 解包素材，策略发起人、装备图标和地图画面取自 PRTS 文件页。/sources 页署名「版权归上海鹰角网络（Hypergryph）所有，非商业同人识别用途」。没有主张官方授权，不提供原图下载' },
-];
+function pendingRows(season: string): { item: string; status: string }[] {
+  const { d } = getView(season);
+  const S = d.season;
+  const cur = currentBlock(S);
+  const updated = hasUpdate(S);
+  const noModule = d.operators.filter((o) => !o.gameSkill?.module).map((o) => o.name);
+  const diy = loadDiy(season);
+  const evOk = d.events.filter((e) => e.crossVerified);
+  const evSingle = d.events.filter((e) => !e.crossVerified).map((e) => e.name);
+  const icons = (k: AssetKind) => assetIds(season, k).length;
+  const archive = archivesOf(season)[0];
+  return [
+    { item: '干员原本的技能与模组（character_table / skill_table / uniequip_table）', status: `已完成。${d.operators.length} 名干员都有默认技能（普通 / 精锐，gameSkill.base / elite）和模组字段（gameSkill.module）${noModule.length ? `；${noModule.join('、')}在解包数据里本来就没有模组` : ''}。见干员页「干员原本技能」。` },
+    ...(diy ? [{ item: '自选（DIY）可选干员名单', status: `已完成。${diy.slots.length} 个槽位、${diy.candidates.length} 名候选，其中 ${diy.candidates.filter((c) => c.bondVia === 'faction').length} 名按阵营推出、${diy.candidates.filter((c) => c.altBondIds).length} 名存疑，见「自选干员」页。` }] : []),
+    { item: '机变阶段 PRTS 条目与解包事件的映射', status: `已完成。机变事件逐条和解包 effectInfoDataDict 的文本对过，${evOk.length}/${d.events.length} 条与 PRTS 一致。${evSingle.length ? `${evSingle.slice(0, 3).join('、')}${evSingle.length > 3 ? ` 等 ${evSingle.length} 条` : ''}是单一来源，列在上方的“构建问题”里。` : ''}` },
+    { item: '领袖与特训敌人的完整数值', status: `已完成。领袖 ${(d.bosses ?? []).length} 个、敌人 ${(d.enemies ?? []).length} 个、地图 ${(d.maps ?? []).length} 张，含生命、攻击、防御、法抗等属性，领袖每个模式的生命值也有。` },
+    { item: '机制语义（加算/乘算、层数上限、触发优先级、同帧结算顺序）', status: '未知。配置表中不存在，不去猜。见下方「未知项」表与方法论页。' },
+    { item: '修订期禁用的策略名单', status: S.phase === 'open' ? '等待版本更新。官方称修订期会禁用部分策略，名单待开启后确认。当前配置表只有 inactiveModeIds（按模式禁用），无修订期字段。' : '待核对。赛季已不在开放期，禁用名单要按当前游戏数据重新核对。' },
+    { item: `序列${S.sequence ?? ''}的版本调整`, status: updated && cur
+      ? `已处理。${cur.label}（${cur.from.slice(0, 16).replace('T', ' ')}）起换成游戏数据里的版本块 ${cur.id}，版本更新流程按新数据逐条复核了文本改动、代码里写死的规则和机制考据；改了什么见「版本变化」页${archive ? '，调整前的数据另存为存档版本' : ''}。`
+      : '等待版本更新。当前游戏数据只有开放时的版本块，没有调整。' },
+    { item: '后续的数值调整', status: `监控中。每天比对解包仓库的新提交，游戏数据出现新的版本块或用到的数值有变化时，由版本更新流程重建数据，并逐条复核文本改动和代码里写死的规则（docs/version-workflow.md）。当前数据版本 ${S.dataVersion}。` },
+    { item: '图标与头像', status: `已处理。自托管的小尺寸缩略图共 ${icons('op') + icons('strat') + icons('enemy') + icons('equip')} 张（≤96px webp：干员头像 ${icons('op')}、策略发起人 ${icons('strat')}、敌人 ${icons('enemy')}、装备 ${icons('equip')}），另有地图游戏内画面 ${icons('map')} 张（910×512，每张战场 3 个场地）。干员和敌人图标取自 yuanyan3060/ArknightsGameResource 解包素材，策略发起人、装备图标和地图画面取自 PRTS 文件页。/sources 页署名「版权归上海鹰角网络（Hypergryph）所有，非商业同人识别用途」。没有主张官方授权，不提供原图下载` },
+  ];
+}
 
 /** 客户端数据 / 社区语料中无依据、保持未知、不去猜的项。 */
 const UNKNOWN: { item: string; detail: string }[] = [
@@ -38,6 +54,8 @@ const UNKNOWN: { item: string; detail: string }[] = [
 const CHECK_LABEL: Record<string, string> = {
   'not-cross-verified': '未交叉核实（单一来源）',
   'trait-unparsed': '叠层特质未解析出叠层组件',
+  'trait-combat-only': '特质只影响战斗、无叠层（未解析）',
+  'mechanics-asof': '机制考据没写按哪个版本核对',
   'unlisted-item': '特质提及的物品不在商店装备表',
   'diy-disputed': '自选干员的盟约存疑',
   'diy-community-split': '社区两张图对自选干员说法不一',
@@ -145,7 +163,7 @@ export default function Page() {
         <TableWrap>
           <table className="tbl">
             <thead><tr><th>#</th><th>条目</th><th>状态</th></tr></thead>
-            <tbody>{PENDING.map((p, i) => <tr key={i}><td className="num text-muted">{i + 1}</td><td>{p.item}</td><td className="text-xs text-muted">{p.status}</td></tr>)}</tbody>
+            <tbody>{pendingRows(idx.current).map((p, i) => <tr key={i}><td className="num text-muted">{i + 1}</td><td>{p.item}</td><td className="text-xs text-muted">{p.status}</td></tr>)}</tbody>
           </table>
         </TableWrap>
         <p className="mt-2 text-xs text-muted">「已完成 / 已处理」表示已经收录。「等待版本更新 / 监控中」表示要等官方更新，或者还没有依据。「未知」表示解包和社区里都没有依据，不去猜。机制语义、资金曲线、站位这些未知项见下表，攻略推荐不在这里。</p>

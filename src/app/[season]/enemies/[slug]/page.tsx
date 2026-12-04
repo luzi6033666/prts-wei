@@ -63,6 +63,7 @@ export default async function Page({ params }: P) {
   const { boss, enemy } = find(season, slug);
   if (!boss && !enemy) notFound();
   const modeName = new Map(d.modes.map((m) => [m.id, m.name]));
+  const bossWeights = [...new Set((d.bosses ?? []).map((b) => b.weight))];
   const ix = enemyIndex(d);
   const icon = assetPath(season, 'enemy', (boss ?? enemy)!.enemyId);
   const head = (name: string, sub: ReactNode, kicker = 'ENEMY · 敌人') => (
@@ -90,7 +91,7 @@ export default async function Page({ params }: P) {
           <div>
             <Section title="能力" code="01" note="游戏内敌人图鉴的能力条目（这个模式专用的版本）"><Abilities list={boss.abilities} /></Section>
             {boss.description && <Section title="图鉴描述" code="02"><p className="whitespace-pre-line text-sm text-muted">{boss.description}</p></Section>}
-            <Section title="出场" code="03" note="这一回合从候选领袖里抽一名，每名权重都是 10，抽法没核实">
+            <Section title="出场" code="03" note={'这一回合从候选领袖里抽一名，' + (bossWeights.length === 1 ? `每名权重都是 ${bossWeights[0]}` : `这名的权重是 ${boss.weight}`) + '，抽法没核实'}>
               {byRound.size ? <ul className="space-y-2 text-sm">{[...byRound.entries()].map(([k, ids]) => <li key={k}><span className="text-ink">{k}</span><div className="text-xs text-muted">{modesText(ids, d.modes)}</div></li>)}</ul> : <Missing reason="battleDataDict 中未出场" />}
             </Section>
             <Section title="各模式生命值" code="04" note={'与 PRTS 比对 ' + boss.hpCheck.matched + '/' + boss.hpCheck.compared + ' 一致'}>

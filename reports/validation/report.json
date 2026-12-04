@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T06:58:56.984Z",
+ "generatedAt": "2026-12-04T15:04:36.240Z",
  "summary": {
   "regulation-s1": {
    "bonds": 26,
@@ -46,8 +46,8 @@
  },
  "counts": {
   "error": 0,
-  "warn": 25,
-  "info": 155
+  "warn": 42,
+  "info": 181
  },
  "findings": [
   {
@@ -83,13 +83,6 @@
    "check": "not-cross-verified",
    "message": "single-source entity",
    "id": "event.115"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "trait-unparsed",
-   "message": "stacking trait without parsed stacking component",
-   "id": "op.char_4169_caledo"
   },
   {
    "level": "warn",
@@ -821,11 +814,151 @@
    "id": "event.173"
   },
   {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "trait-combat-only",
+   "message": "base trait parsed to no component (combat-only?): 攻击无人机敌人时攻击力提升至150%",
+   "id": "op.char_4100_caper"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "trait-combat-only",
+   "message": "elite trait parsed to no component (combat-only?): 攻击无人机敌人时攻击力提升至200%",
+   "id": "op.char_4100_caper"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "trait-combat-only",
+   "message": "base trait parsed to no component (combat-only?): 攻击海怪敌人时攻击力提升至150%",
+   "id": "op.char_4137_udflow"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "trait-combat-only",
+   "message": "elite trait parsed to no component (combat-only?): 攻击海怪敌人时攻击力提升至200%",
+   "id": "op.char_4137_udflow"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "trait-combat-only",
+   "message": "base trait parsed to no component (combat-only?): 攻击力和生命值+20%",
+   "id": "op.char_616_pithst"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "trait-combat-only",
+   "message": "elite trait parsed to no component (combat-only?): 攻击力和生命值+40%",
+   "id": "op.char_616_pithst"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "base trait names bonds or layers but parsed to no component: 【萨尔贡】【坚守】每叠加3层，本干员防御力+1%",
+   "id": "op.char_381_bubble"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "elite trait names bonds or layers but parsed to no component: 【萨尔贡】【坚守】每叠加3层，本干员防御力+2%",
+   "id": "op.char_381_bubble"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "trait-combat-only",
+   "message": "base trait parsed to no component (combat-only?): <获得时>随机制造1件洛洛的定制品",
+   "id": "op.char_4040_rockr"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "trait-combat-only",
+   "message": "elite trait parsed to no component (combat-only?): <获得时>随机制造2件洛洛的定制品",
+   "id": "op.char_4040_rockr"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "base trait names bonds or layers but parsed to no component: <战斗中>战斗中当本干员身前一格的干员因特质使层数提升时，使其额外层数+1",
+   "id": "op.char_4134_cetsyr"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "elite trait names bonds or layers but parsed to no component: <战斗中>战斗中当本干员身前一格的干员因特质使层数提升时，使其额外层数+2",
+   "id": "op.char_4134_cetsyr"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "trait-combat-only",
+   "message": "base trait parsed to no component (combat-only?): <售出时>触发场上一名拥有“休整期结束时”的干员的特质（优先触发部署位置更靠上的和更靠右的）",
+   "id": "op.char_4163_rosesa"
+  },
+  {
+   "level": "info",
+   "season": "alliance-2",
+   "check": "trait-combat-only",
+   "message": "elite trait parsed to no component (combat-only?): <售出时>触发场上一名拥有“休整期结束时”的干员的特质（优先触发部署位置更靠上的和更靠右的）",
+   "id": "op.char_4163_rosesa"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "base trait names bonds or layers but parsed to no component: 【拉特兰】【坚守】每叠加3层，本干员防御力+1%",
+   "id": "op.char_4194_rmixer"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "elite trait names bonds or layers but parsed to no component: 【拉特兰】【坚守】每叠加3层，本干员防御力+2%",
+   "id": "op.char_4194_rmixer"
+  },
+  {
    "level": "warn",
    "season": "alliance-2",
    "check": "trait-unparsed",
    "message": "stacking trait without parsed stacking component",
    "id": "op.char_4039_horn"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "base trait names bonds or layers but parsed to no component: <休整期结束时>当前已激活且层数最多的盟约每有1名不同阶干员在场，层数+2",
+   "id": "op.char_4039_horn"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "elite trait names bonds or layers but parsed to no component: <休整期结束时>当前已激活且层数最多的盟约每有1名不同阶干员在场，层数+4",
+   "id": "op.char_4039_horn"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "base trait names bonds or layers but parsed to no component: 【炎】【突袭】每叠加3层，本干员攻击束缚和停顿状态的敌人造成的伤害提升1%",
+   "id": "op.char_4082_qiubai"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-2",
+   "check": "trait-unparsed",
+   "message": "elite trait names bonds or layers but parsed to no component: 【炎】【突袭】每叠加3层，本干员攻击束缚和停顿状态的敌人造成的伤害提升2%",
+   "id": "op.char_4082_qiubai"
   },
   {
    "level": "info",
@@ -1255,11 +1388,179 @@
    "id": "event.072"
   },
   {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "base trait parsed to no component (combat-only?): 攻击无人机敌人时攻击力提升至150%",
+   "id": "op.char_4100_caper"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "elite trait parsed to no component (combat-only?): 攻击无人机敌人时攻击力提升至200%",
+   "id": "op.char_4100_caper"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "base trait parsed to no component (combat-only?): 攻击力和生命值+20%",
+   "id": "op.char_616_pithst"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "elite trait parsed to no component (combat-only?): 攻击力和生命值+40%",
+   "id": "op.char_616_pithst"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "base trait parsed to no component (combat-only?): 攻击无人机敌人时攻击力提升至150%",
+   "id": "op.char_271_spikes"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "elite trait parsed to no component (combat-only?): 攻击无人机敌人时攻击力提升至200%",
+   "id": "op.char_271_spikes"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "base trait names bonds or layers but parsed to no component: 【萨尔贡】和【坚守】每叠加3层，本干员防御力+1%",
+   "id": "op.char_304_zebra"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "elite trait names bonds or layers but parsed to no component: 【萨尔贡】和【坚守】每叠加3层，本干员防御力+2%",
+   "id": "op.char_304_zebra"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "base trait parsed to no component (combat-only?): <获得时>随机制造1件洛洛的定制品",
+   "id": "op.char_4040_rockr"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "elite trait parsed to no component (combat-only?): <获得时>随机制造2件洛洛的定制品",
+   "id": "op.char_4040_rockr"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "base trait parsed to no component (combat-only?): 攻击海怪敌人时攻击力提升至150%",
+   "id": "op.char_4137_udflow"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "elite trait parsed to no component (combat-only?): 攻击海怪敌人时攻击力提升至200%",
+   "id": "op.char_4137_udflow"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "base trait parsed to no component (combat-only?): 攻击海怪敌人时攻击力提升至150%",
+   "id": "op.char_218_cuttle"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "elite trait parsed to no component (combat-only?): 攻击海怪敌人时攻击力提升至200%",
+   "id": "op.char_218_cuttle"
+  },
+  {
    "level": "warn",
    "season": "alliance-1",
    "check": "trait-unparsed",
    "message": "stacking trait without parsed stacking component",
    "id": "op.char_422_aurora"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "base trait parsed to no component (combat-only?): <战斗中>每当范围内1名敌人进入冻结时，回复数次1.5%最大生命值",
+   "id": "op.char_422_aurora"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "elite trait parsed to no component (combat-only?): <战斗中>每当范围内1名敌人进入冻结时，回复数次2.5%最大生命值",
+   "id": "op.char_422_aurora"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "base trait names bonds or layers but parsed to no component: <售出时>变为烛煌（或对应的原型干员）\n烛煌同时为【炎】【维多利亚】盟约形态",
+   "id": "op.char_017_huang"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "elite trait names bonds or layers but parsed to no component: <售出时>变为2个烛煌（或对应的原型干员）\n烛煌同时为【炎】【维多利亚】盟约形态",
+   "id": "op.char_017_huang"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "base trait names bonds or layers but parsed to no component: 【拉特兰】和【坚守】每叠加3层，本干员防御力+1%",
+   "id": "op.char_4194_rmixer"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "elite trait names bonds or layers but parsed to no component: 【拉特兰】和【坚守】每叠加3层，本干员防御力+2%",
+   "id": "op.char_4194_rmixer"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "base trait names bonds or layers but parsed to no component: <战斗中>战斗中当本干员身前一格的干员因特质使层数提升时，使其额外层数+1",
+   "id": "op.char_4134_cetsyr"
+  },
+  {
+   "level": "warn",
+   "season": "alliance-1",
+   "check": "trait-unparsed",
+   "message": "elite trait names bonds or layers but parsed to no component: <战斗中>战斗中当本干员身前一格的干员因特质使层数提升时，使其额外层数+2",
+   "id": "op.char_4134_cetsyr"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "base trait parsed to no component (combat-only?): <售出时>触发场上一名拥有“休整期结束时”的干员的特质（优先触发部署位置更靠上的和更靠右的）",
+   "id": "op.char_4163_rosesa"
+  },
+  {
+   "level": "info",
+   "season": "alliance-1",
+   "check": "trait-combat-only",
+   "message": "elite trait parsed to no component (combat-only?): <售出时>触发场上一名拥有“休整期结束时”的干员的特质（优先触发部署位置更靠上的和更靠右的）",
+   "id": "op.char_4163_rosesa"
   },
   {
    "level": "info",

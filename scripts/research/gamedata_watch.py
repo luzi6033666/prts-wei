@@ -2,8 +2,8 @@
 """Daily check of Kengxxiao/ArknightsGameData against the commit this site is built from.
 
 When upstream has a newer commit, download its activity_table / character_table / buff_template_data and diff the parts
-this site uses: activity.AUTOCHESS.act3autochess, the season's characters and traps in character_table, and the
-autochess buff templates. The result goes to raw/gamedata/upstream_check.json (committed only when it changes) and is
+this site uses: activity.AUTOCHESS.act3autochess, the version schedule (autoChessData.versionInfoDict), the season's characters and
+traps in character_table, and the autochess buff templates. The result goes to raw/gamedata/upstream_check.json (committed only when it changes) and is
 shown on /data-status/. Differences listed under "reviewed" in that file (path prefix + upstream commit + note) were
 looked at by a person and do not need a resync; anything else sets needsResync = true.
 
@@ -140,6 +140,10 @@ def compare(old, new, loader=None):
         d = [{'path': SEASON_PATH, 'kind': kind, 'sig': signature(SEASON_PATH, kind, so, sn)}]
     else:
         d = diff(so, sn, SEASON_PATH, [])
+    # the version schedule (start / end of each block) lives outside the season block: a balance update announced
+    # ahead, or a block moved, shows up here (scripts/build/versions.py reads it)
+    vi = lambda t: ((t or {}).get('autoChessData') or {}).get('versionInfoDict')
+    diff(vi(ao), vi(an), 'autoChessData.versionInfoDict', d)
     ids = season_ids(so or {}) | season_ids(sn or {})
     co, cn = loader(old, FILES[1]), loader(new, FILES[1])
     for i in sorted(ids):
@@ -176,6 +180,7 @@ def main():
         rel = os.path.relpath(STATE, ROOT)
         subprocess.run(['git', 'add', rel], cwd=ROOT, check=True)
         r = subprocess.run(['git', 'commit', '-q', '-m', f'chore(gamedata): 上游数据核对 {sha[:10]}（{len(diffs)} 处差异）', '--', rel], cwd=ROOT)
+        # scripts/build/version_update.py (run right after this by cron) takes it from here: rebuild, review gate, land
         if r.returncode == 0 and subprocess.run(['git', 'push', '-q', 'origin', 'main'], cwd=ROOT).returncode != 0:
             print('!! git push failed; the commit stays local until a later push succeeds')
 

@@ -58,7 +58,8 @@ export const KIND_LABEL: Record<string, string> = {
 
 export const TARGET_MODE_LABEL: Record<string, string> = {
   explicit: '指定盟约', self_bonds: '自身所属盟约', self_and_front: '自身及身前一格干员的盟约', self_and_behind: '自身及身后一格干员的盟约',
-  self_and_summoned: '自身及被召唤干员的盟约', deck_each: '整备区各干员的盟约', most_layers: '层数最多的盟约', all_active_core: '所有已激活核心盟约',
+  self_and_summoned: '自身及被召唤干员的盟约', deck_each: '整备区各干员的盟约', most_layers: '层数最多的盟约', all_active_core: '所有已激活核心盟约', all_active_additional: '所有已激活附加盟约',
+  all_active: '所有已激活盟约', carrier_bonds: '携带者所属盟约', target_unit_bonds: '目标干员的已激活盟约',
   random_unit_bonds: '随机一个已激活的盟约',
 };
 

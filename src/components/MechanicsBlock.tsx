@@ -1,11 +1,14 @@
 import type { Confidence } from '@/lib/schema';
 import { ConfidenceBadge, Missing, Tag, TechText } from './ui';
 import { SourceList } from './Sources';
+import { versionBlockInfo } from '@/lib/data';
 
 export interface MechItem {
   id: string; subjectIds: string[]; topic: string; question: string; answer: string;
   status: 'confirmed' | 'inferred' | 'unknown' | string; confidence: Confidence;
   sources: { sourceId: string; ref?: string }[]; evidence?: string; impact?: string;
+  /** the version block whose game data the entry was last checked against (scripts/build/review_state.py lists entries to re-check) */
+  asOf?: string;
 }
 export interface MechFile { _meta?: { statusLegend?: Record<string, string>; basis?: string; generatedAt?: string }; items: MechItem[] }
 
@@ -39,12 +42,14 @@ export function MechList({ items }: { items: MechItem[]; legend?: Record<string,
     <div className="space-y-2">
       {items.map((e) => {
         const st = MECH_STATUS[e.status] ?? { label: e.status, tone: 'yellow' as const };
+        const vb = versionBlockInfo(e.asOf);
         return (
           <div key={e.id} className="rounded-[var(--r-lg)] border border-line bg-panel p-3 text-sm">
             <div className="flex flex-wrap items-center gap-2">
               <Tag tone={st.tone} title={STATUS_TITLE[e.status]}>{st.label}</Tag>
               <ConfidenceBadge c={e.confidence} />
               <Tag>{MECH_TOPIC[e.topic] ?? e.topic}</Tag>
+              {vb && !vb.first && <Tag tone="accent" title={`这条在${vb.label}后按新的游戏数据重新核对过`}>按 {vb.label} 核对</Tag>}
             </div>
             <div className="mt-2 font-medium text-ink"><TechText text={deLetter(e.question)} /></div>
             {e.answer ? <p className="prose-game mt-1 text-muted"><TechText text={deLetter(e.answer)} /></p> : <div className="mt-1"><Missing reason="结论未知" /></div>}
