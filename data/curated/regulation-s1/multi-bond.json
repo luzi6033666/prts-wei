@@ -4,18 +4,18 @@
   "from": "updates.json claims + raw/community/multi_bond/agy_archetypes.json (claude-sonnet-4-6, 2026-11-21)",
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
-   "bond": 7,
-   "strategy": 7,
-   "noClaims": 47,
+   "bond": 22,
+   "strategy": 8,
+   "noClaims": 50,
    "conversion": 1
   }
  },
  "items": [
   {
    "id": "multi.stead_victoria.band_jesica",
-   "name": "维多利亚坚守",
+   "name": "坚守维多利亚",
    "aliases": [
-    "坚守维多利亚"
+    "维多利亚坚守"
    ],
    "bondIds": [
     "bond.victoriaShip",
@@ -223,6 +223,10 @@
      "ref": "biliasr:BV1LT1AzNEd3_0"
     },
     {
+     "sourceId": "src-bili-BV1KmsL6XEH8",
+     "ref": "biliasr:BV1KmsL6XEH8_0"
+    },
+    {
      "sourceId": "src-bili-BV1rtWi6AEua",
      "ref": "biliasr:BV1rtWi6AEua_0"
     },
@@ -233,10 +237,6 @@
     {
      "sourceId": "src-bili-BV1FHWX6GEh2",
      "ref": "biliasr:BV1FHWX6GEh2_0"
-    },
-    {
-     "sourceId": "src-bili-BV1KmsL6XEH8",
-     "ref": "biliasr:BV1KmsL6XEH8_0"
     }
    ]
   },
@@ -2134,6 +2134,251 @@
    ]
   },
   {
+   "id": "multi.deput_skillful_stead_victoria",
+   "name": "机械师助坚灵奇维多利亚",
+   "aliases": [],
+   "bondIds": [
+    "bond.victoriaShip",
+    "bond.deputShip",
+    "bond.steadShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6538347",
+     "url": "https://www.skland.com/article?id=6538347",
+     "title": "[卫戍协议：规程] 机械师“助坚灵奇“维多利亚，没有杰西卡一样能玩",
+     "author": "终结之暗",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "机械师“助坚灵奇”维多利亚体系靠机械师供装备保6维中期战力，并依靠助力叠层，没有杰西卡也能玩。",
+     "quote": "机械师“助坚灵奇“维多利亚，没有杰西卡一样能玩"
+    },
+    {
+     "postId": "skland:6538347",
+     "url": "https://www.skland.com/article?id=6538347",
+     "title": "[卫戍协议：规程] 机械师“助坚灵奇“维多利亚，没有杰西卡一样能玩",
+     "author": "终结之暗",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "strategy_opinion",
+     "statement": "机械师维多利亚因中期不缺装备、6维战力高，下限比变形者策略稍高，且每回合开始必须使用技能。",
+     "quote": "这套玩法的下限比变形者策略稍微高一些，因为中期不缺装备6维的战斗力比较高"
+    },
+    {
+     "postId": "skland:6538347",
+     "url": "https://www.skland.com/article?id=6538347",
+     "title": "[卫戍协议：规程] 机械师“助坚灵奇“维多利亚，没有杰西卡一样能玩",
+     "author": "终结之暗",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "第2回合应第一时间升2本，尽早用技能找简易通讯器和精打细算玩偶；经济装备先留着等下回合合成后再用。",
+     "quote": "第一时间（也就是第二回合）升到2本，尽早利用技能去找简易通讯器和精打细算玩偶"
+    },
+    {
+     "postId": "skland:6538347",
+     "url": "https://www.skland.com/article?id=6538347",
+     "title": "[卫戍协议：规程] 机械师“助坚灵奇“维多利亚，没有杰西卡一样能玩",
+     "author": "终结之暗",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "简易通讯器可留到3本找维本家干员，或在2本直接给镜匠三连；卫戍推荐信最优先给云迹。",
+     "quote": "简易通讯器可以留到升3本再使用去找维本家干员，也可以在2本给镜匠直接3连她。推荐信最好给云迹"
+    },
+    {
+     "postId": "skland:6538347",
+     "url": "https://www.skland.com/article?id=6538347",
+     "title": "[卫戍协议：规程] 机械师“助坚灵奇“维多利亚，没有杰西卡一样能玩",
+     "author": "终结之暗",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "2本应待到升本费用降至4块钱（第6回合）再升3本，3本后找干员优先级高于拿装备。",
+     "quote": "我们要在2本待到升本只要4块钱（第六回合）再升3本，这是我很多盘得出的经验"
+    },
+    {
+     "postId": "skland:6538347",
+     "url": "https://www.skland.com/article?id=6538347",
+     "title": "[卫戍协议：规程] 机械师“助坚灵奇“维多利亚，没有杰西卡一样能玩",
+     "author": "终结之暗",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "上6维保战力时低本的慕斯、凯瑟琳最先可卖，但必须确认替换后仍能凑齐6维多利亚。",
+     "quote": "低本的慕斯、凯瑟琳是最先可以走的但是一定要在确认能凑齐6维的时候"
+    },
+    {
+     "postId": "skland:6538347",
+     "url": "https://www.skland.com/article?id=6538347",
+     "title": "[卫戍协议：规程] 机械师“助坚灵奇“维多利亚，没有杰西卡一样能玩",
+     "author": "终结之暗",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "白铁可让装备经手升阶并用2技能为关键干员充能；后期大C可直接选莫菲丝，也可用酒神或烛煌。",
+     "quote": "白铁有很多好处，装备可以经他手过一下全部升阶，另外携带2技能还可以给关键干员充能"
+    },
+    {
+     "postId": "skland:6538347",
+     "url": "https://www.skland.com/article?id=6538347",
+     "title": "[卫戍协议：规程] 机械师“助坚灵奇“维多利亚，没有杰西卡一样能玩",
+     "author": "终结之暗",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "后期攻速装备优先给维娜，变形同构体转职优先给帕拉斯，骰子后期应换成增伤类技能。",
+     "quote": "攻速装备优先给维娜，转职（变形同构体）优先给帕拉斯，骰子在后期把技能换成增伤类的"
+    },
+    {
+     "postId": "skland:6538347",
+     "url": "https://www.skland.com/article?id=6538347",
+     "title": "[卫戍协议：规程] 机械师“助坚灵奇“维多利亚，没有杰西卡一样能玩",
+     "author": "终结之暗",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "bond_opinion",
+     "statement": "塞雷娅仅能叠坚守和本家层数导致输出偏弱，而助力可同时叠全部已激活盟约且效率不错。",
+     "quote": "塞雷娅只能叠坚守和本家层数，实际情况下只有这两种盟约，输出是比较成问题的，助力则可以同时叠所有已激活的层数效率也是不错的"
+    }
+   ],
+   "evidence": [
+    "机械师助坚灵奇维多利亚：流派名「助坚灵奇维多利亚」缩写对应助力、坚守、灵巧、奇迹、维多利亚，且[skland:6538347]提到靠「助力叠层」「6维多利亚」并用「机械师」（对应发起人Mechanist，策略「精巧设计」）供装备与每回合使用技能。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6538347",
+     "ref": "skland:6538347"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_doc_iberia_preci.band_damaztic",
+   "name": "大变伊比利亚",
+   "aliases": [],
+   "bondIds": [
+    "bond.iberiaShip",
+    "bond.preciShip",
+    "bond.arcaneShip",
+    "bond.docShip"
+   ],
+   "strategyId": "strat.band_damaztic",
+   "conversions": [
+    {
+     "op": "海默",
+     "opId": null,
+     "bondId": "bond.preciShip",
+     "quote": "在海默转值精准后配合驴股,可以一回合16精准16本家,是从5回合就能一直用到最后的底层逻辑",
+     "postId": "biliasr:BV1vXWM6GETN_0"
+    },
+    {
+     "op": "霍尔海雅",
+     "opId": "op.char_4027_heyak",
+     "bondId": "bond.iberiaShip",
+     "quote": "靠海默转精准与霍尔海雅转本家叠层",
+     "postId": "biliasr:BV1vXWM6GETN_0"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skland:6538984",
+     "url": "https://www.skland.com/article?id=6538984",
+     "title": "脑测大变伊比利亚完美阵容",
+     "author": "独一医院",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "bond_opinion",
+     "statement": "大变伊比利亚需开坚守抬一击线否则会被BOSS秒杀，但同等级胡局强度仍不如灵炎或轮椅阵容。",
+     "quote": "应该是精灵奥（三精或三奥）迅三坚守六伊。伊不开坚守抬一击线现在只能被boss秒"
+    },
+    {
+     "postId": "biliasr:BV1vXWM6GETN_0",
+     "url": "https://www.bilibili.com/video/BV1vXWM6GETN",
+     "title": "【全网最细】大变伊比利亚基础教学，能兜底能播报的小众轮椅，伊比利亚不是区！（视频语音 AI 转写）",
+     "author": "橘紫灰黄",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "以缪尔赛思变形同构体为核心的伊比利亚打法，搭配精准、奥术及聚合盟约，靠海默转精准与霍尔海雅转本家叠层。",
+     "quote": "分享一套以大便老师为核心的,我认为的伊比利亚最优解打法。首先这个打法涉及到除本家外的,精准、奥术,以及聚合盟约,其中精准最为重要"
+    },
+    {
+     "postId": "biliasr:BV1vXWM6GETN_0",
+     "url": "https://www.bilibili.com/video/BV1vXWM6GETN",
+     "title": "【全网最细】大变伊比利亚基础教学，能兜底能播报的小众轮椅，伊比利亚不是区！（视频语音 AI 转写）",
+     "author": "橘紫灰黄",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "bond_opinion",
+     "statement": "伊比利亚除转精准的极境和温蒂外全员高台，能完美享受精准攻击力加成，构成独立乘区。",
+     "quote": "仔细看伊比利亚的卡池,会发现除开会转值精准的几次海默,和完全不会抓的小鸟以外,其他所有干员都是高台,可以完美吃到精准的攻击力加成"
+    },
+    {
+     "postId": "biliasr:BV1vXWM6GETN_0",
+     "url": "https://www.bilibili.com/video/BV1vXWM6GETN",
+     "title": "【全网最细】大变伊比利亚基础教学，能兜底能播报的小众轮椅，伊比利亚不是区！（视频语音 AI 转写）",
+     "author": "橘紫灰黄",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "海默转职精准后配合流明，每回合可叠加16层精准与16层伊比利亚，构成5回合起的核心底层叠层逻辑。",
+     "quote": "海默作为伊比利亚的经济特色卡,实则并不是用来赚钱的。在海默转值精准后配合驴股,可以一回合16精准16本家,是从5回合就能一直,用到最后的底层逻辑"
+    },
+    {
+     "postId": "biliasr:BV1vXWM6GETN_0",
+     "url": "https://www.bilibili.com/video/BV1vXWM6GETN",
+     "title": "【全网最细】大变伊比利亚基础教学，能兜底能播报的小众轮椅，伊比利亚不是区！（视频语音 AI 转写）",
+     "author": "橘紫灰黄",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "四本阶段主要寻找聚合叠层手与棘刺，为最终战储备生存与输出主力。",
+     "quote": "接下来基本就赖在四本找叠层干员。特别注意这个时候要开始找聚合叠层手。这个阶段碰的五阶干员基本意义不大,唯一重要的就只有几次"
+    },
+    {
+     "postId": "biliasr:BV1vXWM6GETN_0",
+     "url": "https://www.bilibili.com/video/BV1vXWM6GETN",
+     "title": "【全网最细】大变伊比利亚基础教学，能兜底能播报的小众轮椅，伊比利亚不是区！（视频语音 AI 转写）",
+     "author": "橘紫灰黄",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "ban",
+     "statement": "精准、奥术、聚合被ban对大变伊比利亚打法影响较小，只要有霍尔海雅和承曦格雷伊即可。",
+     "quote": "不过,半精准奥术聚合对于这套打法,几乎毫无影响,只要雅雅和格雷一在就好,因为别人基本都不抓"
+    },
+    {
+     "postId": "biliasr:BV1vXWM6GETN_0",
+     "url": "https://www.bilibili.com/video/BV1vXWM6GETN",
+     "title": "【全网最细】大变伊比利亚基础教学，能兜底能播报的小众轮椅，伊比利亚不是区！（视频语音 AI 转写）",
+     "author": "橘紫灰黄",
+     "date": "2026-11-10",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "ban",
+     "statement": "若奥术盟约被ban，道中遇到奥术干员要攥在手里以保证能够开启3奥术。",
+     "quote": "以及奥术如果被半大中遇到,就要钻手里保证能开三奥术"
+    }
+   ],
+   "evidence": [
+    "大变伊比利亚：流派名「大变」=变形同构策略；「伊」=伊比利亚。[biliasr:BV1vXWM6GETN_0]原文明确：精准、奥术、聚合副盟约；海默转精准、霍尔海雅转伊比利亚。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6538984",
+     "ref": "skland:6538984"
+    },
+    {
+     "sourceId": "src-bili-BV1vXWM6GETN",
+     "ref": "biliasr:BV1vXWM6GETN_0"
+    }
+   ]
+  },
+  {
    "id": "multi.skillful_yan.band_closeout",
    "name": "灵巧炎",
    "aliases": [],
@@ -2977,112 +3222,6 @@
     {
      "sourceId": "src-bili-BV17ysA6TEay",
      "ref": "biliasr:BV17ysA6TEay_0"
-    }
-   ]
-  },
-  {
-   "id": "multi.arcane_doc_iberia_preci.band_damaztic",
-   "name": "大变伊比利亚",
-   "aliases": [],
-   "bondIds": [
-    "bond.iberiaShip",
-    "bond.preciShip",
-    "bond.arcaneShip",
-    "bond.docShip"
-   ],
-   "strategyId": "strat.band_damaztic",
-   "conversions": [
-    {
-     "op": "海默",
-     "opId": null,
-     "bondId": "bond.preciShip",
-     "quote": "在海默转值精准后配合驴股,可以一回合16精准16本家,是从5回合就能一直用到最后的底层逻辑",
-     "postId": "biliasr:BV1vXWM6GETN_0"
-    },
-    {
-     "op": "霍尔海雅",
-     "opId": "op.char_4027_heyak",
-     "bondId": "bond.iberiaShip",
-     "quote": "靠海默转精准与霍尔海雅转本家叠层",
-     "postId": "biliasr:BV1vXWM6GETN_0"
-    }
-   ],
-   "claims": [
-    {
-     "postId": "biliasr:BV1vXWM6GETN_0",
-     "url": "https://www.bilibili.com/video/BV1vXWM6GETN",
-     "title": "【全网最细】大变伊比利亚基础教学，能兜底能播报的小众轮椅，伊比利亚不是区！（视频语音 AI 转写）",
-     "author": "橘紫灰黄",
-     "date": "2026-11-10",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "archetype",
-     "statement": "以缪尔赛思变形同构体为核心的伊比利亚打法，搭配精准、奥术及聚合盟约，靠海默转精准与霍尔海雅转本家叠层。",
-     "quote": "分享一套以大便老师为核心的,我认为的伊比利亚最优解打法。首先这个打法涉及到除本家外的,精准、奥术,以及聚合盟约,其中精准最为重要"
-    },
-    {
-     "postId": "biliasr:BV1vXWM6GETN_0",
-     "url": "https://www.bilibili.com/video/BV1vXWM6GETN",
-     "title": "【全网最细】大变伊比利亚基础教学，能兜底能播报的小众轮椅，伊比利亚不是区！（视频语音 AI 转写）",
-     "author": "橘紫灰黄",
-     "date": "2026-11-10",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "bond_opinion",
-     "statement": "伊比利亚除转精准的极境和温蒂外全员高台，能完美享受精准攻击力加成，构成独立乘区。",
-     "quote": "仔细看伊比利亚的卡池,会发现除开会转值精准的几次海默,和完全不会抓的小鸟以外,其他所有干员都是高台,可以完美吃到精准的攻击力加成"
-    },
-    {
-     "postId": "biliasr:BV1vXWM6GETN_0",
-     "url": "https://www.bilibili.com/video/BV1vXWM6GETN",
-     "title": "【全网最细】大变伊比利亚基础教学，能兜底能播报的小众轮椅，伊比利亚不是区！（视频语音 AI 转写）",
-     "author": "橘紫灰黄",
-     "date": "2026-11-10",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "mechanic",
-     "statement": "海默转职精准后配合流明，每回合可叠加16层精准与16层伊比利亚，构成5回合起的核心底层叠层逻辑。",
-     "quote": "海默作为伊比利亚的经济特色卡,实则并不是用来赚钱的。在海默转值精准后配合驴股,可以一回合16精准16本家,是从5回合就能一直,用到最后的底层逻辑"
-    },
-    {
-     "postId": "biliasr:BV1vXWM6GETN_0",
-     "url": "https://www.bilibili.com/video/BV1vXWM6GETN",
-     "title": "【全网最细】大变伊比利亚基础教学，能兜底能播报的小众轮椅，伊比利亚不是区！（视频语音 AI 转写）",
-     "author": "橘紫灰黄",
-     "date": "2026-11-10",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "timeline",
-     "statement": "四本阶段主要寻找聚合叠层手与棘刺，为最终战储备生存与输出主力。",
-     "quote": "接下来基本就赖在四本找叠层干员。特别注意这个时候要开始找聚合叠层手。这个阶段碰的五阶干员基本意义不大,唯一重要的就只有几次"
-    },
-    {
-     "postId": "biliasr:BV1vXWM6GETN_0",
-     "url": "https://www.bilibili.com/video/BV1vXWM6GETN",
-     "title": "【全网最细】大变伊比利亚基础教学，能兜底能播报的小众轮椅，伊比利亚不是区！（视频语音 AI 转写）",
-     "author": "橘紫灰黄",
-     "date": "2026-11-10",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "ban",
-     "statement": "精准、奥术、聚合被ban对大变伊比利亚打法影响较小，只要有霍尔海雅和承曦格雷伊即可。",
-     "quote": "不过,半精准奥术聚合对于这套打法,几乎毫无影响,只要雅雅和格雷一在就好,因为别人基本都不抓"
-    },
-    {
-     "postId": "biliasr:BV1vXWM6GETN_0",
-     "url": "https://www.bilibili.com/video/BV1vXWM6GETN",
-     "title": "【全网最细】大变伊比利亚基础教学，能兜底能播报的小众轮椅，伊比利亚不是区！（视频语音 AI 转写）",
-     "author": "橘紫灰黄",
-     "date": "2026-11-10",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "ban",
-     "statement": "若奥术盟约被ban，道中遇到奥术干员要攥在手里以保证能够开启3奥术。",
-     "quote": "以及奥术如果被半大中遇到,就要钻手里保证能开三奥术"
-    }
-   ],
-   "evidence": [
-    "大变伊比利亚：流派名「大变」=变形同构策略；「伊」=伊比利亚。[biliasr:BV1vXWM6GETN_0]原文明确：精准、奥术、聚合副盟约；海默转精准、霍尔海雅转伊比利亚。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-bili-BV1vXWM6GETN",
-     "ref": "biliasr:BV1vXWM6GETN_0"
     }
    ]
   },
@@ -5116,6 +5255,101 @@
    ]
   },
   {
+   "id": "multi.arcane_iberia_preci_skillful.band_substitute",
+   "name": "奥精棘",
+   "aliases": [],
+   "bondIds": [
+    "bond.iberiaShip",
+    "bond.arcaneShip",
+    "bond.preciShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": "strat.band_substitute",
+   "conversions": [
+    {
+     "op": "棘刺",
+     "opId": "op.char_293_thorns",
+     "bondId": "bond.preciShip",
+     "quote": "给棘刺转精准",
+     "postId": "skland:6536172"
+    },
+    {
+     "op": "小鸟",
+     "opId": null,
+     "bondId": "bond.arcaneShip",
+     "quote": "转奥术后伤害极高",
+     "postId": "skland:6536172"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skland:6536172",
+     "url": "https://www.skland.com/article?id=6536172",
+     "title": "！？奥精棘？！",
+     "author": "哔哔剥剥",
+     "date": "2026-12-03",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "奥精棘由海沫叠灵巧、棘刺叠奥术和伊比利亚，并以转精准的棘刺或转奥术的高白值毒伤终端出力。",
+     "quote": "1、海沫叠灵巧（配合ff0，或者牛牛，实在不行配合旅骨也可以） 2、棘刺叠奥术和伊比利亚。 3、为了解决棘刺白值过低的问题，给棘刺转精准"
+    },
+    {
+     "postId": "skland:6536172",
+     "url": "https://www.skland.com/article?id=6536172",
+     "title": "！？奥精棘？！",
+     "author": "哔哔剥剥",
+     "date": "2026-12-03",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "前期不拿蓝毒和深靛而优先大美、灵巧保战力并速升4本，4本D流明、海沫、华法琳、瑰盐、旅骨、雅雅（温蒂存钱）。",
+     "quote": "尽快升4本d牌，前期可以不用拿蓝毒和深靛，优先拿大美、灵巧这种保战力"
+    },
+    {
+     "postId": "skland:6536172",
+     "url": "https://www.skland.com/article?id=6536172",
+     "title": "！？奥精棘？！",
+     "author": "哔哔剥剥",
+     "date": "2026-12-03",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "小鸟更新后拥有与蓝毒类似的特质且白值更高，转奥术后伤害极高，适合作为高本输出终端。",
+     "quote": "小鸟的特质和蓝毒一样了，看来这以后就是我们的高本终端了。奥术给蓝毒很强，所以给小鸟也会很强"
+    },
+    {
+     "postId": "skland:6536172",
+     "url": "https://www.skland.com/article?id=6536172",
+     "title": "！？奥精棘？！",
+     "author": "哔哔剥剥",
+     "date": "2026-12-03",
+     "platform": "森空岛",
+     "type": "bond_opinion",
+     "statement": "雅雅削弱后精准很难叠，精准在伊比利亚中并非必需，而奥术很好叠且是核心必需。",
+     "quote": "但是精准太难叠了，雅雅被削弱了。 这也说明精准不是必须的，奥术是必须的，并且它很好叠"
+    },
+    {
+     "postId": "skland:6536172",
+     "url": "https://www.skland.com/article?id=6536172",
+     "title": "！？奥精棘？！",
+     "author": "哔哔剥剥",
+     "date": "2026-12-03",
+     "platform": "森空岛",
+     "type": "strategy_opinion",
+     "statement": "奥精棘选巫恋策略最佳；伊桑每回合拨给伊比利亚助D牌且D到温蒂白送3元，作者认为优于引星棘刺策略。",
+     "quote": "策略方面，巫恋最好。伊桑人肉电话，每回合打给伊比利亚，不仅帮助d牌，d到温蒂白送3元。这不比星棘策略强多了"
+    }
+   ],
+   "evidence": [
+    "奥精棘：流派名「奥精」对应奥术、精准，[skland:6536172]指出该体系「由海沫叠灵巧、棘刺叠奥术和伊比利亚」并给棘刺转精准，且策略方面「巫恋最好」（对应策略「替身娃娃」）。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6536172",
+     "ref": "skland:6536172"
+    }
+   ]
+  },
+  {
    "id": "multi.doc_preci_skillful.band_mech",
    "name": "二本精灵流大丑",
    "aliases": [],
@@ -6784,6 +7018,220 @@
     {
      "sourceId": "src-skland-6529330",
      "ref": "skland:6529330"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_mira_preci_stead",
+   "name": "奇迹经济精奥大C",
+   "aliases": [],
+   "bondIds": [
+    "bond.miraShip",
+    "bond.preciShip",
+    "bond.arcaneShip",
+    "bond.steadShip"
+   ],
+   "strategyId": null,
+   "conversions": [
+    {
+     "op": "EW",
+     "opId": null,
+     "bondId": "bond.arcaneShip",
+     "quote": "你EW没有转到奥数",
+     "postId": "skland:6538900"
+    },
+    {
+     "op": "莫菲丝",
+     "opId": null,
+     "bondId": "bond.arcaneShip",
+     "quote": "给EW/莫菲丝转奥术",
+     "postId": "skland:6538900"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skland:6538900",
+     "url": "https://www.skland.com/article?id=6538900",
+     "title": "卫戍协议道中最优解已出",
+     "author": "塔塔塔塔塔塔塔",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "道中奇迹经济流前期抓镜匠、云迹与双空弦打经济并叠奇迹，12回合100奇迹上6本D缪缪给EW/莫菲丝转奥术。",
+     "quote": "一本抓镜匠，象征性出个对子，二本抓云迹开始奇迹，三本抓俩空弦开始亲嘴打经济"
+    },
+    {
+     "postId": "skland:6538900",
+     "url": "https://www.skland.com/article?id=6538900",
+     "title": "卫戍协议道中最优解已出",
+     "author": "塔塔塔塔塔塔塔",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "5本停下刷新找佩佩、阿米娅、隐德来希、塞雷娅叠奥术坚守，阿米娅对佩佩，100奇迹前佩佩背靠云迹、之后背靠空弦。",
+     "quote": "后面升五本停下来刷新找佩佩/阿米娅/隐德来希/赛雷娅来叠奥数/坚守"
+    },
+    {
+     "postId": "skland:6538900",
+     "url": "https://www.skland.com/article?id=6538900",
+     "title": "卫戍协议道中最优解已出",
+     "author": "塔塔塔塔塔塔塔",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "该体系中EW是否转到奥术是击杀隐秘BOSS的关键，未转奥术即使500精300奥200聚也可能打不死BOSS。",
+     "quote": "甚至是500精300奥200聚的胡局，就是因为你EW没有转到奥数导致没能没打死BOSS"
+    }
+   ],
+   "evidence": [
+    "奇迹经济精奥大C：流派名含奇迹及「精奥」（精准、奥术），[skland:6538900]还提到找干员「叠奥术坚守」以及「500精300奥200聚」（聚合），且未提及使用何种策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6538900",
+     "ref": "skland:6538900"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_doc_iberia_preci_skillful.band_random",
+   "name": "奥术灵巧聚合伊比利亚",
+   "aliases": [],
+   "bondIds": [
+    "bond.iberiaShip",
+    "bond.arcaneShip",
+    "bond.skillfulShip",
+    "bond.docShip",
+    "bond.preciShip"
+   ],
+   "strategyId": "strat.band_random",
+   "conversions": [
+    {
+     "op": "棘刺",
+     "opId": "op.char_293_thorns",
+     "bondId": "bond.preciShip",
+     "quote": "找精准转给棘刺安上凑三精准",
+     "postId": "skland:6538686"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skland:6538686",
+     "url": "https://www.skland.com/article?id=6538686",
+     "title": "卫戍建议",
+     "author": "别忘了特蕾西娅",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "新版奥术灵巧聚合伊比利亚以五本棘刺为输出终端（天胡可转精准），核心为雅雅、华法琳、海沫、流明、棘刺及对应叠层手。",
+     "quote": "奥术灵巧聚合伊比利亚，天胡加个转职转精准 输出终端是五本棘刺"
+    },
+    {
+     "postId": "skland:6538686",
+     "url": "https://www.skland.com/article?id=6538686",
+     "title": "卫戍建议",
+     "author": "别忘了特蕾西娅",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "前期预留奥术法阵和灵巧手套，灵巧够可上三聚合保生存；空弦早来可找精准转给棘刺凑三精准，人口不足时不上蓝毒。",
+     "quote": "如果空弦来的早也可以找精准转给棘刺安上凑三精准，阵容不要蓝呱呱的原因就是人数不太够"
+    },
+    {
+     "postId": "skland:6538686",
+     "url": "https://www.skland.com/article?id=6538686",
+     "title": "卫戍建议",
+     "author": "别忘了特蕾西娅",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "strategy_opinion",
+     "statement": "追随者分队下夕出场可直接复制转职球和金伊比利亚弯刀从而多出两个转职；蓝毒吃精准转会吃不到奥术额外伤害。",
+     "quote": "玩的追随者分队，夕一来直接复制转职球和金伊比利亚弯刀，能上两个转"
+    }
+   ],
+   "evidence": [
+    "奥术灵巧聚合伊比利亚：流派名直接点明奥术、灵巧、聚合、伊比利亚，[skland:6538686]补充天胡或空弦早来可找精准转给棘刺「凑三精准」，且提及「玩的追随者分队」（对应发起人“追随者们”，策略「好多委托！」）。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6538686",
+     "ref": "skland:6538686"
+    }
+   ]
+  },
+  {
+   "id": "multi.doc_kjerag_preci_skillful_yan",
+   "name": "炎谢",
+   "aliases": [],
+   "bondIds": [
+    "bond.yanShip",
+    "bond.kjeragShip",
+    "bond.skillfulShip",
+    "bond.docShip",
+    "bond.preciShip"
+   ],
+   "strategyId": null,
+   "conversions": [
+    {
+     "op": "仇白",
+     "opId": "op.char_4082_qiubai",
+     "bondId": "bond.kjeragShip",
+     "quote": "转谢仇白",
+     "postId": "skland:6538492"
+    },
+    {
+     "op": "火陈",
+     "opId": null,
+     "bondId": "bond.kjeragShip",
+     "quote": "转谢火陈",
+     "postId": "skland:6538492"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skland:6538492",
+     "url": "https://www.skland.com/article?id=6538492",
+     "title": "卫戍协议规规程（鬼惩）-炎谢参考",
+     "author": "盘子logan",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "炎谢流让谢拉格独立乘区服务炎家大C（转谢仇白、转谢火陈），基础保底开3炎3谢2灵巧2聚合。",
+     "quote": "核心思路：让谢的独立乘区服务于炎家大c"
+    },
+    {
+     "postId": "skland:6538492",
+     "url": "https://www.skland.com/article?id=6538492",
+     "title": "卫戍协议规规程（鬼惩）-炎谢参考",
+     "author": "盘子logan",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "炎谢中仇白、风絮、余叠炎，凛御银灰、双初雪、转谢仇白叠谢（仇白吃华法琳和凛御银灰加成），华法琳与塞雷娅辅助叠层。",
+     "quote": "炎叠层核心：仇白（吃ffl效果），风絮，余 谢叠层核心：谋银灰，双初雪，仇白（转谢，吃谋银灰和ffl效果"
+    },
+    {
+     "postId": "skland:6538492",
+     "url": "https://www.skland.com/article?id=6538492",
+     "title": "卫戍协议规规程（鬼惩）-炎谢参考",
+     "author": "盘子logan",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "mechanic",
+     "statement": "切勿在凛御银灰右边放干员卡位导致火陈3技能A不到怪；打老鲤需开三精准聚合保一击线。",
+     "quote": "不该把鹿哥结构性原理放银老板右边，卡位导致火陈三技能有一段时间a不到"
+    }
+   ],
+   "evidence": [
+    "炎谢：流派名「炎谢」对应炎、谢拉格，[skland:6538492]说明「基础保底开3炎3谢2灵巧2聚合」及「打老鲤需开三精准聚合保一击线」，且未提及使用何种策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6538492",
+     "ref": "skland:6538492"
     }
    ]
   },

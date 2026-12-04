@@ -2,7 +2,7 @@
  "_meta": {
   "grade": "D",
   "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串，且概括里的数字都能在引文中找到（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
-  "lastRun": "2026-12-03T06:20+08:00",
+  "lastRun": "2026-12-04T14:13+08:00",
   "runs": [
    {
     "at": "2026-11-14T23:29+08:00",
@@ -223,10 +223,575 @@
     "models": [
      "gemini-4-hydrogen-high"
     ]
+   },
+   {
+    "at": "2026-12-04T14:13+08:00",
+    "newDocuments": 33,
+    "postsWithClaims": 20,
+    "claims": 55,
+    "rejectedClaims": 32,
+    "failedBatches": 0,
+    "models": [
+     "gemini-4-hydrogen-high"
+    ]
    }
   ]
  },
  "posts": [
+  {
+   "postId": "skland:6538984",
+   "url": "https://www.skland.com/article?id=6538984",
+   "title": "脑测大变伊比利亚完美阵容",
+   "author": "独一医院",
+   "date": "2026-12-04",
+   "platform": "森空岛",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "bond_opinion",
+     "archetype": "大变伊比利亚",
+     "subject": "伊比利亚/坚守",
+     "phase": "关底",
+     "statement": "大变伊比利亚需开坚守抬一击线否则会被BOSS秒杀，但同等级胡局强度仍不如灵炎或轮椅阵容。",
+     "quotes": [
+      {
+       "postId": "skland:6538984",
+       "quote": "应该是精灵奥（三精或三奥）迅三坚守六伊。伊不开坚守抬一击线现在只能被boss秒"
+      },
+      {
+       "postId": "skland:6538984",
+       "quote": "但是我玩伊这么糊了要啥有啥为啥不玩灵炎或者轮椅"
+      }
+     ],
+     "archetypeId": "community.017"
+    }
+   ]
+  },
+  {
+   "postId": "skland:6538900",
+   "url": "https://www.skland.com/article?id=6538900",
+   "title": "卫戍协议道中最优解已出",
+   "author": "塔塔塔塔塔塔塔",
+   "date": "2026-12-04",
+   "platform": "森空岛",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "奇迹经济精奥大C",
+     "subject": "奇迹",
+     "phase": null,
+     "statement": "道中奇迹经济流前期抓镜匠、云迹与双空弦打经济并叠奇迹，12回合100奇迹上6本D缪缪给EW/莫菲丝转奥术。",
+     "quotes": [
+      {
+       "postId": "skland:6538900",
+       "quote": "一本抓镜匠，象征性出个对子，二本抓云迹开始奇迹，三本抓俩空弦开始亲嘴打经济"
+      },
+      {
+       "postId": "skland:6538900",
+       "quote": "12回合100奇迹上6本D缪缪，前期给EW/墨菲斯买一个奥数法阵转奥数"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "奇迹经济精奥大C",
+     "subject": "佩佩/阿米娅",
+     "phase": "5本",
+     "statement": "5本停下刷新找佩佩、阿米娅、隐德来希、塞雷娅叠奥术坚守，阿米娅对佩佩，100奇迹前佩佩背靠云迹、之后背靠空弦。",
+     "quotes": [
+      {
+       "postId": "skland:6538900",
+       "quote": "后面升五本停下来刷新找佩佩/阿米娅/隐德来希/赛雷娅来叠奥数/坚守"
+      },
+      {
+       "postId": "skland:6538900",
+       "quote": "阿米娅对着佩佩，没到100奇迹就佩佩备考云迹，到了就背靠空弦，然后继续打经济"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "奇迹经济精奥大C",
+     "subject": "EW",
+     "phase": "关底",
+     "statement": "该体系中EW是否转到奥术是击杀隐秘BOSS的关键，未转奥术即使500精300奥200聚也可能打不死BOSS。",
+     "quotes": [
+      {
+       "postId": "skland:6538900",
+       "quote": "甚至是500精300奥200聚的胡局，就是因为你EW没有转到奥数导致没能没打死BOSS"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6538686",
+   "url": "https://www.skland.com/article?id=6538686",
+   "title": "卫戍建议",
+   "author": "别忘了特蕾西娅",
+   "date": "2026-12-04",
+   "platform": "森空岛",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "谢拉格/卡西米尔",
+     "phase": "道中",
+     "statement": "更新后道中水温降低，谢拉格与卡西米尔常在怪被冻结或触发机制前就将怪击杀，导致叠层变慢。",
+     "quotes": [
+      {
+       "postId": "skland:6538686",
+       "quote": "最难受的就是谢拉格了，因为水温降低，怪没冻上就先被打死了，叠层有些慢，卡西米尔跟谢拉格差不多的情况"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "水温与BOSS血量",
+     "phase": "道中/关底",
+     "statement": "更新后道中压力减小，但关底BOSS血量很厚，叠层稍低就难以收掉。",
+     "quotes": [
+      {
+       "postId": "skland:6538686",
+       "quote": "道中压力小但是boss血巨厚，叠层少一点都很难收"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "archetype",
+     "archetype": "奥术灵巧聚合伊比利亚",
+     "subject": "伊比利亚",
+     "phase": null,
+     "statement": "新版奥术灵巧聚合伊比利亚以五本棘刺为输出终端（天胡可转精准），核心为雅雅、华法琳、海沫、流明、棘刺及对应叠层手。",
+     "quotes": [
+      {
+       "postId": "skland:6538686",
+       "quote": "奥术灵巧聚合伊比利亚，天胡加个转职转精准 输出终端是五本棘刺"
+      },
+      {
+       "postId": "skland:6538686",
+       "quote": "阵容就是雅雅，华法琳，海沫，流明，五本棘刺，其他奥术叠层手，其他灵巧叠层手，其他伊比利亚叠层手"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "奥术灵巧聚合伊比利亚",
+     "subject": "伊比利亚",
+     "phase": "前期-中后期",
+     "statement": "前期预留奥术法阵和灵巧手套，灵巧够可上三聚合保生存；空弦早来可找精准转给棘刺凑三精准，人口不足时不上蓝毒。",
+     "quotes": [
+      {
+       "postId": "skland:6538686",
+       "quote": "如果空弦来的早也可以找精准转给棘刺安上凑三精准，阵容不要蓝呱呱的原因就是人数不太够"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": "奥术灵巧聚合伊比利亚",
+     "subject": "追随者分队/蓝毒",
+     "phase": "后期",
+     "statement": "追随者分队下夕出场可直接复制转职球和金伊比利亚弯刀从而多出两个转职；蓝毒吃精准转会吃不到奥术额外伤害。",
+     "quotes": [
+      {
+       "postId": "skland:6538686",
+       "quote": "玩的追随者分队，夕一来直接复制转职球和金伊比利亚弯刀，能上两个转"
+      },
+      {
+       "postId": "skland:6538686",
+       "quote": "蓝毒上了精准转就吃不了奥术的额外伤害了，所以我就我就没上"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6538492",
+   "url": "https://www.skland.com/article?id=6538492",
+   "title": "卫戍协议规规程（鬼惩）-炎谢参考",
+   "author": "盘子logan",
+   "date": "2026-12-04",
+   "platform": "森空岛",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "炎谢",
+     "subject": "炎/谢拉格",
+     "phase": null,
+     "statement": "炎谢流让谢拉格独立乘区服务炎家大C（转谢仇白、转谢火陈），基础保底开3炎3谢2灵巧2聚合。",
+     "quotes": [
+      {
+       "postId": "skland:6538492",
+       "quote": "核心思路：让谢的独立乘区服务于炎家大c"
+      },
+      {
+       "postId": "skland:6538492",
+       "quote": "核心输出：转谢仇白，转谢火陈 保底有3炎3谢2灵巧2聚合"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "炎谢",
+     "subject": "仇白/凛御银灰/华法琳",
+     "phase": null,
+     "statement": "炎谢中仇白、风絮、余叠炎，凛御银灰、双初雪、转谢仇白叠谢（仇白吃华法琳和凛御银灰加成），华法琳与塞雷娅辅助叠层。",
+     "quotes": [
+      {
+       "postId": "skland:6538492",
+       "quote": "炎叠层核心：仇白（吃ffl效果），风絮，余 谢叠层核心：谋银灰，双初雪，仇白（转谢，吃谋银灰和ffl效果"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": "炎谢",
+     "subject": "站位与一击线",
+     "phase": "关底",
+     "statement": "切勿在凛御银灰右边放干员卡位导致火陈3技能A不到怪；打老鲤需开三精准聚合保一击线。",
+     "quotes": [
+      {
+       "postId": "skland:6538492",
+       "quote": "不该把鹿哥结构性原理放银老板右边，卡位导致火陈三技能有一段时间a不到"
+      },
+      {
+       "postId": "skland:6538492",
+       "quote": "这大肥鱼要像上一把一样开三斤聚合才行，否则一击线不够，很烦"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6538406",
+   "url": "https://www.skland.com/article?id=6538406",
+   "title": "卫戍冷门玩法——什么叫做你把大丑当盟约金币用了",
+   "author": "枫岚挽铃",
+   "date": "2026-12-04",
+   "platform": "森空岛",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": "大丑维多利亚",
+     "subject": "暴躁铁皮",
+     "phase": "前期-后期",
+     "statement": "因一本协防加入与狙击镜产出不稳定，暴躁铁皮可放心速本，前期保底获6块收益与前6回合血量保障，后期也可卖掉当盟约金币。",
+     "quotes": [
+      {
+       "postId": "skland:6538406",
+       "quote": "现版本的大丑因为一本协防加入以及精准镜不稳定产出"
+      },
+      {
+       "postId": "skland:6538406",
+       "quote": "它能在前期给你带来保底六块的稳定收益"
+      },
+      {
+       "postId": "skland:6538406",
+       "quote": "而后期不需要的时候还能当盟约金币使"
+      }
+     ],
+     "archetypeId": "community.004"
+    }
+   ]
+  },
+  {
+   "postId": "skland:6538347",
+   "url": "https://www.skland.com/article?id=6538347",
+   "title": "[卫戍协议：规程] 机械师“助坚灵奇“维多利亚，没有杰西卡一样能玩",
+   "author": "终结之暗",
+   "date": "2026-12-04",
+   "platform": "森空岛",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "机械师助坚灵奇维多利亚",
+     "subject": "机械师",
+     "phase": null,
+     "statement": "机械师“助坚灵奇”维多利亚体系靠机械师供装备保6维中期战力，并依靠助力叠层，没有杰西卡也能玩。",
+     "quotes": [
+      {
+       "postId": "skland:6538347",
+       "quote": "机械师“助坚灵奇“维多利亚，没有杰西卡一样能玩"
+      },
+      {
+       "postId": "skland:6538347",
+       "quote": "机械师策略解决了装备问题，保证在6维的时候有足够多的装备维持战斗力"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": "机械师助坚灵奇维多利亚",
+     "subject": "机械师",
+     "phase": "中期",
+     "statement": "机械师维多利亚因中期不缺装备、6维战力高，下限比变形者策略稍高，且每回合开始必须使用技能。",
+     "quotes": [
+      {
+       "postId": "skland:6538347",
+       "quote": "这套玩法的下限比变形者策略稍微高一些，因为中期不缺装备6维的战斗力比较高"
+      },
+      {
+       "postId": "skland:6538347",
+       "quote": "一定要每回合开始就用机械师的技能，装备可能给很大的帮助"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "机械师助坚灵奇维多利亚",
+     "subject": "机械师",
+     "phase": "第2回合/2本",
+     "statement": "第2回合应第一时间升2本，尽早用技能找简易通讯器和精打细算玩偶；经济装备先留着等下回合合成后再用。",
+     "quotes": [
+      {
+       "postId": "skland:6538347",
+       "quote": "第一时间（也就是第二回合）升到2本，尽早利用技能去找简易通讯器和精打细算玩偶"
+      },
+      {
+       "postId": "skland:6538347",
+       "quote": "所有的经济类装备不要立刻使用。都要留一下，看下回合能不能合成，最大化的触发机械师的技能"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "机械师助坚灵奇维多利亚",
+     "subject": "镜匠/云迹",
+     "phase": "2-3本",
+     "statement": "简易通讯器可留到3本找维本家干员，或在2本直接给镜匠三连；卫戍推荐信最优先给云迹。",
+     "quotes": [
+      {
+       "postId": "skland:6538347",
+       "quote": "简易通讯器可以留到升3本再使用去找维本家干员，也可以在2本给镜匠直接3连她。推荐信最好给云迹"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "机械师助坚灵奇维多利亚",
+     "subject": "升本节奏",
+     "phase": "第6回合/2本升3本",
+     "statement": "2本应待到升本费用降至4块钱（第6回合）再升3本，3本后找干员优先级高于拿装备。",
+     "quotes": [
+      {
+       "postId": "skland:6538347",
+       "quote": "我们要在2本待到升本只要4块钱（第六回合）再升3本，这是我很多盘得出的经验"
+      },
+      {
+       "postId": "skland:6538347",
+       "quote": "这时找干员＞拿装备（除了余钱不知道该买啥），只有个别装备推荐优先拿"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "economy",
+     "archetype": null,
+     "subject": "升3本花费",
+     "phase": "第6回合",
+     "statement": "第6回合时2本升3本的费用降至4块钱。",
+     "quotes": [
+      {
+       "postId": "skland:6538347",
+       "quote": "在2本待到升本只要4块钱（第六回合）再升3本"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "机械师助坚灵奇维多利亚",
+     "subject": "慕斯/凯瑟琳",
+     "phase": "中期",
+     "statement": "上6维保战力时低本的慕斯、凯瑟琳最先可卖，但必须确认替换后仍能凑齐6维多利亚。",
+     "quotes": [
+      {
+       "postId": "skland:6538347",
+       "quote": "低本的慕斯、凯瑟琳是最先可以走的但是一定要在确认能凑齐6维的时候"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "机械师助坚灵奇维多利亚",
+     "subject": "白铁/莫菲丝",
+     "phase": "中后期",
+     "statement": "白铁可让装备经手升阶并用2技能为关键干员充能；后期大C可直接选莫菲丝，也可用酒神或烛煌。",
+     "quotes": [
+      {
+       "postId": "skland:6538347",
+       "quote": "白铁有很多好处，装备可以经他手过一下全部升阶，另外携带2技能还可以给关键干员充能"
+      },
+      {
+       "postId": "skland:6538347",
+       "quote": "最后的大C本来就可随意选择，现在直接带上新出的莫菲丝，用酒神和烛煌也可以"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "机械师助坚灵奇维多利亚",
+     "subject": "维娜/帕拉斯",
+     "phase": "后期",
+     "statement": "后期攻速装备优先给维娜，变形同构体转职优先给帕拉斯，骰子后期应换成增伤类技能。",
+     "quotes": [
+      {
+       "postId": "skland:6538347",
+       "quote": "攻速装备优先给维娜，转职（变形同构体）优先给帕拉斯，骰子在后期把技能换成增伤类的"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": "机械师助坚灵奇维多利亚",
+     "subject": "助力/塞雷娅",
+     "phase": "后期",
+     "statement": "塞雷娅仅能叠坚守和本家层数导致输出偏弱，而助力可同时叠全部已激活盟约且效率不错。",
+     "quotes": [
+      {
+       "postId": "skland:6538347",
+       "quote": "塞雷娅只能叠坚守和本家层数，实际情况下只有这两种盟约，输出是比较成问题的，助力则可以同时叠所有已激活的层数效率也是不错的"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6538077",
+   "url": "https://www.skland.com/article?id=6538077",
+   "title": "卫戍协议还是太好玩了，挑战无大盟约通关绝境模拟大成功",
+   "author": "胜你无需第二手",
+   "date": "2026-12-03",
+   "platform": "森空岛",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "无大盟约低练度兜怪流",
+     "subject": null,
+     "phase": null,
+     "statement": "几乎只有一阶干员且无大盟约时也可通关绝境模拟，但必须配备一名减速干员和一名强力治疗干员。",
+     "quotes": [
+      {
+       "postId": "skland:6538077",
+       "quote": "事实证明在几乎只有一阶干员+无大盟约的情况，也是可以通关绝境难度的，但需要一个能减速的干员和一个很厉害的奶"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6536172",
+   "url": "https://www.skland.com/article?id=6536172",
+   "title": "！？奥精棘？！",
+   "author": "哔哔剥剥",
+   "date": "2026-12-03",
+   "platform": "森空岛",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "奥精棘",
+     "subject": "伊比利亚",
+     "phase": null,
+     "statement": "奥精棘由海沫叠灵巧、棘刺叠奥术和伊比利亚，并以转精准的棘刺或转奥术的高白值毒伤终端出力。",
+     "quotes": [
+      {
+       "postId": "skland:6536172",
+       "quote": "1、海沫叠灵巧（配合ff0，或者牛牛，实在不行配合旅骨也可以） 2、棘刺叠奥术和伊比利亚。 3、为了解决棘刺白值过低的问题，给棘刺转精准"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "奥精棘",
+     "subject": "伊比利亚",
+     "phase": "前期-4本",
+     "statement": "前期不拿蓝毒和深靛而优先大美、灵巧保战力并速升4本，4本D流明、海沫、华法琳、瑰盐、旅骨、雅雅（温蒂存钱）。",
+     "quotes": [
+      {
+       "postId": "skland:6536172",
+       "quote": "尽快升4本d牌，前期可以不用拿蓝毒和深靛，优先拿大美、灵巧这种保战力"
+      },
+      {
+       "postId": "skland:6536172",
+       "quote": "4本d牌，找流明 海沫 ff0 瑰盐 旅骨 雅雅。温蒂不在体系内，但可以用来存钱"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "奥精棘",
+     "subject": "小鸟/蓝毒",
+     "phase": "后期",
+     "statement": "小鸟更新后拥有与蓝毒类似的特质且白值更高，转奥术后伤害极高，适合作为高本输出终端。",
+     "quotes": [
+      {
+       "postId": "skland:6536172",
+       "quote": "小鸟的特质和蓝毒一样了，看来这以后就是我们的高本终端了。奥术给蓝毒很强，所以给小鸟也会很强"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": "奥精棘",
+     "subject": "精准/奥术",
+     "phase": null,
+     "statement": "雅雅削弱后精准很难叠，精准在伊比利亚中并非必需，而奥术很好叠且是核心必需。",
+     "quotes": [
+      {
+       "postId": "skland:6536172",
+       "quote": "但是精准太难叠了，雅雅被削弱了。 这也说明精准不是必须的，奥术是必须的，并且它很好叠"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": "奥精棘",
+     "subject": "巫恋/伊桑",
+     "phase": null,
+     "statement": "奥精棘选巫恋策略最佳；伊桑每回合拨给伊比利亚助D牌且D到温蒂白送3元，作者认为优于引星棘刺策略。",
+     "quotes": [
+      {
+       "postId": "skland:6536172",
+       "quote": "策略方面，巫恋最好。伊桑人肉电话，每回合打给伊比利亚，不仅帮助d牌，d到温蒂白送3元。这不比星棘策略强多了"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
   {
    "postId": "skland:6535595",
    "url": "https://www.skland.com/article?id=6535595",
@@ -260,6 +825,91 @@
       {
        "postId": "skland:6535595",
        "quote": "虽然阿戈尔吞噬优先度大于大炎的局内加攻，但是大炎加攻只会作用在基础攻击力上，并不能左脚踩右脚上天"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "bili:BV1sYkzzGEKE",
+   "url": "https://www.bilibili.com/video/BV1sYkzzGEKE",
+   "title": "【卫戍协议·规程】唯一没被削弱的轮椅玩法，四合院叠一切！一本流/复奏分队/终极模拟攻略教程",
+   "author": "深糖幻梦QAQ",
+   "date": "2026-12-03",
+   "platform": "B 站",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "三连",
+     "phase": null,
+     "statement": "获取三名相同干员可触发三连并额外获得一名更高一阶干员，星极因特性只需两名。",
+     "quotes": [
+      {
+       "postId": "bili:BV1sYkzzGEKE",
+       "quote": "三连：获取三个相同的干员（星极由于特性原因为两个）后，会额外获取一个当前等阶+1的干员"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "碰四/碰五",
+     "phase": "三本/四本",
+     "statement": "三本时触发三连可获得一名四本干员（碰四），四本时触发三连可获得一名五本干员（碰五）。",
+     "quotes": [
+      {
+       "postId": "bili:BV1sYkzzGEKE",
+       "quote": "碰四/碰五：在三本时三连，会获取一个四本干员；同理，在四本时三连，则会获取一个五本干员，以此类推"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "archetype",
+     "archetype": "走地炎",
+     "subject": "炎",
+     "phase": null,
+     "statement": "走地炎是指一本购买拜松并依靠风絮、矩等本家干员按部就班发育的常规炎体系玩法。",
+     "quotes": [
+      {
+       "postId": "bili:BV1sYkzzGEKE",
+       "quote": "走地炎指的是一本买拜松，然后靠风絮，矩等本家干员，按部就班的发育"
+      }
+     ],
+     "archetypeId": "community.007"
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "对局回合",
+     "phase": "1-15回合",
+     "statement": "对局流程中1至13回合为道中，14至15回合为关底BOSS回合。",
+     "quotes": [
+      {
+       "postId": "bili:BV1sYkzzGEKE",
+       "quote": "道中：对局流程中除boss关以外的回合，即1-13回合"
+      },
+      {
+       "postId": "bili:BV1sYkzzGEKE",
+       "quote": "关底：boss回合，即14-15回合"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "变形异构体",
+     "phase": "六本",
+     "statement": "六本缪缪与变形者分队可获得变形异构体装备，搭配特定装备可赋予干员其他盟约实现双盟约转职。",
+     "quotes": [
+      {
+       "postId": "bili:BV1sYkzzGEKE",
+       "quote": "六本的缪缪，以及变形者分队可以获取到一个特殊装备“变形异构体”，该装备可以通过特殊手段赋予干员“其他盟约"
       }
      ],
      "archetypeId": null
@@ -1231,6 +1881,351 @@
       {
        "postId": "skland:6531301",
        "quote": "铸铁（大加强，能不亏卖"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6534344_0",
+   "url": "https://www.skland.com/article?id=6534344",
+   "title": "【12.2版本】【卫戍协议】通用叠层方式（图片 AI 转录）",
+   "author": "皮卡丘_diandian",
+   "date": "2026-12-02",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "助力",
+     "phase": null,
+     "statement": "通用盟约助力2人即可激活，休整期结束时使所有已激活盟约+2层，在场3名不同助力干员时改为+4层。",
+     "quotes": [
+      {
+       "postId": "skimg2:6534344_0",
+       "quote": "所有干员防御力提升(受层数影响)，再部署时间减少休整期结束时，使当前所有已激活盟约层数+2"
+      },
+      {
+       "postId": "skimg2:6534344_0",
+       "quote": "<在场3名不同【助力】干员>改为层数+4"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "economy",
+     "archetype": null,
+     "subject": "海沫",
+     "phase": null,
+     "statement": "三本干员海沫在休整期结束时可提升自身售出价格，出售价格至多升至8。",
+     "quotes": [
+      {
+       "postId": "skimg2:6534344_0",
+       "quote": "*三本海沫休整期结束可以加自身售出价格，出售价格至多为8"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "星源",
+     "phase": null,
+     "statement": "星源在休整期结束时使当前已激活且层数最多的盟约+2[4]层，且在整备区同样生效。",
+     "quotes": [
+      {
+       "postId": "skimg2:6534344_0",
+       "quote": "星源 助力+奇迹 <休整期结束时>使当前已激活且层数最多的盟约层数+2[4] (此干员在整备区也生效"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6534239_4",
+   "url": "https://www.skland.com/article?id=6534239",
+   "title": "【12.2版本】【卫戍协议】附加盟约叠层方式（图片 AI 转录）",
+   "author": "皮卡丘_diandian",
+   "date": "2026-12-02",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "突袭",
+     "phase": null,
+     "statement": "突袭达到50层后，场上所有干员攻击速度+50。",
+     "quotes": [
+      {
+       "postId": "skimg2:6534239_4",
+       "quote": "<达到50层>所有干员攻击速度+50"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6534239_3",
+   "url": "https://www.skland.com/article?id=6534239",
+   "title": "【12.2版本】【卫戍协议】附加盟约叠层方式（图片 AI 转录）",
+   "author": "皮卡丘_diandian",
+   "date": "2026-12-02",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "迅捷",
+     "phase": null,
+     "statement": "迅捷达到40层后，所有干员技能结束时均有等概率额外回复15点技力。",
+     "quotes": [
+      {
+       "postId": "skimg2:6534239_3",
+       "quote": "<达到40层>所有干员技能结束时有等概率额外回复15点技力"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6534239_1",
+   "url": "https://www.skland.com/article?id=6534239",
+   "title": "【12.2版本】【卫戍协议】附加盟约叠层方式（图片 AI 转录）",
+   "author": "皮卡丘_diandian",
+   "date": "2026-12-02",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "凛御银灰",
+     "phase": null,
+     "statement": "凛御银灰在战斗中可使身前一格谢拉格灵巧干员每场战斗叠层上限提升75%[150%]。",
+     "quotes": [
+      {
+       "postId": "skimg2:6534239_1",
+       "quote": "<战斗中>身前一格【谢拉格】【灵巧】干员每场战斗叠层上限+75%[150%"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6533634_3",
+   "url": "https://www.skland.com/article?id=6533634",
+   "title": "【12.2版本】【卫戍协议】核心盟约叠层方式（图片 AI 转录）",
+   "author": "皮卡丘_diandian",
+   "date": "2026-12-02",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "复奏",
+     "phase": null,
+     "statement": "干员复奏每回合首次主动刷新可使已激活的莱塔尼亚与叙拉古+3[6]层，且在整备区也生效。",
+     "quotes": [
+      {
+       "postId": "skimg2:6533634_3",
+       "quote": "若为本回合首次主动刷新，使已激活的【莱塔尼亚】【叙拉古】层数+3[6](此干员在整备区也生效"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "薇薇安娜",
+     "phase": null,
+     "statement": "薇薇安娜在战斗中可使场上其他同盟约干员在本回合战斗期的叠层上限提升7（精锐14）层。",
+     "quotes": [
+      {
+       "postId": "skimg2:6533634_3",
+       "quote": "<战斗中>场上其他与自身拥有相同盟约的干员在本回合战斗期的叠层上限+7[14"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6533634_2",
+   "url": "https://www.skland.com/article?id=6533634",
+   "title": "【12.2版本】【卫戍协议】核心盟约叠层方式（图片 AI 转录）",
+   "author": "皮卡丘_diandian",
+   "date": "2026-12-02",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "塔露拉",
+     "phase": null,
+     "statement": "协防干员塔露拉在战斗中将乌萨斯击倒叠临时层数强化为4[6]层，6乌萨斯时变为6[8]层。",
+     "quotes": [
+      {
+       "postId": "skimg2:6533634_2",
+       "quote": "<战斗中>【乌萨斯】盟约获得强化：击倒单位叠加的临时层数变为4[6]层；在场6名不同【乌萨斯】干员时改为6[8]层"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6533634_0",
+   "url": "https://www.skland.com/article?id=6533634",
+   "title": "【12.2版本】【卫戍协议】核心盟约叠层方式（图片 AI 转录）",
+   "author": "皮卡丘_diandian",
+   "date": "2026-12-02",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "旅骨",
+     "phase": null,
+     "statement": "旅骨可在休整期结束时使自身及身前一格干员已激活盟约叠加等同于其售出价格（精锐2倍）的层数。",
+     "quotes": [
+      {
+       "postId": "skimg2:6533634_0",
+       "quote": "<休整期结束时>使自身及身前一格干员已激活的盟约叠加等同于其售出价格[*2]的层数"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "棘刺",
+     "phase": null,
+     "statement": "棘刺休整期结束时按场上全部干员售价（精锐2倍）叠伊比利亚与奥术，每回合上限16（精锐32）层。",
+     "quotes": [
+      {
+       "postId": "skimg2:6533634_0",
+       "quote": "<休整期结束时>使已激活的【伊比利亚】【奥术】叠加等同于场上所有干员售出价格[*2]的层数(每回合最多叠加16[32]层"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6533051_4",
+   "url": "https://www.skland.com/article?id=6533051",
+   "title": "「卫戍协议：规程」12月干员&盟约更新汇总（图片 AI 转录）",
+   "author": "年宝龙泡泡",
+   "date": "2026-12-02",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "economy",
+     "archetype": null,
+     "subject": "褐果",
+     "phase": null,
+     "statement": "褐果售出时可使下回合额外资金+1（精锐+2）。",
+     "quotes": [
+      {
+       "postId": "skimg2:6533051_4",
+       "quote": "褐果：售出时 下回合额外资金 +1/+2"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "economy",
+     "archetype": null,
+     "subject": "奥斯塔",
+     "phase": null,
+     "statement": "奥斯塔获得时提供1次免费刷新，每触发两次提升1次（最多+3）。",
+     "quotes": [
+      {
+       "postId": "skimg2:6533051_4",
+       "quote": "奥斯塔：获得时 获得免费刷新+1 每触发两次提升1 (最多+3"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "economy",
+     "archetype": null,
+     "subject": "铸铁",
+     "phase": null,
+     "statement": "铸铁售出时提供的资金额外+2（精锐+4）。",
+     "quotes": [
+      {
+       "postId": "skimg2:6533051_4",
+       "quote": "铸铁：售出时 售出价格为资金 +2/+4"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "economy",
+     "archetype": null,
+     "subject": "宴",
+     "phase": null,
+     "statement": "宴在休整期结束时自身售出价格+1（精锐+2），最高升至3（精锐6）。",
+     "quotes": [
+      {
+       "postId": "skimg2:6533051_4",
+       "quote": "宴：休整期结束时 自身售出价格 +1/+2(最高3/6"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "economy",
+     "archetype": null,
+     "subject": "老鲤",
+     "phase": null,
+     "statement": "老鲤在休整期结束时使下个休整期额外资金+1（精锐+2），在整备区同样生效。",
+     "quotes": [
+      {
+       "postId": "skimg2:6533051_4",
+       "quote": "老鲤：休整期结束时 使下个休整期额外资金+1/+2 在整备区也生效"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6533051_2",
+   "url": "https://www.skland.com/article?id=6533051",
+   "title": "「卫戍协议：规程」12月干员&盟约更新汇总（图片 AI 转录）",
+   "author": "年宝龙泡泡",
+   "date": "2026-12-02",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "耶拉",
+     "phase": "第4/7/10/13回合",
+     "statement": "耶拉策略第4、7、10、13回合进入休整期时获得附带不融冰的耶拉，并将6谢效果替换为召唤雪山巨人。",
+     "quotes": [
+      {
+       "postId": "skimg2:6533051_2",
+       "quote": "第4、7、10、13回合进入休整期时获得耶拉(附带不融冰"
+      },
+      {
+       "postId": "skimg2:6533051_2",
+       "quote": "6谢效果替换战斗开始时召唤可自主行动的雪山巨人（攻击力和生命值受层数影响"
       }
      ],
      "archetypeId": null
@@ -16730,6 +17725,84 @@
    ]
   },
   {
+   "postId": "skimg2:6492104_1",
+   "url": "https://www.skland.com/article?id=6492104",
+   "title": "卫戍协议强势策略推荐（图片 AI 转录）",
+   "author": "十点忘清理智",
+   "date": "2026-11-16",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "伊奥莱塔·罗素",
+     "phase": "3本",
+     "statement": "伊奥莱塔·罗素（【统御号令】）直接强化精锐战力，可3本直接启动精灵助坚守作强兜底阵容，但BOSS战较看发育。",
+     "quotes": [
+      {
+       "postId": "skimg2:6492104_1",
+       "quote": "很直接的加强战力被动<br>三本直接启动的精灵助坚守<br>是非常强的兜底阵容<br>但boss比较看发育"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "渡桥",
+     "phase": "前期-4本",
+     "statement": "渡桥（【专享情报】）人称小复奏但下限更低，前期多买低本牌摆场上，4本后开技能凑对快速抓核心牌。",
+     "quotes": [
+      {
+       "postId": "skimg2:6492104_1",
+       "quote": "前期多买低本牌放场上<br>在四本后一口气用技能凑对<br>快速抓到核心阵容牌"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "老鲤",
+     "phase": "第1-3回合",
+     "statement": "老鲤（【得闲饮茶】）被评为T2策略，自身强但1、2回合不发钱显毒瘤需队友帮兜，推荐组排玩。",
+     "quotes": [
+      {
+       "postId": "skimg2:6492104_1",
+       "quote": "其实很强的一个策略<br>但1,2回合不发钱就导致<br>看上去比较毒瘤,需要别人<br>帮兜,推荐组排玩"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6492104_0",
+   "url": "https://www.skland.com/article?id=6492104",
+   "title": "卫戍协议强势策略推荐（图片 AI 转录）",
+   "author": "十点忘清理智",
+   "date": "2026-11-16",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-04",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "森蚺",
+     "phase": "2本/道中/关底",
+     "statement": "森蚺（【暴躁铁皮】）开局自带大丑战力强，2本刷砾与小电话，被评为道中兜底王和BOSS播报第一的热门策略。",
+     "quotes": [
+      {
+       "postId": "skimg2:6492104_0",
+       "quote": "开局自带超强战力大丑<br>二本又刷砾又拿小电话<br>道中无敌的兜底王<br>BOSS播报第一的不二之选"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
    "postId": "skimg2:6491118_0",
    "url": "https://www.skland.com/article?id=6491118",
    "title": "昨天试了下无核心精灵羁绊，兜底的神，值得一试（图片 AI 转录）",
@@ -18385,1514 +19458,6 @@
       {
        "postId": "skland:6488570",
        "quote": "增加迅捷中低本优质叠层手，迅捷现在没啥用纯区，其效果还行"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skland:6488533",
-   "url": "https://www.skland.com/article?id=6488533",
-   "title": "卫戍协议-规程   的部分吐槽",
-   "author": "时雨Extem",
-   "date": "2026-11-15",
-   "platform": "森空岛",
-   "addedAt": "2026-11-16",
-   "claims": [
-    {
-     "type": "ban",
-     "archetype": null,
-     "subject": null,
-     "phase": null,
-     "statement": "主盟约被ban会导致下属所有干员全部禁用，进而软ban其兼具的副盟约与小盟约玩法。",
-     "quotes": [
-      {
-       "postId": "skland:6488533",
-       "quote": "主盟约被 ban 之后，下属所有干员全部死亡。这个机制看似只是 ban 掉了一个主盟约，实际上会形成一种很严重的“软 ban"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": null,
-     "phase": null,
-     "statement": "对局开局会有固定的出率提升，但该概率提升并不跟随玩家当前选择的策略定向生成。",
-     "quotes": [
-      {
-       "postId": "skland:6488533",
-       "quote": "进入游戏之后会有固定的出率提升，更容易获得某些大小盟约。乍一听像是好事"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "bond_opinion",
-     "archetype": null,
-     "subject": "主盟约",
-     "phase": null,
-     "statement": "本期主盟约性能普遍偏差且出牌依赖运气，纯以主盟约为核心的打法表现弱势。",
-     "quotes": [
-      {
-       "postId": "skland:6488533",
-       "quote": "主盟约的性能一个比一个差，而递出的本家牌又需要概率和运气，所以现在基本就没人玩"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skland:6488188",
-   "url": "https://www.skland.com/article?id=6488188",
-   "title": "遇到了卫戍协议阿戈尔最无力的两个时刻",
-   "author": "霜白玫瑰",
-   "date": "2026-11-15",
-   "platform": "森空岛",
-   "addedAt": "2026-11-16",
-   "claims": [
-    {
-     "type": "mechanic",
-     "archetype": "阿戈尔",
-     "subject": "克莱门莎",
-     "phase": "BOSS战",
-     "statement": "阿戈尔打BOSS全靠克莱门莎，若BOSS停在下方不前进，克莱门莎射程不足易超时。",
-     "quotes": [
-      {
-       "postId": "skland:6488188",
-       "quote": "输出全靠克莱门莎。结果boss一直在底下输出，就是不往前走一步，我克莱门莎的攻击范围不够，结果就是我打不死boss"
-      }
-     ],
-     "archetypeId": "community.018"
-    }
-   ]
-  },
-  {
-   "postId": "skland:6487741",
-   "url": "https://www.skland.com/article?id=6487741",
-   "title": "卫戍协议三期（复奏思路）",
-   "author": "123ciallo",
-   "date": "2026-11-15",
-   "platform": "森空岛",
-   "addedAt": "2026-11-15",
-   "claims": [
-    {
-     "type": "archetype",
-     "archetype": "复奏流",
-     "subject": "复奏",
-     "phase": null,
-     "statement": "复奏分队以维谢乌炎莱为主盟约，搭配精准、奥术、远见、灵巧、聚合、投资人、奇迹等小盟约。",
-     "quotes": [
-      {
-       "postId": "skland:6487741",
-       "quote": "大盟约：维谢乌炎莱 小盟约：精准，奥术，远见，灵巧，聚合，投资人，奇迹"
-      }
-     ],
-     "archetypeId": "community.001"
-    },
-    {
-     "type": "timeline",
-     "archetype": "复奏流",
-     "subject": null,
-     "phase": "一至四回合",
-     "statement": "1至4回合买一星凑对子，有两对以上对子时刷新碰二星，不要留太多对子以免升本后难以碰出。",
-     "quotes": [
-      {
-       "postId": "skland:6487741",
-       "quote": "一到四回合买一星凑对子。对子不要留多，后续升本后一星很难找到碰，有两对对子以上时就刷新碰二星"
-      }
-     ],
-     "archetypeId": "community.001"
-    },
-    {
-     "type": "timeline",
-     "archetype": "复奏流",
-     "subject": null,
-     "phase": "五至六回合",
-     "statement": "5或6回合一次性升三本并碰两个四星，升本前一回合锁住可碰干员；一回合只碰一次，不升六本。",
-     "quotes": [
-      {
-       "postId": "skland:6487741",
-       "quote": "5或6回合一次性升到三本。有牌就碰，一回合只碰一次。三本后有对子买对子，没对子升本并卖孤张碰牌。不升六本"
-      },
-      {
-       "postId": "skland:6487741",
-       "quote": "五六回合升到三本并碰出两个四星。尽量保证升三本的前一回合锁住可碰的干员"
-      }
-     ],
-     "archetypeId": "community.001"
-    },
-    {
-     "type": "timeline",
-     "archetype": "复奏流",
-     "subject": null,
-     "phase": "四本阶段",
-     "statement": "在四本停留寻找关键干员（雅雅、空弦、华法琳），并碰五星叠层手（佩佩、鸿雪、星源）。",
-     "quotes": [
-      {
-       "postId": "skland:6487741",
-       "quote": "四本后停留一段时间找关键干员（雅雅，空弦，华法琳）和碰五星叠层手（佩佩，鸿雪，星源"
-      }
-     ],
-     "archetypeId": "community.001"
-    },
-    {
-     "type": "timeline",
-     "archetype": "复奏流",
-     "subject": null,
-     "phase": "十回合左右",
-     "statement": "找到叠层手后在十回合左右升五本，通过刷新碰成精锐加快叠层，同时寻找终端干员与转职。",
-     "quotes": [
-      {
-       "postId": "skland:6487741",
-       "quote": "在找到叠层手后升到五本（一般在十回合左右），通过刷新把叠层手碰成精锐加快叠层速度，同时找终端干员和转职"
-      }
-     ],
-     "archetypeId": "community.001"
-    },
-    {
-     "type": "timeline",
-     "archetype": null,
-     "subject": "非主阵营策略",
-     "phase": "三至五回合",
-     "statement": "战力足够时，三四五回合各升一级或四回合连升两级、五回合升一级，五回合上四本并锁碰五星。",
-     "quotes": [
-      {
-       "postId": "skland:6487741",
-       "quote": "三四五回合各升一级（或四回合连升两级，五回合再升一级），同时锁一个碰出五星"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "复奏流",
-     "subject": "霍尔海雅",
-     "phase": "四本",
-     "statement": "霍尔海雅在四本干员中断档强，是核心精准奥术叠层手。",
-     "quotes": [
-      {
-       "postId": "skland:6487741",
-       "quote": "四本：雅雅（断档强），DJ（听坚守维），黑键（精奥叠层"
-      }
-     ],
-     "archetypeId": "community.001"
-    },
-    {
-     "type": "operator_value",
-     "archetype": "复奏流",
-     "subject": "冻河",
-     "phase": "五本",
-     "statement": "冻河是乌萨斯盟约的核心干员，兼具优秀的数值与叠层能力。",
-     "quotes": [
-      {
-       "postId": "skland:6487741",
-       "quote": "冻河（乌核心，数值叠层两开花），初雪（谢核心，奥术"
-      }
-     ],
-     "archetypeId": "community.001"
-    },
-    {
-     "type": "operator_value",
-     "archetype": "复奏流",
-     "subject": "终端干员",
-     "phase": "终端",
-     "statement": "逻各斯、克莱门莎、塔露拉为通用终端大C，空弦与术士小羊为次选，全被ban时可选火陈。",
-     "quotes": [
-      {
-       "postId": "skland:6487741",
-       "quote": "通用终端卡：罗，克，塔，空弦（次选），术羊（次选），火陈（大C全被ban可选"
-      }
-     ],
-     "archetypeId": "community.001"
-    },
-    {
-     "type": "bond_opinion",
-     "archetype": "莱塔尼亚",
-     "subject": "莱塔尼亚",
-     "phase": null,
-     "statement": "莱塔尼亚必须叠精准与聚合，理想阵容为双羊、黑键、雅雅、空弦加聚合奥术，非喂牌不玩。",
-     "quotes": [
-      {
-       "postId": "skland:6487741",
-       "quote": "关于莱塔尼亚：一定要叠精准聚合（除非莱奥层数特别高能秒boss）。理想阵容为双羊黑键雅雅空弦加一额外聚合奥术"
-      }
-     ],
-     "archetypeId": "community.029"
-    },
-    {
-     "type": "bond_opinion",
-     "archetype": "复奏流",
-     "subject": "投资人",
-     "phase": null,
-     "statement": "投资人盟约无需刻意叠层，主要用于获取维式重锤与转职，有时可通过逻各斯多叠40层奥术远见。",
-     "quotes": [
-      {
-       "postId": "skland:6487741",
-       "quote": "投资人用法：不用刻意叠层，主要用来多拿维锤和转职，有时可以靠获得罗多叠40层奥远"
-      }
-     ],
-     "archetypeId": "community.001"
-    },
-    {
-     "type": "bond_opinion",
-     "archetype": "复奏流",
-     "subject": "小盟约",
-     "phase": null,
-     "statement": "小盟约至少要叠两个以保证生存与伤害；精准与奥术必须升至三级，否则伤害不足。",
-     "quotes": [
-      {
-       "postId": "skland:6487741",
-       "quote": "小盟约叠层至少叠两个，不然要么没生存，要么伤害不够。精准奥术一定要上三，不然叠层再多也没伤害"
-      }
-     ],
-     "archetypeId": "community.001"
-    },
-    {
-     "type": "bond_opinion",
-     "archetype": "复奏流",
-     "subject": "终端盟约",
-     "phase": "终端",
-     "statement": "灵巧为最泛用的强终端盟约，精准、奥术及依靠缪缪转职的维多利亚同样强势。",
-     "quotes": [
-      {
-       "postId": "skland:6487741",
-       "quote": "强终端盟约：灵巧（最泛用），精准，奥术，维多利亚（用缪缪转职，最好有六维"
-      }
-     ],
-     "archetypeId": "community.001"
-    },
-    {
-     "type": "economy",
-     "archetype": "复奏流",
-     "subject": "赏金",
-     "phase": "前期",
-     "statement": "赏金尽量避开1块，第一波赏金到手后勿直接升本，应用来抓一星和碰二星滚雪球。",
-     "quotes": [
-      {
-       "postId": "skland:6487741",
-       "quote": "关于赏金：尽量不选1块，部分三块可打。第一波赏金拿到后即使钱够也不要升本，用来拿更多一星和碰二星"
-      }
-     ],
-     "archetypeId": "community.001"
-    }
-   ]
-  },
-  {
-   "postId": "skland:6487717",
-   "url": "https://www.skland.com/article?id=6487717",
-   "title": "我已参透了卫戍的核心，卫戍大成，化吾为王。",
-   "author": "望幽丶默影",
-   "date": "2026-11-15",
-   "platform": "森空岛",
-   "addedAt": "2026-11-15",
-   "claims": [
-    {
-     "type": "bond_opinion",
-     "archetype": null,
-     "subject": "核心盟约",
-     "phase": null,
-     "statement": "核心盟约（除莱塔尼亚外）强度均不高，应放弃大盟约转投小众副盟约。",
-     "quotes": [
-      {
-       "postId": "skland:6487717",
-       "quote": "核心盟约全是区（莱塔尼亚除外） 你应该放弃一切核心盟约，学习小众副盟约大杀四方"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "archetype",
-     "archetype": "小贾副盟约流",
-     "subject": "集结指示",
-     "phase": "开局",
-     "statement": "集结指示（小贾）开局，放弃核心大盟约，依据ban位在精准、灵巧、奥术、远见中选两项为主盟约。",
-     "quotes": [
-      {
-       "postId": "skland:6487717",
-       "quote": "小贾开，核心思路是看ban位灵活转变，精准灵巧奥术远见任选其二为主盟约"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "小贾副盟约流",
-     "subject": null,
-     "phase": "开局至三本",
-     "statement": "开局直接速升二本，第2回合开始找渡桥、云迹、格雷伊等前期核心，找不到不上三本。",
-     "quotes": [
-      {
-       "postId": "skland:6487717",
-       "quote": "开局直接速二，第二回合就开始找前期核心，渡桥，云迹，格雷伊，一般看ban位来找其中之二或一，找不到不上三"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "小贾副盟约流",
-     "subject": "空弦",
-     "phase": "三本至四本",
-     "statement": "升三本直奔空弦叠精准远见；空弦被ban则抓远见或奇迹补经济，速升四本找霍尔海雅或黑键。",
-     "quotes": [
-      {
-       "postId": "skland:6487717",
-       "quote": "上三本直奔卫戍真神空弦开始猛叠精准远见，空弦被ban就直接随便抓一个远见或奇迹补点经济速上四找霍尔海雅或黑键叠精准"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "小贾副盟约流",
-     "subject": null,
-     "phase": "五至六本",
-     "statement": "若无云迹则走奥术精准，6本选苇草且核心为逻各斯；有灵巧优先灵巧，自选5本维小妹、6本祥子做终端。",
-     "quotes": [
-      {
-       "postId": "skland:6487717",
-       "quote": "如果这局没有云迹，直接走奥术精准，6本自选一个苇草，核心是逻。有灵巧就优先走灵巧，自选5本维小妹，6本祥子做终端"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "ban",
-     "archetype": "小贾副盟约流",
-     "subject": null,
-     "phase": null,
-     "statement": "若远见精准双ban则走奥术灵巧；若精准奥术被ban走灵巧；若精准灵巧奥术远见奇迹全ban只能转卡西米尔。",
-     "quotes": [
-      {
-       "postId": "skland:6487717",
-       "quote": "要是真的把精准灵巧奥术远见奇迹全ban掉导致一个核心都没有的话。恭喜你，这把除了玩卡西米尔以外没有任何出路了"
-      },
-      {
-       "postId": "skland:6487717",
-       "quote": "ban位，我们的前期核心都是必须双ban才能堵住，比如远见精准双ban拿不到空弦，这时候直接走奥术灵巧"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skland:6487657",
-   "url": "https://www.skland.com/article?id=6487657",
-   "title": "卫戍协议调整建议第二波试玩",
-   "author": "太薇",
-   "date": "2026-11-15",
-   "platform": "森空岛",
-   "addedAt": "2026-11-15",
-   "claims": [
-    {
-     "type": "bond_opinion",
-     "archetype": "叙拉古",
-     "subject": "叙拉古",
-     "phase": null,
-     "statement": "叙拉古在当前赛季表现偏弱，六盟约强度不足。",
-     "quotes": [
-      {
-       "postId": "skland:6487657",
-       "quote": "救救叙拉古，六盟约好多区"
-      },
-      {
-       "postId": "skland:6487726",
-       "quote": "只能说叙拉古这赛季强度不行，导致中间漏了几波怪"
-      }
-     ],
-     "archetypeId": "community.016"
-    },
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": "装备",
-     "phase": null,
-     "statement": "装备前期不能叠层亏发育，后期不缺数值，整体作用有限。",
-     "quotes": [
-      {
-       "postId": "skland:6487657",
-       "quote": "虽然装备强了很多但是还是没啥用，不能叠层的装备前期亏发育后期不缺这点数值"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skland:6487626",
-   "url": "https://www.skland.com/article?id=6487626",
-   "title": "森蚺策略问题请教 #终极挑战",
-   "author": "途陌路狼狼子",
-   "date": "2026-11-15",
-   "platform": "森空岛",
-   "addedAt": "2026-11-15",
-   "claims": [
-    {
-     "type": "strategy_opinion",
-     "archetype": "暴躁铁皮",
-     "subject": "暴躁铁皮",
-     "phase": null,
-     "statement": "暴躁铁皮策略高度依赖转职（如依靠缪缪），否则大丑难以吃到加成。",
-     "quotes": [
-      {
-       "postId": "skland:6487626",
-       "quote": "暴躁铁皮比较需要转职（尤其是玩维多利亚和乌萨斯全自动杀砾假账机的时候）但是感觉好难找到缪缪"
-      }
-     ],
-     "archetypeId": "community.002"
-    }
-   ]
-  },
-  {
-   "postId": "skland:6487606",
-   "url": "https://www.skland.com/article?id=6487606",
-   "title": "不认识所有角色，通关卫戍协议终极模拟",
-   "author": "温柔小栗moe",
-   "date": "2026-11-15",
-   "platform": "森空岛",
-   "addedAt": "2026-11-15",
-   "claims": [
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": "站位",
-     "phase": null,
-     "statement": "肉盾应放置在最前排抗伤，剑士放其身后输出并刷技能，后排布置射手、法师与医疗。",
-     "quotes": [
-      {
-       "postId": "skland:6487606",
-       "quote": "肉盾一定要放前面，我们把肉盾放最前面，剑士放后面，在后面放射手法师医疗"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": null,
-     "phase": null,
-     "statement": "凑齐六个相同阵营角色后，盟约层数会自动叠加。",
-     "quotes": [
-      {
-       "postId": "skland:6487606",
-       "quote": "关于叠层，只要你凑到六个同阵营角色，层数会自己叠上去的"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skimg2:6489258_0",
-   "url": "https://www.skland.com/article?id=6489258",
-   "title": "卫戍协议乌萨斯羁绊攻略（图片 AI 转录）",
-   "author": "爱上你就像呼吸",
-   "date": "2026-11-15",
-   "platform": "森空岛（图片 AI 转录）",
-   "addedAt": "2026-12-03",
-   "claims": [
-    {
-     "type": "archetype",
-     "archetype": "杰西卡乌萨斯",
-     "subject": "乌萨斯",
-     "phase": null,
-     "statement": "杰西卡策略乌萨斯体系以塔姐为核心，道具留到五六本再用，成型后即使BOSS前仅百余层也能临时叠到600层以上。",
-     "quotes": [
-      {
-       "postId": "skimg2:6489258_0",
-       "quote": "阵容较成型的情况下，即使最后打boss时只有100多叠层也不用怕，因为临时叠能叠600往上"
-      },
-      {
-       "postId": "skimg2:6489258_0",
-       "quote": "选杰西卡策略，道具五六本再用，不然基本亏的"
-      }
-     ],
-     "archetypeId": "community.025"
-    },
-    {
-     "type": "ban",
-     "archetype": "杰西卡乌萨斯",
-     "subject": "奥术/迅捷",
-     "phase": null,
-     "statement": "奥术被ban尽量不玩乌萨斯（20%附加伤害重要），有精准或灵巧仍可玩；迅捷被ban仍可玩，建议拿返技力的表。",
-     "quotes": [
-      {
-       "postId": "skimg2:6489258_0",
-       "quote": "奥术禁了就尽量别玩乌了，就算不叠层，那20%的附加伤害也很重要"
-      },
-      {
-       "postId": "skimg2:6489258_0",
-       "quote": "迅捷的话禁了也是也能玩，不过推荐拿那个返技力的表"
-      }
-     ],
-     "archetypeId": "community.025"
-    },
-    {
-     "type": "operator_value",
-     "archetype": "杰西卡乌萨斯",
-     "subject": "霍尔海雅/星源/皇帝/乌啾",
-     "phase": null,
-     "statement": "带一技能的霍尔海雅（星源为下位替代）和皇帝是最关键叠层卡，前期尽早凑3乌萨斯，乌啾有就抓。",
-     "quotes": [
-      {
-       "postId": "skimg2:6489258_0",
-       "quote": "霍尔海雅要带一技能，叠奥术很好用，星源下位替代，然后就是皇帝了，这两人是最关键的叠层卡"
-      },
-      {
-       "postId": "skimg2:6489258_0",
-       "quote": "前期尽早凑出三乌萨，乌啾很关键，能叠点层，有就抓"
-      }
-     ],
-     "archetypeId": "community.025"
-    },
-    {
-     "type": "operator_value",
-     "archetype": "杰西卡乌萨斯",
-     "subject": "m3/煌/折娅/摆渡人",
-     "phase": null,
-     "statement": "m3适合过渡，煌有转职时是最佳副c，前期折娅和摆渡人战力极强，真理无用不推荐抓。",
-     "quotes": [
-      {
-       "postId": "skimg2:6489258_0",
-       "quote": "m3有加攻速和真伤和奶，过渡挺好用的，煌有迅捷和打灼燃伤，有转职的话我认为是最好的副c"
-      },
-      {
-       "postId": "skimg2:6489258_0",
-       "quote": "灰喉伤害也不错，折娅和摆渡人更是神中神"
-      }
-     ],
-     "archetypeId": "community.025"
-    },
-    {
-     "type": "timeline",
-     "archetype": "杰西卡乌萨斯",
-     "subject": null,
-     "phase": "第1-3回合",
-     "statement": "第1回合拿有伤害的干员且不锁牌；第2回合一般升本买装备（无伤害则买人）；第3回合悬赏选1或2不碰3。",
-     "quotes": [
-      {
-       "postId": "skimg2:6489258_0",
-       "quote": "第一回合有伤害就拿有伤害的干员，没有的话也没办法，还有我的建议就是不要锁啊"
-      },
-      {
-       "postId": "skimg2:6489258_0",
-       "quote": "第三回合悬赏看自己战力来选，贪就2，稳就1，反正不要碰3"
-      }
-     ],
-     "archetypeId": "community.025"
-    }
-   ]
-  },
-  {
-   "postId": "skimg2:6488772_0",
-   "url": "https://www.skland.com/article?id=6488772",
-   "title": "卫戍协议阿戈尔（图片 AI 转录）",
-   "author": "妄生天",
-   "date": "2026-11-15",
-   "platform": "森空岛（图片 AI 转录）",
-   "addedAt": "2026-11-27",
-   "claims": [
-    {
-     "type": "ban",
-     "archetype": "坚守灵巧助力阿戈尔",
-     "subject": "罗比菈塔/云迹",
-     "phase": null,
-     "statement": "坚守灵巧助力阿戈尔只要没禁罗比菈塔和云迹就能玩；遇到飞行怪和频次怪时需先看队友阵营能否兜底再决定是否走该体系。",
-     "quotes": [
-      {
-       "postId": "skimg2:6488772_0",
-       "quote": "只要没禁罗比优塔和云迹就能玩，至于有飞行怪和频次怪的话，自己估摸着队友的阵营能不能兜再玩"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skimg2:6486165_1",
-   "url": "https://www.skland.com/article?id=6486165",
-   "title": "小刻也能看懂的新版卫戍协议攻略(卡西米尔篇)（图片 AI 转录）",
-   "author": "爆爆_明日方舟",
-   "date": "2026-11-15",
-   "platform": "森空岛（图片 AI 转录）",
-   "addedAt": "2026-11-25",
-   "claims": [
-    {
-     "type": "timeline",
-     "archetype": "摆完挂机卡西米尔",
-     "subject": "卡西米尔",
-     "phase": "全期",
-     "statement": "摆完挂机卡西米尔升本节奏为：3回合升2本，5回合升3本，7回合升4本，9回合升5本，11回合升6本，中期所有突袭和不屈卡都可以抓。",
-     "quotes": [
-      {
-       "postId": "skimg2:6486165_1",
-       "quote": "3/4回合)\n3回合升2本"
-      },
-      {
-       "postId": "skimg2:6486165_1",
-       "quote": "5~9回合)\n5回合升3本\n7回合升4本"
-      },
-      {
-       "postId": "skimg2:6486165_1",
-       "quote": "9+回合)\n9回合升5本\n11回合升6本"
-      },
-      {
-       "postId": "skimg2:6486165_1",
-       "quote": "所有突袭和不屈卡都可以抓"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1v8sL6NEjZ_0",
-   "url": "https://www.bilibili.com/video/BV1v8sL6NEjZ",
-   "title": "【卫戍协议：规程】九大坐牢阵容-投资人全攻略教程（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-15",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-26",
-   "claims": [
-    {
-     "type": "bond_opinion",
-     "archetype": "投资人",
-     "subject": "投资人",
-     "phase": null,
-     "statement": "当前版本投资人有5名干员（新增可露希尔），可在备战席生效，100层时批发巫友得3契约之币、批发缪尔赛思得2转职球。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1v8sL6NEjZ_0",
-       "quote": "这个版本的投资人有五个投资人那么多。这个版本的话呢,可路西加入到本期的投资人当中"
-      },
-      {
-       "postId": "biliasr:BV1v8sL6NEjZ_0",
-       "quote": "当你们凑了投资人也可以把它甩在备战席里面进行使用也是没问题的"
-      },
-      {
-       "postId": "biliasr:BV1v8sL6NEjZ_0",
-       "quote": "特别是你投资人达到100的环境下,你光是批发一个巫友,他就能获得三个契约之币,然后如果你批发妙赛斯,可以获得两个那边的那个球"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "strategy_opinion",
-     "archetype": "投资人",
-     "subject": "歌蕾蒂娅/森蚺",
-     "phase": null,
-     "statement": "投资人代理人首选歌蕾蒂娅耐活过渡，也可选择森蚺利用2阶大丑配电话合精二兜底。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1v8sL6NEjZ_0",
-       "quote": "这边的带人的话,一般建议大家优先考虑是哥利亚。因为你玩投资人,其实有些时候是要耐活的"
-      },
-      {
-       "postId": "biliasr:BV1v8sL6NEjZ_0",
-       "quote": "生长可是这个版本的兜底大王,他的二阶会给一个大丑。大丑的话可以通过电话,然后批发成三个,然后这边就可以合成金二"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1uysL6REsC_0",
-   "url": "https://www.bilibili.com/video/BV1uysL6REsC",
-   "title": "盟约推荐我首推复奏很轮椅 但我会选高手分队“追随者们” 他趣味性上是完爆复奏的【伊颜轩/切片】（视频语音 AI 转写）",
-   "author": "飞鸽不咕",
-   "date": "2026-11-15",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-23",
-   "claims": [
-    {
-     "type": "strategy_opinion",
-     "archetype": null,
-     "subject": "追随者们",
-     "phase": null,
-     "statement": "追随者们策略趣味性高，熟练后又强又好玩，上限不一定比复奏弱。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1uysL6REsC_0",
-       "quote": "追随者们,这个趣味性,反正我是觉得玩爆负责的。而且上线也不一定就比负责弱吧"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1oWss6FEw4_0",
-   "url": "https://www.bilibili.com/video/BV1oWss6FEw4",
-   "title": "【卫戍协议：规程】双阵容版本答案-维多利亚大炎全攻略教程（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-15",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-28",
-   "claims": [
-    {
-     "type": "archetype",
-     "archetype": "维多利亚大炎",
-     "subject": "维多利亚/炎",
-     "phase": "后期",
-     "statement": "维多利亚大炎最终凑出6维多利亚6炎，副词条补2奥术、2远见、2坚守等，极依赖本家协同与站位。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1oWss6FEw4_0",
-       "quote": "这边我们就可以直接凑出六维多利亚六大岩的壮举。然后我们的副齿条很精彩。副齿条的话呢,呃,凑得好一点的话会有两奥术,两远键,两斤手"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "维多利亚大炎",
-     "subject": "杰西卡/水灯心/余/黍",
-     "phase": null,
-     "statement": "维多利亚大炎中杰西卡、余、黍均调3技能打后期，水灯心调1技能；杰西卡与余可凑出2坚守。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1oWss6FEw4_0",
-       "quote": "关于盐国维多利亚这个阵容的话,首先,几奇卡是要调三的,然后水能行调一。因为这个阵容有兜底的嘛,有可以帮你扛伤的"
-      },
-      {
-       "postId": "biliasr:BV1oWss6FEw4_0",
-       "quote": "然后还有鱼和鼠,鱼和鼠的话一般来说调三。很多人说调二,调二是中期墙,但是我们玩这个阵容一般是后期的"
-      },
-      {
-       "postId": "biliasr:BV1oWss6FEw4_0",
-       "quote": "维多利亚杰西卡跟鱼可以凑持二间手,然后获得更高的阵容质量"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "维多利亚大炎",
-     "subject": "维多利亚锤/炎国短刃",
-     "phase": null,
-     "statement": "维多利亚大炎装备优先拿维多利亚锤子（杰西卡、凯瑟琳可批发）和炎国短刃（商店购买）。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1oWss6FEw4_0",
-       "quote": "装备选取这边的话,优先级考虑拿维多利亚本家垂直,那个玩意可以通过杰西卡批发。然后还有我们凯瑟琳也可以批发。然后其实就是我们联国短暂"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "维多利亚大炎",
-     "subject": "维多利亚/炎",
-     "phase": "1-3本",
-     "statement": "开局1级买2人升2本可买矩和猫，3本批发凯瑟琳、拜松、猫、矩及水灯心凑3维多利亚3炎。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1oWss6FEw4_0",
-       "quote": "好了,这时候建议大家可以买一下我们本家的巨。阎国本家有个巨,然后维多列本身有个猫"
-      },
-      {
-       "postId": "biliasr:BV1oWss6FEw4_0",
-       "quote": "三阶我们先批发是凯瑟。可以批发凯瑟琳,还有拜松。拜松是阎国的一阶。然后其实就是女子猫,猫的话是可以叠成。然后我们的巨,然后这边先凑出两维多利亚,两大人"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "维多利亚大炎",
-     "subject": "维多利亚/炎",
-     "phase": "6-8回合/4-5本",
-     "statement": "第6或第8回合阵容稳定后升本（队友强升5本、弱先升4本），优先找仇白、余、黍稳质量。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1oWss6FEw4_0",
-       "quote": "当阵容稳定的时候,在第六回合或者第八回合就开始升本。那么升本的话,一般来说升四或者五。看队友,如果说队友牛一点,我这边就升五"
-      },
-      {
-       "postId": "biliasr:BV1oWss6FEw4_0",
-       "quote": "首先优先级找球白,找球白就要找鱼。然后有条件找个鼠"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1f3sn6QEbB_0",
-   "url": "https://www.bilibili.com/video/BV1f3sn6QEbB",
-   "title": "【卫戍协议：规程】新手萌新向萨尔贡灵巧精准流攻略（视频语音 AI 转写）",
-   "author": "白给溪",
-   "date": "2026-11-15",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-25",
-   "claims": [
-    {
-     "type": "strategy_opinion",
-     "archetype": "萨尔贡精准灵巧流",
-     "subject": "复奏、阿米娅",
-     "phase": null,
-     "statement": "开局策略首选复奏，未解锁复奏之前可选阿米娅替代开局。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1f3sn6QEbB_0",
-       "quote": "开局策略的话,选择副奏。没有解锁副奏之前,也可以选择阿米娅开局"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "mechanic",
-     "archetype": "萨尔贡精准灵巧流",
-     "subject": "精准、灵巧、奇迹",
-     "phase": null,
-     "statement": "场上>=3精准时精准和远程干员享加攻与穿透；灵巧40层前加周围4格攻速、40层后扩至8格；奇迹层数越高免费刷新概率越高，最高100%。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1f3sn6QEbB_0",
-       "quote": "当场地干员存在三位以及更多精准干员,所有的精准干员和远程干员都能吃到精准的效果,且攻击无视一定的防御力和法术抗性"
-      },
-      {
-       "postId": "biliasr:BV1f3sn6QEbB_0",
-       "quote": "灵巧是40层之前灵巧干员,即周围4格干员攻击速度提升,40层之后,生效范围变成灵巧干员周围8格"
-      },
-      {
-       "postId": "biliasr:BV1f3sn6QEbB_0",
-       "quote": "奇迹层数越高,刷新不消耗钱的概率越高,最多可以跌到100%"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "萨尔贡精准灵巧流",
-     "subject": "鸿雪",
-     "phase": "五本",
-     "statement": "鸿雪每次开技能叠加萨尔贡和精准层数（初始4层/上限16层，晋升后8层/上限32层），是主力精准叠层与输出手。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1f3sn6QEbB_0",
-       "quote": "红雪的效果是每次开启技能时,以激活的萨尔供和精准层数增加,初始时每次释放技能叠加4层,每回合最多叠16层,晋升后每次8层,每回合最多叠32层"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "mechanic",
-     "archetype": "萨尔贡精准灵巧流",
-     "subject": "迷迭香、塞雷娅、华法琳",
-     "phase": null,
-     "statement": "塞雷娅可复制身前干员休整期效果，朝向迷迭香一回合双倍叠精准；华法琳使身前干员开技能加1/2层（上限7/14层），配1技能迷迭香叠精准。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1f3sn6QEbB_0",
-       "quote": "而赛雷亚的效果为身前一格干员未休整期结束时,赛雷亚会获得和身前角色一样的效果"
-      },
-      {
-       "postId": "biliasr:BV1f3sn6QEbB_0",
-       "quote": "画法灵的效果是使前一格干员获得技能开启时,使获得特性的干员自身盟约,增加层数,初始为每次释放技能增加一层最多7层,晋升后是每次两层最多14层"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "萨尔贡精准灵巧流",
-     "subject": "云迹、承曦格雷伊",
-     "phase": "前期",
-     "statement": "云迹开技能叠灵巧和奇迹（初始3/上限6，晋升6/上限12）适合前期过渡；承曦格雷伊是精准灵巧双盟约过渡卡且购买送精准狙击镜。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1f3sn6QEbB_0",
-       "quote": "云记的效果是开启技能后使自身,以激活的灵巧和奇迹增加层数,初始每次开启技能加3层,每回合最多6层,晋升后每次开技能加6层,最多叠12层"
-      },
-      {
-       "postId": "biliasr:BV1f3sn6QEbB_0",
-       "quote": "承熙格雷伊这个干员是精准灵巧双盟约干员,前期其他叠层手没有抓到的话,可以抓取承熙格雷伊过度,购买承熙格雷伊,可以获得精准狙击击净"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "萨尔贡精准灵巧流",
-     "subject": "缪尔赛思、转职推荐",
-     "phase": "六本",
-     "statement": "缪尔赛思送变形同构体，可让佩佩转精准吃加成；不推荐转萨尔贡（与灵巧同为加攻速），可换坚守盾牌配塞雷娅开二坚守。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1f3sn6QEbB_0",
-       "quote": "在本套阵容可以让佩佩转值精准吃到精准的效果"
-      },
-      {
-       "postId": "biliasr:BV1f3sn6QEbB_0",
-       "quote": "因为萨尔贡本身是加攻速,而灵巧本身也是加攻速,所以不推荐转值,再或者可以换成坚守盾牌获得坚守盟约,配合塞雷娅形成二坚守"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1TFss62Ezm_0",
-   "url": "https://www.bilibili.com/video/BV1TFss62Ezm",
-   "title": "【卫戍协议：规程】卡西米尔必玩阵容-迅捷卡西米尔全攻略教程（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-15",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-25",
-   "claims": [
-    {
-     "type": "archetype",
-     "archetype": "迅捷卡西米尔",
-     "subject": null,
-     "phase": null,
-     "statement": "以卡西米尔搭配迅捷、不屈与突袭的混搭流派，是卡西米尔针对防空短板的版本答案之一。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1TFss62Ezm_0",
-       "quote": "今天带来卡西米尔必玩阵容之一,迅捷卡西米尔。那关于这个阵容的话,其实可以说是卡西米尔这个版本的小答案"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "bond_opinion",
-     "archetype": "迅捷卡西米尔",
-     "subject": "迅捷、卡西米尔",
-     "phase": null,
-     "statement": "纯不屈突袭卡西米尔仅靠玛恩纳和远牙前期防空压力大，加入迅捷既补对空又能开技能返还技力加速回转。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1TFss62Ezm_0",
-       "quote": "因为打卡西米尔突袭和不驱,都是，是怕飞机的,尼卡西米尔就老马远牙是防空的,结果发现老马远牙前期防空压力挺大的"
-      },
-      {
-       "postId": "biliasr:BV1TFss62Ezm_0",
-       "quote": "你迅捷的话呢,技能是,你开了技能之后会返还那个激励,虽然返还的数量不多啊,但是如果你跌的高的话,那个返还的那个能力就高了"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "strategy_opinion",
-     "archetype": "迅捷卡西米尔",
-     "subject": "卡西米尔码头",
-     "phase": null,
-     "statement": "迅捷卡西米尔首选卡西米尔本家码头策略，拿卡西米尔干员可额外获钱，配合远见可轻松速本。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1TFss62Ezm_0",
-       "quote": "关于本家代理人的话,最好选择卡西米尔本家的码头"
-      },
-      {
-       "postId": "biliasr:BV1TFss62Ezm_0",
-       "quote": "那码头的作用就是可以让你批发马西米尔是可以获得多的钱,然后你的话配合远见可以做到青春的术本"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "strategy_opinion",
-     "archetype": "迅捷卡西米尔",
-     "subject": "生长",
-     "phase": null,
-     "statement": "生长策略会占用一个部署位，玩多盟约混搭时人手较紧，需找人事部档案补部署位。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1TFss62Ezm_0",
-       "quote": "但生产会占据一个不属鸽子,你的话如果说想要生长去玩这个阵容的话,可能阵容的数量可能会相对于比较难受,你就要批发人是不答案"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "迅捷卡西米尔",
-     "subject": "焰尾、银灰",
-     "phase": "五本",
-     "statement": "五本找焰尾和银灰双叠费手缓解费用爆费问题，同时焰尾也是卡西米尔兼迅捷的重要成员。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1TFss62Ezm_0",
-       "quote": "五本的话,可以找一下银辉,以及我们的燕尾,如果有两个跌,废首的话,其实我们这个阵容的环境会相对好特别多"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "mechanic",
-     "archetype": "迅捷卡西米尔",
-     "subject": "不屈、突袭爆费",
-     "phase": "后期",
-     "statement": "不屈或突袭卡西米尔容易出现费用溢出（爆费）导致干员无法再部署，影响叠层和展开。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1TFss62Ezm_0",
-       "quote": "你现在玩的是不屈卡西米尔,或者是突袭卡西米尔,会报废,什么叫报废,就是你的费用会直接抄,然后抄了之后,你这边的干员就没办法再部署"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "迅捷卡西米尔",
-     "subject": "迅捷粮",
-     "phase": null,
-     "statement": "突袭手雷较难获取，建议拿更易获取的迅捷粮将玛恩纳转职为迅捷。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1TFss62Ezm_0",
-       "quote": "你可以用那个迅捷粮,转值老马,或者考虑转值要突袭手雷,转值突袭"
-      },
-      {
-       "postId": "biliasr:BV1TFss62Ezm_0",
-       "quote": "突袭手雷不好拿,所以一般来说,我们的话呢,建议是,批发那个迅捷粮可能好一点"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1S3sH6rEut_0",
-   "url": "https://www.bilibili.com/video/BV1S3sH6rEut",
-   "title": "【卫戍协议：规程】叙拉古拯救之路-迅捷叙拉古全攻略教程（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-15",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-26",
-   "claims": [
-    {
-     "type": "operator_value",
-     "archetype": "迅捷叙拉古",
-     "subject": "妮芙/青枳/贝洛内/荒芜拉普兰德/安洁莉娜",
-     "phase": null,
-     "statement": "迅捷叙拉古可转职妮芙并入叙拉古吃攻速加成；技能调整青枳调二，贝洛内、荒芜拉普兰德和安洁莉娜调三。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1S3sH6rEut_0",
-       "quote": "可以通过批发续拉股阵装，就能锐些迅捷，比如说把尼服拉过来，就是尼服并到续拉股强度挺高的"
-      },
-      {
-       "postId": "biliasr:BV1S3sH6rEut_0",
-       "quote": "就是我们的轻支,轻支一般来说调二了,他的话有些人调成一去了,一没啥太耐用"
-      },
-      {
-       "postId": "biliasr:BV1S3sH6rEut_0",
-       "quote": "贝洛内调三,又荒乌拉普兰德调三,然后安杰伊拉调三"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1RWsp6HE7n_0",
-   "url": "https://www.bilibili.com/video/BV1RWsp6HE7n",
-   "title": "[卫戍协议:规程]大炎望队公式化四回合碰四，几乎无痛上三本。（视频语音 AI 转写）",
-   "author": "AoJueJue",
-   "date": "2026-11-15",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-23",
-   "claims": [
-    {
-     "type": "strategy_opinion",
-     "archetype": null,
-     "subject": "望",
-     "phase": null,
-     "statement": "望分队能在高本以3金币稳定获取柏松，即便最终不玩大炎也是非常优秀的保底策略分队。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1RWsp6HE7n_0",
-       "quote": "旺队的优势还能稳定你在高本。每回合三块钱拿一个败松。也就是不完颜也是个很优秀的保底分队"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1PMss63EyA_0",
-   "url": "https://www.bilibili.com/video/BV1PMss63EyA",
-   "title": "【卫戍协议：规程】伊比利亚双阵容新打法-伊比利亚+卡西米尔（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-15",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-25",
-   "claims": [
-    {
-     "type": "archetype",
-     "archetype": "卡西米尔伊比利亚",
-     "subject": null,
-     "phase": null,
-     "statement": "以卡西米尔与伊比利亚双核心为主，搭配突袭、精准或不屈等附属盟约的阵容。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1PMss63EyA_0",
-       "quote": "首先卡西米尔伊比利亚这个阵容的话是要搭配复属职业突袭或者精神进行使用的"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "bond_opinion",
-     "archetype": "卡西米尔伊比利亚",
-     "subject": "卡西米尔、伊比利亚、不屈",
-     "phase": null,
-     "statement": "伊比利亚补足卡西米尔的对空与打平刺能力，卡西米尔配不屈提供前排抗伤及全体回技力，高度互补。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1PMss63EyA_0",
-       "quote": "那我们卡西米尔缺什么?缺防空,缺能够打评刺能力的。那这边其实你伊比利亚就能解决这个问题"
-      },
-      {
-       "postId": "biliasr:BV1PMss63EyA_0",
-       "quote": "卡西米尔复属职业就不取啊。他的话呢,可以回复全体的激力,让你伊比利亚人更加的强势"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "strategy_opinion",
-     "archetype": "卡西米尔伊比利亚",
-     "subject": "变形者集群",
-     "phase": null,
-     "statement": "玩双核心卡西米尔伊比利亚阵容时，开局策略推荐选择变形者集群。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1PMss63EyA_0",
-       "quote": "关于代理人,如果你是要玩双核心的话,一般来说是考虑变形者集群的"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "卡西米尔伊比利亚",
-     "subject": "玛恩纳",
-     "phase": null,
-     "statement": "借人优先借玛恩纳，持久性较强，主要负责处理对群敌人。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1PMss63EyA_0",
-       "quote": "优先级要借老马,因为这个阵容靠老马去打一下对群单位"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "卡西米尔伊比利亚",
-     "subject": "空弦",
-     "phase": "前期",
-     "statement": "因远牙在四阶，前期可先抓空弦凑精准并帮助叠精准层数。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1PMss63EyA_0",
-       "quote": "远牙是在四阶的嘛,这时候驴股它是没有精准的这个词条了,所以这时候我们建议大家可以找一下空前进行精准的跌程"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "卡西米尔伊比利亚",
-     "subject": null,
-     "phase": "前期(1-4回合)",
-     "statement": "前期先买2名干员并升二本，第3回合卖1名干员升三本，第4回合起在三本搜卡过渡。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1PMss63EyA_0",
-       "quote": "前期先买两个人,买完之后升级,升了级之后,第三回合卖一个人,然后升三本,然后第四回合就开始批发"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "卡西米尔伊比利亚",
-     "subject": null,
-     "phase": "中期/后期",
-     "statement": "四本用于兜底成型，队友强时可升五本提上限；卡西米尔200层、伊比利亚100层时跳六本。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1PMss63EyA_0",
-       "quote": "四本是用来兜底用的,那五本就是你队友强的时候,咱们再去升"
-      },
-      {
-       "postId": "biliasr:BV1PMss63EyA_0",
-       "quote": "当你的卡西米尔达到200层，然后你的伊比利亚跌到100层的时候,咱们就可以跳本了,那跳本一般是跳六本的"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1LtsL6iEYT_0",
-   "url": "https://www.bilibili.com/video/BV1LtsL6iEYT",
-   "title": "【卫戍协议：规程】奇迹叙拉古攻略！好运就能C，坏运只能寄（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-15",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-28",
-   "claims": [
-    {
-     "type": "archetype",
-     "archetype": "奇迹叙拉古",
-     "subject": "奇迹/叙拉古",
-     "phase": null,
-     "statement": "奇迹叙拉古利用奇迹刷新概率不花钱的效果运营，上限高但下限极低；运营差建议转玩叙拉古坚守或叙拉古不屈。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1LtsL6iEYT_0",
-       "quote": "在你刷新时有百分之多少的，概率可以让你不需要消耗金币。也就意味着你可以直接白嫖"
-      },
-      {
-       "postId": "biliasr:BV1LtsL6iEYT_0",
-       "quote": "如果没有运营的环境下,还是玩虚达谷坚守比较好,或者虚达谷不屈这样的阵容会更强"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "strategy_opinion",
-     "archetype": "奇迹叙拉古",
-     "subject": "裁度/小裁缝",
-     "phase": null,
-     "statement": "奇迹叙拉古首选本家裁度（每回合首次刷新给1元）或小裁缝，其次可选贝洛内。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1LtsL6iEYT_0",
-       "quote": "但是财度的技能是每回合手术刷新可以给你一块钱。这个技能也是神啊"
-      },
-      {
-       "postId": "biliasr:BV1LtsL6iEYT_0",
-       "quote": "首先代理人的话,建议大家最好是选那个小裁缝,就本家虚达谷的那个代理人。如果没有的话呢,可以考虑拿我们的贝罗类"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "奇迹叙拉古",
-     "subject": "装备/叠层干员",
-     "phase": null,
-     "statement": "奇迹叙拉古装备优先萨尔贡浓茶补技力，其次坚守盾、迅捷粮、精准镜及叙拉古正装；叠层优先安洁莉娜、斥罪、四叶和荒芜拉普兰德。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1LtsL6iEYT_0",
-       "quote": "装备选择方面,优先级考虑先拿我们的萨尔工农茶。因为这个阵容很缺激励。其实就是我们的结束盾牌加强防御能力"
-      },
-      {
-       "postId": "biliasr:BV1LtsL6iEYT_0",
-       "quote": "维拉谷本家的话,安杰利辣,复咒,四叶,以及我们的荒芜拉普兰德这几个是优先级叠层"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "奇迹叙拉古",
-     "subject": "叙拉古/奇迹",
-     "phase": "1-3本",
-     "statement": "开局1级买2干员升2本后卖1人跳3本，3本优先找3叙拉古加2奇迹，再补2远见2精准。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1LtsL6iEYT_0",
-       "quote": "首先开局的话呢,一级买两个干颜,然后这边二级跳本。然后跳完本之后,你卖一个干颜,然后进行三级跳本"
-      },
-      {
-       "postId": "biliasr:BV1LtsL6iEYT_0",
-       "quote": "所以建议大家,其实在三盆的环境下,优先级就是找三个旭拉骨,然后再找两个奇迹"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "奇迹叙拉古",
-     "subject": "叙拉古/奇迹",
-     "phase": "6-12回合",
-     "statement": "叙拉古叠层超45且6至8回合升本；小裁缝先4本搜安洁莉娜凑6叙拉古、11回合上5本找贝洛内，非本家直接5本找荒芜拉普兰德。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1LtsL6iEYT_0",
-       "quote": "且旭拉骨本家叠层超过45以上。然后且回合数来到6到8回的时候,咱们就可以开始升本了"
-      },
-      {
-       "postId": "biliasr:BV1LtsL6iEYT_0",
-       "quote": "如果说你本家有小裁缝的话,那么这边基本就4G,都玩底。然后大概在第11回合,然后这边就可以升本身的5本,然后这边去找你本家的贝勒类"
-      },
-      {
-       "postId": "biliasr:BV1LtsL6iEYT_0",
-       "quote": "大概在第12回合,你真的找不出荒沃拉布兰德,阵容质量也快满了,情况下咱们就得跳了"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "奇迹叙拉古",
-     "subject": "缪尔赛思",
-     "phase": "后期",
-     "statement": "后期可用叙拉古正装配合缪尔赛思将遥、灼煌等强力干员批进叙拉古体系补充输出。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1LtsL6iEYT_0",
-       "quote": "你可以通过批发，叙拉谷症状家,妙尔赛斯的环境下去批发尹格莱西,或者是别的一些阵容干员,比如说窑啊,或者说是我们的酌黄这类的干员"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1KmsL6XEH8_0",
-   "url": "https://www.bilibili.com/video/BV1KmsL6XEH8",
-   "title": "【卫戍协议：规程】维多利亚版本答案-坚守维多利亚全攻略教程（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-15",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-25",
-   "claims": [
-    {
-     "type": "archetype",
-     "archetype": "维多利亚坚守",
-     "subject": null,
-     "phase": null,
-     "statement": "维多利亚坚守是目前版本维多利亚最实用的变体之一，前期能帮助扛伤并让水灯心获得大量收益。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1KmsL6XEH8_0",
-       "quote": "维多利亚坚守目前版本是维多利亚目前版本算是最好用的一个变体阵容之一。因为这个阵容的话呢,可以给到维多利亚很多的便利。其次就是让水灯心可以获得大量收益"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "ban",
-     "archetype": "维多利亚坚守",
-     "subject": null,
-     "phase": null,
-     "statement": "维多利亚前期叠层弱且依赖杰西卡与维娜，坚守需逐层换代提质量，因此维多利亚和坚守干员必须全部借满。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1KmsL6XEH8_0",
-       "quote": "这里没有来到杰西卡以及维多利亚维拉之前,其实你维多利亚的叠成能力都是很低端的"
-      },
-      {
-       "postId": "biliasr:BV1KmsL6XEH8_0",
-       "quote": "然后坚守本家的话呢,因为他们是逐层换地的,你的话想提质量就得通过去借完他的人,然后去逐层换地,不然你本家拿那个罗德岛干员其实挺拉胯的"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "strategy_opinion",
-     "archetype": "维多利亚坚守",
-     "subject": "杰西卡/洛洛/哈洛德/变形者集群/哥利亚",
-     "phase": null,
-     "statement": "维多利亚坚守分队不推荐杰西卡与洛洛（洛洛硬性绑定杰西卡），推荐哈洛德、变形者集群或哥利亚。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1KmsL6XEH8_0",
-       "quote": "其实我不是推荐大家去玩流泪猫猫头,就是杰西卡,建议大家可以考虑玩那个哈洛德啊,或者拿那个病情者集群这一类的会更好一点。一般建议的话,其实玩哥利亚也挺不错的"
-      },
-      {
-       "postId": "biliasr:BV1KmsL6XEH8_0",
-       "quote": "但洛裸一般来说我们玩微多利亚都不会去选。洛裸虽然厉害,但是你得拿到解极卡,就条件上硬性很硬性"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "维多利亚坚守",
-     "subject": "水灯心",
-     "phase": null,
-     "statement": "维多利亚坚守中水灯心带二技能（坚守可帮忙扛伤），是前期输出核心，但必须配备凯瑟琳批发的锤子才能吃到维多利亚加成打出伤害。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1KmsL6XEH8_0",
-       "quote": "我们的水灯心一般正常来说调二的,因为水灯心的话,你那个二技能现在有人帮你兜了,就有人帮你扛伤了"
-      },
-      {
-       "postId": "biliasr:BV1KmsL6XEH8_0",
-       "quote": "如果你不给它批发那个锤子,你水灯芯就是取,因为你没有那个维多利亚加成,维多利亚加成是要靠那个锤子才有加成点的"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "维多利亚坚守",
-     "subject": "维多利亚锤子/坚守盾牌",
-     "phase": null,
-     "statement": "装备优先通过凯瑟琳批发维多利亚锤子，也可拿坚守盾牌；若有转职可将坚守盾牌给较脆的两名本家工匠（如凯瑟琳）提升坦度。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1KmsL6XEH8_0",
-       "quote": "装备一般来说最好批发本家维多利亚的锤子,维多利亚的接班跟他的装备相关,你装备给的好那就强,当然装备可以通过批发凯瑟琳进行获得"
-      },
-      {
-       "postId": "biliasr:BV1KmsL6XEH8_0",
-       "quote": "如果你是玩转值者的话呢,是可以把那个盾牌给到我们的别的成员,比如说我们本家的凯瑟琳,因为本家两个工匠确实不太能扛"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "维多利亚坚守",
-     "subject": null,
-     "phase": "前期-三本",
-     "statement": "常规流程开局买两人、第2回合升二本、第3回合卖一人升三本开D，三阶一般组3维多利亚+2灵巧+2/3不屈或2坚守。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1KmsL6XEH8_0",
-       "quote": "一般来说正常的流程规划是开局买两个,然后这边第二回合直接升本,第三回合卖一个人,然后升三本,然后升完三本之后这边就开始立牌"
-      },
-      {
-       "postId": "biliasr:BV1KmsL6XEH8_0",
-       "quote": "我们的阵容最后可能在三间里面是这样子的,三维多利亚,两灵巧,加两步驱,或者三步驱,或者两间手,使用"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "mechanic",
-     "archetype": "维多利亚坚守",
-     "subject": "塞雷娅/杰西卡/白铁",
-     "phase": null,
-     "statement": "塞雷娅被动可触发前一人整备结束技能，配合金二杰西卡与慕斯能快速叠层；杰西卡产出的多余锤子可交由白铁打造提升战力。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1KmsL6XEH8_0",
-       "quote": "赛利亚的被动是可以触发前一个人,修整区结束时的技能,那赛利亚的被动,它是可以配合解析卡去叠的,特别是金二,猫猫头和我们的赛利亚,叠成起来非常的快"
-      },
-      {
-       "postId": "biliasr:BV1KmsL6XEH8_0",
-       "quote": "你捷截卡启动了,那么这边你的锤子就多,只多的话呢,你就可以疯狂批发给那个,我们的白铁进行打造"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "维多利亚坚守",
-     "subject": null,
-     "phase": "11-12回合（五本）",
-     "statement": "第11~12回合且阵容质量稳固后升五本，补充夕、真言等高阶对群输出干员解决后期小怪冲阵与BOSS伤害不足的问题。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1KmsL6XEH8_0",
-       "quote": "这个时候的话呢,我会建议大家在，11或者12的时候,如果说你确保你阵容质量可以的环境下,直接搞绿生本,生五本"
       }
      ],
      "archetypeId": null
