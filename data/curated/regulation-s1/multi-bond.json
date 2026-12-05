@@ -5,8 +5,8 @@
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
    "bond": 22,
-   "strategy": 8,
-   "noClaims": 52,
+   "strategy": 9,
+   "noClaims": 53,
    "conversion": 1
   }
  },
@@ -15,7 +15,8 @@
    "id": "multi.stead_victoria.band_jesica",
    "name": "坚守维多利亚",
    "aliases": [
-    "维多利亚坚守"
+    "维多利亚坚守",
+    "坚守维"
    ],
    "bondIds": [
     "bond.victoriaShip",
@@ -24,6 +25,28 @@
    "strategyId": "strat.band_jesica",
    "conversions": [],
    "claims": [
+    {
+     "postId": "skland:6541648",
+     "url": "https://www.skland.com/article?id=6541648",
+     "title": "卫戍协议更新后吐槽一则",
+     "author": "花棂翊",
+     "date": "2026-12-05",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "哈洛德虽是二本卡但前几回合难以激活维多利亚，导致5、6回合治疗量不如彩虹小饮料，容易兜不住。",
+     "quote": "具体点说就是他是一个二本卡，在前期就能拿到，但是在前几个回合又很难激活维。就导致哈洛德的奶还是不如彩虹小饮料（），在5 6回合容易兜不住"
+    },
+    {
+     "postId": "skland:6541648",
+     "url": "https://www.skland.com/article?id=6541648",
+     "title": "卫戍协议更新后吐槽一则",
+     "author": "花棂翊",
+     "date": "2026-12-05",
+     "platform": "森空岛",
+     "type": "mechanic",
+     "statement": "更新后余的坚守盟约标签被移除。",
+     "quote": "还有余，为什么把余的坚守户口给撤了，没有余，我的坚守该怎么玩啊😭"
+    },
     {
      "postId": "biliasr:BV1LT1AzNEd3_0",
      "url": "https://www.bilibili.com/video/BV1LT1AzNEd3",
@@ -214,7 +237,8 @@
    ],
    "evidence": [
     "坚守维多利亚：流派名「坚守」+「维多利亚」。[biliasr:BV1FHWX6GEh2_0]：\"首先是杰西卡分队\"→发起人杰西卡→「集结指示」。",
-    "维多利亚坚守：依据流派名及[biliasr:BV1rtWi6AEua_0]「坚守才是维多利亚唯一的出路」，盟约为维多利亚与坚守，未提及策略。"
+    "维多利亚坚守：依据流派名及[biliasr:BV1rtWi6AEua_0]「坚守才是维多利亚唯一的出路」，盟约为维多利亚与坚守，未提及策略。",
+    "坚守维：流派名「坚守维」及帖子[skland:6541648]均指向坚守与维多利亚盟约，帖子未提及策略。"
    ],
    "confidence": "D",
    "sources": [
@@ -237,6 +261,10 @@
     {
      "sourceId": "src-bili-BV1FHWX6GEh2",
      "ref": "biliasr:BV1FHWX6GEh2_0"
+    },
+    {
+     "sourceId": "src-skland-6541648",
+     "ref": "skland:6541648"
     }
    ]
   },
@@ -2254,6 +2282,119 @@
     {
      "sourceId": "src-skland-6538347",
      "ref": "skland:6538347"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_preci_siracusa_swift.band_gain",
+   "name": "二本迅捷叙拉古",
+   "aliases": [],
+   "bondIds": [
+    "bond.siracusaShip",
+    "bond.swiftShip",
+    "bond.preciShip",
+    "bond.arcaneShip"
+   ],
+   "strategyId": "strat.band_gain",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skimg2:6539692_0",
+     "url": "https://www.skland.com/article?id=6539692",
+     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略（图片 AI 转录）",
+     "author": "白樱iridescent",
+     "date": "2026-12-04",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "二本迅捷叙拉古（使用铃兰策略）基础成型为6叙拉古2精准2迅捷2奥术，也可转谢叙或铃兰策略谢叙倒转。",
+     "quote": "# 二本迅捷叙拉古公式化运营一图流"
+    },
+    {
+     "postId": "skimg2:6539692_0",
+     "url": "https://www.skland.com/article?id=6539692",
+     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略（图片 AI 转录）",
+     "author": "白樱iridescent",
+     "date": "2026-12-04",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "二本迅捷叙拉古2回合升2本，停留至6或7回合多刷新三合一找三阶本家卡忍冬和伺夜。",
+     "quote": "2回合升2，停留至6/7回合，多刷新三合一找三阶本家卡 忍冬/伺夜"
+    },
+    {
+     "postId": "skimg2:6539692_0",
+     "url": "https://www.skland.com/article?id=6539692",
+     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略（图片 AI 转录）",
+     "author": "白樱iridescent",
+     "date": "2026-12-04",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "6或7回合升3本，可抓空弦过渡或买卖伊桑找叙拉古；有安洁莉娜可直接升4，8或9回合升4后三合一找铃兰、贝洛内或五阶投资人。",
+     "quote": "6/7回合升3，可以抓空弦过度或买卖伊桑找叙拉古，有洁可以直接升4，刷新找山/洁"
+    },
+    {
+     "postId": "skimg2:6539692_0",
+     "url": "https://www.skland.com/article?id=6539692",
+     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略（图片 AI 转录）",
+     "author": "白樱iridescent",
+     "date": "2026-12-04",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "三合一出铃兰后可升5本，主力全部精锐后再升6本寻找高阶装备或更多缪缪转职球。",
+     "quote": "三合一出铃兰就可以上5本"
+    },
+    {
+     "postId": "skimg2:6539692_0",
+     "url": "https://www.skland.com/article?id=6539692",
+     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略（图片 AI 转录）",
+     "author": "白樱iridescent",
+     "date": "2026-12-04",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "铃兰策略「御守之力」前期优先给奥斯塔多拿刷新，其次锡人、拉普兰德；中期给忍冬或奥斯塔；后期给忍冬，铃兰精锐后给忍冬和奥斯塔。",
+     "quote": "铃兰策略：效果给奥斯塔多拿刷新，没奥斯塔给锡人>拉狗"
+    },
+    {
+     "postId": "skimg2:6539692_0",
+     "url": "https://www.skland.com/article?id=6539692",
+     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略（图片 AI 转录）",
+     "author": "白樱iridescent",
+     "date": "2026-12-04",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "前期镜匠有就抓，除了投石车外几乎能处理其他所有三块敌人。",
+     "quote": "镜匠：有就抓，除了投石车，其他所有三块几乎都能杀"
+    },
+    {
+     "postId": "skimg2:6539692_0",
+     "url": "https://www.skland.com/article?id=6539692",
+     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略（图片 AI 转录）",
+     "author": "白樱iridescent",
+     "date": "2026-12-04",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "中期道中压力较低无需迅捷战力，低阶迅捷卡意义不大，有迅捷高阶叠层手时再考虑上场。",
+     "quote": "有迅捷高阶叠层手也可以上，低阶迅捷卡意义不大，中期道中压力低无需迅捷盟约战力"
+    },
+    {
+     "postId": "skimg2:6539692_0",
+     "url": "https://www.skland.com/article?id=6539692",
+     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略（图片 AI 转录）",
+     "author": "白樱iridescent",
+     "date": "2026-12-04",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "bond_opinion",
+     "statement": "二本迅捷叙拉古（含谢叙款）如果没有荒芜拉普兰德，应优先保证6叙拉古、2迅捷和2或3精准，不开奥术盟约。",
+     "quote": "没异拉，优先保证开出6叙拉古/2迅捷/2或3精准，奥术就不开了"
+    }
+   ],
+   "evidence": [
+    "二本迅捷叙拉古：流派名含迅捷与叙拉古，帖子[skimg2:6539692_0]说明基础成型为6叙拉古2精准2迅捷2奥术（无异拉时不开奥术）并使用铃兰策略「御守之力」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6539692",
+     "ref": "skimg2:6539692_0"
     }
    ]
   },
@@ -6306,6 +6447,82 @@
    ]
   },
   {
+   "id": "multi.kjerag_skillful_swift.band_damaztic",
+   "name": "四合院版大变谢灵迅",
+   "aliases": [],
+   "bondIds": [
+    "bond.kjeragShip",
+    "bond.skillfulShip",
+    "bond.swiftShip"
+   ],
+   "strategyId": "strat.band_damaztic",
+   "conversions": [
+    {
+     "op": "陨星",
+     "opId": "op.char_219_meteo",
+     "bondId": "bond.kjeragShip",
+     "quote": "让转谢拉格的陨星同时叠加谢拉格、灵巧、迅捷三盟约",
+     "postId": "skland:6542192"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skland:6542192",
+     "url": "https://www.skland.com/article?id=6542192",
+     "title": "发现一套宝藏阵容？",
+     "author": "小森莫",
+     "date": "2026-12-05",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "四合院版大变谢灵迅只需停在四本即可抓齐核心干员，激活谢拉格和灵巧即可启动，容错高且对缪缪需求低。",
+     "quote": "这一套只需要呆在四本就能抓起所有干员，并且在谢拉格这个道中兜底能力很强的主盟约的帮助下，中期的容错也变高了"
+    },
+    {
+     "postId": "skland:6542192",
+     "url": "https://www.skland.com/article?id=6542192",
+     "title": "发现一套宝藏阵容？",
+     "author": "小森莫",
+     "date": "2026-12-05",
+     "platform": "森空岛",
+     "type": "mechanic",
+     "statement": "改版后谢拉格拥有获得时天赋的干员共有六个；该体系靠灵巧三杰、阿米娅和M3让转谢拉格的陨星同时叠加谢拉格、灵巧、迅捷三盟约。",
+     "quote": "改版之后谢拉格的“获得时”天赋的干员足足有六个"
+    },
+    {
+     "postId": "skland:6542192",
+     "url": "https://www.skland.com/article?id=6542192",
+     "title": "发现一套宝藏阵容？",
+     "author": "小森莫",
+     "date": "2026-12-05",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "大变谢灵迅前期抓谢拉格与迅捷灵巧干员，中期抓华法琳、银灰和双初雪，后期靠外援输出终端抢播报。",
+     "quote": "前期抓谢拉格和迅捷灵巧干员，中期抓华法琳（叠层），银灰（叠层）和双初雪（保战力＋凑盟约"
+    },
+    {
+     "postId": "skland:6542192",
+     "url": "https://www.skland.com/article?id=6542192",
+     "title": "发现一套宝藏阵容？",
+     "author": "小森莫",
+     "date": "2026-12-05",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "大变谢灵迅叠层最重要的是陨星、华法琳和银灰（优先于保战力凑盟约的双初雪），后期输出终端推荐火陈或摆在远处的丰川祥子。",
+     "quote": "想要叠层这套阵容最重要的就是陨星，华法琳和银灰；至于两个初雪只是用来中期保战力和凑盟约了，所以要优先抓银灰和华法琳"
+    }
+   ],
+   "evidence": [
+    "四合院版大变谢灵迅：流派名中「大变」对应「变形同构」，「谢灵迅」与帖子[skland:6542192]均说明该体系叠加谢拉格、灵巧、迅捷三盟约。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6542192",
+     "ref": "skland:6542192"
+    }
+   ]
+  },
+  {
    "id": "multi.arcane_doc_lethania_preci.band_damaztic",
    "name": "变形者莱塔尼亚",
    "aliases": [],
@@ -7343,6 +7560,125 @@
    ]
   },
   {
+   "id": "multi.doc_mira_skillful_sunt_yan.band_bonus",
+   "name": "大炎灵巧",
+   "aliases": [],
+   "bondIds": [
+    "bond.yanShip",
+    "bond.skillfulShip",
+    "bond.miraShip",
+    "bond.suntShip",
+    "bond.docShip"
+   ],
+   "strategyId": "strat.band_bonus",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skimg2:6498121_1",
+     "url": "https://www.skland.com/article?id=6498121",
+     "title": "卫戍协议大炎攻略（图片 AI 转录）",
+     "author": "快v我50",
+     "date": "2026-11-19",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "大炎灵巧流以复奏为策略，搭配炎、灵巧、奇迹、绝技、聚合盟约，要求没有ban炎且没有ban灵巧。",
+     "quote": "复奏\n- 炎、灵巧、奇迹、绝技、聚合"
+    },
+    {
+     "postId": "skimg2:6498121_1",
+     "url": "https://www.skland.com/article?id=6498121",
+     "title": "卫戍协议大炎攻略（图片 AI 转录）",
+     "author": "快v我50",
+     "date": "2026-11-19",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "大炎灵巧先看ban位选复奏，前期找坚守和聚合，有条件可科学速四本，道中优先精锐余并找生命装备同时凑投资人与灵巧羁绊，最后视情况上五炎或六炎。",
+     "quote": "省流：1先看ban位2策略选复奏3前期找坚守找聚合，有条件可以直接速本，快速成型（当然请科学速四本"
+    },
+    {
+     "postId": "skimg2:6498121_1",
+     "url": "https://www.skland.com/article?id=6498121",
+     "title": "卫戍协议大炎攻略（图片 AI 转录）",
+     "author": "快v我50",
+     "date": "2026-11-19",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "大炎灵巧站位时，道中将余放在队伍最前面，打小体积Boss时使用仇白放前面进行永控。",
+     "quote": "6站位问题，道中余放队伍最前面，打小体积Boss使用仇白放前面永控"
+    }
+   ],
+   "evidence": [
+    "大炎灵巧：流派名及帖子[skimg2:6498121_1]明确该流派以复奏策略「二重奏」搭配炎、灵巧、奇迹、绝技、聚合盟约。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6498121",
+     "ref": "skimg2:6498121_1"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_kjerag_preci_skillful_swift_victoria",
+   "name": "精灵奥迅转维谢",
+   "aliases": [],
+   "bondIds": [
+    "bond.victoriaShip",
+    "bond.kjeragShip",
+    "bond.preciShip",
+    "bond.skillfulShip",
+    "bond.arcaneShip",
+    "bond.swiftShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6542712",
+     "url": "https://www.skland.com/article?id=6542712",
+     "title": "卫戍协议改了还不如不改",
+     "author": "集成战略模拟器",
+     "date": "2026-12-05",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "有玩家认为当前野排唯一强势流派是精灵奥迅转维谢，其中精准可用炎替代，灵巧可用叙拉古替代。",
+     "quote": "现在这环境，想要野排有声音只有一个流派：精灵奥迅转维谢，精准可以用炎cos，灵巧可以用叙拉古cos"
+    },
+    {
+     "postId": "skland:6542712",
+     "url": "https://www.skland.com/article?id=6542712",
+     "title": "卫戍协议改了还不如不改",
+     "author": "集成战略模拟器",
+     "date": "2026-12-05",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "精灵奥迅转维谢公式运营为5回合升4本开始抢核心，组投资人加空弦、艾雅法拉四合院，随后碰6找蛋转维多利亚或谢拉格。",
+     "quote": "进游戏公式五回合四本开始抢核心，漏点怪就当积德了反正死不了，然后公式投资人➕空弦雅雅四合院，然后碰六找蛋转维谢"
+    },
+    {
+     "postId": "skland:6542712",
+     "url": "https://www.skland.com/article?id=6542712",
+     "title": "卫戍协议改了还不如不改",
+     "author": "集成战略模拟器",
+     "date": "2026-12-05",
+     "platform": "森空岛",
+     "type": "ban",
+     "statement": "若维多利亚和谢拉格被ban且遇到两个滚动先祖，常规体系容易被隐匿怪耗死。",
+     "quote": "维谢一被ban，再遇上两个滚动先祖，那就更享受了，不退就等着被隐匿耗死，一眼望到头"
+    }
+   ],
+   "evidence": [
+    "精灵奥迅转维谢：流派名缩写「精灵奥迅转维谢」及帖子[skland:6542712]表明由精准、灵巧、奥术、迅捷转维多利亚、谢拉格，帖子未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6542712",
+     "ref": "skland:6542712"
+    }
+   ]
+  },
+  {
    "id": "multi.preci_skillful_stead.band_damaztic",
    "name": "大变精灵坚",
    "aliases": [],
@@ -8081,6 +8417,105 @@
     {
      "sourceId": "src-bili-BV1gfktzREYH",
      "ref": "bili:BV1gfktzREYH"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_kjerag_preci_siracusa_swift.band_gain",
+   "name": "谢叙",
+   "aliases": [],
+   "bondIds": [
+    "bond.kjeragShip",
+    "bond.siracusaShip",
+    "bond.swiftShip",
+    "bond.arcaneShip",
+    "bond.preciShip"
+   ],
+   "strategyId": "strat.band_gain",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skimg2:6539692_0",
+     "url": "https://www.skland.com/article?id=6539692",
+     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略（图片 AI 转录）",
+     "author": "白樱iridescent",
+     "date": "2026-12-04",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "二本迅捷叙拉古可转谢叙（6叙拉古3谢拉格2迅捷2奥术2精准），刚需转职球和购买耶拉获取的冰块，也可走铃兰策略谢叙倒转。",
+     "quote": "基础款谢叙：6叙拉古/3谢拉格/2迅捷/2奥术/2精准，刚需转职球+冰块（购买耶拉获取"
+    },
+    {
+     "postId": "bili:BV1zLyUzaEsR",
+     "url": "https://www.bilibili.com/video/BV1zLyUzaEsR",
+     "title": "【卫戍协议：规程】裁度队595叙拉古268精准42谢拉格 4人终极帝国余晖+假想敌：胄",
+     "author": "柠檬味の小小猪",
+     "date": "2026-11-26",
+     "platform": "B 站",
+     "type": "operator_value",
+     "statement": "谢叙阵容中魔王和缪尔赛思早来通常能叠100多层谢拉格，收益强于双狙击镜。",
+     "quote": "魔王缪缪早点来一般都能叠100多谢拉格，比双狙击镜强"
+    }
+   ],
+   "evidence": [
+    "谢叙：流派名指向谢拉格与叙拉古，帖子[skimg2:6539692_0]写明基础款谢叙为6叙拉古/3谢拉格/2迅捷/2奥术/2精准且提及「也可走铃兰策略谢叙倒转」（对应「御守之力」）。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6539692",
+     "ref": "skimg2:6539692_0"
+    },
+    {
+     "sourceId": "src-bili-BV1zLyUzaEsR",
+     "ref": "bili:BV1zLyUzaEsR"
+    }
+   ]
+  },
+  {
+   "id": "multi.egir_indom_kazimierz_raid.band_pith",
+   "name": "阿戈尔卡西米尔",
+   "aliases": [],
+   "bondIds": [
+    "bond.egirShip",
+    "bond.kazimierzShip",
+    "bond.indomShip",
+    "bond.raidShip"
+   ],
+   "strategyId": "strat.band_pith",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6543775",
+     "url": "https://www.skland.com/article?id=6543775",
+     "title": "【卫】阿戈尔+卡西米尔双主盟约",
+     "author": "DEMIAN睡醒没",
+     "date": "2026-12-06",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "阿戈尔加卡西米尔双主盟约流派小盟约搭配不屈和突袭，关键卡为3本瑕光和蓝蒂、6本史尔特尔（耀光可替瑕光），大C可用克莱门莎或叔叔转职。",
+     "quote": "主盟约阿戈尔、卡西米尔，小盟约就叠不屈突袭，其他随缘"
+    },
+    {
+     "postId": "skland:6543775",
+     "url": "https://www.skland.com/article?id=6543775",
+     "title": "【卫】阿戈尔+卡西米尔双主盟约",
+     "author": "DEMIAN睡醒没",
+     "date": "2026-12-06",
+     "platform": "森空岛",
+     "type": "strategy_opinion",
+     "statement": "Pith策略能很好地弥补前期不出牌导致难以激活盟约的问题，同时可作为前中期核心输出之一及对空手段。",
+     "quote": "pith很好弥补了激活不了盟约的问题，同时可能会是前中期核心输出之一+或许唯一对空"
+    }
+   ],
+   "evidence": [
+    "阿戈尔卡西米尔：流派名及帖子[skland:6543775]说明主盟约为阿戈尔、卡西米尔并搭配不屈与突袭，且采用Pith策略「优等生」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6543775",
+     "ref": "skland:6543775"
     }
    ]
   }
