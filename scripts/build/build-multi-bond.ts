@@ -5,7 +5,8 @@
  *
  * --incremental (nightly refresh): reuse the stored lineup of an archetype when its id is unchanged (the id encodes the bond
  * set and the strategy) and the fingerprint matches — a hash of the engine sources, the season data and this script.
- * Any engine / data / script change makes every archetype recompute.
+ * Any engine / data / script change makes every archetype recompute. `_meta.dataVersion` is the season data the lineups
+ * were solved for; validate:data refuses lineups for another data version (derived-stale).
  * usage: tsx scripts/build/build-multi-bond.ts [season] [--incremental]
  */
 import crypto from 'node:crypto';
@@ -77,7 +78,7 @@ for (const it of cur.items) {
   console.log(it.id, Date.now() - t0, 'ms', r?.conversions?.length ?? 0, 'conversions');
 }
 fs.writeFileSync(outPath, JSON.stringify({
-  _meta: { grade: 'D', generatedAt: computed || !prev?._meta?.generatedAt ? new Date().toISOString() : prev._meta.generatedAt, fingerprint: fp,
+  _meta: { grade: 'D', dataVersion: d.season.dataVersion, generatedAt: computed || !prev?._meta?.generatedAt ? new Date().toISOString() : prev._meta.generatedAt, fingerprint: fp,
     note: '引擎按流派的盟约组合与策略求解的阵容（综合最优）；变形同构体数量为假设，见每条的 isomorphs.why。', isomorphLimitation: ISOMORPH_LIMITATION },
   items: out,
 }));

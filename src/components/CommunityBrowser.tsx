@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BondChip } from './BondChip';
 import { FilterBar, ResultCount, SearchBox, Select, includesCI } from './filters';
-import { VersionChip, type ChipEra } from './VersionChip';
+import { ImpactLine, VersionChip, type ChipEra } from './VersionChip';
 
 export interface CommunityRow {
   id: string; href: string; name: string; aliases: string[];
@@ -13,6 +13,8 @@ export interface CommunityRow {
   claims: number; sources: number; agreement: string | null;
   /** where the archetype's sources stand against the latest balance update (src/lib/eras.ts) */
   era: ChipEra;
+  /** what the archetype names that the update changed, when it was written before (UpdateImpact.tsx impactBrief) */
+  impact: string[] | null;
 }
 
 const FIRST = 12;
@@ -91,6 +93,7 @@ export default function CommunityBrowser({ season, items, bonds, update = null }
                     {it.notModelled.length > 0 && <span className="text-[11px] text-dim">（未计入引擎：{it.notModelled.join('、')}）</span>}
                   </span>
                   {it.agreement && <span className="line-clamp-1 text-xs text-dim">{it.agreement}</span>}
+                  <ImpactLine label={update} names={it.impact} />
                 </span>
               </a>
             </li>

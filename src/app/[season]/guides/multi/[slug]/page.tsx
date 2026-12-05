@@ -1,6 +1,7 @@
 import PreUpdateNote from '@/components/PreUpdateNote';
+import UpdateImpact from '@/components/UpdateImpact';
 import { VersionChip } from '@/components/VersionChip';
-import { updateLabel } from '@/lib/eras';
+import { eraOfItem, updateLabel } from '@/lib/eras';
 import { eraOf } from '@/lib/versions';
 import ClampQuote from '@/components/ClampQuote';
 import type { Metadata } from 'next';
@@ -59,6 +60,7 @@ export default async function Page({ params }: P) {
           <GuideZoneNote kinds={['exp', 'calc']}>玩家原话自动摘自攻略动态，引擎阵容只算盟约激活和叠层。<b className="text-warn">没人工复查过</b>。</GuideZoneNote>
         </>} />
       <PreUpdateNote season={season} items={it.claims} what="条结论" chips />
+      <UpdateImpact season={season} x={[it.bondIds, it.strategyId, it.conversions]} era={eraOfItem(season, it.claims)} what="这个流派的结论" />
 
       {it.conversions.length > 0 && (
         <Section title="玩家提到的转职">

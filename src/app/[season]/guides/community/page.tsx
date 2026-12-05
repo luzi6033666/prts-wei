@@ -1,4 +1,5 @@
 import PreUpdateNote from '@/components/PreUpdateNote';
+import { impactBrief } from '@/components/UpdateImpact';
 import CommunityBrowser, { type CommunityRow } from '@/components/CommunityBrowser';
 import type { Metadata } from 'next';
 import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
@@ -48,6 +49,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       bondIds: b.ids, bondSrc: b.src, notModelled: b.nm.map((x) => bondName.get(x.bondId)?.name ?? x.bondId),
       claims: (it.grounded?.length ?? 0) + it.timeline.length, sources: it.sources.length, agreement: shortNote(it.agreement),
       era: eraOfItem(season, it.sources),
+      impact: impactBrief(season, [it.bonds, it.operators, it.strategies, b.ids], eraOfItem(season, it.sources)),
     };
   });
   const bonds = Object.fromEntries(getView(season).d.bonds.map((x) => [x.id, { n: x.name, k: x.kind }]));
@@ -55,7 +57,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   return (
     <div>
       <PageHead kicker="COMMUNITY · 社区攻略" title="社区流派与运营路线" sub={<GuideZoneNote kinds={['exp']}>玩家经验，没实测过。资料从哪来见页面底部。</GuideZoneNote>} />
-      <PreUpdateNote season={season} items={(c?.items ?? []).map((it) => it.sources)} what="个流派" chips />
+      <PreUpdateNote season={season} items={(c?.items ?? []).map((it) => it.sources)} impact={(c?.items ?? []).map((it) => [it.bonds, it.operators, it.strategies, bondsOf(it).ids])} what="个流派" chips />
       {u && u.posts.length > 0 && (
         <a href={`/${season}/guides/updates/`} className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 border border-line bg-panel px-3 py-2 text-sm hover:border-accent">
           <span className="text-accent">攻略动态 →</span>

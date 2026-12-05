@@ -11,3 +11,15 @@ export function VersionChip({ era, label, showCurrent = false }: { era: ChipEra;
   if (era === 'current' && showCurrent) return <Tag tone="accent" title={`帖子发在${label}之后`}>{label}后</Tag>;
   return null;
 }
+
+/** One small line under a list entry written before the update: what it relies on that the update changed
+ *  (computed on the server by impactBrief in UpdateImpact.tsx). Safe in client components. */
+export function ImpactLine({ label, names, max = 4 }: { label: string | null; names: string[] | null; max?: number }) {
+  if (!label || !names?.length) return null;
+  const shown = names.slice(0, max);
+  return (
+    <p className="mt-1 text-[11px] leading-snug text-warn" title={names.join('、')} data-impact={names.length}>
+      用到 {label}改过的：{shown.join('、')}{names.length > max ? ` 等 ${names.length} 处` : ''}
+    </p>
+  );
+}

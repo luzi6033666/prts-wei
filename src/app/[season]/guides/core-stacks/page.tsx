@@ -1,4 +1,6 @@
 import PreUpdateNote from '@/components/PreUpdateNote';
+import { UpdateImpactLine } from '@/components/UpdateImpact';
+import { eraOfItem } from '@/lib/eras';
 import type { Metadata } from 'next';
 import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { BondLink, names } from '@/components/analysis/common';
@@ -25,7 +27,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         title="大盟约适合叠什么小盟约"
         sub={<GuideZoneNote kinds={['exp']}>社区共识，取自森空岛 / B 站玩家帖子，共 {f.quoteCount} 条逐字引文；不是引擎评分。页内引用游戏数据的地方单独标出</GuideZoneNote>}
       />
-      <PreUpdateNote season={season} items={core.map((b) => f.bonds[b.id])} what="个大盟约的搭配" />
+      <PreUpdateNote season={season} items={core.map((b) => f.bonds[b.id])} impact={core.map((b) => [b.id, f.bonds[b.id].pairs.filter((p) => p.evidenceLevel === 'strong').map((p) => p.additionalBondId)])} what="个大盟约的搭配" />
       <Section title="总览" note="点击大盟约查看每个搭配的原帖引文">
         <div className="overflow-x-auto">
           <table className="tbl tbl-stack sm:min-w-[640px]" id="core-stacks-table">
@@ -38,7 +40,8 @@ export default async function Page({ params }: { params: Promise<{ season: strin
                 return (
                   <tr key={b.id} data-core={b.id}>
                     <td className="sm:whitespace-nowrap"><BondLink season={season} id={b.id} /></td>
-                    <td data-label="明确推荐"><div className="flex flex-wrap gap-1">{strong.length ? strong.map((p) => <BondLink key={p.additionalBondId} season={season} id={p.additionalBondId} />) : <Missing reason="无" />}</div></td>
+                    <td data-label="明确推荐"><div className="flex flex-wrap gap-1">{strong.length ? strong.map((p) => <BondLink key={p.additionalBondId} season={season} id={p.additionalBondId} />) : <Missing reason="无" />}</div>
+                      <UpdateImpactLine season={season} x={[b.id, strong.map((p) => p.additionalBondId)]} era={eraOfItem(season, f.bonds[b.id])} /></td>
                     <td data-label="仅提及"><div className="flex flex-wrap gap-1 opacity-70">{weak.length ? weak.map((p) => <BondLink key={p.additionalBondId} season={season} id={p.additionalBondId} />) : <span className="text-xs text-dim">—</span>}</div></td>
                     <td className="sm:whitespace-nowrap"><a className="lnk text-xs" href={guideUrl(b.id)}>看引文 →</a></td>
                   </tr>

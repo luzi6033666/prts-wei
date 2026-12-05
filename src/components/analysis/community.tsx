@@ -9,6 +9,10 @@ import { href } from '@/lib/format';
 import { names, OpLink, BondLink } from './common';
 import { archivesOf } from '@/lib/data';
 import { Prov, Tag } from '@/components/ui';
+import PreUpdateNote from '@/components/PreUpdateNote';
+import { UpdateImpactLine } from '@/components/UpdateImpact';
+import { VersionChip } from '@/components/VersionChip';
+import { eraOfItem, updateLabel } from '@/lib/eras';
 
 interface Ref { raw: string | null; id: string | null; role?: string | null }
 export interface GroundedClaim { type: string; archetype: string | null; subject: string | null; phase: string | null; statement: string; evidence: { sourceId: string; quote: string }[]; fromImage?: boolean; dbCheck?: { ok: boolean; mismatch: string[] } | null; branch?: string | null }
@@ -133,6 +137,7 @@ export function CommunityCard({ season, it, compact = false }: { season: string;
         <span className="font-medium text-ink">{it.name}</span>
         {it.aliases.length > 0 && <span className="text-[11px] text-dim">又称 {it.aliases.join('、')}</span>}
         {it.status !== 'current' && <Tag tone="warn">发布日期未确认是规程赛季</Tag>}
+        <VersionChip era={eraOfItem(season, it.sources)} label={updateLabel(season)} />
         {it.agreement && <span className="text-[11px] text-muted">{it.agreement}</span>}
       </div>
       <div className="mt-2 grid gap-1 text-xs">
@@ -153,6 +158,7 @@ export function CommunityCard({ season, it, compact = false }: { season: string;
       })()}
       {!compact && (it.pros.length > 0 || it.cons.length > 0) && <p className="mt-1 text-xs text-muted">{it.pros.length > 0 && <>优点：{it.pros.join('；')}。</>}{it.cons.length > 0 && <>缺点：{it.cons.join('；')}。</>}</p>}
       {!compact && it.claims.length > 0 && <p className="mt-1 text-[11px] text-dim">原文数值主张（未核实）：{it.claims.join('；')}</p>}
+      <UpdateImpactLine season={season} x={[it.bonds, it.operators, it.strategies]} era={eraOfItem(season, it.sources)} />
       <EngineCompare season={season} it={it} />
       <div className="mt-1"><SourceLinks season={season} refs={it.sources} /></div>
     </div>
@@ -164,8 +170,10 @@ export function CommunityBlock({ season, items, title = '社区流派' }: { seas
   return (
     <div className="mt-5">
       <h3 className="mb-2 text-sm font-medium text-ink">{title}<Prov k="exp" className="ml-2 align-middle" /><span className="ml-2 text-[11px] font-normal text-muted">B 站、森空岛的玩家攻略</span></h3>
+      <PreUpdateNote season={season} items={items.map((it) => it.sources)} impact={items.map((it) => [it.bonds, it.operators, it.strategies])} what="个流派" chips />
       <ul className="space-y-1 text-xs">{items.slice(0, 8).map((it) => (
-        <li key={it.id}><a className="lnk" href={communityHref(season, it.id)}>{it.name}</a><span className="ml-2 text-dim">{(it.grounded?.length ?? 0) + it.timeline.length} 条结论 · {it.sources.length} 个来源{it.agreement ? ' · ' + it.agreement.slice(0, 24) : ''}</span></li>
+        <li key={it.id}><a className="lnk" href={communityHref(season, it.id)}>{it.name}</a> <VersionChip era={eraOfItem(season, it.sources)} label={updateLabel(season)} /><span className="ml-2 text-dim">{(it.grounded?.length ?? 0) + it.timeline.length} 条结论 · {it.sources.length} 个来源{it.agreement ? ' · ' + it.agreement.slice(0, 24) : ''}</span>
+          <UpdateImpactLine season={season} x={[it.bonds, it.operators, it.strategies]} era={eraOfItem(season, it.sources)} /></li>
       ))}</ul>
       {items.length > 8 && <p className="text-[11px] text-dim">另有 {items.length - 8} 个</p>}
     </div>
@@ -213,8 +221,10 @@ export function CommunityPairing({ season, strategyId, bondId }: { season: strin
 export function economyClaims(season: string) {
   const f = loadCommunity(season);
   const extra = loadCurated<{ id: string; name: string; url: string | null }[]>(season, 'sources-extra.json', []);
+  const label = updateLabel(season);
   return (f?.economy ?? []).map((cl) => {
     const e = cl.evidence[0]; const s = extra.find((x) => x.id === e.sourceId);
-    return { statement: cl.statement, quote: e.quote, url: s?.url ?? null, who: s?.name ?? e.sourceId };
+    const era = eraOfItem(season, cl.evidence);
+    return { statement: cl.statement, quote: e.quote, url: s?.url ?? null, who: s?.name ?? e.sourceId, old: label && era !== 'current' ? `${label}前` : null };
   });
 }

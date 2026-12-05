@@ -11,6 +11,9 @@ import ClampQuote from '@/components/ClampQuote';
 import { loadDerived } from '@/lib/derived';
 import { href } from '@/lib/format';
 import { Missing, Prov } from '@/components/ui';
+import { UpdateImpactLine } from '@/components/UpdateImpact';
+import { VersionChip } from '@/components/VersionChip';
+import { eraOfItem, updateLabel } from '@/lib/eras';
 import { names, OpLink, BondLink } from './common';
 import { loadCoreBondStacks, orderedPairs, type Cite, type RunOpRef, type Sources, type StackPair, type AegirPositioning } from '@/lib/research';
 
@@ -63,6 +66,7 @@ function PairRow({ season, p, sources }: { season: string; p: StackPair; sources
         <BondLink season={season} id={p.additionalBondId} />
         <span className={'tg ' + (p.evidenceLevel === 'strong' ? 'a' : '')} title={LEVEL_TITLE[p.evidenceLevel]}>{LEVEL_LABEL[p.evidenceLevel]}</span>
         <span className="num text-[11px] text-dim" title="同时提到这两个盟约的帖子数，不一定都在推荐">同帖提及 {p.postCount}</span>
+        <VersionChip era={eraOfItem(season, p.quotes)} label={updateLabel(season)} />
       </div>
       <div className="mt-1"><Quotes cites={p.quotes} sources={sources} fold={2} /></div>
     </div>
@@ -83,6 +87,7 @@ export function CoreStacksCommunity({ season, id }: { season: string; id: string
         大盟约适合叠什么小盟约（社区共识）<Prov k="exp" />
         <span className="text-[11px] font-normal text-muted">每条都附原帖逐字引文，和下方的引擎评分互不影响</span>
       </h3>
+      <UpdateImpactLine season={season} x={[id, strong.map((p) => p.additionalBondId)]} era={eraOfItem(season, b)} />
       {strong.length > 0
         ? <div className="grid gap-2 md:grid-cols-2">{strong.map((p) => <PairRow key={p.additionalBondId} season={season} p={p} sources={f.sources} />)}</div>
         : <Missing reason="语料中没有明确推荐的小盟约搭配" />}

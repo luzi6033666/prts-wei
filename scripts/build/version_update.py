@@ -16,10 +16,10 @@ An update is due when
   1. when the block in force changes, the published season is archived first as <season>-<MMDD of its block>
      (archive_season.py), with the unpacked-data source re-pointed to a copy pinned to the old commit;
   2. a new upstream commit is pinned (refresh_gamedata.py) and data/sources.json src-gd-kengxxiao re-pinned;
-  3. npm run build:data and validate:data;
+  3. npm run build:data, build:multi (engine lineups for the new data) and validate:data;
   4. the review report is written to reports/version-review/, then review_state.py accept --auto takes the changes of
      numbers that no code or research names;
-  5. gate clean: npm run build:multi, ui_worktree.sh check and land (commit, push, deploy), notice “已更新”.
+  5. gate clean: build:multi again if anything moved, ui_worktree.sh check and land (commit, push, deploy), notice “已更新”.
      Gate not clean: the checkout waits for a person (state waiting-review, one alert), and when the block changed the
      live site gets the notice “数据待更新”. Nothing unreviewed can be published: npm prebuild runs the same gate.
 
@@ -304,6 +304,7 @@ def prepare(sit, d):
         src = jl(os.path.join(WT, 'data', 'sources.json'))
         jd(repin_sources(src, d['sha'], d['message'], now()[:10]), os.path.join(WT, 'data', 'sources.json'))
     sh('npm run -s build:data', step='build:data')
+    build_multi()
     sh('npm run -s validate:data', step='validate:data')
     rep = os.path.join('reports', 'version-review', f'{sid}-{tag}.md')
     sh(['python3', 'scripts/build/review_state.py', 'report', '--out', rep], step='review report')
@@ -314,6 +315,13 @@ def prepare(sit, d):
             'gate': gate.stdout.strip().splitlines()[:1]}
 
 
+def build_multi():
+    """engine lineups of the multi-bond archetypes for the data just built. validate:data refuses lineups solved for
+    another data version, so this runs before every validate:data here. --incremental reuses a lineup only when the
+    engine, the season data and the script are byte-identical (scripts/build/build-multi-bond.ts fingerprint)."""
+    sh('npm run -s build:multi -- --incremental > /tmp/ver-multi.log 2>&1', step='build:multi')
+
+
 def finish(sit, d, prep):
     """step 5, gate clean: full multi-bond rebuild, checks, land (commit, push, deploy)"""
     sid = sit['season']
@@ -321,7 +329,7 @@ def finish(sit, d, prep):
         set_notice(WT, sid, notice_done(sid, prep['newBlock'], bool(prep['archive'])))
     elif ((jl(os.path.join(WT, 'data', 'notice.json'), {}) or {}).get(sid) or {}).get('tag') == '数据待更新':
         set_notice(WT, sid, None)
-    sh('npm run -s build:multi > /tmp/ver-multi.log 2>&1', step='build:multi')
+    build_multi()
     ui('check')
     if prep.get('archive') and os.path.isdir(os.path.join(MAIN, 'out')):
         os.makedirs('/root/backups', exist_ok=True)
@@ -445,6 +453,7 @@ def cmd_resume():
                 raise
             sh(['git', 'reset', '-q', '--soft', base], step='rebase onto main')
             sh('npm run -s build:data', step='build:data')
+            build_multi()
             sh('npm run -s validate:data', step='validate:data')
             gate = subprocess.run(['python3', 'scripts/build/review_state.py', 'check'], cwd=WT, capture_output=True, text=True, env=env())
             if gate.returncode != 0:

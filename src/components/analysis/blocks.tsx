@@ -14,6 +14,10 @@ import { PlacementBoard } from '@/components/PlacementBoard';
 import { suggestPlacement } from '@/engine/placement';
 import { CoreStacksCommunity } from './research';
 import { DevourTable } from './DevourTable';
+import PreUpdateNote from '@/components/PreUpdateNote';
+import { UpdateImpactLine } from '@/components/UpdateImpact';
+import { VersionChip } from '@/components/VersionChip';
+import { eraOfItem, updateLabel } from '@/lib/eras';
 
 const fmt = (n: number | null | undefined) => (n == null ? '无上限' : Number.isInteger(n) ? String(n) : n.toFixed(1));
 
@@ -126,6 +130,11 @@ export function BondAnalysis({ season, id, full = false }: { season: string; id:
 
 const COMPLETENESS: Record<string, { label: string; tone: 'accent' | 'warn' }> = { full: { label: '整理攻略·完整', tone: 'accent' }, partial: { label: '线索/不完整', tone: 'warn' } };
 
+/** the sources of the community archetypes a variant was built from, for its era (src/lib/eras.ts) */
+function variantSources(season: string, v: CommunityVariant) {
+  return (loadCommunity(season)?.items ?? []).filter((it) => v.archetypeIds.includes(it.id)).map((it) => it.sources);
+}
+
 function VariantCard({ season, strategyId, v, open, full }: { season: string; strategyId: string; v: CommunityVariant; open: boolean; full: boolean }) {
   const { op, bond } = names(season);
   const diy = new Map((loadDiy(season)?.candidates ?? []).map((c) => [c.id, c.name]));
@@ -135,11 +144,13 @@ function VariantCard({ season, strategyId, v, open, full }: { season: string; st
   const onlyPlaybook = v.theory ? pbRoster.filter((x) => !v.theory!.opIds.includes(x)) : [];
   const onlyEngine = v.theory ? v.theory.opIds.filter((x) => !pbRoster.includes(x)) : [];
   const c = v.completeness ? COMPLETENESS[v.completeness] : null;
+  const era = eraOfItem(season, variantSources(season, v));
   return (
     <details open={open} className="border border-line bg-panel p-2 text-xs">
       <summary className="cursor-pointer">
         <b className="text-ink">{v.name}</b>
         {c && <span className="ml-1"><Tag tone={c.tone}>{c.label}</Tag></span>}
+        <span className="ml-1"><VersionChip era={era} label={updateLabel(season)} /></span>
         <span className="ml-1 inline-flex flex-wrap gap-1 align-middle">{v.bondIds.map((b) => <BondLink key={b} season={season} id={b} />)}</span>
         <span className="text-dim"> · {v.sources} 个来源{v.overlap ? ' · 引擎阵容与原文重合 ' + v.overlap.shared.length + '/' + v.overlap.playbookSize : ''}</span>
       </summary>
@@ -152,6 +163,7 @@ function VariantCard({ season, strategyId, v, open, full }: { season: string; st
             {pb.extras.map((x, k) => <span key={'e' + k} className="chip text-dim" title="策略赠送单位或未能确认的昵称">{x}</span>)}
           </div>
           {v.explicitBonds.length > 0 && <div className="mt-1 text-muted">原文写明：{v.explicitBonds.map((e) => e.n + (bond.get(e.bondId)?.name ?? e.bondId)).join(' ')}</div>}
+          <UpdateImpactLine season={season} x={[pb.opIds, v.bondIds, strategyId]} era={era} />
           {pb.note && <p className="mt-1 text-dim"><TechText text={pb.note} /></p>}
         </div>
       ) : <p className="mt-2 text-dim">整理攻略中没有成型阶段的阵容。</p>}
@@ -189,7 +201,8 @@ function OpinionsDeduped({ season, id }: { season: string; id: string }) {
     o.sources.forEach((s) => seen.add(s.sourceId));
     kept.push({ opinion: o.opinion, sources: [...o.sources], bg });
   }
-  const li = (o: (typeof kept)[number], i: number) => <li key={i}>{o.opinion} <SourceLinks season={season} refs={o.sources} /></li>;
+  const label = updateLabel(season);
+  const li = (o: (typeof kept)[number], i: number) => <li key={i}>{o.opinion} <VersionChip era={eraOfItem(season, o.sources)} label={label} /> <SourceLinks season={season} refs={o.sources} /></li>;
   return (
     <div className="mt-5">
       <h3 className="mb-2 text-sm font-medium text-ink">社区评价<Prov k="exp" className="ml-2 align-middle" /><span className="ml-2 text-[11px] font-normal text-muted">同一来源只保留一条，近似说法已合并（{all.length} → {kept.length}）</span></h3>
@@ -215,7 +228,7 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
       {g.consensus && (
         <div className={'mt-2 border-l-2 px-3 py-1.5 text-xs ' + (g.consensus.agrees ? 'border-line2 text-muted' : 'border-conf-d bg-conf-d/5 text-ink')}>
           <Prov k="exp" className="mr-1" />{g.consensus.text}
-          {g.consensus.top && <> <a className="lnk" href={communityHref(season, g.consensus.top.archetypeId)}>查看「{g.consensus.top.name}」→</a></>}
+          {g.consensus.top && <> <VersionChip era={eraOfItem(season, loadCommunity(season)?.items.find((x) => x.id === g.consensus!.top!.archetypeId)?.sources ?? [])} label={updateLabel(season)} /> <a className="lnk" href={communityHref(season, g.consensus.top.archetypeId)}>查看「{g.consensus.top.name}」→</a></>}
         </div>
       )}
       {g.tips?.length > 0 && <ul className="mt-2 list-disc pl-4 text-xs text-muted">{g.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>}
@@ -226,6 +239,7 @@ export function StrategyAnalysis({ season, id }: { season: string; id: string })
       })()}
       {(g.communityVariants?.length ?? 0) > 0 && (
         <Sub title="社区打法变种" note="盟约取自各流派成型阵容。先列原文阵容（玩家经验），再列相同盟约下的计算器推荐阵容（推算）。">
+          <PreUpdateNote season={season} items={g.communityVariants!.map((v) => variantSources(season, v))} impact={g.communityVariants!.map((v) => [v.playbook?.opIds, v.bondIds, id])} what="个变种" chips />
           <div className="space-y-2">{g.communityVariants!.map((v, i) => <VariantCard key={v.archetypeIds.join()} season={season} strategyId={id} v={v} open={i < 3} full={i === 0} />)}</div>
         </Sub>
       )}

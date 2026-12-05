@@ -56,6 +56,7 @@ const CHECK_LABEL: Record<string, string> = {
   'trait-unparsed': '叠层特质未解析出叠层组件',
   'trait-combat-only': '特质只影响战斗、无叠层（未解析）',
   'mechanics-asof': '机制考据没写按哪个版本核对',
+  'derived-stale': '引擎阵容或干员数值不是按当前数据算的',
   'unlisted-item': '特质提及的物品不在商店装备表',
   'diy-disputed': '自选干员的盟约存疑',
   'diy-community-split': '社区两张图对自选干员说法不一',

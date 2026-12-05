@@ -239,6 +239,28 @@ for (const { id: sid } of index.seasons) {
     }
   }
 
+  // Engine-built guide data that the prebuild does not rebuild (multi-bond lineups: npm run build:multi, slow; base stats:
+  // op_base_stats.py in build:data) must describe the data in force. After a game update, lineups solved for the old
+  // bonds and stats at the old levels would otherwise stay on the guide pages (2026-12-02).
+  if (sid === index.current) {
+    const dv = (read('seasons', sid, 'season.json') as { dataVersion?: string }).dataVersion;
+    const ml = path.join(DATA, 'derived', sid, 'multi-bond-lineups.json');
+    if (fs.existsSync(ml)) {
+      const v = (JSON.parse(fs.readFileSync(ml, 'utf8')) as { _meta?: { dataVersion?: string } })._meta?.dataVersion;
+      if (v !== dv) add('error', sid, 'derived-stale', `multi-bond-lineups.json was solved for data ${v ?? '(not recorded)'}, the season is ${dv}: run npm run build:multi`);
+    }
+    const st = path.join(DATA, 'derived', sid, 'op-base-stats.json');
+    if (fs.existsSync(st)) {
+      type At = { elite: number; level: number };
+      const stats = JSON.parse(fs.readFileSync(st, 'utf8')) as Record<string, { base?: At; elite?: At }>;
+      for (const o of read('seasons', sid, 'operators.json') as { id: string; charId: string; states: Record<'base' | 'elite', At> }[]) {
+        const s = stats[o.charId];   // keyed by charId, as op_base_stats.py writes it (阿米娅 op.char_1037_amiya3 → char_002_amiya)
+        const off = (['base', 'elite'] as const).filter((k) => !s?.[k] || s[k]!.elite !== o.states[k]?.elite || s[k]!.level !== o.states[k]?.level);
+        if (off.length) add('error', sid, 'derived-stale', `op-base-stats.json ${s ? 'has other levels for ' + off.join('/') : 'has no entry'}: run python3 scripts/build/op_base_stats.py`, o.id);
+      }
+    }
+  }
+
   // 玩家昵称词典 (curated aliases.json): schema, targets, collisions with official names
   const aliasPath = path.join(DATA, 'curated', sid, 'aliases.json');
   if (fs.existsSync(aliasPath)) {

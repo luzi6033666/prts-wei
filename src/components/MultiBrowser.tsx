@@ -2,14 +2,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BondChip } from './BondChip';
 import { FilterBar, ResultCount, SearchBox, Seg, Select, includesCI } from './filters';
-import { VersionChip, type ChipEra } from './VersionChip';
+import { ImpactLine, VersionChip, type ChipEra } from './VersionChip';
 
 export interface MultiCardData {
   id: string; href: string; name: string; aliases: string[]; bondIds: string[];
   strat: { id: string; name: string; img: string | null } | null;
   conversion: boolean; claims: number;
   /** claims from posts after the latest balance update, and where the archetype's posts stand against it (src/lib/eras.ts) */
-  claimsSince: number; era: ChipEra;
+  claimsSince: number; era: ChipEra; impact: string[] | null;
   /** engine lineup: faces, typical stacks per round; null with the reason when there is none */
   lineup: { faces: { name: string; img: string | null }[]; stack: number; converted: boolean } | null;
   noLineup: string | null;
@@ -83,6 +83,7 @@ export default function MultiBrowser({ season, items, bonds, update = null }: { 
                       {it.strat.img && <img src={it.strat.img} alt="" loading="lazy" className="th" />}{it.strat.name}
                     </span>}
                   </span>
+                  <ImpactLine label={update} names={it.impact} />
                   {it.lineup ? (
                     <span className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
                       <span className="flex flex-wrap gap-0.5" aria-label="引擎阵容">

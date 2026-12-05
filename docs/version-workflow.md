@@ -16,7 +16,8 @@
 | 游戏数据 | 盟约效果、特质、价格、权重、领袖生命 | `npm run build:data` 从解包重建，版本块由 `scripts/build/versions.py` 按时间推出 | — |
 | 代码里的游戏知识 | `traits.py` 的句式、`src/engine` 里点名盟约 / 干员的规则 | 审核闸门（下一节）把改了的实体和点名它的代码行一起列出来 | 构建失败 |
 | B 级考据 | `data/curated/<赛季>/mechanics.json`、`guide-checks.json` | 同上：点名改动实体的条目会列进报告；核对后把 `asOf` 改成新版本块 | 构建失败；`asOf` 缺失或不是本赛季的版本块，校验报错 |
-| D 级玩家内容 | 多盟约流派、社区流派、道中运营、大盟约搭配、攻略动态 | 按引用帖子的发帖日期自动判断写于哪个版本（`src/lib/eras.ts`），页顶写明多少条是调整前的，逐条标“调整前” | 不会漏：版本块一变，标注自动出现 |
+| 引擎算出的攻略数据 | 盟约 / 策略攻略、推荐阵容（`build:analysis`）、多盟约流派的引擎阵容（`build:multi`）、干员基础攻击和阻挡（`op_base_stats.py`） | `build:analysis` 每次构建都重算；干员数值随 `build:data` 重算；引擎阵容在版本更新流程里重算 | 校验报错（`derived-stale`）：引擎阵容不是按当前 `dataVersion` 解的，或干员数值的等级和名单对不上 |
+| D 级玩家内容 | 多盟约流派、社区流派、道中运营、大盟约搭配、社区评价、攻略动态 | 按引用帖子的发帖日期自动判断写于哪个版本（`src/lib/eras.ts`），页顶写明多少条是调整前的，逐条标“调整前”；再按条目点名的盟约、干员、策略，列出调整改了其中哪些（`src/lib/impact.ts`，见下一节） | 不会漏：版本块一变，标注自动出现 |
 | 页面上的数量和版本号 | 干员数、权重、组合数、数据版本 | 一律从数据算；`scripts/build/test_page_facts.py` 拦住写死的数字 | 测试失败 |
 
 ## 审核闸门
@@ -48,15 +49,24 @@ cron 每 2 小时跑一次：
 2. `scripts/build/version_update.py run` 在下面两种情况下开工：上游有没审核过的差异；或者钉住的数据里提前公布的版本块已经开始，站上还显示旧的那个。它在独立的检出 `/root/prts-wei-ver` 里干活，不碰每日刷新用的主检出：
    1. 版本块要换时，先把站上现有数据存档成 `<赛季>-<旧版本块开始日 MMDD>`（`archive_season.py`），解包来源另记一条指向旧提交；
    2. 钉到新提交（`refresh_gamedata.py`），更新 `data/sources.json` 的解包来源；
-   3. `build:data`、`validate:data`；
+   3. `build:data`（含干员数值）、`build:multi`（引擎阵容按新数据重解，引擎和数据都没变的条目沿用）、`validate:data`；
    4. 写审核报告到 `reports/version-review/<赛季>-<提交>-<版本块>.md`，再 `accept --auto`；
-   5. 闸门干净：`build:multi` 全量重算、`ui_worktree.sh check`、land（提交、推送、部署）。版本块换了的话，提示条改成“已更新”并链到版本变化页。
+   5. 闸门干净：`build:multi` 再跑一遍（这期间没变就全部沿用）、`ui_worktree.sh check`、land（提交、推送、部署）。版本块换了的话，提示条改成“已更新”并链到版本变化页。
    6. 闸门不干净：检出原样留着等人核对，状态记为 waiting-review，发一次告警；版本块换了的话，主检出上挂“数据待更新”提示并部署。
 3. 某一步失败会在下一轮重试，连续失败 3 次才告警，之后要 `run --force` 才会再试。上游赛季活动块整个消失或出现（新赛季），只告警，不自动处理（走 deploy.md 的“数据更新流程”）。
 
 状态在 `~/.local/state/protocol-lab/version_update.json`，日志在同目录的 `version_update.log`。`python3 scripts/build/version_update.py status` 一次列出站上显示的版本块、钉住的提交、上游情况、上一次运行的状态和主检出的闸门。
 
 告警由 `scripts/ops/alert.py` 发：同一件事只发一次，恢复时发一条“已恢复”。默认只写 `~/.local/state/protocol-lab/alerts.log`；环境里有 `PRTS_ALERT_TG_TOKEN` 和 `PRTS_ALERT_TG_CHAT`（放在 secrets.env）时同时发 Telegram。
+
+## 调整前的攻略：改了什么
+
+调整前写的攻略不改写，也不删：玩家当时的结论照原样展示，只在旁边写明调整动了它用到的哪些东西，成不成立留给调整后的新帖说。
+
+- `season_diff.py --auto` 把这次调整和存档版本比对，写进 `data/derived/<赛季>/changes.json`。
+- `src/lib/impact.ts` 从条目里找出它点名的盟约、干员、策略、装备 id，和 `changes.json` 对上：盟约效果改了哪几档人数、成员移出加入了谁、干员换了哪个盟约或暂离、策略初始生命和效果。条目列出 3 名以上干员时，再按调整前后的盟约归属各数一遍人数（例如“叙拉古 6→4 人”）。
+- 只对调整前写的条目（按发帖日期，`eraOfItem` 不是 current）显示。列表里每条下面一行“用到 12.02 调整改过的：…”（`UpdateImpactLine`），详情页一个框列全（`UpdateImpact`），页顶的 `PreUpdateNote` 传 `impact` 后会多一句“其中 N 个用到了调整改过的…”。
+- 现在接了的地方：多盟约流派列表和详情、社区流派列表和详情、道中运营列表和详情、大盟约 × 小盟约总览，盟约页和策略页里嵌的社区流派、打法变种、社区评价、叠层搭配，计算器运营规划里的经济说法（标“调整前”）。
 
 ## 人工核对（waiting-review 之后）
 
@@ -77,7 +87,8 @@ cron 每 2 小时跑一次：
 
 - 页面上的数量、权重、版本号从数据算，不写进文案。确实要写某个时间点的事实，写明“YYYY-MM-DD 核对时”。
 - 引擎里点名某个盟约或干员的规则，闸门会靠 id 和名字找到它；别用拼音缩写之类找不到的写法另起名字。
-- 新的玩家内容列表：条目里带 `sourceId` / `postId` / `date`，页面用 `PreUpdateNote`（传 `items`）和 `VersionChip` 标出调整前的条目。
+- 新的玩家内容列表：条目里带 `sourceId` / `postId` / `date`，页面用 `PreUpdateNote`（传 `items`，再传 `impact`）和 `VersionChip` 标出调整前的条目，每条下面放 `UpdateImpactLine`，详情页放 `UpdateImpact`。条目点名实体要用 id（`bond.…`、`op.…`），名字找不到改动。
+- 新的引擎派生数据，如果不是每次构建都重算，在 `_meta` 里记下 `dataVersion`，并在 `validate-data.ts` 的 `derived-stale` 检查里加上它。
 - 新的 B 级考据条目要带 `asOf`。
 
 ## 检查清单

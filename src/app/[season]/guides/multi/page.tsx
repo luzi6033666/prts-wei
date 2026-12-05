@@ -1,4 +1,5 @@
 import PreUpdateNote from '@/components/PreUpdateNote';
+import { impactBrief } from '@/components/UpdateImpact';
 import { eraOfItem, updateLabel } from '@/lib/eras';
 import { eraOf } from '@/lib/versions';
 import type { Metadata } from 'next';
@@ -63,11 +64,12 @@ export default async function Page({ params }: { params: Promise<{ season: strin
     const x = lu?.items[it.id];
     const l = x?.converted ?? x?.base ?? null;
     const s = it.strategyId ? st.get(it.strategyId) : undefined;
+    const era = eraOfItem(season, it.claims);
     return {
       id: it.id, href: multiHref(season, it.id), name: it.name, aliases: it.aliases, bondIds: it.bondIds,
       strat: s ? { id: s.id, name: s.name, img: assetPath(season, 'strat', s.id) } : null,
       conversion: !!it.strategyId && CONVERSION_STRATEGIES.has(it.strategyId), claims: it.claims.length,
-      claimsSince: since(it), era: eraOfItem(season, it.claims),
+      claimsSince: since(it), era, impact: impactBrief(season, [it.bondIds, it.strategyId, it.conversions], era),
       lineup: l ? { faces: l.opIds.map((id) => ({ name: op.get(id)?.name ?? id, img: assetPath(season, 'op', id) })), stack: l.stackTypical, converted: !!x?.converted } : null,
       noLineup: !x ? '引擎阵容还没算出来' : l ? null : x.baseInfeasible ?? '引擎没有找到阵容',
     };
@@ -81,7 +83,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         常见缩写：「精灵奥」= 精准 + 灵巧 + 奥术，「大变」= 变形同构，「大丑」= 森蚺的暴躁铁皮。只收名字里就有几个盟约的流派，和靠转职的大变、大丑流派；单一大盟约的打法见<a className="lnk" href={'/' + season + '/guides/core-stacks/'}>大盟约叠什么</a>。
         引擎阵容只算盟约激活和叠层，不模拟战斗。
       </div>
-      <PreUpdateNote season={season} items={f.items.map((it) => it.claims)} what="个流派" chips />
+      <PreUpdateNote season={season} items={f.items.map((it) => it.claims)} impact={f.items.map((it) => [it.bondIds, it.strategyId, it.conversions])} what="个流派" chips />
       <MultiBrowser season={season} items={items} bonds={bonds} update={update} />
       <details className="mt-6 rounded-[var(--r-lg)] border border-line bg-panel p-3" id="multi-isomorph">
         <summary className="text-sm text-muted hover:text-ink">变形同构体转职对照：带哪件装备算哪个盟约</summary>
