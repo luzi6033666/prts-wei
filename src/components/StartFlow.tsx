@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BondChip } from './BondChip';
 import { DeviceIcon } from './MapGrid';
 import { GameText, Prov } from './ui';
+import { ImpactLine, VersionChip, type ChipEra } from './VersionChip';
 import type { Brief, BriefLeader, BriefMap, BriefOp, StartData, StartArchetype, StartStrat } from '@/lib/start';
 
 /**
@@ -12,7 +13,9 @@ import type { Brief, BriefLeader, BriefMap, BriefOp, StartData, StartArchetype, 
  *  - the site does not model which bonds/operators a run drops; the visitor copies them from the briefing;
  *  - the briefing summary is game data only (mode bond pool, maps and leaders a mode uses, HP per mode, ability text);
  *  - step ② only compares sets (which community-stacked additional bonds are still usable, members left): no score;
- *  - step ③ lists community archetypes (D) and strategies whose unpacked data names the bond (B), labelled as such.
+ *  - step ③ lists community archetypes (D) and strategies whose unpacked data names the bond (B), labelled as such;
+ *  - community writing from before the latest balance update says so, with what the update changed that it relies on
+ *    (the same chip and line as the 攻略 pages), and lineup names the update took out of the roster are struck.
  * State is mirrored into the URL (?mode=…&map=…&boss=…&foe=…&ban=…&op=…&core=…) so a setup can be shared or bookmarked.
  */
 /** a member's thumbnail for the 大盟约 cards (path resolved on the server) */
@@ -130,6 +133,10 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
     return { b, i, strong, ok: strong.filter(usable), out: strong.filter((x) => !usable(x)), state, members: members.length, left: members.filter((o) => !opBan.has(o.id)).length, n: ofCore(b.id).length };
   }).sort((x, y) => Number(y.state === 'ok') - Number(x.state === 'ok') || x.out.length - y.out.length || x.i - y.i);
   const sel = core ? outlook.find((o) => o.b.id === core && o.state === 'ok') ?? null : null;
+  // one chip for the stacking posts behind the cards: all from before the update, all after, or both
+  const stackEras = new Set(Object.values(data.stackNotes).map((n) => n.era));
+  const stackEra: ChipEra = stackEras.size === 1 ? [...stackEras][0] : [...stackEras].some((e) => e !== 'current') ? 'mixed' : 'current';
+  const selNote = sel ? data.stackNotes[sel.b.id] ?? null : null;
   const name = (id: string) => bond.get(id)?.name ?? id;
   const why = (id: string) => (pool.has(id) ? '这局缺席' : '这个模式没有');
   const bondHref = (id: string) => `/${season}/guides/bonds/${encodeURIComponent(bond.get(id)!.slug)}/`;
@@ -255,7 +262,7 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
 
       {/* ② */}
       <section className="sec" aria-labelledby="sf-2">
-        <div className="sec-h"><code>2</code><h2 id="sf-2">选一个大盟约</h2><small><Prov k="exp" className="mr-1" />卡片上是社区常配的小盟约，用不了的越少越靠前</small></div>
+        <div className="sec-h"><code>2</code><h2 id="sf-2">选一个大盟约</h2><small><Prov k="exp" className="mr-1" />卡片上是社区常配的小盟约，用不了的越少越靠前 <VersionChip era={stackEra} label={data.label} /></small></div>
         <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5">
           {outlook.map((o) => (
             <button key={o.b.id} type="button" data-core={o.b.id} aria-pressed={core === o.b.id} disabled={o.state !== 'ok'}
@@ -294,11 +301,13 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
             <div className="rounded-[var(--r-lg)] border border-line bg-panel p-3 text-sm">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="text-muted">一般叠：</span>
+                {selNote && <VersionChip era={selNote.era} label={data.label} />}
                 {sel.strong.length === 0 && <span className="text-dim">语料中没有明确推荐</span>}
                 {sel.ok.map((x) => <BondChip key={x} season={season} id={x} name={name(x)} kind="additional" />)}
                 {sel.out.map((x) => <BondChip key={x} season={season} id={x} name={name(x)} kind="additional" off title={why(x)} />)}
                 <a className="lnk ml-auto text-xs" href={bondHref(sel.b.id) + '#core-stacks'}>原帖引文 →</a>
               </div>
+              <ImpactLine label={data.label} names={selNote?.impact ?? null} max={6} />
               {sel.out.length > 0 && <p className="mt-2 text-xs text-warn">常叠的 {sel.out.map(name).join('、')} 这局用不了。{sel.ok.length === 0 ? '社区常用的搭配一个都不剩，建议换一个大盟约。' : '可以改叠剩下的，或换一个大盟约。'}</p>}
               {sel.left < sel.members && <p className="mt-1 text-xs text-warn">{sel.b.name}的 {sel.members} 名成员里有 {sel.members - sel.left} 名被禁用。</p>}
             </div>
@@ -307,7 +316,7 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
               <h3 className="mb-2 text-sm font-medium text-ink">流派<span className="ml-2 text-[11px] font-normal text-muted">用到【{sel.b.name}】的社区打法 · 节奏为各阶段的回合与本数</span></h3>
               {ofCore(sel.b.id).length === 0 ? <p className="text-sm text-dim">没有收录以它为核心的社区流派。</p> : (
                 <ul className="space-y-2" id="sf-archetypes">
-                  {ofCore(sel.b.id).map((a) => <ArchetypeRow key={a.id} a={a} season={season} usable={usable} why={why} name={name} kindOf={(id) => bond.get(id)?.kind ?? 'additional'} bannedNames={bannedNames} coreId={sel.b.id} />)}
+                  {ofCore(sel.b.id).map((a) => <ArchetypeRow key={a.id} a={a} season={season} label={data.label} usable={usable} why={why} name={name} kindOf={(id) => bond.get(id)?.kind ?? 'additional'} bannedNames={bannedNames} coreId={sel.b.id} />)}
                 </ul>
               )}
             </div>
@@ -411,29 +420,33 @@ function StratChip({ s, season }: { s: StartStrat; season: string }) {
   );
 }
 
-function ArchetypeRow({ a, season, usable, why, name, kindOf, bannedNames, coreId }: {
-  a: StartArchetype; season: string; usable: (id: string) => boolean; why: (id: string) => string; name: (id: string) => string; kindOf: (id: string) => string; bannedNames: Set<string>; coreId: string;
+function ArchetypeRow({ a, season, label, usable, why, name, kindOf, bannedNames, coreId }: {
+  a: StartArchetype; season: string; label: string | null; usable: (id: string) => boolean; why: (id: string) => string; name: (id: string) => string; kindOf: (id: string) => string; bannedNames: Set<string>; coreId: string;
 }) {
   const others = a.bondIds.filter((b) => b !== coreId);
   const hit = others.filter((b) => !usable(b));
   const gone = a.lineup.filter((n) => bannedNames.has(norm(n)));
+  const left = new Set(a.left);
   const base = `/${season}/guides/`;
   const primary = a.hasRun ? base + 'run/' + encodeURIComponent(a.slug) + '/' : base + 'community/' + encodeURIComponent(a.slug) + '/';
   return (
-    <li className={'rounded-[var(--r-lg)] border bg-panel p-3 ' + (hit.length || gone.length ? 'border-warn/40' : 'border-line')} data-archetype={a.id}>
+    <li className={'rounded-[var(--r-lg)] border bg-panel p-3 ' + (hit.length || gone.length || left.size ? 'border-warn/40' : 'border-line')} data-archetype={a.id}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <a className="lnk text-[15px] font-medium" href={primary}>{a.name}</a>
         {a.partial && <span className="tg y" title="来源或章节不足，只能当线索">线索</span>}
+        <VersionChip era={a.era} label={label} />
         <span className="flex flex-wrap gap-1">{others.map((b) => <BondChip key={b} season={season} id={b} name={name(b)} kind={kindOf(b)} link={false} small off={!usable(b)} title={!usable(b) ? why(b) : undefined} />)}</span>
         <span className="num ml-auto text-[11px] text-dim">{a.sources} 个来源</span>
       </div>
+      <ImpactLine label={label} names={a.impact} />
       {hit.length > 0 && <p className="mt-1 text-xs text-warn">这套打法用到的 {hit.map(name).join('、')} 这局用不了。</p>}
       {gone.length > 0 && <p className="mt-1 text-xs text-warn">最终阵容里的 {gone.join('、')} 被禁用了。</p>}
+      {left.size > 0 && <p className="mt-1 text-xs text-warn" data-left-roster>最终阵容里的 {a.left.join('、')} 在 {label ?? '这次调整'}后暂离了。</p>}
       <dl className="mt-2 grid gap-x-3 gap-y-1 text-sm sm:grid-cols-[4.5rem_1fr]">
         <dt className="text-xs text-muted sm:pt-0.5">节奏</dt>
         <dd className="min-w-0 break-words text-ink">{a.tempo.length ? a.tempo.join(' → ') : <span className="text-dim">未知</span>}</dd>
         <dt className="text-xs text-muted sm:pt-0.5">最终阵容</dt>
-        <dd className="min-w-0 break-words text-ink">{a.lineup.length ? a.lineup.map((n, i) => <span key={i}>{i > 0 && '、'}{bannedNames.has(norm(n)) ? <s className="text-warn">{n}</s> : n}</span>) : <span className="text-dim">未知</span>}</dd>
+        <dd className="min-w-0 break-words text-ink">{a.lineup.length ? a.lineup.map((n, i) => <span key={i}>{i > 0 && '、'}{left.has(n) ? <s className="text-warn" title={(label ?? '这次调整') + '后暂离'}>{n}</s> : bannedNames.has(norm(n)) ? <s className="text-warn">{n}</s> : n}</span>) : <span className="text-dim">未知</span>}</dd>
         {a.strategies.length > 0 && <><dt className="text-xs text-muted sm:pt-0.5">指令</dt><dd className="flex min-w-0 flex-wrap gap-1">{a.strategies.map((s) => <StratChip key={s.id} s={s} season={season} />)}</dd></>}
       </dl>
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">

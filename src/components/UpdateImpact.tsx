@@ -1,14 +1,8 @@
 import { eraOfItem, updateLabel } from '@/lib/eras';
-import { staleImpact, type Impact } from '@/lib/impact';
+import { impactBrief, staleImpact, type Impact } from '@/lib/impact';
 import { ImpactLine } from './VersionChip';
 
-/** the short form for lists, computed on the server and handed to client components as plain data */
-export function impactBrief(season: string, x: unknown, era?: Parameters<typeof staleImpact>[2]): string[] | null {
-  const im = staleImpact(season, x, era);
-  if (!im) return null;
-  const counted = new Set(im.counts.map((c) => c.bondId));   // “炎 2→1 人” already names the bond
-  return [...im.counts.map((c) => `${c.name} ${c.before}→${c.after} 人`), ...im.hits.filter((h) => !counted.has(h.id)).map((h) => h.name)].filter((v, i, a) => a.indexOf(v) === i);
-}
+export { impactBrief };
 
 /** one line under a list entry: “用到 12.02 调整改过的：叙拉古、二重奏 等 5 处” */
 export function UpdateImpactLine({ season, x, era }: { season: string; x: unknown; era?: Parameters<typeof staleImpact>[2] }) {

@@ -161,6 +161,12 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     if ((await page.locator('#sf-ban-count').innerText()) !== '2') fail(tag, 'start', 'ban count not 2');
     await sf.locator('button[data-core="bond.kazimierzShip"]').click();
     if ((await page.locator('#sf-archetypes > li').count()) < 1) fail(tag, 'start', 'no archetypes listed for 卡西米尔');
+    // an archetype written before the latest update shows what it changed, exactly as the community list does
+    // (the ban-data payload carries the same per-archetype notes, computed by lib/start.ts archetypeNotes)
+    const notes = (await (await fetch(BASE + '/ban-data/regulation-s1/strategy-affinity.json')).json()).impact?.guides ?? {};
+    for (const [id, has] of await page.locator('#sf-archetypes > li').evaluateAll((els) => els.map((e) => [e.getAttribute('data-archetype'), !!e.querySelector('[data-impact]')]))) {
+      if (has !== !!notes[id]?.impact?.length) fail(tag, 'start', `impact line for ${id}: shown ${has}, notes say ${!!notes[id]?.impact?.length}`);
+    }
     if (!(await page.locator('#sf-result').getByText('这局用不了', { exact: false }).first().isVisible())) fail(tag, 'start', 'banned-stack warning missing');
     const u = new URL(page.url());
     if (u.searchParams.get('core') !== 'kazimierzShip' || (u.searchParams.get('ban') ?? '').split(',').length !== 2) fail(tag, 'start', 'state not mirrored into the URL: ' + u.search);
@@ -336,6 +342,10 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     // 社区 ban 说法默认折叠、D 级声明在
     const cn = page.locator('#ban-community-notes');
     if (await cn.evaluate((el) => el.hasAttribute('open'))) fail(tag, 'ban', 'community notes should default collapsed');
+    // each quoted archetype says whether the latest update changed what it relies on
+    const banNotes = await cn.locator('[data-ban-note]').evaluateAll((els) => els.map((e) => [e.getAttribute('data-ban-note'), !!e.querySelector('[data-impact]')]));
+    if (banNotes.length !== (planJson.communityNotes || []).length) fail(tag, 'ban', 'community notes not all rendered');
+    for (const [id, has] of banNotes) if (has !== !!planJson.impact?.guides?.[id]?.impact?.length) fail(tag, 'ban', `impact line for note ${id}: shown ${has}`);
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (ov > 0) fail(tag, 'ban', 'overflow ' + ov + 'px');
   } catch (e) { fail(tag, 'ban', 'planner did not load: ' + e.message); }

@@ -70,6 +70,9 @@ export interface BanPlanData {
   coreStacks?: CoreStacks[];
   /** archetype ids that have a structured 道中运营 page */
   runGuideIds?: string[];
+  /** added by the /ban-data route: the latest balance update (“12.02 调整”, null when none) and, per archetype, whether
+   *  its posts predate it and what it changed that the archetype relies on (lib/start.ts archetypeNotes) */
+  impact?: { label: string | null; guides: Record<string, { era: 'before' | 'mixed' | 'sameDay' | 'current' | 'unknown'; impact: string[] | null }> };
 }
 export interface CoreStacks { coreId: string; strong: string[]; weak: string[] }
 export interface ResearchLike {

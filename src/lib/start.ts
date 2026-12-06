@@ -11,6 +11,8 @@ import { loadCoreBondStacks, loadRunGuides, orderedPairs } from './research';
 import { assetPath } from './assets';
 import { aliasesByEntity } from './nicknames';
 import { bossSlug, mapSlug } from './enemies';
+import { eraOfItem, updateLabel, type ItemEra } from './eras';
+import { impactBrief, leftRoster } from './impact';
 import type { AliasFile } from './schema';
 
 export interface StartBond { id: string; name: string; kind: 'core' | 'additional'; slug: string }
@@ -27,21 +29,44 @@ export interface StartArchetype {
   lineup: string[];
   hasRun: boolean;
   sources: number;
+  /** written before or after the latest balance update, from its sources' dates */
+  era: ItemEra;
+  /** what that update changed that the archetype relies on (impactBrief), null when nothing or written after it */
+  impact: string[] | null;
+  /** names in the final lineup that the update took out of the roster */
+  left: string[];
 }
+/** era and impact of a piece of community writing, as the 攻略 pages show it */
+export interface StaleNote { era: ItemEra; impact: string[] | null }
 export interface StartData {
   bonds: StartBond[];
   /** core bond id -> additional bonds the community explicitly stacks with it (D) */
   stacks: Record<string, string[]>;
+  /** core bond id -> when those stacking posts were written and what the update changed among the bonds they name */
+  stackNotes: Record<string, StaleNote>;
   archetypes: StartArchetype[];
   /** core bond id -> strategies whose unpacked data declares that bond (B) */
   declared: Record<string, StartStrat[]>;
+  /** the latest balance update (“12.02 调整”), null when the season has none */
+  label: string | null;
+}
+
+type CommunityItem = { id: string; name: string; bonds: { id: string | null }[]; operators?: unknown[]; strategies: { id: string | null }[]; sources: unknown[] };
+
+/** era and impact of each community archetype, the same way the community list computes them (community.tsx) */
+export function archetypeNotes(season: string): Map<string, StaleNote> {
+  const community = loadCurated<{ items: CommunityItem[] } | null>(season, 'community.json', null);
+  return new Map((community?.items ?? []).map((it) => {
+    const era = eraOfItem(season, it.sources);
+    return [it.id, { era, impact: impactBrief(season, [it.bonds, it.operators, it.strategies], era) }];
+  }));
 }
 
 const slugOf = (id: string) => id.slice(id.indexOf('.') + 1);
 
 export function loadStartData(season: string): StartData | null {
   const stacks = loadCoreBondStacks(season);
-  const community = loadCurated<{ items: { id: string; name: string; bonds: { id: string | null }[]; strategies: { id: string | null }[]; sources: unknown[] }[] } | null>(season, 'community.json', null);
+  const community = loadCurated<{ items: CommunityItem[] } | null>(season, 'community.json', null);
   if (!stacks || !community) return null;
   const d = loadSeason(season);
   const abP = path.join(process.cwd(), 'data', 'derived', season, 'archetype-bonds.json');
@@ -51,19 +76,31 @@ export function loadStartData(season: string): StartData | null {
   const strat = new Map(d.strategies.map((s) => [s.id, s]));
   const known = new Set(d.bonds.map((b) => b.id));
   const sRef = (id: string): StartStrat => ({ id, name: strat.get(id)!.name, slug: slugOf(id), img: assetPath(season, 'strat', id) });
+  const notes = archetypeNotes(season);
+  const left = leftRoster(season);
+  const strongOf = (pairs: Parameters<typeof orderedPairs>[0]) => orderedPairs(pairs).filter((p) => p.evidenceLevel === 'strong' && known.has(p.additionalBondId)).map((p) => p.additionalBondId);
   return {
     bonds: d.bonds.map((b) => ({ id: b.id, name: b.name, kind: b.kind as 'core' | 'additional', slug: slugOf(b.id) })),
-    stacks: Object.fromEntries(Object.entries(stacks.bonds).map(([id, v]) => [id, orderedPairs(v.pairs).filter((p) => p.evidenceLevel === 'strong' && known.has(p.additionalBondId)).map((p) => p.additionalBondId)])),
+    stacks: Object.fromEntries(Object.entries(stacks.bonds).map(([id, v]) => [id, strongOf(v.pairs)])),
+    // as the 大盟约叠层 page does (research.tsx): the core bond and the stacks argued for, dated by the whole entry
+    stackNotes: Object.fromEntries(Object.entries(stacks.bonds).map(([id, v]) => {
+      const era = eraOfItem(season, v);
+      return [id, { era, impact: impactBrief(season, [id, strongOf(v.pairs)], era) }];
+    })),
+    label: updateLabel(season),
     archetypes: community.items.map((it) => {
       const run = runs.get(it.id);
+      const lineup = run?.finalLineup?.operators ?? [];
       const bondIds = (ab[it.id]?.bondIds?.length ? ab[it.id].bondIds : it.bonds.map((b) => b.id).filter((x): x is string => !!x)).filter((b) => known.has(b));
       return {
         id: it.id, slug: it.id.replace(/^community\./, ''), name: it.name, partial: guides.get(it.id)?.completeness === 'partial',
         bondIds: [...new Set(bondIds)],
         strategies: [...new Set(it.strategies.map((s) => s.id).filter((x): x is string => !!x && strat.has(x)))].map(sRef),
         tempo: run?.stayRounds.map((s) => s.when) ?? [],
-        lineup: run?.finalLineup?.operators ?? [],
+        lineup,
         hasRun: !!run, sources: it.sources.length,
+        era: notes.get(it.id)!.era, impact: notes.get(it.id)!.impact,
+        left: lineup.filter((n) => left.has(n)),
       };
     }),
     declared: Object.fromEntries(d.bonds.filter((b) => b.kind === 'core').map((b) => [b.id, d.strategies.filter((s) => s.declaredBondIds.includes(b.id)).map((s) => sRef(s.id))])),

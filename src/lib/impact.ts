@@ -204,3 +204,19 @@ export function staleImpact(season: string, x: unknown, era?: ItemEra): Impact |
   const e = era ?? eraOfItem(season, x);
   return e === 'current' ? null : impactOf(season, x);
 }
+
+/** the short form for lists (“炎 2→1 人”, then the other changed names), computed on the server and handed to client
+ *  components as plain data */
+export function impactBrief(season: string, x: unknown, era?: ItemEra): string[] | null {
+  const im = staleImpact(season, x, era);
+  if (!im) return null;
+  const counted = new Set(im.counts.map((c) => c.bondId));   // “炎 2→1 人” already names the bond
+  return [...im.counts.map((c) => `${c.name} ${c.before}→${c.after} 人`), ...im.hits.filter((h) => !counted.has(h.id)).map((h) => h.name)].filter((v, i, a) => a.indexOf(v) === i);
+}
+
+/** operators the latest update took out of the roster, name -> id. Lineups written as names (道中运营 final lineups)
+ *  can still list them, and impactOf only sees ids. */
+export function leftRoster(season: string): Map<string, string> {
+  const still = new Set(loadSeason(season).operators.map((o) => o.name));   // an id the update renumbered is not gone
+  return new Map((loadChanges(season)?.kinds.operators?.removed ?? []).filter((o) => !still.has(o.name)).map((o) => [o.name, o.id]));
+}

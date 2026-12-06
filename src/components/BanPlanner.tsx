@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { href, BAND_TYPE_LABEL } from '@/lib/format';
 import { Prov } from './ui';
 import { BondChip } from './BondChip';
+import { ImpactLine, VersionChip } from './VersionChip';
 import { rankStrategies, type BanPlanData, type RankedStrategy, type BondEvidence, type ScanCard } from '@/engine/banPlan';
 
 /** Evidence kinds (from unpacked fields), said the way a player would read them. */
@@ -39,16 +40,23 @@ function EvidenceList({ ev, bondName, season, kindOf }: { ev: BondEvidence[]; bo
   );
 }
 
+type Impact = NonNullable<BanPlanData['impact']>;
+/** an archetype's own page under the community list */
+const archetypeUrl = (communityUrl: string, guideId: string) => communityUrl + encodeURIComponent(guideId.replace(/^community\./, '')) + '/';
+
 /** 速览卡: PURE extraction from a community playbook. Empty field -> 未知, never invented. */
-function ScanCardView({ card, communityUrl, runUrl }: { card: ScanCard; communityUrl: string; runUrl?: string }) {
+function ScanCardView({ card, communityUrl, runUrl, impact }: { card: ScanCard; communityUrl: string; runUrl?: string; impact?: Impact }) {
+  const note = impact?.guides[card.guideId];
   return (
     <details data-scan-card className="mt-2 rounded-[var(--r-md)] bg-panel2 px-3 py-2 text-xs">
       <summary className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
         <span>社区流派速览：<b className="font-medium text-ink">{card.guideName}</b></span>
         <Prov k="exp" title="摘自社区攻略，没实测过；没写的标未知" />
+        {note && <VersionChip era={note.era} label={impact!.label} />}
       </summary>
+      {note && <ImpactLine label={impact!.label} names={note.impact} max={6} />}
       <div className="mb-2 mt-2 flex flex-wrap gap-x-3">
-        <a href={communityUrl} className="lnk text-xs">社区流派 →</a>
+        <a href={archetypeUrl(communityUrl, card.guideId)} className="lnk text-xs">社区流派 →</a>
         {runUrl && <a href={runUrl} className="lnk text-xs" data-run-link>道中运营 →</a>}
       </div>
       <div className="grid gap-2 sm:grid-cols-3">
@@ -76,8 +84,9 @@ function ScanCardView({ card, communityUrl, runUrl }: { card: ScanCard; communit
 }
 
 /** One ranked strategy (and, when rank=null, one of the 通用 score=0 strategies). */
-function StrategyCard({ r, rank, tied = false, season, bondName, kindOf, scan, communityUrl, runIds, img }: {
+function StrategyCard({ r, rank, tied = false, season, bondName, kindOf, scan, communityUrl, runIds, img, impact }: {
   img?: string;
+  impact?: Impact;
   r: RankedStrategy;
   rank: number | null;
   tied?: boolean;
@@ -107,7 +116,7 @@ function StrategyCard({ r, rank, tied = false, season, bondName, kindOf, scan, c
         )}
         {scan.length > 0 && (
           <div className="mt-2 space-y-2">
-            {scan.map((c, i) => <ScanCardView key={i} card={c} communityUrl={communityUrl} runUrl={runIds.has(c.guideId) ? '/' + season + '/guides/run/' + encodeURIComponent(c.guideId.replace(/^community\./, '')) + '/' : undefined} />)}
+            {scan.map((c, i) => <ScanCardView key={i} card={c} communityUrl={communityUrl} impact={impact} runUrl={runIds.has(c.guideId) ? '/' + season + '/guides/run/' + encodeURIComponent(c.guideId.replace(/^community\./, '')) + '/' : undefined} />)}
           </div>
         )}
       </div>
@@ -265,6 +274,7 @@ export default function BanPlanner({ season }: { season: string }) {
                       img={plan.stratImg?.[r.s.strategyId]}
                       communityUrl={communityUrl}
                       runIds={runIds}
+                      impact={plan.impact}
                     />
                   ))}
                 </ol>
@@ -297,6 +307,7 @@ export default function BanPlanner({ season }: { season: string }) {
                       img={plan.stratImg?.[r.s.strategyId]}
                         communityUrl={communityUrl}
                       runIds={runIds}
+                      impact={plan.impact}
                       />
                     ))}
                   </ul>
@@ -312,12 +323,17 @@ export default function BanPlanner({ season }: { season: string }) {
             </summary>
             {plan.communityNotes.length > 0 ? (
               <ul className="mt-3 space-y-2">
-                {plan.communityNotes.map((n, i) => (
-                  <li key={i} className="border-l-2 border-line2 pl-2 text-xs">
-                    <a href={communityUrl} className="lnk">{n.guideName}</a>
-                    <p className="mt-0.5 break-words text-muted">{n.quote}</p>
-                  </li>
-                ))}
+                {plan.communityNotes.map((n, i) => {
+                  const note = plan.impact?.guides[n.guideId];
+                  return (
+                    <li key={i} className="border-l-2 border-line2 pl-2 text-xs" data-ban-note={n.guideId}>
+                      <a href={archetypeUrl(communityUrl, n.guideId)} className="lnk">{n.guideName}</a>
+                      {note && <span className="ml-1.5"><VersionChip era={note.era} label={plan.impact!.label} /></span>}
+                      <p className="mt-0.5 break-words text-muted">{n.quote}</p>
+                      {note && <ImpactLine label={plan.impact!.label} names={note.impact} max={6} />}
+                    </li>
+                  );
+                })}
               </ul>
             ) : <p className="mt-2 text-xs text-dim">未收录社区 ban 位说法。</p>}
           </details>
