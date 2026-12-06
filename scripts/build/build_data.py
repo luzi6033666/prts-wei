@@ -562,6 +562,17 @@ def build_season(S):
     for s in strategies.values():
         s['equipmentRefIds'] = eq_refs(s['effect'])
         s['operatorRefIds'] = sorted({k for k, o in ops.items() if o['name'] and len(o['name']) > 1 and o['name'] in s['effect']})
+        # operators the strategy hands out, and in which rounds (解包 preparation_start_gain_chess_from_round). 12.02 turned
+        # 不融信念 from an equipment gift into 耶拉 on rounds 4/7/10/13; the calculator reads this instead of a list in code.
+        grants = {}
+        for g in s['params'].get('preparation_start_gain_chess_from_round', []):
+            if g.get('type') != 'char':
+                continue
+            if g.get('chess') not in chess_to_op:
+                print(f"!! {s['id']}: hands out chess {g.get('chess')} that is not an operator of this season")
+                continue
+            grants.setdefault(chess_to_op[g['chess']], []).extend([int(g['round'])] * int(g.get('count') or 1))
+        s['grantsUnits'] = [{'opId': k, 'rounds': sorted(v)} for k, v in grants.items()]
 
     # ---------- events (机变) ----------
     events = []

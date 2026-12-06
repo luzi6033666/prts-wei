@@ -13,10 +13,10 @@
  "items": [
   {
    "id": "multi.stead_victoria.band_jesica",
-   "name": "坚守维多利亚",
+   "name": "坚守维",
    "aliases": [
-    "维多利亚坚守",
-    "坚守维"
+    "坚守维多利亚",
+    "维多利亚坚守"
    ],
    "bondIds": [
     "bond.victoriaShip",

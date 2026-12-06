@@ -249,6 +249,13 @@ for (const { id: sid } of index.seasons) {
       const v = (JSON.parse(fs.readFileSync(ml, 'utf8')) as { _meta?: { dataVersion?: string } })._meta?.dataVersion;
       if (v !== dv) add('error', sid, 'derived-stale', `multi-bond-lineups.json was solved for data ${v ?? '(not recorded)'}, the season is ${dv}: run npm run build:multi`);
     }
+    // Units a strategy hands out are read from the game data (build_data.py grantsUnits), never listed in code: one entry
+    // per copy the game gives. 12.02 turned 不融信念 from an equipment gift into 耶拉 on four rounds; a list in code missed it.
+    for (const s of read('seasons', sid, 'strategies.json') as { id: string; params: Record<string, { type?: string }[]>; grantsUnits?: { rounds: number[] }[] }[]) {
+      const given = (s.params.preparation_start_gain_chess_from_round ?? []).filter((g) => g.type === 'char').length;
+      const listed = (s.grantsUnits ?? []).reduce((n, g) => n + g.rounds.length, 0);
+      if (given && listed !== given) add('error', sid, 'strategy-units', `the game hands out ${given} operator(s) on set rounds, grantsUnits lists ${listed}: rebuild with npm run build:data`, s.id);
+    }
     const st = path.join(DATA, 'derived', sid, 'op-base-stats.json');
     if (fs.existsSync(st)) {
       type At = { elite: number; level: number };

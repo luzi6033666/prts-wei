@@ -153,6 +153,8 @@ export const Strategy = z.object({
   })).optional(),
   equipmentRefIds: z.array(z.string()),
   operatorRefIds: z.array(z.string()),
+  /** operators the strategy hands out and the rounds they arrive (解包 preparation_start_gain_chess_from_round; one entry per copy) */
+  grantsUnits: z.array(z.object({ opId: z.string(), rounds: z.array(z.number()) })).optional(),
   ...Provenance,
 });
 export type Strategy = z.infer<typeof Strategy>;

@@ -87,6 +87,7 @@ cron 每 2 小时跑一次：
 
 - 页面上的数量、权重、版本号从数据算，不写进文案。确实要写某个时间点的事实，写明“YYYY-MM-DD 核对时”。
 - 引擎里点名某个盟约或干员的规则，闸门会靠 id 和名字找到它；别用拼音缩写之类找不到的写法另起名字。
+- 能从游戏数据读出来的规则就别在代码里列名单。12.02 把【不融信念】从送装备改成第 4/7/10/13 回合送耶拉，代码里“哪些策略送干员”的名单没写它，计算器照样按买的算钱。现在构建从解包的 `preparation_start_gain_chess_from_round` 读出 `grantsUnits`，`validate:data` 的 `strategy-units` 检查数量对不上就报错。
 - 新的玩家内容列表：条目里带 `sourceId` / `postId` / `date`，页面用 `PreUpdateNote`（传 `items`，再传 `impact`）和 `VersionChip` 标出调整前的条目，每条下面放 `UpdateImpactLine`，详情页放 `UpdateImpact`。条目点名实体要用 id（`bond.…`、`op.…`），名字找不到改动。
 - 新的引擎派生数据，如果不是每次构建都重算，在 `_meta` 里记下 `dataVersion`，并在 `validate-data.ts` 的 `derived-stale` 检查里加上它。
 - 新的 B 级考据条目要带 `asOf`。

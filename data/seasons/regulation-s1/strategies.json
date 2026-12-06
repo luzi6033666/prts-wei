@@ -51,7 +51,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_sarkazb",
@@ -90,7 +91,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_emperor",
@@ -146,7 +148,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_qalaisa",
@@ -193,7 +196,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_ioleta",
@@ -240,7 +244,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_survive",
@@ -285,7 +290,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_price",
@@ -331,7 +337,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_transfer",
@@ -374,7 +381,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_dance",
@@ -423,7 +431,8 @@
   "confidence": "C",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_copy",
@@ -466,7 +475,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_jenga",
@@ -529,7 +539,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_evolve",
@@ -575,7 +586,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_jesica",
@@ -654,7 +666,8 @@
   "equipmentRefIds": [
    "equip.trap_1075_acarm075"
   ],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_takecare",
@@ -724,7 +737,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_shield",
@@ -769,7 +783,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_smith",
@@ -837,7 +852,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_weakness",
@@ -897,7 +913,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_lmlee",
@@ -974,7 +991,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_fang",
@@ -1053,7 +1071,8 @@
   "equipmentRefIds": [
    "equip.trap_1109_acarm109"
   ],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_amedic",
@@ -1119,7 +1138,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_mech",
@@ -1180,6 +1200,14 @@
   "equipmentRefIds": [],
   "operatorRefIds": [
    "op.char_618_acrbot"
+  ],
+  "grantsUnits": [
+   {
+    "opId": "op.char_618_acrbot",
+    "rounds": [
+     1
+    ]
+   }
   ]
  },
  {
@@ -1237,7 +1265,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_upgrade",
@@ -1280,7 +1309,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_breakaway",
@@ -1336,7 +1366,8 @@
   "confidence": "C",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_damaztic",
@@ -1409,7 +1440,8 @@
   "equipmentRefIds": [
    "equip.trap_1073_acarm073"
   ],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_fund",
@@ -1464,7 +1496,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_gain",
@@ -1510,7 +1543,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_prepfin",
@@ -1558,7 +1592,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_mess",
@@ -1599,7 +1634,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_protect",
@@ -1669,7 +1705,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_random",
@@ -1716,7 +1753,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_cannot",
@@ -1772,7 +1810,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_ducklord",
@@ -1834,7 +1873,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_rich",
@@ -1900,7 +1940,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_substitute",
@@ -1947,7 +1988,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_sell",
@@ -2014,7 +2056,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_support",
@@ -2062,7 +2105,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_high",
@@ -2116,7 +2160,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_equipment",
@@ -2168,7 +2213,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_pudd",
@@ -2215,7 +2261,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_closeout",
@@ -2274,7 +2321,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_pith",
@@ -2336,7 +2384,15 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": [
+   {
+    "opId": "op.char_616_pithst",
+    "rounds": [
+     1
+    ]
+   }
+  ]
  },
  {
   "id": "strat.band_limit",
@@ -2393,7 +2449,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_bonus",
@@ -2441,7 +2498,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_yan2",
@@ -2526,7 +2584,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_yan",
@@ -2576,7 +2635,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_sargon",
@@ -2662,7 +2722,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_pepe",
@@ -2726,7 +2787,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_victoria",
@@ -2815,7 +2877,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_harold",
@@ -2879,7 +2942,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_egir",
@@ -2973,7 +3037,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_clementia",
@@ -3049,7 +3114,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_kazimier",
@@ -3142,7 +3208,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_mlynar",
@@ -3205,7 +3272,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_kjerag2",
@@ -3310,6 +3378,17 @@
   "equipmentRefIds": [],
   "operatorRefIds": [
    "op.char_4013_kjera"
+  ],
+  "grantsUnits": [
+   {
+    "opId": "op.char_4013_kjera",
+    "rounds": [
+     4,
+     7,
+     10,
+     13
+    ]
+   }
   ]
  },
  {
@@ -3373,7 +3452,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_siracusa",
@@ -3462,7 +3542,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_bond",
@@ -3525,7 +3606,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_lethania",
@@ -3592,7 +3674,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_ursus",
@@ -3661,7 +3744,8 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_iberia",
@@ -3711,6 +3795,7 @@
   "confidence": "B",
   "verifiedAt": "2026-12-04",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  }
 ]

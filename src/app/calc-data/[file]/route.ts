@@ -29,7 +29,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
       trait: { type: o.trait.type, base: o.trait.base, elite: o.trait.elite, components: o.trait.components },
       states: o.states, gameSkill: { base: skill(o.gameSkill.base), elite: skill(o.gameSkill.elite) }, equipmentRefIds: o.equipmentRefIds,
     })),
-    strategies: d.strategies.map((s) => ({ id: s.id, name: s.name, initiator: s.initiator, effect: s.effect, components: s.components, bondEffectReplacements: s.bondEffectReplacements, relatedBondIds: s.relatedBondIds, declaredBondIds: s.declaredBondIds, operatorRefIds: s.operatorRefIds, equipmentRefIds: s.equipmentRefIds, skill: s.skill })),
+    strategies: d.strategies.map((s) => ({ id: s.id, name: s.name, initiator: s.initiator, effect: s.effect, components: s.components, bondEffectReplacements: s.bondEffectReplacements, relatedBondIds: s.relatedBondIds, declaredBondIds: s.declaredBondIds, operatorRefIds: s.operatorRefIds, equipmentRefIds: s.equipmentRefIds, skill: s.skill, grantsUnits: s.grantsUnits ?? [] })),
     equipment: d.equipment.map((e) => ({ id: e.id, name: e.name, tier: e.tier, effect: { base: e.effect.base }, components: e.components, themeBondId: e.themeBondId })),
     maps: (d.maps ?? []).map((m) => ({ id: m.id, code: m.code, name: m.name, fields: m.fields.map((f) => ({ index: f.index, width: f.width, height: f.height, grid: f.grid, palette: f.palette.map((p) => ({ ch: p.ch, kind: p.kind, deploy: p.deploy })), goals: f.goals, spawns: f.spawns, benchSegments: f.benchSegments })) })),
     events: [],

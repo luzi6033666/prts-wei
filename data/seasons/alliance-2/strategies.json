@@ -34,7 +34,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_amiya",
@@ -80,7 +81,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_duyaoy",
@@ -127,7 +129,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_sarkazb",
@@ -158,7 +161,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_orchid",
@@ -214,7 +218,8 @@
   "equipmentRefIds": [
    "equip.trap_1075_acarm075"
   ],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_justin",
@@ -291,7 +296,8 @@
   "equipmentRefIds": [
    "equip.trap_1123_acarm123"
   ],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_ermengard",
@@ -329,7 +335,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_lmlee",
@@ -398,7 +405,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_kirara",
@@ -445,7 +453,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_pepe",
@@ -494,7 +503,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_harold",
@@ -543,7 +553,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_sciurus",
@@ -590,7 +601,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_paganini",
@@ -639,7 +651,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_clementia",
@@ -679,7 +692,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_emperor",
@@ -727,7 +741,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_mberry",
@@ -765,7 +780,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_humus",
@@ -812,7 +828,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_quintus",
@@ -863,7 +880,8 @@
   "equipmentRefIds": [
    "equip.trap_1072_acarm072"
   ],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_yu",
@@ -903,7 +921,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_doberm",
@@ -962,7 +981,8 @@
   "equipmentRefIds": [
    "equip.trap_1111_acchal"
   ],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_cathy",
@@ -1001,7 +1021,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_malkie",
@@ -1060,7 +1081,8 @@
   "equipmentRefIds": [
    "equip.trap_1074_acarm074"
   ],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_qalaisa",
@@ -1099,7 +1121,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_chen",
@@ -1145,7 +1168,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_damaztic",
@@ -1208,7 +1232,8 @@
   "equipmentRefIds": [
    "equip.trap_1073_acarm073"
   ],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_pith",
@@ -1257,7 +1282,15 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": [
+   {
+    "opId": "op.char_616_pithst",
+    "rounds": [
+     1
+    ]
+   }
+  ]
  },
  {
   "id": "strat.band_dusk",
@@ -1312,7 +1345,8 @@
   "equipmentRefIds": [
    "equip.trap_1110_accopy"
   ],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_cannot",
@@ -1360,7 +1394,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_ducklord",
@@ -1412,7 +1447,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_lisa",
@@ -1450,7 +1486,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_vodfox",
@@ -1487,7 +1524,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_ioleta",
@@ -1526,7 +1564,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_jesica",
@@ -1595,7 +1634,8 @@
   "equipmentRefIds": [
    "equip.trap_1075_acarm075"
   ],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_mlyss",
@@ -1646,7 +1686,8 @@
   "equipmentRefIds": [
    "equip.trap_1071_acarm071"
   ],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_makiri",
@@ -1684,7 +1725,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_fang",
@@ -1753,7 +1795,8 @@
   "equipmentRefIds": [
    "equip.trap_1109_acarm109"
   ],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_mlynar",
@@ -1801,7 +1844,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_chiave",
@@ -1849,7 +1893,8 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_narant",
@@ -1906,7 +1951,8 @@
   "confidence": "C",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  },
  {
   "id": "strat.band_amedic",
@@ -1964,6 +2010,7 @@
   "confidence": "B",
   "verifiedAt": "2026-11-12",
   "equipmentRefIds": [],
-  "operatorRefIds": []
+  "operatorRefIds": [],
+  "grantsUnits": []
  }
 ]

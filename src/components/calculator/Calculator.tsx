@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { SeasonData, Operator } from '@/lib/schema';
-import { OBJECTIVES, LIMITATIONS, type CalcResult, type CalcInput, type Objective, type Lineup } from '@/engine/lineup';
+import { OBJECTIVES, LIMITATIONS, strategyUnits, type CalcResult, type CalcInput, type Objective, type Lineup } from '@/engine/lineup';
 import { layerTimeline, shopTable } from '@/engine/timeline';
 import OperationPlanner from './OperationPlanner';
 import { suggestPlacement, type FieldLite } from '@/engine/placement';
@@ -80,6 +80,8 @@ export default function Calculator({ season }: { season: string }) {
   const [modeId, setModeId] = useState('mode_single_10');
   /** owned list came from a share link: shown and used, but not written over the visitor's saved list */
   const [sharedOwned, setSharedOwned] = useState(false);
+  /** saved 已拥有 entries no longer in the roster (operators that left in a balance update) */
+  const [staleOwned, setStaleOwned] = useState(0);
   const savedOwned = useRef<string[]>([]);
   /** share-link query of the last run (inputs only); timeline display options are added when written */
   const runQuery = useRef<URLSearchParams | null>(null);
@@ -96,7 +98,16 @@ export default function Calculator({ season }: { season: string }) {
       setD(x);
       setBoard(x.season.constants.maxBoard ?? 8);
       const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(LS + '.' + season) : null;
-      if (saved) { try { const s = JSON.parse(saved); savedOwned.current = Array.isArray(s.owned) ? s.owned : []; setOwned(savedOwned.current); if (savedOwned.current.length) setPoolMode('owned'); } catch { /* ignore */ } }
+      if (saved) {
+        try {
+          const s = JSON.parse(saved);
+          const all: string[] = Array.isArray(s.owned) ? s.owned : [];
+          // a list saved before a balance update may hold operators that have left the roster since (12.02: 矩、乌有)
+          savedOwned.current = all.filter((id) => x.operators.some((o) => o.id === id) || !!x.diy?.candidates.some((c) => c.id === id));
+          setStaleOwned(all.length - savedOwned.current.length);
+          setOwned(savedOwned.current); if (savedOwned.current.length) setPoolMode('owned');
+        } catch { /* ignore */ }
+      }
       const bonds = sp.get('bonds')?.split(',').filter((b) => x.bonds.some((y) => y.id === b));
       if (bonds?.length) setTargets(bonds);
       const has = (id: string) => x.operators.some((o) => o.id === id) || !!x.diy?.candidates.some((c) => c.id === id);
@@ -217,6 +228,7 @@ export default function Calculator({ season }: { season: string }) {
 
         <Box title="② 可用干员" right={<div className="flex gap-1"><Chip on={poolMode === 'all'} onClick={() => setPoolMode('all')}>全部（理论）</Chip><Chip on={poolMode === 'owned'} onClick={() => setPoolMode('owned')}>仅已拥有 {owned.length}</Chip></div>}>
           <p className="mb-2 text-[11px] text-dim">点干员名标记“已拥有”，点图钉锁定在场（方案里一定会有），点双箭头算作精锐。已拥有的列表存在你的浏览器里。</p>
+          {staleOwned > 0 && <p id="calc-stale-owned" className="mb-2 text-[11px] text-warn">你存的已拥有列表里有 {staleOwned} 名干员已不在当前名单（版本调整后暂离），已从列表里去掉。</p>}
           {sharedOwned && (
             <div id="calc-shared-owned" className="mb-2 rounded-[var(--r-sm)] border border-line2 bg-panel2 px-2 py-1.5 text-[11px] text-muted">
               这是分享链接里的已拥有列表（{owned.length} 名），在这里改不会存到你的浏览器。
@@ -298,7 +310,7 @@ export default function Calculator({ season }: { season: string }) {
             {res.infeasibleReason && <div className="border border-warn/60 bg-warn/10 p-3 text-sm text-warn">{res.infeasibleReason}</div>}
             <div className="flex flex-wrap gap-1">{OBJECTIVES.map((o) => <Chip key={o.id} on={tab === o.id} onClick={() => setTab(o.id)} title={o.desc}>{o.label}</Chip>)}</div>
             <p className="text-[11px] text-dim">{OBJECTIVES.find((o) => o.id === tab)?.desc}</p>
-            {best ? <LineupView l={best} d={d} opName={opName} bondMap={bondMap} targets={targets} season={season} /> : <div className="text-sm text-muted">无结果</div>}
+            {best ? <LineupView l={best} d={d} opName={opName} bondMap={bondMap} targets={targets} season={season} strategy={strategy} /> : <div className="text-sm text-muted">无结果</div>}
             <Box title="Pareto 最优方案（相似方案已合并）" right={<span className="text-[11px] text-muted">只差 1 名干员的方案合并为“可替换位”</span>}>
               <div className="overflow-x-auto"><table className="tbl min-w-[720px]"><thead><tr><th>共同核心</th><th>可替换位</th><th className="text-right">典型叠层</th><th className="text-right">资金</th><th className="text-right">≥Ⅴ阶</th><th className="text-right">激活</th><th className="text-right">阶段</th></tr></thead>
                 <tbody>{clusterLineups(res.pareto).map((g) => (<tr key={g.rep.key}><td className="text-xs">{g.core.map((id) => opName.get(id)?.name).join('、')}</td><td className="text-xs text-accent2">{g.swaps.length ? g.swaps.map((id) => opName.get(id)?.name).join(' / ') : '—'}</td><td className="num text-right">{g.range('stackTypical')}</td><td className="num text-right">{g.range('cost')}</td><td className="num text-right">{g.range('highTierCount')}</td><td className="num text-right">{g.range('activeCount')}</td><td className="num text-right">{g.rep.metrics.milestones.length}</td></tr>))}</tbody></table></div>
@@ -314,8 +326,10 @@ export default function Calculator({ season }: { season: string }) {
   );
 }
 
-function LineupView({ l, d, opName, bondMap, targets, season }: { l: Lineup; d: SeasonData; opName: Map<string, Operator>; bondMap: Map<string, SeasonData['bonds'][number]>; targets: string[]; season: string }) {
+function LineupView({ l, d, opName, bondMap, targets, season, strategy }: { l: Lineup; d: SeasonData; opName: Map<string, Operator>; bondMap: Map<string, SeasonData['bonds'][number]>; targets: string[]; season: string; strategy: string }) {
   const m = l.metrics;
+  const gifts = strategyUnits(d, strategy ? [strategy] : []);
+  const giftTitle = (id: string) => { const g = gifts.find((u) => u.opId === id); return g ? `「${g.strategyName}」第 ${g.rounds.join('、')} 回合免费给予，不计入购买资金` : '所选策略免费给予，不计入购买资金'; };
   const bchip = bondChipFor(season, bondMap);
   const granted: string[] = m.grantedIds ?? [];
   return (
@@ -337,7 +351,7 @@ function LineupView({ l, d, opName, bondMap, targets, season }: { l: Lineup; d: 
           <thead><tr><th>干员</th><th>激活盟约</th><th>目标盟约叠层</th><th className="text-right">边际贡献</th><th>可替代为</th></tr></thead>
           <tbody>{(l.members ?? []).map((x) => { const o = opName.get(x.opId)!; return (
             <tr key={x.opId}>
-              <td className="whitespace-nowrap">{isDiyId(x.opId) ? <span><span className="num mr-1 text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}<span className="ml-1 border border-accent2/60 px-1 text-[10px] text-accent2" title="自选干员：按 diy 数据的阶级/盟约计入激活；无卫戍特质，不产生叠层">自选</span></span> : <Link href={href.op(season, x.opId)} className="inline-flex items-center gap-1 align-middle hover:text-accent">{(d as CalcData).opImg?.[x.opId] && <img src={(d as CalcData).opImg![x.opId]} alt="" loading="lazy" className="th" />}<span className="num text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}</Link>}{granted.includes(x.opId) && <span className="ml-1 border border-accent/60 px-1 text-[10px] text-accent" title="所选策略第 1 回合免费给予，不计入购买资金">策略赠送</span>}{x.breaksActivation && <span className="ml-1 border border-warn/60 px-1 text-[10px] text-warn" title="移除后目标盟约失效">关键</span>}{x.irreplaceable && <span className="ml-1 border border-warn px-1 text-[10px] text-warn">不可替代</span>}<div className="mt-0.5 whitespace-normal text-[11px] text-dim">{x.roles.map((r) => ROLE_LABEL[r]).join('、')}</div></td>
+              <td className="whitespace-nowrap">{isDiyId(x.opId) ? <span><span className="num mr-1 text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}<span className="ml-1 border border-accent2/60 px-1 text-[10px] text-accent2" title="自选干员：按 diy 数据的阶级/盟约计入激活；无卫戍特质，不产生叠层">自选</span></span> : <Link href={href.op(season, x.opId)} className="inline-flex items-center gap-1 align-middle hover:text-accent">{(d as CalcData).opImg?.[x.opId] && <img src={(d as CalcData).opImg![x.opId]} alt="" loading="lazy" className="th" />}<span className="num text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}</Link>}{granted.includes(x.opId) && <span className="ml-1 border border-accent/60 px-1 text-[10px] text-accent" title={giftTitle(x.opId)}>策略赠送</span>}{x.breaksActivation && <span className="ml-1 border border-warn/60 px-1 text-[10px] text-warn" title="移除后目标盟约失效">关键</span>}{x.irreplaceable && <span className="ml-1 border border-warn px-1 text-[10px] text-warn">不可替代</span>}<div className="mt-0.5 whitespace-normal text-[11px] text-dim">{x.roles.map((r) => ROLE_LABEL[r]).join('、')}</div></td>
               <td className="text-xs"><span className="flex flex-wrap gap-1">{x.activates.map((b) => bchip(b, { small: true }))}</span></td>
               <td className="num text-xs"><span className="flex flex-wrap gap-1">{Object.entries(x.stack).map(([b, v]) => bchip(b, { small: true, extra: String(v) }))}</span>{Object.keys(x.stack).length === 0 && '—'}{x.notes.length > 0 && <div className="text-[10px] text-dim">{x.notes.join('；')}</div>}</td>
               <td className="num text-right">{x.breaksActivation ? '激活必需' : x.marginal.toFixed(1)}</td>

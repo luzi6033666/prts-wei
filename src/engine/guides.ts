@@ -5,7 +5,7 @@
  */
 import type { SeasonData, Operator, Bond, Strategy, Equipment } from '@/lib/schema';
 import { analyzeAllPairs, type PairAnalysis, producerTags, consumerTags, EVENT_TAGS } from './synergy';
-import { calculate, isGenericFor, STRATEGY_UNITS, type Lineup, type Objective, type CalcResult } from './lineup';
+import { calculate, isGenericFor, strategyUnits, type Lineup, type Objective, type CalcResult } from './lineup';
 import { stackersForBond, defaultContext, operatorStacking, type StackerRow } from './stacking';
 import { bondAffinities, profileStrategy, grantedCarrier, type BondAffinity } from './affinity';
 import { operatorRoles, isGenericStacker, type Role } from './roles';
@@ -52,12 +52,12 @@ export function summarize(l: Lineup | null, targets: string[] = [], ops?: Map<st
 export const GUIDE_CONSTRAINTS = { requireRealActivation: true, maxGeneric: 2 } as const;
 
 /** Memoised guide calculation: a strategy only changes the calculator result through multi-bond scoring (众志合一)
- *  and the units it hands out (STRATEGY_UNITS); effect replacements / notes are shown on the strategy page itself. */
+ *  and the units it hands out (strategyUnits); effect replacements / notes are shown on the strategy page itself. */
 const calcCache = new WeakMap<SeasonData, Map<string, CalcResult>>();
 /** true when the engine's lineup search is affected by this strategy at all */
-export const strategyModelled = (strategyId: string | null) => strategyId === 'strat.band_amiya' || !!(strategyId && STRATEGY_UNITS[strategyId]);
+export const strategyModelled = (d: SeasonData, strategyId: string | null) => strategyId === 'strat.band_amiya' || !!(strategyId && strategyUnits(d, [strategyId]).length);
 function guideCalc(d: SeasonData, targets: string[], strategyId: string | null, width: number, opts: { maxGeneric?: number; locked?: string[] } = {}): CalcResult {
-  const sid = strategyModelled(strategyId) ? strategyId : null;
+  const sid = strategyModelled(d, strategyId) ? strategyId : null;
   const maxGeneric = opts.maxGeneric ?? GUIDE_CONSTRAINTS.maxGeneric;
   const locked = opts.locked ?? [];
   let m = calcCache.get(d); if (!m) { m = new Map(); calcCache.set(d, m); }
@@ -347,7 +347,8 @@ export function communityVariants(d: SeasonData, strategyId: string, community: 
   if (!community) return [];
   const ops = new Map(d.operators.map((o) => [o.id, o]));
   const strat = d.strategies.find((x) => x.id === strategyId);
-  const modelled = strategyModelled(strategyId);
+  const modelled = strategyModelled(d, strategyId);
+  const grantedIds = strategyUnits(d, [strategyId]).map((u) => u.opId);
   const out: CommunityVariant[] = [];
   for (const it of community.items.filter((x) => x.strategies.some((y) => y.id === strategyId))) {
     const guide = playbooks?.items.find((g) => g.archetypeId === it.id);
@@ -355,12 +356,12 @@ export function communityVariants(d: SeasonData, strategyId: string, community: 
     const roster = ab.opIds.filter((id) => ops.has(id));
     const notes: string[] = [];
     // operators named in the archetype name (刷砾机 → 砾) are locked; the strategy initiator's name refers to the strategy
-    const locked = roster.filter((id) => { const n = ops.get(id)!.name; return n !== strat?.initiator && it.name.includes(n) && !STRATEGY_UNITS[strategyId]?.includes(n); });
+    const locked = roster.filter((id) => { const n = ops.get(id)!.name; return n !== strat?.initiator && it.name.includes(n) && !grantedIds.includes(id); });
     let targets = ab.bondIds.slice();
     const notModelled = ab.notModelled.slice();
     let theory: LineupSummary | null = null;
     // unit handed out by the strategy is locked by the calculator; it must not use up the (playbook-based) non-member allowance
-    const granted = STRATEGY_UNITS[strategyId] ? d.operators.filter((o) => o.name === STRATEGY_UNITS[strategyId]).map((o) => o.id) : [];
+    const granted = grantedIds;
     if (targets.length) {
       for (let tries = 0; tries < 4; tries++) {
         const generic = (ids: string[]) => ids.filter((id) => !granted.includes(id) && isGenericFor(ops.get(id)!, targets)).length;

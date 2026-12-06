@@ -80,7 +80,7 @@ export interface LineupMetrics {
   beneficiaries: number;
   /** units picked only for stacking/interaction (not target members) */
   genericCount: number;
-  /** units handed out by the selected strategy (STRATEGY_UNITS); bought for 0 and excluded from cost */
+  /** units handed out by the selected strategy (strategyUnits); bought for 0 and excluded from cost */
   grantedIds: string[];
   bondStates?: BondState[];
 }
@@ -155,8 +155,18 @@ export const LIMITATIONS = [
 
 export const DIY_LIMITATION = '自选干员按阶级、价格和推导出的盟约参与激活和评分。自选干员没有卫戍特质，叠层按 0 算，技能不参与计算。';
 
-/** Strategies that hand the player a special unit at round 1 (strategy text: “第1回合获得1名…特殊干员”). */
-export const STRATEGY_UNITS: Record<string, string> = { 'strat.band_mech': '“暴躁铁皮”', 'strat.band_pith': '盟约·辅助干员' };
+export interface StrategyUnit { strategyId: string; strategyName: string; opId: string; rounds: number[] }
+/**
+ * Operators the selected strategies hand out (strategies.json grantsUnits, from the game data): 暴躁铁皮 and 优等生 give a
+ * unit on round 1, 不融信念 (since 12.02) gives 耶拉 on rounds 4, 7, 10 and 13. The calculator puts them on the board for free.
+ */
+export function strategyUnits(d: Pick<SeasonData, 'strategies' | 'operators'>, strategyIds: readonly string[]): StrategyUnit[] {
+  const known = new Set(d.operators.map((o) => o.id));
+  return d.strategies.filter((s) => strategyIds.includes(s.id))
+    .flatMap((s) => (s.grantsUnits ?? []).filter((g) => known.has(g.opId)).map((g) => ({ strategyId: s.id, strategyName: s.name, opId: g.opId, rounds: g.rounds })));
+}
+/** a strategy unit with extra equipment slots (strategy text “可以装备4件装备的特殊干员<…>”, e.g. 暴躁铁皮) */
+const extraSlotUnit = (s: Pick<Strategy, 'effect'>) => /可以装备\d+件装备的特殊干员<([^>]+)>/.exec(s.effect)?.[1] ?? null;
 
 export const ISOMORPH_LIMITATION = '转职按变形同构体的天赋原文算：带上它和对应装备，就算作那个盟约的成员。特质写“自身所属盟约”的，也给新盟约叠层（推断，没实测过）。默认需要的装备都买得到，没算装备栏。';
 
@@ -182,8 +192,7 @@ function prepare(d0: CalcData, input0: CalcInput): Prepared {
   const conv = applyConversions(w.d, input0);
   const d = conv.d;
   let input = conv.input;
-  const granted = (input.strategyIds ?? []).map((s) => STRATEGY_UNITS[s]).filter(Boolean)
-    .map((n) => d.operators.find((o) => o.name === n)?.id).filter((x): x is string => !!x);
+  const granted = [...new Set(strategyUnits(d, input.strategyIds ?? []).map((u) => u.opId))];
   if (granted.length) input = { ...input, locked: [...new Set([...(input.locked ?? []), ...granted])] };
   return {
     d, ops: new Map(d.operators.map((o) => [o.id, o])), targets: input.targetBondIds, primary: input.targetBondIds[0],
@@ -304,6 +313,13 @@ export function evaluate(p: Prepared, opIds: string[]): Lineup {
   for (const o of board) if (isDiyId(o.id)) notes.push(`自选干员 ${o.name}：按 ${o.tier} 阶、盟约 ${o.bondIds.map((b) => p.d.bonds.find((x) => x.id === b)?.name ?? b).join('/') || '无'} 计入激活（自选盟约归属可信度 ${o.confidence}）；无卫戍特质，不产生叠层`);
   for (const pr of pos.pairs) notes.push(`站位：${p.ops.get(pr.front)!.name} 站在 ${p.ops.get(pr.back)!.name} 身前，${pr.why[0] ?? ''}`);
   if (investor > 1) notes.push('【投资人】已激活：“获得时”特质按触发 2 次算（≥100 层的 3 次未计入）。');
+  for (const u of strategyUnits(p.d, p.input.strategyIds ?? [])) {
+    const o = p.ops.get(u.opId);
+    if (!o || (u.rounds.length === 1 && u.rounds[0] <= 1)) continue;
+    const up = o.states.elite.upgradeFrom ?? 3;
+    notes.push(`策略「${u.strategyName}」在第 ${u.rounds.join('、')} 回合各给 1 名${o.name}，第 ${u.rounds[0]} 回合前不在场上。` +
+      (u.rounds.length >= up ? `第 ${u.rounds[up - 1]} 回合凑齐 ${up} 名，可晋升精锐；这里${p.elite.has(o.id) ? '已按精锐算' : '没勾精锐，按普通算'}。` : ''));
+  }
   for (const why of new Set(bondLayers.filter((x) => t.includes(x.bondId)).map((x) => x.why))) notes.push(why + '（已计入每回合叠层）');
   const mani = bondStates.find((s) => s.bondId === 'bond.maniShip');
   if (mani?.active) for (const s of bondStates) if (t.includes(s.bondId) && s.distinct < s.required && s.active) notes.push(`【${s.name}】仅 ${s.distinct} 名成员，靠【调和】+1 激活`);
@@ -506,7 +522,7 @@ const better = (a: [number, number], b: [number, number]) => a[0] > b[0] || (a[0
  * Greedy use of up to `max` 变形同构体: each step tries converting every unit of the current best lineup into each target bond
  * it does not belong to (and that has a conversion equipment), keeps the single best improvement, and stops when nothing improves.
  * One conversion per unit (变形同构体 + the bond equipment take two equipment slots); strategy units with four slots
- * (STRATEGY_UNITS, e.g. “暴躁铁皮”: “卫戍协议中可以穿戴4件装备，精锐状态…可以额外穿戴2件装备”, its talent) may take two,
+ * (extraSlotUnit, e.g. “暴躁铁皮”: “卫戍协议中可以穿戴4件装备，精锐状态…可以额外穿戴2件装备”, its talent) may take two,
  * three when elite (input.eliteIds).
  */
 export function suggestConversions(d0: CalcData, input: CalcInput, max: number, obj: Objective = 'overall', trialWidth = 10): CalcResult {
@@ -515,7 +531,7 @@ export function suggestConversions(d0: CalcData, input: CalcInput, max: number, 
   const trial = { ...input, beamWidth: Math.min(trialWidth, input.beamWidth ?? 40) };
   let res = calculate(d0, { ...trial, conversions: conv });
   const opById = new Map(d0.operators.map((o) => [o.id, o]));
-  const fourSlots = new Set(Object.values(STRATEGY_UNITS));
+  const fourSlots = new Set(d0.strategies.filter((s) => input.strategyIds?.includes(s.id)).map(extraSlotUnit).filter(Boolean));
   while (conv.length < max) {
     const cur = res.best[obj];
     if (!cur) break;
