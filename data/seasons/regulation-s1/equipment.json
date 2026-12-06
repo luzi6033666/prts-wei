@@ -1357,7 +1357,7 @@
   "effect": {
    "base": "装备时销毁，获得1资金（持有时每回合+1）",
    "advanced": null,
-   "textPrts": null
+   "textPrts": "【基础&进阶】装备时销毁，获得1资金（持有时每回合+1）"
   },
   "params": {
    "value": 1.0,
@@ -1381,11 +1381,14 @@
    ],
    "advanced": []
   },
-  "description": null,
+  "description": "“风险最小化不是保守，而是稳健与希望的同义词。”",
   "sources": [
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "trapShopChessDatas.chess_item_3_15_e_a"
+   },
+   {
+    "sourceId": "src-prts-record"
    }
   ],
   "crossVerified": true,

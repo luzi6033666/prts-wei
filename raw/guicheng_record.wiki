@@ -1917,7 +1917,7 @@
 |-
 |}
 
-<!-- 卫戍协议·规程/PRTS盟约记录/装备数据库 · revision 455678 · 2026-11-30T03:09:26Z -->
+<!-- 卫戍协议·规程/PRTS盟约记录/装备数据库 · revision 457473 · 2026-12-06T04:35:33Z -->
 == 装备数据库 ==
 {{#vardefine: nomerge|<span class="mc-tooltips"><span style="cursor:help;background:#cd0000;color:white;padding:0px 5px;border: 1px solid #ffffff85;border-radius:2px;box-shadow: 0 0 5px 1px #cd0000a1;">{{mdi|merge}}</span><span style="display:none" data-size="350" data-trigger="mouseenter focus">不会合并为进阶品质</span></span>}}
 {{#vardefine: mergenew|<span class="mc-tooltips"><span style="cursor:help;background:#3ca6cc;color:white;padding:0px 5px;border: 1px solid #ffffff85;border-radius:2px;box-shadow: 0 0 5px 1px #00aacca1;">{{mdi|call-merge}}</span><span style="display:none" data-size="350" data-trigger="mouseenter focus">会与特定装备组合为新装备</span></span>}}
@@ -2203,7 +2203,7 @@
 |名称=定期存折
 |售价=2
 |角标={{#var:nomerge}}
-|效果=【基础&进阶】装备时销毁，获得0资金（持有时每回合+1）
+|效果=【基础&进阶】装备时销毁，获得1资金（持有时每回合+1）
 |描述=“风险最小化不是保守，而是稳健与希望的同义词。”
 }}
 {{:卫戍协议/道具

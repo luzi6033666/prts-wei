@@ -1408,7 +1408,6 @@
  },
  "buildIssues": [
   "trait text differs PRTS vs gamedata: 海沫",
-  "equipment 定期存折: changed in the latest update and PRTS has not caught up; game text used",
   "event 圆仔·悬赏: PRTS text differs from gamedata"
  ]
 }
