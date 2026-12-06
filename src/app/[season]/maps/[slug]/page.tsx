@@ -5,7 +5,8 @@ import { DeviceIcon, MapGrid, TILE_STYLE } from '@/components/MapGrid';
 import { Provenance } from '@/components/Sources';
 import { DevData, KV, PageHead, Section, Tag } from '@/components/ui';
 import { assetEntry } from '@/lib/assets';
-import { mapSlug, modesText } from '@/lib/enemies';
+import { mapHref, mapSlug, modesText } from '@/lib/enemies';
+import EntityChange from '@/components/EntityChange';
 import type { GameMap, MapField } from '@/lib/schema';
 import { getView, seasonIds } from '@/lib/view';
 
@@ -88,6 +89,7 @@ export default async function Page({ params }: P) {
           {(m.prts?.devices ?? []).map((x) => <Tag key={x}><span className="inline-flex items-center gap-1">{deviceKey.get(x) && <DeviceIcon k={deviceKey.get(x)!} size={14} />}{x}</span></Tag>)}
           <a className="lnk text-xs" href={'/' + season + '/maps/'}>← 地图一览</a>
         </span>} />
+      <EntityChange season={season} id={m.id} at={(s) => mapHref(s, m)} />
       <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0">
           <Section title="可出现的模式" code="01" note="百分比是本图在该模式候选战场里的权重占比，假设按权重随机抽，没实测过">

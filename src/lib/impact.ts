@@ -114,6 +114,53 @@ function changeIndex(season: string): Map<string, ImpactHit> | null {
   return idx;
 }
 
+export interface EntityChange { what: string; added: boolean; old: string; section: string }
+/** where each kind is listed on the 版本变化 page (src/app/[season]/changes/page.tsx) */
+const SECTION: Record<string, string> = { bonds: 'bonds', operators: 'operators', strategies: 'strategies', equipment: 'strategies', bosses: 'bosses', enemies: 'enemies', maps: 'enemies', diy: 'diy' };
+
+/** bosses, enemies and maps are not named by guides, so they are described here only, for their own page */
+function otherChange(season: string, kind: string, e: Changed): string {
+  const f = e.fields;
+  if (kind === 'bosses' && f.hp) {
+    const h = f.hp as { before: Record<string, number>; after: Record<string, number> };
+    const groups = new Map<number, string[]>();
+    for (const [m, v] of Object.entries(h.before)) if (v && h.after[m]) { const r = Math.round((h.after[m] / v) * 1000) / 1000; groups.set(r, [...(groups.get(r) ?? []), m]); }
+    const sorted = [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
+    const modeName = new Map(getView(season).d.modes.map((m) => [m.id, m.name]));
+    const nm = 'mode.mode_multi_normal';
+    return `各模式生命值变成原来的 ×${sorted[0]?.[0]}` +
+      sorted.slice(1).map(([r, ms]) => `（${ms.length > 3 ? ms.length + ' 个模式' : ms.map((m) => modeName.get(m) ?? m).join('、')} ×${r}）`).join('') +
+      (h.before[nm] && h.after[nm] ? `，${modeName.get(nm) ?? '险境模拟'} ${h.before[nm].toLocaleString()} → ${h.after[nm].toLocaleString()}` : '');
+  }
+  if (kind === 'enemies' && f.special) {
+    type Sp = { type: string; typeName: string; randomWeight: number };
+    const sp = f.special as { before: Sp[]; after: Sp[] };
+    const w = sp.before.map((b) => ({ b, a: sp.after.find((y) => y.type === b.type) })).filter((p) => p.a && p.a.randomWeight !== p.b.randomWeight);
+    return w.length ? w.map(({ b, a }) => `${b.typeName.replace('特训敌人·', '')}特训的随机权重 ${b.randomWeight} → ${a!.randomWeight}${a!.randomWeight === 0 ? '（不再被抽到）' : ''}`).join('；') : '特训设置变了';
+  }
+  if (kind === 'maps') {
+    if (f.weight) return `出现权重 ${(f.weight as { before: number }).before} → ${(f.weight as { after: number }).after}`;
+    if (f.weightShare) return '别的战场权重改了，这张在各模式候选里的占比跟着变了';
+  }
+  return Object.keys(f).length ? '数据改了' : '';
+}
+
+/** What the update in force changed about one entity, for its own 图鉴 page; null when the update did not touch it. */
+export function entityChange(season: string, id: string): EntityChange | null {
+  const idx = changeIndex(season);
+  if (!idx) return null;
+  const c = loadChanges(season)!;
+  for (const [kind, v] of Object.entries(c.kinds)) {
+    const section = SECTION[kind] ?? kind;
+    if (v.added.some((e) => e.id === id)) return { what: '', added: true, old: c.old, section };
+    const e = v.changed.find((x) => x.id === id);
+    if (!e) continue;
+    const what = idx.get(id)?.what ?? otherChange(season, kind, e);
+    return what ? { what, added: false, old: c.old, section } : null;
+  }
+  return null;
+}
+
 /** every entity id an item names (any string value shaped like op.… / bond.… / strat.… / equip.…) */
 export function idsIn(x: unknown, out = new Set<string>()): Set<string> {
   if (typeof x === 'string') { if (ID.test(x)) out.add(x); }

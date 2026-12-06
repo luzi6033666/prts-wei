@@ -4,7 +4,7 @@
 #
 #   ui_worktree.sh setup         create /root/prts-wei-ui at the main checkout's HEAD (node_modules hard-linked)
 #   ui_worktree.sh reset         throw away work in the worktree and move it to the main checkout's HEAD
-#   ui_worktree.sh check         typecheck, build, vitest, python tests, e2e (site served on port 8766)
+#   ui_worktree.sh check         typecheck, build, internal links (check_links.py), vitest, python tests, e2e (site served on port 8766)
 #   ui_worktree.sh land "msg"    commit the worktree, fast-forward the main checkout to it (waiting for a running
 #                                refresh to finish; rebased and re-checked if the refresh committed), push, deploy
 #                                from the worktree's build. Run `check` first.
@@ -39,6 +39,7 @@ case "${1:-}" in
     cd "$WT"
     npx tsc --noEmit -p .
     npm run build > /tmp/$TAG-build.log 2>&1 || { tail -30 /tmp/$TAG-build.log; exit 1; }
+    python3 scripts/build/check_links.py out > /tmp/$TAG-links.log 2>&1 || { cat /tmp/$TAG-links.log; exit 1; }
     npx vitest run > /tmp/$TAG-vitest.log 2>&1 || { tail -30 /tmp/$TAG-vitest.log; exit 1; }
     npm run -s test:py > /tmp/$TAG-py.log 2>&1 || { tail -30 /tmp/$TAG-py.log; exit 1; }
     # /tmp is wiped on reboot: put back the headless browser's NSS libraries and playwright-core (no system install)

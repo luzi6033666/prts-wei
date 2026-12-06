@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { idsIn, impactOf, staleImpact } from '../src/lib/impact';
+import { entityChange, idsIn, impactOf, staleImpact } from '../src/lib/impact';
 import { loadSeason } from '../src/lib/data';
 
 /**
@@ -59,10 +59,29 @@ describe.runIf(adjusted)('changes an item relies on', () => {
     expect(c.before - c.after).toBe(1);
   });
 
+  it('an entity page says what changed about it, or that it is new', () => {
+    const all = changes!.kinds as Record<string, { added?: { id: string }[]; removed: { id: string }[]; changed: Changed[] }>;
+    for (const [kind, v] of Object.entries(all)) {
+      const e = v.changed[0];
+      if (e) {
+        const ec = entityChange(sid, e.id);
+        expect(ec, `${kind} ${e.id}`).not.toBeNull();
+        expect(ec!.added).toBe(false);
+        expect(ec!.old).toBe(changes!.old);
+        expect(ec!.what.length, `${kind} ${e.id}`).toBeGreaterThan(0);
+      }
+      const a = v.added?.[0];
+      if (a) expect(entityChange(sid, a.id)?.added, `${kind} ${a.id}`).toBe(true);
+    }
+    const boss = all.bosses?.changed.find((x) => x.fields.hp);
+    if (boss) expect(entityChange(sid, boss.id)!.what).toMatch(/生命值变成原来的 ×\d/);
+  });
+
   it('nothing for items that name nothing the update changed, or that were written after it', () => {
     const changedIds = new Set(Object.values(changes!.kinds).flatMap((x) => [...x.changed, ...x.removed].map((e) => e.id)));
     const untouched = loadSeason(sid).bonds.find((b) => !changedIds.has(b.id));
     if (untouched) expect(impactOf(sid, [untouched.id])).toBeNull();
+    if (untouched) expect(entityChange(sid, untouched.id)).toBeNull();
     const b = k.bonds.changed[0];
     if (b) expect(staleImpact(sid, [b.id], 'current')).toBeNull();
   });

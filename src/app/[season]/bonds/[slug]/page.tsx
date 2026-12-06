@@ -1,4 +1,5 @@
 import { assetPath } from '@/lib/assets';
+import EntityChange from '@/components/EntityChange';
 import { Thumb } from '@/components/Thumb';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -236,6 +237,7 @@ export default async function Page({ params }: P) {
         sub={<span className="flex flex-wrap gap-2"><Tag tone="accent">{b.kind === 'core' ? '核心盟约' : '附加盟约'}</Tag><Tag>{b.activation.count} 人激活</Tag><Tag>成员 {b.memberIds.length}</Tag><Tag>出现在 {modesUsing.length}/{d.modes.length} 个模式</Tag></span>}
         right={<Link href={'/' + season + '/graph/?focus=' + encodeURIComponent(b.id)} className="border border-line2 px-2 py-1 text-xs hover:border-accent hover:text-accent">在关系图中查看 →</Link>}
       />
+      <EntityChange season={season} id={b.id} at={(s) => href.bond(s, b.id)} />
       {b.effect.text ? (
         <Panel title="效果" code="EFF" right={<span className="text-[11px] text-dim">PRTS 公式文本，数值已与解包参数对应</span>}>
           <GameText text={b.effect.text} className="text-sm" />

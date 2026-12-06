@@ -1,4 +1,5 @@
 import { NoIcon } from '@/components/NoIcon';
+import EntityChange from '@/components/EntityChange';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
@@ -66,11 +67,15 @@ export default async function Page({ params }: P) {
   const bossWeights = [...new Set((d.bosses ?? []).map((b) => b.weight))];
   const ix = enemyIndex(d);
   const icon = assetPath(season, 'enemy', (boss ?? enemy)!.enemyId);
+  const self = boss ? { id: boss.id, slug: bossSlug(boss) } : { id: enemy!.id, slug: enemySlug(enemy!) };
   const head = (name: string, sub: ReactNode, kicker = 'ENEMY · 敌人') => (
-    <PageHead kicker={kicker} title={<span className="flex items-center gap-3">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {icon ? <img src={icon} alt="" width={56} height={56} className="rounded-[var(--r-md)] border border-line bg-panel2" /> : <NoIcon size={56} />}
-      <span>{name}</span></span>} sub={sub} />
+    <>
+      <PageHead kicker={kicker} title={<span className="flex items-center gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {icon ? <img src={icon} alt="" width={56} height={56} className="rounded-[var(--r-md)] border border-line bg-panel2" /> : <NoIcon size={56} />}
+        <span>{name}</span></span>} sub={sub} />
+      <EntityChange season={season} id={self.id} at={(s) => enemyHref(s, self.slug)} />
+    </>
   );
 
   if (boss) {

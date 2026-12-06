@@ -1,4 +1,5 @@
 import { assetPath } from '@/lib/assets';
+import EntityChange from '@/components/EntityChange';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import AnalysisSlot from '@/components/AnalysisSlot';
@@ -105,6 +106,7 @@ export default async function Page({ params }: P) {
         title={<span className="flex items-center gap-3"><Thumb season={season} kind="strat" id={x.id} size={56} className="cut-sm border border-line2" /><span>{x.name}<span className="ml-3 text-base font-normal text-muted">{x.initiator}</span></span></span>}
         sub={<span className="flex flex-wrap gap-2">{x.bandType && <Tag tone="accent">{BAND_TYPE_LABEL[x.bandType] ?? x.bandType}</Tag>}{x.skill && <Tag>{SKILL_TYPE_LABEL[x.skill.type] ?? x.skill.type}</Tag>}{x.inactiveModeIds.length > 0 && <Tag tone="warn">部分模式禁用</Tag>}</span>}
       />
+      <EntityChange season={season} id={x.id} at={(s) => href.strat(s, x.id)} />
       <div className="grid gap-3 lg:grid-cols-[1fr_20rem] lg:items-start">
         <Panel title="效果" code="EFF"><GameText text={x.effect} className="text-sm" /></Panel>
         <Panel title="基本信息" code="INFO">

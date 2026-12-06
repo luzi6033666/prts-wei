@@ -1,4 +1,5 @@
 import { Thumb } from '@/components/Thumb';
+import EntityChange from '@/components/EntityChange';
 import { assetPath } from '@/lib/assets';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -147,6 +148,7 @@ export default async function Page({ params }: P) {
         title={<span className="flex items-center gap-3"><Thumb season={season} kind="equip" id={e.id} size={56} className="cut-sm border border-line2" /><span>{e.name}</span></span>}
         sub={<span className="flex flex-wrap gap-2"><Tag tone="accent">{tierLabel(e.tier)} 阶</Tag><Tag>售价 {e.price ?? '未知'}</Tag>{e.hideInShop && <Tag tone="yellow">商店隐藏</Tag>}{(fuseWith || fuseResult) && <Tag tone="accent">可合成</Tag>}</span>}
       />
+      <EntityChange season={season} id={e.id} at={(s) => href.equip(s, e.id)} />
       <div className="grid gap-3 md:grid-cols-2">
         <Panel title="基础效果"><GameText text={e.effect.base} className="text-sm" /></Panel>
         <Panel title="进阶效果">{e.effect.advanced ? <GameText text={e.effect.advanced} className="text-sm" /> : <Missing reason="无单独进阶效果（PRTS 标注基础与进阶相同或不存在）" />}</Panel>

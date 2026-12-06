@@ -19,6 +19,8 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const shots = new Map(maps.map((m) => [m.id, assetPath(season, 'map', m.id + '_' + m.fields[0].index)]));
   const deviceKey = new Map(maps.flatMap((m) => m.fields.flatMap((f) => f.units)).filter((u) => u.name).map((u) => [u.name as string, u.key]));
   const sameWeight = new Set(maps.map((m) => m.weight)).size === 1;
+  const fieldCounts = [...new Set(maps.map((m) => m.fields.length))];
+  const fieldsText = fieldCounts.length === 1 ? ` ${fieldCounts[0]} 个` : '几个';
   return (
     <div>
       <PageHead kicker="MAP INDEX" title="地图一览"
@@ -45,7 +47,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
           </a>
         ))}
       </div>
-      <p className="mt-4 text-xs text-dim">每局按权重从这个模式的候选战场里抽一张（{sameWeight ? `目前每张权重都是 ${maps[0].weight}` : '各张权重不同，卡片上标了各自的权重'}）。每张战场的 3 个场地各在什么情况下用，游戏数据里没写，未知。</p>
+      <p className="mt-4 text-xs text-dim">每局按权重从这个模式的候选战场里抽一张（{sameWeight ? `目前每张权重都是 ${maps[0].weight}` : '各张权重不同，卡片上标了各自的权重'}）。每张战场的{fieldsText}场地各在什么情况下用，游戏数据里没写，未知。</p>
     </div>
   );
 }

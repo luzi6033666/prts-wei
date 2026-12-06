@@ -126,7 +126,7 @@ export default function SeasonHome({ season }: { season: string }) {
         <section className="sec" id="home-maps">
           <div className="sec-h">
             <h2>本季战场</h2>
-            <small>{maps.length} 张战场，每张 3 个场地 · 游戏内画面，图源 PRTS</small>
+            <small>{maps.length} 张战场{new Set(maps.map((m) => m.fields.length)).size === 1 ? `，每张 ${maps[0].fields.length} 个场地` : ''} · 游戏内画面，图源 PRTS</small>
             <Link href={'/' + season + '/maps/'} className="lnk ml-auto text-sm">全部地图 →</Link>
           </div>
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4">

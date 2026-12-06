@@ -1,4 +1,5 @@
 import { assetPath } from '@/lib/assets';
+import EntityChange from '@/components/EntityChange';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -181,6 +182,7 @@ export default async function Page({ params }: P) {
         sub={<span className="flex flex-wrap items-center gap-2"><TierBadge tier={o.tier} /><Rarity r={o.rarity} /><ProfBadge prof={o.profession} name={o.professionName} />{o.trait.type && <Tag tone="accent">{o.trait.type}</Tag>}{o.isSpecial && <Tag tone="yellow" title="由策略或盟约生成的特殊单位，不在商店中出现">特殊单位</Tag>}{o.bondIds.map((b) => { const bb = r.bond.get(b); return bb ? <BondChip key={b} season={season} id={b} name={bb.name} kind={bb.kind} /> : null; })}</span>}
         right={<Link href={'/' + season + '/graph/?focus=' + encodeURIComponent(o.id)} className="border border-line2 px-2 py-1 text-xs hover:border-accent hover:text-accent">在关系图中查看 →</Link>}
       />
+      <EntityChange season={season} id={o.id} at={(s) => href.op(s, o.id)} />
       <div className="grid gap-3 md:grid-cols-2">
         <Panel title="卫戍协议特质 · 普通态"><GameText text={o.trait.base} className="text-sm" /></Panel>
         <Panel title="卫戍协议特质 · 精锐态">{o.trait.eliteSameAsBase ? <div className="text-sm"><GameText text={o.trait.elite ?? o.trait.base} /><div className="mt-1 text-[11px] text-dim">精锐特质与普通特质相同（解包确认）</div></div> : <GameText text={o.trait.elite} className="text-sm" />}</Panel>
