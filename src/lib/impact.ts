@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadSeason } from './data';
+import { loadDerived } from './derived';
 import { eraOfItem, type ItemEra } from './eras';
 import { hasUpdate } from './versions';
 import { getView } from './view';
@@ -219,4 +220,36 @@ export function impactBrief(season: string, x: unknown, era?: ItemEra): string[]
 export function leftRoster(season: string): Map<string, string> {
   const still = new Set(loadSeason(season).operators.map((o) => o.name));   // an id the update renumbered is not gone
   return new Map((loadChanges(season)?.kinds.operators?.removed ?? []).filter((o) => !still.has(o.name)).map((o) => [o.name, o.id]));
+}
+
+/* ---------- engine output before the update (工具 pages: what moved) ---------- */
+
+/** the archived version the latest update is measured against (changes.json `old`); null when the season has none */
+export function previousVersion(season: string): string | null {
+  return loadChanges(season)?.old ?? null;
+}
+
+/** what the latest update removed (operators, bonds, strategies, equipment): id -> name and kind. A shared link into
+ *  the current version can still name one of them. */
+export function removedIds(season: string): Record<string, { name: string; kind: 'op' | 'bond' | 'strat' | 'equip' }> {
+  const c = loadChanges(season);
+  const K: Record<string, 'op' | 'bond' | 'strat' | 'equip'> = { operators: 'op', bonds: 'bond', strategies: 'strat', equipment: 'equip' };
+  return Object.fromEntries(Object.entries(K).flatMap(([k, kind]) => (c?.kinds[k]?.removed ?? []).map((e) => [e.id, { name: e.name, kind }])));
+}
+
+export const pairKey = (a: string, b: string) => [a, b].sort().join('+');
+
+/** grade and score of each bond pair in the version before the latest update, by pairKey; null without one */
+export function priorPairs(season: string): Map<string, { grade: string; score: number }> | null {
+  const old = previousVersion(season);
+  const der = old ? loadDerived(old) : null;
+  return der ? new Map(der.pairs.map((p) => [pairKey(p.a, p.b), { grade: p.grade, score: p.score }])) : null;
+}
+
+/** each stacker's layers in the version before the latest update, by `${bondId}|${opId}`; null without one */
+export function priorStackers(season: string): Map<string, { typical: number; oneShot: number }> | null {
+  const old = previousVersion(season);
+  const der = old ? loadDerived(old) : null;
+  if (!der) return null;
+  return new Map(Object.entries(der.bonds).flatMap(([bondId, g]) => (g.stackers ?? []).map((x) => [`${bondId}|${x.opId}`, { typical: x.typical, oneShot: x.oneShot }] as const)));
 }

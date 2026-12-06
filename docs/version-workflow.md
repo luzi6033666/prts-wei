@@ -68,6 +68,7 @@ cron 每 2 小时跑一次：
 - 只对调整前写的条目（按发帖日期，`eraOfItem` 不是 current）显示。列表里每条下面一行“用到 12.02 调整改过的：…”（`UpdateImpactLine`），详情页一个框列全（`UpdateImpact`），页顶的 `PreUpdateNote` 传 `impact` 后会多一句“其中 N 个用到了调整改过的…”。
 - 图鉴页（盟约、干员、策略、装备、领袖和敌人、地图）顶上由 `EntityChange` 写明这次调整改了这一项什么（`entityChange`），并链到存档里调整前的同一页；新加入的写“这次调整新加入”。存档页的“看现行版本”遇到现行版本已经没有的条目（暂离的干员、不再出现的敌人），改链到列表并说明。`ui_worktree.sh check` 构建后跑 `scripts/build/check_links.py`，站内链接和图片指向不存在的页面就失败。
 - 开局流程和挑指令引用同一批社区内容，标注和攻略页一致：大盟约卡片和“一般叠”标调整前并列出改动，流派行带 `VersionChip` 和 `ImpactLine`（`lib/start.ts` 的 `archetypeNotes`，挑指令经 `/ban-data` 拿到同一份），最终阵容里调整后暂离的干员按名字划掉（`leftRoster`，道中运营的阵容只写名字，`impactOf` 看不到）。`tests/start-impact.test.ts` 和 e2e 核对两边一致。
+- 工具页（计算器、组合评分、叠层排行、关系图）每次构建都按现行数据重算，不会过时；另外写明调整动了什么：组合评分每组标出调整前的评级（`/derived-data` 的 `pg`/`ps`），可只看评级变了的（`?moved=1`）；叠层排行划掉调整前的层数、调整后才叠的标“新”；关系图的 `?focus=` 指向调整移除的干员时说明并链到调整前的关系图。旧数值都读存档版本自己的引擎输出（`priorPairs`、`priorStackers`），`tests/tools-impact.test.ts` 核对。
 - 现在接了的地方：多盟约流派列表和详情、社区流派列表和详情、道中运营列表和详情、大盟约 × 小盟约总览，盟约页和策略页里嵌的社区流派、打法变种、社区评价、叠层搭配，计算器运营规划里的经济说法（标“调整前”）。
 
 ## 人工核对（waiting-review 之后）

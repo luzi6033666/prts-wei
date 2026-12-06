@@ -8,7 +8,12 @@ export type GType = 'bond' | 'op' | 'strat' | 'equip';
 /** img: thumbnail path for operators, strategies and equipment (set on the server from the asset manifest) */
 export interface GNode { n: string; t: GType; k?: string; tier?: number; img?: string }
 export interface GGroup { label: string; ids: string[]; w?: number[] }
-export interface GraphData { nodes: Record<string, GNode>; adj: Record<string, GGroup[]>; defaultFocus: string }
+export interface GraphData {
+  nodes: Record<string, GNode>; adj: Record<string, GGroup[]>; defaultFocus: string;
+  /** what the latest update removed, for a shared ?focus= that no longer resolves: id -> name, kind; with the update's
+   *  label and the version before it (whose graph still has them) */
+  gone?: { label: string; prev: string; ids: Record<string, { name: string; kind: GType }> };
+}
 
 const TYPE_LABEL: Record<GType, string> = { bond: '盟约', op: '干员', strat: '策略', equip: '装备' };
 const TYPE_COLOR: Record<GType, string> = { bond: 'var(--color-accent)', op: 'var(--color-dim)', strat: 'var(--color-accent2)', equip: 'var(--color-conf-d)' };
@@ -20,13 +25,16 @@ const W = 1000, H = 720, CX = 500, CY = 360;
 export default function GraphExplorer({ season, data }: { season: string; data: GraphData }) {
   const [focus, setFocus] = useState(data.defaultFocus);
   const [hover, setHover] = useState<string | null>(null);
+  const [missing, setMissing] = useState<string | null>(null);   // a ?focus= the latest update removed
   useEffect(() => {
     const f = new URLSearchParams(window.location.search).get('focus');
     if (f && data.nodes[f]) setFocus(f);
-  }, [data.nodes]);
+    else if (f && data.gone?.ids[f]) setMissing(f);
+  }, [data.nodes, data.gone]);
   const go = (id: string) => {
     if (!data.nodes[id]) return;
     setFocus(id);
+    setMissing(null);
     const u = new URL(window.location.href);
     u.searchParams.set('focus', id);
     window.history.replaceState(null, '', u.toString());
@@ -73,8 +81,15 @@ export default function GraphExplorer({ season, data }: { season: string; data: 
     : nd.img ? <img src={nd.img} alt="" loading="lazy" className="th" style={size !== 20 ? { width: size, height: size } : undefined} /> : null);
   const pct = (v: number, of: number) => (v / of) * 100 + '%';
 
+  const gone = missing && data.gone ? data.gone.ids[missing] : null;
   return (
     <div>
+      {gone && (
+        <p id="graph-gone" className="mb-3 rounded-[var(--r-lg)] border-l-2 border-warn bg-warn/5 px-3 py-2 text-sm text-ink">
+          {TYPE_LABEL[gone.kind]}{gone.name}在 {data.gone!.label}后{gone.kind === 'op' ? '暂离' : '移除'}了，现在的关系图里没有。下面显示的是默认中心。
+          <a className="lnk ml-1" href={`/${data.gone!.prev}/graph/?focus=${encodeURIComponent(missing!)}`}>看调整前的关系图 →</a>
+        </p>
+      )}
       <div className="mb-3 flex flex-col gap-2 rounded-[var(--r-lg)] border border-line bg-panel p-3 md:flex-row md:flex-wrap md:items-center md:gap-4">
         {(['bond', 'op', 'strat', 'equip'] as GType[]).map((t) => (
           <label key={t} className="flex items-center gap-1.5 text-xs text-muted">

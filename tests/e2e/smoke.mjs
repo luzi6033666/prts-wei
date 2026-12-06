@@ -236,6 +236,32 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   await page.locator('#combos-pick button').last().click();
   if ((await page.locator('#combos-partners li[id]').count()) < 10) fail(tag, 'combos', 'picking a bond did not list its partners');
   if (!new URL(page.url()).searchParams.get('bond')) fail(tag, 'combos', 'picked bond not mirrored into the URL');
+  // after a balance update: the pairs whose grade changed are marked and can be listed alone (?moved=1)
+  {
+    const pj = await (await fetch(BASE + '/derived-data/regulation-s1/pairs.json')).json();
+    const nMoved = pj.pairs.filter((p) => p.pg).length;
+    if (pj.update && nMoved) {
+      await page.goto(BASE + '/regulation-s1/guides/combos/?moved=1', { waitUntil: 'networkidle' });
+      const rows = await page.locator('main li[id]').evaluateAll((els) => els.map((e) => !!e.querySelector('[data-prev-grade]')));
+      if (!rows.length || rows.some((x) => !x)) fail(tag, 'combos', 'moved filter lists pairs without their old grade');
+      if (!(await page.locator('#combos-moved').innerText()).includes('评级变了 ' + nMoved)) fail(tag, 'combos', 'moved count is not ' + nMoved);
+    }
+    // 叠层排行: a changed number shows the old one struck through, or 新
+    await page.goto(BASE + '/regulation-s1/guides/stacking/', { waitUntil: 'networkidle' });
+    const prevs = await page.locator('[data-prev]').evaluateAll((els) => els.map((e) => [e.getAttribute('data-prev'), !!e.querySelector('s'), (e.textContent || '').includes('新')]));
+    if (pj.update && !prevs.length) fail(tag, 'stacking', 'no old stacking numbers shown after an update');
+    for (const [v, struck, isNew] of prevs) if (v === 'new' ? !isNew : !struck) fail(tag, 'stacking', 'old number not shown for ' + v);
+    // 关系图: a shared link to something the update removed says so and points to the old graph
+    const chP = path.join('data', 'derived', 'regulation-s1', 'changes.json');
+    const ch = fs.existsSync(chP) ? JSON.parse(fs.readFileSync(chP, 'utf8')) : null;
+    const goneOp = ch?.new === 'regulation-s1' ? ch.kinds.operators?.removed?.[0] : null;
+    if (goneOp) {
+      await page.goto(BASE + '/regulation-s1/graph/?focus=' + goneOp.id, { waitUntil: 'networkidle' });
+      const note = page.locator('#graph-gone');
+      if (!(await note.isVisible().catch(() => false)) || !(await note.innerText()).includes(goneOp.name)) fail(tag, 'graph', 'no note for removed ' + goneOp.id);
+      else if ((await note.locator('a').getAttribute('href')) !== '/' + ch.old + '/graph/?focus=' + goneOp.id) fail(tag, 'graph', 'removed focus does not link to the old graph');
+    }
+  }
   // guides hub: a directory, not a second copy of the ranking pages
   await page.goto(BASE + '/regulation-s1/guides/', { waitUntil: 'networkidle' });
   if ((await page.locator('#guide-research-entries a').count()) < 5) fail(tag, 'guides', 'directory entries missing');

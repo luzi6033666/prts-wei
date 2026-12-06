@@ -20,13 +20,15 @@ export default function CombosBrowser({ season }: { season: string }) {
   const [grade, setGrade] = useState('');
   const [bond, setBond] = useState('');
   const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [moved, setMoved] = useState(false);   // only the pairs whose grade the latest update changed
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const g = p.get('grade');
     const b = p.get('bond'); if (b) setBond(b.startsWith('bond.') ? b : 'bond.' + b);
     // nothing asked for: open on the best grade rather than all six lists (about 13 screens on a phone)
-    if (g && ORDER.includes(g)) setGrade(g); else if (!b) setGrade('S');
+    const m = p.get('moved') === '1'; setMoved(m);
+    if (g && ORDER.includes(g)) setGrade(g); else if (!b && !m) setGrade('S');
     fetch('/derived-data/' + season + '/pairs.json')
       .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json() as Promise<PairsFile>; })
       .then(setData)
@@ -37,16 +39,19 @@ export default function CombosBrowser({ season }: { season: string }) {
     const p = new URLSearchParams();
     if (bond) p.set('bond', bond.slice(5));
     if (grade) p.set('grade', grade);
+    if (moved) p.set('moved', '1');
     const s = p.toString();
     window.history.replaceState(null, '', window.location.pathname + (s ? '?' + s : '') + window.location.hash);
-  }, [data, bond, grade]);
+  }, [data, bond, grade, moved]);
 
   const bonds = useMemo(() => (data ? Object.entries(data.bonds).sort((a, b) => (a[1].k === b[1].k ? 0 : a[1].k === 'core' ? -1 : 1)) : []), [data]);
   if (err) return <p className="text-sm text-warn">组合数据加载失败：{err}</p>;
   if (!data) return <p className="text-sm text-muted">正在加载组合数据…</p>;
 
   const chip = (id: string) => { const b = data.bonds[id]; return b ? <BondChip season={season} id={id} name={b.n} kind={b.k} /> : <span className="num">{id}</span>; };
-  const withBond = (p: Pair) => !bond || p.a === bond || p.b === bond;
+  const withBond = (p: Pair) => (!bond || p.a === bond || p.b === bond) && (!moved || !!p.pg);
+  const nMoved = data.pairs.filter((p) => p.pg && (!bond || p.a === bond || p.b === bond)).length;
+  const was = (p: Pair) => (p.pg === 'new' ? `${data.update}后新出现` : `${data.update}前 ${data.grades[p.pg!] ?? p.pg}`);
   const list = data.pairs.filter((p) => (!grade || p.g === grade) && withBond(p));
   const counts = Object.fromEntries(ORDER.map((g) => [g, data.pairs.filter((p) => p.g === g && withBond(p)).length]));
   const picked = bond ? data.bonds[bond] : undefined;
@@ -60,6 +65,7 @@ export default function CombosBrowser({ season }: { season: string }) {
         {picked ? chip(p.a === bond ? p.b : p.a) : <>{chip(p.a)}<span className="text-muted">+</span>{chip(p.b)}</>}
         <span className={TONE[p.g] ?? 'tg'}>{data.grades[p.g]}</span>
         <span className="num text-muted">评分 {p.s.toFixed(1)}</span>
+        {p.pg && data.update && <span className="text-[11px] text-dim" data-prev-grade={p.pg} title={p.ps !== undefined ? `${data.update}前评分 ${p.ps.toFixed(1)}` : undefined}>{was(p)}</span>}
         {!picked && <a href={href.bond(season, p.a) + '#analysis'} className="lnk ml-auto">核心盟约玩法 →</a>}
       </div>
       {(p.r.length > 0 || p.c.length > 0) && <ul className="mt-2 list-disc space-y-0.5 pl-4 text-muted">{p.r.map((x, i) => <li key={i}>{x}</li>)}{p.c.map((x, i) => <li key={'c' + i} className="text-warn">{x}</li>)}</ul>}
@@ -99,6 +105,10 @@ export default function CombosBrowser({ season }: { season: string }) {
       <FilterBar>
         <Select label="盟约" value={bond} onChange={pick} options={[{ v: '', label: '不限' }, ...bonds.map(([id, b]) => ({ v: id, label: (b.k === 'core' ? '核心·' : '附加·') + b.n }))]} />
         <Seg label="分级" value={grade} onChange={setGrade} options={[{ v: '', label: '全部' }, ...ORDER.filter((g) => counts[g]).map((g) => ({ v: g, label: data.grades[g] + ' ' + counts[g] }))]} />
+        {data.update && (nMoved > 0 || moved) && (
+          <span id="combos-moved"><Seg label={data.update} value={moved ? 'moved' : ''} onChange={(v) => { setMoved(v === 'moved'); if (v === 'moved') setGrade(''); }}
+            options={[{ v: '', label: '全部' }, { v: 'moved', label: '评级变了 ' + nMoved, title: `只看${data.update}后评级变了的组合` }]} /></span>
+        )}
       </FilterBar>
       {picked ? (
         <section className="mt-6" id="combos-partners">

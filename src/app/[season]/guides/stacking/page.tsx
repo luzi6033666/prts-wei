@@ -7,6 +7,8 @@ import { BondChip } from '@/components/BondChip';
 import { PageHead, Missing, TableWrap } from '@/components/ui';
 import { EngineNote } from '@/components/analysis/common';
 import { ASSUMPTION_LABELS } from '@/engine/assumptions';
+import { updateLabel } from '@/lib/eras';
+import { priorStackers } from '@/lib/impact';
 
 export const metadata: Metadata = { title: '盟约叠层攻略' };
 
@@ -19,9 +21,13 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   if (!der) return <div><PageHead kicker="STACKING" title="盟约叠层攻略" /><Missing reason="历史版本不提供攻略分析" /></div>;
   const { d, r } = getView(season);
   const bonds = [...d.bonds].sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'core' ? -1 : 1));
+  // the same number before the latest update, when it differs (struck through), or 新 when the operator did not stack this bond then
+  const prior = priorStackers(season);
+  const label = prior ? updateLabel(season) : null;
+  const shown = (x: { typical: number; oneShot: number }) => (x.typical ? fmt(x.typical) : fmt(x.oneShot) + ' 一次性');
   return (
     <div>
-      <PageHead kicker="STACKING · 叠层研究" title="盟约叠层攻略" sub="每个盟约有几名干员能叠层，按典型的每回合层数排出前 5（一次性层数也折算进来）。保底、上限和可靠性在各盟约页的「玩法」里。" />
+      <PageHead kicker="STACKING · 叠层研究" title="盟约叠层攻略" sub={'每个盟约有几名干员能叠层，按典型的每回合层数排出前 5（一次性层数也折算进来）。保底、上限和可靠性在各盟约页的「玩法」里。' + (label ? `划掉的数字是${label}前的，标“新”的是调整后才给这个盟约叠层。` : '')} />
       <EngineNote />
       <details className="mb-4 rounded-[var(--r-lg)] border border-line bg-panel p-3 text-xs text-muted">
         <summary className="cursor-pointer text-accent">本页使用的假设（非游戏数据，可在计算器中调整）</summary>
@@ -44,10 +50,14 @@ export default async function Page({ params }: { params: Promise<{ season: strin
                         {top.map((x) => {
                           const o = r.op.get(x.opId);
                           const v = x.typical ? fmt(x.typical) : fmt(x.oneShot);
+                          const was = label ? prior!.get(b.id + '|' + x.opId) : undefined;
+                          const moved = !!label && (!was || shown(was) !== shown(x));
                           return (
                             <a key={x.opId} href={href.op(season, x.opId)} className={'chip pl-0 hover:border-line2 hover:text-accent' + (x.isMember ? '' : ' border-dashed')}
-                              title={(o?.name ?? x.opId) + '：' + (x.typical ? '典型每回合 ' + v + ' 层' : '一次性 ' + v + ' 层') + (x.isMember ? '' : '；不是这个盟约的成员，从外部给它叠层')}>
+                              data-prev={moved ? (was ? shown(was) : 'new') : undefined}
+                              title={(o?.name ?? x.opId) + '：' + (x.typical ? '典型每回合 ' + v + ' 层' : '一次性 ' + v + ' 层') + (x.isMember ? '' : '；不是这个盟约的成员，从外部给它叠层') + (moved ? `；${label}前` + (was ? (was.typical ? '典型每回合 ' + fmt(was.typical) : '一次性 ' + fmt(was.oneShot)) + ' 层' : '不给这个盟约叠层') : '')}>
                               <Thumb season={season} kind="op" id={x.opId} /><small>{tierLabel(x.tier)}</small>{o?.name ?? x.opId}
+                              {moved && (was ? <s className="num text-dim">{was.typical ? fmt(was.typical) : fmt(was.oneShot)}</s> : <small className="text-warn">新</small>)}
                               <span className="num font-semibold text-accent2">{v}</span>{!x.typical && <small>一次性</small>}{!x.isMember && <small>外部</small>}
                             </a>
                           );

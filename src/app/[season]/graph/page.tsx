@@ -3,6 +3,8 @@ import GraphExplorer, { type GGroup, type GNode, type GraphData } from '@/compon
 import { PageHead } from '@/components/ui';
 import { assetPath } from '@/lib/assets';
 import { getView, seasonParams, stackedBondIds } from '@/lib/view';
+import { updateLabel } from '@/lib/eras';
+import { previousVersion, removedIds } from '@/lib/impact';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
@@ -54,7 +56,9 @@ function buildGraph(season: string): GraphData {
     ];
   }
   const first = d.bonds.find((b) => b.kind === 'core') ?? d.bonds[0];
-  return { nodes, adj, defaultFocus: first.id };
+  const prev = previousVersion(season), label = updateLabel(season);
+  const ids = Object.fromEntries(Object.entries(removedIds(season)).filter(([id]) => !nodes[id]));
+  return { nodes, adj, defaultFocus: first.id, ...(prev && label && Object.keys(ids).length ? { gone: { label, prev, ids } } : {}) };
 }
 
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
