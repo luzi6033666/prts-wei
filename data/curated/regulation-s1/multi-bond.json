@@ -4,9 +4,9 @@
   "from": "updates.json claims + raw/community/multi_bond/agy_archetypes.json (claude-sonnet-4-6, 2026-11-21)",
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
-   "bond": 22,
-   "strategy": 9,
-   "noClaims": 53,
+   "bond": 26,
+   "strategy": 8,
+   "noClaims": 56,
    "conversion": 1
   }
  },
@@ -7679,6 +7679,71 @@
    ]
   },
   {
+   "id": "multi.preci_skillful_visi.band_limit",
+   "name": "坚雷精灵远见",
+   "aliases": [],
+   "bondIds": [
+    "bond.visiShip",
+    "bond.preciShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": "strat.band_limit",
+   "conversions": [
+    {
+     "op": "ew",
+     "opId": null,
+     "bondId": "bond.arcaneShip",
+     "quote": "ew（二技能转奥数）",
+     "postId": "skland:6547790"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skland:6547790",
+     "url": "https://www.skland.com/article?id=6547790",
+     "title": "新版本卫戍协议强势玩法分享",
+     "author": "那个谁ngs",
+     "date": "2026-12-07",
+     "platform": "森空岛",
+     "type": "ban",
+     "statement": "坚雷策略强度高且经济极好，魔王兔被ban时仍可玩，但前提是空弦和华法琳不被ban。",
+     "quote": "独断万古的坚雷【魔王兔ban了可以玩，但是空闲和ffo必须在外边"
+    },
+    {
+     "postId": "skland:6547790",
+     "url": "https://www.skland.com/article?id=6547790",
+     "title": "新版本卫戍协议强势玩法分享",
+     "author": "那个谁ngs",
+     "date": "2026-12-07",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "坚雷1-2回合抓陨星开灵巧，用策略技能点陨星快速叠灵巧并找灵巧手套。",
+     "quote": "1-2回合抓陨星并且开灵巧依靠策略技能点陨星快速上灵巧层数，并想方设法找灵巧手套"
+    },
+    {
+     "postId": "skland:6547790",
+     "url": "https://www.skland.com/article?id=6547790",
+     "title": "新版本卫戍协议强势玩法分享",
+     "author": "那个谁ngs",
+     "date": "2026-12-07",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "坚雷优质终端有二技能转奥数的维什戴尔、莫菲丝、金罗哥和二技能霍尔海雅，有银灰时可叠谢拉格。",
+     "quote": "优质终端，ew（二技能转奥数），莫菲斯，金罗哥，有银灰情况下可以叠谢拉格，雅雅二技能hit数超高也是优秀的精准奥数终端"
+    }
+   ],
+   "evidence": [
+    "坚雷精灵远见：流派名「坚雷精灵远见」对应策略「正直教官」（发起人坚雷）及精准、灵巧、远见，且[skland:6547790]原文提到「独断万古的坚雷」「开灵巧」以及「精准奥数终端」（有银灰时可叠谢拉格属条件可选未计入）。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6547790",
+     "ref": "skland:6547790"
+    }
+   ]
+  },
+  {
    "id": "multi.preci_skillful_stead.band_damaztic",
    "name": "大变精灵坚",
    "aliases": [],
@@ -8516,6 +8581,53 @@
     {
      "sourceId": "src-skland-6543775",
      "ref": "skland:6543775"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_lethania_preci_siracusa.band_jesica",
+   "name": "四本杰西叙莱",
+   "aliases": [],
+   "bondIds": [
+    "bond.siracusaShip",
+    "bond.lethaniaShip",
+    "bond.preciShip",
+    "bond.arcaneShip"
+   ],
+   "strategyId": "strat.band_jesica",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skimg2:6543427_0",
+     "url": "https://www.skland.com/article?id=6543427",
+     "title": "四杰徐莱（卫戍攻略）（图片 AI 转录）",
+     "author": "蚀影龙芯",
+     "date": "2026-12-05",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "四本杰西叙莱要求开局有精准、奥术、叙拉古、莱塔尼亚四个盟约，策略选择杰西卡。",
+     "quote": "开局环境需要具备精准，奥术，叙拉古，莱塔尼亚这四个盟约，其次策略选择杰西卡"
+    },
+    {
+     "postId": "skimg2:6543427_0",
+     "url": "https://www.skland.com/article?id=6543427",
+     "title": "四杰徐莱（卫戍攻略）（图片 AI 转录）",
+     "author": "蚀影龙芯",
+     "date": "2026-12-05",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "无转职球时艾雅法拉带菜鼓与萨茶，有转职球时带转职球配精准镜或叙拉古西装。",
+     "quote": "没有转职球仅需要给法羊带菜鼓和萨茶，有转职球给法羊带转职球和精准镜（吃到加攻）/叙拉古西装（吃到加攻速"
+    }
+   ],
+   "evidence": [
+    "四本杰西叙莱：流派名含「杰西」「叙莱」，且[skimg2:6543427_0]原文明确提到「需要具备精准，奥术，叙拉古，莱塔尼亚这四个盟约」以及「策略选择杰西卡」（对应「集结指示」）。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6543427",
+     "ref": "skimg2:6543427_0"
     }
    ]
   }
