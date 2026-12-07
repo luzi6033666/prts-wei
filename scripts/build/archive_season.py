@@ -8,6 +8,10 @@
 Copies, under the new id, exactly what the site showed: the built season data (data/seasons), the curated research
 (data/curated), the engine results (data/derived) and the artwork manifests (data/assets). Nothing is rebuilt:
 build_data.py never touches an archived season and only lists it in data/index.json from its season.json.
+
+    python3 scripts/build/archive_season.py --sources-only regulation-s1-1108 --source src-prts-record=src-prts-record-1108
+
+re-points source ids in an archive that exists already (a source the first run did not copy); nothing else changes.
 """
 import argparse, json, os, shutil, subprocess, sys
 
@@ -45,7 +49,36 @@ def dump(obj, p, like):
             f.write('\n')
 
 
+def repoint(archive, sources):
+    """re-point source ids in an existing archive's season data, curated research and engine results"""
+    if not os.path.isdir(os.path.join(DATA, 'seasons', archive)):
+        sys.exit(f'{archive} is not an archive here')
+    known = {s['id'] for s in load(os.path.join(DATA, 'sources.json'))}
+    missing = [v for v in sources.values() if v not in known]
+    if missing:
+        sys.exit('add these to data/sources.json first: ' + ', '.join(missing))
+    n = 0
+    for part in ('seasons', 'curated', 'derived'):
+        for dp, _, fn in os.walk(os.path.join(DATA, part, archive)):
+            for f in fn:
+                if f.endswith('.json'):
+                    p = os.path.join(dp, f)
+                    old = load(p)
+                    new = retag(old, archive, archive, sources)
+                    if new != old:
+                        dump(new, p, p)
+                        n += 1
+    print(f'{archive}: re-pointed {", ".join(f"{k} -> {v}" for k, v in sources.items())} in {n} files')
+
+
 def main():
+    if sys.argv[1:2] == ['--sources-only']:
+        ap = argparse.ArgumentParser()
+        ap.add_argument('--sources-only', dest='archive', required=True)
+        ap.add_argument('--source', action='append', required=True, metavar='OLD=NEW')
+        a = ap.parse_args()
+        repoint(a.archive, dict(x.split('=', 1) for x in a.source))
+        return
     ap = argparse.ArgumentParser()
     ap.add_argument('src'); ap.add_argument('dst')
     ap.add_argument('--label', required=True); ap.add_argument('--note', required=True)

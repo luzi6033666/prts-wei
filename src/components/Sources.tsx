@@ -1,5 +1,6 @@
 import type { Confidence } from '@/lib/schema';
 import { sourceMap } from '@/lib/view';
+import { cnDay, prtsPagesOf } from '@/lib/prts';
 import { Missing, Prov } from './ui';
 
 type SourceRef = { sourceId: string; ref?: string };
@@ -38,8 +39,10 @@ export function SourceList({ refs }: { refs: (SourceRef | string)[] }) {
     <ul className="space-y-1 text-xs">
       {[...groups.entries()].map(([id, subs]) => {
         const s = m.get(id);
-        const v = humanVersion(s?.version);
-        const tip = [s?.version, ...subs].filter(Boolean).join('\n');
+        // PRTS pages fetched one by one: the revision of the sub-page this entry comes from, not one date for the record
+        const pages = prtsPagesOf(id, subs);
+        const v = pages ? (pages.length ? [...new Set(pages.map((p) => cnDay(p.timestamp)))].sort().join('、') + ' 版' : null) : humanVersion(s?.version);
+        const tip = [...(pages?.length ? pages.map((p) => `${p.section} rev ${p.revid} · ${cnDay(p.timestamp)}`) : [s?.version]), ...subs].filter(Boolean).join('\n');
         return (
           <li key={id} className="flex flex-wrap items-center gap-x-2" title={tip || undefined} data-refs={subs.length || undefined}>
             {s?.grade === 'D' && <Prov k={id === 'src-lab-analysis' ? 'calc' : 'exp'} />}

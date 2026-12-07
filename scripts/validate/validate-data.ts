@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
+import { PRTS_SOURCE_PAGES } from '../../src/lib/prts';
 import { Bond, Operator, Strategy, Equipment, GameEvent, Mode, Season, SourceEntry, Boss, Enemy, EnemyTypeGroup, GameMap, DiyFile, AliasFile } from '../../src/lib/schema';
 
 const ROOT = process.cwd();
@@ -32,6 +33,20 @@ for (const s of fs.existsSync(path.join(DATA, 'curated')) ? fs.readdirSync(path.
   }
 }
 const ID_RX = /^(bond|op|strat|equip|mode|event)\.[A-Za-z0-9_#.-]+$/;
+
+// the PRTS entries must name the revision the build read (raw/prts_pages.json); scripts/research/fetch_prts.py re-pins
+// them whenever a page changes, so a mismatch means a hand edit or a fetch that bypassed it
+{
+  const pp = path.join(ROOT, 'raw', 'prts_pages.json');
+  const pages = fs.existsSync(pp) ? (JSON.parse(fs.readFileSync(pp, 'utf8')) as Record<string, { revid: number }>) : null;
+  for (const [id, names] of Object.entries(PRTS_SOURCE_PAGES)) {
+    const got = pages ? names.map((n) => pages[n]?.revid).filter((x): x is number => !!x) : [];
+    const s = sources.find((x) => x.id === id);
+    if (!got.length || !s) continue;
+    const newest = Math.max(...got);
+    if (!(s.version ?? '').startsWith(`rev ${newest} `)) add('error', index.current, 'source-stale', `data/sources.json ${id} is ${s.version ?? '(no version)'}, the build read rev ${newest}: run python3 scripts/research/fetch_prts.py`, id);
+  }
+}
 
 function schemaCheck<T>(season: string, label: string, schema: z.ZodType<T>, rows: unknown[]): T[] {
   const ok: T[] = [];

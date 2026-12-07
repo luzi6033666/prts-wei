@@ -43,7 +43,7 @@ export default function Page() {
           <div className="space-y-2">
             <h3 className="text-sm font-medium text-ink">① 特质组件解析</h3>
             <p>把干员特质、策略和装备效果拆成这些字段：触发时机、事件、目标盟约、层数、回合/每场上限、是否需激活、是否临时层数。</p>
-            <p>构建时与解包 blackboard 的 bond_add_count / max_add_count_per_battle 逐条比对，当前赛季 0 差异。</p>
+            <p>每次上线前都拿解析出的层数和上限，与解包 blackboard 的 bond_add_count / max_add_count_per_battle 逐条比对，游戏数据里的每个版本块都要对得上，否则不能上线。</p>
           </div>
           <div className="space-y-2">
             <h3 className="text-sm font-medium text-ink">② 叠层模型</h3>

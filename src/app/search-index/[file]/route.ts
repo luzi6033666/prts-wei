@@ -7,6 +7,9 @@ import type { AliasFile } from '@/lib/schema';
 import { getView, seasonIds } from '@/lib/view';
 import type { SearchDoc } from '@/lib/search';
 import { loadCommunity } from '@/components/analysis/community';
+import { eraOfItem, updateLabel } from '@/lib/eras';
+import { previousVersion, removedIds } from '@/lib/impact';
+import { href } from '@/lib/format';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -48,15 +51,29 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
       ...(p ?? {}), ...(al ? { al } : {}),
     };
   });
+  // what the latest update took out (矩、乌有 after 12.02) is still searched for: list it, linked to the version before
+  const label = updateLabel(season);
+  const prev = previousVersion(season);
+  const still = new Set([...d.operators, ...d.bonds, ...d.strategies, ...d.equipment].map((x) => x.name));   // a renumbered id is not gone
+  const gone: SearchDoc[] = !label || !prev ? [] : Object.entries(removedIds(season)).filter(([, e]) => !still.has(e.name)).map(([id, e]) => {
+    const p = py(e.name);
+    const im = e.kind === 'bond' ? null : assetPath(prev, e.kind, id);
+    return {
+      t: e.kind, id, n: e.name, s: `${label}后${e.kind === 'op' ? '暂离' : '移除'}了，链接是调整前的资料`, x: '', g: [], h: href[e.kind](prev, id),
+      ...(p ?? {}), ...(aliases.get(id) ? { al: aliases.get(id) } : {}), ...(im ? { im } : {}), gone: true,
+    };
+  });
   // community archetypes (grade D, data/curated/<season>/community.json); skipped when the file is absent
   const community: SearchDoc[] = (loadCommunity(season)?.items ?? []).map((it) => {
     const p = py(it.name);
+    const era = label ? eraOfItem(season, it.sources) : 'current';
+    const when = era === 'before' ? ` · ${label}前写的` : era === 'mixed' ? ` · 部分写于 ${label}前` : '';
     return {
-      t: 'community', id: it.id, n: it.name, s: '社区流派 · 玩家经验，没实测过',
+      t: 'community', id: it.id, n: it.name, s: '社区流派' + when + ' · 玩家经验，没实测过',
       x: [it.winCondition, ...(it.claims ?? [])].filter(Boolean).join('\n'), g: [],
       h: '/' + season + '/guides/community/#' + encodeURIComponent(it.id),
       ...(p ?? {}), ...(it.aliases?.length ? { al: it.aliases } : {}),
     };
   });
-  return Response.json([...docs, ...diyDocs, ...community]);
+  return Response.json([...docs, ...gone, ...diyDocs, ...community]);
 }

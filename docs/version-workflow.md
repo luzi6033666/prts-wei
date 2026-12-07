@@ -69,6 +69,7 @@ cron 每 2 小时跑一次：
 - 图鉴页（盟约、干员、策略、装备、领袖和敌人、地图）顶上由 `EntityChange` 写明这次调整改了这一项什么（`entityChange`），并链到存档里调整前的同一页；新加入的写“这次调整新加入”。存档页的“看现行版本”遇到现行版本已经没有的条目（暂离的干员、不再出现的敌人），改链到列表并说明。`ui_worktree.sh check` 构建后跑 `scripts/build/check_links.py`，站内链接和图片指向不存在的页面就失败。
 - 开局流程和挑指令引用同一批社区内容，标注和攻略页一致：大盟约卡片和“一般叠”标调整前并列出改动，流派行带 `VersionChip` 和 `ImpactLine`（`lib/start.ts` 的 `archetypeNotes`，挑指令经 `/ban-data` 拿到同一份），最终阵容里调整后暂离的干员按名字划掉（`leftRoster`，道中运营的阵容只写名字，`impactOf` 看不到）。`tests/start-impact.test.ts` 和 e2e 核对两边一致。
 - 工具页（计算器、组合评分、叠层排行、关系图）每次构建都按现行数据重算，不会过时；另外写明调整动了什么：组合评分每组标出调整前的评级（`/derived-data` 的 `pg`/`ps`），可只看评级变了的（`?moved=1`）；叠层排行划掉调整前的层数、调整后才叠的标“新”；关系图的 `?focus=` 指向调整移除的干员时说明并链到调整前的关系图。旧数值都读存档版本自己的引擎输出（`priorPairs`、`priorStackers`），`tests/tools-impact.test.ts` 核对。
+- 其他页面：PRTS 盟约记录拆成子页面后，`scripts/research/fetch_prts.py` 在页面有变化时把 `data/sources.json` 的 `src-prts-record` / `src-prts-battlefield` 改成实际抓到的最新修订（`refresh.sh` 一并提交，失败一并回滚），`validate-data.ts` 的 `source-stale` 拦截两者不一致；`build_data.py` 引用 PRTS 时写明子页面，条目页的“来源”显示该子页面自己的修订日期，来源页列出每个子页面的修订并标出调整后还没改过的（`src/lib/prts.ts`）。存档时 `version_update.py` 把解包和 PRTS 两类来源都复制一份给存档（`ARCHIVED_SOURCES`），存档继续引用它建成时的修订；已有存档补漏用 `archive_season.py --sources-only`。搜索里调整后暂离或移除的条目仍能搜到，标明并链到调整前的版本；社区流派标“调整前写的”。社区对策略的评价页逐条标调整前，并写明这次改了哪个策略。方法页“解析结果和解包参数一致”由 `test_traits.py` 的 `BlackboardAgreement` 每次检查时核对每个版本块。`tests/other-impact.test.ts` 和 e2e 核对。
 - 现在接了的地方：多盟约流派列表和详情、社区流派列表和详情、道中运营列表和详情、大盟约 × 小盟约总览，盟约页和策略页里嵌的社区流派、打法变种、社区评价、叠层搭配，计算器运营规划里的经济说法（标“调整前”）。
 
 ## 人工核对（waiting-review 之后）

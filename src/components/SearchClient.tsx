@@ -105,7 +105,7 @@ export default function SearchClient({ seasons, current, tags }: { seasons: { id
                   <Link href={h.doc.h} className="block px-3 py-2.5 hover:bg-panel2">
                     <div className="flex flex-wrap items-baseline gap-2">
                       {/* eslint-disable-next-line @next/next/no-img-element */}{h.doc.im && <img src={h.doc.im} alt="" loading="lazy" className="th self-center" />}{h.doc.t === 'bond' && <BondBlock id={h.doc.id} name={h.doc.n} kind={h.doc.s.startsWith('核心') ? 'core' : 'additional'} size={20} />}<span className="font-medium text-ink">{h.doc.n}</span>
-                      <span className="text-[11px] text-muted">{h.doc.s}</span>
+                      <span className={'text-[11px] ' + (h.doc.gone ? 'text-warn' : 'text-muted')} data-gone={h.doc.gone ? 1 : undefined}>{h.doc.s}</span>
                       {h.doc.al && <span className="text-[11px] text-dim">别名 {h.doc.al.join('、')}</span>}
                       {h.doc.g.map((g) => <span key={g} className={'tg ' + (sel.includes(g) ? 'a' : '')}>{g}</span>)}
                     </div>

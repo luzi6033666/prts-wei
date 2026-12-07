@@ -30,7 +30,7 @@
           "ref": "bond.indomShip"
         },
         {
-          "sourceId": "src-prts-record",
+          "sourceId": "src-prts-record-1108",
           "ref": "bond.indomShip"
         }
       ]
@@ -56,7 +56,7 @@
           "ref": "bond.miraShip"
         },
         {
-          "sourceId": "src-prts-record",
+          "sourceId": "src-prts-record-1108",
           "ref": "bond.miraShip"
         }
       ]
@@ -109,7 +109,7 @@
           "ref": "op.char_618_acrbot"
         },
         {
-          "sourceId": "src-prts-record",
+          "sourceId": "src-prts-record-1108",
           "ref": "op.char_618_acrbot"
         },
         {
@@ -117,7 +117,7 @@
           "ref": "strat.band_mech"
         },
         {
-          "sourceId": "src-prts-record",
+          "sourceId": "src-prts-record-1108",
           "ref": "strat.band_mech"
         }
       ]

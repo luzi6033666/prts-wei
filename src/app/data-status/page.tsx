@@ -27,6 +27,8 @@ function pendingRows(season: string): { item: string; status: string }[] {
   const evSingle = d.events.filter((e) => !e.crossVerified).map((e) => e.name);
   const icons = (k: AssetKind) => assetIds(season, k).length;
   const archive = archivesOf(season)[0];
+  const nFields = new Set((d.maps ?? []).map((m) => m.fields.length));
+  const fieldsPer = nFields.size === 1 ? [...nFields][0] : null;
   return [
     { item: '干员原本的技能与模组（character_table / skill_table / uniequip_table）', status: `已完成。${d.operators.length} 名干员都有默认技能（普通 / 精锐，gameSkill.base / elite）和模组字段（gameSkill.module）${noModule.length ? `；${noModule.join('、')}在解包数据里本来就没有模组` : ''}。见干员页「干员原本技能」。` },
     ...(diy ? [{ item: '自选（DIY）可选干员名单', status: `已完成。${diy.slots.length} 个槽位、${diy.candidates.length} 名候选，其中 ${diy.candidates.filter((c) => c.bondVia === 'faction').length} 名按阵营推出、${diy.candidates.filter((c) => c.altBondIds).length} 名存疑，见「自选干员」页。` }] : []),
@@ -38,7 +40,7 @@ function pendingRows(season: string): { item: string; status: string }[] {
       ? `已处理。${cur.label}（${cur.from.slice(0, 16).replace('T', ' ')}）起换成游戏数据里的版本块 ${cur.id}，版本更新流程按新数据逐条复核了文本改动、代码里写死的规则和机制考据；改了什么见「版本变化」页${archive ? '，调整前的数据另存为存档版本' : ''}。`
       : '等待版本更新。当前游戏数据只有开放时的版本块，没有调整。' },
     { item: '后续的数值调整', status: `监控中。每天比对解包仓库的新提交，游戏数据出现新的版本块或用到的数值有变化时，由版本更新流程重建数据，并逐条复核文本改动和代码里写死的规则（docs/version-workflow.md）。当前数据版本 ${S.dataVersion}。` },
-    { item: '图标与头像', status: `已处理。自托管的小尺寸缩略图共 ${icons('op') + icons('strat') + icons('enemy') + icons('equip')} 张（≤96px webp：干员头像 ${icons('op')}、策略发起人 ${icons('strat')}、敌人 ${icons('enemy')}、装备 ${icons('equip')}），另有地图游戏内画面 ${icons('map')} 张（910×512，每张战场 3 个场地）。干员和敌人图标取自 yuanyan3060/ArknightsGameResource 解包素材，策略发起人、装备图标和地图画面取自 PRTS 文件页。/sources 页署名「版权归上海鹰角网络（Hypergryph）所有，非商业同人识别用途」。没有主张官方授权，不提供原图下载` },
+    { item: '图标与头像', status: `已处理。自托管的小尺寸缩略图共 ${icons('op') + icons('strat') + icons('enemy') + icons('equip')} 张（≤96px webp：干员头像 ${icons('op')}、策略发起人 ${icons('strat')}、敌人 ${icons('enemy')}、装备 ${icons('equip')}），另有地图游戏内画面 ${icons('map')} 张（910×512${fieldsPer ? `，每张战场 ${fieldsPer} 个场地` : ''}）。干员和敌人图标取自 yuanyan3060/ArknightsGameResource 解包素材，策略发起人、装备图标和地图画面取自 PRTS 文件页。/sources 页署名「版权归上海鹰角网络（Hypergryph）所有，非商业同人识别用途」。没有主张官方授权，不提供原图下载` },
   ];
 }
 
@@ -58,6 +60,7 @@ const CHECK_LABEL: Record<string, string> = {
   'mechanics-asof': '机制考据没写按哪个版本核对',
   'derived-stale': '引擎阵容或干员数值不是按当前数据算的',
   'strategy-units': '策略赠送的干员和游戏数据对不上',
+  'source-stale': '来源清单里的 PRTS 修订和实际抓取的不一致',
   'unlisted-item': '特质提及的物品不在商店装备表',
   'diy-disputed': '自选干员的盟约存疑',
   'diy-community-split': '社区两张图对自选干员说法不一',
@@ -130,7 +133,7 @@ export default function Page() {
         const { d, r } = getView(s.id);
         const unparsed = (v?.findings ?? []).filter((f) => f.check === 'trait-unparsed');
         return (
-          <Section key={s.id} title={s.name + (s.sequence ? ' 序列' + s.sequence : '')} code={s.isCurrent ? 'CUR' : 'HIS'} note={'数据版本 ' + s.dataVersion}>
+          <Section key={s.id} title={s.name + (s.label ? ' ' + s.label : s.sequence ? ' 序列' + s.sequence : '')} code={s.isCurrent ? 'CUR' : 'HIS'} note={'数据版本 ' + s.dataVersion}>
             <div className="grid items-start gap-4 lg:grid-cols-2">
               <TableWrap>
                 <table className="tbl">

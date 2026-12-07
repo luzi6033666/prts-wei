@@ -182,16 +182,6 @@ export function CommunityBlock({ season, items, title = '社区流派' }: { seas
 
 export const communityHref = (season: string, id: string) => `/${season}/guides/community/${encodeURIComponent(id.replace(/^community\./, ''))}/`;
 
-export function StrategyOpinions({ season, id }: { season: string; id: string }) {
-  const ops = loadCommunity(season)?.strategyOpinions.filter((x) => x.strategy.id === id) ?? [];
-  if (!ops.length) return null;
-  return (
-    <div className="mt-5">
-      <h3 className="mb-2 text-sm font-medium text-ink">社区评价<Prov k="exp" className="ml-2 align-middle" /></h3>
-      <ul className="space-y-1 text-xs text-muted">{ops.map((o, i) => <li key={i}>{o.opinion} <SourceLinks season={season} refs={o.sources} /></li>)}</ul>
-    </div>
-  );
-}
 /** Community co-occurrence (D): among community archetypes that use X, how often each bond / strategy appears. */
 export function communityPairing(season: string, by: { strategyId?: string; bondId?: string }) {
   const items = loadCommunity(season)?.items ?? [];

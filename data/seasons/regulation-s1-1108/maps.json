@@ -839,7 +839,7 @@
         "ref": "levels/activities/act3autochess/level_act3autochess_m01/*_sub_*.json"
       },
       {
-        "sourceId": "src-prts-battlefield",
+        "sourceId": "src-prts-battlefield-1108",
         "ref": "#01"
       }
     ],
@@ -1898,7 +1898,7 @@
         "ref": "levels/activities/act3autochess/level_act3autochess_m02/*_sub_*.json"
       },
       {
-        "sourceId": "src-prts-battlefield",
+        "sourceId": "src-prts-battlefield-1108",
         "ref": "#02"
       }
     ],
@@ -2888,7 +2888,7 @@
         "ref": "levels/activities/act3autochess/level_act3autochess_m03/*_sub_*.json"
       },
       {
-        "sourceId": "src-prts-battlefield",
+        "sourceId": "src-prts-battlefield-1108",
         "ref": "#03"
       }
     ],
@@ -3807,7 +3807,7 @@
         "ref": "levels/activities/act3autochess/level_act3autochess_m04/*_sub_*.json"
       },
       {
-        "sourceId": "src-prts-battlefield",
+        "sourceId": "src-prts-battlefield-1108",
         "ref": "#04"
       }
     ],
@@ -4677,7 +4677,7 @@
         "ref": "levels/activities/act3autochess/level_act3autochess_m05/*_sub_*.json"
       },
       {
-        "sourceId": "src-prts-battlefield",
+        "sourceId": "src-prts-battlefield-1108",
         "ref": "#05"
       }
     ],
@@ -5570,7 +5570,7 @@
         "ref": "levels/activities/act3autochess/level_act3autochess_m06/*_sub_*.json"
       },
       {
-        "sourceId": "src-prts-battlefield",
+        "sourceId": "src-prts-battlefield-1108",
         "ref": "#06"
       }
     ],
@@ -6438,7 +6438,7 @@
         "ref": "levels/activities/act3autochess/level_act3autochess_m09/*_sub_*.json"
       },
       {
-        "sourceId": "src-prts-battlefield",
+        "sourceId": "src-prts-battlefield-1108",
         "ref": "#09"
       }
     ],
@@ -7255,7 +7255,7 @@
         "ref": "levels/activities/act3autochess/level_act3autochess_m10/*_sub_*.json"
       },
       {
-        "sourceId": "src-prts-battlefield",
+        "sourceId": "src-prts-battlefield-1108",
         "ref": "#10"
       }
     ],
@@ -8030,7 +8030,7 @@
         "ref": "levels/activities/act3autochess/level_act3autochess_m11/*_sub_*.json"
       },
       {
-        "sourceId": "src-prts-battlefield",
+        "sourceId": "src-prts-battlefield-1108",
         "ref": "#11"
       }
     ],
@@ -8821,7 +8821,7 @@
         "ref": "levels/activities/act3autochess/level_act3autochess_m12/*_sub_*.json"
       },
       {
-        "sourceId": "src-prts-battlefield",
+        "sourceId": "src-prts-battlefield-1108",
         "ref": "#12"
       }
     ],

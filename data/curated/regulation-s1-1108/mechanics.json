@@ -241,7 +241,7 @@
      "ref": "activity_table.json#act3autochess.V3_1.garrisonDataDict"
     },
     {
-     "sourceId": "src-prts-record",
+     "sourceId": "src-prts-record-1108",
      "ref": "策略 正直教官"
     }
    ],
@@ -451,7 +451,7 @@
      "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.investShip"
     },
     {
-     "sourceId": "src-prts-record",
+     "sourceId": "src-prts-record-1108",
      "ref": "盟约记录页（与解包文本一致）"
     }
    ],
@@ -620,7 +620,7 @@
      "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.yanShip"
     },
     {
-     "sourceId": "src-prts-record",
+     "sourceId": "src-prts-record-1108",
      "ref": "盟约记录页（与解包文本一致）"
     }
    ],
@@ -650,7 +650,7 @@
      "ref": "activity_table.json#act3autochess.V3_1.bondInfoDict.suntShip"
     },
     {
-     "sourceId": "src-prts-record",
+     "sourceId": "src-prts-record-1108",
      "ref": "盟约记录页（与解包文本一致）"
     }
    ],
@@ -764,7 +764,7 @@
      "ref": "buff_template_data.json#act1autochess_bond_eff_egir[eat_mark]"
     },
     {
-     "sourceId": "src-prts-record",
+     "sourceId": "src-prts-record-1108",
      "ref": "盟约记录页（与解包文本一致）"
     },
     {
@@ -1388,7 +1388,7 @@
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_visi"
     },
     {
-     "sourceId": "src-prts-record",
+     "sourceId": "src-prts-record-1108",
      "ref": "盟约记录页（与解包文本一致）"
     }
    ],
@@ -1411,7 +1411,7 @@
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_mira"
     },
     {
-     "sourceId": "src-prts-record",
+     "sourceId": "src-prts-record-1108",
      "ref": "盟约记录页（与解包文本一致）"
     }
    ],
@@ -1434,7 +1434,7 @@
      "ref": "activity_table.json#act3autochess.V3_1.effectBuffInfoDataDict.bondeffect_invest"
     },
     {
-     "sourceId": "src-prts-record",
+     "sourceId": "src-prts-record-1108",
      "ref": "盟约记录页（与解包文本一致）"
     }
    ],

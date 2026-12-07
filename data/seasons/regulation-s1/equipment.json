@@ -32,7 +32,8 @@
     "ref": "trapShopChessDatas.chess_item_1_01_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -73,7 +74,8 @@
     "ref": "trapShopChessDatas.chess_item_1_02_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -132,7 +134,8 @@
     "ref": "trapShopChessDatas.chess_item_1_03_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -216,7 +219,8 @@
     "ref": "trapShopChessDatas.chess_item_1_04_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -258,7 +262,8 @@
     "ref": "trapShopChessDatas.chess_item_1_05_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -299,7 +304,8 @@
     "ref": "trapShopChessDatas.chess_item_1_06_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -342,7 +348,8 @@
     "ref": "trapShopChessDatas.chess_item_1_07_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -386,7 +393,8 @@
     "ref": "trapShopChessDatas.chess_item_2_03_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -445,7 +453,8 @@
     "ref": "trapShopChessDatas.chess_item_2_04_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -505,7 +514,8 @@
     "ref": "trapShopChessDatas.chess_item_2_01_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -563,7 +573,8 @@
     "ref": "trapShopChessDatas.chess_item_2_05_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -612,7 +623,8 @@
     "ref": "trapShopChessDatas.chess_item_2_06_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -670,7 +682,8 @@
     "ref": "trapShopChessDatas.chess_item_2_02_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -728,7 +741,8 @@
     "ref": "trapShopChessDatas.chess_item_2_07_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -812,7 +826,8 @@
     "ref": "trapShopChessDatas.chess_item_2_08_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -854,7 +869,8 @@
     "ref": "trapShopChessDatas.chess_item_2_10_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -897,7 +913,8 @@
     "ref": "trapShopChessDatas.chess_item_2_09_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -940,7 +957,8 @@
     "ref": "trapShopChessDatas.chess_item_3_03_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -983,7 +1001,8 @@
     "ref": "trapShopChessDatas.chess_item_3_08_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1026,7 +1045,8 @@
     "ref": "trapShopChessDatas.chess_item_3_09_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1068,7 +1088,8 @@
     "ref": "trapShopChessDatas.chess_item_3_06_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1110,7 +1131,8 @@
     "ref": "trapShopChessDatas.chess_item_3_07_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1152,7 +1174,8 @@
     "ref": "trapShopChessDatas.chess_item_3_05_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1211,7 +1234,8 @@
     "ref": "trapShopChessDatas.chess_item_3_04_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1253,7 +1277,8 @@
     "ref": "trapShopChessDatas.chess_item_3_02_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1295,7 +1320,8 @@
     "ref": "trapShopChessDatas.chess_item_3_10_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1337,7 +1363,8 @@
     "ref": "trapShopChessDatas.chess_item_3_01_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1388,7 +1415,8 @@
     "ref": "trapShopChessDatas.chess_item_3_15_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1480,7 +1508,8 @@
     "ref": "trapShopChessDatas.chess_item_3_13_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1522,7 +1551,8 @@
     "ref": "trapShopChessDatas.chess_item_3_14_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1565,7 +1595,8 @@
     "ref": "trapShopChessDatas.chess_item_3_12_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1609,7 +1640,8 @@
     "ref": "trapShopChessDatas.chess_item_3_16_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1668,7 +1700,8 @@
     "ref": "trapShopChessDatas.chess_item_3_11_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1711,7 +1744,8 @@
     "ref": "trapShopChessDatas.chess_item_4_05_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1753,7 +1787,8 @@
     "ref": "trapShopChessDatas.chess_item_4_02_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1794,7 +1829,8 @@
     "ref": "trapShopChessDatas.chess_item_4_03_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1836,7 +1872,8 @@
     "ref": "trapShopChessDatas.chess_item_4_07_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1896,7 +1933,8 @@
     "ref": "trapShopChessDatas.chess_item_4_10_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1937,7 +1975,8 @@
     "ref": "trapShopChessDatas.chess_item_4_08_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -1978,7 +2017,8 @@
     "ref": "trapShopChessDatas.chess_item_4_01_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2022,7 +2062,8 @@
     "ref": "trapShopChessDatas.chess_item_4_04_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2063,7 +2104,8 @@
     "ref": "trapShopChessDatas.chess_item_4_15_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2123,7 +2165,8 @@
     "ref": "trapShopChessDatas.chess_item_4_09_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2184,7 +2227,8 @@
     "ref": "trapShopChessDatas.chess_item_4_11_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2228,7 +2272,8 @@
     "ref": "trapShopChessDatas.chess_item_4_12_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2273,7 +2318,8 @@
     "ref": "trapShopChessDatas.chess_item_4_13_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2317,7 +2363,8 @@
     "ref": "trapShopChessDatas.chess_item_4_14_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2376,7 +2423,8 @@
     "ref": "trapShopChessDatas.chess_item_5_01_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2423,7 +2471,8 @@
     "ref": "trapShopChessDatas.chess_item_5_03_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2461,7 +2510,8 @@
     "ref": "trapShopChessDatas.chess_item_5_04_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2502,7 +2552,8 @@
     "ref": "trapShopChessDatas.chess_item_5_02_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2546,7 +2597,8 @@
     "ref": "trapShopChessDatas.chess_item_5_05_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2586,7 +2638,8 @@
     "ref": "trapShopChessDatas.chess_item_5_06_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2631,7 +2684,8 @@
     "ref": "trapShopChessDatas.chess_item_5_07_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2674,7 +2728,8 @@
     "ref": "trapShopChessDatas.chess_item_5_08_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2721,7 +2776,8 @@
     "ref": "trapShopChessDatas.chess_item_5_09_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2766,7 +2822,8 @@
     "ref": "trapShopChessDatas.chess_item_5_12_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2812,7 +2869,8 @@
     "ref": "trapShopChessDatas.chess_item_5_11_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2853,7 +2911,8 @@
     "ref": "trapShopChessDatas.chess_item_5_10_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2902,7 +2961,8 @@
     "ref": "trapShopChessDatas.chess_item_6_02_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -2940,7 +3000,8 @@
     "ref": "trapShopChessDatas.chess_item_6_03_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    },
    {
     "sourceId": "src-gd-kengxxiao",
@@ -3125,7 +3186,8 @@
     "ref": "trapShopChessDatas.chess_item_6_01_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -3170,7 +3232,8 @@
     "ref": "trapShopChessDatas.chess_item_6_05_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -3217,7 +3280,8 @@
     "ref": "trapShopChessDatas.chess_item_6_06_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -3262,7 +3326,8 @@
     "ref": "trapShopChessDatas.chess_item_6_07_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -3310,7 +3375,8 @@
     "ref": "trapShopChessDatas.chess_item_6_08_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -3356,7 +3422,8 @@
     "ref": "trapShopChessDatas.chess_item_6_09_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -3401,7 +3468,8 @@
     "ref": "trapShopChessDatas.chess_item_6_10_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -3455,7 +3523,8 @@
     "ref": "trapShopChessDatas.chess_item_6_11_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,
@@ -3499,7 +3568,8 @@
     "ref": "trapShopChessDatas.chess_item_6_12_e_a"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "装备数据库"
    }
   ],
   "crossVerified": true,

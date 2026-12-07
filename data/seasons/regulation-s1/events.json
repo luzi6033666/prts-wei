@@ -15,7 +15,8 @@
      "ref": "effectInfoDataDict.enemyeffect_3_2"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -37,7 +38,8 @@
      "ref": "effectInfoDataDict.enemyeffect_3_3"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -59,7 +61,8 @@
      "ref": "effectInfoDataDict.enemyeffect_3_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -81,7 +84,8 @@
      "ref": "effectInfoDataDict.enemyeffect_3_2_e"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -103,7 +107,8 @@
      "ref": "effectInfoDataDict.enemyeffect_3_3_e"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -125,7 +130,8 @@
      "ref": "effectInfoDataDict.enemyeffect_3_4_e"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -147,7 +153,8 @@
      "ref": "effectInfoDataDict.enemyeffect_3_5_e"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -169,7 +176,8 @@
      "ref": "effectInfoDataDict.enemyeffect_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -191,7 +199,8 @@
      "ref": "effectInfoDataDict.enemyeffect_5_1"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -213,7 +222,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_1"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -235,7 +245,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_2"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -257,7 +268,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_3"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -279,7 +291,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -301,7 +314,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -323,7 +337,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -345,7 +360,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_7"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -367,7 +383,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_8"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -389,7 +406,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_9"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -411,7 +429,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_10"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -433,7 +452,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_11"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -455,7 +475,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_12"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -477,7 +498,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_13"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -499,7 +521,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_14"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -521,7 +544,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_15"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -543,7 +567,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_16"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -565,7 +590,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_17"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -587,7 +613,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_18"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -609,7 +636,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_19"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -631,7 +659,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_20"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -653,7 +682,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_21"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -675,7 +705,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_22"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -697,7 +728,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_23"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -719,7 +751,8 @@
      "ref": "effectInfoDataDict.enemyeffect_b_24"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -741,7 +774,8 @@
      "ref": "effectInfoDataDict.enemyInitial_1"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -763,7 +797,8 @@
      "ref": "effectInfoDataDict.enemyInitial_2"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -785,7 +820,8 @@
      "ref": "effectInfoDataDict.enemyInitial_3"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -807,7 +843,8 @@
      "ref": "effectInfoDataDict.enemyInitial_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -829,7 +866,8 @@
      "ref": "effectInfoDataDict.enemyInitial_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -851,7 +889,8 @@
      "ref": "effectInfoDataDict.enemyInitial_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -873,7 +912,8 @@
      "ref": "effectInfoDataDict.enemyeffect_10_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -895,7 +935,8 @@
      "ref": "effectInfoDataDict.enemyeffect_10_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -917,7 +958,8 @@
      "ref": "effectInfoDataDict.enemyeffect_10_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -939,7 +981,8 @@
      "ref": "effectInfoDataDict.enemyeffect_11_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -961,7 +1004,8 @@
      "ref": "effectInfoDataDict.enemyeffect_11_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -983,7 +1027,8 @@
      "ref": "effectInfoDataDict.enemyeffect_11_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1005,7 +1050,8 @@
      "ref": "effectInfoDataDict.enemyeffect_12_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1027,7 +1073,8 @@
      "ref": "effectInfoDataDict.enemyeffect_12_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1049,7 +1096,8 @@
      "ref": "effectInfoDataDict.enemyeffect_12_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1071,7 +1119,8 @@
      "ref": "effectInfoDataDict.enemyeffect_12_9"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1093,7 +1142,8 @@
      "ref": "effectInfoDataDict.enemyeffect_13_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1115,7 +1165,8 @@
      "ref": "effectInfoDataDict.enemyeffect_13_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1137,7 +1188,8 @@
      "ref": "effectInfoDataDict.enemyeffect_13_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1159,7 +1211,8 @@
      "ref": "effectInfoDataDict.enemyeffect_13_9"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1181,7 +1234,8 @@
      "ref": "effectInfoDataDict.enemyeffect_14_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1203,7 +1257,8 @@
      "ref": "effectInfoDataDict.enemyeffect_14_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1225,7 +1280,8 @@
      "ref": "effectInfoDataDict.enemyeffect_14_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1247,7 +1303,8 @@
      "ref": "effectInfoDataDict.enemyeffect_15_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1269,7 +1326,8 @@
      "ref": "effectInfoDataDict.enemyeffect_15_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1291,7 +1349,8 @@
      "ref": "effectInfoDataDict.enemyeffect_15_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1313,7 +1372,8 @@
      "ref": "effectInfoDataDict.enemyeffect_16_1"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1335,7 +1395,8 @@
      "ref": "effectInfoDataDict.enemyeffect_16_2"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1357,7 +1418,8 @@
      "ref": "effectInfoDataDict.enemyeffect_16_3"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1379,7 +1441,8 @@
      "ref": "effectInfoDataDict.enemyeffect_16_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1401,7 +1464,8 @@
      "ref": "effectInfoDataDict.enemyeffect_16_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1423,7 +1487,8 @@
      "ref": "effectInfoDataDict.enemyeffect_16_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1445,7 +1510,8 @@
      "ref": "effectInfoDataDict.enemyeffect_16_7"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1467,7 +1533,8 @@
      "ref": "effectInfoDataDict.enemyeffect_16_8"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1489,7 +1556,8 @@
      "ref": "effectInfoDataDict.enemyeffect_16_9"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1511,7 +1579,8 @@
      "ref": "effectInfoDataDict.enemyeffect_16_10"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1533,7 +1602,8 @@
      "ref": "effectInfoDataDict.enemyeffect_16_11"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1555,7 +1625,8 @@
      "ref": "effectInfoDataDict.enemyeffect_16_12"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1577,7 +1648,8 @@
      "ref": "effectInfoDataDict.enemyeffect_16_13"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1599,7 +1671,8 @@
      "ref": "effectInfoDataDict.enemyeffect_10_7"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1621,7 +1694,8 @@
      "ref": "effectInfoDataDict.enemyeffect_10_8"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1643,7 +1717,8 @@
      "ref": "effectInfoDataDict.enemyeffect_11_7"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1665,7 +1740,8 @@
      "ref": "effectInfoDataDict.enemyeffect_11_8"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1687,7 +1763,8 @@
      "ref": "effectInfoDataDict.enemyeffect_12_7"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1709,7 +1786,8 @@
      "ref": "effectInfoDataDict.enemyeffect_12_8"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1731,7 +1809,8 @@
      "ref": "effectInfoDataDict.enemyeffect_13_7"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1753,7 +1832,8 @@
      "ref": "effectInfoDataDict.enemyeffect_13_8"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1775,7 +1855,8 @@
      "ref": "effectInfoDataDict.enemyeffect_14_7"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1797,7 +1878,8 @@
      "ref": "effectInfoDataDict.enemyeffect_14_8"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1819,7 +1901,8 @@
      "ref": "effectInfoDataDict.enemyeffect_15_7"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1841,7 +1924,8 @@
      "ref": "effectInfoDataDict.enemyeffect_15_8"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1863,7 +1947,8 @@
      "ref": "effectInfoDataDict.enemyeffect_17_1"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1885,7 +1970,8 @@
      "ref": "effectInfoDataDict.enemyeffect_17_2"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1907,7 +1993,8 @@
      "ref": "effectInfoDataDict.enemyeffect_17_3"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1929,7 +2016,8 @@
      "ref": "effectInfoDataDict.enemyeffect_17_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1951,7 +2039,8 @@
      "ref": "effectInfoDataDict.enemyeffect_17_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1973,7 +2062,8 @@
      "ref": "effectInfoDataDict.enemyeffect_17_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -1995,7 +2085,8 @@
      "ref": "effectInfoDataDict.enemyeffect_17_7"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2017,7 +2108,8 @@
      "ref": "effectInfoDataDict.enemyeffect_18_1"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2039,7 +2131,8 @@
      "ref": "effectInfoDataDict.enemyeffect_18_2"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2061,7 +2154,8 @@
      "ref": "effectInfoDataDict.enemyeffect_18_3"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2083,7 +2177,8 @@
      "ref": "effectInfoDataDict.enemyeffect_18_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2105,7 +2200,8 @@
      "ref": "effectInfoDataDict.enemyeffect_18_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2127,7 +2223,8 @@
      "ref": "effectInfoDataDict.enemyeffect_18_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2149,7 +2246,8 @@
      "ref": "effectInfoDataDict.enemyeffect_18_7"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2171,7 +2269,8 @@
      "ref": "effectInfoDataDict.enemyeffect_19_1"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2193,7 +2292,8 @@
      "ref": "effectInfoDataDict.enemyeffect_19_2"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2215,7 +2315,8 @@
      "ref": "effectInfoDataDict.enemyeffect_19_3"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2237,7 +2338,8 @@
      "ref": "effectInfoDataDict.enemyeffect_19_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2259,7 +2361,8 @@
      "ref": "effectInfoDataDict.enemyeffect_19_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2281,7 +2384,8 @@
      "ref": "effectInfoDataDict.enemyeffect_19_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2303,7 +2407,8 @@
      "ref": "effectInfoDataDict.enemyeffect_20_1"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2325,7 +2430,8 @@
      "ref": "effectInfoDataDict.enemyeffect_20_2"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2347,7 +2453,8 @@
      "ref": "effectInfoDataDict.enemyeffect_20_3"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2369,7 +2476,8 @@
      "ref": "effectInfoDataDict.enemyeffect_20_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2391,7 +2499,8 @@
      "ref": "effectInfoDataDict.enemyeffect_20_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2413,7 +2522,8 @@
      "ref": "effectInfoDataDict.enemyeffect_20_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2435,7 +2545,8 @@
      "ref": "effectInfoDataDict.enemyeffect_20_7"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2457,7 +2568,8 @@
      "ref": "effectInfoDataDict.enemyeffect_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2479,7 +2591,8 @@
      "ref": "effectInfoDataDict.enemyeffect_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2501,7 +2614,8 @@
      "ref": "effectInfoDataDict.enemyeffect_7"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2523,7 +2637,8 @@
      "ref": "effectInfoDataDict.enemyeffect_8"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": false,
@@ -2545,7 +2660,8 @@
      "ref": "effectInfoDataDict.allybuff_select_1"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2570,7 +2686,8 @@
      "ref": "effectInfoDataDict.allybuff_select_2_1"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2595,7 +2712,8 @@
      "ref": "effectInfoDataDict.allybuff_select_2_2"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2620,7 +2738,8 @@
      "ref": "effectInfoDataDict.allybuff_select_2_3"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2646,7 +2765,8 @@
      "ref": "effectInfoDataDict.allybuff_select_2_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2671,7 +2791,8 @@
      "ref": "effectInfoDataDict.allybuff_select_2_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2696,7 +2817,8 @@
      "ref": "effectInfoDataDict.allybuff_select_2_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2721,7 +2843,8 @@
      "ref": "effectInfoDataDict.allybuff_select_2_7"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2746,7 +2869,8 @@
      "ref": "effectInfoDataDict.allybuff_select_2_8"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2771,7 +2895,8 @@
      "ref": "effectInfoDataDict.allybuff_select_2_9"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2796,7 +2921,8 @@
      "ref": "effectInfoDataDict.allybuff_select_2_10"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2821,7 +2947,8 @@
      "ref": "effectInfoDataDict.allybuff_select_2_11"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2843,7 +2970,8 @@
      "ref": "effectInfoDataDict.allybuff_select_3"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2865,7 +2993,8 @@
      "ref": "effectInfoDataDict.allybuff_select_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2887,7 +3016,8 @@
      "ref": "effectInfoDataDict.allybuff_select_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2909,7 +3039,8 @@
      "ref": "effectInfoDataDict.allybuff_select_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2933,7 +3064,8 @@
      "ref": "effectInfoDataDict.allybuff_select_7_1"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2957,7 +3089,8 @@
      "ref": "effectInfoDataDict.allybuff_select_7_2"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -2981,7 +3114,8 @@
      "ref": "effectInfoDataDict.allybuff_select_7_3"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -3005,7 +3139,8 @@
      "ref": "effectInfoDataDict.allybuff_select_7_4"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -3029,7 +3164,8 @@
      "ref": "effectInfoDataDict.allybuff_select_7_5"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -3053,7 +3189,8 @@
      "ref": "effectInfoDataDict.allybuff_select_7_6"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -3077,7 +3214,8 @@
      "ref": "effectInfoDataDict.allybuff_select_7_7"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -3101,7 +3239,8 @@
      "ref": "effectInfoDataDict.allybuff_select_7_8"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -3125,7 +3264,8 @@
      "ref": "effectInfoDataDict.allybuff_select_7_9"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -3149,7 +3289,8 @@
      "ref": "effectInfoDataDict.allybuff_select_7_10"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -3171,7 +3312,8 @@
      "ref": "effectInfoDataDict.allybuff_select_11"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -3193,7 +3335,8 @@
      "ref": "effectInfoDataDict.allybuff_select_13"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -3215,7 +3358,8 @@
      "ref": "effectInfoDataDict.allybuff_select_14"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -3237,7 +3381,8 @@
      "ref": "effectInfoDataDict.allybuff_select_18"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,
@@ -3259,7 +3404,8 @@
      "ref": "effectInfoDataDict.allybuff_select_19"
     },
     {
-     "sourceId": "src-prts-record"
+     "sourceId": "src-prts-record",
+     "ref": "机变阶段"
     }
    ],
    "crossVerified": true,

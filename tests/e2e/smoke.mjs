@@ -262,6 +262,42 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
       else if ((await note.locator('a').getAttribute('href')) !== '/' + ch.old + '/graph/?focus=' + goneOp.id) fail(tag, 'graph', 'removed focus does not link to the old graph');
     }
   }
+  // other pages after an update: the sources list and an entity's 来源 show the PRTS revision the build read, the
+  // strategy opinions say which strategies the update changed, search still finds operators that left
+  {
+    const chP = path.join('data', 'derived', 'regulation-s1', 'changes.json');
+    const ch = fs.existsSync(chP) ? JSON.parse(fs.readFileSync(chP, 'utf8')) : null;
+    const ppP = path.join('raw', 'prts_pages.json');
+    const pp = fs.existsSync(ppP) ? JSON.parse(fs.readFileSync(ppP, 'utf8')) : null;
+    if (pp) {
+      await page.goto(BASE + '/sources/', { waitUntil: 'networkidle' });
+      const listed = await page.locator('[data-prts-pages] li').allInnerTexts();
+      for (const name of ['盟约报告', '策略报告', '敌方资料', '干员数据库', '机变阶段', '装备数据库', '战地广播']) {
+        if (!listed.some((t) => t.startsWith(name + ' rev ' + pp[name].revid))) fail(tag, 'sources', 'PRTS page ' + name + ' not listed at rev ' + pp[name].revid);
+      }
+      const bond = JSON.parse(fs.readFileSync(path.join('data', 'seasons', 'regulation-s1', 'bonds.json'), 'utf8')).find((b) => b.sources.some((x) => x.sourceId === 'src-prts-record'));
+      if (bond) {
+        await page.goto(BASE + '/regulation-s1/bonds/' + bond.id.slice(5) + '/', { waitUntil: 'networkidle' });
+        const tips = await page.locator('li[title]').evaluateAll((els) => els.map((e) => e.getAttribute('title')));
+        if (!tips.some((t) => t.includes('盟约报告 rev ' + pp['盟约报告'].revid))) fail(tag, 'sources', bond.id + ' does not cite 盟约报告 at rev ' + pp['盟约报告'].revid);
+      }
+    }
+    if (ch?.new === 'regulation-s1') {
+      const changed = new Set((ch.kinds.strategies?.changed ?? []).map((x) => x.id));
+      await page.goto(BASE + '/regulation-s1/guides/community/opinions/', { waitUntil: 'networkidle' });
+      const marked = await page.locator('[data-impact] a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+      for (const h of marked) if (!changed.has('strat.' + decodeURIComponent(h.split('/')[3]))) fail(tag, 'opinions', 'marks a strategy the update did not change: ' + h);
+      const opined = new Set(JSON.parse(fs.readFileSync(path.join('data', 'curated', 'regulation-s1', 'community.json'), 'utf8')).strategyOpinions.map((o) => o.strategy.id));
+      if ([...changed].some((id) => opined.has(id)) && !marked.length) fail(tag, 'opinions', 'no changed strategy marked');
+      const goneOp = ch.kinds.operators?.removed?.[0];
+      if (goneOp) {
+        await page.goto(BASE + '/search/?q=' + encodeURIComponent(goneOp.name), { waitUntil: 'networkidle' });
+        const hit = page.locator('a', { has: page.locator('[data-gone]') }).first();
+        if (!(await hit.count())) fail(tag, 'search', 'no result for ' + goneOp.name + ', who left in the update');
+        else if ((await hit.getAttribute('href')) !== '/' + ch.old + '/operators/' + goneOp.id.slice(3) + '/') fail(tag, 'search', goneOp.name + ' does not link to the version before');
+      }
+    }
+  }
   // guides hub: a directory, not a second copy of the ranking pages
   await page.goto(BASE + '/regulation-s1/guides/', { waitUntil: 'networkidle' });
   if ((await page.locator('#guide-research-entries a').count()) < 5) fail(tag, 'guides', 'directory entries missing');

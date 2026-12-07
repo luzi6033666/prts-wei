@@ -50,6 +50,9 @@ CN = datetime.timezone(datetime.timedelta(hours=8))
 NODE = '/root/.local/node22/bin'
 PORT = '8767'                                        # e2e server of this checkout (the UI worktree uses 8766)
 GD_SOURCE = 'src-gd-kengxxiao'
+# sources pinned to what the build read: an archive keeps a copy of each, so the frozen season still cites the
+# commit / wiki revision it was built from (the PRTS entries are re-pinned by scripts/research/fetch_prts.py)
+ARCHIVED_SOURCES = (GD_SOURCE, 'src-prts-record', 'src-prts-battlefield')
 MAX_ATTEMPTS = 3
 ALERT_KEY = 'version-update'
 
@@ -112,6 +115,7 @@ def archive_args(season_id, season, old_block, new_block):
         'from': old_block['from'], 'until': until,
         'note': f'{old_block["from"][:10]} 到 {m} 月 {d} 日更新调整之前的数据（游戏数据版本块 {old_block["id"]}）',
         'source': f'{GD_SOURCE}-{mmdd}', 'sourceName': f'Kengxxiao/ArknightsGameData（序列{seq} {new_label}前）',
+        'sources': {x: f'{x}-{mmdd}' for x in ARCHIVED_SOURCES}, 'sourceSuffix': f'（序列{seq} {new_label}前）',
         'newLabel': new_label,
     }
 
@@ -126,15 +130,22 @@ def repin_sources(sources, sha, message, today):
 
 
 def add_archive_source(sources, archive):
-    """a copy of the current unpacked-data source under the archive's id, right after it, so the archived season keeps
-    citing the commit it was built from (archive_season.py --source re-points it)"""
-    if any(s['id'] == archive['source'] for s in sources):
-        return sources
+    """a copy of each pinned source (ARCHIVED_SOURCES) under the archive's id, right after it, so the archived season
+    keeps citing the commit / wiki revision it was built from (archive_season.py --source re-points it)"""
+    ids = archive.get('sources') or {GD_SOURCE: archive['source']}
+    have = {s['id'] for s in sources}
     out = []
     for s in sources:
         out.append(s)
+        new = ids.get(s['id'])
+        if not new or new in have:
+            continue
         if s['id'] == GD_SOURCE:
-            out.append({**s, 'id': archive['source'], 'name': archive['sourceName']})
+            out.append({**s, 'id': new, 'name': archive['sourceName']})
+        else:
+            rev = re.match(r'rev (\d+)', s.get('version') or '')
+            out.append({**s, 'id': new, 'name': s['name'] + archive.get('sourceSuffix', ''),
+                        **({'url': f'https://prts.wiki/index.php?oldid={rev.group(1)}'} if rev and 'prts.wiki' in (s.get('url') or '') else {})})
     return out
 
 
@@ -298,7 +309,7 @@ def prepare(sit, d):
             jd(add_archive_source(jl(sp), archive), sp)
             sh(['python3', 'scripts/build/archive_season.py', sid, archive['dst'], '--label', archive['label'],
                 '--from-date', archive['from'], '--until', archive['until'], '--note', archive['note'],
-                '--source', f"{GD_SOURCE}={archive['source']}"], step='archive')
+                *[x for a, b in archive['sources'].items() for x in ('--source', f'{a}={b}')]], step='archive')
     if d['sha']:
         sh(['python3', 'scripts/build/refresh_gamedata.py', d['sha'], d['message'] or ''], step='refresh_gamedata')
         src = jl(os.path.join(WT, 'data', 'sources.json'))

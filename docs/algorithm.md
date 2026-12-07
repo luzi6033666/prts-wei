@@ -20,7 +20,7 @@
 - 上限：每回合或每场战斗。
 - 标志：是否要求盟约已激活、是否为临时层数、在整备区是否生效。
 
-**校验**：构建时把解析出的固定层数与上限，与解包 garrison blackboard 的 `bond_add_count` / `max_add_count_per_battle` 逐条比对，当前赛季 **0 差异**。
+**校验**：把解析出的固定层数与上限，与解包 garrison blackboard 的 `bond_add_count` / `max_add_count_per_battle` 逐条比对（`scripts/build/test_traits.py` 的 `BlackboardAgreement`，每次检查都跑，钉住的游戏数据里每个版本块都要一致，不一致就不能上线）。
 
 ## 1. 叠层模型（`stacking.ts`）
 

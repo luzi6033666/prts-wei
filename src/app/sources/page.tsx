@@ -3,7 +3,10 @@ import type { ReactNode } from 'react';
 import { GradeLetter, PageHead, Prov, Section, TableWrap } from '@/components/ui';
 import { CONF_DESC } from '@/lib/format';
 import type { Confidence } from '@/lib/schema';
-import { allSources } from '@/lib/view';
+import { allSources, getView } from '@/lib/view';
+import { getIndex } from '@/lib/data';
+import { currentBlock, hasUpdate } from '@/lib/versions';
+import { cnDay, prtsSourcePages } from '@/lib/prts';
 
 export const metadata: Metadata = { title: '来源清单' };
 
@@ -26,6 +29,21 @@ export default function Page() {
   const all = allSources();
   const isCommunity = (id: string) => /^src-(bili|skland|skimg|community)-/.test(id);
   const src = all.filter((s) => !isCommunity(s.id));
+  // PRTS pages fetched one by one: each page's own revision, and whether it was edited since the update in force
+  const S = getView(getIndex().current).d.season;
+  const cb = hasUpdate(S) ? currentBlock(S) : null;
+  const pagesCell = (id: string) => {
+    const pages = prtsSourcePages(id);
+    if (!pages || pages.length < 2) return null;
+    return (
+      <ul className="mt-1 space-y-0.5 text-[11px] text-dim" data-prts-pages={pages.length}>
+        {pages.map((p) => {
+          const old = !!cb && Date.parse(p.timestamp) < Date.parse(cb.from);
+          return <li key={p.section} data-old={old ? 1 : undefined}>{p.section} rev {p.revid} · {cnDay(p.timestamp)}{old && <span className="text-warn">（{cb!.label}后还没改过）</span>}</li>;
+        })}
+      </ul>
+    );
+  };
   const communityCount = all.length - src.length;
   return (
     <div>
@@ -78,7 +96,7 @@ export default function Page() {
                   <td><GradeLetter c={s.grade} /></td>
                   <td>{s.url ? <a href={s.url} target="_blank" rel="noreferrer noopener" className="underline decoration-line2 underline-offset-2 hover:text-accent">{s.name}</a> : s.name}</td>
                   <td className="whitespace-nowrap text-xs">{TYPE_LABEL[s.type] ?? s.type}</td>
-                  <td className="num text-xs text-muted">{s.version ?? '—'}</td>
+                  <td className="num text-xs text-muted">{s.version ?? '—'}{pagesCell(s.id)}</td>
                   <td className="num whitespace-nowrap text-xs">{s.accessedAt}</td>
                   <td className="text-xs text-muted">{s.note ?? ''}</td>
                   <td className="num text-[11px] text-dim">{s.id}</td>

@@ -74,7 +74,8 @@
     "ref": "bondInfoDict.egirShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -159,7 +160,8 @@
     "ref": "bondInfoDict.iberiaShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -246,7 +248,8 @@
     "ref": "bondInfoDict.kazimierzShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -343,7 +346,8 @@
     "ref": "bondInfoDict.kjeragShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -448,7 +452,8 @@
     "ref": "bondInfoDict.lethaniaShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -560,7 +565,8 @@
     "ref": "bondInfoDict.sargonShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -660,7 +666,8 @@
     "ref": "bondInfoDict.siracusaShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -769,7 +776,8 @@
     "ref": "bondInfoDict.ursusShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -857,7 +865,8 @@
     "ref": "bondInfoDict.victoriaShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -953,7 +962,8 @@
     "ref": "bondInfoDict.yanShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -1044,7 +1054,8 @@
     "ref": "bondInfoDict.arcaneShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -1122,7 +1133,8 @@
     "ref": "bondInfoDict.deputShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -1218,7 +1230,8 @@
     "ref": "bondInfoDict.docShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -1272,7 +1285,8 @@
     "ref": "bondInfoDict.emptyShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -1349,7 +1363,8 @@
     "ref": "bondInfoDict.indomShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -1407,7 +1422,8 @@
     "ref": "bondInfoDict.investShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -1451,7 +1467,8 @@
     "ref": "bondInfoDict.maniShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -1521,7 +1538,8 @@
     "ref": "bondInfoDict.miraShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -1601,7 +1619,8 @@
     "ref": "bondInfoDict.preciShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -1682,7 +1701,8 @@
     "ref": "bondInfoDict.raidShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -1762,7 +1782,8 @@
     "ref": "bondInfoDict.skillfulShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -1818,7 +1839,8 @@
     "ref": "bondInfoDict.soloShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -1909,7 +1931,8 @@
     "ref": "bondInfoDict.steadShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -1968,7 +1991,8 @@
     "ref": "bondInfoDict.suntShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -2049,7 +2073,8 @@
     "ref": "bondInfoDict.swiftShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,
@@ -2113,7 +2138,8 @@
     "ref": "bondInfoDict.visiShip"
    },
    {
-    "sourceId": "src-prts-record"
+    "sourceId": "src-prts-record",
+    "ref": "盟约报告"
    }
   ],
   "crossVerified": true,

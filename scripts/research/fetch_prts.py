@@ -10,13 +10,15 @@
   raw/prts_pages.json            revision id and time of every page: after a game update the build trusts a PRTS
                                  section only once it was edited after the update (scripts/build/prts_state.py)
   raw/parsed/guicheng_record.json   parse_prts.py output
+  data/sources.json              src-prts-record / src-prts-battlefield re-pinned to the newest revision of their pages
+                                 when one of them changed (validate-data.ts fails the build if they disagree)
 
 PRTS text is CC BY-NC-SA 4.0 (credited on /sources/). Run again whenever PRTS catches up with a game update; the
 daily scripts/research/refresh.sh does. Everything is written to a temporary folder first and only moved into raw/ when
 the parse finds about as many bonds, operators, strategies, equipment and events as before, so an error page or a
 half-edited page never replaces good text (exit status 2 then).
 """
-import json, os, shutil, subprocess, sys, tempfile, urllib.parse, urllib.request
+import datetime, json, os, shutil, subprocess, sys, tempfile, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(ROOT, 'raw')
@@ -27,6 +29,27 @@ RECORD = [('盟约报告', BASE + '/盟约报告'), ('策略报告', BASE + '/�
           ('干员数据库', BASE + '/干员数据库'), ('机变阶段', BASE + '/机变阶段'), ('装备数据库', BASE + '/装备数据库'),
           ('战地广播', BASE)]
 BATTLEFIELD = '卫戍协议·规程/战场一览'
+# the entries of data/sources.json that cite these pages (archived seasons cite their own copies, e.g. src-prts-record-1108)
+SOURCE_PAGES = {'src-prts-record': [n for n, _ in RECORD], 'src-prts-battlefield': ['战场一览']}
+_CN = datetime.timezone(datetime.timedelta(hours=8))
+
+
+def cn_day(ts):
+    """'2026-12-06T04:35:33Z' (UTC, as the API gives it) -> '2026-12-06' in China time, as the site writes dates"""
+    return datetime.datetime.strptime(ts, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc).astimezone(_CN).date().isoformat()
+
+
+def repin_sources(sources, pages, pinned, today):
+    """data/sources.json with each PRTS entry pointing at the newest revision of its pages, re-pinned (accessedAt = today)
+    only when one of those pages changed since the pinned fetch"""
+    out = []
+    for s in sources:
+        names = SOURCE_PAGES.get(s['id'])
+        if names and all(n in pages for n in names) and any(pinned.get(n, {}).get('revid') != pages[n]['revid'] for n in names):
+            newest = max((pages[n] for n in names), key=lambda x: x['revid'])
+            s = {**s, 'version': f"rev {newest['revid']} · {cn_day(newest['timestamp'])}", 'accessedAt': today}
+        out.append(s)
+    return out
 
 
 def page(title):
@@ -84,6 +107,15 @@ def main():
                        ('prts_pages.json', 'prts_pages.json'), ('parsed.json', os.path.join('parsed', 'guicheng_record.json'))):
         shutil.move(os.path.join(tmp, name), os.path.join(RAW, dest))
     shutil.rmtree(tmp, ignore_errors=True)
+    sp = os.path.join(ROOT, 'data', 'sources.json')
+    with open(sp, encoding='utf-8') as f:
+        sources = json.load(f)
+    new_sources = repin_sources(sources, pages, pinned, datetime.datetime.now(_CN).date().isoformat())
+    if new_sources != sources:
+        with open(sp + '.tmp', 'w', encoding='utf-8') as f:
+            json.dump(new_sources, f, ensure_ascii=False, indent=1)
+            f.write('\n')
+        os.replace(sp + '.tmp', sp)
     print('parsed:', new)
 
 

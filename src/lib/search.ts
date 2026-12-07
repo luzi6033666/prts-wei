@@ -26,6 +26,7 @@ export interface SearchDoc {
   pi?: string; // pinyin initials
   im?: string; // thumbnail path (added by the search-index route on the server)
   al?: string[]; // curated player aliases / nicknames (data/curated/<season>/aliases.json, see nicknames.ts)
+  gone?: boolean; // taken out by the latest update; `h` points at the version before it (search-index route)
 }
 
 export interface TagRule {

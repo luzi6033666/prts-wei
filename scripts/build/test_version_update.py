@@ -80,6 +80,15 @@ class Sources(unittest.TestCase):
         self.assertTrue(out[2]['url'].endswith(PINNED))
         self.assertEqual(vu.add_archive_source(out, a), out)   # once
 
+    def test_archive_copies_the_prts_pages_at_their_revision(self):
+        a = vu.archive_args('regulation-s1', {'sequence': 'Ⅰ'}, V2, V3)
+        src = [*self.src, {'id': 'src-prts-record', 'name': 'PRTS · 盟约记录', 'url': 'https://prts.wiki/w/x', 'version': 'rev 457473 · 2026-12-06'}]
+        out = vu.add_archive_source(src, a)
+        self.assertEqual([s['id'] for s in out][-2:], ['src-prts-record', 'src-prts-record-1202'])
+        self.assertEqual(out[-1]['url'], 'https://prts.wiki/index.php?oldid=457473')
+        self.assertEqual(out[-1]['name'], 'PRTS · 盟约记录（序列Ⅰ 12.23 调整前）')
+        self.assertEqual(a['sources']['src-prts-battlefield'], 'src-prts-battlefield-1202')
+
 
 class Notices(unittest.TestCase):
     def test_texts(self):

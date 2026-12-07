@@ -30,7 +30,7 @@ reset_paths() { local g=$1; shift; for f in "$@"; do if $g ls-files --error-unma
 restore_multi() { git checkout -- "${MULTI[@]}" 2>/dev/null; rgit checkout -- "${RAW_MULTI[@]}" 2>/dev/null; rm -f raw/community/multi_bond/*.tmp; }
 # PRTS pages (scripts/research/fetch_prts.py) and what build:data makes of them
 PRTS_FILES=(raw/guicheng_record.wiki raw/guicheng_battlefield.wiki raw/prts_pages.json raw/parsed/guicheng_record.json)
-PRTS_OUT=(data/seasons data/index.json data/derived/regulation-s1/changes.json)
+PRTS_OUT=(data/seasons data/index.json data/sources.json data/derived/regulation-s1/changes.json)   # sources.json: fetch_prts.py re-pins the PRTS entries
 restore_prts() { git checkout -- "${PRTS_FILES[@]}" "${PRTS_OUT[@]}" 2>/dev/null; }
 restore() {
   echo "!! $1 — restoring data files, nothing deployed"

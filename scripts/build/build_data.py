@@ -98,7 +98,7 @@ SEASONS = [
         # notes on an update (official announcement, maintenance hours) live in data/version-notes.json
         'actId': 'act3autochess', 'versionId': 'auto',
         'gamedata': 'autochess_current.json', 'prts': 'guicheng_record.json',
-        'gdSource': 'src-gd-kengxxiao', 'prtsSource': 'src-prts-record',
+        'gdSource': 'src-gd-kengxxiao', 'prtsSource': 'src-prts-record', 'prtsPages': True,
         'dataVersion': None, 'clientVersion': None,
         'dates': {
             'plannedOpen': {'value': '2026-11-08T16:00:00+08:00', 'confidence': 'A', 'sources': ['src-official-0787']},
@@ -221,6 +221,11 @@ def build_season(S):
     P = jload(os.path.join(RAW, 'parsed', S['prts']))
     sid = S['id']
     GD, PR = S['gdSource'], S['prtsSource']
+
+    def prts(section):
+        """cite the PRTS record; when it is fetched page by page (raw/prts_pages.json, S['prtsPages']), name the sub-page,
+        so an entity page can show that page's own revision"""
+        return src(PR, section if S.get('prtsPages') else None)
     issues = []
     # S['prtsVersion']: the PRTS parse still describes that older version block of the same file. For a bond, equipment
     # or event whose game text or numbers changed between the two blocks, PRTS's text is out of date: show the game's
@@ -324,7 +329,7 @@ def build_season(S):
             'prototype': (p or {}).get('extra_params', {}).get('原型'),
             'rangeIds': {k: ((c.get('phases') or [{}] * 3)[min(v, len(c.get('phases') or [1]) - 1)] or {}).get('rangeId') if v is not None and c.get('phases') else None
                          for k, v in (('base', PHASE_NUM.get(stat_a.get('evolvePhase'))), ('elite', PHASE_NUM.get(stat_b.get('evolvePhase'))))},
-            'sources': [src(GD, f"charShopChessDatas.{cid}"), src('src-gd-kengxxiao', 'character_table/skill_table'), *( [src(PR)] if p else [])],
+            'sources': [src(GD, f"charShopChessDatas.{cid}"), src('src-gd-kengxxiao', 'character_table/skill_table'), *( [prts('干员数据库')] if p else [])],
             'crossVerified': cross, 'confidence': 'B' if cross else 'C', 'verifiedAt': VERIFIED_AT,
         }
         if p and p.get('trait_base') and strip(p['trait_base']).replace(' ', '') != (ta or '').replace(' ', '').replace('\n', ''):
@@ -399,7 +404,7 @@ def build_season(S):
             'effect': {'text': text, 'textGame': strip(b.get('desc')), 'effectId': eid, 'params': params,
                        'blackboard': bb, 'milestones': milestones, 'formulaCheck': check, **({'prtsStale': True} if stale else {})},
             'memberIds': members,
-            'sources': [src(GD, f'bondInfoDict.{bid}'), *([src(PR)] if p else [])],
+            'sources': [src(GD, f'bondInfoDict.{bid}'), *([prts('盟约报告')] if p else [])],
             'crossVerified': cross, 'confidence': 'B' if cross else 'C', 'verifiedAt': VERIFIED_AT,
         }
     bond_by_name = {b['name']: k for k, b in bonds.items()}
@@ -471,7 +476,7 @@ def build_season(S):
             'components': parse_trait(desc_body),
             'bondEffectReplacements': replacements(b['effectId']),
             'unlock': (lambda u: u if u and re.search(r'[\u4e00-\u9fff]', u) else None)(strip(gband.get(bid, {}).get('unlockDesc'))) or ((p or {}).get('unlock') or None),
-            'sources': [src(GD, f'bandDataListDict.{bid}'), *([src(PR)] if p else [])],
+            'sources': [src(GD, f'bandDataListDict.{bid}'), *([prts('策略报告')] if p else [])],
             'crossVerified': cross, 'confidence': 'B' if cross else 'C', 'verifiedAt': VERIFIED_AT,
         }
 
@@ -524,7 +529,7 @@ def build_season(S):
             'upgradeNum': a.get('upgradeNum'), 'fuse': fuse(a),
             'components': {'base': parse_trait(strip(ea.get('effectDesc'))), 'advanced': parse_trait(strip(eg.get('effectDesc')))},
             'description': (p or {}).get('description'),
-            'sources': [src(GD, f'trapShopChessDatas.{iid}'), *([src(PR)] if p else [])],
+            'sources': [src(GD, f'trapShopChessDatas.{iid}'), *([prts('装备数据库')] if p else [])],
             'crossVerified': cross, 'confidence': 'B' if cross else 'C', 'verifiedAt': VERIFIED_AT,
         }
     for s_ in strategies.values():
@@ -596,7 +601,7 @@ def build_season(S):
         events.append({'id': f"event.{len(events) + 1:03d}", 'seasonId': sid, 'group': e['group'], 'name': e['name'],
                        'effect': eff_, 'bondIds': sorted({bond_by_name[n] for n in re.findall(r'【([^】]+)】', eff_ or '') if n in bond_by_name}),
                        'effectId': g[0] if g else None, 'goldReward': (g[1].get('enemyPrice') or None) if g else None,
-                       'sources': [*([src(GD, f'effectInfoDataDict.{g[0]}')] if g else []), src(PR)],
+                       'sources': [*([src(GD, f'effectInfoDataDict.{g[0]}')] if g else []), prts('机变阶段')],
                        'crossVerified': same, 'confidence': 'B' if same else 'C', 'verifiedAt': VERIFIED_AT})
     choice_groups = [{'id': 'choice.' + k, 'name': v['name'], 'type': v['choiceType'], 'desc': strip(v['desc'])} for k, v in (V.get('effectChoiceInfoDict') or {}).items()]
 
@@ -612,7 +617,7 @@ def build_season(S):
                      for i, x in enumerate(G.get('medalDataList') or [])] if any(m.get('trophyDesc') for m in modes.values()) else []
 
     const = V.get('constData') or {}
-    season = {k: v for k, v in S.items() if k not in ('gamedata', 'prts', 'gdSource', 'prtsSource')}
+    season = {k: v for k, v in S.items() if k not in ('gamedata', 'prts', 'gdSource', 'prtsSource', 'prtsPages')}
     season.update({
         'constants': {'maxBoard': const.get('maxBattleChessCnt'), 'maxDeck': const.get('maxDeckChessCnt'),
                       'maxDeckEquipment': const.get('maxDeckEquipmentChessCnt'), 'refreshPrice': const.get('shopRefreshPrice'),
