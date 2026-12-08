@@ -1917,7 +1917,7 @@
 |-
 |}
 
-<!-- 卫戍协议·规程/PRTS盟约记录/装备数据库 · revision 457473 · 2026-12-06T04:35:33Z -->
+<!-- 卫戍协议·规程/PRTS盟约记录/装备数据库 · revision 458387 · 2026-12-07T23:39:57Z -->
 == 装备数据库 ==
 {{#vardefine: nomerge|<span class="mc-tooltips"><span style="cursor:help;background:#cd0000;color:white;padding:0px 5px;border: 1px solid #ffffff85;border-radius:2px;box-shadow: 0 0 5px 1px #cd0000a1;">{{mdi|merge}}</span><span style="display:none" data-size="350" data-trigger="mouseenter focus">不会合并为进阶品质</span></span>}}
 {{#vardefine: mergenew|<span class="mc-tooltips"><span style="cursor:help;background:#3ca6cc;color:white;padding:0px 5px;border: 1px solid #ffffff85;border-radius:2px;box-shadow: 0 0 5px 1px #00aacca1;">{{mdi|call-merge}}</span><span style="display:none" data-size="350" data-trigger="mouseenter focus">会与特定装备组合为新装备</span></span>}}
@@ -2540,7 +2540,7 @@
 |角标={{#var:nomerge}}
 |效果=【基础&进阶】造成伤害时有30%概率使攻击力提升至130%；每次攻击后攻击速度+2（最高60层），{{color|orange|攻击速度叠加达到上限后每次攻击时有30%概率对攻击范围内随机敌人造成自身攻击力100%的范围物理伤害}}
 |描述=“决定一场战斗走向的，也许就是一支精准命中的弩箭。”
-|备注=※于计算伤害时提高攻击力倍率，预计算伤害无法享受攻击力倍率效果。<br>※“叠加到上限”指此装备效果的层数达到上限，作为{{特殊机制|影子装备|color=cyan}}时每个单位独立处理。
+|备注=※于计算伤害时提高攻击力倍率，预计算伤害无法享受攻击力倍率效果。<br>※“叠加到上限”指此装备效果的层数达到上限，作为{{特殊机制|影子装备|color=cyan}}时每个单位独立处理。<br>※成功选择到目标触发溅射伤害后，溅射伤害机制将进入0.5秒内置冷却。
 }}
 {{:卫戍协议/道具
 |类型=装备
