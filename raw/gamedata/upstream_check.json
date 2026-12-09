@@ -47,16 +47,22 @@
    "latest": "a4a8be6de1",
    "diffs": 0,
    "needsResync": false
+  },
+  {
+   "at": "2026-12-09T16:40+08:00",
+   "latest": "9aeb1e8b02",
+   "diffs": 0,
+   "needsResync": false
   }
  ],
- "checkedAt": "2026-12-04T13:18+08:00",
+ "checkedAt": "2026-12-09T16:40+08:00",
  "pinned": "a4a8be6de10f69f96490c0d3e7282759b8b0941c",
  "latest": {
-  "sha": "a4a8be6de10f69f96490c0d3e7282759b8b0941c",
-  "date": "2026-12-03T15:48:29Z",
-  "message": "[CN UPDATE] Client:2.8.01 Data:26-11-27-15-06-12-14016618"
+  "sha": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+  "date": "2026-12-09T08:01:51Z",
+  "message": "[CN UPDATE] Client:2.8.01 Data:26-12-04-09-48-45-58069949"
  },
- "scope": "act3autochess + 0 名本赛季干员/装备的 character_table 条目 + autochess 相关 buff 模板",
+ "scope": "act3autochess + 252 名本赛季干员/装备的 character_table 条目 + autochess 相关 buff 模板",
  "differences": [],
  "needsResync": false
 }
