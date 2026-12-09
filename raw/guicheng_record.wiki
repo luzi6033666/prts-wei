@@ -1917,7 +1917,7 @@
 |-
 |}
 
-<!-- 卫戍协议·规程/PRTS盟约记录/装备数据库 · revision 458387 · 2026-12-07T23:39:57Z -->
+<!-- 卫戍协议·规程/PRTS盟约记录/装备数据库 · revision 458441 · 2026-12-09T03:36:18Z -->
 == 装备数据库 ==
 {{#vardefine: nomerge|<span class="mc-tooltips"><span style="cursor:help;background:#cd0000;color:white;padding:0px 5px;border: 1px solid #ffffff85;border-radius:2px;box-shadow: 0 0 5px 1px #cd0000a1;">{{mdi|merge}}</span><span style="display:none" data-size="350" data-trigger="mouseenter focus">不会合并为进阶品质</span></span>}}
 {{#vardefine: mergenew|<span class="mc-tooltips"><span style="cursor:help;background:#3ca6cc;color:white;padding:0px 5px;border: 1px solid #ffffff85;border-radius:2px;box-shadow: 0 0 5px 1px #00aacca1;">{{mdi|call-merge}}</span><span style="display:none" data-size="350" data-trigger="mouseenter focus">会与特定装备组合为新装备</span></span>}}
@@ -2492,7 +2492,7 @@
 “奥术法阵”→【奥术】盟约
 “聚合急救箱”→【聚合】盟约</poem>
 <div class="mw-customtoggle-Transformation mw-collapsible mw-collapsed" style="padding: 4px 10px; background: #bdbdbd; max-width: 1000px;" id="mw-customcollapsible-Transformation">'''收起''' {{mdi|chevron-up}}</div>}}
-|备注=※此装备的效果无法作为{{特殊机制|影子装备|color=cyan}}生效
+※此装备的效果无法作为{{特殊机制|影子装备|color=cyan}}生效
 }}
 {{:卫戍协议/道具
 |类型=装备
