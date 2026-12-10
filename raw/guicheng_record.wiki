@@ -1,4 +1,4 @@
-<!-- 卫戍协议·规程/PRTS盟约记录/盟约报告 · revision 457327 · 2026-12-04T10:39:02Z -->
+<!-- 卫戍协议·规程/PRTS盟约记录/盟约报告 · revision 458633 · 2026-12-10T09:16:32Z -->
 ==S.W.E.E.P.盟约报告==
 {{cbox2|mdi=true|lv=0|icon=arrow-top-right-thick|text=如需'''交叉查询参战干员的盟约与特质'''，您也可以查阅访问[https://static.prts.wiki/app/spdatabase/index.html 盟约·特质查询]页面。}}
 === 核心盟约 ===
@@ -117,7 +117,8 @@
 {{卫戍协议/盟约
 |盟约=奇迹
 |人数=2
-|效果=刷新调度中心时，有{{color|#0098DC|(18+0.25×层数)%}}概率使下次刷新不消耗资金<br><首次到达{{color|#0098DC|100}}层>调度中心刷新时至少出现一名等同于当前调度中心等级的干员<br>整备区的【奇迹】干员也可用于激活盟约
+|效果=刷新调度中心时，有{{color|#0098DC|(18+0.25×层数)%}}概率使下次刷新不消耗资金<br><首次到达{{color|#0098DC|100}}层>调度中心刷新时至少出现一名等同于当前调度中心等级的干员<br>整备区的【奇迹】干员也可用于激活盟约<hr>
+※免费刷新效果仅在刷新后免费刷新次数为0的情况下才进入概率判定；效果为增加一次免费刷新次数。 
 |干员={{干员头像|复奏|60px|noinfo=1|extext=Ⅱ}}{{干员头像|云迹|60px|noinfo=1|extext=Ⅱ}}{{干员头像|星极|60px|noinfo=1|extext=Ⅱ}}{{干员头像|星源|60px|noinfo=1|extext=Ⅱ}}{{干员头像|耶拉|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|吉星|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|安洁莉娜|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|怒潮凛冬|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|维娜·维多利亚|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|阿米娅|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|遥|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_mira,['baseprob'],['prob']--><!--
 -->
 {{卫戍协议/盟约
