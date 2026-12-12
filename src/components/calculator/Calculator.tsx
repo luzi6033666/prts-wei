@@ -6,7 +6,8 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { SeasonData, Operator } from '@/lib/schema';
-import { OBJECTIVES, LIMITATIONS, strategyUnits, type CalcResult, type CalcInput, type Objective, type Lineup } from '@/engine/lineup';
+import { OBJECTIVES, strategyUnits, isomorphOptions, conversionCap, type CalcResult, type CalcInput, type Objective, type Lineup, type Conversion } from '@/engine/lineup';
+import { decodeConversions, encodeConversions } from '@/lib/convParam';
 import { layerTimeline, shopTable } from '@/engine/timeline';
 import OperationPlanner from './OperationPlanner';
 import { suggestPlacement, type FieldLite } from '@/engine/placement';
@@ -69,6 +70,8 @@ export default function Calculator({ season }: { season: string }) {
   const [elite, setElite] = useState<string[]>([]);
   const [strategy, setStrategy] = useState<string>('');
   const [equips, setEquips] = useState<string[]>([]);
+  /** 变形同构体 转职: operator + the bond it gains */
+  const [conv, setConv] = useState<Conversion[]>([]);
   const [board, setBoard] = useState(8);
   const [maxTier, setMaxTier] = useState(6);
   const [goal, setGoal] = useState<number | ''>('');
@@ -123,6 +126,10 @@ export default function Calculator({ season }: { season: string }) {
       if (sp.get('mani') === '1') setMani(true);
       num('goal', (v) => { if (v > 0) setGoal(Math.round(v)); });
       const eq = sp.get('equip')?.split(',').filter((id) => x.equipment.some((e) => e.id === id)); if (eq?.length) setEquips(eq);
+      const opMap = new Map(x.operators.map((o) => [o.id, o]));
+      const isoBonds = new Set(isomorphOptions(x).map((r) => r.bondId));
+      const cv = decodeConversions(sp.get('conv'), opMap, (b) => isoBonds.has(b), (id) => conversionCap(opMap.get(id)!, (el ?? []).includes(id)));
+      if (cv.length) setConv(cv);
       const asp = sp.get('ass');
       if (asp) {
         const next: Record<string, number> = { ...DEFAULT_ASSUMPTIONS };
@@ -171,12 +178,17 @@ export default function Calculator({ season }: { season: string }) {
   if (!d) return <div className="text-sm text-muted">正在加载赛季数据…</div>;
 
   const toggle = (arr: string[], set: (v: string[]) => void, id: string) => set(arr.includes(id) ? arr.filter((x) => x !== id) : [...arr, id]);
+  const grantedIds = strategyUnits(d, strategy ? [strategy] : []).map((u) => u.opId);
+  const convUnits = [...ops, ...d.operators.filter((o) => o.isSpecial && grantedIds.includes(o.id))];
+  // a strategy unit converted earlier drops out when another strategy is picked; elite changes the slots of 暴躁铁皮
+  const convUsable = conv.filter((c, i) => { const o = convUnits.find((u) => u.id === c.opId); return !!o && conv.slice(0, i).filter((x) => x.opId === c.opId).length < conversionCap(o, elite.includes(o.id)); });
   const run = () => {
     const input: CalcInput = {
       targetBondIds: targets, pool: poolMode === 'owned' ? owned : undefined, locked, eliteIds: elite,
       strategyIds: strategy ? [strategy] : [], equipmentIds: equips, boardSize: board, maxTier,
       targetLayers: goal && targets[0] ? { [targets[0]]: Number(goal) } : undefined, assumptions: ass, maniCountsForPhases: mani,
       requireRealActivation: real, maxGeneric: maxGen >= board ? undefined : maxGen, diyIds: diy,
+      conversions: convUsable.length ? convUsable : undefined,
     };
     setBusy(true); setCalcErr(null);
     reqId.current += 1;
@@ -195,6 +207,7 @@ export default function Calculator({ season }: { season: string }) {
     if (mani) q.set('mani', '1');
     if (goal && targets[0]) q.set('goal', String(goal));
     if (equips.length) q.set('equip', equips.join(','));
+    if (convUsable.length) q.set('conv', encodeConversions(convUsable));
     const changed = (Object.keys(DEFAULT_ASSUMPTIONS) as (keyof Assumptions)[]).filter((k) => ass[k] !== DEFAULT_ASSUMPTIONS[k]);
     if (changed.length) q.set('ass', changed.map((k) => k + ':' + ass[k]).join(','));
     runQuery.current = q;
@@ -273,6 +286,7 @@ export default function Calculator({ season }: { season: string }) {
           <details className="mb-2 text-xs"><summary className="cursor-pointer text-muted">已获得装备（{equips.length}）</summary>
             <div className="mt-1 flex max-h-40 flex-wrap gap-1 overflow-y-auto">{d.equipment.map((e) => { const img = (d as CalcData & { equipImg?: Record<string, string> }).equipImg?.[e.id]; return <Chip key={e.id} on={equips.includes(e.id)} onClick={() => toggle(equips, setEquips, e.id)} title={e.effect.base ?? ''}><span className="inline-flex items-center gap-1">{/* eslint-disable-next-line @next/next/no-img-element */}{img && <img src={img} alt="" loading="lazy" className="th h-4 w-4" />}{e.name}</span></Chip>; })}</div>
           </details>
+          <ConvBox d={d} conv={conv} setConv={setConv} usable={convUsable} units={convUnits} elite={elite} bondMap={bondMap} />
           <div className="grid grid-cols-2 gap-2 text-xs text-muted">
             <label>战场位 <input type="number" min={1} max={10} value={board} onChange={intIn(1, 10, setBoard)} className="w-14 h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink" /></label>
             <label>调度中心最高阶 <input type="number" min={1} max={6} value={maxTier} onChange={intIn(1, 6, setMaxTier)} className="w-14 h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink" /></label>
@@ -310,15 +324,16 @@ export default function Calculator({ season }: { season: string }) {
             {res.infeasibleReason && <div className="border border-warn/60 bg-warn/10 p-3 text-sm text-warn">{res.infeasibleReason}</div>}
             <div className="flex flex-wrap gap-1">{OBJECTIVES.map((o) => <Chip key={o.id} on={tab === o.id} onClick={() => setTab(o.id)} title={o.desc}>{o.label}</Chip>)}</div>
             <p className="text-[11px] text-dim">{OBJECTIVES.find((o) => o.id === tab)?.desc}</p>
-            {best ? <LineupView l={best} d={d} opName={opName} bondMap={bondMap} targets={targets} season={season} strategy={strategy} /> : <div className="text-sm text-muted">无结果</div>}
+            {best ? <LineupView l={best} d={d} opName={opName} bondMap={bondMap} targets={targets} season={season} strategy={strategy} conv={res.conversions ?? []} /> : <div className="text-sm text-muted">无结果</div>}
             <Box title="Pareto 最优方案（相似方案已合并）" right={<span className="text-[11px] text-muted">只差 1 名干员的方案合并为“可替换位”</span>}>
               <div className="overflow-x-auto"><table className="tbl min-w-[720px]"><thead><tr><th>共同核心</th><th>可替换位</th><th className="text-right">典型叠层</th><th className="text-right">资金</th><th className="text-right">≥Ⅴ阶</th><th className="text-right">激活</th><th className="text-right">阶段</th></tr></thead>
                 <tbody>{clusterLineups(res.pareto).map((g) => (<tr key={g.rep.key}><td className="text-xs">{g.core.map((id) => opName.get(id)?.name).join('、')}</td><td className="text-xs text-accent2">{g.swaps.length ? g.swaps.map((id) => opName.get(id)?.name).join(' / ') : '—'}</td><td className="num text-right">{g.range('stackTypical')}</td><td className="num text-right">{g.range('cost')}</td><td className="num text-right">{g.range('highTierCount')}</td><td className="num text-right">{g.range('activeCount')}</td><td className="num text-right">{g.rep.metrics.milestones.length}</td></tr>))}</tbody></table></div>
             </Box>
             {best && <PlacementBox l={best} d={d} opName={opName} />}
             {best && <TimelineBox season={season} l={best} d={d} targets={targets} formRound={formRound} setFormRound={setFormRound} modeId={modeId} setModeId={setModeId} bondMap={bondMap} duet={strategy === 'strat.band_bonus'} />}
+            {res.conversions && res.conversions.length > 0 && <ConvResult season={season} d={d} list={res.conversions} opName={opName} bondMap={bondMap} />}
             {res.extraSources.length > 0 && <Box title="策略/装备的额外叠层来源"><ul className="text-xs text-muted">{res.extraSources.map((x, i) => <li key={i}>{x.kind === 'strategy' ? '策略' : '装备'}「{x.name}」：{x.note}</li>)}</ul></Box>}
-            <Box title="计算限制"><ul className="list-disc pl-4 text-xs text-muted">{LIMITATIONS.map((x, i) => <li key={i}>{x}</li>)}</ul></Box>
+            <Box title="计算限制"><ul className="list-disc pl-4 text-xs text-muted">{res.limitations.map((x, i) => <li key={i}>{x}</li>)}</ul></Box>
           </>
         )}
       </div>
@@ -326,7 +341,7 @@ export default function Calculator({ season }: { season: string }) {
   );
 }
 
-function LineupView({ l, d, opName, bondMap, targets, season, strategy }: { l: Lineup; d: SeasonData; opName: Map<string, Operator>; bondMap: Map<string, SeasonData['bonds'][number]>; targets: string[]; season: string; strategy: string }) {
+function LineupView({ l, d, opName, bondMap, targets, season, strategy, conv }: { l: Lineup; d: SeasonData; opName: Map<string, Operator>; bondMap: Map<string, SeasonData['bonds'][number]>; targets: string[]; season: string; strategy: string; conv: Conversion[] }) {
   const m = l.metrics;
   const gifts = strategyUnits(d, strategy ? [strategy] : []);
   const giftTitle = (id: string) => { const g = gifts.find((u) => u.opId === id); return g ? `「${g.strategyName}」第 ${g.rounds.join('、')} 回合免费给予，不计入购买资金` : '所选策略免费给予，不计入购买资金'; };
@@ -351,7 +366,7 @@ function LineupView({ l, d, opName, bondMap, targets, season, strategy }: { l: L
           <thead><tr><th>干员</th><th>激活盟约</th><th>目标盟约叠层</th><th className="text-right">边际贡献</th><th>可替代为</th></tr></thead>
           <tbody>{(l.members ?? []).map((x) => { const o = opName.get(x.opId)!; return (
             <tr key={x.opId}>
-              <td className="whitespace-nowrap">{isDiyId(x.opId) ? <span><span className="num mr-1 text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}<span className="ml-1 border border-accent2/60 px-1 text-[10px] text-accent2" title="自选干员：按 diy 数据的阶级/盟约计入激活；无卫戍特质，不产生叠层">自选</span></span> : <Link href={href.op(season, x.opId)} className="inline-flex items-center gap-1 align-middle hover:text-accent">{(d as CalcData).opImg?.[x.opId] && <img src={(d as CalcData).opImg![x.opId]} alt="" loading="lazy" className="th" />}<span className="num text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}</Link>}{granted.includes(x.opId) && <span className="ml-1 border border-accent/60 px-1 text-[10px] text-accent" title={giftTitle(x.opId)}>策略赠送</span>}{x.breaksActivation && <span className="ml-1 border border-warn/60 px-1 text-[10px] text-warn" title="移除后目标盟约失效">关键</span>}{x.irreplaceable && <span className="ml-1 border border-warn px-1 text-[10px] text-warn">不可替代</span>}<div className="mt-0.5 whitespace-normal text-[11px] text-dim">{x.roles.map((r) => ROLE_LABEL[r]).join('、')}</div></td>
+              <td className="whitespace-nowrap">{isDiyId(x.opId) ? <span><span className="num mr-1 text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}<span className="ml-1 border border-accent2/60 px-1 text-[10px] text-accent2" title="自选干员：按 diy 数据的阶级/盟约计入激活；无卫戍特质，不产生叠层">自选</span></span> : <Link href={href.op(season, x.opId)} className="inline-flex items-center gap-1 align-middle hover:text-accent">{(d as CalcData).opImg?.[x.opId] && <img src={(d as CalcData).opImg![x.opId]} alt="" loading="lazy" className="th" />}<span className="num text-[10px] text-accent">{tierLabel(o.tier)}</span>{o.name}</Link>}{granted.includes(x.opId) && <span className="ml-1 border border-accent/60 px-1 text-[10px] text-accent" title={giftTitle(x.opId)}>策略赠送</span>}{conv.some((c) => c.opId === x.opId) && <span className="ml-1 border border-accent2/60 px-1 text-[10px] text-accent2" title={'带变形同构体，多算' + conv.filter((c) => c.opId === x.opId).map((c) => '【' + (bondMap.get(c.bondId)?.name ?? c.bondId) + '】').join('')}>转职</span>}{x.breaksActivation && <span className="ml-1 border border-warn/60 px-1 text-[10px] text-warn" title="移除后目标盟约失效">关键</span>}{x.irreplaceable && <span className="ml-1 border border-warn px-1 text-[10px] text-warn">不可替代</span>}<div className="mt-0.5 whitespace-normal text-[11px] text-dim">{x.roles.map((r) => ROLE_LABEL[r]).join('、')}</div></td>
               <td className="text-xs"><span className="flex flex-wrap gap-1">{x.activates.map((b) => bchip(b, { small: true }))}</span></td>
               <td className="num text-xs"><span className="flex flex-wrap gap-1">{Object.entries(x.stack).map(([b, v]) => bchip(b, { small: true, extra: String(v) }))}</span>{Object.keys(x.stack).length === 0 && '—'}{x.notes.length > 0 && <div className="text-[10px] text-dim">{x.notes.join('；')}</div>}</td>
               <td className="num text-right">{x.breaksActivation ? '激活必需' : x.marginal.toFixed(1)}</td>
@@ -390,6 +405,61 @@ function clusterLineups(list: Lineup[]) {
     };
     return { rep: g.rep, core, swaps, range };
   });
+}
+
+/** ③ 变形同构体 转职: pick a unit and the bond it gains; the engine counts it as a member of that bond and keeps it on the board */
+function ConvBox({ d, conv, setConv, usable, units, elite, bondMap }: { d: CalcData; conv: Conversion[]; setConv: (v: Conversion[]) => void; usable: Conversion[]; units: Operator[]; elite: string[]; bondMap: Map<string, SeasonData['bonds'][number]> }) {
+  const [op, setOp] = useState('');
+  const [bond, setBond] = useState('');
+  const opts = isomorphOptions(d);
+  if (!opts.length) return null;
+  const byId = new Map(units.map((o) => [o.id, o]));
+  const used = (id: string) => conv.filter((c) => c.opId === id).length;
+  const capOf = (o: Operator) => conversionCap(o, elite.includes(o.id));
+  const sel = byId.get(op);
+  const bondOpts = sel ? opts.filter((r) => !sel.bondIds.includes(r.bondId) && !conv.some((c) => c.opId === op && c.bondId === r.bondId)) : opts;
+  const full = !!sel && used(op) >= capOf(sel);
+  const bname = (b: string) => bondMap.get(b)?.name ?? b;
+  const label = (b: string) => opts.find((r) => r.bondId === b)?.label ?? '';
+  const tiers = [1, 2, 3, 4, 5, 6].map((t) => units.filter((o) => !o.isSpecial && o.tier === t));
+  const specials = units.filter((o) => o.isSpecial);
+  const sel2 = 'h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink';
+  return (
+    <details className="mb-2 text-xs" id="calc-conv" open={conv.length > 0 || undefined}><summary className="cursor-pointer text-muted">变形同构体转职（{conv.length}）</summary>
+      <p className="mt-1 text-[11px] text-dim">带上变形同构体和某个盟约的对应装备，就多算这个盟约（变形同构体的天赋原文）。两件装备占两个装备栏，所以普通干员只能转一次。转职的干员固定在场上。</p>
+      {conv.length > 0 && (
+        <div className="mt-1.5 flex flex-wrap gap-1">{conv.map((c) => { const on = usable.includes(c); return (
+          <button key={c.opId + c.bondId} type="button" data-conv={c.opId + '>' + c.bondId} onClick={() => setConv(conv.filter((x) => x !== c))} title={on ? '点击移除' : '当前策略不给这个单位，或装备栏不够，这次不计入；点击移除'}
+            className={'border px-1.5 ' + (on ? 'border-accent2/60 text-accent2' : 'border-line2 text-dim line-through')}>{byId.get(c.opId)?.name ?? d.operators.find((o) => o.id === c.opId)?.name} → {bname(c.bondId)}（带{label(c.bondId)}）×</button>); })}
+        </div>
+      )}
+      <div className="mt-2 flex flex-wrap items-center gap-1">
+        <select aria-label="转职的干员" value={op} onChange={(e) => { const v = e.target.value; setOp(v); const o = byId.get(v); if (o?.bondIds.includes(bond)) setBond(''); }} className={sel2}>
+          <option value="">选干员</option>
+          {tiers.map((list, i) => list.length > 0 && <optgroup key={i} label={tierLabel(i + 1) + ' 阶'}>{list.map((o) => <option key={o.id} value={o.id} disabled={used(o.id) >= capOf(o)}>{o.name}</option>)}</optgroup>)}
+          {specials.length > 0 && <optgroup label="策略给的单位">{specials.map((o) => <option key={o.id} value={o.id} disabled={used(o.id) >= capOf(o)}>{o.name}（可转 {capOf(o)} 次）</option>)}</optgroup>}
+        </select>
+        <select aria-label="多出的盟约" value={bond} onChange={(e) => setBond(e.target.value)} className={sel2}>
+          <option value="">选盟约</option>
+          {bondOpts.map((r) => <option key={r.bondId} value={r.bondId}>{bname(r.bondId)}（带{r.label}）</option>)}
+        </select>
+        <button type="button" disabled={!sel || !bond || full} onClick={() => { setConv([...conv, { opId: op, bondId: bond }]); setBond(''); }} className="h-7 border border-line2 px-2 text-accent hover:border-accent disabled:opacity-40">添加</button>
+      </div>
+      {sel && <p className="mt-1 text-[11px] text-dim">{sel.name}原有盟约：{sel.bondIds.map(bname).join('、')}。{full ? '装备栏已用完。' : ''}</p>}
+    </details>
+  );
+}
+
+/** result: which unit gained which bond, and what it has to carry */
+function ConvResult({ season, d, list, opName, bondMap }: { season: string; d: SeasonData; list: Conversion[]; opName: Map<string, Operator>; bondMap: Map<string, SeasonData['bonds'][number]> }) {
+  const opts = isomorphOptions(d);
+  const bchip = bondChipFor(season, bondMap);
+  return (
+    <Box title="变形同构体转职" right={<span className="text-[11px] text-muted">按装备天赋原文算成员；没算装备价格和装备栏</span>}>
+      <ul className="space-y-1 text-xs text-muted">{list.map((c) => { const r = opts.find((x) => x.bondId === c.bondId); return (
+        <li key={c.opId + c.bondId} className="flex flex-wrap items-center gap-1"><b className="text-ink">{opName.get(c.opId)?.name ?? c.opId}</b>多算{bchip(c.bondId, { small: true })}：带变形同构体 + {r ? (r.equipIds.length > 1 ? '任一件' + r.label : r.label) : '对应装备'}</li>); })}</ul>
+    </Box>
+  );
 }
 
 const MODE_ROUNDS: Record<string, number> = { mode_single_funny: 9 };

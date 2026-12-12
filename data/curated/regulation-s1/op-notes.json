@@ -1,0 +1,138 @@
+{
+  "_meta": {
+    "note": "干员页“带变形同构体多一个盟约”下的玩家实战补充，手工整理。quote 逐字摘自原帖（森空岛正文 / B 站简介），image 是对帖子截图的描述，不是引文。来源登记在 sources-extra.json。",
+    "checkedAt": "2026-12-12"
+  },
+  "items": [
+    {
+      "id": "opnote-blkkgt",
+      "opId": "op.char_4116_blkkgt",
+      "title": "玩家怎么给锏转职（四姓锏）",
+      "confidence": "D",
+      "sources": [
+        {
+          "sourceId": "src-skland-6548682"
+        },
+        {
+          "sourceId": "src-skland-6491622"
+        },
+        {
+          "sourceId": "src-skland-6546484"
+        },
+        {
+          "sourceId": "src-bili-BV1tc11zuEmR"
+        },
+        {
+          "sourceId": "src-bili-BV1udyiz2ENo"
+        }
+      ],
+      "points": [
+        {
+          "text": "锏本来就有三个盟约，再转出第四个，玩家叫它“四姓家奴锏”。",
+          "refs": [
+            {
+              "sourceId": "src-skland-6548682",
+              "postId": "skland:6548682",
+              "url": "https://www.skland.com/article?id=6548682",
+              "author": "yj网络无权为我授勋",
+              "date": "2026-12-08",
+              "quote": "合成四姓家奴锏神"
+            }
+          ]
+        },
+        {
+          "text": "转哪个盟约看手里有哪件装备：有人转精准，有人带维式重锤转维多利亚，也有转灵巧的。",
+          "refs": [
+            {
+              "sourceId": "src-skland-6491622",
+              "postId": "skland:6491622",
+              "url": "https://www.skland.com/article?id=6491622",
+              "author": "我妻绮良",
+              "date": "2026-11-16",
+              "quote": "后期给锏转职精准用"
+            },
+            {
+              "sourceId": "src-skland-6546484",
+              "postId": "skland:6546484",
+              "url": "https://www.skland.com/article?id=6546484",
+              "author": "问世HW2",
+              "date": "2026-12-07",
+              "image": "截图：精锐锏带着变形同构体和坚固维式重锤，面板上是卡西米尔、谢拉格、莱塔尼亚、维多利亚四个盟约"
+            },
+            {
+              "sourceId": "src-skland-6546484",
+              "postId": "skland:6546484",
+              "url": "https://www.skland.com/article?id=6546484",
+              "author": "问世HW2",
+              "date": "2026-12-07",
+              "quote": "三冠王锏灵巧四姓攻略"
+            }
+          ]
+        },
+        {
+          "text": "一种组法：以谢拉格加维多利亚为核心，后期上薇薇安娜、合出四姓锏，让几名多盟约干员同时吃几个盟约的加成。",
+          "refs": [
+            {
+              "sourceId": "src-skland-6548682",
+              "postId": "skland:6548682",
+              "url": "https://www.skland.com/article?id=6548682",
+              "author": "yj网络无权为我授勋",
+              "date": "2026-12-08",
+              "quote": "以谢维为核心，进可上vvan"
+            },
+            {
+              "sourceId": "src-skland-6548682",
+              "postId": "skland:6548682",
+              "url": "https://www.skland.com/article?id=6548682",
+              "author": "yj网络无权为我授勋",
+              "date": "2026-12-08",
+              "quote": "多户口吃多阵容的加成"
+            }
+          ]
+        },
+        {
+          "text": "难凑，偏娱乐，不适合野排硬追。",
+          "refs": [
+            {
+              "sourceId": "src-bili-BV1tc11zuEmR",
+              "postId": "bili:BV1tc11zuEmR",
+              "url": "https://www.bilibili.com/video/BV1tc11zuEmR",
+              "author": "一个呆呆傻傻的舟玩家",
+              "date": "2026-11-29",
+              "quote": "四姓真没搞出来过"
+            },
+            {
+              "sourceId": "src-bili-BV1udyiz2ENo",
+              "postId": "bili:BV1udyiz2ENo",
+              "url": "https://www.bilibili.com/video/BV1udyiz2ENo",
+              "author": "梦游的花舞",
+              "date": "2026-11-25",
+              "quote": "主要图个好玩"
+            },
+            {
+              "sourceId": "src-skland-6546484",
+              "postId": "skland:6546484",
+              "url": "https://www.skland.com/article?id=6546484",
+              "author": "问世HW2",
+              "date": "2026-12-07",
+              "quote": "虽然并不推荐野排尝试"
+            }
+          ]
+        },
+        {
+          "text": "技能伤害可能有单次上限，有玩家看录像估计在 30 万左右，没确认。",
+          "refs": [
+            {
+              "sourceId": "src-bili-BV1tc11zuEmR",
+              "postId": "bili:BV1tc11zuEmR",
+              "url": "https://www.bilibili.com/video/BV1tc11zuEmR",
+              "author": "一个呆呆傻傻的舟玩家",
+              "date": "2026-11-29",
+              "quote": "单次限伤好像是30w"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

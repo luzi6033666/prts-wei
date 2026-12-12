@@ -30,7 +30,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
       states: o.states, gameSkill: { base: skill(o.gameSkill.base), elite: skill(o.gameSkill.elite) }, equipmentRefIds: o.equipmentRefIds,
     })),
     strategies: d.strategies.map((s) => ({ id: s.id, name: s.name, initiator: s.initiator, effect: s.effect, components: s.components, bondEffectReplacements: s.bondEffectReplacements, relatedBondIds: s.relatedBondIds, declaredBondIds: s.declaredBondIds, operatorRefIds: s.operatorRefIds, equipmentRefIds: s.equipmentRefIds, skill: s.skill, grantsUnits: s.grantsUnits ?? [] })),
-    equipment: d.equipment.map((e) => ({ id: e.id, name: e.name, tier: e.tier, effect: { base: e.effect.base }, components: e.components, themeBondId: e.themeBondId })),
+    // isomorphBondId / price / isomorph.rows: 变形同构体 转职 in the calculator (isomorphEquipFor picks the cheapest equipment per bond)
+    equipment: d.equipment.map((e) => ({ id: e.id, name: e.name, tier: e.tier, price: e.price, effect: { base: e.effect.base }, components: e.components, themeBondId: e.themeBondId,
+      ...(e.isomorphBondId ? { isomorphBondId: e.isomorphBondId } : {}), ...(e.isomorph ? { isomorph: { talent: e.isomorph.talent, rows: e.isomorph.rows } } : {}) })),
     maps: (d.maps ?? []).map((m) => ({ id: m.id, code: m.code, name: m.name, fields: m.fields.map((f) => ({ index: f.index, width: f.width, height: f.height, grid: f.grid, palette: f.palette.map((p) => ({ ch: p.ch, kind: p.kind, deploy: p.deploy })), goals: f.goals, spawns: f.spawns, benchSegments: f.benchSegments })) })),
     events: [],
     // 干员头像路径（自托管缩略图，见 data/assets/<赛季>.json）

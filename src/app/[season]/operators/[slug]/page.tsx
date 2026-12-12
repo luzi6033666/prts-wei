@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AnalysisSlot from '@/components/AnalysisSlot';
+import { ConversionNote, hasConversionNote } from '@/components/ConversionNote';
 import DetailTabs from '@/components/DetailTabs';
 import { MechList, asMechFile, mechFor } from '@/components/MechanicsBlock';
 import { BondChip, EntityLink } from '@/components/BondChip';
@@ -92,7 +93,7 @@ function StateCol({ s }: { s: Operator['states']['base'] }) {
 
 export default async function Page({ params }: P) {
   const { season, slug: s } = await params;
-  const { r } = getView(season);
+  const { d, r } = getView(season);
   const o = r.op.get(idFrom('op', s));
   if (!o) notFound();
   const unparsed = flaggedIds(season, 'trait-unparsed').has(o.id);
@@ -192,7 +193,10 @@ export default async function Page({ params }: P) {
         defaultTab="data"
         playNote="推算与玩家经验"
         dataNote="解包 / PRTS"
-        play={<Section id="analysis" title="适合的体系和替代干员" code="P"><AnalysisSlot season={season} kind="operator" id={o.id} /></Section>}
+        play={<>
+          <Section id="analysis" title="适合的体系和替代干员" code="P"><AnalysisSlot season={season} kind="operator" id={o.id} /></Section>
+          {hasConversionNote(o, d) && <Section id="convert" title="带变形同构体多一个盟约" note="对应关系来自装备天赋原文；叠层是推断"><ConversionNote season={season} o={o} d={d} /></Section>}
+        </>}
         data={data}
       />
     </div>

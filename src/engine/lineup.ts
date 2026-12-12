@@ -175,6 +175,23 @@ export function isomorphEquipFor(d: SeasonData, bondId: string): Equipment | und
   return d.equipment.filter((e) => e.isomorphBondId === bondId).sort((a, b) => a.tier - b.tier || (a.price ?? 99) - (b.price ?? 99))[0];
 }
 
+export interface IsomorphOption { bondId: string; equipIds: string[]; /** the equipment as the talent names it, e.g. 维式重锤系列 */ label: string }
+/** Bonds 变形同构体 can add, one per talent row: “维式重锤”系列装备→【维多利亚】盟约 → { 维多利亚, 维式重锤系列 }. */
+export function isomorphOptions(d: Pick<SeasonData, 'equipment'>): IsomorphOption[] {
+  const rows = d.equipment.find((e) => e.isomorph)?.isomorph?.rows ?? [];
+  return rows.flatMap((r) => {
+    if (!r.bondId) return [];
+    const m = /“([^”]+)”(系列)?/.exec(r.raw);
+    const label = m ? m[1] + (m[2] ?? '') : r.equipIds.map((id) => d.equipment.find((e) => e.id === id)?.name ?? id).join(' / ');
+    return [{ bondId: r.bondId, equipIds: r.equipIds, label }];
+  });
+}
+/** Conversions one unit can carry: each takes two equipment slots (变形同构体 + the bond's equipment), so 2 slots → 1, 暴躁铁皮 4 → 2 (elite 6 → 3). */
+export function conversionCap(o: Pick<Operator, 'states'>, elite: boolean): number {
+  const slots = (elite ? o.states.elite.equipSlots : o.states.base.equipSlots) ?? 2;
+  return Math.max(0, Math.floor(slots / 2));
+}
+
 function applyConversions(d: SeasonData, input: CalcInput): { d: SeasonData; input: CalcInput } {
   const conv = input.conversions ?? [];
   if (!conv.length) return { d, input };

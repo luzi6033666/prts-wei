@@ -16,7 +16,7 @@ const shortSeason = (name: string) => name.replace(/^卫戍协议\s*[·：:]\s*/
  *   开局   the season home (简报 → 大盟约 → 流派) and 挑指令
  *   攻略   engine guides, community archetypes, run guides, updates (player experience / engine output)
  *   图鉴   unpacked game data
- *   工具   calculator, combo scores, stacking ranking, relation graph
+ *   工具   calculator, combo scores, stacking ranking, relation graph, player-made tools
  */
 type Section = 'start' | 'guides' | 'wiki' | 'tools' | 'global';
 const PRIMARY: { key: Section; label: string; to: (s: string) => string }[] = [
@@ -30,14 +30,14 @@ const SECONDARY: Record<Section, [string, string][]> = {
   start: [['', '开局流程'], ['guides/ban', '挑指令']],
   guides: [['guides', '攻略中心'], ['guides/core-stacks', '大盟约叠什么'], ['guides/multi', '多盟约流派'], ['guides/run', '道中运营'], ['guides/community', '社区流派'], ['guides/updates', '攻略动态']],
   wiki: [['wiki', '总览'], ['bonds', '盟约'], ['operators', '干员'], ['strategies', '策略'], ['equipment', '装备'], ['diy', '自选干员'], ['enemies', '敌人'], ['maps', '地图'], ['events', '机变'], ['modes', '模式']],
-  tools: [['calculator', '阵容计算器'], ['guides/combos', '组合评分'], ['guides/stacking', '叠层排行'], ['graph', '关系图']],
+  tools: [['calculator', '阵容计算器'], ['guides/combos', '组合评分'], ['guides/stacking', '叠层排行'], ['graph', '关系图'], ['tools', '社区工具']],
   global: [],
 };
 const GLOBAL_LINKS: [string, string][] = [['/search/', '搜索'], ['/sources/', '来源'], ['/data-status/', '数据状态'], ['/methodology/', '方法']];
 // 'changes' (版本变化) belongs to 图鉴 but is reached from the overview and the notices, not the second row
 const WIKI_KEYS = new Set(['wiki', 'bonds', 'operators', 'strategies', 'equipment', 'enemies', 'maps', 'diy', 'events', 'modes', 'changes']);
 const START_SUBS = new Set(['', 'guides/ban']);
-const TOOL_SUBS = new Set(['calculator', 'guides/combos', 'guides/stacking', 'graph']);
+const TOOL_SUBS = new Set(['calculator', 'guides/combos', 'guides/stacking', 'graph', 'tools']);
 
 function SearchIcon() {
   return <svg viewBox="0 0 16 16" width={15} height={15} aria-hidden="true" className="shrink-0"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" strokeWidth={1.6} /><path d="M10.4 10.4 14 14" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" /></svg>;

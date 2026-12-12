@@ -6058,5 +6058,45 @@
   "grade": "D",
   "accessedAt": "2026-12-08",
   "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+ },
+ {
+  "id": "src-skland-6546484",
+  "name": "森空岛 · [卫戍协议]四姓家奴锏！虽然很杂技但是真的很艺术 · 问世HW2",
+  "url": "https://www.skland.com/article?id=6546484",
+  "type": "player_post",
+  "version": "2026-12-07",
+  "grade": "D",
+  "accessedAt": "2026-12-12",
+  "note": "干员页玩家实战（手工整理，引文逐字核对）"
+ },
+ {
+  "id": "src-skland-6548682",
+  "name": "森空岛 · 领悟了卫戍的核心 · yj网络无权为我授勋",
+  "url": "https://www.skland.com/article?id=6548682",
+  "type": "player_post",
+  "version": "2026-12-08",
+  "grade": "D",
+  "accessedAt": "2026-12-12",
+  "note": "干员页玩家实战（手工整理，引文逐字核对）"
+ },
+ {
+  "id": "src-bili-BV1tc11zuEmR",
+  "name": "B站 · 四姓家奴锏尾刀打出限伤 · 一个呆呆傻傻的舟玩家",
+  "url": "https://www.bilibili.com/video/BV1tc11zuEmR",
+  "type": "player_video",
+  "version": "2026-11-29",
+  "grade": "D",
+  "accessedAt": "2026-12-12",
+  "note": "干员页玩家实战（手工整理，引文逐字核对）"
+ },
+ {
+  "id": "src-bili-BV1udyiz2ENo",
+  "name": "B站 · 四姓家奴锏神！ · 梦游的花舞",
+  "url": "https://www.bilibili.com/video/BV1udyiz2ENo",
+  "type": "player_video",
+  "version": "2026-11-25",
+  "grade": "D",
+  "accessedAt": "2026-12-12",
+  "note": "干员页玩家实战（手工整理，引文逐字核对）"
  }
 ]

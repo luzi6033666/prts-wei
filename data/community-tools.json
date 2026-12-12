@@ -1,0 +1,135 @@
+{
+  "_meta": {
+    "checkedAt": "2026-12-12",
+    "note": "玩家自制的卫戍协议工具。功能按作者公开的说明（GitHub README、B 站简介、森空岛帖）整理，网页工具另看过页面和公式；“seen”写明本站实际看过什么。版本更新快，以作者页面为准。"
+  },
+  "tools": [
+    {
+      "id": "egir-placement",
+      "name": "阿戈尔站位模拟器",
+      "kind": "站位模拟",
+      "author": "信使（姿兰诺米璐兹）",
+      "platforms": [
+        "Windows"
+      ],
+      "license": null,
+      "links": [
+        {
+          "label": "介绍视频",
+          "url": "https://www.bilibili.com/video/BV1PvWy6hEut"
+        },
+        {
+          "label": "作者帖（11-16 更新）",
+          "url": "https://www.skland.com/article?id=6491765"
+        }
+      ],
+      "dataFrom": "手动摆放",
+      "does": [
+        "自己画地形（围墙、高台、蓝门、红门、不可部署格），把阿戈尔干员拖上棋盘",
+        "显示部署顺序，能查部署规则"
+      ],
+      "seen": "作者用百度网盘发布，本站没下载运行过，功能按作者的截图整理",
+      "vsSite": "本站阵容计算器的站位推荐摆在游戏里的实际战场上，会把算好的阿戈尔吞噬排成“身前一格”，但不排阿戈尔之间的吞噬顺序，也不能自己画地形。"
+    },
+    {
+      "id": "vxron-garrison",
+      "name": "卫戍协议盟约图 / 输出计算器",
+      "kind": "伤害估算",
+      "author": "没有刺的鲤鱼",
+      "platforms": [
+        "网页"
+      ],
+      "license": null,
+      "links": [
+        {
+          "label": "盟约图",
+          "url": "https://home.vxron23.com/garrison/"
+        },
+        {
+          "label": "输出计算器",
+          "url": "https://home.vxron23.com/garrison/calc"
+        },
+        {
+          "label": "作者帖",
+          "url": "https://www.skland.com/article?id=6541449"
+        }
+      ],
+      "dataFrom": "截图识别禁用干员，其余手动选",
+      "does": [
+        "盟约图：上传截图识别本局禁用的干员，生成能拖动的盟约连线图",
+        "输出计算器：选上场干员，自动算激活了哪些盟约，层数自己填；按攻击力、盟约加成、敌人防御和法抗、技能循环算每名干员的白值输出"
+      ],
+      "seen": "12-12 读过输出计算器的公式，用的是 12.02 调整后的盟约数值；作者自己说只算白值，仅供参考",
+      "vsSite": "本站不算伤害。它的层数要自己填，可以先用本站的阵容计算器算出层数再填进去。"
+    },
+    {
+      "id": "prts-stronghold",
+      "name": "PRTS Stronghold 卫戍协议战术终端",
+      "kind": "实时战报",
+      "author": "青逝痕",
+      "platforms": [
+        "Windows",
+        "安卓",
+        "网页"
+      ],
+      "license": "MIT 开源",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Tenkinoko-Hen/prts-stronghold"
+        },
+        {
+          "label": "网页版",
+          "url": "https://plaza.prts325.top"
+        },
+        {
+          "label": "介绍视频",
+          "url": "https://www.bilibili.com/video/BV1KU1wz7Eyw"
+        }
+      ],
+      "dataFrom": "Windows 端在本机抓包解析对局（要装 Npcap）；作者说明不改游戏文件、不注入内存",
+      "does": [
+        "实时战报：四个席位的血量、漏怪和协防，DPS 曲线，伤害占比，首领在各席位掉了多少血，打完能导出",
+        "当局牌库：扣掉队友手里的卡，算刷到某张卡的概率",
+        "开局识别禁选，按回合跟阵容；2.5D 棋盘配阵，导出长图",
+        "安卓端能单独查资料，也能连电脑当副屏；网页版能查禁选、阵容、图鉴，在线配阵"
+      ],
+      "seen": "看了 GitHub 说明和介绍视频简介，没装客户端",
+      "vsSite": "本站拿不到对局数据，实时输出只能靠这类工具。"
+    },
+    {
+      "id": "stronghold-assistant",
+      "name": "高效雅雅·卫戍协议助手",
+      "kind": "对局助手",
+      "aka": "原名“卫戍协议助手”",
+      "author": "路北路陈",
+      "platforms": [
+        "Windows"
+      ],
+      "license": "Apache-2.0 开源",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/LBEILC/StrongholdAssistant"
+        },
+        {
+          "label": "阵容广场",
+          "url": "https://sa.lubeiluchen.com"
+        },
+        {
+          "label": "介绍视频",
+          "url": "https://www.bilibili.com/video/BV1DrWR6KE6U"
+        }
+      ],
+      "dataFrom": "截屏识别游戏画面（MaaFramework）；作者说明不读内存、不往游戏发点击",
+      "does": [
+        "贴在游戏窗口旁的侧栏，PC 客户端和 MuMu 模拟器都能用",
+        "开局自动录入盟约、禁用干员、敌方领袖",
+        "阵容广场，目标阵容可按回合分阶段；商店里给要买的卡描框，算下回合有多少钱",
+        "休整期认出场上的干员，推荐怎么摆；打完自动记历史和战绩"
+      ],
+      "seen": "看了 GitHub 说明和介绍视频简介，没装客户端；基于 bingyunhe/asp-assistant-arknights 改造",
+      "vsSite": "不算伤害。开局和商店的自动识别是本站做不到的。"
+    }
+  ]
+}

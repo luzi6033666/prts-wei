@@ -410,7 +410,9 @@ if os.path.exists(gp) and os.path.exists(idx_p):
                                          'url': d['url'], 'type': 'player_video' if pid.startswith('bili:') else 'player', 'version': d['date'], 'grade': 'D',
                                          'accessedAt': '2026-11-12', 'note': '玩家经验，未经实测' + ('；引文出自帖子图片的 AI 转录' if pid.startswith('skimg:') else '')})
 extra_p = os.path.join(CUR, 'sources-extra.json')
-extra = [s for s in (jl(extra_p) if os.path.exists(extra_p) else []) if not s['id'].startswith(('src-community-', 'src-bili-'))]
+# drop only what this script wrote last time (note 玩家经验…, rebuilt below): other builders (攻略动态, research, 干员页玩家实战)
+# register src-bili-* entries here too, and nothing re-adds the hand-curated ones
+extra = [s for s in (jl(extra_p) if os.path.exists(extra_p) else []) if not (s['id'].startswith(('src-community-', 'src-bili-')) and (s.get('note') or '').startswith('玩家经验'))]
 extra += list(sources.values())
 # one entry per id (the freshly built one wins, at its first position): re-running must not grow the file
 _by_id = {s['id']: s for s in extra}

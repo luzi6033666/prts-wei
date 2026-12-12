@@ -9,7 +9,7 @@ import { loadMultiBond, multiHref } from '@/lib/multiBond';
 
 export const dynamic = 'force-static';
 const BASE = 'https://prts.luzi66.de';
-const SECTIONS = ['', 'bonds/', 'operators/', 'diy/', 'strategies/', 'equipment/', 'events/', 'enemies/', 'maps/', 'modes/', 'graph/', 'guides/', 'guides/ban/', 'guides/combos/', 'guides/stacking/', 'guides/community/', 'guides/run/', 'guides/core-stacks/', 'guides/updates/', 'guides/multi/', 'calculator/', 'wiki/'];
+const SECTIONS = ['', 'bonds/', 'operators/', 'diy/', 'strategies/', 'equipment/', 'events/', 'enemies/', 'maps/', 'modes/', 'graph/', 'guides/', 'guides/ban/', 'guides/combos/', 'guides/stacking/', 'guides/community/', 'guides/run/', 'guides/core-stacks/', 'guides/updates/', 'guides/multi/', 'calculator/', 'tools/', 'wiki/'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const current = getIndex().current;
