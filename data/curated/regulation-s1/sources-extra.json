@@ -6098,5 +6098,45 @@
   "grade": "D",
   "accessedAt": "2026-12-12",
   "note": "干员页玩家实战（手工整理，引文逐字核对）"
+ },
+ {
+  "id": "src-skland-6553634",
+  "name": "森空岛 · 复奏迅捷叙，可保道中，可蒸boss · quietus",
+  "url": "https://www.skland.com/article",
+  "type": "player_post",
+  "version": "2026-12-10",
+  "grade": "D",
+  "accessedAt": "2026-12-16",
+  "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+ },
+ {
+  "id": "src-bili-BV1SfCRzYE7H",
+  "name": "B 站 · 复奏卡谢479卡422灵巧305谢全局运营思路 · _高松偷摸零_",
+  "url": "https://www.bilibili.com/video/BV1SfCRzYE7H",
+  "type": "player_video",
+  "version": "2026-12-14",
+  "grade": "D",
+  "accessedAt": "2026-12-16",
+  "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+ },
+ {
+  "id": "src-bili-BV1rTCbzVEan",
+  "name": "B 站 · 【卫戍协议-规程】精灵迅奥迷迭香主C关底完美阵容与效果展示 · 尼莫的小天使",
+  "url": "https://www.bilibili.com/video/BV1rTCbzVEan",
+  "type": "player_video",
+  "version": "2026-12-09",
+  "grade": "D",
+  "accessedAt": "2026-12-16",
+  "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
+ },
+ {
+  "id": "src-skland-6552444",
+  "name": "森空岛 · 【迅奥灵】最终幻想：塞爹→W · Platanus00",
+  "url": "https://www.skland.com/article",
+  "type": "player_post",
+  "version": "2026-12-09",
+  "grade": "D",
+  "accessedAt": "2026-12-16",
+  "note": "攻略动态定期检索收录（agy 抽取，引文逐字核对）"
  }
 ]

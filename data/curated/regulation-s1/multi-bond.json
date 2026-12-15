@@ -4,9 +4,9 @@
   "from": "updates.json claims + raw/community/multi_bond/agy_archetypes.json (claude-sonnet-4-6, 2026-11-21)",
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
-   "bond": 26,
+   "bond": 28,
    "strategy": 8,
-   "noClaims": 56,
+   "noClaims": 57,
    "conversion": 1
   }
  },
@@ -1788,6 +1788,192 @@
    ]
   },
   {
+   "id": "multi.siracusa_swift.band_bonus",
+   "name": "迅捷二本叙",
+   "aliases": [
+    "复奏迅捷叙",
+    "二本流迅捷叙拉古"
+   ],
+   "bondIds": [
+    "bond.siracusaShip",
+    "bond.swiftShip"
+   ],
+   "strategyId": "strat.band_bonus",
+   "conversions": [
+    {
+     "op": "斥罪",
+     "opId": "op.char_4065_judge",
+     "bondId": "bond.kjeragShip",
+     "quote": "由于叙拉古给斥罪和贝洛内大量攻击，转职仅考虑谢，维",
+     "postId": "skland:6553634"
+    },
+    {
+     "op": "斥罪",
+     "opId": "op.char_4065_judge",
+     "bondId": "bond.victoriaShip",
+     "quote": "由于叙拉古给斥罪和贝洛内大量攻击，转职仅考虑谢，维",
+     "postId": "skland:6553634"
+    },
+    {
+     "op": "贝洛内",
+     "opId": "op.char_4037_demetr",
+     "bondId": "bond.kjeragShip",
+     "quote": "由于叙拉古给斥罪和贝洛内大量攻击，转职仅考虑谢，维",
+     "postId": "skland:6553634"
+    },
+    {
+     "op": "贝洛内",
+     "opId": "op.char_4037_demetr",
+     "bondId": "bond.victoriaShip",
+     "quote": "由于叙拉古给斥罪和贝洛内大量攻击，转职仅考虑谢，维",
+     "postId": "skland:6553634"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skland:6553634",
+     "url": "https://www.skland.com/article?id=6553634",
+     "title": "复奏迅捷叙，可保道中，可蒸boss",
+     "author": "quietus",
+     "date": "2026-12-10",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "复奏叙约8回合决定走精奥叙或迅捷叙，必开百投；差一人或能D出三投时抓可露希尔＞塞＞铃兰＞给给，否则优先铃兰对奥斯塔拿刷新保碰对子。",
+     "quote": "大概8回合决定精奥叙还是迅捷叙"
+    },
+    {
+     "postId": "skland:6553634",
+     "url": "https://www.skland.com/article?id=6553634",
+     "title": "复奏迅捷叙，可保道中，可蒸boss",
+     "author": "quietus",
+     "date": "2026-12-10",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "复奏迅捷叙叠满百投后铃兰改对忍冬、塞对杰哥以精锐斥罪和给给；至少达到百投并有一铃兰一给给后再升五本找转职。",
+     "quote": "百投以后铃兰对忍冬，塞对杰哥 然后目标为精锐斥罪和给给"
+    },
+    {
+     "postId": "skland:6553634",
+     "url": "https://www.skland.com/article?id=6553634",
+     "title": "复奏迅捷叙，可保道中，可蒸boss",
+     "author": "quietus",
+     "date": "2026-12-10",
+     "platform": "森空岛",
+     "type": "mechanic",
+     "statement": "叙拉古提供大量攻击，因此斥罪与贝洛内转职仅考虑谢拉格或维多利亚增伤，否则不如拿狙击镜加伤或不退盾配吸血刀保生存。",
+     "quote": "由于叙拉古给斥罪和贝洛内大量攻击，转职仅考虑谢，维，造成伤害提升。转其他的不如拿狙击镜提伤害，或是不退盾加吸血刀保生存"
+    },
+    {
+     "postId": "skland:6553634",
+     "url": "https://www.skland.com/article?id=6553634",
+     "title": "复奏迅捷叙，可保道中，可蒸boss",
+     "author": "quietus",
+     "date": "2026-12-10",
+     "platform": "森空岛",
+     "type": "bond_opinion",
+     "statement": "复奏叙上限可达999但追上限易道中乏力，保道中优先开六叙其次开迅捷；仅开三叙与迅捷时，带吸血刀的给给或斥罪打近战怪很轻松。",
+     "quote": "复奏叙上限高，可999，但追上限会导致道中乏力，视情况开六叙保活。保道中战力优先开六叙其次开迅捷"
+    },
+    {
+     "postId": "skland:6539692",
+     "url": "https://www.skland.com/article?id=6539692",
+     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略",
+     "author": "白樱iridescent",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "2回合升2本停至6-7回合开二奇迹，抓奥斯塔、复奏、拉普兰德、镜匠和整备区锡人，三合一找忍冬和伺夜；6/7回合升3找安洁丽娜，8/9回合升4找山和铃兰。",
+     "quote": "2回合升2，停留至6-7回合，抓奥斯塔，复奏，拉普兰德，镜匠。三合一找忍冬，伺夜"
+    },
+    {
+     "postId": "skland:6539692",
+     "url": "https://www.skland.com/article?id=6539692",
+     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略",
+     "author": "白樱iridescent",
+     "date": "2026-12-04",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "1技能贝洛内目前为叙拉古最强终端；道中迅捷叠层卡优先抓W，开出6叙拉古后有妮芙可上场。",
+     "quote": "道中迅捷叠层卡w可优先抓，其余高阶叠层卡都可以考虑，6叙拉古开出后有妮芙可以上"
+    },
+    {
+     "postId": "skimg2:6537988_0",
+     "url": "https://www.skland.com/article?id=6537988",
+     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-03",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "只要叙拉古不被ban就能玩迅捷二本叙，不需带外援；洁哥带X模，斥罪与贝洛内可改1技能当终端，荒芜拉普兰德用2技能，其余默认配置。",
+     "quote": "只要叙拉古不被ban就能玩，洁哥带x模，斥罪贝洛内可改1技能当终端，荒芜拉普兰德2技能，其余都是默认配置，不需要带外援"
+    },
+    {
+     "postId": "skimg2:6537988_0",
+     "url": "https://www.skland.com/article?id=6537988",
+     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-03",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "2回合升2本，主要找复奏（可抓5至6张）、阿米娅或可露希尔玩偶及电话；电话前期缺战力可用否则留给4/5本投资人，碰出伺夜或忍冬前期就稳了。",
+     "quote": "2本主要找复奏+阿米娅/可露希尔玩偶+电话，复奏可以抓5-6张，电话看情况留，前期缺战力可以直接用，不然就留给4/5本的投资人"
+    },
+    {
+     "postId": "skimg2:6537988_0",
+     "url": "https://www.skland.com/article?id=6537988",
+     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-03",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "有铃兰或凑齐3投资人即可升5本（最迟11回合），5本优先铃兰>第三个投资人>贝洛内并碰荒拉、魔王、缪缪；无卡可碰或有3个以上阿米娅玩偶再升6本。",
+     "quote": "2回合升2本，6/7回合升3本，8/9回合升4本，有铃兰或者凑齐3投资人就可以考虑升5本，找不到最迟第11回合升本"
+    },
+    {
+     "postId": "skimg2:6537988_0",
+     "url": "https://www.skland.com/article?id=6537988",
+     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-03",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "5本铃兰对着忍冬配合投资人一回合能叠24叙拉古与24迅捷；若有W、冻河、引星棘刺、妮芙等叠迅捷卡则可对着奥斯塔拿更多刷新次数。",
+     "quote": "5本铃兰>第三个投资人>贝洛内，铃兰对着忍冬配合投资人一回合24叙拉古24迅捷，如果有W/冻河/引星棘刺/妮芙等大量叠迅捷卡可以考虑对着奥斯塔多拿刷新次数"
+    },
+    {
+     "postId": "skimg2:6537988_0",
+     "url": "https://www.skland.com/article?id=6537988",
+     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-03",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "bond_opinion",
+     "statement": "最终至少需6叙拉古2迅捷，提上限可给荒拉、贝洛内、斥罪转职，优先级为谢拉格>维多利亚>3精准，缺转职球时将缪缪放铃兰身前。",
+     "quote": "最终阵容至少是6叙拉古2迅捷，3精准看有没有转职/是不是隐藏茧（3精准魔王常态奶量足矣），2奥术看有没有荒拉和雅雅/星源"
+    }
+   ],
+   "evidence": [
+    "复奏迅捷叙：流派名「复奏」对应策略「二重奏」，「迅捷叙」对应迅捷与叙拉古，且[skland:6553634]提到「必开百投」、「百投以后」及「优先开六叙其次开迅捷」。",
+    "迅捷二本叙：流派名「迅捷二本叙」对应迅捷与叙拉古，且[skimg2:6537988_0]提到「最终阵容至少是6叙拉古2迅捷」，未提及策略。",
+    "二本流迅捷叙拉古：流派名「二本流迅捷叙拉古」对应迅捷与叙拉古，且[skland:6539692]提到「道中迅捷叠层卡w可优先抓」「6叙拉古开出后有妮芙可以上」，未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6553634",
+     "ref": "skland:6553634"
+    },
+    {
+     "sourceId": "src-skland-6537988",
+     "ref": "skimg2:6537988_0"
+    },
+    {
+     "sourceId": "src-skland-6539692",
+     "ref": "skland:6539692"
+    }
+   ]
+  },
+  {
    "id": "multi.indom_kazimierz.band_damaztic",
    "name": "大变卡西米尔",
    "aliases": [],
@@ -2395,6 +2581,135 @@
     {
      "sourceId": "src-skland-6539692",
      "ref": "skimg2:6539692_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.indom_kazimierz_kjerag_raid_skillful.band_bonus",
+   "name": "复奏卡谢",
+   "aliases": [],
+   "bondIds": [
+    "bond.kazimierzShip",
+    "bond.kjeragShip",
+    "bond.skillfulShip",
+    "bond.indomShip",
+    "bond.raidShip"
+   ],
+   "strategyId": "strat.band_bonus",
+   "conversions": [
+    {
+     "op": "霞光",
+     "opId": null,
+     "bondId": "bond.skillfulShip",
+     "quote": "需要霞光转灵巧",
+     "postId": "bili:BV1SfCRzYE7H"
+    },
+    {
+     "op": "马头",
+     "opId": null,
+     "bondId": "bond.kjeragShip",
+     "quote": "只需要一块冰给马头转谢",
+     "postId": "bili:BV1SfCRzYE7H"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "bili:BV1SfCRzYE7H",
+     "url": "https://www.bilibili.com/video/BV1SfCRzYE7H",
+     "title": "复奏卡谢479卡422灵巧305谢全局运营思路",
+     "author": "_高松偷摸零_",
+     "date": "2026-12-14",
+     "platform": "B 站",
+     "type": "archetype",
+     "statement": "复奏卡谢最终理想阵容为6卡西米尔、3谢拉格、2灵巧、2不屈、2突袭，突袭叠到50层后仅需在打Boss时亮出即可。",
+     "quote": "最终的理想阵容是6卡3谢2灵巧2不屈2突袭（突袭叠到50层就可以不叠了打boss亮一下就行"
+    },
+    {
+     "postId": "bili:BV1SfCRzYE7H",
+     "url": "https://www.bilibili.com/video/BV1SfCRzYE7H",
+     "title": "复奏卡谢479卡422灵巧305谢全局运营思路",
+     "author": "_高松偷摸零_",
+     "date": "2026-12-14",
+     "platform": "B 站",
+     "type": "operator_value",
+     "statement": "复奏卡谢的核心是兼具灵巧与不屈的隐隐，缺少隐隐会难以开出不屈。",
+     "quote": "这套打法的核心是隐隐，隐隐是高贵的灵巧不屈，我这把隐隐一辈子不来导致我不屈都没开出来"
+    },
+    {
+     "postId": "bili:BV1SfCRzYE7H",
+     "url": "https://www.bilibili.com/video/BV1SfCRzYE7H",
+     "title": "复奏卡谢479卡422灵巧305谢全局运营思路",
+     "author": "_高松偷摸零_",
+     "date": "2026-12-14",
+     "platform": "B 站",
+     "type": "operator_value",
+     "statement": "因卡西米尔本家没有灵巧，复奏卡谢看到手套必买，用来将霞光转为灵巧。",
+     "quote": "手套是看到一定要买的，因为卡西米尔本家没有灵巧所以需要霞光转灵巧"
+    },
+    {
+     "postId": "bili:BV1SfCRzYE7H",
+     "url": "https://www.bilibili.com/video/BV1SfCRzYE7H",
+     "title": "复奏卡谢479卡422灵巧305谢全局运营思路",
+     "author": "_高松偷摸零_",
+     "date": "2026-12-14",
+     "platform": "B 站",
+     "type": "ban",
+     "statement": "复奏卡谢最好不ban谢拉格；若ban谢不ban维可通过哈洛德凑三谢发冰给马头转谢，若维也被ban则买冰块配锏和魔王凑三谢。",
+     "quote": "如果ban谢不ban维还有哈洛得能开出三谢叠层，叠到100层发一块冰，我们只需要一块冰给马头转谢"
+    },
+    {
+     "postId": "bili:BV1SfCRzYE7H",
+     "url": "https://www.bilibili.com/video/BV1SfCRzYE7H",
+     "title": "复奏卡谢479卡422灵巧305谢全局运营思路",
+     "author": "_高松偷摸零_",
+     "date": "2026-12-14",
+     "platform": "B 站",
+     "type": "bond_opinion",
+     "statement": "复奏卡谢需要开投资人以提高找到手套的概率和买卖叠谢效率，炎与叙拉古未ban时买卖小诗怀雅和奥斯塔均赚。",
+     "quote": "开出投资人可以提高你找到手套的概率，也能提高买卖叠谢的效率，炎叙没ban买卖小诗怀雅奥斯塔都是赚的"
+    },
+    {
+     "postId": "bili:BV1SfCRzYE7H",
+     "url": "https://www.bilibili.com/video/BV1SfCRzYE7H",
+     "title": "复奏卡谢479卡422灵巧305谢全局运营思路",
+     "author": "_高松偷摸零_",
+     "date": "2026-12-14",
+     "platform": "B 站",
+     "type": "operator_value",
+     "statement": "复奏卡谢体系中不需要抓取卡西米尔本家的芬、远牙和焰尾。",
+     "quote": "卡西米尔本家里芬，远牙，焰尾是不需要的"
+    },
+    {
+     "postId": "bili:BV1SfCRzYE7H",
+     "url": "https://www.bilibili.com/video/BV1SfCRzYE7H",
+     "title": "复奏卡谢479卡422灵巧305谢全局运营思路",
+     "author": "_高松偷摸零_",
+     "date": "2026-12-14",
+     "platform": "B 站",
+     "type": "timeline",
+     "statement": "复奏卡谢前期拿对子和战力过2块以上悬赏，5回合在4本碰隐隐，拿到后升5碰锏、缪缪和魔王，凑齐魔王、锏与任意谢拉格即可放锏在红门口叠谢。",
+     "quote": "前期拿对子和战力打过2块以上的悬赏，5回合4本去碰隐隐，拿到隐隐就上5碰锏和缪缪和魔王"
+    },
+    {
+     "postId": "bili:BV1SfCRzYE7H",
+     "url": "https://www.bilibili.com/video/BV1SfCRzYE7H",
+     "title": "复奏卡谢479卡422灵巧305谢全局运营思路",
+     "author": "_高松偷摸零_",
+     "date": "2026-12-14",
+     "platform": "B 站",
+     "type": "mechanic",
+     "statement": "复奏卡谢中马头必须精二才能开出技能，魔王可购买两个迅捷粮实现落地点火。",
+     "quote": "还有就是马头一定要精二不然开不出技能，魔王可以买两个迅捷粮让她落地点火"
+    }
+   ],
+   "evidence": [
+    "复奏卡谢：流派名「复奏」对应发起人为复奏的策略「二重奏」，「卡谢」对应卡西米尔与谢拉格，且[bili:BV1SfCRzYE7H]明确写明最终理想阵容为「6卡3谢2灵巧2不屈2突袭」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1SfCRzYE7H",
+     "ref": "bili:BV1SfCRzYE7H"
     }
    ]
   },
@@ -3273,113 +3588,6 @@
     {
      "sourceId": "src-bili-BV1CdsS6LEks",
      "ref": "biliasr:BV1CdsS6LEks_0"
-    }
-   ]
-  },
-  {
-   "id": "multi.siracusa_swift",
-   "name": "迅捷二本叙",
-   "aliases": [
-    "二本流迅捷叙拉古"
-   ],
-   "bondIds": [
-    "bond.siracusaShip",
-    "bond.swiftShip"
-   ],
-   "strategyId": null,
-   "conversions": [],
-   "claims": [
-    {
-     "postId": "skland:6539692",
-     "url": "https://www.skland.com/article?id=6539692",
-     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略",
-     "author": "白樱iridescent",
-     "date": "2026-12-04",
-     "platform": "森空岛",
-     "type": "timeline",
-     "statement": "2回合升2本停至6-7回合开二奇迹，抓奥斯塔、复奏、拉普兰德、镜匠和整备区锡人，三合一找忍冬和伺夜；6/7回合升3找安洁丽娜，8/9回合升4找山和铃兰。",
-     "quote": "2回合升2，停留至6-7回合，抓奥斯塔，复奏，拉普兰德，镜匠。三合一找忍冬，伺夜"
-    },
-    {
-     "postId": "skland:6539692",
-     "url": "https://www.skland.com/article?id=6539692",
-     "title": "卫戍协议∶规程 二本流迅捷叙拉古公式化运营一图流攻略",
-     "author": "白樱iridescent",
-     "date": "2026-12-04",
-     "platform": "森空岛",
-     "type": "operator_value",
-     "statement": "1技能贝洛内目前为叙拉古最强终端；道中迅捷叠层卡优先抓W，开出6叙拉古后有妮芙可上场。",
-     "quote": "道中迅捷叠层卡w可优先抓，其余高阶叠层卡都可以考虑，6叙拉古开出后有妮芙可以上"
-    },
-    {
-     "postId": "skimg2:6537988_0",
-     "url": "https://www.skland.com/article?id=6537988",
-     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
-     "author": "柠檬味的小小猪",
-     "date": "2026-12-03",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "archetype",
-     "statement": "只要叙拉古不被ban就能玩迅捷二本叙，不需带外援；洁哥带X模，斥罪与贝洛内可改1技能当终端，荒芜拉普兰德用2技能，其余默认配置。",
-     "quote": "只要叙拉古不被ban就能玩，洁哥带x模，斥罪贝洛内可改1技能当终端，荒芜拉普兰德2技能，其余都是默认配置，不需要带外援"
-    },
-    {
-     "postId": "skimg2:6537988_0",
-     "url": "https://www.skland.com/article?id=6537988",
-     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
-     "author": "柠檬味的小小猪",
-     "date": "2026-12-03",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "timeline",
-     "statement": "2回合升2本，主要找复奏（可抓5至6张）、阿米娅或可露希尔玩偶及电话；电话前期缺战力可用否则留给4/5本投资人，碰出伺夜或忍冬前期就稳了。",
-     "quote": "2本主要找复奏+阿米娅/可露希尔玩偶+电话，复奏可以抓5-6张，电话看情况留，前期缺战力可以直接用，不然就留给4/5本的投资人"
-    },
-    {
-     "postId": "skimg2:6537988_0",
-     "url": "https://www.skland.com/article?id=6537988",
-     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
-     "author": "柠檬味的小小猪",
-     "date": "2026-12-03",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "timeline",
-     "statement": "有铃兰或凑齐3投资人即可升5本（最迟11回合），5本优先铃兰>第三个投资人>贝洛内并碰荒拉、魔王、缪缪；无卡可碰或有3个以上阿米娅玩偶再升6本。",
-     "quote": "2回合升2本，6/7回合升3本，8/9回合升4本，有铃兰或者凑齐3投资人就可以考虑升5本，找不到最迟第11回合升本"
-    },
-    {
-     "postId": "skimg2:6537988_0",
-     "url": "https://www.skland.com/article?id=6537988",
-     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
-     "author": "柠檬味的小小猪",
-     "date": "2026-12-03",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "operator_value",
-     "statement": "5本铃兰对着忍冬配合投资人一回合能叠24叙拉古与24迅捷；若有W、冻河、引星棘刺、妮芙等叠迅捷卡则可对着奥斯塔拿更多刷新次数。",
-     "quote": "5本铃兰>第三个投资人>贝洛内，铃兰对着忍冬配合投资人一回合24叙拉古24迅捷，如果有W/冻河/引星棘刺/妮芙等大量叠迅捷卡可以考虑对着奥斯塔多拿刷新次数"
-    },
-    {
-     "postId": "skimg2:6537988_0",
-     "url": "https://www.skland.com/article?id=6537988",
-     "title": "【卫戍协议：规程】究极轮椅！二本流叙拉古运营思路一图流（图片 AI 转录）",
-     "author": "柠檬味的小小猪",
-     "date": "2026-12-03",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "bond_opinion",
-     "statement": "最终至少需6叙拉古2迅捷，提上限可给荒拉、贝洛内、斥罪转职，优先级为谢拉格>维多利亚>3精准，缺转职球时将缪缪放铃兰身前。",
-     "quote": "最终阵容至少是6叙拉古2迅捷，3精准看有没有转职/是不是隐藏茧（3精准魔王常态奶量足矣），2奥术看有没有荒拉和雅雅/星源"
-    }
-   ],
-   "evidence": [
-    "迅捷二本叙：流派名「迅捷二本叙」对应迅捷与叙拉古，且[skimg2:6537988_0]提到「最终阵容至少是6叙拉古2迅捷」，未提及策略。",
-    "二本流迅捷叙拉古：流派名「二本流迅捷叙拉古」对应迅捷与叙拉古，且[skland:6539692]提到「道中迅捷叠层卡w可优先抓」「6叙拉古开出后有妮芙可以上」，未提及策略。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-skland-6537988",
-     "ref": "skimg2:6537988_0"
-    },
-    {
-     "sourceId": "src-skland-6539692",
-     "ref": "skland:6539692"
     }
    ]
   },
@@ -8628,6 +8836,104 @@
     {
      "sourceId": "src-skland-6543427",
      "ref": "skimg2:6543427_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_deput_doc_preci_skillful_stead_sunt_swift",
+   "name": "精灵迅奥迷迭香",
+   "aliases": [],
+   "bondIds": [
+    "bond.preciShip",
+    "bond.skillfulShip",
+    "bond.swiftShip",
+    "bond.arcaneShip",
+    "bond.steadShip",
+    "bond.deputShip",
+    "bond.docShip",
+    "bond.suntShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "bili:BV1rTCbzVEan",
+     "url": "https://www.bilibili.com/video/BV1rTCbzVEan",
+     "title": "【卫戍协议-规程】精灵迅奥迷迭香主C关底完美阵容与效果展示",
+     "author": "尼莫的小天使",
+     "date": "2026-12-09",
+     "platform": "B 站",
+     "type": "archetype",
+     "statement": "精灵迅奥迷迭香主C阵容可同时开启精准、灵巧、迅捷、奥术、坚守、助力、聚合、协防、绝技9个小盟约，无大盟约叠层压力且兼顾攻防。",
+     "quote": "总计开启了精准、灵巧、迅捷、奥术、坚守、助力、聚合、协防、绝技这9个小盟约"
+    },
+    {
+     "postId": "bili:BV1rTCbzVEan",
+     "url": "https://www.bilibili.com/video/BV1rTCbzVEan",
+     "title": "【卫戍协议-规程】精灵迅奥迷迭香主C关底完美阵容与效果展示",
+     "author": "尼莫的小天使",
+     "date": "2026-12-09",
+     "platform": "B 站",
+     "type": "operator_value",
+     "statement": "精灵迅奥迷迭香道中可使用空弦、霍尔海雅、溯光星源、华法琳、佩佩、陨星、薇薇安娜进行叠层。",
+     "quote": "本场道中所用叠层干员为：空弦、霍尔海雅、溯光星源、华法琳、佩佩、陨星、薇薇安娜"
+    }
+   ],
+   "evidence": [
+    "精灵迅奥迷迭香：流派名「精灵迅奥」对应精准、灵巧、迅捷、奥术，[bili:BV1rTCbzVEan]列明「总计开启了精准、灵巧、迅捷、奥术、坚守、助力、聚合、协防、绝技这9个小盟约」，未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1rTCbzVEan",
+     "ref": "bili:BV1rTCbzVEan"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_skillful_swift_ursus",
+   "name": "迅奥灵",
+   "aliases": [],
+   "bondIds": [
+    "bond.ursusShip",
+    "bond.swiftShip",
+    "bond.arcaneShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6552444",
+     "url": "https://www.skland.com/article?id=6552444",
+     "title": "【迅奥灵】最终幻想：塞爹→W",
+     "author": "Platanus00",
+     "date": "2026-12-09",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "迅奥灵体系以乌萨斯为主盟约利用10秒减伤抗伤，道中挂奇迹或投资人作摆件。",
+     "quote": "主盟约乌萨斯，利用自带的10s减伤原理抗伤"
+    },
+    {
+     "postId": "skland:6552444",
+     "url": "https://www.skland.com/article?id=6552444",
+     "title": "【迅奥灵】最终幻想：塞爹→W",
+     "author": "Platanus00",
+     "date": "2026-12-09",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "迅奥灵乌萨斯主抓塔露拉与叠奥术迅捷的溯光星源，先用塞雷娅对精二W叠迅捷反哺奥术，后期卖W改为对溯光星源。",
+     "quote": "主抓无敌的塔露拉。主抓高贵的溯光星源<迅捷+叠奥术>"
+    }
+   ],
+   "evidence": [
+    "迅奥灵：流派名「迅奥灵」对应迅捷、奥术、灵巧，且[skland:6552444]写明「主盟约乌萨斯」，未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6552444",
+     "ref": "skland:6552444"
     }
    ]
   }

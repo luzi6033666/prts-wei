@@ -1,4 +1,4 @@
-<!-- 卫戍协议·规程/PRTS盟约记录/盟约报告 · revision 458633 · 2026-12-10T09:16:32Z -->
+<!-- 卫戍协议·规程/PRTS盟约记录/盟约报告 · revision 459241 · 2026-12-15T18:46:23Z -->
 ==S.W.E.E.P.盟约报告==
 {{cbox2|mdi=true|lv=0|icon=arrow-top-right-thick|text=如需'''交叉查询参战干员的盟约与特质'''，您也可以查阅访问[https://static.prts.wiki/app/spdatabase/index.html 盟约·特质查询]页面。}}
 === 核心盟约 ===
@@ -118,7 +118,8 @@
 |盟约=奇迹
 |人数=2
 |效果=刷新调度中心时，有{{color|#0098DC|(18+0.25×层数)%}}概率使下次刷新不消耗资金<br><首次到达{{color|#0098DC|100}}层>调度中心刷新时至少出现一名等同于当前调度中心等级的干员<br>整备区的【奇迹】干员也可用于激活盟约<hr>
-※免费刷新效果仅在刷新后免费刷新次数为0的情况下才进入概率判定；效果为增加一次免费刷新次数。 
+※免费刷新效果仅在刷新后免费刷新次数为0的情况下才进入概率判定；效果为增加一次免费刷新次数。 <br>
+※“至少出现一名等同于当前调度中心等级的干员”的效果实际为刷新后将最右侧栏位替换为一名与调度中心等级同级的干员，因此使用人事部记录时可能会出现本不应该出现的干员。
 |干员={{干员头像|复奏|60px|noinfo=1|extext=Ⅱ}}{{干员头像|云迹|60px|noinfo=1|extext=Ⅱ}}{{干员头像|星极|60px|noinfo=1|extext=Ⅱ}}{{干员头像|星源|60px|noinfo=1|extext=Ⅱ}}{{干员头像|耶拉|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|吉星|60px|noinfo=1|extext={{color|#17a589|Ⅲ}}}}{{干员头像|安洁莉娜|60px|noinfo=1|extext={{color|#00B0FF|Ⅳ}}}}{{干员头像|怒潮凛冬|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|维娜·维多利亚|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|阿米娅|60px|noinfo=1|extext={{color|#ffbb00|Ⅴ}}}}{{干员头像|遥|60px|noinfo=1|extext={{color|#ff7f00|Ⅵ}}}}}}<!--bondeffect_mira,['baseprob'],['prob']--><!--
 -->
 {{卫戍协议/盟约
@@ -1918,7 +1919,7 @@
 |-
 |}
 
-<!-- 卫戍协议·规程/PRTS盟约记录/装备数据库 · revision 458805 · 2026-12-12T20:55:40Z -->
+<!-- 卫戍协议·规程/PRTS盟约记录/装备数据库 · revision 459082 · 2026-12-15T02:46:40Z -->
 == 装备数据库 ==
 {{#vardefine: nomerge|<span class="mc-tooltips"><span style="cursor:help;background:#cd0000;color:white;padding:0px 5px;border: 1px solid #ffffff85;border-radius:2px;box-shadow: 0 0 5px 1px #cd0000a1;">{{mdi|merge}}</span><span style="display:none" data-size="350" data-trigger="mouseenter focus">不会合并为进阶品质</span></span>}}
 {{#vardefine: mergenew|<span class="mc-tooltips"><span style="cursor:help;background:#3ca6cc;color:white;padding:0px 5px;border: 1px solid #ffffff85;border-radius:2px;box-shadow: 0 0 5px 1px #00aacca1;">{{mdi|call-merge}}</span><span style="display:none" data-size="350" data-trigger="mouseenter focus">会与特定装备组合为新装备</span></span>}}
@@ -1933,6 +1934,7 @@
 '''{{#var:mergenew}}''' 标志表示装备会与其他特定装备组合为新装备，新装备会同时拥有两件基础装备的效果和额外功能。
 }}
 {{#widget:MarkerFilter}}
+===Ⅰ阶装备===
 {{:卫戍协议/道具
 |类型=装备
 |等阶=1
@@ -1991,6 +1993,7 @@
 |描述=“无论是否下雪都能保证穿戴者和环境融为一体。”
 |备注=※携带者嘲讽等级-1
 }}
+===Ⅱ阶装备===
 {{:卫戍协议/道具
 |类型=装备
 |等阶=2
@@ -2076,6 +2079,7 @@
 |描述=一双能让手中武器变轻的手套。 “近身战考核中禁用的装备之一，其对佩戴者能力的提升可见一斑。”
 |备注=※“受到伤害”判定以当次伤害是否最终导致生命值降低为准，未降低的情况下不会失去此装备的效果。<br>※作为{{特殊机制|影子装备|color=cyan}}“失去该效果”时，仅清空攻击速度加成并禁止继续叠加（不会导致影子装备消失）
 }}
+===Ⅲ阶装备===
 {{:卫戍协议/道具
 |类型=装备
 |等阶=3
@@ -2217,6 +2221,7 @@
 |描述=“将敌对力量阻隔在外。”
 |备注=※携带时，持有{{异常效果|冻结|免疫|color=cyan}}、{{异常效果|沉默|免疫|color=cyan}}、{{异常效果|晕眩|免疫|color=cyan}}、{{异常效果|浮空|免疫|color=cyan}}、{{异常效果|沉睡|免疫|color=cyan}}（对{{异常效果|小睡|color=cyan}}无效）。
 }}
+===Ⅳ阶装备===
 {{:卫戍协议/道具
 |类型=装备
 |等阶=4
@@ -2341,6 +2346,7 @@
 |描述=“收获与采集的愉悦。”
 |备注=※产生的回复效果来源于装备者自身，且无视{{异常效果|禁疗|color=cyan}}
 }}
+===Ⅴ阶装备===
 {{:卫戍协议/道具
 |类型=装备
 |等阶=5
@@ -2448,6 +2454,7 @@
 |描述=“科学的训练方法固然重要，但有时候运气才是左右战局的关键。”
 |备注=※仅替换指令，不会替换策略<br>※不会随机到未解锁版本的无效指令（即使目前不满足解锁条件）；选择能够随回合数升级的指令时（如溃心领域、药枚实验），自动根据当前回合数更换为相应等级的指令。
 }}
+===Ⅵ阶装备===
 {{:卫戍协议/道具
 |类型=装备
 |等阶=6
