@@ -6,7 +6,7 @@
   "dropped": {
    "bond": 28,
    "strategy": 8,
-   "noClaims": 57,
+   "noClaims": 58,
    "conversion": 1
   }
  },
@@ -6727,6 +6727,83 @@
     {
      "sourceId": "src-skland-6542192",
      "ref": "skland:6542192"
+    }
+   ]
+  },
+  {
+   "id": "multi.doc_egir_iberia_skillful.band_fund",
+   "name": "灵聚阿伊",
+   "aliases": [],
+   "bondIds": [
+    "bond.egirShip",
+    "bond.iberiaShip",
+    "bond.skillfulShip",
+    "bond.docShip"
+   ],
+   "strategyId": "strat.band_fund",
+   "conversions": [
+    {
+     "op": "克小妹",
+     "opId": null,
+     "bondId": "bond.iberiaShip",
+     "quote": "克小妹在只吃四个人的情况下转伊",
+     "postId": "skland:6565016"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skland:6565016",
+     "url": "https://www.skland.com/article?id=6565016",
+     "title": "科研了两把灵聚阿伊",
+     "author": "首狩兔",
+     "date": "2026-12-16",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "深靛的白值较高，非常适合用来做鱼尾。",
+     "quote": "正好伊比利亚的深靛白值高很适合做鱼尾"
+    },
+    {
+     "postId": "skland:6565016",
+     "url": "https://www.skland.com/article?id=6565016",
+     "title": "科研了两把灵聚阿伊",
+     "author": "首狩兔",
+     "date": "2026-12-16",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "灵聚阿伊尝试靠阿戈尔提白值转伊打dot，道中用旅骨和ffo对海沫叠伊和灵巧、基本不叠聚合，结尾换六伊打伤害，但实测不行。",
+     "quote": "那阿戈尔靠吃人就能有很高的白值，转职到伊来会不会有很高的伤害"
+    },
+    {
+     "postId": "skland:6565016",
+     "url": "https://www.skland.com/article?id=6565016",
+     "title": "科研了两把灵聚阿伊",
+     "author": "首狩兔",
+     "date": "2026-12-16",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "灵聚阿伊体系中，克小妹在只吃四个人的情况下转职伊比利亚，打出的伤害与金小鸟差不多。",
+     "quote": "克小妹在只吃四个人的情况下转伊和金小鸟打的伤害差不多"
+    },
+    {
+     "postId": "skland:6565016",
+     "url": "https://www.skland.com/article?id=6565016",
+     "title": "科研了两把灵聚阿伊",
+     "author": "首狩兔",
+     "date": "2026-12-16",
+     "platform": "森空岛",
+     "type": "bond_opinion",
+     "statement": "实测灵聚阿伊上限不高，即便玩小贾且来牌很糊，也只能在时间结束前打够自己那一份。",
+     "quote": "第二把玩的小贾在来牌糊完的情况下依旧只能在时间结束前打够自己的那一份"
+    }
+   ],
+   "evidence": [
+    "灵聚阿伊：流派名「灵聚阿伊」为灵巧、聚合、阿戈尔、伊比利亚的缩写，且 [skland:6565016] 提及叠伊和灵巧、不叠聚合、阿戈尔及使用「小贾」（小贾斯汀，对应策略「私募基金」）。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6565016",
+     "ref": "skland:6565016"
     }
    ]
   },

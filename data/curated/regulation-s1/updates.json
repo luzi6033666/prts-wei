@@ -2,7 +2,7 @@
  "_meta": {
   "grade": "D",
   "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串，且概括里的数字都能在引文中找到（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
-  "lastRun": "2026-12-16T06:20+08:00",
+  "lastRun": "2026-12-17T06:20+08:00",
   "runs": [
    {
     "at": "2026-11-14T23:29+08:00",
@@ -278,10 +278,145 @@
     "models": [
      "gemini-4-hydrogen-high"
     ]
+   },
+   {
+    "at": "2026-12-17T06:20+08:00",
+    "newDocuments": 2,
+    "postsWithClaims": 2,
+    "claims": 7,
+    "rejectedClaims": 0,
+    "failedBatches": 0,
+    "models": [
+     "gemini-4-hydrogen-high"
+    ]
    }
   ]
  },
  "posts": [
+  {
+   "postId": "skland:6568688",
+   "url": "https://www.skland.com/article?id=6568688",
+   "title": "记录一下卫戍协议神人",
+   "author": "Layaka",
+   "date": "2026-12-17",
+   "platform": "森空岛",
+   "addedAt": "2026-12-17",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "拟态物质",
+     "phase": "六本",
+     "statement": "拥有两只异拉时，搭配抓取的拟态物质可以直接合出精锐异拉。",
+     "quotes": [
+      {
+       "postId": "skland:6568688",
+       "quote": "来了两异拉，再加上专门抓的拟态物质，直接搞出精锐异拉"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6565016",
+   "url": "https://www.skland.com/article?id=6565016",
+   "title": "科研了两把灵聚阿伊",
+   "author": "首狩兔",
+   "date": "2026-12-16",
+   "platform": "森空岛",
+   "addedAt": "2026-12-17",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "大变伊",
+     "subject": null,
+     "phase": "BOSS关",
+     "statement": "大变伊流派在BOSS关能打满1.5人份的输出，上限可以打到两人份。",
+     "quotes": [
+      {
+       "postId": "skland:6565016",
+       "quote": "大变伊能打满1.5人份上限能打两人份"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "伊比利亚",
+     "phase": "BOSS关",
+     "statement": "伊比利亚靠白值打dot伤害，到BOSS关时输出较高的干员为蓝毒、深靛和小鸟。",
+     "quotes": [
+      {
+       "postId": "skland:6565016",
+       "quote": "伊比利亚靠白值打dot伤害，到BOSS关输出高的是蓝毒深靛小鸟"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "灵聚阿伊",
+     "subject": "深靛",
+     "phase": null,
+     "statement": "深靛的白值较高，非常适合用来做鱼尾。",
+     "quotes": [
+      {
+       "postId": "skland:6565016",
+       "quote": "正好伊比利亚的深靛白值高很适合做鱼尾"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "archetype",
+     "archetype": "灵聚阿伊",
+     "subject": null,
+     "phase": null,
+     "statement": "灵聚阿伊尝试靠阿戈尔提白值转伊打dot，道中用旅骨和ffo对海沫叠伊和灵巧、基本不叠聚合，结尾换六伊打伤害，但实测不行。",
+     "quotes": [
+      {
+       "postId": "skland:6565016",
+       "quote": "那阿戈尔靠吃人就能有很高的白值，转职到伊来会不会有很高的伤害"
+      },
+      {
+       "postId": "skland:6565016",
+       "quote": "道中可以靠旅骨ffo对着海沫叠伊和灵巧，聚合基本不用叠，结尾换人上六伊打伤害，结果发现……完全不行"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "灵聚阿伊",
+     "subject": "克小妹",
+     "phase": "BOSS关",
+     "statement": "灵聚阿伊体系中，克小妹在只吃四个人的情况下转职伊比利亚，打出的伤害与金小鸟差不多。",
+     "quotes": [
+      {
+       "postId": "skland:6565016",
+       "quote": "克小妹在只吃四个人的情况下转伊和金小鸟打的伤害差不多"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": "灵聚阿伊",
+     "subject": "伊比利亚",
+     "phase": "BOSS关",
+     "statement": "实测灵聚阿伊上限不高，即便玩小贾且来牌很糊，也只能在时间结束前打够自己那一份。",
+     "quotes": [
+      {
+       "postId": "skland:6565016",
+       "quote": "第二把玩的小贾在来牌糊完的情况下依旧只能在时间结束前打够自己的那一份"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
   {
    "postId": "bili:BV1YYUuzHEc2",
    "url": "https://www.bilibili.com/video/BV1YYUuzHEc2",
@@ -18814,112 +18949,6 @@
       {
        "postId": "skimg2:6493827_1",
        "quote": "前期可以用点金补战力 点金「摆渡人」「折娅」「艾丝黛尔」等非本家战力卡"
-      }
-     ],
-     "archetypeId": "community.029"
-    }
-   ]
-  },
-  {
-   "postId": "skimg2:6493827_0",
-   "url": "https://www.skland.com/article?id=6493827",
-   "title": "「卫戍协议 · 规程」莱塔尼亚从通用到进阶 运营思路（图片 AI 转录）",
-   "author": "在修铁钳号",
-   "date": "2026-11-17",
-   "platform": "森空岛（图片 AI 转录）",
-   "addedAt": "2026-11-21",
-   "claims": [
-    {
-     "type": "archetype",
-     "archetype": "莱塔尼亚通用流",
-     "subject": null,
-     "phase": "成型",
-     "statement": "莱塔尼亚通用流成型阵容为6莱塔尼亚+3精准+2聚合+2奥术。",
-     "quotes": [
-      {
-       "postId": "skimg2:6493827_0",
-       "quote": "成型6莱塔尼亚+3精准+2聚合+2奥术"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "strategy_opinion",
-     "archetype": "莱塔尼亚通用流",
-     "subject": "二重奏",
-     "phase": null,
-     "statement": "莱塔尼亚流派策略推荐优先级为复奏高于大嘴、雅拉、杰西卡，不推荐车尔尼。",
-     "quotes": [
-      {
-       "postId": "skimg2:6493827_0",
-       "quote": "策略推荐：复奏 > 大嘴 雅拉 杰西卡"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "莱塔尼亚通用流",
-     "subject": null,
-     "phase": "前期至中期",
-     "statement": "莱塔尼亚前期保战力凑对子，3回合上2本，4回合上3本，6回合上4本找核心牌。",
-     "quotes": [
-      {
-       "postId": "skimg2:6493827_0",
-       "quote": "3上2，4上3，6上4 尽快上到4本找核心牌"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "莱塔尼亚通用流",
-     "subject": "艾雅法拉",
-     "phase": null,
-     "statement": "艾雅法拉为莱塔尼亚阵容主C，有狙击镜优先给艾雅法拉吃满增伤。",
-     "quotes": [
-      {
-       "postId": "skimg2:6493827_0",
-       "quote": "另外有狙击镜优先给「艾雅法拉」吃满伤害很高"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1ydsB61EH3_0",
-   "url": "https://www.bilibili.com/video/BV1ydsB61EH3",
-   "title": "精准远见被ban了的情况 复奏不要在二三本停太久 有空弦可以多停留一会【血狼切片】（视频语音 AI 转写）",
-   "author": "五十块芝士卷",
-   "date": "2026-11-17",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-23",
-   "claims": [
-    {
-     "type": "ban",
-     "archetype": "复奏",
-     "subject": "精准",
-     "phase": "二三本",
-     "statement": "当局精准与远见被ban时缺少空弦等叠层手，失去了停留低本的意义，应当迅速上本提质量。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1ydsB61EH3_0",
-       "quote": "因为这把精准眼镜被搬了,所以我们不要在二三本停留过久了。就是复作的节奏还是那句话,有空闲可以在二三本多停留一会儿"
-      }
-     ],
-     "archetypeId": "community.001"
-    },
-    {
-     "type": "economy",
-     "archetype": "莱塔尼亚",
-     "subject": "莱塔尼亚",
-     "phase": null,
-     "statement": "莱塔尼亚盟约对资金依赖较小适合穷局；而谢拉格与维多利亚追求上限则非常吃经济。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1ydsB61EH3_0",
-       "quote": "这么穷的局其实比较适合玩莱塔尼亚。莱塔尼亚没有那么吃金鸡,走地也还好。谢拉格和维多利亚,你要追上线的话,还是比较吃金鸡的"
       }
      ],
      "archetypeId": "community.029"
