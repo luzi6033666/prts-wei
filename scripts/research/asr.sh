@@ -37,4 +37,8 @@ fi
     echo "===== $(date '+%F %T') asr.sh done exit=$EXIT_CODE ====="
 } >> "$LOG" 2>&1
 
+# 连续 3 晚一个都没成功就告警一次、恢复时再发一条（scripts/ops/pipeline_health.py，走 alert.py）
+( set +u -a; [ -f "$HOME/.config/protocol-lab/secrets.env" ] && . "$HOME/.config/protocol-lab/secrets.env"; set +a
+  python3 scripts/ops/pipeline_health.py asr ) >> "$LOG" 2>&1 || true
+
 exit ${EXIT_CODE:-0}
