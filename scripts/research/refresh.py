@@ -41,7 +41,6 @@ UPD = os.path.join(ax.COM, 'updates')
 IDX_P = os.path.join(ax.CORP, 'corpus_index.json')
 STATE_P = os.path.join(UPD, 'state.json')
 OUT_P = os.path.join(CUR, 'updates.json')
-MODELS = list(agy_run.HYDROGEN)
 SKLAND_KW = ['卫戍协议', '卫戍协议 规程', '卫戍 攻略', '卫戍 阵容', '卫戍 运营', '卫戍 心得', '卫戍 分队', '卫戍 推荐', '复奏', '森蚺 卫戍', '精灵奥', '卫戍 阿戈尔']
 BILI_KW = ['卫戍协议 规程', '卫戍协议 规程 攻略', '卫戍协议 规程 阵容', '卫戍协议 复奏', '卫戍协议 森蚺', '精灵奥', '卫戍协议 规程等级20', '卫戍协议 指令 推荐']
 GUIDE_HINT = re.compile(r'攻略|阵容|流派|运营|思路|教学|心得|叠层|升本|[一二三四五六1-6]本|分队|盟约|站位|ban|抓')
@@ -159,11 +158,15 @@ def select(idx, seen, max_posts):
     return order(cand)[:max_posts]
 
 
-def run_agy(batch_dir, name, model_first):
+def run_agy(batch_dir, name, model_first=None):
     """Read-only agy turn (commands and file writes denied on agy's side, 503 / quota / print-timeout detected — see
-    agy_run.py); the next model is tried when one fails or returns no JSON."""
+    agy_run.py); the next model is tried when one fails or returns no JSON. Models come from agy_run.choose('quality'),
+    asked again for every batch, so a long run moves from Opus to Hydrogen once the Claude pool runs low; --model M
+    only puts M first."""
     prompt = ax.PROMPT.replace('{FILE}', name)
-    for model in [model_first] + [m for m in MODELS if m != model_first]:
+    models, why = agy_run.choose('quality')
+    print(f'[agy] {name} 额度：{why}', flush=True)
+    for model in ([model_first] if model_first else []) + [m for m in models if m != model_first]:
         try:
             text, _ = agy_run.run(prompt, batch_dir, [model], timeout=1500, read_only=True, log=lambda m: print(m, flush=True))
         except RuntimeError as e:      # QuotaExhausted / CapacityError are RuntimeErrors too
@@ -209,7 +212,7 @@ def extract_batches(batches, docs_by_id, idx, seen, batch_dir, model, runner=Non
 def main():
     a = sys.argv[1:]
     opt = lambda k, d: a[a.index(k) + 1] if k in a else d  # noqa: E731
-    max_posts, model = int(opt('--max-posts', 100)), opt('--model', MODELS[0])   # 40 until 2026-11-21: the backlog grew (226 unread)
+    max_posts, model = int(opt('--max-posts', 100)), opt('--model', None)   # 40 until 2026-11-21: the backlog grew (226 unread)
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
     stamp = now.strftime('%Y%m%d-%H%M')
     if '--no-crawl' not in a:

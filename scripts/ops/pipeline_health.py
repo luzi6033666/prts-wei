@@ -12,7 +12,7 @@ nothing noticed for 15 nights.
 A run (the lines from one `===== … start` to the next) counts as
   ok       its summary line says done > 0
   failed   done = 0 and failed > 0, or it exited non-zero without a summary, or it never finished (and is not the newest)
-  neutral  nothing to do: empty queue, Gemini quota below the floor, the daily refresh or another run held the lock
+  neutral  nothing to do: empty queue, agy quota below the floor, the daily refresh or another run held the lock
 """
 from __future__ import annotations
 

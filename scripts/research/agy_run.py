@@ -9,7 +9,12 @@ Why Gemini "didn't do what it was told" (agy logs ~/.gemini/antigravity-cli/log,
      cropped images itself). → read-only tasks run with a hard deny rule for commands and file writes
      (`--settings {"permissions":{"deny":["command(*)","write_file(*)"]}}`; verified: the call fails with
      "permission check failed"), and an agy-side `--print-timeout`.
-  3. Quota: `agy -p /quota` prints per-family weekly / 5-hour remaining percentages (no model call).
+  3. Quota: `agy -p /quota` prints weekly / 5-hour remaining percentages for two pools, Gemini and Claude+GPT (no
+     model call). choose() orders the models by what is left (see POLICIES); run() stops trying a pool for the rest of
+     the process once it answered "quota reached".
+
+CLI: `agy_run.py pick [quality|bulk]` prints the models to try, one per line, best first (nothing = none has quota);
+     `agy_run.py quota` prints the pools and both choices.
 
 Standard library only (imported by refresh.py under system python3 and by img_parse.py in its venv).
 """
@@ -20,7 +25,9 @@ import os
 import re
 import signal
 import subprocess
+import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -28,8 +35,23 @@ AGY = os.environ.get('AGY_BIN', '/root/.local/bin/agy')
 READ_ONLY = {'permissions': {'deny': ['command(*)', 'write_file(*)']}}
 CAPACITY = re.compile(r'No capacity available')
 QUOTA = re.compile(r'RESOURCE_EXHAUSTED|quota reached|Individual quota|weekly quota|spend-cap', re.I)
-# 2026-11-25 起只用 Gemini 4 Hydrogen（用户要求）。high 在攻略抽取上产出最多，medium 只在 high 失败时顶上
+# Gemini 4 Hydrogen：high 在攻略抽取上产出最多，medium 只在 high 失败时顶上（两者同一个额度池）
 HYDROGEN = ['gemini-4-hydrogen-high', 'gemini-4-hydrogen-medium']
+# 2026-12-17 用户把 agy 默认模型换成 Claude Opus 5.5 (Medium)，并要求按额度自动换模型
+OPUS = ['claude-opus-5-5-medium']
+POOLS = {'claude': OPUS, 'gemini': HYDROGEN}      # `agy -p /quota` 的两个池：Claude 与 GPT 共用一个，Gemini 一个
+# 每个任务一套：按 order 依次看池子，每周和 5 小时两个窗口的剩余（%）都不低于 floor 才用；last_resort 时低于 floor
+# 但还没到 0 的池子排在最后兜底。实测（12-17）Claude 池很小：一次小调用约耗每周 1%、5 小时 1–4%，Gemini 几乎不动。
+POLICIES = {
+    # 每日更新的攻略抽取、多盟约流派分类：一天几次调用、要准 → 先用默认的 Opus，Claude 池剩得不多了换 Hydrogen；
+    # 每周留 40% 给手动用 agy
+    'quality': {'order': ['claude', 'gemini'], 'floor': {'claude': (40, 25), 'gemini': (5, 5)}, 'last_resort': True},
+    # 一图流解析：一晚几十次调用 → 先用额度大的 Gemini（低于 25%/30% 就留给每日更新）；Gemini 不够时才用 Claude，
+    # 而且只用到 Claude 还剩 70%/50% 为止，不跟每日更新和手动使用抢；都不够就当晚不跑
+    'bulk': {'order': ['gemini', 'claude'], 'floor': {'gemini': (25, 30), 'claude': (70, 50)}, 'last_resort': False},
+}
+QUOTA_TTL = 120             # seconds a /quota reading is reused (img_parse asks before every image)
+SPENT_TTL = 1800            # a pool that answered "quota reached" is skipped this long (it does not refill mid-run)
 CAPACITY_LIMIT = 4          # 503 lines in agy's log before giving up on that model (1–3 often recover within a minute)
 
 
@@ -67,6 +89,67 @@ def quota(timeout: int = 90) -> dict[str, dict[str, int]]:
     return parse_quota(r.stdout)
 
 
+_lock = threading.Lock()        # img_parse calls choose()/run() from 2 threads
+_cache: dict = {}               # {'at': time, 'q': quota}
+_spent: dict[str, float] = {}   # pool -> time it answered "quota reached"
+
+
+def pool(model: str) -> str:
+    """Quota pool of a model id ('claude' covers GPT too); unknown ids are their own pool."""
+    return 'claude' if model.startswith(('claude-', 'gpt-')) else 'gemini' if model.startswith('gemini-') else model
+
+
+def quota_cached() -> dict[str, dict[str, int]]:
+    with _lock:
+        if _cache and time.time() - _cache['at'] < QUOTA_TTL:
+            return _cache['q']
+    q = quota()
+    with _lock:
+        _cache.update(at=time.time(), q=q)
+    return q
+
+
+def _mark_spent(model: str) -> None:
+    with _lock:
+        _spent[pool(model)] = time.time()
+        _cache.clear()
+
+
+def spent_pools() -> set[str]:
+    now = time.time()
+    with _lock:
+        return {p for p, t in _spent.items() if now - t < SPENT_TTL}
+
+
+def choose(policy: str = 'quality', q: dict | None = None) -> tuple[list[str], str]:
+    """Models to try now, best first, and a one-line reason for the log. [] = no pool may be used (bulk jobs skip).
+    Unknown quota ({} or a pool missing from /quota) counts as enough: a broken /quota must not stop the nightly jobs."""
+    p = POLICIES[policy]
+    q = quota_cached() if q is None else q
+    spent = spent_pools()
+    good, low, notes = [], [], []
+    for name in p['order']:
+        w = q.get(name, {})
+        wk, h5 = w.get('weekly'), w.get('5h')
+        mw, m5 = p['floor'][name]
+        if name in spent:
+            notes.append(f'{name} 刚报额度用完')
+            continue
+        if wk is None and h5 is None:
+            notes.append(f'{name} 额度未知')
+            good.append(name)
+            continue
+        notes.append(f'{name} 每周 {wk}% / 5 小时 {h5}%')
+        wk, h5 = (100 if wk is None else wk), (100 if h5 is None else h5)
+        if wk >= mw and h5 >= m5:
+            good.append(name)
+        elif min(wk, h5) > 0:
+            low.append(name)
+    use = good + (low if p['last_resort'] else [])
+    models = [m for name in use for m in POOLS[name]]
+    return models, '；'.join(notes) + ' → ' + (', '.join(models) if models else '没有额度够的模型')
+
+
 def _count(path: Path, pat: re.Pattern) -> int:
     try:
         return len(pat.findall(path.read_text(errors='ignore')))
@@ -82,6 +165,10 @@ def run(prompt: str, cwd: str | Path, models: list[str], timeout: int = 900, rea
     quota or capacity, RuntimeError otherwise."""
     quota_fails, cap_fails, reasons = 0, 0, []
     for model in models:
+        if pool(model) in spent_pools():     # same pool as a model that just ran out (high → medium share one)
+            quota_fails += 1
+            reasons.append(f'{model}: quota (pool {pool(model)} already spent)')
+            continue
         fd, name = tempfile.mkstemp(prefix='agy_', suffix='.log')
         os.close(fd)   # agy writes the file itself; keeping the descriptor leaked one per attempt in long batch jobs
         logf = Path(name)
@@ -125,6 +212,7 @@ def run(prompt: str, cwd: str | Path, models: list[str], timeout: int = 900, rea
                 why = f"status={res.get('status')} finished_reason={res.get('finished_reason')} rc={p.returncode} {(err or '').strip()[-160:]}"
         if why == 'quota':
             quota_fails += 1
+            _mark_spent(model)
         if why.startswith('capacity'):
             cap_fails += 1
         reasons.append(f'{model}: {why}')
@@ -135,3 +223,23 @@ def run(prompt: str, cwd: str | Path, models: list[str], timeout: int = 900, rea
     if quota_fails + cap_fails == len(models):
         raise CapacityError('; '.join(reasons))
     raise RuntimeError('agy 没有返回结果：' + '; '.join(reasons))
+
+
+def main(argv: list[str]) -> int:
+    if argv[:1] == ['pick']:
+        models, why = choose(argv[1] if len(argv) > 1 else 'quality')
+        print(why, file=sys.stderr)
+        print('\n'.join(models))
+        return 0 if models else 1
+    if argv[:1] == ['quota']:
+        q = quota()
+        print(json.dumps(q, ensure_ascii=False))
+        for name in POLICIES:
+            print(name + ':', choose(name, q)[1])
+        return 0
+    print(__doc__.split('CLI: ', 1)[1].split('\n\n')[0], file=sys.stderr)
+    return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

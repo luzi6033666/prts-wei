@@ -41,7 +41,6 @@ FONT = Path.home() / '.local' / 'share' / 'fonts' / 'wqy-microhei.ttc'
 BEIJING = timezone(timedelta(hours=8))
 GUIDE = re.compile(r'一图流|攻略|阵容|流派|运营|教学|思路|叠层|速查|推荐|心得|分队|盟约')
 MAX_IMAGES_PER_POST = 6
-MODEL = agy_run.HYDROGEN[0]
 UNKNOWN = '未识别头像'
 CV_LOCK = threading.Lock()   # cv2 FLANN / RapidOCR 对象不保证线程安全，识别部分串行
 
@@ -548,8 +547,8 @@ TILE_OVERLAP = 120
 # 模型额度用完 / 服务器没算力（503）：当晚停止或跳过，不把图片记为失败（见 agy_run.py 的说明）
 QuotaExhausted = agy_run.QuotaExhausted
 CapacityError = agy_run.CapacityError
-MIN_GEMINI_WEEKLY = 25      # Gemini 每周额度剩余低于这个百分比就不跑（留给每日更新）
-MIN_GEMINI_5H = 30          # 5 小时窗口剩余低于这个百分比就停
+# 用哪个模型按 agy_run.POLICIES['bulk']：先 Gemini Hydrogen（每周剩 25%、5 小时剩 30% 以上），不够再用 Opus（Claude 池
+# 剩 70%/50% 以上），都不够就不跑或停下，把额度留给 06:20 的每日更新
 
 
 def tile_files(annot_path: Path, work: Path) -> list[str]:
@@ -573,18 +572,20 @@ def run_model(work: Path, files: list[str], table: list[dict], lines: list[dict]
     split = '' if len(files) == 1 else f'，因为太长被从上到下切成了 {len(files)} 段（相邻两段有少量重叠，重叠处的内容只写一次）'
     prompt = (PROMPT.replace('{FILES}', '、'.join(files)).replace('{SPLIT}', split)
               .replace('{TABLE}', tab).replace('{OCR}', ocr))
-    # 只读：agy 侧硬性禁止跑命令和写文件（不只靠提示词），503 连续出现就换模型，见 agy_run.py
-    return agy_run.run(prompt, work, list(agy_run.HYDROGEN), timeout=timeout, read_only=True,
+    # 只读：agy 侧硬性禁止跑命令和写文件（不只靠提示词），503 连续出现就换模型，见 agy_run.py。
+    # 每张图都按当时的额度重新挑模型（/quota 结果缓存 2 分钟）；一个都不够就当作额度用完，当晚停止
+    models, why = agy_run.choose('bulk')
+    if not models:
+        raise QuotaExhausted(why)
+    return agy_run.run(prompt, work, models, timeout=timeout, read_only=True,
                        log=lambda m: print(m, flush=True))
 
 
 def quota_ok() -> tuple[bool, str]:
-    """Gemini 额度是否够跑。查不到额度时按“够”处理（不因 /quota 本身出错而停掉整晚的任务），但写进日志。"""
-    q = agy_run.quota().get('gemini', {})
-    if not q:
-        return True, 'quota unknown'
-    ok = q.get('weekly', 100) >= MIN_GEMINI_WEEKLY and q.get('5h', 100) >= MIN_GEMINI_5H
-    return ok, f"gemini weekly={q.get('weekly')}% 5h={q.get('5h')}%"
+    """额度是否够跑（agy_run.choose('bulk') 有没有可用的模型）。查不到额度时按“够”处理（不因 /quota 本身出错而停掉
+    整晚的任务），但写进日志。"""
+    models, why = agy_run.choose('bulk')
+    return bool(models), why
 
 
 # ---------------------------------------------------------------------------
@@ -794,7 +795,7 @@ def main() -> None:
             print(f'{now_iso()} 额度复查：{msg}', flush=True)
             if not ok:
                 stop.set()
-                print('Gemini 额度低于下限，停止本次解析（留给每日更新）', flush=True)
+                print('agy 额度低于下限，停止本次解析（留给每日更新）', flush=True)
         print(f"{now_iso()} {q['key']} avatars={r['avatars']} ocr={r['lines']} pass={r['pass']} noGuide={r['noGuide']} parts={r['parts']} "
               f"cv={r['cv']}s total={r['sec']}s", flush=True)
 
@@ -802,7 +803,7 @@ def main() -> None:
         ok, msg = quota_ok()
         print(f'{now_iso()} 额度：{msg}', flush=True)
         if not ok:
-            print(f'Gemini 额度低于下限（每周 {MIN_GEMINI_WEEKLY}% / 5 小时 {MIN_GEMINI_5H}%），本次不跑', flush=True)
+            print('agy 额度低于下限（见 agy_run.POLICIES 的 bulk），本次不跑', flush=True)
             return
     # 头像识别 / OCR 在 CV_LOCK 里串行，只有模型调用（基本是在等网络）并行
     with ThreadPoolExecutor(max_workers=max(1, a.jobs)) as ex:

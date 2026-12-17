@@ -49,6 +49,16 @@ npm run deploy   # 自动读取 ~/.config/protocol-lab/secrets.env（CLOUDFLARE_
 
 帖子全文、评论、视频语音转写、一图流识别结果、新闻网页这些第三方原文放在私有仓库 `prts-wei-raw`。服务器上 `raw/community` 和 `raw/agent_sources` 是指向 `/root/prts-wei-raw/` 对应目录的符号链接（UI 工作目录 `/root/prts-wei-ui` 也一样，`ui_worktree.sh setup` 会建好）。每日更新 `scripts/research/refresh.sh` 把新语料提交、推送到那个仓库，主仓库只提交整理后的数据。公开前的完整历史（含语料）保存在私有仓库 `prts-wei-archive`。
 
+## agy 模型与额度
+
+流水线调 agy 都经过 `scripts/research/agy_run.py`。`agy -p /quota` 分两个额度池（Gemini 一个，Claude 和 GPT 共用一个），每次调用前按剩余额度排模型（`choose()`，`/quota` 结果缓存 2 分钟）：
+
+- 每日更新的攻略抽取、多盟约流派分类（`quality`）：先用 agy 默认的 Claude Opus 5.5 (Medium)；Claude 池每周剩不到 40% 或 5 小时窗口剩不到 25% 就换 Gemini Hydrogen（high，再 medium）。都低于下限时仍按这个顺序试，只跳过已经是 0% 的池。
+- 一图流解析（`bulk`，一晚几十次调用）：先用 Hydrogen（Gemini 每周 ≥25%、5 小时 ≥30%），不够时才用 Opus（Claude 池 ≥70%/≥50%），都不够就当晚不跑或停下。
+- 一个池报“额度用完”后，同一进程 30 分钟内不再试这个池的模型。
+
+Claude 池很小：2026-12-17 实测一次小调用约耗每周 1%、5 小时 1–4%，Gemini 几乎不变。下限改 `agy_run.POLICIES`。现在会怎么选：`python3 scripts/research/agy_run.py quota`。
+
 ## 本地预览
 
 ```bash

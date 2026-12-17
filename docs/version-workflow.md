@@ -59,7 +59,7 @@ cron 每 2 小时跑一次：
 
 告警由 `scripts/ops/alert.py` 发：同一件事只发一次，恢复时发一条“已恢复”。默认只写 `~/.local/state/protocol-lab/alerts.log`；环境里有 `PRTS_ALERT_TG_TOKEN` 和 `PRTS_ALERT_TG_CHAT`（放在 secrets.env）时同时发 Telegram。
 
-夜里的视频转写（`asr.sh`）和一图流解析（`img_parse.sh`）每跑完一次调用 `scripts/ops/pipeline_health.py`：连续 3 晚一个都没成功（有失败、没有一个做成）才告警（`stall-asr` / `stall-img`），再成功一次就发“恢复了”。队列空了、Gemini 额度不够、被每日更新的锁挡住，都不算失败。加它是因为 2026-12-02 起 B 站整段下载回 567，日志把每次都记成“限流”，转写停了 15 晚没人发现。手动看：`python3 scripts/ops/pipeline_health.py asr --dry`。
+夜里的视频转写（`asr.sh`）和一图流解析（`img_parse.sh`）每跑完一次调用 `scripts/ops/pipeline_health.py`：连续 3 晚一个都没成功（有失败、没有一个做成）才告警（`stall-asr` / `stall-img`），再成功一次就发“恢复了”。队列空了、agy 额度不够、被每日更新的锁挡住，都不算失败。加它是因为 2026-12-02 起 B 站整段下载回 567，日志把每次都记成“限流”，转写停了 15 晚没人发现。手动看：`python3 scripts/ops/pipeline_health.py asr --dry`。
 
 ## 调整前的攻略：改了什么
 

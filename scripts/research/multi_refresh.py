@@ -18,7 +18,6 @@ import agy_run  # noqa: E402
 import multi_bond_agy as mb  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
-MODELS = list(agy_run.HYDROGEN)
 
 
 def main():
@@ -40,7 +39,11 @@ def main():
         last = os.path.join(os.path.expanduser('~/.local/state/protocol-lab'), 'multi_agy_last.txt')
         os.makedirs(os.path.dirname(last), exist_ok=True)
         try:
-            models, entries, model = list(MODELS), None, None
+            models, why = agy_run.choose('quality')       # Opus first while the Claude pool has room, else Hydrogen
+            print(f'[multi] 额度：{why}', flush=True)
+            if not models:
+                raise agy_run.QuotaExhausted(why)
+            entries, model = None, None
             while models and entries is None:
                 text, model = agy_run.run(mb.PROMPT, work, models, timeout=1500, read_only=True)
                 with open(last, 'w', encoding='utf-8') as f:

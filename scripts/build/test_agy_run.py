@@ -49,8 +49,90 @@ class TestQuotaParse(unittest.TestCase):
         self.assertEqual(agy_run.parse_quota(''), {})
 
 
+def q(cw=None, c5=None, gw=None, g5=None):
+    out = {}
+    if cw is not None:
+        out['claude'] = {'weekly': cw, '5h': c5}
+    if gw is not None:
+        out['gemini'] = {'weekly': gw, '5h': g5}
+    return out
+
+
+OPUS, HY = agy_run.OPUS, agy_run.HYDROGEN
+
+
+class TestChoose(unittest.TestCase):
+    def setUp(self):
+        agy_run._spent.clear()
+        agy_run._cache.clear()
+
+    tearDown = setUp
+
+    def models(self, policy, quota):
+        return agy_run.choose(policy, quota)[0]
+
+    def test_pool(self):
+        self.assertEqual([agy_run.pool(m) for m in ['claude-opus-5-5-medium', 'gpt-x', 'gemini-4-hydrogen-high', 'ok']],
+                         ['claude', 'claude', 'gemini', 'ok'])
+
+    def test_quality_prefers_opus_while_claude_has_room(self):
+        self.assertEqual(self.models('quality', q(96, 91, 100, 100)), OPUS + HY)
+        self.assertEqual(self.models('quality', q(40, 25, 100, 100)), OPUS + HY)
+
+    def test_quality_moves_to_hydrogen_when_claude_runs_low(self):
+        self.assertEqual(self.models('quality', q(39, 90, 100, 100)), HY + OPUS)     # weekly under the floor
+        self.assertEqual(self.models('quality', q(90, 10, 100, 100)), HY + OPUS)     # 5-hour window under the floor
+        self.assertEqual(self.models('quality', q(90, 0, 100, 100)), HY)             # 0% is not even a last resort
+
+    def test_quality_keeps_trying_when_everything_is_low(self):
+        self.assertEqual(self.models('quality', q(20, 20, 3, 3)), OPUS + HY)
+        self.assertEqual(self.models('quality', q(0, 0, 0, 0)), [])
+
+    def test_bulk_prefers_gemini_and_spares_claude(self):
+        self.assertEqual(self.models('bulk', q(100, 100, 80, 80)), HY + OPUS)
+        self.assertEqual(self.models('bulk', q(90, 60, 20, 80)), OPUS)               # Gemini low -> Opus while Claude >= 70/50
+        self.assertEqual(self.models('bulk', q(60, 90, 20, 80)), [])                 # both low -> the night is skipped
+        self.assertEqual(self.models('bulk', q(100, 100, 30, 29)), OPUS)
+
+    def test_unknown_quota_counts_as_enough(self):
+        self.assertEqual(self.models('quality', {}), OPUS + HY)
+        self.assertEqual(self.models('bulk', {}), HY + OPUS)
+        self.assertEqual(self.models('bulk', q(gw=10, g5=10)), OPUS)                 # Claude missing from /quota
+        self.assertIn('额度未知', agy_run.choose('bulk', {})[1])
+
+    def test_spent_pool_is_skipped(self):
+        agy_run._spent['claude'] = agy_run.time.time()
+        models, why = agy_run.choose('quality', q(96, 91, 100, 100))
+        self.assertEqual(models, HY)
+        self.assertIn('刚报额度用完', why)
+        agy_run._spent['claude'] -= agy_run.SPENT_TTL + 1                            # expired
+        self.assertEqual(self.models('quality', q(96, 91, 100, 100)), OPUS + HY)
+
+    def test_reason_line(self):
+        why = agy_run.choose('quality', q(39, 90, 100, 100))[1]
+        self.assertIn('claude 每周 39% / 5 小时 90%', why)
+        self.assertTrue(why.endswith('→ ' + ', '.join(HY + OPUS)))
+        self.assertIn('没有额度够的模型', agy_run.choose('bulk', q(10, 10, 10, 10))[1])
+
+    def test_quota_is_cached(self):
+        calls = []
+        orig = agy_run.quota
+        agy_run.quota = lambda: calls.append(1) or q(96, 91, 100, 100)
+        try:
+            agy_run.choose('quality')
+            agy_run.choose('bulk')
+            self.assertEqual(len(calls), 1)
+            agy_run._mark_spent('claude-opus-5-5-medium')                            # a quota error forces a fresh reading
+            self.assertEqual(agy_run.choose('quality')[0], HY)
+            self.assertEqual(len(calls), 2)
+        finally:
+            agy_run.quota = orig
+
+
 class TestRun(unittest.TestCase):
     def setUp(self):
+        agy_run._spent.clear()
+        agy_run._cache.clear()
         self.dir = tempfile.mkdtemp()
         fake = Path(self.dir) / 'agy'
         fake.write_text(FAKE)
@@ -61,6 +143,7 @@ class TestRun(unittest.TestCase):
 
     def tearDown(self):
         agy_run.AGY = self.orig
+        agy_run._spent.clear()
 
     def run_(self, models, **kw):
         return agy_run.run('p', self.dir, models, poll=0.2, log=self.logs.append, **kw)
@@ -93,6 +176,13 @@ class TestRun(unittest.TestCase):
     def test_all_quota(self):
         with self.assertRaises(agy_run.QuotaExhausted):
             self.run_(['quota', 'quota'])
+
+    def test_quota_marks_the_pool_spent(self):
+        self.assertEqual(self.run_(['quota', 'ok']), ('hello', 'ok'))
+        self.assertIn('quota', agy_run.spent_pools())
+        with self.assertRaises(agy_run.QuotaExhausted) as cm:      # not started again in the same process
+            self.run_(['quota'])
+        self.assertIn('already spent', str(cm.exception))
 
     def test_capacity_or_quota_is_capacity_error(self):
         with self.assertRaises(agy_run.CapacityError):
