@@ -291,7 +291,8 @@ def mark_success(state: dict, bvid: str) -> None:
 
 
 def build_queue(out_dir: Path, state: dict) -> list[dict]:
-    """读 bili_videos.json，按条件筛选，按 play 降序 / bvid 升序排列。"""
+    """读 bili_videos.json，按条件筛选；限流失败次数少的在前，其次 play 降序、bvid 升序。
+    限流次数排第一位：否则播放量最高的几个视频每晚都排在最前，连续限流就触发熔断，后面的视频永远轮不到。"""
     if not BILI_VIDEOS.exists():
         return []
     data = json.loads(BILI_VIDEOS.read_text(encoding="utf-8"))
@@ -317,7 +318,7 @@ def build_queue(out_dir: Path, state: dict) -> list[dict]:
             continue
         result.append(v)
 
-    result.sort(key=lambda v: (-int(v.get("play") or 0), v.get("bvid", "")))
+    result.sort(key=lambda v: (failed.get(v.get("bvid", ""), {}).get("rateLimited", 0), -int(v.get("play") or 0), v.get("bvid", "")))
     return result
 
 
@@ -330,6 +331,8 @@ def download_audio(url: str, tmp_dir: str) -> Path:
     """用 yt-dlp 下载音频，失败重试 3 次（间隔 20/60/180s），重试时在最高/最低码率之间交替。
     B 站限流（HTTP 567/412…）时只换码率再试一次就放弃：实测 2026-11-22 一晚 19 次限流，长重试加冷却每次 5–7 分钟，
     耗掉近一半时间预算；限流失败不计入放弃上限，下一晚会再排队。
+    按 1 MiB 分段下载（--http-chunk-size）：2026-12-02 起 B 站 CDN 对本机（东京 IP）不带 Range 的整段请求一律回 567，
+    带 Range 的分段请求正常返回 206，于是连续 15 晚一个都没下成。
     """
     formats = ["ba/bestaudio/worst", "wa/worstaudio/worst"]
     delays = [20, 60, 180]
@@ -339,6 +342,7 @@ def download_audio(url: str, tmp_dir: str) -> Path:
             YTDLP,
             "-f", formats[attempt % 2],
             "--no-playlist", "--retries", "3", "--fragment-retries", "3",
+            "--http-chunk-size", "1M",
             "--referer", "https://www.bilibili.com/",
             "-o", f"{tmp_dir}/%(id)s.%(ext)s",
             url,

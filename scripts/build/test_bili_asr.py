@@ -137,6 +137,18 @@ class TestBuildQueue(unittest.TestCase):
         plays = [v["play"] for v in q]
         self.assertEqual(plays, sorted(plays, reverse=True))
 
+    def test_rate_limited_go_last(self):
+        videos = [
+            {"bvid": "BV030", "title": "攻略", "duration": "5:00", "play": 900},
+            {"bvid": "BV031", "title": "攻略", "duration": "5:00", "play": 500},
+            {"bvid": "BV032", "title": "攻略", "duration": "5:00", "play": 100},
+        ]
+        out_dir, state = self._make_env(videos)
+        state["failed"]["BV030"] = {"n": 0, "rateLimited": 2}
+        state["failed"]["BV031"] = {"n": 0, "rateLimited": 1}
+        q = ba.build_queue(out_dir, state)
+        self.assertEqual([v["bvid"] for v in q], ["BV032", "BV031", "BV030"])
+
     def test_same_play_bvid_ascending(self):
         videos = [
             {"bvid": "BV020", "title": "攻略", "duration": "5:00", "play": 100},
@@ -439,6 +451,22 @@ class TestDownloadFailFast(unittest.TestCase):
         finally:
             ba.subprocess.run, ba.time.sleep = saved
         return len(calls), str(cm.exception)
+
+    def test_downloads_in_ranges(self):
+        calls = []
+
+        class R:
+            returncode, stdout, stderr = 1, "", "ERROR: HTTP Error 567"
+
+        saved = (ba.subprocess.run, ba.time.sleep)
+        ba.subprocess.run, ba.time.sleep = (lambda cmd, **k: calls.append(cmd) or R()), lambda s: None
+        try:
+            with self.assertRaises(RuntimeError):
+                ba.download_audio("https://www.bilibili.com/video/BV1x", tempfile.mkdtemp())
+        finally:
+            ba.subprocess.run, ba.time.sleep = saved
+        # B 站 CDN 对整段请求回 567，必须分段
+        self.assertTrue(all(c[c.index("--http-chunk-size") + 1] == "1M" for c in calls))
 
     def test_rate_limit_gives_up_after_two_attempts(self):
         n, msg = self._run("ERROR: \n[download] Got error: HTTP Error 567: Unknown Status")

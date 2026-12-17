@@ -286,7 +286,7 @@ export default function Calculator({ season }: { season: string }) {
           <details className="mb-2 text-xs"><summary className="cursor-pointer text-muted">已获得装备（{equips.length}）</summary>
             <div className="mt-1 flex max-h-40 flex-wrap gap-1 overflow-y-auto">{d.equipment.map((e) => { const img = (d as CalcData & { equipImg?: Record<string, string> }).equipImg?.[e.id]; return <Chip key={e.id} on={equips.includes(e.id)} onClick={() => toggle(equips, setEquips, e.id)} title={e.effect.base ?? ''}><span className="inline-flex items-center gap-1">{/* eslint-disable-next-line @next/next/no-img-element */}{img && <img src={img} alt="" loading="lazy" className="th h-4 w-4" />}{e.name}</span></Chip>; })}</div>
           </details>
-          <ConvBox d={d} conv={conv} setConv={setConv} usable={convUsable} units={convUnits} elite={elite} bondMap={bondMap} />
+          <ConvBox d={d} conv={conv} setConv={setConv} usable={convUsable} units={convUnits} elite={elite} bondMap={bondMap} targets={targets} />
           <div className="grid grid-cols-2 gap-2 text-xs text-muted">
             <label>战场位 <input type="number" min={1} max={10} value={board} onChange={intIn(1, 10, setBoard)} className="w-14 h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink" /></label>
             <label>调度中心最高阶 <input type="number" min={1} max={6} value={maxTier} onChange={intIn(1, 6, setMaxTier)} className="w-14 h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink" /></label>
@@ -408,7 +408,7 @@ function clusterLineups(list: Lineup[]) {
 }
 
 /** ③ 变形同构体 转职: pick a unit and the bond it gains; the engine counts it as a member of that bond and keeps it on the board */
-function ConvBox({ d, conv, setConv, usable, units, elite, bondMap }: { d: CalcData; conv: Conversion[]; setConv: (v: Conversion[]) => void; usable: Conversion[]; units: Operator[]; elite: string[]; bondMap: Map<string, SeasonData['bonds'][number]> }) {
+function ConvBox({ d, conv, setConv, usable, units, elite, bondMap, targets }: { d: CalcData; conv: Conversion[]; setConv: (v: Conversion[]) => void; usable: Conversion[]; units: Operator[]; elite: string[]; bondMap: Map<string, SeasonData['bonds'][number]>; targets: string[] }) {
   const [op, setOp] = useState('');
   const [bond, setBond] = useState('');
   const opts = isomorphOptions(d);
@@ -419,6 +419,8 @@ function ConvBox({ d, conv, setConv, usable, units, elite, bondMap }: { d: CalcD
   const sel = byId.get(op);
   const bondOpts = sel ? opts.filter((r) => !sel.bondIds.includes(r.bondId) && !conv.some((c) => c.opId === op && c.bondId === r.bondId)) : opts;
   const full = !!sel && used(op) >= capOf(sel);
+  // bonds picked in ② first: converting into a target bond is the usual reason to do it
+  const bondGroups: [string, typeof opts][] = [['目标盟约', bondOpts.filter((r) => targets.includes(r.bondId))], ['其他盟约', bondOpts.filter((r) => !targets.includes(r.bondId))]];
   const bname = (b: string) => bondMap.get(b)?.name ?? b;
   const label = (b: string) => opts.find((r) => r.bondId === b)?.label ?? '';
   const tiers = [1, 2, 3, 4, 5, 6].map((t) => units.filter((o) => !o.isSpecial && o.tier === t));
@@ -441,7 +443,8 @@ function ConvBox({ d, conv, setConv, usable, units, elite, bondMap }: { d: CalcD
         </select>
         <select aria-label="多出的盟约" value={bond} onChange={(e) => setBond(e.target.value)} className={sel2}>
           <option value="">选盟约</option>
-          {bondOpts.map((r) => <option key={r.bondId} value={r.bondId}>{bname(r.bondId)}（带{r.label}）</option>)}
+          {bondGroups.map(([g, list]) => list.length > 0 && (
+            <optgroup key={g} label={g}>{list.map((r) => <option key={r.bondId} value={r.bondId}>{bname(r.bondId)}（带{r.label}）</option>)}</optgroup>))}
         </select>
         <button type="button" disabled={!sel || !bond || full} onClick={() => { setConv([...conv, { opId: op, bondId: bond }]); setBond(''); }} className="h-7 border border-line2 px-2 text-accent hover:border-accent disabled:opacity-40">添加</button>
       </div>
@@ -455,7 +458,7 @@ function ConvResult({ season, d, list, opName, bondMap }: { season: string; d: S
   const opts = isomorphOptions(d);
   const bchip = bondChipFor(season, bondMap);
   return (
-    <Box title="变形同构体转职" right={<span className="text-[11px] text-muted">按装备天赋原文算成员；没算装备价格和装备栏</span>}>
+    <Box title="变形同构体转职" right={<span className="text-[11px] text-muted">按装备天赋原文算成员；没算装备价格</span>}>
       <ul className="space-y-1 text-xs text-muted">{list.map((c) => { const r = opts.find((x) => x.bondId === c.bondId); return (
         <li key={c.opId + c.bondId} className="flex flex-wrap items-center gap-1"><b className="text-ink">{opName.get(c.opId)?.name ?? c.opId}</b>多算{bchip(c.bondId, { small: true })}：带变形同构体 + {r ? (r.equipIds.length > 1 ? '任一件' + r.label : r.label) : '对应装备'}</li>); })}</ul>
     </Box>
