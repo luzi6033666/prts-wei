@@ -1,10 +1,12 @@
 'use client';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { BondChip } from './BondChip';
 import { DeviceIcon } from './MapGrid';
 import { GameText, Prov } from './ui';
 import { ImpactLine, VersionChip, type ChipEra } from './VersionChip';
-import { savedBriefing, saveBriefing } from '@/lib/briefing';
+import { onRun, queryOf, readRun, saveBrief, startQuery, type RunPin } from '@/lib/run';
+import { pinOfArchetype, pinOfFresh } from '@/lib/pinOf';
+import { RunPinButton } from './RunPinButton';
 import type { Brief, BriefLeader, BriefMap, BriefOp, StartData, StartArchetype, StartFresh, StartStrat } from '@/lib/start';
 
 /**
@@ -20,7 +22,7 @@ import type { Brief, BriefLeader, BriefMap, BriefOp, StartData, StartArchetype, 
  *  - step ③ leads with what players have written since the latest update (多盟约流派 with claims after it), then the
  *    reviewed archetypes, most of which were written before it.
  * State is mirrored into the URL (?mode=…&map=…&boss=…&foe=…&ban=…&op=…&core=…) so a setup can be shared or bookmarked,
- * and kept for the tab (lib/briefing.ts): coming back, or opening the calculator, finds the same briefing.
+ * and into 本局 (lib/run.ts), which the bar at the bottom of every page, the calculator and the guides read.
  */
 /** a member's thumbnail for the 大盟约 cards (path resolved on the server) */
 export interface Face { id: string; name: string; img: string }
@@ -63,21 +65,24 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
   const leaderOf = useMemo(() => new Map(brief.leaders.map((l) => [l.id, l])), [brief]);
   const opOf = useMemo(() => new Map(brief.ops.map((o) => [o.id, o])), [brief]);
 
-  // restore from the URL once, then mirror every change back into it
-  useEffect(() => {
-    const here = new URLSearchParams(window.location.search);
-    const sp = ['mode', 'map', 'boss', 'foe', 'ban', 'op', 'core'].some((k) => here.has(k)) ? here : new URLSearchParams(savedBriefing(season));
-    const m = brief.modes.find((x) => tail(x.id) === sp.get('mode'));
-    if (m) setMode(m.id);
-    const mp = brief.maps.find((x) => x.slug === sp.get('map')); if (mp) setMap(mp.id);
-    const ld = brief.leaders.find((x) => x.slug === sp.get('boss')); if (ld) setLeader(ld.id);
-    const fs = list(sp.get('foe')).filter((t) => brief.foes.some((f) => f.type === t)); if (fs.length) setFoes(new Set(fs));
-    const ids = list(sp.get('ban')).map((s) => bySlug.get(s)).filter((x): x is string => !!x); if (ids.length) setBanned(new Set(ids));
-    const ops = list(sp.get('op')).map((s) => brief.ops.find((o) => o.slug === s)?.id).filter((x): x is string => !!x); if (ops.length) setOpBan(new Set(ops));
+  // restore from the URL or the current run (本局, lib/run.ts) once, then mirror every change back into both
+  const lastQ = useRef('');
+  const apply = useCallback((sp: URLSearchParams) => {
+    setMode(brief.modes.find((x) => tail(x.id) === sp.get('mode'))?.id ?? null);
+    setMap(brief.maps.find((x) => x.slug === sp.get('map'))?.id ?? null);
+    setLeader(brief.leaders.find((x) => x.slug === sp.get('boss'))?.id ?? null);
+    setFoes(new Set(list(sp.get('foe')).filter((t) => brief.foes.some((f) => f.type === t))));
+    setBanned(new Set(list(sp.get('ban')).map((s) => bySlug.get(s)).filter((x): x is string => !!x)));
+    setOpBan(new Set(list(sp.get('op')).map((s) => brief.ops.find((o) => o.slug === s)?.id).filter((x): x is string => !!x)));
     const c = bySlug.get(sp.get('core') ?? '');
-    if (c && bond.get(c)?.kind === 'core') setCore(c);
+    setCore(c && bond.get(c)?.kind === 'core' ? c : null);
+  }, [bySlug, bond, brief]);
+  useEffect(() => {
+    apply(new URLSearchParams(startQuery(window.location.search, readRun(season))));
     setReady(true);
-  }, [bySlug, bond, brief, season]);
+    // the run was ended from the bar, or changed in another tab
+    return onRun(season, 'start', () => { const q = readRun(season)?.q ?? ''; if (q !== lastQ.current) apply(new URLSearchParams(q)); });
+  }, [apply, season]);
   useEffect(() => {
     if (!ready) return;
     const p = new URLSearchParams();
@@ -88,10 +93,20 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
     if (banned.size) p.set('ban', [...banned].map((id) => bond.get(id)!.slug).join(','));
     if (opBan.size) p.set('op', [...opBan].map((id) => opOf.get(id)!.slug).join(','));
     if (core) p.set('core', bond.get(core)!.slug);
-    const s = p.toString().replace(/%2C/g, ',');
+    const s = queryOf(p);
+    lastQ.current = s;
     window.history.replaceState(null, '', window.location.pathname + (s ? '?' + s : '') + window.location.hash);
-    saveBriefing(season, s);
-  }, [mode, map, leader, foes, banned, opBan, core, ready, bond, mapOf, leaderOf, opOf, season]);
+    const b = (id: string) => { const x = bond.get(id)!; return { id, name: x.name, kind: x.kind as string }; };
+    const mm = mode ? modeOf.get(mode)! : null, mp = map ? mapOf.get(map)! : null, ld = leader ? leaderOf.get(leader)! : null;
+    saveBrief(season, s, {
+      mode: mm?.name ?? null,
+      map: mp && { name: mp.code, href: `/${season}/maps/${encodeURIComponent(mp.slug)}/` },
+      leader: ld && { name: ld.name, href: `/${season}/enemies/${encodeURIComponent(ld.slug)}/`, img: ld.img },
+      foes: brief.foes.filter((f) => foes.has(f.type)).map((f) => f.name),
+      absent: [...banned].map(b), out: mm ? data.bonds.filter((x) => !mm.bondIds.includes(x.id)).map((x) => b(x.id)) : [],
+      banned: [...opBan].map((id) => { const o = opOf.get(id)!; return { id, name: o.name, img: o.img }; }), core: core ? b(core) : null,
+    });
+  }, [mode, map, leader, foes, banned, opBan, core, ready, bond, modeOf, mapOf, leaderOf, opOf, brief, data, season]);
   // picking a card answers step ②: go to the answer when it is off the screen (not when the pick came from the URL)
   const picked = useRef(false);
   useEffect(() => {
@@ -343,7 +358,7 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
                   <a className="lnk ml-auto text-xs font-normal" href={`/${season}/guides/multi/?bond=${encodeURIComponent(sel.b.slug)}`}>全部多盟约流派 →</a>
                 </h3>
                 <ul className="grid gap-2 md:grid-cols-2">
-                  {freshOf(sel.b.id).slice(0, 6).map((f) => <FreshRow key={f.id} f={f} isNew={!!data.label} season={season} usable={usable} why={why} name={name} kindOf={(id) => bond.get(id)?.kind ?? 'additional'} coreId={sel.b.id} />)}
+                  {freshOf(sel.b.id).slice(0, 6).map((f) => <FreshRow key={f.id} f={f} pin={pinOfFresh(season, data, f)} isNew={!!data.label} season={season} usable={usable} why={why} name={name} kindOf={(id) => bond.get(id)?.kind ?? 'additional'} coreId={sel.b.id} />)}
                 </ul>
               </div>
             )}
@@ -356,7 +371,7 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
               <h3 className="mb-2 text-sm font-medium text-ink">整理成文的流派<span className="ml-2 text-[11px] font-normal text-muted">用到【{sel.b.name}】的社区打法 · 节奏为各阶段的回合与本数</span></h3>
               {ofCore(sel.b.id).length === 0 ? <p className="text-sm text-dim">没有收录以它为核心的社区流派。</p> : (
                 <ul className="space-y-2" id="sf-archetypes">
-                  {ofCore(sel.b.id).map((a) => <ArchetypeRow key={a.id} a={a} season={season} label={data.label} usable={usable} why={why} name={name} kindOf={(id) => bond.get(id)?.kind ?? 'additional'} bannedNames={bannedNames} coreId={sel.b.id} />)}
+                  {ofCore(sel.b.id).map((a) => <ArchetypeRow key={a.id} a={a} pin={pinOfArchetype(season, data, a)} season={season} label={data.label} usable={usable} why={why} name={name} kindOf={(id) => bond.get(id)?.kind ?? 'additional'} bannedNames={bannedNames} coreId={sel.b.id} />)}
                 </ul>
               )}
             </div>
@@ -385,13 +400,13 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
   );
 }
 
-function FreshRow({ f, isNew, season, usable, why, name, kindOf, coreId }: { f: StartFresh; /** written since an update, as opposed to a season without one */ isNew: boolean; season: string; usable: (id: string) => boolean; why: (id: string) => string; name: (id: string) => string; kindOf: (id: string) => string; coreId: string }) {
+function FreshRow({ f, pin, isNew, season, usable, why, name, kindOf, coreId }: { f: StartFresh; pin: RunPin; /** written since an update, as opposed to a season without one */ isNew: boolean; season: string; usable: (id: string) => boolean; why: (id: string) => string; name: (id: string) => string; kindOf: (id: string) => string; coreId: string }) {
   const hit = f.bondIds.filter((b) => !usable(b));
   return (
-    <li data-fresh={f.id}>
-      <a href={f.href} className={'group flex h-full flex-col gap-1.5 rounded-[var(--r-lg)] border bg-panel p-3 transition-colors hover:border-ink ' + (hit.length ? 'border-warn/40' : 'border-line')}>
+    <li data-fresh={f.id} className={'group relative flex flex-col gap-1.5 rounded-[var(--r-lg)] border bg-panel p-3 transition-colors hover:border-ink ' + (hit.length ? 'border-warn/40' : 'border-line')}>
         <span className="flex items-baseline gap-2">
-          <span className="min-w-0 text-[15px] font-medium text-ink group-hover:text-accent">{f.name}</span>
+          {/* the link covers the whole card; the pin button sits above it */}
+          <a href={f.href} className="min-w-0 text-[15px] font-medium text-ink after:absolute after:inset-0 after:rounded-[var(--r-lg)] group-hover:text-accent">{f.name}</a>
           <span className="num ml-auto shrink-0 text-[11px] text-dim">{f.claims} 条{isNew ? '新' : ''}结论 · {f.latest.slice(5)}</span>
         </span>
         <span className="flex flex-wrap items-center gap-1">
@@ -399,9 +414,9 @@ function FreshRow({ f, isNew, season, usable, why, name, kindOf, coreId }: { f: 
           {f.strategy && <span className="ml-1 inline-flex items-center gap-1 text-xs text-muted">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {f.strategy.img && <img src={f.strategy.img} alt="" width={18} height={18} loading="lazy" className="th h-[18px] w-[18px]" />}{f.strategy.name}</span>}
+          <RunPinButton season={season} pin={pin} className="relative z-[1] ml-auto" />
         </span>
         {hit.length > 0 && <span className="text-xs text-warn">{hit.map(name).join('、')} 这局用不了。</span>}
-      </a>
     </li>
   );
 }
@@ -481,8 +496,8 @@ function StratChip({ s, season }: { s: StartStrat; season: string }) {
   );
 }
 
-function ArchetypeRow({ a, season, label, usable, why, name, kindOf, bannedNames, coreId }: {
-  a: StartArchetype; season: string; label: string | null; usable: (id: string) => boolean; why: (id: string) => string; name: (id: string) => string; kindOf: (id: string) => string; bannedNames: Set<string>; coreId: string;
+function ArchetypeRow({ a, pin, season, label, usable, why, name, kindOf, bannedNames, coreId }: {
+  a: StartArchetype; pin: RunPin; season: string; label: string | null; usable: (id: string) => boolean; why: (id: string) => string; name: (id: string) => string; kindOf: (id: string) => string; bannedNames: Set<string>; coreId: string;
 }) {
   const others = a.bondIds.filter((b) => b !== coreId);
   const hit = others.filter((b) => !usable(b));
@@ -510,9 +525,10 @@ function ArchetypeRow({ a, season, label, usable, why, name, kindOf, bannedNames
         <dd className="min-w-0 break-words text-ink">{a.lineup.length ? a.lineup.map((n, i) => <span key={i}>{i > 0 && '、'}{left.has(n) ? <s className="text-warn" title={(label ?? '这次调整') + '后暂离'}>{n}</s> : bannedNames.has(norm(n)) ? <s className="text-warn">{n}</s> : n}</span>) : <span className="text-dim">未知</span>}</dd>
         {a.strategies.length > 0 && <><dt className="text-xs text-muted sm:pt-0.5">指令</dt><dd className="flex min-w-0 flex-wrap gap-1">{a.strategies.map((s) => <StratChip key={s.id} s={s} season={season} />)}</dd></>}
       </dl>
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
         {a.hasRun && <a className="lnk" href={base + 'run/' + encodeURIComponent(a.slug) + '/'}>道中速查 →</a>}
         <a className="lnk" href={base + 'community/' + encodeURIComponent(a.slug) + '/'}>完整攻略 →</a>
+        <RunPinButton season={season} pin={pin} className="ml-auto" />
       </div>
     </li>
   );

@@ -14,6 +14,7 @@ import { bossSlug, mapSlug } from './enemies';
 import { eraOfItem, updateLabel, type ItemEra } from './eras';
 import { impactBrief, leftRoster } from './impact';
 import { loadMultiBond, multiHref } from './multiBond';
+import { archetypeCalc, multiCalc } from './calcLink';
 import { eraOf } from './versions';
 import type { AliasFile } from './schema';
 
@@ -29,6 +30,10 @@ export interface StartArchetype {
   tempo: string[];
   /** operator names of the final lineup as written; empty = unknown */
   lineup: string[];
+  /** the operator each of those names is (same order), null when it could not be matched */
+  lineupIds: (string | null)[];
+  /** this archetype in the calculator */
+  calc: string | null;
   hasRun: boolean;
   sources: number;
   /** written before or after the latest balance update, from its sources' dates */
@@ -39,7 +44,7 @@ export interface StartArchetype {
   left: string[];
 }
 /** a playstyle players have written about since the latest balance update (攻略动态 → 多盟约流派, D, not reviewed) */
-export interface StartFresh { id: string; href: string; name: string; bondIds: string[]; strategy: StartStrat | null; claims: number; latest: string }
+export interface StartFresh { id: string; href: string; name: string; bondIds: string[]; strategy: StartStrat | null; claims: number; latest: string; calc: string | null; era: ItemEra }
 /** era and impact of a piece of community writing, as the 攻略 pages show it */
 export interface StaleNote { era: ItemEra; impact: string[] | null }
 export interface StartData {
@@ -96,7 +101,7 @@ export function loadStartData(season: string): StartData | null {
     label: updateLabel(season),
     fresh: (loadMultiBond(season)?.items ?? []).flatMap((it) => {
       const days = it.claims.filter((c) => c.date && eraOf(d.season, c.date) === 'current').map((c) => c.date!.slice(0, 10)).sort();
-      return days.length ? [{ id: it.id, href: multiHref(season, it.id), name: it.name, bondIds: it.bondIds.filter((b) => known.has(b)), strategy: it.strategyId && strat.has(it.strategyId) ? sRef(it.strategyId) : null, claims: days.length, latest: days[days.length - 1] }] : [];
+      return days.length ? [{ id: it.id, href: multiHref(season, it.id), name: it.name, bondIds: it.bondIds.filter((b) => known.has(b)), strategy: it.strategyId && strat.has(it.strategyId) ? sRef(it.strategyId) : null, claims: days.length, latest: days[days.length - 1], calc: multiCalc(season, it), era: eraOfItem(season, it.claims) }] : [];
     }).sort((a, b) => b.claims - a.claims || b.latest.localeCompare(a.latest)),
     archetypes: community.items.map((it) => {
       const run = runs.get(it.id);
@@ -107,7 +112,7 @@ export function loadStartData(season: string): StartData | null {
         bondIds: [...new Set(bondIds)],
         strategies: [...new Set(it.strategies.map((s) => s.id).filter((x): x is string => !!x && strat.has(x)))].map(sRef),
         tempo: run?.stayRounds.map((s) => s.when) ?? [],
-        lineup,
+        lineup, lineupIds: lineup.map((n) => run?.opRefs?.[n]?.id ?? null), calc: archetypeCalc(season, it.id)?.href ?? null,
         hasRun: !!run, sources: it.sources.length,
         era: notes.get(it.id)!.era, impact: notes.get(it.id)!.impact,
         left: lineup.filter((n) => left.has(n)),

@@ -1,16 +1,7 @@
 /**
- * The run's briefing as filled in on 开局 (mode, absent bonds, banned operators), carried to other pages of the same tab.
- * Kept as the query string the opening flow already writes to its URL (?mode=…&ban=…&op=…), so there is one format:
- * links pass it along, and sessionStorage holds the last one for visitors who come by the navigation instead.
+ * What a run's briefing (mode, absent bonds, banned operators) means for the calculator. The briefing is the query string
+ * the opening flow writes to its URL (?mode=…&ban=…&op=…); links pass it along, and lib/run.ts keeps the current run's.
  */
-const key = (season: string) => 'protocol-lab.brief.' + season;
-
-export function saveBriefing(season: string, query: string): void {
-  try { if (query) sessionStorage.setItem(key(season), query); else sessionStorage.removeItem(key(season)); } catch { /* private mode */ }
-}
-export function savedBriefing(season: string): string {
-  try { return sessionStorage.getItem(key(season)) ?? ''; } catch { return ''; }
-}
 
 /** what the visitor cannot use this run: bond ids and operator ids */
 export interface RunLimits { absent: string[]; banned: string[] }

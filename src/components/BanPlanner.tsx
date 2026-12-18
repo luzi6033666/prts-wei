@@ -1,4 +1,5 @@
 'use client';
+import { readRun } from '@/lib/run';
 import { useEffect, useMemo, useState } from 'react';
 import { href, BAND_TYPE_LABEL } from '@/lib/format';
 import { Prov } from './ui';
@@ -170,8 +171,10 @@ export default function BanPlanner({ season }: { season: string }) {
       .then((j) => {
         if (!alive) return;
         setPlan(j);
-        // default: 全选 = 本局所有盟约均可用. Coming from the 开局 flow, ?mode=…&ban=… carries its briefing over.
-        const sp = new URLSearchParams(window.location.search);
+        // default: 全选 = 本局所有盟约均可用. Coming from the 开局 flow, ?mode=…&ban=… carries its briefing over; without
+        // them the current run's applies (本局, lib/run.ts). Ticking here is a what-if and does not change the run.
+        const here = new URLSearchParams(window.location.search);
+        const sp = here.has('mode') || here.has('ban') ? here : new URLSearchParams(readRun(season)?.q ?? '');
         const m = j.modes.find((x) => x.id.slice(x.id.indexOf('.') + 1) === sp.get('mode'));
         const out = new Set((sp.get('ban') ?? '').split(',').filter(Boolean).map((slug) => 'bond.' + slug));
         if (m) setMode(m.id);

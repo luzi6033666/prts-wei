@@ -8,7 +8,8 @@ import { useSearchParams } from 'next/navigation';
 import type { SeasonData, Operator } from '@/lib/schema';
 import { OBJECTIVES, strategyUnits, isomorphOptions, conversionCap, type CalcResult, type CalcInput, type Objective, type Lineup, type Conversion } from '@/engine/lineup';
 import { decodeConversions, encodeConversions } from '@/lib/convParam';
-import { limitsOf, savedBriefing } from '@/lib/briefing';
+import { limitsOf } from '@/lib/briefing';
+import { onRun, readRun, saveLimits } from '@/lib/run';
 import { LimitBox } from './LimitBox';
 import { layerTimeline, shopTable } from '@/engine/timeline';
 import OperationPlanner from './OperationPlanner';
@@ -87,6 +88,8 @@ export default function Calculator({ season }: { season: string }) {
   const [absent, setAbsent] = useState<string[]>([]);
   const [banned, setBanned] = useState<string[]>([]);
   const [fromBrief, setFromBrief] = useState(false);
+  /** the limits shown are the current run's: edits are written back to it, and its changes are followed */
+  const linked = useRef(false);
   const resultRef = useRef<HTMLDivElement>(null);
   /** owned list came from a share link: shown and used, but not written over the visitor's saved list */
   const [sharedOwned, setSharedOwned] = useState(false);
@@ -118,12 +121,15 @@ export default function Calculator({ season }: { season: string }) {
           setOwned(savedOwned.current); if (savedOwned.current.length) setPoolMode('owned');
         } catch { /* ignore */ }
       }
-      // limits come from the link; a page opened without any takes the briefing filled in on 开局 in this tab. Share links
-      // (they carry board=) are complete as they are: their mode= is the timeline's, and nothing of this visitor is mixed in
+      // limits come from the link; a page opened without any takes the current run's (本局, lib/run.ts). Share links (they
+      // carry board=) are complete as they are: their mode= is the timeline's, and nothing of this visitor is mixed in
       const shared = sp.has('board');
       const inLink = shared || sp.has('ban') || sp.has('op') || sp.has('mode');
-      const brief = new URLSearchParams(inLink ? sp.toString() : savedBriefing(season));
+      const mine = new URLSearchParams(readRun(season)?.q ?? '');
+      const brief = inLink ? new URLSearchParams(sp.toString()) : mine;
       const lim = limitsOf(brief, x, !shared);
+      // changes made here go back into the run, unless the page shows somebody else's limits
+      linked.current = !shared && (!inLink || JSON.stringify(limitsOf(mine, x, true)) === JSON.stringify(lim));
       setAbsent(lim.absent); setBanned(lim.banned); setFromBrief(!shared && lim.absent.length + lim.banned.length > 0);
       const bonds = sp.get('bonds')?.split(',').filter((b) => x.bonds.some((y) => y.id === b) && !lim.absent.includes(b));
       if (bonds?.length) setTargets(bonds);
@@ -182,6 +188,13 @@ export default function Calculator({ season }: { season: string }) {
     window.history.replaceState(null, '', '?' + q.toString());
   }, [formRound, modeId, res]);
   useEffect(() => () => workerRef.current?.terminate(), []);
+  // the run changed elsewhere (ended from the bar, edited in another tab)
+  useEffect(() => onRun(season, 'calc', () => {
+    if (!linked.current || !d) return;
+    const lim = limitsOf(new URLSearchParams(readRun(season)?.q ?? ''), d, true);
+    setAbsent(lim.absent); setBanned(lim.banned); setFromBrief(lim.absent.length + lim.banned.length > 0);
+    setTargets((v) => v.filter((id) => !lim.absent.includes(id))); setLocked((v) => v.filter((id) => !lim.banned.includes(id)));
+  }), [season, d]);
   // the button sits far below the top of the results (beside them on a desktop, above them on a phone): bring them into view
   useEffect(() => {
     const el = resultRef.current;
@@ -238,8 +251,17 @@ export default function Calculator({ season }: { season: string }) {
     const full = new URLSearchParams(q); full.set('form', String(formRound)); full.set('mode', modeId);
     window.history.replaceState(null, '', '?' + full.toString());
   };
-  const toggleAbsent = (id: string) => { if (!absent.includes(id)) setTargets(targets.filter((t) => t !== id)); toggle(absent, setAbsent, id); };
-  const toggleBanned = (id: string) => { if (!banned.includes(id)) setLocked(locked.filter((x) => x !== id)); toggle(banned, setBanned, id); };
+  const limit = (a: string[], b: string[]) => {
+    setAbsent(a); setBanned(b);
+    setTargets((v) => v.filter((id) => !a.includes(id))); setLocked((v) => v.filter((id) => !b.includes(id)));
+  };
+  const changeLimits = (a: string[], b: string[]) => {
+    limit(a, b);
+    if (linked.current && d) saveLimits(season, d.bonds.filter((x) => a.includes(x.id)).map((x) => ({ id: x.id, name: x.name, kind: x.kind })), d.operators.filter((x) => b.includes(x.id)).map((x) => ({ id: x.id, name: x.name, img: d.opImg?.[x.id] ?? null })));
+  };
+  const flip = (arr: string[], id: string) => (arr.includes(id) ? arr.filter((x) => x !== id) : [...arr, id]);
+  const toggleAbsent = (id: string) => changeLimits(flip(absent, id), banned);
+  const toggleBanned = (id: string) => changeLimits(absent, flip(banned, id));
   const shown = ops.filter((o) => !q || o.name.includes(q) || o.bondIds.some((b) => bondMap.get(b)?.name.includes(q)));
   const byTier = [1, 2, 3, 4, 5, 6].map((t) => shown.filter((o) => o.tier === t));
   const best = res?.best[tab];
@@ -265,7 +287,7 @@ export default function Calculator({ season }: { season: string }) {
           <label className="mt-1 flex items-center gap-2 text-xs text-muted">主目标盟约目标层数 <input type="number" min={0} value={goal} onChange={(e) => setGoal(e.target.value === '' ? '' : Math.max(0, Math.round(Number(e.target.value)) || 0))} className="w-20 h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink" /></label>
         </Box>
 
-        <LimitBox season={season} d={d} ops={ops} absent={absent} banned={banned} fromBrief={fromBrief} onBond={toggleAbsent} onOp={toggleBanned} onClear={() => { setAbsent([]); setBanned([]); setFromBrief(false); }} />
+        <LimitBox season={season} d={d} ops={ops} absent={absent} banned={banned} fromBrief={fromBrief} onBond={toggleAbsent} onOp={toggleBanned} onClear={() => { changeLimits([], []); setFromBrief(false); }} />
 
         <Box title="② 可用干员" right={<div className="flex gap-1"><Chip on={poolMode === 'all'} onClick={() => setPoolMode('all')}>全部（理论）</Chip><Chip on={poolMode === 'owned'} onClick={() => setPoolMode('owned')}>仅已拥有 {owned.length}</Chip></div>}>
           <p className="mb-2 text-[11px] text-dim">点干员名标记“已拥有”，点图钉锁定在场（方案里一定会有），点双箭头算作精锐。已拥有的列表存在你的浏览器里。</p>
@@ -334,7 +356,7 @@ export default function Calculator({ season }: { season: string }) {
         </Box>
         {calcErr && <p role="alert" className="mb-2 border border-warn/60 bg-warn/10 p-2 text-xs text-warn">{calcErr}。已填的条件都还在，可以调整后重新计算。</p>}
         {/* stays at the bottom of the screen while the form scrolls: the form is two to three screens long */}
-        <div className="sticky bottom-0 z-10 -mx-1 bg-bg/95 px-1 pb-3 pt-2 backdrop-blur" id="calc-run">
+        <div className="sticky bottom-[var(--run-h)] z-10 -mx-1 bg-bg/95 px-1 pb-3 pt-2 backdrop-blur" id="calc-run">
           {targets.length > 0 && (
             <p className="mb-1.5 truncate text-[11px] text-muted">
               {targets.map((t) => bondMap.get(t)?.name).join('、')} · {poolMode === 'owned' ? `已拥有 ${owned.length} 名` : '全部干员'}{locked.length > 0 && ` · 锁定 ${locked.length}`}{(absent.length > 0 || banned.length > 0) && ` · 缺席 ${absent.length} 盟约、禁用 ${banned.length} 人`}

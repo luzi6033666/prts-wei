@@ -57,8 +57,8 @@ const failures = [];
 const results = [];
 const fail = (tag, p, msg) => failures.push(tag + ' ' + p + ': ' + msg);
 
-// desktop, phone and the breakpoint widths are independent (own browser context each), so the three run side by side
-async function viewport(w, h, tag) {
+// page loads, interactions and the breakpoint widths are independent (own browser context each), so they run side by side
+async function loads(w, h, tag) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h } });
   for (const p of PAGES) {
     const page = await ctx.newPage();
@@ -88,8 +88,23 @@ async function viewport(w, h, tag) {
     results.push({ tag, p, status, overflow, height, errors: errs.length });
     await page.close();
   }
+  await ctx.close();
+}
 
+async function interactions(w, h, tag) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h } });
   const page = await ctx.newPage();
+  /** null once `sel` starts within the top `max` of the screen and stays there; else where it is after 5 s (smooth scrolling takes a moment) */
+  const settled = async (sel, max) => {
+    let at = 0, ok = 0;
+    for (let i = 0; i < 50; i++) {
+      at = await page.evaluate((s) => document.querySelector(s).getBoundingClientRect().top / window.innerHeight, sel);
+      ok = at >= 0 && at <= max ? ok + 1 : 0;
+      if (ok >= 4) return null;
+      await page.waitForTimeout(100);
+    }
+    return at;
+  };
   // detail tabs: 数据 visible by default, #analysis opens 玩法, #data switches back
   await page.goto(BASE + '/regulation-s1/bonds/sargonShip/', { waitUntil: 'networkidle' });
   if (!(await page.locator('#panel-data').isVisible()) || (await page.locator('#panel-play').isVisible())) fail(tag, 'bond tabs', 'default tab is not 数据');
@@ -418,8 +433,8 @@ async function viewport(w, h, tag) {
   try {
     await page.waitForSelector('text=回合推演', { timeout: 60000 });
     // measured before anything below scrolls the page
-    const at = await page.evaluate(() => new Promise((r) => setTimeout(() => r(document.querySelector('#calc-result').getBoundingClientRect().top / window.innerHeight), 900)));
-    if (at < 0 || at > 0.5) fail(tag, 'calculator', 'the result is off the screen after a run: ' + at.toFixed(2) + ' screens from the top');
+    const at = await settled('#calc-result', 0.5);
+    if (at !== null) fail(tag, 'calculator', 'the result is off the screen after a run: ' + at.toFixed(2) + ' screens from the top');
     if (!page.url().includes('board=')) fail(tag, 'calculator', 'share URL not written');
     if (/(^|[^A-Za-z0-9])[A-D] · /.test(await page.locator('main').innerText())) fail(tag, 'calculator', 'grade letter shown in results');
     // number fields are clamped: board 99 → 10, emptied field keeps its value
@@ -433,16 +448,15 @@ async function viewport(w, h, tag) {
   // the briefing filled in on 开局 reaches the calculator: absent bonds and banned operators are in no lineup
   try {
     const cd = await page.evaluate(() => fetch('/calc-data/regulation-s1.json').then((r) => r.json()));
-    await page.evaluate(() => sessionStorage.clear()); // the 开局 checks above left a briefing in this tab
+    await page.evaluate(() => localStorage.removeItem('protocol-lab.run.v1.regulation-s1')); // the 开局 checks above left a run
     await page.goto(BASE + '/regulation-s1/', { waitUntil: 'networkidle' });
     const ban = cd.operators.find((o) => !o.isSpecial && o.bondIds.includes('bond.egirShip'));
     await page.locator('button[data-ban]', { hasText: /^不屈$/ }).click();
     await page.locator('#sf-op-search').fill(ban.name);
     await page.locator(`#sf-op-hits button[data-op="${ban.id}"]`).click();
     await page.locator('button[data-core="bond.egirShip"]').click();
-    await page.waitForTimeout(900);
-    const top = await page.evaluate(() => document.querySelector('#sf-result').getBoundingClientRect().top / window.innerHeight);
-    if (top < 0 || top > 0.6) fail(tag, 'home', 'picking a core bond does not bring its answer into view: ' + top.toFixed(2));
+    const top = await settled('#sf-result', 0.6);
+    if (top !== null) fail(tag, 'home', 'picking a core bond does not bring its answer into view: ' + top.toFixed(2));
     if (!(await page.locator('#sf-fresh li[data-fresh]').count())) fail(tag, 'home', 'no playstyles from after the update in step 3');
     await page.locator('#sf-to-calc').click();
     await page.waitForSelector('#calc-limit-count', { timeout: 15000 });
@@ -472,6 +486,64 @@ async function viewport(w, h, tag) {
     await page.getByRole('button', { name: '计算阵容' }).click();
     await page.waitForSelector('#calc-result [data-lineup]', { timeout: 60000 });
   } catch (e) { fail(tag, 'calculator', 'briefing / guide hand-over: ' + e.message.split('\n')[0]); }
+  // 本局 bar: pinned on 开局, on every page, in step with the calculator, makes room for what sits at the bottom
+  try {
+    const R = '/regulation-s1/', go = (p) => page.goto(BASE + p, { waitUntil: 'networkidle' });
+    const bar = page.locator('#run-bar'), bad = (m) => fail(tag, '本局', m);
+    await page.evaluate(() => localStorage.removeItem('protocol-lab.run.v1.regulation-s1'));
+    await go(R);
+    if (await bar.count()) bad('shown before a run starts');
+    await page.locator('button[data-ban]', { hasText: /^不屈$/ }).click();
+    if (await bar.count()) bad('shown on 开局 before a core bond is picked');
+    await page.locator('button[data-core="bond.egirShip"]').click();
+    await bar.waitFor();
+    const row = page.locator('#sf-archetypes > li').first();
+    const name = (await row.locator('a').first().innerText()).trim();
+    await row.locator('button[data-pin]').click();
+    if ((await row.locator('button[data-pin]').getAttribute('aria-pressed')) !== 'true') bad('pin button does not show its state');
+    await go(R + 'operators/');
+    if (!(await page.locator('#run-what').innerText()).includes(name)) bad('the pinned playstyle is not on another page');
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(200);
+    const box = await page.evaluate(() => ({ foot: document.querySelector('footer').getBoundingClientRect().bottom, bar: document.querySelector('#run-bar').getBoundingClientRect().top, h: document.querySelector('#run-bar').getBoundingClientRect().height, v: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--run-h')) }));
+    if (box.foot > box.bar + 1) bad('covers the end of the page: ' + JSON.stringify(box));
+    if (Math.abs(box.h - box.v) > 1) bad('--run-h is not the height of the bar: ' + JSON.stringify(box));
+    await page.locator('#run-toggle').click();
+    const panel = await page.locator('#run-panel').innerText();
+    if (!panel.includes(name) || !panel.includes('不屈')) bad('panel lacks the playstyle or the briefing');
+    const over = await page.evaluate(() => [document.documentElement.scrollWidth - window.innerWidth, document.querySelector('#run-panel').getBoundingClientRect().top]);
+    if (over[0] > 0 || over[1] < 57) bad('panel does not fit the screen: ' + over);
+    await page.keyboard.press('Escape');
+    if (await page.locator('#run-panel').count()) bad('Escape does not close the panel');
+    await page.locator('#run-toggle').click(); await page.locator('#run-unpin').click();
+    if ((await page.locator('#run-what').innerText()).includes(name) || !(await bar.count())) bad('unpinning should leave the briefing');
+    // a guide that needs the absent bond says so
+    await go(R + 'guides/run/014/');
+    if (!(await page.locator('#run-fit').innerText()).includes('不屈（这局缺席）')) bad('guide does not name the absent bond');
+    await page.locator('button[data-pin]').click();
+    if (!/处用不了/.test(await page.locator('#run-toggle').innerText())) bad('the bar does not flag the clash');
+    // the calculator reads the run, writes its edits back, and keeps its button above the bar
+    await go(R + 'calculator/?bonds=bond.egirShip');
+    await page.waitForSelector('#calc-limit-count');
+    const gap = await page.evaluate(() => document.querySelector('#run-bar').getBoundingClientRect().top - document.querySelector('#calc-run').getBoundingClientRect().bottom);
+    if (gap < -1) bad('covers the run button of the calculator: ' + gap);
+    if (await page.locator('#run-calc').count()) bad('links to the calculator from the calculator');
+    await page.locator('#calc-limits summary').click();
+    await page.locator('#calc-limits button[data-limit-bond="bond.kazimierzShip"]').click();
+    await page.goBack({ waitUntil: 'networkidle' });
+    await go(R);
+    if ((await page.locator('#sf-ban-count').innerText()) !== '2') bad('a limit set in the calculator is lost on 开局');
+    // ending it, and taking that back
+    await page.locator('#run-toggle').click(); await page.locator('#run-end').click();
+    await page.waitForSelector('#run-ended');
+    if (await page.locator('#sf-result ul').count()) bad('开局 keeps the ended run');
+    await page.locator('#run-ended button').click();
+    await bar.waitFor();
+    if ((await page.locator('#sf-ban-count').innerText()) !== '2') bad('undo does not bring the briefing back');
+    await page.locator('#run-toggle').click(); await page.locator('#run-end').click();
+    await go(R + 'guides/');
+    if (await bar.count()) bad('still there after the run ended');
+  } catch (e) { fail(tag, '本局', e.message.split('\n')[0]); }
   // share link: a link's owned list must not replace the visitor's saved list, and every input must survive the round trip
   if (tag === 'desktop') {
     try {
@@ -548,8 +620,8 @@ async function breakpoint(w) {
   await ctx.close();
 }
 await Promise.all([
-  viewport(1440, 900, 'desktop'),
-  viewport(390, 844, 'mobile'),
+  loads(1440, 900, 'desktop'), interactions(1440, 900, 'desktop'),
+  loads(390, 844, 'mobile'), interactions(390, 844, 'mobile'),
   (async () => { for (const w of [640, 680, 768, 1024, 1080, 1088]) await breakpoint(w); })(),
 ]);
 await browser.close();

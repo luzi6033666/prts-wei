@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { calculate, type Conversion } from '@/engine/lineup';
 import { encodeConversions } from './convParam';
+import { loadMultiLineups } from './multiBond';
 import { loadRunGuides } from './research';
 import { getView } from './view';
 
@@ -38,4 +39,10 @@ export function archetypeCalc(season: string, id: string): { href: string; roste
   }
   cache.set(k, out);
   return out;
+}
+
+/** a 多盟约流派 in the calculator: the bonds, strategy and conversions of its engine lineup */
+export function multiCalc(season: string, it: { id: string; strategyId: string | null; bondIds: string[] }): string {
+  const lu = loadMultiLineups(season)?.items[it.id];
+  return calcHref(season, { bondIds: lu?.targets ?? it.bondIds, strategyId: it.strategyId, conversions: lu?.converted ? lu.conversions : undefined });
 }

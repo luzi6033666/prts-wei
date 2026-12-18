@@ -34,6 +34,7 @@
 
 :root {
   --nav-h: 57px;   /* = the real sticky header height (56px bar + 1px line); e2e checks it */
+  --run-h: 0px;     /* height of the 本局 bar (RunBar) while it is shown: 48px + 1px line */
   --on-signal: #ffffff;
   --r-sm: 6px;
   --r-md: 8px;
@@ -90,7 +91,10 @@ html[data-theme="dark"] {
   }
 }
 
-html { scroll-padding-top: calc(var(--nav-h) + 12px); background: var(--color-bg); color: var(--color-ink); scrollbar-color: var(--color-line2) var(--color-bg); }
+html[data-run] { --run-h: 49px; }
+html[data-run] body { padding-bottom: var(--run-h); }
+@media (max-width: 39.99rem) { html[data-run] #calc-run > p { display: none; } }   /* the bar right below says the same */
+html { scroll-padding-top: calc(var(--nav-h) + 12px); scroll-padding-bottom: calc(var(--run-h) + 8px); background: var(--color-bg); color: var(--color-ink); scrollbar-color: var(--color-line2) var(--color-bg); }
 body {
   font-family: var(--font-sans);
   font-size: 15px;

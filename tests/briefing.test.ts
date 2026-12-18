@@ -30,7 +30,7 @@ describe('briefing carried into the calculator', () => {
     expect(r.opIds).not.toContain(banned);
     expect(r.bondStates.some((s) => s.bondId === gone)).toBe(false);
     expect(d.operators.some((o) => o.bondIds.includes(gone))).toBe(true); // the season data itself is untouched
-  });
+  }, 30000);   // two full engine runs: ~3 s alone, more beside the browser tests
 });
 
 describe('guide → calculator links', () => {
@@ -50,5 +50,5 @@ describe('guide → calculator links', () => {
       expect(calculate(d, { targetBondIds: bonds, pool, boardSize: 8, requireRealActivation: true, beamWidth: 40 }).best.overall?.metrics.feasible).toBe(true);
     }
     expect(roster).toBeGreaterThan(0);
-  });
+  }, 30000);
 });

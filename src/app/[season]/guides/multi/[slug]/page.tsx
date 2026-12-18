@@ -11,7 +11,9 @@ import { BondChip } from '@/components/BondChip';
 import { Thumb } from '@/components/Thumb';
 import { LineupCard } from '@/components/analysis/common';
 import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
-import { calcHref } from '@/lib/calcLink';
+import { RunFit, RunPinButton } from '@/components/RunPinButton';
+import { multiCalc } from '@/lib/calcLink';
+import { multiPin } from '@/lib/runPin';
 import { href } from '@/lib/format';
 import { loadMultiBond, loadMultiLineups, multiHref, multiSlug } from '@/lib/multiBond';
 import { getView, seasonIds } from '@/lib/view';
@@ -39,6 +41,7 @@ export default async function Page({ params }: P) {
   if (!it) notFound();
   const { d } = getView(season);
   const lu = loadMultiLineups(season)?.items[it.id];
+  const pin = multiPin(season, it.id);
   const all = loadMultiBond(season)!.items;
   const bond = new Map(d.bonds.map((b) => [b.id, b]));
   const op = new Map(d.operators.map((o) => [o.id, o]));
@@ -57,7 +60,7 @@ export default async function Page({ params }: P) {
   const chip = (id: string, small = false) => { const b = bond.get(id); return b ? <BondChip key={id} season={season} id={id} name={b.name} kind={b.kind} small={small} /> : null; };
   return (
     <div>
-      <PageHead kicker="GUIDES · 多盟约流派" title={it.name}
+      <PageHead kicker="GUIDES · 多盟约流派" title={it.name} right={pin && <RunPinButton season={season} pin={pin} />}
         sub={<>
           {it.aliases.length > 0 && <span className="mb-2 block text-sm">又名 {it.aliases.join('、')}</span>}
           <span className="mb-3 flex flex-wrap items-center gap-1.5 text-sm">
@@ -66,6 +69,7 @@ export default async function Page({ params }: P) {
           </span>
           <GuideZoneNote kinds={['exp', 'calc']}>玩家原话自动摘自攻略动态，引擎阵容只算盟约激活和叠层。<b className="text-warn">没人工复查过</b>。</GuideZoneNote>
         </>} />
+      {pin && <RunFit season={season} pin={pin} />}
       <PreUpdateNote season={season} items={it.claims} what="条结论" chips />
       <UpdateImpact season={season} x={[it.bondIds, it.strategyId, it.conversions]} era={eraOfItem(season, it.claims)} what="这个流派的结论" />
 
@@ -84,7 +88,7 @@ export default async function Page({ params }: P) {
         {!lu ? <Missing reason="引擎阵容还没算出来" /> : !l ? <Missing reason={lu.baseInfeasible ?? '引擎没有找到阵容'} /> : (
           <>
             <LineupCard season={season} l={l} title={lu.converted ? '综合最优阵容（含变形同构体转职）' : '综合最优阵容'} />
-            <p className="mt-2 text-sm"><a className="lnk" data-calc-link="multi" href={calcHref(season, { bondIds: lu.targets, strategyId: it.strategyId, conversions: lu.converted ? lu.conversions : undefined })}>带进计算器，换成我有的干员 →</a></p>
+            <p className="mt-2 text-sm"><a className="lnk" data-calc-link="multi" href={multiCalc(season, it)}>带进计算器，换成我有的干员 →</a></p>
             {lu.converted && lu.conversions.length > 0 && (
               <div className="mt-3 text-sm text-muted">
                 <div className="mb-1 text-ink">转职安排</div>
