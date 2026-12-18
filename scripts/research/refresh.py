@@ -169,6 +169,8 @@ def run_agy(batch_dir, name, model_first=None):
     for model in ([model_first] if model_first else []) + [m for m in models if m != model_first]:
         try:
             text, _ = agy_run.run(prompt, batch_dir, [model], timeout=1500, read_only=True, log=lambda m: print(m, flush=True))
+        except agy_run.AuthError:      # signed out: the other models and batches would fail the same way
+            raise
         except RuntimeError as e:      # QuotaExhausted / CapacityError are RuntimeErrors too
             print(f'[agy] {name} {model}: {str(e)[:200]}', flush=True)
             continue
@@ -194,7 +196,12 @@ def extract_batches(batches, docs_by_id, idx, seen, batch_dir, model, runner=Non
         name = f'batch_{i:02d}.txt'
         with open(os.path.join(batch_dir, name), 'w', encoding='utf-8') as f:
             f.write(''.join(x for _, x in b))
-        parsed, m = runner(batch_dir, name, model)
+        try:
+            parsed, m = runner(batch_dir, name, model)
+        except agy_run.AuthError as e:
+            failed += len(batches) - i      # this batch and the rest wait for the next run
+            print(f'[agy] {e}，剩下的 {len(batches) - i} 批留到下次', flush=True)
+            break
         if parsed is None:
             failed += 1
             continue

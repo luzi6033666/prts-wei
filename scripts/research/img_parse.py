@@ -547,6 +547,7 @@ TILE_OVERLAP = 120
 # 模型额度用完 / 服务器没算力（503）：当晚停止或跳过，不把图片记为失败（见 agy_run.py 的说明）
 QuotaExhausted = agy_run.QuotaExhausted
 CapacityError = agy_run.CapacityError
+AuthError = agy_run.AuthError
 # 用哪个模型按 agy_run.POLICIES['bulk']：先 Gemini Hydrogen（每周剩 25%、5 小时剩 30% 以上），不够再用 Opus（Claude 池
 # 剩 70%/50% 以上），都不够就不跑或停下，把额度留给 06:20 的每日更新
 
@@ -764,6 +765,10 @@ def main() -> None:
         except QuotaExhausted:
             stop.set()
             print(f"{now_iso()} agy 额度用完，停止本次解析（{q['key']} 未计为失败）", flush=True)
+            return
+        except AuthError as e:
+            stop.set()
+            print(f"{now_iso()} {e}，停止本次解析（{q['key']} 未计为失败）", flush=True)
             return
         except CapacityError:
             with lock:

@@ -24,6 +24,17 @@ BAD = lambda d: run(d, [RL, 'ASR done=0 failed=3 skipped=0 elapsed=201'], exit=1
 GOOD = lambda d, n=9: run(d, [f'ASR done={n} failed=1 skipped=0 elapsed=900'])
 
 
+AUTH = "[agy] gemini-4-hydrogen-high gave up after 5s: status=ERROR finished_reason=error rc=1 Error: authentication required. Run 'agy' to log in, then retry."
+
+
+def img(date, *body, exit=0):
+    return run(date, list(body), exit=exit, script='img_parse.sh')
+
+
+def daily(date, *body, mode='live'):
+    return [f'===== {date} 06:20:01 refresh start ({mode})', *body]
+
+
 class TestVerdict(unittest.TestCase):
     def v(self, lines, newest=False):
         return ph.verdict(ph.parse(lines)[0], newest)
@@ -106,7 +117,36 @@ class TestMain(unittest.TestCase):
 
     def test_success_clears(self):
         calls = self.main(BAD('2026-12-02') + BAD('2026-12-03') + BAD('2026-12-04') + GOOD('2026-12-05', 25), name='img')
-        self.assertEqual(calls, [('clear', 'stall-img', '卫戍协议研究所：一图流解析恢复了（12-05 成功 25 个）。')])
+        self.assertEqual([c for c in calls if c[1] != 'agy-auth'], [('clear', 'stall-img', '卫戍协议研究所：一图流解析恢复了（12-05 成功 25 个）。')])
+
+    def test_signed_out_agy_raises_after_one_run(self):
+        calls = self.main(img('2026-12-16', 'IMG done=31 failed=0 deferred=0 skipped=0 elapsed=443') + img('2026-12-18', AUTH, 'IMG done=0 failed=60 deferred=0 skipped=0 elapsed=560', exit=1), name='img')
+        self.assertEqual([c[:2] for c in calls], [('raise', 'agy-auth')])
+        self.assertIn('重新登录', calls[0][2])
+        # the same when the run stopped at once and counted no image as failed
+        self.calls.clear()
+        calls = self.main(img('2026-12-18', '2026-12-18T00:10 agy 登录失效（authentication required），要在这台机器上运行 agy 重新登录，停止本次解析（x_0 未计为失败）',
+                              'IMG done=0 failed=0 deferred=0 skipped=0 elapsed=9'), name='img')
+        self.assertEqual([c[:2] for c in calls], [('raise', 'agy-auth')])
+        self.calls.clear()
+        self.assertEqual([c[:2] for c in self.main(img('2026-12-18', AUTH) + img('2026-12-19', 'IMG done=9 failed=0 deferred=0 skipped=0 elapsed=9'), name='img')],
+                         [('clear', 'agy-auth'), ('clear', 'stall-img')])
+
+    def test_daily_update(self):
+        q = ['[agy] gemini-4-hydrogen-medium gave up after 5s: quota', "!! refresh.py failed — dropping this run's posts, publishing the PRTS update alone"]
+        ok = daily('2026-12-08', '===== 2026-12-08 06:52:00 published 14 new posts')
+        prts = daily('2026-12-09', *q, '===== 2026-12-09 06:28:45 published 0 new posts + PRTS update')     # PRTS alone is not a success
+        gone = daily('2026-12-10', *q[:1], '!! refresh.py failed — restoring data files, nothing deployed')
+        dry = daily('2026-12-10', 'dry run: gates passed, 3 new posts, PRTS changed=0; not deploying', mode='--dry')
+        self.assertEqual(self.main(ok + prts + gone + dry, name='refresh'), [])
+        calls = self.main(ok + prts + gone + dry + daily('2026-12-11', *q), name='refresh')
+        self.assertEqual([c[:2] for c in calls], [('raise', 'stall-refresh')])
+        self.assertIn('攻略动态每日更新连续 3 晚', calls[0][2])
+        self.assertIn('上次成功是 12-08', calls[0][2])
+        self.assertIn('gemini-4-hydrogen-medium quota', calls[0][2])
+        self.calls.clear()
+        calls = self.main(gone + daily('2026-12-12', 'no new documents; done'), name='refresh')
+        self.assertIn(('clear', 'stall-refresh', '卫戍协议研究所：攻略动态每日更新恢复了（12-12 成功）。'), calls)
 
     def test_missing_log_is_quiet(self):
         self.assertEqual(ph.main(['pipeline_health.py', 'asr', '--log', os.path.join(tempfile.mkdtemp(), 'none.log')]), 0)

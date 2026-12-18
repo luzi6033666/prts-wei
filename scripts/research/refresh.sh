@@ -14,6 +14,17 @@ exec 9>"$LOG_DIR/refresh.lock"
 flock -n 9 || { echo "[$(date '+%F %T')] another refresh is running" >> "$LOG"; exit 0; }
 exec >> "$LOG" 2>&1
 echo "===== $(date '+%F %T') refresh start (${1:-live})"
+# however the run ends: log the exit code, then let pipeline_health.py alert once when the runs failed 3 days in a row or
+# agy is signed out, and once more when a run works again (it goes through alert.py)
+RUN_MODE=${1:-live}
+finish() {
+  local rc=$?
+  echo "===== $(date '+%F %T') refresh done exit=$rc ====="
+  [ "$RUN_MODE" = "--dry" ] || ( set +u -a; [ -f "$HOME/.config/protocol-lab/secrets.env" ] && . "$HOME/.config/protocol-lab/secrets.env"; set +a
+    python3 scripts/ops/pipeline_health.py refresh ) || true
+  exit "$rc"
+}
+trap finish EXIT
 
 # The third-party corpus (posts, comments, transcripts, news pages) is not in this public repository: raw/community and
 # raw/agent_sources are links into the private repository $RAW, which this script commits and pushes on its own.

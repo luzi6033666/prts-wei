@@ -38,6 +38,22 @@ class TestExtractBatches(unittest.TestCase):
         self.assertNotIn('skland:2', idx)
         self.assertNotIn('skland:2', seen)
 
+    def test_signed_out_agy_stops_the_run_and_keeps_the_rest(self):
+        docs = {f'skland:{i}': doc(f'skland:{i}', TEXT_A) for i in range(4)}
+        asked = []
+
+        def runner(batch_dir, name, model):
+            asked.append(name)
+            if len(asked) > 1:
+                raise refresh.agy_run.AuthError('agy 登录失效')
+            return {'claims': []}, 'm'
+
+        idx, seen = {}, set()
+        with tempfile.TemporaryDirectory() as tmp:
+            *_, failed = refresh.extract_batches([[(p, 'x')] for p in docs], docs, idx, seen, tmp, None, runner=runner)
+        self.assertEqual((len(asked), failed), (2, 3))       # batches 3 and 4 are not tried, all three wait for the next run
+        self.assertEqual(seen, {'skland:0'})
+
     def test_existing_index_entry_is_not_replaced(self):
         docs = {'skland:1': doc('skland:1', TEXT_A)}
         idx = {'skland:1': {'url': 'u', 'title': 'old', 'author': 'a', 'date': 'd', 'text': TEXT_A}}

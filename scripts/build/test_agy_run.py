@@ -32,6 +32,12 @@ elif model == 'cap1':          # a single 503 that recovers: must not be abandon
 elif model == 'quota':
     sys.stderr.write('AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached."}\n')
     sys.exit(1)
+elif model == 'signedout':
+    sys.stderr.write("Error: authentication required. Run 'agy' to log in, then retry.\nerror: authentication failed or timed out\n")
+    sys.exit(1)
+elif model == 'env':
+    import os
+    print(json.dumps({'status': 'SUCCESS', 'response': os.environ.get('AGY_CLI_FORCE_FILE_TOKEN_STORAGE', 'unset')}))
 elif model == 'partial':
     print(json.dumps({'status': 'SUCCESS', 'response': 'half', 'finished_reason': 'print_timeout'}))
     sys.exit(3)
@@ -187,6 +193,13 @@ class TestRun(unittest.TestCase):
     def test_capacity_or_quota_is_capacity_error(self):
         with self.assertRaises(agy_run.CapacityError):
             self.run_(['cap', 'quota'])
+
+    def test_signed_out_raises_at_once(self):
+        with self.assertRaises(agy_run.AuthError):
+            self.run_(['signedout', 'ok'])           # no point in trying the next model: the login is shared
+
+    def test_login_is_read_from_the_file(self):
+        self.assertEqual(self.run_(['env'])[0], '1')  # cron has no SSH_* variables; without this agy looks for a keyring
 
     def test_partial_answer_is_not_success(self):
         with self.assertRaises(RuntimeError) as cm:

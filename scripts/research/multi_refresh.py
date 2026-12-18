@@ -58,7 +58,7 @@ def main():
             mb.merge(store, entries, {'at': datetime.date.today().isoformat(), 'model': model, 'asked': len(names)})
             mb.save_json(store_p, store)
             status, classified = 'ok:' + model, len(entries)
-        except (agy_run.QuotaExhausted, agy_run.CapacityError) as e:
+        except (agy_run.QuotaExhausted, agy_run.CapacityError, agy_run.AuthError) as e:
             status = 'unavailable'
             print('[multi] agy unavailable, names wait for the next run:', str(e)[:200], flush=True)
         except Exception as e:  # noqa: BLE001 — a bad reply must not stop the 攻略动态 update

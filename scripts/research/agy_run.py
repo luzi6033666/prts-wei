@@ -12,6 +12,10 @@ Why Gemini "didn't do what it was told" (agy logs ~/.gemini/antigravity-cli/log,
   3. Quota: `agy -p /quota` prints weekly / 5-hour remaining percentages for two pools, Gemini and Claude+GPT (no
      model call). choose() orders the models by what is left (see POLICIES); run() stops trying a pool for the rest of
      the process once it answered "quota reached".
+  4. Login: agy keeps its login in a file only when it thinks it runs on a remote machine (it looks for SSH_*
+     variables); otherwise it asks a desktop keyring, which meow does not have. cron sets no SSH_*, so on 2026-12-18
+     every nightly call said "authentication required" while the same call over SSH worked. The variable set below
+     makes it always use the file. A real sign-out raises AuthError at once: all models share the login.
 
 CLI: `agy_run.py pick [quality|bulk]` prints the models to try, one per line, best first (nothing = none has quota);
      `agy_run.py quota` prints the pools and both choices.
@@ -32,8 +36,10 @@ import time
 from pathlib import Path
 
 AGY = os.environ.get('AGY_BIN', '/root/.local/bin/agy')
+os.environ.setdefault('AGY_CLI_FORCE_FILE_TOKEN_STORAGE', '1')     # inherited by every agy started from here (note 4)
 READ_ONLY = {'permissions': {'deny': ['command(*)', 'write_file(*)']}}
 CAPACITY = re.compile(r'No capacity available')
+AUTH = re.compile(r'authentication required|authentication failed or timed out')
 QUOTA = re.compile(r'RESOURCE_EXHAUSTED|quota reached|Individual quota|weekly quota|spend-cap', re.I)
 # Gemini 4 Hydrogen：high 在攻略抽取上产出最多，medium 只在 high 失败时顶上（两者同一个额度池）
 HYDROGEN = ['gemini-4-hydrogen-high', 'gemini-4-hydrogen-medium']
@@ -57,6 +63,10 @@ CAPACITY_LIMIT = 4          # 503 lines in agy's log before giving up on that mo
 
 class QuotaExhausted(RuntimeError):
     """Every model tried reported quota exhaustion."""
+
+
+class AuthError(RuntimeError):
+    """agy is signed out: no model can work and no input is at fault. Someone has to run `agy` and log in."""
 
 
 class CapacityError(RuntimeError):
@@ -161,7 +171,7 @@ def run(prompt: str, cwd: str | Path, models: list[str], timeout: int = 900, rea
         poll: float = 5.0, log=print) -> tuple[str, str]:
     """Run one agy print-mode turn, trying `models` in order. Returns (response text, model).
     A model is abandoned on: CAPACITY_LIMIT × 503 in its log, quota errors, agy's print timeout, a non-SUCCESS status
-    or an empty response. Raises QuotaExhausted if every model failed on quota, CapacityError if every model failed on
+    or an empty response. Raises AuthError at the first sign-out, QuotaExhausted if every model failed on quota, CapacityError if every model failed on
     quota or capacity, RuntimeError otherwise."""
     quota_fails, cap_fails, reasons = 0, 0, []
     for model in models:
@@ -206,6 +216,9 @@ def run(prompt: str, cwd: str | Path, models: list[str], timeout: int = 900, rea
             if res.get('status') == 'SUCCESS' and text and not res.get('finished_reason'):
                 logf.unlink(missing_ok=True)
                 return text, model
+            if AUTH.search((out or '') + (err or '')):
+                logf.unlink(missing_ok=True)
+                raise AuthError('agy 登录失效（authentication required），要在这台机器上运行 agy 重新登录')
             if QUOTA.search((out or '') + (err or '')):
                 why = 'quota'
             else:
