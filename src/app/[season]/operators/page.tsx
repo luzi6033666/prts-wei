@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import OperatorsBrowser, { type OpRow } from '@/components/OperatorsBrowser';
 import { assetPath } from '@/lib/assets';
 import { PageHead } from '@/components/ui';
@@ -7,7 +7,7 @@ import { getView, hasStacking, seasonParams, stackedBondIds } from '@/lib/view';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
-export const metadata: Metadata = { title: '干员图鉴' };
+export const generateMetadata = seasonMeta('干员图鉴', ({ d }, name) => `${name}的 ${d.operators.length} 名干员：卫戍阶级、职业、所属盟约和特质，能按条件筛选。`);
 
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;

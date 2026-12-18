@@ -2,12 +2,13 @@ import PreUpdateNote from '@/components/PreUpdateNote';
 import UpdateImpact from '@/components/UpdateImpact';
 import { eraOfItem } from '@/lib/eras';
 import type { Metadata } from 'next';
+import { aka, bonds, clip, seasonName } from '@/lib/pageMeta';
 import { notFound } from 'next/navigation';
 import { GuideZoneNote, PageHead } from '@/components/ui';
 import { loadCommunity, CommunityCard } from '@/components/analysis/community';
 import { GuideArticle, loadGuide, isPartial } from '@/components/analysis/GuideArticle';
 import { Section } from '@/components/ui';
-import { seasonIds } from '@/lib/view';
+import { getView, seasonIds } from '@/lib/view';
 import { ArchetypeTabs } from '@/components/analysis/ArchetypeTabs';
 import { GuideChecks } from '@/components/analysis/GuideChecks';
 
@@ -19,7 +20,13 @@ type P = { params: Promise<{ season: string; slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { season, slug } = await params;
   const it = loadCommunity(season)?.items.find((x) => x.id === 'community.' + slug);
-  return { title: it ? it.name + '（社区流派）' : '社区流派' };
+  if (!it) return { title: '社区流派' };
+  const { d, r } = getView(season);
+  const ops = it.operators.map((o) => (o.id ? r.op.get(o.id)?.name : null)).filter(Boolean).slice(0, 5);
+  return {
+    title: it.name + '（社区流派）',
+    description: clip(`${seasonName(d.season)}流派“${it.name}”${aka(it.aliases)}的玩法${it.bonds.length ? '，盟约' + bonds(it.bonds.map((b) => (b.id ? r.bond.get(b.id)?.name : undefined) ?? b.raw ?? undefined)) : ''}${ops.length ? '，关键干员' + ops.join('、') : ''}。${it.winCondition ?? ''}`),
+  };
 }
 
 export default async function Page({ params }: P) {

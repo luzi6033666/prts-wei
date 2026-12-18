@@ -5,6 +5,7 @@ import { eraOfItem, updateLabel } from '@/lib/eras';
 import { eraOf } from '@/lib/versions';
 import ClampQuote from '@/components/ClampQuote';
 import type { Metadata } from 'next';
+import { aka, bonds, clip, seasonName } from '@/lib/pageMeta';
 import { notFound } from 'next/navigation';
 import { BondChip } from '@/components/BondChip';
 import { Thumb } from '@/components/Thumb';
@@ -23,7 +24,12 @@ const find = (season: string, s: string) => loadMultiBond(season)?.items.find((i
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { season, slug: s } = await params;
   const it = find(season, s);
-  return { title: it ? it.name + ' · 多盟约流派' : '多盟约流派' };
+  if (!it) return { title: '多盟约流派' };
+  const { d, r } = getView(season);
+  return {
+    title: it.name + ' · 多盟约流派',
+    description: clip(`${seasonName(d.season)}流派“${it.name}”${aka(it.aliases)}，用到${bonds(it.bondIds.map((id) => r.bond.get(id)?.name))}，收录 ${it.claims.length} 条玩家结论。${it.claims[0]?.statement ?? ''}`),
+  };
 }
 
 export default async function Page({ params }: P) {

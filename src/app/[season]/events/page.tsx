@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import { BondChip } from '@/components/BondChip';
 import { GameText, PageHead, Prov, Section } from '@/components/ui';
 import { Thumb } from '@/components/Thumb';
@@ -9,7 +9,7 @@ import { getView, seasonParams } from '@/lib/view';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
-export const metadata: Metadata = { title: '机变阶段' };
+export const generateMetadata = seasonMeta('机变阶段', ({ d }, name) => `${name}机变阶段的 ${d.events.length} 个条目和各自的效果，大部分与 PRTS 逐条比对过。`);
 
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;

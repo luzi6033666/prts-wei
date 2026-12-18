@@ -3,14 +3,17 @@ import { VersionChip } from '@/components/VersionChip';
 import { UpdateImpactLine } from '@/components/UpdateImpact';
 import { loadCommunity } from '@/components/analysis/community';
 import { eraOfItem, updateLabel } from '@/lib/eras';
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { names } from '@/components/analysis/common';
 import { AegirRules } from '@/components/analysis/research';
 import { EGIR_BOND, loadRunGuides, runHref } from '@/lib/research';
 import { seasonParams } from '@/lib/view';
 
-export const metadata: Metadata = { title: '道中运营' };
+export const generateMetadata = seasonMeta('道中运营', ({ d }, name) => {
+  const n = loadRunGuides(d.season.id)?.archetypes.length;
+  return n ? `${name}的 ${n} 个流派怎么运营：几本停几回合、每阶段抓谁、最终阵容和站位，附原帖原句。` : `${name}没有收录道中运营。`;
+});
 export const dynamicParams = false;
 export const generateStaticParams = seasonParams;
 

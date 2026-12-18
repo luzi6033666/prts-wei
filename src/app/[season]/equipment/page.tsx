@@ -1,12 +1,12 @@
 import { assetPath } from '@/lib/assets';
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import EquipmentBrowser, { type EquipRow } from '@/components/EquipmentBrowser';
 import { PageHead } from '@/components/ui';
 import { getView, seasonParams } from '@/lib/view';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
-export const metadata: Metadata = { title: '装备图鉴' };
+export const generateMetadata = seasonMeta('装备图鉴', ({ d }, name) => `${name}的 ${d.equipment.length} 件商店装备：等阶、售价、基础效果和进阶效果。`);
 
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;

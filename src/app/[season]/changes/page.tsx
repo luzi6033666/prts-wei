@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { ReactNode } from 'react';
@@ -14,7 +14,9 @@ import { enemyHref } from '@/lib/enemies';
 
 export const dynamicParams = false;
 export const generateStaticParams = seasonParams;
-export const metadata: Metadata = { title: '版本变化' };
+export const generateMetadata = seasonMeta('版本变化', ({ d }, name) => loadChanges(d.season.id)
+  ? `${name}赛季中途的更新调整改了什么：盟约、干员、装备、策略和领袖，调整前后逐项对比。`
+  : `${name}没有赛季中途的调整存档，没有可对比的旧版本。`);
 
 type Change = { id: string; name: string; fields: Record<string, { before: unknown; after: unknown }> };
 type Kind = { added: { id: string; name: string }[]; removed: { id: string; name: string }[]; changed: Change[] };

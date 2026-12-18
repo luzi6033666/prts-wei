@@ -1,5 +1,5 @@
 import { BondChip } from '@/components/BondChip';
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import Link from 'next/link';
 import { loadDerived } from '@/lib/derived';
 import { getView } from '@/lib/view';
@@ -12,7 +12,9 @@ import { loadCoreBondStacks, loadRunGuides, loadUpdates } from '@/lib/research';
 import { tally, updateLabel } from '@/lib/eras';
 import { currentBlock, eraOf } from '@/lib/versions';
 
-export const metadata: Metadata = { title: '攻略中心' };
+export const generateMetadata = seasonMeta('攻略中心', ({ d }, name) => loadDerived(d.season.id)
+  ? `明日方舟${name}攻略：选了策略以后玩哪个大盟约、配什么小盟约、用什么阵容和装备。内容是玩家经验和推算，没实测过。`
+  : `${name}只收录游戏数据，没有攻略。`);
 
 function QuickCard({ title, desc, extra, children }: { title: string; desc: string; extra?: React.ReactNode; children: React.ReactNode }) {
   return (

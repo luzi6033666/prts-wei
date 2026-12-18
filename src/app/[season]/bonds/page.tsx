@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import BondsBrowser, { type BondRow } from '@/components/BondsBrowser';
 import { PageHead } from '@/components/ui';
 import { getView, seasonParams } from '@/lib/view';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
-export const metadata: Metadata = { title: '盟约图鉴' };
+export const generateMetadata = seasonMeta('盟约图鉴', ({ d }, name) => `${name}的 ${d.bonds.filter((b) => b.kind === 'core').length} 个核心盟约和 ${d.bonds.filter((b) => b.kind === 'additional').length} 个附加盟约：激活人数、效果、成员和叠层干员数。`);
 
 const MS_LABEL: Record<string, string> = { people: '人数', every_layers: '每', reach_layers: '达到' };
 

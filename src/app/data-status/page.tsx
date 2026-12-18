@@ -9,7 +9,7 @@ import { href } from '@/lib/format';
 import { getView, loadValidation, seasonValidation } from '@/lib/view';
 import { currentBlock, hasUpdate } from '@/lib/versions';
 
-export const metadata: Metadata = { title: '数据状态' };
+export const metadata: Metadata = { title: '数据状态', description: '各赛季卫戍协议数据的版本和校验结果：错误、警告和提示各有几条。' };
 
 /**
  * 待办清单。原清单抄自 docs/research/data-completeness.md §3（2026-11-12）。数量和“等不等版本更新”都在构建时从当前数据算，

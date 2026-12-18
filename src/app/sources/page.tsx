@@ -8,7 +8,7 @@ import { getIndex } from '@/lib/data';
 import { currentBlock, hasUpdate } from '@/lib/versions';
 import { cnDay, prtsSourcePages } from '@/lib/prts';
 
-export const metadata: Metadata = { title: '来源清单' };
+export const metadata: Metadata = { title: '来源清单', description: '站内每条卫戍协议数据都指向这里的一个来源，附可信度等级的定义。' };
 
 const TYPE_LABEL: Record<string, string> = { official: '官方公告', unpacked: '客户端解包', wiki: 'Wiki', third_party_tool: '第三方工具', media: '媒体', player: '玩家', analysis: '推算' };
 const APPLIES: Record<Confidence, string> = {

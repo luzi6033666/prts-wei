@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import { DeviceIcon, MapGrid } from '@/components/MapGrid';
 import { SourceList } from '@/components/Sources';
 import { Missing, PageHead, Tag } from '@/components/ui';
@@ -8,7 +8,9 @@ import { getView, seasonParams } from '@/lib/view';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
-export const metadata: Metadata = { title: '地图一览' };
+export const generateMetadata = seasonMeta('地图一览', ({ d }, name) => d.maps?.length
+  ? `${name}的 ${d.maps.length} 张战场，每张的场地画面和可出现的模式。`
+  : `${name}没有收录地图数据。`);
 
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;

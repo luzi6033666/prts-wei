@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import DiyBrowser, { type DiyRow } from '@/components/DiyBrowser';
 import { SourceList } from '@/components/Sources';
 import { ConfidenceBadge, Missing, PageHead, Section, TableWrap } from '@/components/ui';
@@ -10,7 +10,10 @@ import { getView, seasonParams } from '@/lib/view';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
-export const metadata: Metadata = { title: '自选干员' };
+export const generateMetadata = seasonMeta('自选干员', ({ d }, name) => {
+  const n = loadDiy(d.season.id)?.candidates.length;
+  return n ? `${name}的自选槽位能放哪些 6★ 干员，各算哪个盟约，共 ${n} 名候选。盟约归属是推测的。` : `${name}没有自选干员数据。`;
+});
 
 const STATUS: Record<DiyRule['status'], { label: string; cls: string; title: string }> = {
   confirmed: { label: '确认', cls: 'tg a', title: '游戏数据或 PRTS 原文直接写的' },

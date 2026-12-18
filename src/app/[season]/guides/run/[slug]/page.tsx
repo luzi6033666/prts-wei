@@ -2,13 +2,14 @@ import PreUpdateNote from '@/components/PreUpdateNote';
 import UpdateImpact from '@/components/UpdateImpact';
 import { eraOfItem } from '@/lib/eras';
 import type { Metadata } from 'next';
+import { clip, seasonName } from '@/lib/pageMeta';
 import { notFound } from 'next/navigation';
 import { GuideZoneNote, Missing, PageHead, Section, TechText } from '@/components/ui';
 import { names } from '@/components/analysis/common';
 import { loadCommunity } from '@/components/analysis/community';
 import { AegirRules, QuotesFold, RunOps } from '@/components/analysis/research';
 import { EGIR_BOND, loadRunGuides, runSlug } from '@/lib/research';
-import { seasonIds } from '@/lib/view';
+import { getView, seasonIds } from '@/lib/view';
 import { ArchetypeTabs } from '@/components/analysis/ArchetypeTabs';
 import { GuideChecks } from '@/components/analysis/GuideChecks';
 
@@ -21,7 +22,12 @@ const find = (season: string, slug: string) => loadRunGuides(season)?.archetypes
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { season, slug } = await params;
   const a = find(season, slug);
-  return { title: a ? a.name + ' · 道中运营' : '道中运营' };
+  if (!a) return { title: '道中运营' };
+  const first = a.stayRounds[0];
+  return {
+    title: a.name + ' · 道中运营',
+    description: clip(`${seasonName(getView(season).d.season)}流派“${a.name}”怎么运营：几本停几回合、每阶段抓谁、最终阵容和站位。${first ? first.when + '：' + first.do : ''}`),
+  };
 }
 
 export default async function Page({ params }: P) {

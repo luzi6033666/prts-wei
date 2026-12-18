@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import { LimitIcon } from '@/components/StrategiesBrowser';
 import StrategiesBrowser, { type StratRow } from '@/components/StrategiesBrowser';
 import { assetPath } from '@/lib/assets';
@@ -8,7 +8,7 @@ import { getView, seasonParams } from '@/lib/view';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
-export const metadata: Metadata = { title: '策略图鉴' };
+export const generateMetadata = seasonMeta('策略图鉴', ({ d }, name) => `${name}的 ${d.strategies.length} 个策略：效果、发起人、初始生命、主动还是被动，能按关联盟约筛选。`);
 
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;

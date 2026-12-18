@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { clip, seasonName } from '@/lib/pageMeta';
 import { notFound } from 'next/navigation';
 import { GuideZoneNote, PageHead, Section } from '@/components/ui';
 import { DayStrip, UpdatePostCard, UpdatesNote, claimTypes, dayLabel, knownArchetypes } from '@/components/analysis/updates';
@@ -13,8 +14,14 @@ export function generateStaticParams() {
 }
 type P = { params: Promise<{ season: string; day: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const { day } = await params;
-  return { title: '攻略动态 · ' + (day === 'undated' ? '日期未知' : day) };
+  const { season, day } = await params;
+  const f = loadUpdates(season);
+  const posts = (f ? updatesByDay(f).find((x) => x.day === day)?.posts : null) ?? [];
+  const titles = posts.map((p) => p.title).filter(Boolean).slice(0, 4).join('、');
+  return {
+    title: '攻略动态 · ' + (day === 'undated' ? '日期未知' : day),
+    description: clip(`${day === 'undated' ? '发帖日期未知' : day + ' 发'}的 ${posts.length} 篇${seasonName(getView(season).d.season)}帖子，摘出的打法附原话${titles ? '：' + titles : ''}`),
+  };
 }
 
 export default async function Page({ params }: P) {

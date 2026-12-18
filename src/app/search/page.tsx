@@ -4,7 +4,7 @@ import { PageHead } from '@/components/ui';
 import { getIndex } from '@/lib/data';
 import { TAG_RULES } from '@/lib/search';
 
-export const metadata: Metadata = { title: '全站搜索' };
+export const metadata: Metadata = { title: '全站搜索', description: '搜卫戍协议的盟约、干员、策略、装备和机变，可以打名字、效果里的词，也可以按机制标签筛。' };
 
 export default function Page() {
   const idx = getIndex();

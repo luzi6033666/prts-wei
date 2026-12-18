@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { DayStrip, UpdatePostCard, UpdatesNote, claimTypes, dayLabel, knownArchetypes } from '@/components/analysis/updates';
 import UpdatesFilter from '@/components/UpdatesFilter';
@@ -7,7 +7,9 @@ import { loadUpdates, updatesByDay } from '@/lib/research';
 import { currentBlock, eraOf, hasUpdate } from '@/lib/versions';
 import { getView, seasonParams } from '@/lib/view';
 
-export const metadata: Metadata = { title: '攻略动态' };
+export const generateMetadata = seasonMeta('攻略动态', ({ d }, name) => loadUpdates(d.season.id)
+  ? `每天从森空岛和 B 站的新帖里摘出${name}的打法，附原帖原话，没人工复查过。`
+  : `${name}没有定期检索新帖。`);
 export const dynamicParams = false;
 export const generateStaticParams = seasonParams;
 

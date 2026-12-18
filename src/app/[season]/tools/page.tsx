@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import Link from 'next/link';
 import { PageHead, Tag } from '@/components/ui';
 import { loadCommunityTools } from '@/lib/communityTools';
@@ -6,7 +6,7 @@ import { seasonParams } from '@/lib/view';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
-export const metadata: Metadata = { title: '社区工具' };
+export const generateMetadata = seasonMeta('社区工具', (_, name) => `玩家自己做的卫戍协议工具：实时输出、伤害估算、开局自动识别等，附作者和链接。和本站无关。（${name}）`);
 
 type P = { params: Promise<{ season: string }> };
 

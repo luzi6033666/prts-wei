@@ -1,6 +1,7 @@
 import { assetPath } from '@/lib/assets';
 import EntityChange from '@/components/EntityChange';
 import type { Metadata } from 'next';
+import { bonds, clip, plain, seasonName } from '@/lib/pageMeta';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AnalysisSlot from '@/components/AnalysisSlot';
@@ -24,7 +25,12 @@ type P = { params: Promise<{ season: string; slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { season, slug: s } = await params;
   const o = getView(season).r.op.get(idFrom('op', s));
-  return { title: o ? o.name + ' · 干员' : '干员' };
+  if (!o) return { title: '干员' };
+  const { d, r } = getView(season);
+  return {
+    title: o.name + ' · 干员',
+    description: clip(`${seasonName(d.season)}${o.isSpecial ? '特殊单位' : '干员'}${o.name}，${tierLabel(o.tier)} 阶${o.professionName ?? ''}，盟约${bonds(o.bondIds.map((id) => r.bond.get(id)?.name))}。${o.trait.base ? '特质：' + plain(o.trait.base) : ''}`),
+  };
 }
 
 /** One card per parsed trait component; cards (not a wide table) so that 390px screens are not clipped. */

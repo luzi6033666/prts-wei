@@ -1,5 +1,5 @@
 import { BondChip } from '@/components/BondChip';
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import { SourceList } from '@/components/Sources';
 import { Fragment } from 'react';
 import { Missing, PageHead, Panel, Prov, Section, TableWrap } from '@/components/ui';
@@ -53,7 +53,7 @@ const modeNames = (modes: ModeT[]) => groupModes(modes, false).map((g) => g.labe
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
-export const metadata: Metadata = { title: '模式一览' };
+export const generateMetadata = seasonMeta('模式一览', ({ d }, name) => `${name}的 ${d.modes.length} 个模式：代码、类型、解锁条件和启用的盟约。`);
 
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;

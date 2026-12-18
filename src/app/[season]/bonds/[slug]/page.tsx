@@ -2,6 +2,7 @@ import { assetPath } from '@/lib/assets';
 import EntityChange from '@/components/EntityChange';
 import { Thumb } from '@/components/Thumb';
 import type { Metadata } from 'next';
+import { clip, plain, seasonName } from '@/lib/pageMeta';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AnalysisSlot from '@/components/AnalysisSlot';
@@ -24,7 +25,11 @@ type P = { params: Promise<{ season: string; slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { season, slug: s } = await params;
   const b = getView(season).r.bond.get(idFrom('bond', s));
-  return { title: b ? '【' + b.name + '】盟约' : '盟约' };
+  if (!b) return { title: '盟约' };
+  return {
+    title: '【' + b.name + '】盟约',
+    description: clip(`${seasonName(getView(season).d.season)}${b.kind === 'core' ? '核心' : '附加'}盟约【${b.name}】，${b.activation.count} 人激活，成员 ${b.memberIds.length} 名。${plain(b.effect.text ?? b.effect.textGame)}`),
+  };
 }
 
 const MS_TYPE: Record<string, string> = { people: '人数阶段', every_layers: '每 N 层', reach_layers: '达到 N 层' };

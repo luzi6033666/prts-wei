@@ -1,7 +1,7 @@
 import PreUpdateNote from '@/components/PreUpdateNote';
 import { impactBrief } from '@/components/UpdateImpact';
 import CommunityBrowser, { type CommunityRow } from '@/components/CommunityBrowser';
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { loadCommunity, GroundedList, communityHref } from '@/components/analysis/community';
 import { names } from '@/components/analysis/common';
@@ -22,7 +22,10 @@ function loadArchetypeBonds(season: string): Record<string, ArchetypeBonds> | nu
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
 }
 
-export const metadata: Metadata = { title: '社区流派' };
+export const generateMetadata = seasonMeta('社区流派', ({ d }, name) => {
+  const n = loadCommunity(d.season.id)?.items.length;
+  return n ? `${name}的 ${n} 个社区流派：盟约、关键干员、策略和运营路线，整理自森空岛和 B 站的玩家攻略，没实测过。` : `${name}没有收录社区流派。`;
+});
 
 /** the archetype's one-line source note: first sentence only, without bracketed source ids (skimg:…, BV…) meant for maintainers */
 const shortNote = (a: string | null) => a ? a.split('。')[0].replace(/（[^）]*(?:[A-Za-z]+:|BV)[^）]*）/g, '').trim() || null : null;

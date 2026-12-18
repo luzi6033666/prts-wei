@@ -2,7 +2,7 @@ import PreUpdateNote from '@/components/PreUpdateNote';
 import { impactBrief } from '@/components/UpdateImpact';
 import { eraOfItem, updateLabel } from '@/lib/eras';
 import { eraOf } from '@/lib/versions';
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import { BondChip } from '@/components/BondChip';
 import { Thumb } from '@/components/Thumb';
 import MultiBrowser, { type MultiCardData } from '@/components/MultiBrowser';
@@ -12,7 +12,10 @@ import { href } from '@/lib/format';
 import { CONVERSION_STRATEGIES, loadMultiBond, loadMultiLineups, multiHref } from '@/lib/multiBond';
 import { getView, seasonParams } from '@/lib/view';
 
-export const metadata: Metadata = { title: '多盟约流派' };
+export const generateMetadata = seasonMeta('多盟约流派', ({ d }, name) => {
+  const n = loadMultiBond(d.season.id)?.items.length;
+  return n ? `${name}里同时开几个盟约的打法，共 ${n} 个流派，附玩家原话和引擎算的阵容。` : `${name}没有多盟约流派数据。`;
+});
 export const dynamicParams = false;
 export const generateStaticParams = seasonParams;
 

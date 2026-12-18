@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { clip, seasonName } from '@/lib/pageMeta';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { DeviceIcon, MapGrid, TILE_STYLE } from '@/components/MapGrid';
@@ -19,7 +20,13 @@ const find = (season: string, s: string): GameMap | undefined => (getView(season
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { season, slug } = await params;
   const m = find(season, slug);
-  return { title: m ? '战场 ' + m.code + ' · 地图' : '地图' };
+  if (!m) return { title: '地图' };
+  const { d } = getView(season);
+  const terrain = m.specialTerrain.map((t) => t.name).filter(Boolean);
+  return {
+    title: '战场 ' + m.code + ' · 地图',
+    description: clip(`${seasonName(d.season)}战场 ${m.code}，含 ${m.fields.length} 个场地${terrain.length ? '，特殊地块有' + terrain.join('、') : ''}。可出现的模式：${modesText(m.modeIds, d.modes)}。`),
+  };
 }
 
 const DEPLOY_LABEL: Record<string, string> = { 'any:LOWLAND': '地面可部署格（近战/远程均可）', 'any:HIGHLAND': '高地可部署格（近战/远程均可）', 'ranged:HIGHLAND': '高台（仅远程）', 'melee:LOWLAND': '地面（仅近战）' };

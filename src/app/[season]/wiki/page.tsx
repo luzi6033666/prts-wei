@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { getIndex } from '@/lib/data';
@@ -16,7 +16,7 @@ import { ConfidenceBadge, Missing, PageHead, Prov, Section } from '@/components/
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
-export const metadata: Metadata = { title: '图鉴 · WIKI' };
+export const generateMetadata = seasonMeta('卫戍协议 Wiki：干员、盟约、装备图鉴', ({ d }, name) => `明日方舟${name}图鉴 Wiki：${d.operators.length} 名干员、${d.bonds.length} 个盟约、${d.strategies.length} 个策略、${d.equipment.length} 件装备、${d.events.length} 条机变${d.maps?.length ? '，还有敌人和地图' : ''}。数据取自客户端解包和 PRTS。`);
 
 const COUNT_LABEL: Record<string, string> = {
   coreBonds: '核心盟约', additionalBonds: '附加盟约', operators: '干员（含特殊单位）', recruitableOperators: '可招募干员',

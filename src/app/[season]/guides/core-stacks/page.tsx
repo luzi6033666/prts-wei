@@ -1,14 +1,16 @@
 import PreUpdateNote from '@/components/PreUpdateNote';
 import { UpdateImpactLine } from '@/components/UpdateImpact';
 import { eraOfItem } from '@/lib/eras';
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
 import { BondLink, names } from '@/components/analysis/common';
 import { LEVEL_TITLE } from '@/components/analysis/research';
 import { loadCoreBondStacks, orderedPairs } from '@/lib/research';
 import { seasonParams } from '@/lib/view';
 
-export const metadata: Metadata = { title: '大盟约适合叠什么小盟约' };
+export const generateMetadata = seasonMeta('大盟约适合叠什么小盟约', ({ d }, name) => loadCoreBondStacks(d.season.id)
+  ? `${name}每个大盟约适合叠什么小盟约，取自森空岛和 B 站的玩家帖子，附原文引文。`
+  : `${name}没有收录大盟约搭配小盟约的玩家帖子。`);
 export const dynamicParams = false;
 export const generateStaticParams = seasonParams;
 

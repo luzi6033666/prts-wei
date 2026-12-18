@@ -1,6 +1,6 @@
 import { NoIcon } from '@/components/NoIcon';
 import { Thumb } from '@/components/Thumb';
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import type { ReactNode } from 'react';
 import BossHpTable, { type HpRow } from '@/components/BossHpTable';
 import { SourceList } from '@/components/Sources';
@@ -13,7 +13,9 @@ import { getView, seasonParams } from '@/lib/view';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
-export const metadata: Metadata = { title: '领袖与敌人' };
+export const generateMetadata = seasonMeta('领袖与敌人', ({ d }, name) => d.bosses?.length || d.enemies?.length
+  ? `${name}的领袖在各模式的生命值，以及特训敌人和悬赏敌人的名单。`
+  : `${name}没有收录领袖与敌人数据。`);
 
 function Icon({ src, name, size = 28 }: { src: string | null; name: string; size?: number }) {
   // eslint-disable-next-line @next/next/no-img-element

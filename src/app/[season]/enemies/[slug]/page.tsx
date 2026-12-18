@@ -1,6 +1,7 @@
 import { NoIcon } from '@/components/NoIcon';
 import EntityChange from '@/components/EntityChange';
 import type { Metadata } from 'next';
+import { clip, plain, seasonName } from '@/lib/pageMeta';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { Provenance } from '@/components/Sources';
@@ -27,7 +28,15 @@ function find(season: string, s: string): { boss?: Boss; enemy?: Enemy } {
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { season, slug } = await params;
   const { boss, enemy } = find(season, slug);
-  return { title: boss ? boss.name + (boss.isHidingBoss ? '（隐秘核心）' : '') + ' · 领袖' : enemy ? enemy.name + ' · 敌人' : '敌人' };
+  const x = boss ?? enemy;
+  if (!x) return { title: '敌人' };
+  const name = x.name + (boss?.isHidingBoss ? '（隐秘核心）' : '');
+  const level = boss ? '领袖' : enemy?.enemyLevel === 'ELITE' ? '精英敌人' : '敌人';
+  const text = x.abilities.filter((a) => !a.title).map((a) => plain(a.text)).join('；');
+  return {
+    title: name + (boss ? ' · 领袖' : ' · 敌人'),
+    description: clip(`${seasonName(getView(season).d.season)}${level}${name}${text ? '的能力：' + text : '。' + plain(x.description)}`),
+  };
 }
 
 function Abilities({ list }: { list: { text: string; title: boolean }[] }) {

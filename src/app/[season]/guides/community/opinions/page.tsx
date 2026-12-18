@@ -1,5 +1,5 @@
 import { Thumb } from '@/components/Thumb';
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import { PageHead, Section, Missing } from '@/components/ui';
 import { loadCommunity, SourceLinks } from '@/components/analysis/community';
 import { names } from '@/components/analysis/common';
@@ -14,7 +14,10 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return seasonIds().map((season) => ({ season }));
 }
-export const metadata: Metadata = { title: '社区对策略的评价' };
+export const generateMetadata = seasonMeta('社区对策略的评价', ({ d }, name) => {
+  const n = loadCommunity(d.season.id)?.strategyOpinions.length;
+  return n ? `玩家对${name}各个策略的评价，共 ${n} 条，按策略分组，附出处。` : `${name}没有收录玩家对策略的评价。`;
+});
 
 /** opinions shown per strategy before “另有 N 条”; the strategy's own page lists them all */
 const SHOW = 2;

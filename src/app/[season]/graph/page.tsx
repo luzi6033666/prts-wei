@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import GraphExplorer, { type GGroup, type GNode, type GraphData } from '@/components/GraphExplorer';
 import { PageHead } from '@/components/ui';
 import { assetPath } from '@/lib/assets';
@@ -8,7 +8,7 @@ import { previousVersion, removedIds } from '@/lib/impact';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return seasonParams(); }
-export const metadata: Metadata = { title: '数据关系图' };
+export const generateMetadata = seasonMeta('数据关系图', (_, name) => `选一个盟约、干员、策略或装备，看它在${name}里和谁有关系。关系来自游戏数据里的成员名单、特质和策略点名。`);
 
 function buildGraph(season: string): GraphData {
   const { d, r } = getView(season);

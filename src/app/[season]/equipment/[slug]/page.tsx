@@ -2,6 +2,7 @@ import { Thumb } from '@/components/Thumb';
 import EntityChange from '@/components/EntityChange';
 import { assetPath } from '@/lib/assets';
 import type { Metadata } from 'next';
+import { clip, plain, seasonName } from '@/lib/pageMeta';
 import { notFound } from 'next/navigation';
 import AnalysisSlot from '@/components/AnalysisSlot';
 import DetailTabs from '@/components/DetailTabs';
@@ -21,7 +22,11 @@ type P = { params: Promise<{ season: string; slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { season, slug: s } = await params;
   const e = getView(season).r.equip.get(idFrom('equip', s));
-  return { title: e ? e.name + ' · 装备' : '装备' };
+  if (!e) return { title: '装备' };
+  return {
+    title: e.name + ' · 装备',
+    description: clip(`${seasonName(getView(season).d.season)}装备“${e.name}”，${tierLabel(e.tier)} 阶${e.price != null ? `，售价 ${e.price}` : ''}。${e.effect.base ? '基础效果：' + plain(e.effect.base).replace(/。$/, '') + '。' : ''}${e.effect.advanced ? '进阶效果：' + plain(e.effect.advanced).replace(/。$/, '') + '。' : ''}`),
+  };
 }
 
 export default async function Page({ params }: P) {

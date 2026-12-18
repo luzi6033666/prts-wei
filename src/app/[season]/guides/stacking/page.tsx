@@ -1,5 +1,5 @@
 import { Thumb } from '@/components/Thumb';
-import type { Metadata } from 'next';
+import { seasonMeta } from '@/lib/pageMeta';
 import { loadDerived } from '@/lib/derived';
 import { getView } from '@/lib/view';
 import { href, tierLabel } from '@/lib/format';
@@ -10,7 +10,9 @@ import { ASSUMPTION_LABELS } from '@/engine/assumptions';
 import { updateLabel } from '@/lib/eras';
 import { priorStackers } from '@/lib/impact';
 
-export const metadata: Metadata = { title: '盟约叠层攻略' };
+export const generateMetadata = seasonMeta('卫戍协议叠层攻略', ({ d }, name) => loadDerived(d.season.id)
+  ? `明日方舟${name}的 ${d.bonds.length} 个盟约各有几名干员能叠层、谁叠得最多，按典型的每回合层数排出前 5。`
+  : `${name}只收录游戏数据，没有叠层攻略。`);
 
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 

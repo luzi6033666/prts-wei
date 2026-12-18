@@ -6,7 +6,7 @@ import { getIndex } from '@/lib/data';
 import { loadDerived } from '@/lib/derived';
 import { loadMechanics } from '@/lib/view';
 
-export const metadata: Metadata = { title: '方法说明' };
+export const metadata: Metadata = { title: '方法说明', description: '卫戍协议数据从哪里来、可信度怎么定、攻略里的推算怎么算。' };
 
 export default function Page() {
   const season = getIndex().current;

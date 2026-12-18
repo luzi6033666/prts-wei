@@ -1,6 +1,7 @@
 import { assetPath } from '@/lib/assets';
 import EntityChange from '@/components/EntityChange';
 import type { Metadata } from 'next';
+import { clip, plain, seasonName } from '@/lib/pageMeta';
 import { notFound } from 'next/navigation';
 import AnalysisSlot from '@/components/AnalysisSlot';
 import DetailTabs from '@/components/DetailTabs';
@@ -21,7 +22,8 @@ type P = { params: Promise<{ season: string; slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { season, slug: s } = await params;
   const x = getView(season).r.strat.get(idFrom('strat', s));
-  return { title: x ? x.name + ' · 策略' : '策略' };
+  if (!x) return { title: '策略' };
+  return { title: x.name + ' · 策略', description: clip(`${seasonName(getView(season).d.season)}策略“${x.name}”${x.initiator ? '，发起人' + x.initiator : ''}${x.initialHp != null ? `，初始生命 ${x.initialHp}` : ''}。${plain(x.effect)}`) };
 }
 
 export default async function Page({ params }: P) {
