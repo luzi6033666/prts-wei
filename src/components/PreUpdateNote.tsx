@@ -6,6 +6,20 @@ import { loadUpdates } from '@/lib/research';
 import { eraOf } from '@/lib/versions';
 import { getView } from '@/lib/view';
 
+/** “改了什么 → · 调整后的新帖（N 篇）→”, each only when the page exists; null when neither does */
+export function UpdateLinks({ season }: { season: string }) {
+  const label = updateLabel(season);
+  const changes = fs.existsSync(path.join(process.cwd(), 'data', 'derived', season, 'changes.json'));
+  const S = getView(season).d.season;
+  const since = (loadUpdates(season)?.posts ?? []).filter((p) => eraOf(S, p.date) === 'current').length;
+  return (
+    <>
+      {changes && <> <a className="lnk" href={'/' + season + '/changes/'}>{label}改了什么 →</a></>}
+      {since > 0 && <>{changes ? ' · ' : ' '}<a className="lnk" href={'/' + season + '/guides/updates/'}>{label}后的新帖（{since} 篇）→</a></>}
+    </>
+  );
+}
+
 /**
  * On pages built from player posts, after an in-season balance update: says how many of the page's items rest only on
  * posts from before the update (src/lib/eras.ts counts them from the cited posts' dates), links to what changed and
@@ -17,15 +31,7 @@ import { getView } from '@/lib/view';
 export default function PreUpdateNote({ season, items, impact, what = '条', chips = false }: { season: string; items?: unknown[]; impact?: unknown[]; what?: string; chips?: boolean }) {
   const label = updateLabel(season);
   if (!label) return null;
-  const S = getView(season).d.season;
-  const changes = fs.existsSync(path.join(process.cwd(), 'data', 'derived', season, 'changes.json'));
-  const since = (loadUpdates(season)?.posts ?? []).filter((p) => eraOf(S, p.date) === 'current').length;
-  const links = (
-    <>
-      {changes && <> <a className="lnk" href={'/' + season + '/changes/'}>{label}改了什么 →</a></>}
-      {since > 0 && <>{changes ? ' · ' : ' '}<a className="lnk" href={'/' + season + '/guides/updates/'}>{label}后的新帖（{since} 篇）→</a></>}
-    </>
-  );
+  const links = <UpdateLinks season={season} />;
   if (!items) {
     return (
       <p className="mb-4 border-l-2 border-warn bg-warn/10 px-3 py-2 text-sm leading-relaxed text-ink" id="pre-update-note">

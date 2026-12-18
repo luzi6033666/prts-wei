@@ -11,6 +11,7 @@ import { BondChip } from '@/components/BondChip';
 import { Thumb } from '@/components/Thumb';
 import { LineupCard } from '@/components/analysis/common';
 import { GuideZoneNote, Missing, PageHead, Section } from '@/components/ui';
+import { calcHref } from '@/lib/calcLink';
 import { href } from '@/lib/format';
 import { loadMultiBond, loadMultiLineups, multiHref, multiSlug } from '@/lib/multiBond';
 import { getView, seasonIds } from '@/lib/view';
@@ -83,6 +84,7 @@ export default async function Page({ params }: P) {
         {!lu ? <Missing reason="引擎阵容还没算出来" /> : !l ? <Missing reason={lu.baseInfeasible ?? '引擎没有找到阵容'} /> : (
           <>
             <LineupCard season={season} l={l} title={lu.converted ? '综合最优阵容（含变形同构体转职）' : '综合最优阵容'} />
+            <p className="mt-2 text-sm"><a className="lnk" data-calc-link="multi" href={calcHref(season, { bondIds: lu.targets, strategyId: it.strategyId, conversions: lu.converted ? lu.conversions : undefined })}>带进计算器，换成我有的干员 →</a></p>
             {lu.converted && lu.conversions.length > 0 && (
               <div className="mt-3 text-sm text-muted">
                 <div className="mb-1 text-ink">转职安排</div>

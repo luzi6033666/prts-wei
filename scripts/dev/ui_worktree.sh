@@ -37,11 +37,18 @@ case "${1:-}" in
     ;;
   check)
     cd "$WT"
-    npx tsc --noEmit -p .
-    npm run build > /tmp/$TAG-build.log 2>&1 || { tail -30 /tmp/$TAG-build.log; exit 1; }
-    python3 scripts/build/check_links.py out > /tmp/$TAG-links.log 2>&1 || { cat /tmp/$TAG-links.log; exit 1; }
-    npx vitest run > /tmp/$TAG-vitest.log 2>&1 || { tail -30 /tmp/$TAG-vitest.log; exit 1; }
-    npm run -s test:py > /tmp/$TAG-py.log 2>&1 || { tail -30 /tmp/$TAG-py.log; exit 1; }
+    # checks that don't touch each other's files run side by side: first those that only read the sources (not beside the
+    # build, which rewrites .next/types and data/derived while tsc and the tests would read them), then those of the result
+    start() { local n=$1; shift; "$@" > "/tmp/$TAG-$n.log" 2>&1 & PIDS[$n]=$!; }
+    finish() { local n bad=0; for n in "${!PIDS[@]}"; do wait "${PIDS[$n]}" || { echo "!! $n failed"; tail -30 "/tmp/$TAG-$n.log"; bad=1; }; done; PIDS=(); return $bad; }
+    declare -A PIDS=()
+    start tsc npx tsc --noEmit -p .
+    start py npm run -s test:py
+    finish || exit 1
+    start build npm run build
+    finish || exit 1
+    start links python3 scripts/build/check_links.py out
+    start vitest npx vitest run
     # /tmp is wiped on reboot: put back the headless browser's NSS libraries and playwright-core (no system install)
     [ -e /tmp/chromelibs/root/usr/lib/x86_64-linux-gnu/libnss3.so ] || (mkdir -p /tmp/chromelibs /tmp/pwlibs && cd /tmp/chromelibs \
       && apt-get download libnss3 libnspr4 > /dev/null && for d in *.deb; do dpkg -x "$d" root; done)
@@ -49,7 +56,8 @@ case "${1:-}" in
     ss -ltn | grep -q ":$PORT " || setsid -f python3 -m http.server "$PORT" --directory "$WT/out" > /dev/null 2>&1 < /dev/null
     sleep 1
     BASE_URL="http://127.0.0.1:$PORT" LD_LIBRARY_PATH=/tmp/chromelibs/root/usr/lib/x86_64-linux-gnu:/tmp/pwlibs/root/usr/lib/x86_64-linux-gnu \
-      npm run -s test:e2e > /tmp/$TAG-e2e.log 2>&1 || { tail -12 /tmp/$TAG-e2e.log; exit 1; }
+      start e2e npm run -s test:e2e
+    finish || exit 1
     tail -1 /tmp/$TAG-e2e.log
     echo "check OK"
     ;;
@@ -75,7 +83,7 @@ case "${1:-}" in
       if ! git merge-base --is-ancestor "$BASE" "$SHA"; then
         # the refresh committed meanwhile: replay on top of it and re-check (the rebuild carries its data too)
         git rebase -q "$BASE"; SHA=$(git rev-parse HEAD)
-        "$0" check
+        bash "$0" check   # through bash: the file need not be executable
       fi
       flock 9                                      # never move the main checkout under a running refresh,
       [ "$(git -C "$MAIN" rev-parse HEAD)" = "$BASE" ] && break   # and hold the lock only for the merge itself

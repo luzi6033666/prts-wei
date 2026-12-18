@@ -15,6 +15,7 @@ otherwise). Two lookup tables are added so that pages never have to read raw/:
 Usage: python3 scripts/build/build_research.py [--check]
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -119,6 +120,11 @@ def op_refs(archetype, guide, op_by_name, diy_by_name):
     return out
 
 
+def plain_unknown(text):
+    """The research notes name the field that was empty (“该流派无 placement 数据”); the page says it in plain words."""
+    return re.sub(r'该流派无 [a-zA-Z_]+ 数据', '帖子里没写', text)
+
+
 def build():
     corpus = load(CORPUS)
     bonds = load(SEASON_DIR / 'bonds.json')
@@ -144,6 +150,8 @@ def build():
     diy_by_name = {c['name']: c['id'] for c in diy}
     for a in runs['archetypes']:
         a['opRefs'] = op_refs(a, guides.get(a['archetypeId']), op_by_name, diy_by_name)
+        if a.get('unknown'):
+            a['unknown'] = [plain_unknown(u) for u in a['unknown']]
 
     stacks_out = dict(stacks)
     stacks_out['sources'] = sources_for(stacks, corpus)

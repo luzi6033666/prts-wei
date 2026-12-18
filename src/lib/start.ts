@@ -13,6 +13,8 @@ import { aliasesByEntity } from './nicknames';
 import { bossSlug, mapSlug } from './enemies';
 import { eraOfItem, updateLabel, type ItemEra } from './eras';
 import { impactBrief, leftRoster } from './impact';
+import { loadMultiBond, multiHref } from './multiBond';
+import { eraOf } from './versions';
 import type { AliasFile } from './schema';
 
 export interface StartBond { id: string; name: string; kind: 'core' | 'additional'; slug: string }
@@ -36,6 +38,8 @@ export interface StartArchetype {
   /** names in the final lineup that the update took out of the roster */
   left: string[];
 }
+/** a playstyle players have written about since the latest balance update (攻略动态 → 多盟约流派, D, not reviewed) */
+export interface StartFresh { id: string; href: string; name: string; bondIds: string[]; strategy: StartStrat | null; claims: number; latest: string }
 /** era and impact of a piece of community writing, as the 攻略 pages show it */
 export interface StaleNote { era: ItemEra; impact: string[] | null }
 export interface StartData {
@@ -45,6 +49,8 @@ export interface StartData {
   /** core bond id -> when those stacking posts were written and what the update changed among the bonds they name */
   stackNotes: Record<string, StaleNote>;
   archetypes: StartArchetype[];
+  /** most claims since the update first */
+  fresh: StartFresh[];
   /** core bond id -> strategies whose unpacked data declares that bond (B) */
   declared: Record<string, StartStrat[]>;
   /** the latest balance update (“12.02 调整”), null when the season has none */
@@ -88,6 +94,10 @@ export function loadStartData(season: string): StartData | null {
       return [id, { era, impact: impactBrief(season, [id, strongOf(v.pairs)], era) }];
     })),
     label: updateLabel(season),
+    fresh: (loadMultiBond(season)?.items ?? []).flatMap((it) => {
+      const days = it.claims.filter((c) => c.date && eraOf(d.season, c.date) === 'current').map((c) => c.date!.slice(0, 10)).sort();
+      return days.length ? [{ id: it.id, href: multiHref(season, it.id), name: it.name, bondIds: it.bondIds.filter((b) => known.has(b)), strategy: it.strategyId && strat.has(it.strategyId) ? sRef(it.strategyId) : null, claims: days.length, latest: days[days.length - 1] }] : [];
+    }).sort((a, b) => b.claims - a.claims || b.latest.localeCompare(a.latest)),
     archetypes: community.items.map((it) => {
       const run = runs.get(it.id);
       const lineup = run?.finalLineup?.operators ?? [];

@@ -57,7 +57,8 @@ const failures = [];
 const results = [];
 const fail = (tag, p, msg) => failures.push(tag + ' ' + p + ': ' + msg);
 
-for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
+// desktop, phone and the breakpoint widths are independent (own browser context each), so the three run side by side
+async function viewport(w, h, tag) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h } });
   for (const p of PAGES) {
     const page = await ctx.newPage();
@@ -416,6 +417,9 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   await page.getByRole('button', { name: '计算阵容' }).click();
   try {
     await page.waitForSelector('text=回合推演', { timeout: 60000 });
+    // measured before anything below scrolls the page
+    const at = await page.evaluate(() => new Promise((r) => setTimeout(() => r(document.querySelector('#calc-result').getBoundingClientRect().top / window.innerHeight), 900)));
+    if (at < 0 || at > 0.5) fail(tag, 'calculator', 'the result is off the screen after a run: ' + at.toFixed(2) + ' screens from the top');
     if (!page.url().includes('board=')) fail(tag, 'calculator', 'share URL not written');
     if (/(^|[^A-Za-z0-9])[A-D] · /.test(await page.locator('main').innerText())) fail(tag, 'calculator', 'grade letter shown in results');
     // number fields are clamped: board 99 → 10, emptied field keeps its value
@@ -424,7 +428,50 @@ for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     if ((await boardIn.inputValue()) !== '10') fail(tag, 'calculator', 'board not clamped: ' + (await boardIn.inputValue()));
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (ov > 0) fail(tag, 'calculator', 'overflow ' + ov + 'px');
+    if (!(await page.locator('#calc-run').evaluate((e) => { const r = e.getBoundingClientRect(); return r.bottom <= window.innerHeight + 1 || r.top < 0; }))) fail(tag, 'calculator', 'the run button does not stay on the screen');
   } catch { fail(tag, 'calculator', 'no result within 60s'); }
+  // the briefing filled in on 开局 reaches the calculator: absent bonds and banned operators are in no lineup
+  try {
+    const cd = await page.evaluate(() => fetch('/calc-data/regulation-s1.json').then((r) => r.json()));
+    await page.evaluate(() => sessionStorage.clear()); // the 开局 checks above left a briefing in this tab
+    await page.goto(BASE + '/regulation-s1/', { waitUntil: 'networkidle' });
+    const ban = cd.operators.find((o) => !o.isSpecial && o.bondIds.includes('bond.egirShip'));
+    await page.locator('button[data-ban]', { hasText: /^不屈$/ }).click();
+    await page.locator('#sf-op-search').fill(ban.name);
+    await page.locator(`#sf-op-hits button[data-op="${ban.id}"]`).click();
+    await page.locator('button[data-core="bond.egirShip"]').click();
+    await page.waitForTimeout(900);
+    const top = await page.evaluate(() => document.querySelector('#sf-result').getBoundingClientRect().top / window.innerHeight);
+    if (top < 0 || top > 0.6) fail(tag, 'home', 'picking a core bond does not bring its answer into view: ' + top.toFixed(2));
+    if (!(await page.locator('#sf-fresh li[data-fresh]').count())) fail(tag, 'home', 'no playstyles from after the update in step 3');
+    await page.locator('#sf-to-calc').click();
+    await page.waitForSelector('#calc-limit-count', { timeout: 15000 });
+    await page.getByRole('button', { name: '计算阵容' }).click();
+    await page.waitForSelector('text=回合推演', { timeout: 60000 });
+    const u = new URL(page.url());
+    const gone = cd.bonds.find((b) => b.name === '不屈').id.slice(5);
+    if (u.searchParams.get('ban') !== gone || u.searchParams.get('op') !== ban.id.slice(3)) fail(tag, 'calculator', 'limits missing from the share link: ' + u.search);
+    // whole name only: 归溟幽灵鲨 is another operator than 幽灵鲨
+    if (new RegExp('(^|[^\\u4e00-\\u9fff])' + ban.name).test(await page.locator('#calc-result [data-lineup]').innerText())) fail(tag, 'calculator', 'a banned operator is in the lineup: ' + ban.name);
+    // by the navigation, without a link: the same tab still knows the briefing; a share link ignores it
+    await page.goto(BASE + '/regulation-s1/calculator/', { waitUntil: 'networkidle' });
+    if (!(await page.locator('#calc-limit-count').count())) fail(tag, 'calculator', 'the briefing of this tab is not picked up');
+    await page.goto(BASE + '/regulation-s1/calculator/?bonds=bond.sargonShip&board=8', { waitUntil: 'networkidle' });
+    await page.waitForSelector('#calc-limits');
+    if (await page.locator('#calc-limit-count').count()) fail(tag, 'calculator', 'a share link picked up this visitor’s briefing');
+    // 清空简报 on 开局 also forgets it for the calculator
+    await page.goto(BASE + '/regulation-s1/', { waitUntil: 'networkidle' });
+    await page.locator('#sf-reset').click();
+    await page.goto(BASE + '/regulation-s1/calculator/', { waitUntil: 'networkidle' });
+    await page.waitForSelector('#calc-limits');
+    if (await page.locator('#calc-limit-count').count()) fail(tag, 'calculator', 'the cleared briefing is still applied');
+    // a guide's roster opens in the calculator and solves
+    await page.goto(BASE + '/regulation-s1/guides/run/016/', { waitUntil: 'networkidle' });
+    await page.locator('a[data-calc-link]').click();
+    await page.waitForSelector('#calc-run');
+    await page.getByRole('button', { name: '计算阵容' }).click();
+    await page.waitForSelector('#calc-result [data-lineup]', { timeout: 60000 });
+  } catch (e) { fail(tag, 'calculator', 'briefing / guide hand-over: ' + e.message.split('\n')[0]); }
   // share link: a link's owned list must not replace the visitor's saved list, and every input must survive the round trip
   if (tag === 'desktop') {
     try {
@@ -467,7 +514,7 @@ const BAND_PAGES = [
   '/regulation-s1/wiki/',
   '/regulation-s1/guides/core-stacks/', // has .tbl-stack + sm:min-w-[640px] (the 640-679 band)
 ];
-for (const w of [640, 680, 768, 1024, 1080, 1088]) {
+async function breakpoint(w) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
   for (const p of BAND_PAGES) {
     const page = await ctx.newPage();
@@ -500,6 +547,11 @@ for (const w of [640, 680, 768, 1024, 1080, 1088]) {
   }
   await ctx.close();
 }
+await Promise.all([
+  viewport(1440, 900, 'desktop'),
+  viewport(390, 844, 'mobile'),
+  (async () => { for (const w of [640, 680, 768, 1024, 1080, 1088]) await breakpoint(w); })(),
+]);
 await browser.close();
 
 // unpacked field names must not show up in page text (DESIGN.md §5): static scan of the built pages

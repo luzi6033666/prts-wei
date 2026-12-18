@@ -1,10 +1,11 @@
 'use client';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { BondChip } from './BondChip';
 import { DeviceIcon } from './MapGrid';
 import { GameText, Prov } from './ui';
 import { ImpactLine, VersionChip, type ChipEra } from './VersionChip';
-import type { Brief, BriefLeader, BriefMap, BriefOp, StartData, StartArchetype, StartStrat } from '@/lib/start';
+import { savedBriefing, saveBriefing } from '@/lib/briefing';
+import type { Brief, BriefLeader, BriefMap, BriefOp, StartData, StartArchetype, StartFresh, StartStrat } from '@/lib/start';
 
 /**
  * 开局 decision flow, in the order the game asks: ① copy the run's briefing (mode, map, leader, 特训敌人, absent bonds,
@@ -16,7 +17,10 @@ import type { Brief, BriefLeader, BriefMap, BriefOp, StartData, StartArchetype, 
  *  - step ③ lists community archetypes (D) and strategies whose unpacked data names the bond (B), labelled as such;
  *  - community writing from before the latest balance update says so, with what the update changed that it relies on
  *    (the same chip and line as the 攻略 pages), and lineup names the update took out of the roster are struck.
- * State is mirrored into the URL (?mode=…&map=…&boss=…&foe=…&ban=…&op=…&core=…) so a setup can be shared or bookmarked.
+ *  - step ③ leads with what players have written since the latest update (多盟约流派 with claims after it), then the
+ *    reviewed archetypes, most of which were written before it.
+ * State is mirrored into the URL (?mode=…&map=…&boss=…&foe=…&ban=…&op=…&core=…) so a setup can be shared or bookmarked,
+ * and kept for the tab (lib/briefing.ts): coming back, or opening the calculator, finds the same briefing.
  */
 /** a member's thumbnail for the 大盟约 cards (path resolved on the server) */
 export interface Face { id: string; name: string; img: string }
@@ -61,7 +65,8 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
 
   // restore from the URL once, then mirror every change back into it
   useEffect(() => {
-    const sp = new URLSearchParams(window.location.search);
+    const here = new URLSearchParams(window.location.search);
+    const sp = ['mode', 'map', 'boss', 'foe', 'ban', 'op', 'core'].some((k) => here.has(k)) ? here : new URLSearchParams(savedBriefing(season));
     const m = brief.modes.find((x) => tail(x.id) === sp.get('mode'));
     if (m) setMode(m.id);
     const mp = brief.maps.find((x) => x.slug === sp.get('map')); if (mp) setMap(mp.id);
@@ -72,7 +77,7 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
     const c = bySlug.get(sp.get('core') ?? '');
     if (c && bond.get(c)?.kind === 'core') setCore(c);
     setReady(true);
-  }, [bySlug, bond, brief]);
+  }, [bySlug, bond, brief, season]);
   useEffect(() => {
     if (!ready) return;
     const p = new URLSearchParams();
@@ -84,8 +89,18 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
     if (opBan.size) p.set('op', [...opBan].map((id) => opOf.get(id)!.slug).join(','));
     if (core) p.set('core', bond.get(core)!.slug);
     const s = p.toString().replace(/%2C/g, ',');
-    window.history.replaceState(null, '', window.location.pathname + (s ? '?' + s : ''));
-  }, [mode, map, leader, foes, banned, opBan, core, ready, bond, mapOf, leaderOf, opOf]);
+    window.history.replaceState(null, '', window.location.pathname + (s ? '?' + s : '') + window.location.hash);
+    saveBriefing(season, s);
+  }, [mode, map, leader, foes, banned, opBan, core, ready, bond, mapOf, leaderOf, opOf, season]);
+  // picking a card answers step ②: go to the answer when it is off the screen (not when the pick came from the URL)
+  const picked = useRef(false);
+  useEffect(() => {
+    const el = document.getElementById('sf-result');
+    if (!picked.current || !core || !el) return;
+    picked.current = false;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.6) return;
+    el.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [core]);
 
   const m = mode ? modeOf.get(mode) ?? null : null;
   const pool = useMemo(() => new Set(m ? m.bondIds : data.bonds.map((b) => b.id)), [m, data]);
@@ -126,11 +141,13 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
   const ofCore = (id: string) => data.archetypes.filter((a) => a.bondIds.includes(id))
     .map((a) => ({ a, hit: a.bondIds.some((b) => b !== id && !usable(b)) }))
     .sort((x, y) => Number(x.hit) - Number(y.hit) || y.a.sources - x.a.sources).map((x) => x.a);
+  const freshOf = (id: string) => data.fresh.filter((f) => f.bondIds.includes(id))
+    .map((f) => ({ f, hit: f.bondIds.some((b) => !usable(b)) })).sort((x, y) => Number(x.hit) - Number(y.hit)).map((x) => x.f);
   const outlook = cores.map((b, i) => {
     const strong = data.stacks[b.id] ?? [];
     const members = brief.ops.filter((o) => o.bondIds.includes(b.id));
     const state: 'ok' | 'pool' | 'absent' = !pool.has(b.id) ? 'pool' : banned.has(b.id) ? 'absent' : 'ok';
-    return { b, i, strong, ok: strong.filter(usable), out: strong.filter((x) => !usable(x)), state, members: members.length, left: members.filter((o) => !opBan.has(o.id)).length, n: ofCore(b.id).length };
+    return { b, i, strong, ok: strong.filter(usable), out: strong.filter((x) => !usable(x)), state, members: members.length, left: members.filter((o) => !opBan.has(o.id)).length, n: ofCore(b.id).length + freshOf(b.id).length };
   }).sort((x, y) => Number(y.state === 'ok') - Number(x.state === 'ok') || x.out.length - y.out.length || x.i - y.i);
   const sel = core ? outlook.find((o) => o.b.id === core && o.state === 'ok') ?? null : null;
   // one chip for the stacking posts behind the cards: all from before the update, all after, or both
@@ -140,6 +157,13 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
   const name = (id: string) => bond.get(id)?.name ?? id;
   const why = (id: string) => (pool.has(id) ? '这局缺席' : '这个模式没有');
   const bondHref = (id: string) => `/${season}/guides/bonds/${encodeURIComponent(bond.get(id)!.slug)}/`;
+  const calcHref = (id: string) => {
+    const p = new URLSearchParams({ bonds: id });
+    if (mode) p.set('mode', tail(mode));
+    if (banned.size) p.set('ban', [...banned].map((b) => bond.get(b)!.slug).join(','));
+    if (opBan.size) p.set('op', [...opBan].map((o) => opOf.get(o)!.slug).join(','));
+    return `/${season}/calculator/?` + p.toString().replace(/%2C/g, ',');
+  };
   const banHref = () => {
     const p = new URLSearchParams();
     if (mode) p.set('mode', tail(mode));
@@ -266,11 +290,11 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
         <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5">
           {outlook.map((o) => (
             <button key={o.b.id} type="button" data-core={o.b.id} aria-pressed={core === o.b.id} disabled={o.state !== 'ok'}
-              onClick={() => setCore(core === o.b.id ? null : o.b.id)}
+              onClick={() => { picked.current = core !== o.b.id; setCore(core === o.b.id ? null : o.b.id); }}
               className={'flex min-w-0 flex-col gap-2 rounded-[var(--r-lg)] border p-3 text-left transition-colors ' + (o.state !== 'ok' ? 'cursor-not-allowed border-line opacity-40' : core === o.b.id ? 'border-accent bg-accent/10 shadow-[inset_0_3px_0_var(--color-accent)]' : 'border-line bg-panel hover:border-ink')}>
               <span className="flex items-center justify-between gap-2">
                 <BondChip season={season} id={o.b.id} name={o.b.name} kind="core" link={false} />
-                <span className="num shrink-0 text-[11px] text-dim">{o.state === 'ok' ? o.n + ' 流派' : o.state === 'absent' ? '这局缺席' : '模式没有'}</span>
+                <span className="num shrink-0 text-[11px] text-dim">{o.state === 'ok' ? o.n + ' 种打法' : o.state === 'absent' ? '这局缺席' : '模式没有'}</span>
               </span>
               <span className="flex flex-wrap gap-1 text-xs">
                 {o.strong.length === 0 && <span className="text-dim">语料中没有明确推荐</span>}
@@ -293,7 +317,7 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
 
       {/* ③ */}
       <section className="sec" aria-labelledby="sf-3" id="sf-result">
-        <div className="sec-h"><code>3</code><h2 id="sf-3">{sel ? `【${sel.b.name}】怎么打` : '怎么打'}</h2>{sel && <small><Prov k="exp" className="mr-1" />社区流派，没实测过</small>}</div>
+        <div className="sec-h"><code>3</code><h2 id="sf-3">{sel ? `【${sel.b.name}】怎么打` : '怎么打'}</h2>{sel && <small><Prov k="exp" className="mr-1" />社区流派，没实测过</small>}{sel && <a href="#sf-2" className="lnk ml-auto text-sm">换一个大盟约 ↑</a>}</div>
         {!sel ? (
           <p className="rounded-[var(--r-lg)] bg-panel2 px-4 py-3 text-sm text-muted">选好大盟约后，这里列出它的流派、几本停几回合、最终阵容和相关指令。</p>
         ) : (
@@ -312,8 +336,24 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
               {sel.left < sel.members && <p className="mt-1 text-xs text-warn">{sel.b.name}的 {sel.members} 名成员里有 {sel.members - sel.left} 名被禁用。</p>}
             </div>
 
+            {freshOf(sel.b.id).length > 0 && (
+              <div id="sf-fresh">
+                <h3 className="mb-2 flex flex-wrap items-baseline gap-x-2 text-sm font-medium text-ink">{data.label ? data.label + '后的玩法' : '多盟约玩法'}
+                  <span className="text-[11px] font-normal text-muted">从{data.label ? '新帖' : '帖子'}里自动摘的，没人工复查；{data.label ? '新' : ''}结论多的在前</span>
+                  <a className="lnk ml-auto text-xs font-normal" href={`/${season}/guides/multi/?bond=${encodeURIComponent(sel.b.slug)}`}>全部多盟约流派 →</a>
+                </h3>
+                <ul className="grid gap-2 md:grid-cols-2">
+                  {freshOf(sel.b.id).slice(0, 6).map((f) => <FreshRow key={f.id} f={f} isNew={!!data.label} season={season} usable={usable} why={why} name={name} kindOf={(id) => bond.get(id)?.kind ?? 'additional'} coreId={sel.b.id} />)}
+                </ul>
+              </div>
+            )}
+
+            {data.label && freshOf(sel.b.id).length === 0 && (
+              <p className="text-sm text-muted" id="sf-no-fresh">还没收录到【{sel.b.name}】在 {data.label}后的新玩法。<a className="lnk" href={`/${season}/guides/updates/`}>看新帖 →</a></p>
+            )}
+
             <div>
-              <h3 className="mb-2 text-sm font-medium text-ink">流派<span className="ml-2 text-[11px] font-normal text-muted">用到【{sel.b.name}】的社区打法 · 节奏为各阶段的回合与本数</span></h3>
+              <h3 className="mb-2 text-sm font-medium text-ink">整理成文的流派<span className="ml-2 text-[11px] font-normal text-muted">用到【{sel.b.name}】的社区打法 · 节奏为各阶段的回合与本数</span></h3>
               {ofCore(sel.b.id).length === 0 ? <p className="text-sm text-dim">没有收录以它为核心的社区流派。</p> : (
                 <ul className="space-y-2" id="sf-archetypes">
                   {ofCore(sel.b.id).map((a) => <ArchetypeRow key={a.id} a={a} season={season} label={data.label} usable={usable} why={why} name={name} kindOf={(id) => bond.get(id)?.kind ?? 'additional'} bannedNames={bannedNames} coreId={sel.b.id} />)}
@@ -332,7 +372,7 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
                 <div className="mb-2 text-muted">继续</div>
                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                   <a className="lnk" href={bondHref(sel.b.id)}>引擎攻略与阵容 →</a>
-                  <a className="lnk" href={`/${season}/calculator/?bonds=${encodeURIComponent(sel.b.id)}`}>用我的干员算阵容 →</a>
+                  <a className="lnk" id="sf-to-calc" href={calcHref(sel.b.id)}>用我的干员算阵容{banned.size + opBan.size > 0 ? '（带上缺席和禁用）' : ''} →</a>
                   <a className="lnk" href={`/${season}/bonds/${encodeURIComponent(sel.b.slug)}/`}>图鉴数据 →</a>
                   <a className="lnk" id="sf-to-ban" href={banHref()}>这局给的指令怎么挑 →</a>
                 </div>
@@ -342,6 +382,27 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
         )}
       </section>
     </div>
+  );
+}
+
+function FreshRow({ f, isNew, season, usable, why, name, kindOf, coreId }: { f: StartFresh; /** written since an update, as opposed to a season without one */ isNew: boolean; season: string; usable: (id: string) => boolean; why: (id: string) => string; name: (id: string) => string; kindOf: (id: string) => string; coreId: string }) {
+  const hit = f.bondIds.filter((b) => !usable(b));
+  return (
+    <li data-fresh={f.id}>
+      <a href={f.href} className={'group flex h-full flex-col gap-1.5 rounded-[var(--r-lg)] border bg-panel p-3 transition-colors hover:border-ink ' + (hit.length ? 'border-warn/40' : 'border-line')}>
+        <span className="flex items-baseline gap-2">
+          <span className="min-w-0 text-[15px] font-medium text-ink group-hover:text-accent">{f.name}</span>
+          <span className="num ml-auto shrink-0 text-[11px] text-dim">{f.claims} 条{isNew ? '新' : ''}结论 · {f.latest.slice(5)}</span>
+        </span>
+        <span className="flex flex-wrap items-center gap-1">
+          {f.bondIds.filter((b) => b !== coreId).map((b) => <BondChip key={b} season={season} id={b} name={name(b)} kind={kindOf(b)} link={false} small off={!usable(b)} title={!usable(b) ? why(b) : undefined} />)}
+          {f.strategy && <span className="ml-1 inline-flex items-center gap-1 text-xs text-muted">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {f.strategy.img && <img src={f.strategy.img} alt="" width={18} height={18} loading="lazy" className="th h-[18px] w-[18px]" />}{f.strategy.name}</span>}
+        </span>
+        {hit.length > 0 && <span className="text-xs text-warn">{hit.map(name).join('、')} 这局用不了。</span>}
+      </a>
+    </li>
   );
 }
 

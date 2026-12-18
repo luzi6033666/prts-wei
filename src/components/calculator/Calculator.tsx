@@ -8,6 +8,8 @@ import { useSearchParams } from 'next/navigation';
 import type { SeasonData, Operator } from '@/lib/schema';
 import { OBJECTIVES, strategyUnits, isomorphOptions, conversionCap, type CalcResult, type CalcInput, type Objective, type Lineup, type Conversion } from '@/engine/lineup';
 import { decodeConversions, encodeConversions } from '@/lib/convParam';
+import { limitsOf, savedBriefing } from '@/lib/briefing';
+import { LimitBox } from './LimitBox';
 import { layerTimeline, shopTable } from '@/engine/timeline';
 import OperationPlanner from './OperationPlanner';
 import { suggestPlacement, type FieldLite } from '@/engine/placement';
@@ -81,6 +83,11 @@ export default function Calculator({ season }: { season: string }) {
   const [maxGen, setMaxGen] = useState(2);
   const [formRound, setFormRound] = useState(6);
   const [modeId, setModeId] = useState('mode_single_10');
+  /** this run's briefing: bonds that are absent and operators that are banned */
+  const [absent, setAbsent] = useState<string[]>([]);
+  const [banned, setBanned] = useState<string[]>([]);
+  const [fromBrief, setFromBrief] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
   /** owned list came from a share link: shown and used, but not written over the visitor's saved list */
   const [sharedOwned, setSharedOwned] = useState(false);
   /** saved 已拥有 entries no longer in the roster (operators that left in a balance update) */
@@ -111,13 +118,20 @@ export default function Calculator({ season }: { season: string }) {
           setOwned(savedOwned.current); if (savedOwned.current.length) setPoolMode('owned');
         } catch { /* ignore */ }
       }
-      const bonds = sp.get('bonds')?.split(',').filter((b) => x.bonds.some((y) => y.id === b));
+      // limits come from the link; a page opened without any takes the briefing filled in on 开局 in this tab. Share links
+      // (they carry board=) are complete as they are: their mode= is the timeline's, and nothing of this visitor is mixed in
+      const shared = sp.has('board');
+      const inLink = shared || sp.has('ban') || sp.has('op') || sp.has('mode');
+      const brief = new URLSearchParams(inLink ? sp.toString() : savedBriefing(season));
+      const lim = limitsOf(brief, x, !shared);
+      setAbsent(lim.absent); setBanned(lim.banned); setFromBrief(!shared && lim.absent.length + lim.banned.length > 0);
+      const bonds = sp.get('bonds')?.split(',').filter((b) => x.bonds.some((y) => y.id === b) && !lim.absent.includes(b));
       if (bonds?.length) setTargets(bonds);
       const has = (id: string) => x.operators.some((o) => o.id === id) || !!x.diy?.candidates.some((c) => c.id === id);
       const list = (k: string) => (sp.get(k)?.split(',').map((s) => (s.startsWith('diy.') ? s : 'op.' + s)).filter(has) ?? null);
       const dy = sp.get('diy')?.split(',').map((s) => 'diy.' + s).filter(has); if (dy?.length) setDiy(resolveDiyPicks(x.diy, dy).kept.map((c) => c.id));
       const ow = list('owned'); if (ow) { setOwned(ow); setPoolMode('owned'); setSharedOwned(true); }
-      const lks = list('locked'); if (lks) setLocked(lks);
+      const lks = list('locked')?.filter((id) => !lim.banned.includes(id)); if (lks) setLocked(lks);
       const el = list('elite'); if (el) setElite(el);
       const num = (k: string, f: (v: number) => void) => { const v = sp.get(k); if (v != null && !Number.isNaN(Number(v))) f(Number(v)); };
       const clamp = (lo: number, hi: number, f: (v: number) => void) => (v: number) => f(Math.min(hi, Math.max(lo, Math.round(v))));
@@ -136,7 +150,7 @@ export default function Calculator({ season }: { season: string }) {
         for (const kv of asp.split(',')) { const [k, v] = kv.split(':'); if (k in DEFAULT_ASSUMPTIONS && v && Number.isFinite(Number(v))) next[k] = Number(v); }
         setAss(next as unknown as Assumptions);
       }
-      const md = sp.get('mode'); if (md && x.modes.some((m) => m.type === 'SINGLE' && m.id === 'mode.' + md)) setModeId(md);
+      const md = brief.get('mode'); if (md && x.modes.some((m) => m.type === 'SINGLE' && m.id === 'mode.' + md)) setModeId(md);
       const w = new Worker(new URL('./calc.worker.ts', import.meta.url));
       w.postMessage({ type: 'init', data: x });
       w.onerror = (ev) => { setBusy(false); setCalcErr('计算线程出错：' + (ev.message || 'unknown')); };
@@ -148,7 +162,7 @@ export default function Calculator({ season }: { season: string }) {
       workerRef.current?.terminate();
       workerRef.current = w;
       const st = sp.get('strategy'); if (st && x.strategies.some((s) => s.id === st)) setStrategy(st);
-      const lk = sp.get('lock'); if (lk && x.operators.some((o) => o.id === lk)) {
+      const lk = sp.get('lock'); if (lk && !lim.banned.includes(lk) && x.operators.some((o) => o.id === lk)) {
         setLocked([lk]);
         if (!bonds?.length) { const o = x.operators.find((o) => o.id === lk)!; const core = o.bondIds.find((b) => x.bonds.find((y) => y.id === b)?.kind === 'core'); const t = core ?? o.bondIds[0]; if (t) setTargets([t]); }
       }
@@ -168,6 +182,14 @@ export default function Calculator({ season }: { season: string }) {
     window.history.replaceState(null, '', '?' + q.toString());
   }, [formRound, modeId, res]);
   useEffect(() => () => workerRef.current?.terminate(), []);
+  // the button sits far below the top of the results (beside them on a desktop, above them on a phone): bring them into view
+  useEffect(() => {
+    const el = resultRef.current;
+    if (!res || !el) return;
+    const top = el.getBoundingClientRect().top;
+    if (top >= 0 && top < window.innerHeight * 0.5) return;
+    el.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [res]);
 
   const ops = useMemo(() => (d ? d.operators.filter((o) => !o.isSpecial) : []), [d]);
   const diyOps = useMemo(() => (d?.diy?.candidates ?? []).map((c) => diyOperator(d!, c)), [d]);
@@ -181,24 +203,26 @@ export default function Calculator({ season }: { season: string }) {
   const grantedIds = strategyUnits(d, strategy ? [strategy] : []).map((u) => u.opId);
   const convUnits = [...ops, ...d.operators.filter((o) => o.isSpecial && grantedIds.includes(o.id))];
   // a strategy unit converted earlier drops out when another strategy is picked; elite changes the slots of 暴躁铁皮
-  const convUsable = conv.filter((c, i) => { const o = convUnits.find((u) => u.id === c.opId); return !!o && conv.slice(0, i).filter((x) => x.opId === c.opId).length < conversionCap(o, elite.includes(o.id)); });
+  const convUsable = conv.filter((c) => !absent.includes(c.bondId) && !banned.includes(c.opId)).filter((c, i) => { const o = convUnits.find((u) => u.id === c.opId); return !!o && conv.filter((x) => !absent.includes(x.bondId) && !banned.includes(x.opId)).slice(0, i).filter((x) => x.opId === c.opId).length < conversionCap(o, elite.includes(o.id)); });
   const run = () => {
     const input: CalcInput = {
       targetBondIds: targets, pool: poolMode === 'owned' ? owned : undefined, locked, eliteIds: elite,
       strategyIds: strategy ? [strategy] : [], equipmentIds: equips, boardSize: board, maxTier,
       targetLayers: goal && targets[0] ? { [targets[0]]: Number(goal) } : undefined, assumptions: ass, maniCountsForPhases: mani,
       requireRealActivation: real, maxGeneric: maxGen >= board ? undefined : maxGen, diyIds: diy,
-      conversions: convUsable.length ? convUsable : undefined,
+      conversions: convUsable.length ? convUsable : undefined, excluded: banned.length ? banned : undefined,
     };
     setBusy(true); setCalcErr(null);
     reqId.current += 1;
-    workerRef.current?.postMessage({ type: 'run', id: reqId.current, input });
+    workerRef.current?.postMessage({ type: 'run', id: reqId.current, input, absent });
     // share link (state in URL; owned list kept compact as id slugs)
     const q = new URLSearchParams();
     q.set('bonds', targets.join(','));
     const s = (a: string[]) => a.map((x) => (isDiyId(x) ? x : x.slice(3))).join(',');
     if (poolMode === 'owned' && owned.length) q.set('owned', s(owned));
     if (locked.length) q.set('locked', s(locked));
+    if (absent.length) q.set('ban', absent.map((x) => x.slice(5)).join(','));
+    if (banned.length) q.set('op', s(banned));
     if (elite.length) q.set('elite', s(elite));
     if (diy.length) q.set('diy', diy.map((x) => x.slice(4)).join(','));
     if (strategy) q.set('strategy', strategy);
@@ -214,6 +238,8 @@ export default function Calculator({ season }: { season: string }) {
     const full = new URLSearchParams(q); full.set('form', String(formRound)); full.set('mode', modeId);
     window.history.replaceState(null, '', '?' + full.toString());
   };
+  const toggleAbsent = (id: string) => { if (!absent.includes(id)) setTargets(targets.filter((t) => t !== id)); toggle(absent, setAbsent, id); };
+  const toggleBanned = (id: string) => { if (!banned.includes(id)) setLocked(locked.filter((x) => x !== id)); toggle(banned, setBanned, id); };
   const shown = ops.filter((o) => !q || o.name.includes(q) || o.bondIds.some((b) => bondMap.get(b)?.name.includes(q)));
   const byTier = [1, 2, 3, 4, 5, 6].map((t) => shown.filter((o) => o.tier === t));
   const best = res?.best[tab];
@@ -226,11 +252,11 @@ export default function Calculator({ season }: { season: string }) {
             <div key={k} className="mb-2 flex flex-wrap gap-1">
               <span className="w-full text-[11px] text-muted">{k === 'core' ? '核心盟约' : '附加盟约'}</span>
               {d.bonds.filter((b) => b.kind === k).map((b) => {
-                const on = targets.includes(b.id);
+                const on = targets.includes(b.id), off = absent.includes(b.id);
                 return (
-                  <button key={b.id} type="button" aria-pressed={on} onClick={() => toggle(targets, setTargets, b.id)} data-target-bond={b.id}
-                    className={'rounded-[var(--r-sm)] text-[13px] ' + (on ? 'outline outline-2 outline-offset-1 outline-accent' : 'opacity-55 hover:opacity-100')}>
-                    <BondChip season={season} id={b.id} name={b.name} kind={b.kind} link={false} extra={targets.indexOf(b.id) === 0 ? '主目标' : undefined} />
+                  <button key={b.id} type="button" aria-pressed={on} disabled={off} title={off ? '这局没有这个盟约' : undefined} onClick={() => toggle(targets, setTargets, b.id)} data-target-bond={b.id}
+                    className={'rounded-[var(--r-sm)] text-[13px] ' + (on ? 'outline outline-2 outline-offset-1 outline-accent' : off ? 'cursor-not-allowed opacity-40' : 'opacity-55 hover:opacity-100')}>
+                    <BondChip season={season} id={b.id} name={b.name} kind={b.kind} link={false} off={off} extra={targets.indexOf(b.id) === 0 ? '主目标' : undefined} />
                   </button>
                 );
               })}
@@ -239,12 +265,14 @@ export default function Calculator({ season }: { season: string }) {
           <label className="mt-1 flex items-center gap-2 text-xs text-muted">主目标盟约目标层数 <input type="number" min={0} value={goal} onChange={(e) => setGoal(e.target.value === '' ? '' : Math.max(0, Math.round(Number(e.target.value)) || 0))} className="w-20 h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink" /></label>
         </Box>
 
+        <LimitBox season={season} d={d} ops={ops} absent={absent} banned={banned} fromBrief={fromBrief} onBond={toggleAbsent} onOp={toggleBanned} onClear={() => { setAbsent([]); setBanned([]); setFromBrief(false); }} />
+
         <Box title="② 可用干员" right={<div className="flex gap-1"><Chip on={poolMode === 'all'} onClick={() => setPoolMode('all')}>全部（理论）</Chip><Chip on={poolMode === 'owned'} onClick={() => setPoolMode('owned')}>仅已拥有 {owned.length}</Chip></div>}>
           <p className="mb-2 text-[11px] text-dim">点干员名标记“已拥有”，点图钉锁定在场（方案里一定会有），点双箭头算作精锐。已拥有的列表存在你的浏览器里。</p>
           {staleOwned > 0 && <p id="calc-stale-owned" className="mb-2 text-[11px] text-warn">你存的已拥有列表里有 {staleOwned} 名干员已不在当前名单（版本调整后暂离），已从列表里去掉。</p>}
           {sharedOwned && (
             <div id="calc-shared-owned" className="mb-2 rounded-[var(--r-sm)] border border-line2 bg-panel2 px-2 py-1.5 text-[11px] text-muted">
-              这是分享链接里的已拥有列表（{owned.length} 名），在这里改不会存到你的浏览器。
+              这是链接带来的名单（{owned.length} 名），只从这些人里选。在这里改不会存到你的浏览器。
               <span className="mt-1 flex flex-wrap gap-2">
                 <button type="button" className="text-accent hover:underline" onClick={() => setSharedOwned(false)}>存为我的列表</button>
                 <button type="button" className="text-accent hover:underline" onClick={() => { setOwned(savedOwned.current); setPoolMode(savedOwned.current.length ? 'owned' : 'all'); setSharedOwned(false); }}>换回我的列表（{savedOwned.current.length} 名）</button>
@@ -262,9 +290,9 @@ export default function Calculator({ season }: { season: string }) {
                 <div className="num mb-1 text-[11px] text-accent">{tierLabel(i + 1)} 阶</div>
                 <div className="flex flex-wrap gap-1">
                   {list.map((o) => (
-                    <span key={o.id} className={'inline-flex items-stretch overflow-hidden rounded-[var(--r-sm)] border text-xs ' + (owned.includes(o.id) ? 'border-accent/70' : 'border-line2')}>
+                    <span key={o.id} className={'inline-flex items-stretch overflow-hidden rounded-[var(--r-sm)] border text-xs ' + (owned.includes(o.id) ? 'border-accent/70' : 'border-line2') + (banned.includes(o.id) ? ' opacity-45 line-through decoration-warn' : '')} title={banned.includes(o.id) ? '这局禁用' : undefined}>
                       <button type="button" onClick={() => toggle(owned, setOwned, o.id)} className={'inline-flex items-center gap-1 pr-1.5 ' + (d?.opImg?.[o.id] ? 'pl-0 ' : 'pl-1.5 ') + (owned.includes(o.id) ? 'text-accent' : 'text-muted')} title={o.bondIds.map((b) => bondMap.get(b)?.name).join(' / ')}>{d?.opImg?.[o.id] && <img src={d.opImg[o.id]} alt="" loading="lazy" className="th" />}{o.name}</button>
-                      <button type="button" onClick={() => toggle(locked, setLocked, o.id)} aria-pressed={locked.includes(o.id)} aria-label={'锁定在场：' + o.name} className={'grid w-6 place-items-center border-l border-line2 ' + (locked.includes(o.id) ? 'bg-accent2/20 text-accent2' : 'text-field hover:text-ink')} title="锁定在场（方案里一定会有）"><PinIcon /></button>
+                      <button type="button" onClick={() => toggle(locked, setLocked, o.id)} disabled={banned.includes(o.id)} aria-pressed={locked.includes(o.id)} aria-label={'锁定在场：' + o.name} className={'grid w-6 place-items-center border-l border-line2 ' + (locked.includes(o.id) ? 'bg-accent2/20 text-accent2' : 'text-field hover:text-ink')} title="锁定在场（方案里一定会有）"><PinIcon /></button>
                       <button type="button" onClick={() => toggle(elite, setElite, o.id)} aria-pressed={elite.includes(o.id)} aria-label={'精锐：' + o.name} className={'grid w-6 place-items-center border-l border-line2 ' + (elite.includes(o.id) ? 'bg-accent/20 text-accent' : 'text-field hover:text-ink')} title="算作精锐"><EliteIcon /></button>
                     </span>
                   ))}
@@ -305,10 +333,18 @@ export default function Calculator({ season }: { season: string }) {
           </details>
         </Box>
         {calcErr && <p role="alert" className="mb-2 border border-warn/60 bg-warn/10 p-2 text-xs text-warn">{calcErr}。已填的条件都还在，可以调整后重新计算。</p>}
-        <button type="button" disabled={!targets.length || busy} onClick={run} className="btn btn-primary h-10 w-full text-sm font-semibold disabled:opacity-40">{busy ? '计算中…' : !targets.length ? '请先选择目标盟约' : '计算阵容'}</button>
+        {/* stays at the bottom of the screen while the form scrolls: the form is two to three screens long */}
+        <div className="sticky bottom-0 z-10 -mx-1 bg-bg/95 px-1 pb-3 pt-2 backdrop-blur" id="calc-run">
+          {targets.length > 0 && (
+            <p className="mb-1.5 truncate text-[11px] text-muted">
+              {targets.map((t) => bondMap.get(t)?.name).join('、')} · {poolMode === 'owned' ? `已拥有 ${owned.length} 名` : '全部干员'}{locked.length > 0 && ` · 锁定 ${locked.length}`}{(absent.length > 0 || banned.length > 0) && ` · 缺席 ${absent.length} 盟约、禁用 ${banned.length} 人`}
+            </p>
+          )}
+          <button type="button" disabled={!targets.length || busy} onClick={run} className="btn btn-primary h-10 w-full text-sm font-semibold disabled:opacity-40">{busy ? '计算中…' : !targets.length ? '请先选择目标盟约' : '计算阵容'}</button>
+        </div>
       </div>
 
-      <div className="min-w-0 space-y-3">
+      <div ref={resultRef} className="min-w-0 space-y-3" id="calc-result">
         {!res && <div className="rounded-[var(--r-lg)] bg-panel2 p-6 text-sm leading-relaxed text-muted"><p className="font-medium text-ink">还没算</p><p className="mt-1">左边选好目标盟约（第一个是主目标），需要的话勾上手里的干员，再点“计算阵容”。算法见 <Link href="/methodology/" className="lnk">方法说明</Link>。</p></div>}
         {res && (
           <>
@@ -348,7 +384,7 @@ function LineupView({ l, d, opName, bondMap, targets, season, strategy, conv }: 
   const bchip = bondChipFor(season, bondMap);
   const granted: string[] = m.grantedIds ?? [];
   return (
-    <div className="space-y-3">
+    <div className="space-y-3" data-lineup>
       <Box title="方案" right={!m.feasible ? <span className="flex flex-wrap items-center gap-1 text-xs text-warn">不可行：{m.missing.map((x) => <span key={x.bondId} className="inline-flex items-center gap-0.5">{bchip(x.bondId, { small: true })}差{x.missing}</span>)}</span> : <span className="text-xs text-accent">目标盟约全部激活</span>}>
         <div className="num mb-2 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-muted sm:grid-cols-4">
           <span>典型叠层/回合 <b className="text-ink">{m.stackTypical.toFixed(1)}</b></span>
