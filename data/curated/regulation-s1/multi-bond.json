@@ -4,8 +4,8 @@
   "from": "updates.json claims + raw/community/multi_bond/agy_archetypes.json (claude-sonnet-4-6, 2026-11-21)",
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
-   "noClaims": 63,
-   "bond": 24,
+   "noClaims": 62,
+   "bond": 26,
    "strategy": 11,
    "conversion": 1
   }
@@ -569,6 +569,10 @@
    "confidence": "D",
    "sources": [
     {
+     "sourceId": "src-skland-6502830",
+     "ref": "skland:6502830"
+    },
+    {
      "sourceId": "src-skland-6503695",
      "ref": "skimg2:6503695_0"
     },
@@ -587,10 +591,6 @@
     {
      "sourceId": "src-bili-BV1M1yrzfEZd",
      "ref": "biliasr:BV1M1yrzfEZd_0"
-    },
-    {
-     "sourceId": "src-skland-6502830",
-     "ref": "skland:6502830"
     }
    ]
   },
