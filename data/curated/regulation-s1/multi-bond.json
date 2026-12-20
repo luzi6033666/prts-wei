@@ -5,12 +5,348 @@
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
    "noClaims": 62,
-   "bond": 26,
    "strategy": 11,
+   "bond": 23,
    "conversion": 1
   }
  },
  "items": [
+  {
+   "id": "multi.skillful_swift_ursus.band_jesica",
+   "name": "迅捷灵巧乌萨斯",
+   "aliases": [
+    "迅灵乌"
+   ],
+   "bondIds": [
+    "bond.ursusShip",
+    "bond.swiftShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": "strat.band_jesica",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "迅捷灵巧乌萨斯强度不算最顶尖（正常发育结局约20%播报），优点是不抢精准叠层卡，能帮队友滤牌。",
+     "quote": "目前乌萨斯的强度无算是最顶尖的那一档,正常发育的话到结局一般就只有20%播报"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "ban",
+     "statement": "玩迅捷灵巧乌萨斯前需看ban位，华法琳和W最好不被ban。",
+     "quote": "打之前推荐看一下半位,华法琳和W最好不能备办"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "迅捷灵巧乌萨斯中W、奥尔佳和帕拉斯带1技能（W不切1技能会难叠层），其余干员默认配置且不需带外援。",
+     "quote": "W记得切成1技能,不然的话叠层会比较难受,阿尔加和帕拉斯带1技能,其余干员都是默认配置,不需要带外援"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "迅捷灵巧乌萨斯推荐选杰西卡策略（有寻呼模块较稳定），也可选择昆图斯、复奏、耶拉等泛用策略。",
+     "quote": "策略推荐大伙选杰西卡,杰西卡有寻乎模块,算是稳定的"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "使用杰西卡策略时，第一个寻呼机用来开3乌萨斯，后续尽量用来找核心卡。",
+     "quote": "第一个寻乎机可以用来开三乌萨斯,后续的尽量用来找核心卡"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "前三回合都卖人，第3回合悬赏尽量选3块钱的，第4回合即便卖人也要连升两本。",
+     "quote": "公式化操作就是前三回合都卖人,第三回合选上尽量选三块钱的,第四回合连升两本,就算是卖人也要上"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "第5回合开始找奥尔佳，找到即升4本，最迟第7回合升4本；找到华法琳或W可升5本，最迟第11回合升5本。",
+     "quote": "第五回合开始找奥尔佳,找到就升四本,找不到的话最迟第七回合升四本,找到华法琳或者W就可以考虑升五本,最迟第11回合升五本"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "5本开始碰缪尔赛思、魔王等叠层卡，手上卡基本合成金且无卡可碰后再升6本刷新找卡。",
+     "quote": "五本开始碰妙妙,魔王或者是其他叠层卡,如果手上的卡基本都合成金的,无卡可碰了,那么再升到六本刷清找卡"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "1-2本有啥抓啥，优先抓本家干员和镜匠，其次抓灵巧、迅捷叠层卡。",
+     "quote": "一到二本有啥抓啥,优先本家和近将,其次是灵巧迅捷叠层卡"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "镜匠前期很强，基本能单杀除投射车外的所有3块钱怪，有助选高价值悬赏滚雪球。",
+     "quote": "近将这卡挺强的,基本上可以单杀除了投射车以外的所有三块钱怪"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "3本不停留太久，主要找奥尔佳和开3乌萨斯；想转谢拉格可拿一张耶拉，有伊桑就抓。",
+     "quote": "三本不要停太久,主要找奥尔佳和开三乌萨斯,准备转谢拉格的话可以考虑拿一张耶拉,伊桑有就抓"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "4本主要找华法琳和W；转维多利亚可拿涤火杰西卡，缺战力可拿赫拉格，任何时候都不抓维伊。",
+     "quote": "四本主要找华法琳和W"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "华法琳需放在奥尔佳周围对着她；金华法琳和白华法琳可叠加，两个同稀有度不可叠加。",
+     "quote": "华法琳要放在奥尔佳周围对着他,金华法琳和白华法琳是可以叠加的,两个同系有度都不能叠加"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "5本卡优先级：佩佩＞阿米娅/M3/凛御银灰＞冻河＞隐德莱希，可围绕奥尔佳做叠层四合院。",
+     "quote": "5本卡佩佩大于阿米娅M3凌云银灰,大于洞和,大于尹德莱西,可以围绕奥尔佳做叠层四合院"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "利用增加叠层上限强化华法琳对奥尔佳的叠加效果；凛御银灰、阿米娅、M3任意情况可叠加，华法琳仅一金一白可叠加。",
+     "quote": "核心思路就是利用增加叠层上限的概念,强化华法琳给奥尔佳的特质"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "6本抓缪尔赛思、魔王、塔露拉、妮芙、引星棘刺、帕拉斯等叠层卡；转维多利亚或谢拉格可拿烛煌或锏。",
+     "quote": "6本卡,谬谬谬大鱼魔王,大鱼,塔露拉,尼弗,引星棘刺,帕拉斯等叠层卡。如果考虑转维多利亚或者谢拉格,可以适当拿一张竹黄或者简"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "前期先凑3乌萨斯2灵巧，中期开2迅捷叠层，最终至少3乌萨斯2迅捷2灵巧；乌萨斯层数靠塔露拉叠临时层数即可。",
+     "quote": "前期尽量凑齐三乌萨斯两灵巧,中期开二迅捷叠层"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "迅捷尽量叠到229层及以上，满229层可让所有干员在技能结束后满概率回复15点SP。",
+     "quote": "迅捷尽量大于等于229层,迅捷买229层就是所有干员在技能结束后满概率回15.SP"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "bond_opinion",
+     "statement": "对策隐藏boss或小体型boss带乌啾开2聚合；一般不开奥术，提上限转职优先级为谢拉格＞维多利亚＞乌萨斯。",
+     "quote": "对策隐藏剑或者小体型boss就带乌鸡和任意聚合干员开二聚合"
+    },
+    {
+     "postId": "biliasr:BV1YkULzzEA6_0",
+     "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-19",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "缺转职球可将寻呼机给协防干员找缪尔赛思；转职乌萨斯优先给佩佩、隐德莱希、帕拉斯，有塔露拉且准备转维多利亚可给烛煌。",
+     "quote": "缺转值球可以把寻呼机给协防干员找谬谬。万人转值乌塔斯优先给佩佩,尹德莱西,帕拉斯,有塔露拉并且准备转围的话可以给猪黄"
+    },
+    {
+     "postId": "skimg2:6564783_0",
+     "url": "https://www.skland.com/article?id=6564783",
+     "title": "【卫戍协议：规程】简单好上手！迅捷灵巧乌萨斯运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "迅灵乌适合不想抢空弦、雅雅等精准叠层卡的玩家；推荐杰西卡策略，最好不ban华法琳和1技能W，奥尔佳与帕拉斯带1技能。",
+     "quote": "不想和队友抢空弦雅雅等精准叠层卡的玩家"
+    },
+    {
+     "postId": "skimg2:6564417_0",
+     "url": "https://www.skland.com/article?id=6564417",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "迅灵乌前3回合全买人（3回合选3元悬赏），4回合连升2本，5回合找奥尔佳并升4本（最迟7回合），找华法琳/W升5本（最迟11回合），无卡可碰再升6本。",
+     "quote": "前3回合都买人，第3回合悬赏尽量选3块钱的，第4回合连升2本（卖人也要上），第5回合开始找奥尔佳，找到就升4本，找不到最迟第7回合升4本"
+    },
+    {
+     "postId": "skimg2:6564417_0",
+     "url": "https://www.skland.com/article?id=6564417",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "迅灵乌4本找华法琳（金白可叠加，同星不叠加）和W，任何时候不抓维伊；5本佩佩>阿米娅/M3/凛御银灰>冻河>隐德莱希，围绕奥尔佳或佩佩做叠层四合院。",
+     "quote": "4本主要找华法琳/W，华法琳要放在奥尔佳周围对着她，金华法琳和白华法琳可以叠加，两个同稀有度的不能叠加"
+    },
+    {
+     "postId": "skimg2:6564417_0",
+     "url": "https://www.skland.com/article?id=6564417",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "ban",
+     "statement": "6本缪缪>魔王>塔露拉等叠层卡；ban炎局寻呼机/电话/记录给烛煌必出其自身，ban卡局必出锏，任何局必出魔王；缺转职球6本后寻呼机给协防找缪缪。",
+     "quote": "ban炎局寻呼机/电话/人事部记录给烛煌必出她自己，同理ban卡局必出锏，任何情况必出魔王"
+    },
+    {
+     "postId": "skimg2:6564417_0",
+     "url": "https://www.skland.com/article?id=6564417",
+     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路一图流（图片 AI 转录）",
+     "author": "柠檬味的小小猪",
+     "date": "2026-12-16",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "mechanic",
+     "statement": "迅灵乌最终至少3乌萨斯2迅捷2灵巧（迅捷尽量≥229层，塔露拉临时乌萨斯够用），上限转职谢>维>乌，第1个寻呼机可开3乌萨斯，后续找核心卡。",
+     "quote": "第一个寻呼机可以用来开3乌萨斯，后续的尽量用来找核心卡"
+    },
+    {
+     "postId": "biliasr:BV1EFySzaEtx_0",
+     "url": "https://www.bilibili.com/video/BV1EFySzaEtx",
+     "title": "卫戍协议规程深度玩家，一千八百杯的体验感受与游玩心得，希望三天后重新更新的DLC能优化好一点（视频语音 AI 转写，第 1/2 段）",
+     "author": "晴空丶clear",
+     "date": "2026-11-26",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "乌萨斯不开6乌更简单，尤其是迅灵乌（迅捷灵巧乌）只需在4本对子找小皇帝即可启动，比依赖塔露拉的奥术乌更轻松。",
+     "quote": "不开6屋要比这个你开6屋啊,简单。尤其是逊宁屋啊。逊宁屋呢,要比奥树屋啊,精松简单。逊宁屋呢,你只需要4本找个小,4本对对子中找个小皇帝啊,就启动了"
+    },
+    {
+     "postId": "biliasr:BV1EFySzaEtx_0",
+     "url": "https://www.bilibili.com/video/BV1EFySzaEtx",
+     "title": "卫戍协议规程深度玩家，一千八百杯的体验感受与游玩心得，希望三天后重新更新的DLC能优化好一点（视频语音 AI 转写，第 1/2 段）",
+     "author": "晴空丶clear",
+     "date": "2026-11-26",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "迅灵乌核心输出为带1技能的奥尔佳，利用冻核被动在两张奥尔佳之间来回传递形成高额伤害循环。",
+     "quote": "虚拟屋呢,这个奥尔佳要带一技能,核心输出在奥尔佳身上。靠动核的那个,就是被动效果啊。在奥尔佳身上传来传去啊。两奥尔佳互相传来传去,就达成一个这个循环"
+    }
+   ],
+   "evidence": [
+    "迅捷灵巧乌萨斯：流派名包含迅捷、灵巧、乌萨斯三个盟约，帖子 [biliasr:BV1YkULzzEA6_0] 原文提到「开三乌萨斯」且「策略推荐大伙选杰西卡」（对应策略「集结指示」）。",
+    "迅灵乌：流派名缩写「迅灵乌」在 [biliasr:BV1EFySzaEtx_0] 中明确写为「迅捷灵巧乌」（对应「迅捷」「灵巧」「乌萨斯」），未提及使用的策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1YkULzzEA6",
+     "ref": "biliasr:BV1YkULzzEA6_0"
+    },
+    {
+     "sourceId": "src-skland-6564783",
+     "ref": "skimg2:6564783_0"
+    },
+    {
+     "sourceId": "src-skland-6564417",
+     "ref": "skimg2:6564417_0"
+    },
+    {
+     "sourceId": "src-bili-BV1EFySzaEtx",
+     "ref": "biliasr:BV1EFySzaEtx_0"
+    }
+   ]
+  },
   {
    "id": "multi.stead_victoria.band_jesica",
    "name": "坚守维多利亚",
@@ -3918,115 +4254,6 @@
     {
      "sourceId": "src-bili-BV1CdsS6LEks",
      "ref": "biliasr:BV1CdsS6LEks_0"
-    }
-   ]
-  },
-  {
-   "id": "multi.skillful_swift_ursus",
-   "name": "迅灵乌",
-   "aliases": [],
-   "bondIds": [
-    "bond.ursusShip",
-    "bond.swiftShip",
-    "bond.skillfulShip"
-   ],
-   "strategyId": null,
-   "conversions": [],
-   "claims": [
-    {
-     "postId": "skimg2:6564783_0",
-     "url": "https://www.skland.com/article?id=6564783",
-     "title": "【卫戍协议：规程】简单好上手！迅捷灵巧乌萨斯运营思路一图流（图片 AI 转录）",
-     "author": "柠檬味的小小猪",
-     "date": "2026-12-16",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "archetype",
-     "statement": "迅灵乌适合不想抢空弦、雅雅等精准叠层卡的玩家；推荐杰西卡策略，最好不ban华法琳和1技能W，奥尔佳与帕拉斯带1技能。",
-     "quote": "不想和队友抢空弦雅雅等精准叠层卡的玩家"
-    },
-    {
-     "postId": "skimg2:6564417_0",
-     "url": "https://www.skland.com/article?id=6564417",
-     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路一图流（图片 AI 转录）",
-     "author": "柠檬味的小小猪",
-     "date": "2026-12-16",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "timeline",
-     "statement": "迅灵乌前3回合全买人（3回合选3元悬赏），4回合连升2本，5回合找奥尔佳并升4本（最迟7回合），找华法琳/W升5本（最迟11回合），无卡可碰再升6本。",
-     "quote": "前3回合都买人，第3回合悬赏尽量选3块钱的，第4回合连升2本（卖人也要上），第5回合开始找奥尔佳，找到就升4本，找不到最迟第7回合升4本"
-    },
-    {
-     "postId": "skimg2:6564417_0",
-     "url": "https://www.skland.com/article?id=6564417",
-     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路一图流（图片 AI 转录）",
-     "author": "柠檬味的小小猪",
-     "date": "2026-12-16",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "operator_value",
-     "statement": "迅灵乌4本找华法琳（金白可叠加，同星不叠加）和W，任何时候不抓维伊；5本佩佩>阿米娅/M3/凛御银灰>冻河>隐德莱希，围绕奥尔佳或佩佩做叠层四合院。",
-     "quote": "4本主要找华法琳/W，华法琳要放在奥尔佳周围对着她，金华法琳和白华法琳可以叠加，两个同稀有度的不能叠加"
-    },
-    {
-     "postId": "skimg2:6564417_0",
-     "url": "https://www.skland.com/article?id=6564417",
-     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路一图流（图片 AI 转录）",
-     "author": "柠檬味的小小猪",
-     "date": "2026-12-16",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "ban",
-     "statement": "6本缪缪>魔王>塔露拉等叠层卡；ban炎局寻呼机/电话/记录给烛煌必出其自身，ban卡局必出锏，任何局必出魔王；缺转职球6本后寻呼机给协防找缪缪。",
-     "quote": "ban炎局寻呼机/电话/人事部记录给烛煌必出她自己，同理ban卡局必出锏，任何情况必出魔王"
-    },
-    {
-     "postId": "skimg2:6564417_0",
-     "url": "https://www.skland.com/article?id=6564417",
-     "title": "【卫戍协议：规程】轻松上手！迅捷灵巧乌萨斯运营思路一图流（图片 AI 转录）",
-     "author": "柠檬味的小小猪",
-     "date": "2026-12-16",
-     "platform": "森空岛（图片 AI 转录）",
-     "type": "mechanic",
-     "statement": "迅灵乌最终至少3乌萨斯2迅捷2灵巧（迅捷尽量≥229层，塔露拉临时乌萨斯够用），上限转职谢>维>乌，第1个寻呼机可开3乌萨斯，后续找核心卡。",
-     "quote": "第一个寻呼机可以用来开3乌萨斯，后续的尽量用来找核心卡"
-    },
-    {
-     "postId": "biliasr:BV1EFySzaEtx_0",
-     "url": "https://www.bilibili.com/video/BV1EFySzaEtx",
-     "title": "卫戍协议规程深度玩家，一千八百杯的体验感受与游玩心得，希望三天后重新更新的DLC能优化好一点（视频语音 AI 转写，第 1/2 段）",
-     "author": "晴空丶clear",
-     "date": "2026-11-26",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "archetype",
-     "statement": "乌萨斯不开6乌更简单，尤其是迅灵乌（迅捷灵巧乌）只需在4本对子找小皇帝即可启动，比依赖塔露拉的奥术乌更轻松。",
-     "quote": "不开6屋要比这个你开6屋啊,简单。尤其是逊宁屋啊。逊宁屋呢,要比奥树屋啊,精松简单。逊宁屋呢,你只需要4本找个小,4本对对子中找个小皇帝啊,就启动了"
-    },
-    {
-     "postId": "biliasr:BV1EFySzaEtx_0",
-     "url": "https://www.bilibili.com/video/BV1EFySzaEtx",
-     "title": "卫戍协议规程深度玩家，一千八百杯的体验感受与游玩心得，希望三天后重新更新的DLC能优化好一点（视频语音 AI 转写，第 1/2 段）",
-     "author": "晴空丶clear",
-     "date": "2026-11-26",
-     "platform": "B 站（视频语音 AI 转写）",
-     "type": "mechanic",
-     "statement": "迅灵乌核心输出为带1技能的奥尔佳，利用冻核被动在两张奥尔佳之间来回传递形成高额伤害循环。",
-     "quote": "虚拟屋呢,这个奥尔佳要带一技能,核心输出在奥尔佳身上。靠动核的那个,就是被动效果啊。在奥尔佳身上传来传去啊。两奥尔佳互相传来传去,就达成一个这个循环"
-    }
-   ],
-   "evidence": [
-    "迅灵乌：流派名缩写「迅灵乌」在 [biliasr:BV1EFySzaEtx_0] 中明确写为「迅捷灵巧乌」（对应「迅捷」「灵巧」「乌萨斯」），未提及使用的策略。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-skland-6564783",
-     "ref": "skimg2:6564783_0"
-    },
-    {
-     "sourceId": "src-skland-6564417",
-     "ref": "skimg2:6564417_0"
-    },
-    {
-     "sourceId": "src-bili-BV1EFySzaEtx",
-     "ref": "biliasr:BV1EFySzaEtx_0"
     }
    ]
   },
@@ -10257,6 +10484,67 @@
     {
      "sourceId": "src-bili-BV1x6y5z7EKy",
      "ref": "biliasr:BV1x6y5z7EKy_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_lethania_skillful",
+   "name": "灵巧奥术莱塔尼亚",
+   "aliases": [],
+   "bondIds": [
+    "bond.lethaniaShip",
+    "bond.skillfulShip",
+    "bond.arcaneShip"
+   ],
+   "strategyId": null,
+   "conversions": [
+    {
+     "op": "艾雅法拉",
+     "opId": "op.char_180_amgoat",
+     "bondId": "bond.kjeragShip",
+     "quote": "最后转谢的小羊和vvan伤害还挺高的",
+     "postId": "bili:BV1xtUHz5EP5"
+    },
+    {
+     "op": "薇薇安娜",
+     "opId": "op.char_4098_vvana",
+     "bondId": "bond.kjeragShip",
+     "quote": "最后转谢的小羊和vvan伤害还挺高的",
+     "postId": "bili:BV1xtUHz5EP5"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "bili:BV1xtUHz5EP5",
+     "url": "https://www.bilibili.com/video/BV1xtUHz5EP5",
+     "title": "【卫戍协议：规程】小贾队592莱塔尼亚165谢拉格164卡西米尔127灵巧124聚合25奥术 4人终极冰锁+假想敌：械",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-20",
+     "platform": "B 站",
+     "type": "archetype",
+     "statement": "新版莱塔尼亚可放弃精准改叠灵巧奥术，适合与固排一起玩时尝试。",
+     "quote": "新版莱放弃精准去叠灵巧奥术也还凑合"
+    },
+    {
+     "postId": "bili:BV1xtUHz5EP5",
+     "url": "https://www.bilibili.com/video/BV1xtUHz5EP5",
+     "title": "【卫戍协议：规程】小贾队592莱塔尼亚165谢拉格164卡西米尔127灵巧124聚合25奥术 4人终极冰锁+假想敌：械",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-20",
+     "platform": "B 站",
+     "type": "operator_value",
+     "statement": "莱塔尼亚体系中转谢拉格的艾雅法拉和薇薇安娜伤害较高；薇薇安娜应带Y模组和1技能，带Delta模组和3技能会偷吃灼燃爆条。",
+     "quote": "最后转谢的小羊和vvan伤害还挺高的，不过vvan不小心带成delta模组和3技能偷吃对面灼燃爆条了就是了，正常应该带y模组和1技能的"
+    }
+   ],
+   "evidence": [
+    "灵巧奥术莱塔尼亚：流派名包含灵巧、奥术、莱塔尼亚三个盟约，帖子 [bili:BV1xtUHz5EP5] 原文提到「新版莱放弃精准去叠灵巧奥术」，且原文未提及任何策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1xtUHz5EP5",
+     "ref": "bili:BV1xtUHz5EP5"
     }
    ]
   }
