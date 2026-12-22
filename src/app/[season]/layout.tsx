@@ -14,7 +14,11 @@ export async function generateMetadata({ params }: { params: Promise<{ season: s
   if (!isSeason(season)) return {};
   const s = getView(season).d.season;
   const tag = s.archive ? s.archive.label : '历史';
-  return s.isCurrent ? {} : { title: { template: `%s · ${s.name}（${tag}） · 卫戍协议研究所`, default: `${s.name}（${tag}）` } };
+  if (s.isCurrent) return {};
+  const title = { template: `%s · ${s.name}（${tag}） · 卫戍协议研究所`, default: `${s.name}（${tag}）` };
+  // An archived version is mostly the same text as the current one, and Bing showed its calculator instead of the current
+  // one (2026-12-23): readers can open it, search engines leave it out (src/app/sitemap.ts skips it too).
+  return s.archive ? { title, robots: { index: false, follow: true } } : { title };
 }
 
 export default async function SeasonLayout({ children, params }: { children: ReactNode; params: Promise<{ season: string }> }) {

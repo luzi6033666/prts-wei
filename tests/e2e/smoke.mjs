@@ -368,10 +368,12 @@ async function interactions(w, h, tag) {
   // archive version: banner, picker label, and a link to the same page in the current version
   await page.goto(BASE + '/regulation-s1-1108/bonds/sargonShip/', { waitUntil: 'networkidle' });
   if (!(await page.locator('#archive-banner').count())) fail(tag, 'archive', 'archive banner missing');
+  if (!(await page.locator('head meta[name="robots"]').getAttribute('content'))?.includes('noindex')) fail(tag, 'archive', 'archive page should be noindex');
   if ((await page.locator('#version-link').getAttribute('href')) !== '/regulation-s1/bonds/sargonShip/') fail(tag, 'archive', 'version link should keep the page');
   if (!(await page.locator('select[aria-label="切换赛季"] option[value="regulation-s1-1108"]').first().textContent())?.includes('12.02 调整前')) fail(tag, 'archive', 'picker label missing');
   await page.goto(BASE + '/regulation-s1/bonds/sargonShip/', { waitUntil: 'networkidle' });
   if (await page.locator('#archive-banner').count()) fail(tag, 'archive', 'banner shown on the current version');
+  if (await page.locator('head meta[name="robots"]').count()) fail(tag, 'archive', 'the current version must stay indexable');
   await page.goto(BASE + '/regulation-s1/', { waitUntil: 'networkidle' });
   const homePost = await page.locator('#home-updates a[href*="/guides/updates/"]').nth(1).getAttribute('href');
   if (!/\/guides\/updates\/(\d{4}-\d{2}-\d{2}|undated)\/#/.test(homePost ?? '')) fail(tag, 'updates', 'home post link should point into a day page: ' + homePost);

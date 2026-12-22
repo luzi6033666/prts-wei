@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const urls: MetadataRoute.Sitemap = ['/', '/search/', '/sources/', '/data-status/', '/methodology/'].map((p) => ({ url: BASE + p, priority: p === '/' ? 1 : 0.5 }));
   for (const s of seasonIds()) {
     const { d } = getView(s);
+    if (d.season.archive) continue;   // noindex, see [season]/layout.tsx
     const pr = s === current ? 0.8 : 0.3;
     for (const sec of SECTIONS) urls.push({ url: BASE + '/' + s + '/' + sec, priority: pr });
     for (const b of d.bonds) {
