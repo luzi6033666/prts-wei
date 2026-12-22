@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import ThemeToggle from './ThemeToggle';
+import { useGlide } from '@/lib/motion';
 
 export interface NavSeason { id: string; name: string; sequence: string | null; isCurrent: boolean; phase: string; label?: string }
 
@@ -16,7 +17,7 @@ const shortSeason = (name: string) => name.replace(/^卫戍协议\s*[·：:]\s*/
  *   开局   the season home (简报 → 大盟约 → 流派) and 挑指令
  *   攻略   engine guides, community archetypes, run guides, updates (player experience / engine output)
  *   图鉴   unpacked game data
- *   工具   calculator, combo scores, stacking ranking, relation graph, player-made tools
+ *   工具   calculator, manual lineup builder, combo scores, stacking ranking, relation graph, player-made tools
  */
 type Section = 'start' | 'guides' | 'wiki' | 'tools' | 'global';
 const PRIMARY: { key: Section; label: string; to: (s: string) => string }[] = [
@@ -30,14 +31,14 @@ const SECONDARY: Record<Section, [string, string][]> = {
   start: [['', '开局流程'], ['guides/ban', '挑指令']],
   guides: [['guides', '攻略中心'], ['guides/core-stacks', '大盟约叠什么'], ['guides/multi', '多盟约流派'], ['guides/run', '道中运营'], ['guides/community', '社区流派'], ['guides/updates', '攻略动态']],
   wiki: [['wiki', '总览'], ['bonds', '盟约'], ['operators', '干员'], ['strategies', '策略'], ['equipment', '装备'], ['diy', '自选干员'], ['enemies', '敌人'], ['maps', '地图'], ['events', '机变'], ['modes', '模式']],
-  tools: [['calculator', '阵容计算器'], ['guides/combos', '组合评分'], ['guides/stacking', '叠层排行'], ['graph', '关系图'], ['tools', '社区工具']],
+  tools: [['calculator', '阵容计算器'], ['builder', '手动配队'], ['guides/combos', '组合评分'], ['guides/stacking', '叠层排行'], ['graph', '关系图'], ['tools', '社区工具']],
   global: [],
 };
 const GLOBAL_LINKS: [string, string][] = [['/search/', '搜索'], ['/sources/', '来源'], ['/data-status/', '数据状态'], ['/methodology/', '方法']];
 // 'changes' (版本变化) belongs to 图鉴 but is reached from the overview and the notices, not the second row
 const WIKI_KEYS = new Set(['wiki', 'bonds', 'operators', 'strategies', 'equipment', 'enemies', 'maps', 'diy', 'events', 'modes', 'changes']);
 const START_SUBS = new Set(['', 'guides/ban']);
-const TOOL_SUBS = new Set(['calculator', 'guides/combos', 'guides/stacking', 'graph', 'tools']);
+const TOOL_SUBS = new Set(['calculator', 'builder', 'guides/combos', 'guides/stacking', 'graph', 'tools']);
 
 function SearchIcon() {
   return <svg viewBox="0 0 16 16" width={15} height={15} aria-hidden="true" className="shrink-0"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" strokeWidth={1.6} /><path d="M10.4 10.4 14 14" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" /></svg>;
@@ -96,7 +97,7 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
   const primCls = (active: boolean) => 'inline-flex h-8 items-center whitespace-nowrap rounded-[var(--r-md)] px-3 text-[14px] font-medium '
     + (active ? 'bg-panel2 text-ink' : 'text-muted hover:bg-panel2/60 hover:text-ink');
   const secCls = (active: boolean) => 'relative inline-flex h-10 items-center whitespace-nowrap px-3 text-[13.5px] '
-    + (active ? 'font-medium text-ink after:absolute after:inset-x-3 after:-bottom-px after:h-[2px] after:rounded-full after:bg-accent' : 'text-dim hover:text-ink');
+    + (active ? 'font-medium text-ink' : 'text-dim hover:text-ink');
   // in the bar on desktop; inside the menu on phones, where the bar has no room for it (switching seasons is rare)
   const seasonSelect = (
     <select
@@ -116,6 +117,8 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
       {p.label}
     </Link>
   ));
+
+  const secRow = useGlide<HTMLDivElement>('[data-ind]', path);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md supports-[backdrop-filter]:bg-bg/75">
@@ -150,8 +153,8 @@ export default function SiteNav({ seasons, current }: { seasons: NavSeason[]; cu
         <div className="mx-auto max-w-[1200px] px-4 md:px-8">
           <div className="flex flex-wrap items-center gap-1 border-b border-line py-2 lg:hidden">{primaryLinks}</div>
           <label className="flex items-center gap-2 border-b border-line py-2 text-xs text-dim lg:hidden">赛季{seasonSelect}</label>
-          <div className="-mx-3 flex flex-wrap items-center lg:flex-nowrap lg:overflow-x-auto">
-            {secondary.map((l) => <Link key={l.to} href={l.to} className={secCls(l.active)} aria-current={l.active ? 'page' : undefined} onClick={() => setOpen(false)}>{l.label}</Link>)}
+          <div ref={secRow} className="-mx-3 flex flex-wrap items-center lg:flex-nowrap lg:overflow-x-auto">
+            {secondary.map((l) => <Link key={l.to} href={l.to} className={secCls(l.active)} aria-current={l.active ? 'page' : undefined} onClick={() => setOpen(false)}>{l.label}{l.active && <span data-ind className="absolute inset-x-0 -bottom-px" aria-hidden="true"><span className="mx-3 block h-[2px] rounded-full bg-accent" /></span>}</Link>)}
           </div>
         </div>
       </nav>

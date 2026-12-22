@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { href } from '@/lib/format';
 import type { PairsFile } from '@/app/derived-data/[season]/[file]/route';
 import { BondChip } from './BondChip';
+import { Skeleton } from './feedback';
 import { FilterBar, Seg, Select } from './filters';
 
 const ORDER = ['S', 'A', 'conditional', 'B', 'C', 'not_recommended'];
@@ -46,7 +47,7 @@ export default function CombosBrowser({ season }: { season: string }) {
 
   const bonds = useMemo(() => (data ? Object.entries(data.bonds).sort((a, b) => (a[1].k === b[1].k ? 0 : a[1].k === 'core' ? -1 : 1)) : []), [data]);
   if (err) return <p className="text-sm text-warn">组合数据加载失败：{err}</p>;
-  if (!data) return <p className="text-sm text-muted">正在加载组合数据…</p>;
+  if (!data) return <Skeleton rows={8} h={96} cols="lg:grid-cols-2" label="正在加载组合数据" />;
 
   const chip = (id: string) => { const b = data.bonds[id]; return b ? <BondChip season={season} id={id} name={b.n} kind={b.k} /> : <span className="num">{id}</span>; };
   const withBond = (p: Pair) => (!bond || p.a === bond || p.b === bond) && (!moved || !!p.pg);
@@ -60,15 +61,15 @@ export default function CombosBrowser({ season }: { season: string }) {
 
   /** one pair; with a bond picked, the partner comes first and the picked bond is left out */
   const row = (p: Pair) => (
-    <li key={p.a + p.b} id={(p.a + '-' + p.b).replace(/\./g, '_')} className="rounded-[var(--r-lg)] border border-line bg-panel p-3 text-xs">
+    <li key={p.a + p.b} id={(p.a + '-' + p.b).replace(/\./g, '_')} className="rounded-[var(--r-lg)] border border-line bg-panel p-3 text-xs sm:p-3.5">
       <div className="flex flex-wrap items-center gap-2">
         {picked ? chip(p.a === bond ? p.b : p.a) : <>{chip(p.a)}<span className="text-muted">+</span>{chip(p.b)}</>}
         <span className={TONE[p.g] ?? 'tg'}>{data.grades[p.g]}</span>
-        <span className="num text-muted">评分 {p.s.toFixed(1)}</span>
+        <span className="num text-muted">评分 <b className="text-[13px] text-ink">{p.s.toFixed(1)}</b></span>
         {p.pg && data.update && <span className="text-[11px] text-dim" data-prev-grade={p.pg} title={p.ps !== undefined ? `${data.update}前评分 ${p.ps.toFixed(1)}` : undefined}>{was(p)}</span>}
         {!picked && <a href={href.bond(season, p.a) + '#analysis'} className="lnk ml-auto">核心盟约玩法 →</a>}
       </div>
-      {(p.r.length > 0 || p.c.length > 0) && <ul className="mt-2 list-disc space-y-0.5 pl-4 text-muted">{p.r.map((x, i) => <li key={i}>{x}</li>)}{p.c.map((x, i) => <li key={'c' + i} className="text-warn">{x}</li>)}</ul>}
+      {(p.r.length > 0 || p.c.length > 0) && <ul className="mt-2 space-y-1 text-[13px] leading-relaxed text-muted">{p.r.map((x, i) => <li key={i}>{x}</li>)}{p.c.map((x, i) => <li key={'c' + i} className="text-warn">{x}</li>)}</ul>}
       {(p.bd.length > 0 || p.l.length > 0 || p.x.length > 0) && (
         <details className="mt-2">
           <summary className="cursor-pointer text-muted hover:text-ink">评分明细与联动</summary>
@@ -96,14 +97,14 @@ export default function CombosBrowser({ season }: { season: string }) {
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="核心盟约">
           {bonds.filter(([, b]) => b.k === 'core').map(([id, b]) => (
             <button key={id} type="button" aria-pressed={bond === id} onClick={() => pick(bond === id ? '' : id)}
-              className={'rounded-[var(--r-md)] p-0.5 ' + (bond === id ? 'shadow-[0_0_0_2px_var(--color-accent)]' : 'opacity-90 hover:opacity-100')}>
+              className={'rounded-[var(--r-md)] p-0.5 ' + (bond === id ? 'shadow-[0_0_0_2px_var(--color-accent)]' : 'hover:opacity-80')}>
               <BondChip season={season} id={id} name={b.n} kind={b.k} link={false} />
             </button>
           ))}
         </div>
       </div>
       <FilterBar>
-        <Select label="盟约" value={bond} onChange={pick} options={[{ v: '', label: '不限' }, ...bonds.map(([id, b]) => ({ v: id, label: (b.k === 'core' ? '核心·' : '附加·') + b.n }))]} />
+        <Select label="盟约" value={bond} onChange={pick} options={[{ v: '', label: '不限' }, ...bonds.map(([id, b]) => ({ v: id, label: (b.k === 'core' ? '核心 ' : '附加 ') + b.n }))]} />
         <Seg label="分级" value={grade} onChange={setGrade} options={[{ v: '', label: '全部' }, ...ORDER.filter((g) => counts[g]).map((g) => ({ v: g, label: data.grades[g] + ' ' + counts[g] }))]} />
         {data.update && (nMoved > 0 || moved) && (
           <span id="combos-moved"><Seg label={data.update} value={moved ? 'moved' : ''} onChange={(v) => { setMoved(v === 'moved'); if (v === 'moved') setGrade(''); }}
@@ -113,7 +114,7 @@ export default function CombosBrowser({ season }: { season: string }) {
       {picked ? (
         <section className="mt-6" id="combos-partners">
           <h2 className="mb-3 flex flex-wrap items-baseline gap-x-2 text-base font-semibold">【{picked.n}】和谁搭 <span className="num text-xs font-normal text-dim">{list.length} 组，评分从高到低</span>{picked.k === 'core' && <a href={'/' + season + '/guides/bonds/' + encodeURIComponent(bond.slice(5)) + '/'} className="lnk ml-auto text-sm font-normal">【{picked.n}】完整玩法 →</a>}</h2>
-          {list.length > 0 && <ul className="grid items-start gap-2 lg:grid-cols-2">{[...list].sort((a, b) => b.s - a.s).slice(0, open.picked ? undefined : PAGE).map(row)}</ul>}
+          {list.length > 0 && <ul className="stag grid gap-2 lg:grid-cols-2">{[...list].sort((a, b) => b.s - a.s).slice(0, open.picked ? undefined : PAGE).map(row)}</ul>}
           {more('picked', list.length)}
         </section>
       ) : ORDER.map((g) => {
@@ -122,7 +123,7 @@ export default function CombosBrowser({ season }: { season: string }) {
         return (
           <section key={g} className="mt-8">
             <h2 className="mb-3 text-base font-semibold">{data.grades[g]} <span className="num text-xs font-normal text-dim">{rows.length} 组</span></h2>
-            <ul className="grid items-start gap-2 lg:grid-cols-2">{(open[g] ? rows : rows.slice(0, PAGE)).map(row)}</ul>
+            <ul className="stag grid gap-2 lg:grid-cols-2">{(open[g] ? rows : rows.slice(0, PAGE)).map(row)}</ul>
             {more(g, rows.length)}
           </section>
         );

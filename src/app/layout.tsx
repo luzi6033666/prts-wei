@@ -7,6 +7,7 @@ import './globals.css';
 const mono = localFont({ src: [{ path: './fonts/jetbrains-mono-400.woff2', weight: '400' }, { path: './fonts/jetbrains-mono-600.woff2', weight: '600' }], variable: '--font-mono-face', display: 'swap' });
 import SiteNav from '@/components/SiteNav';
 import HashOpen from '@/components/HashOpen';
+import Motion from '@/components/Motion';
 import RunBar from '@/components/RunBar';
 import ReportLink from '@/components/ReportLink';
 import { REPO } from '@/lib/site';
@@ -27,8 +28,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="zh-CN" className={mono.variable} suppressHydrationWarning>
       <head>
-        {/* apply a stored theme before first paint (no flash); with none stored the system setting applies */}
-        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('pl-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}" }} />
+        {/* apply a stored theme before first paint (no flash); with none stored the system setting applies. Also the notice the visitor closed (SeasonNotice) */}
+        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('pl-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var n=localStorage.getItem('pl-notice');if(n)document.documentElement.dataset.notice=n}catch(e){}" }} />
       </head>
       <body>
         <BondColorStyle />
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </footer>
         <RunBar seasons={seasons.map((s) => s.id)} current={idx.current} />
         <HashOpen />
+        <Motion />
       </body>
     </html>
   );

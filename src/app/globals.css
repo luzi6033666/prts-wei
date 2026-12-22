@@ -115,10 +115,13 @@ html.theming, html.theming * { transition: background-color 0.2s, color 0.2s, bo
   h1 { font-weight: 650; letter-spacing: -0.01em; }
   h2, h3 { font-weight: 620; }
   :where(main, header, footer) :where(.border) { border-radius: var(--r-sm); }
-  :where(input, select, textarea) { accent-color: var(--color-accent); border-radius: var(--r-md); }
+  /* plain selectors: Tailwind's reset sets border-radius: 0 on form controls and would outrank :where() */
+  button, input:not([type="checkbox"]):not([type="radio"]), select, textarea { border-radius: var(--r-md); }
+  :where(input, select, textarea) { accent-color: var(--color-accent); }
   :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) { border-color: var(--color-field); }
-  :where(button) { border-radius: var(--r-md); }
-  :where(button, a, .chip, .frame-hover, .bchip) { transition: color 0.14s var(--ease), background-color 0.14s var(--ease), border-color 0.14s var(--ease), box-shadow 0.14s var(--ease), transform 0.14s var(--ease); }
+  :where(button, a, .chip, .frame-hover, .bchip) { transition: color 0.14s var(--ease), background-color 0.14s var(--ease), border-color 0.14s var(--ease), box-shadow 0.14s var(--ease), transform 0.18s var(--ease), scale 0.12s var(--ease), opacity 0.14s var(--ease); }
+  :where(button:not(:disabled), .btn, a.chip, a.bchip):active { scale: 0.96; }
+  :where(.w-full):is(button, .btn):active { scale: 0.99; }
   :where(input, select, textarea):focus-visible { outline: 2px solid color-mix(in srgb, var(--color-accent) 45%, transparent); outline-offset: 1px; }
   details > summary { cursor: pointer; }
 }
@@ -135,7 +138,8 @@ html.theming, html.theming * { transition: background-color 0.2s, color 0.2s, bo
 .frame { position: relative; min-width: 0; border: 1px solid var(--color-line); border-radius: var(--r-lg); background: var(--color-panel); }
 .frame > * { border-radius: calc(var(--r-lg) - 1px); }
 main section, main aside, .grid > * { min-width: 0; }
-.frame.frame-hover:hover { border-color: var(--color-line2); box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+.frame.frame-hover:hover { border-color: var(--color-line2); box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+.frame.frame-hover:active { transform: none; }
 .frame.frame-hover:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
 @layer components {
@@ -237,12 +241,60 @@ main section, main aside, .grid > * { min-width: 0; }
   /* buttons: .btn (secondary) and .btn-primary */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 2rem; border: 1px solid var(--color-line2); border-radius: var(--r-md); background: var(--color-panel); padding: 0 0.85rem; font-size: 0.875rem; font-weight: 500; color: var(--color-ink); }
   .btn:hover { border-color: var(--color-field); }
+  /* small text button inside a panel (清空、换回我的列表…) */
+  .mini { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 1.625rem; border: 1px solid var(--color-line2); border-radius: var(--r-sm); background: var(--color-panel); padding: 0 0.5rem; font-size: 0.75rem; color: var(--color-muted); }
+  .mini:hover { border-color: var(--color-field); color: var(--color-ink); }
   .btn-primary { border-color: var(--color-accent); background: var(--color-accent); color: var(--on-signal); }
   .btn-primary:hover { border-color: color-mix(in srgb, var(--color-accent) 85%, var(--color-ink)); background: color-mix(in srgb, var(--color-accent) 88%, var(--color-ink)); }
   .eyebrow { font-size: 0.8125rem; font-weight: 500; color: var(--color-dim); }
 }
 
 .tabpanel[hidden] { display: none; }
+
+/* ---- motion (DESIGN.md §6): opacity and transform only, off under prefers-reduced-motion ----
+   html[data-live] is set by Motion.tsx half a second after load, so nothing here runs on the first paint. */
+.skel { background: var(--color-panel2); }
+@media (prefers-reduced-motion: no-preference) {
+  /* full page loads: the old page fades out, the new one up; the header and the 本局 bar stay put */
+  @view-transition { navigation: auto; }
+  body > header { view-transition-name: site-header; }
+  #run-bar { view-transition-name: run-bar; }
+  ::view-transition-group(*) { animation-duration: 0.18s; }
+  ::view-transition-old(root) { animation: vt-out 0.09s ease-out both; }
+  ::view-transition-new(root) { animation: vt-in 0.2s var(--ease) both; }
+
+  /* below the first screen, until it scrolls into view (class set and removed by Motion.tsx) */
+  .rv { opacity: 0; }
+
+  /* things that appear while the page is open: list items after a filter, panels, results */
+  .stag > *, .enter, .rise, .tabpanel, #run-panel { transition: opacity 0.24s var(--ease), translate 0.24s var(--ease); }
+  #run-bar, #run-ended { transition: translate 0.24s var(--ease); }
+  .stag > :nth-child(2) { transition-delay: 25ms; }
+  .stag > :nth-child(3) { transition-delay: 50ms; }
+  .stag > :nth-child(4) { transition-delay: 75ms; }
+  .stag > :nth-child(5) { transition-delay: 0.1s; }
+  .stag > :nth-child(6) { transition-delay: 125ms; }
+  .stag > :nth-child(n + 7) { transition-delay: 0.15s; }
+  .stag > :nth-child(n + 25) { transition: none; }
+  @starting-style {
+    html[data-live] :is(.stag > *, .enter, .rise, .tabpanel, #run-panel) { opacity: 0; translate: 0 8px; }
+    html[data-live] :is(#run-bar, #run-ended) { translate: 0 100%; }
+  }
+  details::details-content { opacity: 0; transition: opacity 0.2s var(--ease); }
+  details[open]::details-content { opacity: 1; }
+
+  .pop { animation: pop 0.24s var(--ease) both; }
+  .skel { animation: skel 1.2s ease-in-out infinite alternate; }
+  .busy-bar > i { animation: busy 1.1s var(--ease) infinite; }
+}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.7); } }
+@keyframes skel { from { opacity: 1; } to { opacity: 0.45; } }
+@keyframes busy { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+/* indeterminate progress: a bar that slides along a track */
+.busy-bar { display: block; height: 3px; overflow: hidden; border-radius: 999px; background: var(--color-panel2); }
+.busy-bar > i { display: block; width: 30%; height: 100%; border-radius: 999px; background: var(--color-accent); }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
 
 /* callouts written in page markup as “border-l-2 + tinted ground” (v2). Most are provenance notes that repeat what the

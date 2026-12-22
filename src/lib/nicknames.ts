@@ -43,3 +43,15 @@ export function resolveNickname(idx: NickIndex, q: string): NickHit | null {
   const a = idx.aliases.get(k);
   return a ? { entityIds: a.ids, via: 'alias', note: a.note } : null;
 }
+
+/**
+ * A name's search key, built on the server (keywords.ts): “正式名|别名…#|quanpin|initials…”, all normalised. One string per row
+ * keeps the page small, and every list, the calculator and the ban fields match a name the same way the site search does.
+ */
+export function hitKw(kw: string | null | undefined, q: string): boolean {
+  const nq = normName(q);
+  if (!nq) return true;
+  const [names, py = ''] = (kw ?? '').split('#');
+  // pinyin counts from the start of a name only (“yh” finds 银灰, not every name with those letters inside), two letters up
+  return names.includes(nq) || (/^[a-z]{2,}$/.test(nq) && py.includes('|' + nq));
+}

@@ -1,12 +1,13 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { PROF_NAME, PROF_ORDER } from '@/lib/format';
-import { normName } from '@/lib/nicknames';
+import { hitKw } from '@/lib/nicknames';
 import { BondChip } from './BondChip';
-import { Seg, Select, StickyFilters } from './filters';
+import { Seg, Select, StickyFilters, useFilters } from './filters';
 import { ProfIcon, ProfLabel } from './ProfIcon';
 
 export interface DiyRow {
+  /** search key, see hitKw */ kw: string;
   id: string; charId: string; name: string; en: string | null; prof: string; profName: string | null; position: string | null;
   bondIds: string[]; altBondIds: string[] | null; via: 'faction' | 'fallback'; system: boolean; nick: string[];
   powers: string; community: 'match' | 'split' | 'mismatch' | 'not-listed'; communityNote?: string; prts: boolean;
@@ -15,18 +16,16 @@ export interface DiyBond { id: string; name: string; kind: string }
 
 const POS: Record<string, string> = { MELEE: '近战', RANGED: '远程' };
 
-/** 自选候选：按盟约分组；搜索匹配正式名、英文代号与社区昵称（昵称规则同 nicknames.ts）。 */
+/** 自选候选：按盟约分组；搜索匹配正式名、英文代号、社区昵称和拼音（hitKw）。 */
 export default function DiyBrowser({ season, rows, bonds }: { season: string; rows: DiyRow[]; bonds: DiyBond[] }) {
-  const [q, setQ] = useState('');
-  const [prof, setProf] = useState('');
-  const [bond, setBond] = useState('');
-  const [only, setOnly] = useState<'all' | 'disputed' | 'system'>('all');
+  const [f, set, clear] = useFilters({ q: '', prof: '', bond: '', only: 'all' }, (k, v) => (
+    k === 'prof' ? rows.some((r) => r.prof === v) : k === 'only' ? v === 'disputed' || v === 'system' : rows.some((r) => r.bondIds.includes(String(v)))));
+  const { q, prof, bond, only } = f;
   const bmap = useMemo(() => new Map(bonds.map((b) => [b.id, b])), [bonds]);
   const profs = PROF_ORDER.filter((p) => rows.some((r) => r.prof === p));
-  const nq = normName(q);
   const list = rows.filter((r) => (!prof || r.prof === prof) && (!bond || r.bondIds.includes(bond))
     && (only === 'all' || (only === 'disputed' ? !!r.altBondIds : r.system))
-    && (!nq || normName(r.name).includes(nq) || normName(r.en).includes(nq) || r.nick.some((n) => normName(n).includes(nq))));
+    && hitKw(r.kw, q));
   const groups = useMemo(() => {
     const m = new Map<string, DiyRow[]>();
     for (const r of list) for (const b of r.bondIds) m.set(b, [...(m.get(b) ?? []), r]);
@@ -36,13 +35,12 @@ export default function DiyBrowser({ season, rows, bonds }: { season: string; ro
   const chip = (id: string) => { const b = bmap.get(id); return b ? <BondChip key={id} season={season} id={id} name={b.name} kind={b.kind} /> : <span key={id} className="num">{id}</span>; };
 
   const active = [prof, bond, only !== 'all'].filter(Boolean).length;
-  const clear = () => { setProf(''); setBond(''); setOnly('all'); };
   return (
     <div>
-      <StickyFilters id="diy-filters" q={q} onQ={setQ} placeholder="干员名 / 英文代号 / 昵称（如 火陈、推王）" label="搜索自选干员" active={active} onClear={clear} n={list.length} total={rows.length}>
-        <Seg label="职业" value={prof} onChange={setProf} options={[{ v: '', label: '全部' }, ...profs.map((p) => ({ v: p, label: <span className="inline-flex items-center gap-1"><ProfIcon prof={p} size={12} />{PROF_NAME[p] ?? p}</span> }))]} />
-        <Select label="盟约" value={bond} onChange={setBond} options={[{ v: '', label: '全部' }, ...bondOpts]} />
-        <Seg label="只看" value={only} onChange={setOnly} options={[{ v: 'all', label: '全部' }, { v: 'disputed', label: '盟约存疑', title: '两种阵营匹配写法结果不同' }, { v: 'system', label: '系统特派', title: '系统提供，不用自己持有' }]} />
+      <StickyFilters id="diy-filters" q={q} onQ={set('q')} placeholder="干员名、外号（火陈、推王）或拼音" label="搜索自选干员" active={active} onClear={() => clear()} n={list.length} total={rows.length}>
+        <Seg label="职业" value={prof} onChange={set('prof')} options={[{ v: '', label: '全部' }, ...profs.map((p) => ({ v: p, label: <span className="inline-flex items-center gap-1"><ProfIcon prof={p} size={12} />{PROF_NAME[p] ?? p}</span> }))]} />
+        <Select label="盟约" value={bond} onChange={set('bond')} options={[{ v: '', label: '全部' }, ...bondOpts]} />
+        <Seg label="只看" value={only} onChange={set('only')} options={[{ v: 'all', label: '全部' }, { v: 'disputed', label: '盟约存疑', title: '两种阵营匹配写法结果不同' }, { v: 'system', label: '系统特派', title: '系统提供，不用自己持有' }]} />
       </StickyFilters>
       {groups.length === 0 && <p className="mt-4 text-sm text-muted">没有匹配的候选。</p>}
       {groups.map(([b, rs]) => (

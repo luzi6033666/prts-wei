@@ -3,7 +3,7 @@ import path from 'node:path';
 import { seasonMeta } from '@/lib/pageMeta';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { getIndex } from '@/lib/data';
+import { getIndex, loadDiy } from '@/lib/data';
 import { loadDerived } from '@/lib/derived';
 import { getView, latestVerifiedAt, seasonParams, seasonUnpackSources } from '@/lib/view';
 import { DATE_LABEL, DATE_ORDER, fmtDate, href } from '@/lib/format';
@@ -32,26 +32,23 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const core = d.bonds.filter((b) => b.kind === 'core');
   const add = d.bonds.filter((b) => b.kind === 'additional');
 
-  // 计数只取 getView().d 中可核实、口径唯一的数组长度，与既有 6 项一致（不猜测数字）：
-  // 地图 = d.maps.length，仅收录 maps.json 的赛季有值，否则回退 null →「数据页」，避免误显示「0 项」。
-  // 自选（d 无 diy 字段，另由 loadDiy 加载且落地页含 D 级社区语料）、敌人（领袖/特训/悬赏多种口径，无单一条目数）、
-  // 关系图（派生关系视图，无条目数）保持「数据页」。
-  const areas: [string, string, number | null][] = [
-    ['盟约', 'bonds', d.bonds.length],
-    ['干员', 'operators', d.operators.length],
-    ['自选', 'diy', null],
-    ['策略', 'strategies', d.strategies.length],
-    ['装备', 'equipment', d.equipment.length],
-    ['机变', 'events', d.events.length],
-    ['敌人', 'enemies', null],
-    ['地图', 'maps', d.maps?.length || null],
-    ['模式', 'modes', d.modes.length],
-    ['关系图', 'graph', null],
+  // every count is the length of the list the page itself shows; null = the season has no such list (the page says so)
+  const diy = loadDiy(season);
+  const areas: [string, string, number | null, string, string][] = [
+    ['盟约', 'bonds', d.bonds.length, '个', '激活人数、效果和成员'],
+    ['干员', 'operators', d.operators.length, '名', '特质、叠层和所属盟约'],
+    ['自选干员', 'diy', diy?.candidates.length ?? null, '名候选', '能放进自选槽位的 6★'],
+    ['策略', 'strategies', d.strategies.length, '个', '效果和关联的盟约'],
+    ['装备', 'equipment', d.equipment.length, '件', '效果、融合和转职'],
+    ['敌人', 'enemies', d.bosses?.length || null, '名领袖', '另有特训敌人和悬赏'],
+    ['地图', 'maps', d.maps?.length || null, '张', '场地画面、装置和出怪'],
+    ['机变', 'events', d.events.length, '条', '每条的选项和结果'],
+    ['模式', 'modes', d.modes.length, '个', '盟约池、商店和回合'],
     // an in-season update with an archived earlier version: what changed (scripts/build/season_diff.py --auto)
-    ...(fs.existsSync(path.join(process.cwd(), 'data', 'derived', season, 'changes.json')) ? [['版本变化', 'changes', null] as [string, string, number | null]] : []),
+    ...(fs.existsSync(path.join(process.cwd(), 'data', 'derived', season, 'changes.json')) ? [['版本变化', 'changes', null, '', '这次调整改了哪些数值'] as [string, string, number | null, string, string]] : []),
   ];
 
-  // a few of the game's own pictures per area (none where the game has none: 机变, 模式, 关系图, 自选)
+  // a few of the game's own pictures per area (none where the game has none: 机变, 模式, 自选)
   const firstWith = (kind: 'op' | 'strat' | 'equip', ids: string[]) => ids.filter((id) => assetPath(season, kind, id)).slice(0, 3);
   const thumbs = (kind: 'op' | 'strat' | 'equip' | 'enemy', ids: string[]) => ids.map((id) => <Thumb key={id} season={season} kind={kind} id={id} size={24} className="rounded-[4px] ring-2 ring-[var(--color-panel)]" />);
   const preview: Record<string, ReactNode> = {
@@ -74,14 +71,15 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const grid = (
     <Section title="全部图鉴" code="01" note="点开看每条的来源">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-        {areas.map(([label, key, count]) => (
+        {areas.map(([label, key, count, unit, what]) => (
           <Link key={key} href={'/' + season + '/' + key + '/'} className="frame frame-hover cut block">
             <div className="cut flex h-full flex-col gap-1 bg-panel p-3">
               <div className="flex h-6 items-center justify-between gap-2">
                 <span className="text-sm font-medium">{label}</span>
                 {preview[key] && <span className="flex -space-x-1.5" aria-hidden="true">{preview[key]}</span>}
               </div>
-              <div className="text-xs text-muted">{count != null ? <><span className="num text-ink">{count}</span> 项</> : <span className="text-dim">数据页</span>}</div>
+              {count != null && <div className="text-xs text-muted"><b className="num text-[17px] font-semibold text-ink">{count}</b> {unit}</div>}
+              <div className="mt-auto text-xs text-dim">{what}</div>
             </div>
           </Link>
         ))}
@@ -116,7 +114,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             <a key={b.id} href={href.bond(season, b.id)} className="frame frame-hover cut block">
               <div className="cut flex h-full items-center gap-2 bg-panel p-2">
                 <BondBlock id={b.id} name={b.name} kind={b.kind} size={32} />
-                <div className="min-w-0"><div className="truncate text-sm">{b.name}</div><div className="num text-[11px] text-muted">{b.activation.count} 人 · {b.memberIds.length} 成员</div></div>
+                <div className="min-w-0"><div className="truncate text-sm">{b.name}</div><div className="num text-[11px] text-muted">{b.activation.count} 人激活，{b.memberIds.length} 名成员</div></div>
               </div>
             </a>
           ))}

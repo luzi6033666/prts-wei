@@ -1,7 +1,7 @@
-import { pinyin } from 'pinyin-pro';
 import { buildSearchIndex } from '@/lib/search';
 import { assetPath } from '@/lib/assets';
 import { loadCurated, loadDiy } from '@/lib/data';
+import { namePinyin as py } from '@/lib/keywords';
 import { aliasesByEntity } from '@/lib/nicknames';
 import type { AliasFile } from '@/lib/schema';
 import { getView, seasonIds } from '@/lib/view';
@@ -15,14 +15,6 @@ export const dynamic = 'force-static';
 export const dynamicParams = false;
 export function generateStaticParams() {
   return seasonIds().map((s) => ({ file: s + '.json' }));
-}
-
-/** Chinese characters of the name only (English appellations and punctuation dropped). */
-function py(name: string): { py: string; pi: string } | null {
-  const zh = name.replace(/[^\u4e00-\u9fff]/g, '');
-  if (!zh) return null;
-  const syl = pinyin(zh, { toneType: 'none', type: 'array', v: true }).map((x) => x.toLowerCase());
-  return { py: syl.join(''), pi: syl.map((x) => x[0]).join('') };
 }
 
 export async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {

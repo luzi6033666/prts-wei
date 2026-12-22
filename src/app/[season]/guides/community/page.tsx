@@ -7,11 +7,12 @@ import { loadCommunity, GroundedList, communityHref } from '@/components/analysi
 import { names } from '@/components/analysis/common';
 import { loadCurated } from '@/lib/data';
 import type { Guide } from '@/components/analysis/GuideArticle';
+import { kwOf } from '@/lib/keywords';
 import { assetPath } from '@/lib/assets';
 import { getView } from '@/lib/view';
 import { blocksOf, eraOf } from '@/lib/versions';
 import { eraOfItem, updateLabel } from '@/lib/eras';
-import { loadUpdates } from '@/lib/research';
+import { loadRunGuides, loadUpdates } from '@/lib/research';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -42,10 +43,13 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const strat = new Map(getView(season).d.strategies.map((x) => [x.id, x]));
   const S = getView(season).d.season;
   const seasonFrom = (blocksOf(S)[0]?.from ?? S.dates.actualOpen?.value ?? '').slice(0, 10);
+  const runs = new Map((loadRunGuides(season)?.archetypes ?? []).map((a) => [a.archetypeId, a]));
+  const lineupOf = (id: string) => (runs.get(id)?.finalLineup?.operators ?? []).flatMap((name) => { const op = runs.get(id)?.opRefs?.[name]?.id; return op ? [{ id: op, name }] : []; });
   const rows: CommunityRow[] = (c?.items ?? []).map((it) => {
     const b = bondsOf(it);
     const g = guides.get(it.id);
     return {
+      kw: kwOf(it.name, ...it.aliases, ...b.ids.map((x) => bondName.get(x)?.name), ...it.strategies.map((x) => (x.id ? strat.get(x.id)?.name : null))), ops: lineupOf(it.id),
       id: it.id, href: communityHref(season, it.id), name: it.name, aliases: it.aliases,
       guide: g ? (g.completeness === 'partial' ? 'partial' : 'guide') : null,
       strategies: it.strategies.filter((x) => x.id && strat.has(x.id)).map((x) => ({ id: x.id!, name: strat.get(x.id!)!.name, img: assetPath(season, 'strat', x.id!) })),

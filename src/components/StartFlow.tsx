@@ -7,6 +7,7 @@ import { ImpactLine, VersionChip, type ChipEra } from './VersionChip';
 import { onRun, queryOf, readRun, saveBrief, startQuery, type RunPin } from '@/lib/run';
 import { pinOfArchetype, pinOfFresh } from '@/lib/pinOf';
 import { RunPinButton } from './RunPinButton';
+import { hitKw } from '@/lib/nicknames';
 import type { Brief, BriefLeader, BriefMap, BriefOp, StartData, StartArchetype, StartFresh, StartStrat } from '@/lib/start';
 
 /**
@@ -149,7 +150,7 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
   // banned operators, matched in the archetypes' lineups by name or nickname
   const bannedNames = useMemo(() => new Set([...opBan].flatMap((id) => { const o = opOf.get(id); return o ? [o.name, ...o.nick].map(norm) : []; })), [opBan, opOf]);
   const nq = norm(q);
-  const hits = nq ? brief.ops.filter((o) => !opBan.has(o.id) && (norm(o.name).includes(nq) || o.nick.some((n) => norm(n).includes(nq)))).slice(0, 8) : [];
+  const hits = nq ? brief.ops.filter((o) => !opBan.has(o.id) && hitKw(o.kw, q)).slice(0, 8) : [];
   const addOp = (o: BriefOp) => { toggleIn(setOpBan, o.id); setQ(''); };
 
   // archetypes of a core bond: those not touched by the briefing first, then by number of sources
@@ -263,7 +264,7 @@ export default function StartFlow({ season, data, brief, faces = {} }: { season:
           </Row>
           <Row label="禁用干员">
             <div className="relative">
-              <input id="sf-op-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="输入干员名或外号"
+              <input id="sf-op-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="干员名、外号或拼音首字母"
                 onKeyDown={(e) => { if (e.key === 'Enter' && hits[0]) { e.preventDefault(); addOp(hits[0]); } }}
                 className="h-8 w-full rounded-[var(--r-md)] border border-field bg-panel px-2.5 text-[13px] text-ink outline-none focus:border-accent sm:w-72" />
               {hits.length > 0 && (

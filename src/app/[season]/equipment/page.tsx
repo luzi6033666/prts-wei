@@ -1,3 +1,4 @@
+import { seasonKw } from '@/lib/keywords';
 import { assetPath } from '@/lib/assets';
 import { seasonMeta } from '@/lib/pageMeta';
 import EquipmentBrowser, { type EquipRow } from '@/components/EquipmentBrowser';
@@ -11,8 +12,9 @@ export const generateMetadata = seasonMeta('装备图鉴', ({ d }, name) => `${n
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;
   const { d, r } = getView(season);
+  const kw = seasonKw(season);
   const rows: EquipRow[] = [...d.equipment].sort((a, b) => a.tier - b.tier).map((e) => ({
-    id: e.id, name: e.name, tier: e.tier, price: e.price, base: e.effect.base, adv: e.effect.advanced, theme: e.themeBondId,
+    kw: kw(e.id, e.name), id: e.id, name: e.name, tier: e.tier, price: e.price, base: e.effect.base, adv: e.effect.advanced, theme: e.themeBondId,
     fuse: !!(e.fuse && (e.fuse.with || e.fuse.result)), producers: r.equipOperators.get(e.id)?.length ?? 0, hidden: !!e.hideInShop,
     img: assetPath(season, 'equip', e.id),
   }));

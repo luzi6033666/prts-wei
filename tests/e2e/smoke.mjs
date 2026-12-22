@@ -49,6 +49,7 @@ const PAGES = [
   '/regulation-s1/guides/ban/',
   '/regulation-s1/guides/run/', '/regulation-s1/guides/run/018/', '/regulation-s1/guides/run/010/', '/regulation-s1/guides/core-stacks/',
   '/regulation-s1/bonds/egirShip/', '/regulation-s1/guides/bonds/egirShip/', '/regulation-s1/guides/bonds/kazimierzShip/', '/alliance-1/guides/run/', '/alliance-1/guides/core-stacks/', '/regulation-s1/guides/updates/', '/alliance-1/guides/updates/', '/regulation-s1/guides/multi/', '/alliance-1/guides/multi/', '/regulation-s1/equipment/trap_1073_acarm073/', '/regulation-s1/equipment/trap_1040_acarm040/', '/regulation-s1/strategies/', '/regulation-s1/equipment/', '/regulation-s1/bonds/yanShip/', '/regulation-s1-1108/', '/regulation-s1-1108/bonds/sargonShip/', '/regulation-s1-1108/guides/', '/regulation-s1-1108/guides/multi/', '/regulation-s1/changes/',
+  '/regulation-s1/builder/', '/alliance-2/builder/', '/regulation-s1/tools/', '/regulation-s1/calculator/',
 ];
 
 const { chromium } = await loadPlaywright();
@@ -619,9 +620,81 @@ async function breakpoint(w) {
   }
   await ctx.close();
 }
+// 手动配队, name matching, filters kept in the URL, lists ordered by this run, and motion that never hides content
+async function phase32(w, h, tag) {
+  const R = BASE + '/regulation-s1/';
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, permissions: ['clipboard-read', 'clipboard-write'] });
+  const page = await ctx.newPage();
+  const errs = [];
+  page.on('pageerror', (e) => errs.push(e.message));
+  await page.goto(R + 'builder/', { waitUntil: 'networkidle' });
+  const pool = page.locator('#builder-pool button');
+  await page.getByPlaceholder('干员名、外号、拼音或盟约').fill('阿戈尔');
+  for (let i = 0; i < 3; i++) await pool.nth(i).click();
+  if ((await page.locator('#builder-board [data-unit]').count()) !== 3) fail(tag, 'builder', 'three clicks did not put three operators on the board');
+  if (!(await page.locator('#builder-bonds [data-bond="bond.egirShip"][data-active]').count())) fail(tag, 'builder', 'three 阿戈尔 members do not activate 阿戈尔');
+  const tip = page.locator('#builder-tips [data-tip]').first();
+  if (!(await tip.count())) fail(tag, 'builder', 'no suggestion'); else { await tip.click(); if ((await page.locator('#builder-board [data-unit]').count()) !== 4) fail(tag, 'builder', 'suggestion not added'); }
+  await page.locator('#builder-undo').click();
+  const link = page.url();
+  if ((new URL(link).searchParams.get('on') ?? '').split(',').length !== 3) fail(tag, 'builder', 'link does not hold the board: ' + link);
+  await page.locator('#builder-copy').click();
+  if ((await page.evaluate(() => navigator.clipboard.readText())) !== link.replace(/%2C/g, ',')) fail(tag, 'builder', 'copied link differs from the address');
+  await page.getByLabel('阵容名字').fill('测试');
+  await page.locator('#builder-save').click();
+  await page.locator('#builder-clear').click();
+  if (new URL(page.url()).search) fail(tag, 'builder', 'cleared board still in the link');
+  await page.locator('#builder-saved button').first().click();
+  if ((await page.locator('#builder-board [data-unit]').count()) !== 3) fail(tag, 'builder', 'saved lineup not restored');
+  await page.goto(link, { waitUntil: 'networkidle' });
+  if ((await page.locator('#builder-board [data-unit]').count()) !== 3) fail(tag, 'builder', 'shared link did not open the same board');
+  await Promise.all([page.waitForURL(/calculator/), page.locator('#builder-to-calc').click()]);
+  await page.getByRole('button', { name: '计算阵容' }).click();
+  await page.locator('#calc-to-builder').waitFor({ timeout: 60000 });
+  await page.locator('#calc-copy').click();
+  await page.locator('#calc-copy', { hasText: '已复制' }).waitFor({ timeout: 1500 }).catch(() => fail(tag, 'calc', 'copying the link says nothing'));
+  await Promise.all([page.waitForURL(/builder/), page.locator('#calc-to-builder').click()]);
+  await page.locator('#builder-board [data-unit]').nth(7).waitFor({ timeout: 10000 }).catch(() => fail(tag, 'builder', 'calculator lineup did not arrive'));
+  // names by initials, and the filter survives a reload
+  await page.goto(R + 'operators/?q=sy', { waitUntil: 'networkidle' });
+  if (!(await page.locator('main li:visible', { hasText: '霜叶' }).count())) fail(tag, 'operators', 'initials "sy" from the URL do not find 霜叶');
+  await page.goto(R + 'maps/', { waitUntil: 'networkidle' });
+  const maps = await page.locator('[data-map-modes]:visible').count();
+  const sel = page.locator('#maps-filter select').last();
+  await sel.selectOption(await sel.locator('option').nth(1).getAttribute('value'));
+  const some = await page.locator('[data-map-modes]:visible').count();
+  if (some < 1 || some >= maps) fail(tag, 'maps', `device filter: ${some} of ${maps}`);
+  // this run's limits order the lists
+  await page.goto(R + '?ban=egirShip', { waitUntil: 'networkidle' });
+  for (const [u, card] of [['guides/multi/', '[data-multi-card]'], ['guides/community/', '[data-community-row]']]) {
+    await page.goto(R + u, { waitUntil: 'networkidle' });
+    if (!(await page.locator('#run-fit-bar').count())) { fail(tag, u, 'no 按本局排 line while a bond is absent'); continue; }
+    if (await page.locator(card).first().locator('[data-fit]:not([data-fit="0"])').count()) fail(tag, u, 'first card needs an absent bond');
+  }
+  // nothing stays hidden: scroll to the end, every block is visible; with reduced motion nothing is ever hidden
+  await page.goto(R + 'guides/bonds/egirShip/', { waitUntil: 'networkidle' });
+  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } window.scrollTo(0, document.body.scrollHeight); await new Promise((r) => setTimeout(r, 900)); });
+  const left = await page.locator('.rv').count();
+  if (left) fail(tag, 'motion', left + ' blocks still hidden after scrolling through the page');
+  if (!(await page.locator('#to-top').count())) fail(tag, 'motion', 'no back-to-top button at the end of a long page');
+  if (errs.length) fail(tag, 'phase32', 'page errors: ' + errs.slice(0, 2).join(' | '));
+  await ctx.close();
+  const calm = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+  const p2 = await calm.newPage();
+  await p2.goto(R + 'guides/bonds/egirShip/', { waitUntil: 'networkidle' });
+  if (await p2.locator('.rv').count()) fail(tag, 'motion', 'blocks hidden although reduced motion is on');
+  // the notice can be closed and stays closed
+  if (await p2.locator('#season-notice').isVisible()) {
+    await p2.locator('#season-notice button').click();
+    await p2.reload({ waitUntil: 'networkidle' });
+    if (await p2.locator('#season-notice').isVisible()) fail(tag, 'notice', 'closed notice came back');
+  }
+  await calm.close();
+}
 await Promise.all([
   loads(1440, 900, 'desktop'), interactions(1440, 900, 'desktop'),
   loads(390, 844, 'mobile'), interactions(390, 844, 'mobile'),
+  phase32(1440, 900, 'desktop'), phase32(390, 844, 'mobile'),
   (async () => { for (const w of [640, 680, 768, 1024, 1080, 1088]) await breakpoint(w); })(),
 ]);
 await browser.close();

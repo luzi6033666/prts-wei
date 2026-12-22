@@ -161,13 +161,13 @@ export function eyebrowOf(kicker?: string): string | null {
 export function PageHead({ kicker, title, sub, right }: { kicker?: string; title: ReactNode; sub?: ReactNode; right?: ReactNode }) {
   const eyebrow = eyebrowOf(kicker);
   return (
-    <header className="scan mb-8 mt-8 md:mt-10">
-      {eyebrow && <div className="eyebrow mb-2">{eyebrow}</div>}
+    <header className="scan mb-6 mt-6 md:mt-7">
+      {eyebrow && <div className="eyebrow mb-1.5">{eyebrow}</div>}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-[26px] leading-tight md:text-[28px]">{title}</h1>
         {right}
       </div>
-      {sub && <div className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted">{sub}</div>}
+      {sub && <div className="mt-2 max-w-3xl text-[15px] leading-relaxed text-muted">{sub}</div>}
     </header>
   );
 }

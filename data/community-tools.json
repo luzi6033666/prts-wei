@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2026-12-22",
     "note": "玩家自制的卫戍协议工具。功能按作者公开的说明（GitHub README、B 站简介、森空岛帖）整理，网页工具另看过页面和公式；“seen”写明本站实际看过什么。版本更新快，以作者页面为准。"
   },
   "tools": [
@@ -130,6 +130,138 @@
       ],
       "seen": "看了 GitHub 说明和介绍视频简介，没装客户端；基于 bingyunhe/asp-assistant-arknights 改造",
       "vsSite": "不算伤害。开局和商店的自动识别是本站做不到的。"
+    },
+    {
+      "id": "hongxue",
+      "name": "鸿雪·卫戍助手",
+      "kind": "对局助手",
+      "author": "bingyunhe",
+      "platforms": [
+        "Windows"
+      ],
+      "license": "Apache-2.0 开源",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/bingyunhe/hongxue-stronghold-companion"
+        }
+      ],
+      "dataFrom": "截屏识别游戏画面（MaaFramework）",
+      "does": [
+        "打开本局信息页时录入可用盟约、禁用干员、首领和特训敌人",
+        "商店里标出要买的干员，按购买清单追踪",
+        "存自己的阵容，按本局能不能用筛选；能导入森空岛攻略",
+        "按目标盟约推荐阵容；在地图上模拟站位；同步森空岛战绩"
+      ],
+      "seen": "12-22 看了 GitHub 说明，没装客户端",
+      "vsSite": "开局和商店的自动识别、战绩同步是本站做不到的。本站打开网页就能用，手机也行。"
+    },
+    {
+      "id": "weishu",
+      "name": "卫戍协议伤害计算器（weishu）",
+      "kind": "伤害估算",
+      "author": "pride7",
+      "platforms": [
+        "网页"
+      ],
+      "license": null,
+      "links": [
+        {
+          "label": "网页",
+          "url": "https://pride7.github.io/weishu/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/pride7/weishu"
+        }
+      ],
+      "dataFrom": "手动选干员、层数和敌人",
+      "does": [
+        "单人排行：逐帧模拟每名干员打木桩的输出",
+        "把 10 个核心盟约放在同样层数和敌人下比较",
+        "队伍模拟：选战场、回合和难度，摆最多 8 名干员，看清场用时、漏怪和每人输出，能回放",
+        "存多套方案并排比，复制链接分享"
+      ],
+      "seen": "12-22 看了 GitHub 说明，没逐项核对它的公式；作者说数字没和游戏内实测逐一核对，适合横向比较",
+      "vsSite": "本站不算伤害。可以先在本站凑好盟约和层数，再去它那里比输出。"
+    },
+    {
+      "id": "covenant-calculator",
+      "name": "卫戍协议·规程伤害及 DPS 计算器",
+      "kind": "伤害估算",
+      "author": "han-homo",
+      "platforms": [
+        "Windows",
+        "离线网页"
+      ],
+      "license": null,
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/han-homo/Arknights-Covenant-Calculator"
+        }
+      ],
+      "dataFrom": "手动选干员、养成、盟约层数和敌人",
+      "does": [
+        "单干员的逐段伤害、DPS 和技能周期",
+        "多名干员对比、两套装备对比",
+        "配置导出成 JSON，结果导出成 CSV"
+      ],
+      "seen": "12-22 看了 GitHub 说明，没下载运行",
+      "vsSite": "本站不算伤害，也不处理养成和模组。"
+    },
+    {
+      "id": "ban-simulator",
+      "name": "规程 ban 位模拟器",
+      "kind": "配队规划",
+      "author": "05160721",
+      "platforms": [
+        "网页",
+        "离线网页"
+      ],
+      "license": "MIT 开源",
+      "links": [
+        {
+          "label": "网页",
+          "url": "https://05160721.github.io/four-jia-star-anger/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/05160721/four-jia-star-anger"
+        }
+      ],
+      "dataFrom": "手动勾 5 个核心和 5 个附加禁用位",
+      "does": [
+        "勾完禁用位，列出还能用的干员",
+        "按“暴躁铁皮带转职装备”和“全用普通干员”两种思路，算能凑最多盟约的阵容",
+        "给全部禁用位组合排了难易榜（作者自己的指数）"
+      ],
+      "seen": "12-22 看了 GitHub 说明，没核对它的榜单",
+      "vsSite": "本站的计算器也能带上缺席和禁用，但不给禁用位组合排榜。"
+    },
+    {
+      "id": "ak-sweep",
+      "name": "卫戍协议阵容配装器（ak-sweep）",
+      "kind": "配队规划",
+      "author": "dazauzai",
+      "platforms": [
+        "网页"
+      ],
+      "license": null,
+      "links": [
+        {
+          "label": "网页",
+          "url": "https://dazauzai.github.io/ak-sweep/"
+        }
+      ],
+      "dataFrom": "手动点选或拖动",
+      "does": [
+        "点选或拖动干员上场，实时看激活的盟约",
+        "给干员配装备",
+        "标记禁用，存下阵容"
+      ],
+      "seen": "12-22 看过页面",
+      "vsSite": "本站的手动配队也能边摆边看盟约，还会提示再加谁；但不能给干员配装备。"
     }
   ]
 }

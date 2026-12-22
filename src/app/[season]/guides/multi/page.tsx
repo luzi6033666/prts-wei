@@ -7,6 +7,7 @@ import { BondChip } from '@/components/BondChip';
 import { Thumb } from '@/components/Thumb';
 import MultiBrowser, { type MultiCardData } from '@/components/MultiBrowser';
 import { GuideZoneNote, Missing, PageHead, Prov } from '@/components/ui';
+import { kwOf } from '@/lib/keywords';
 import { assetPath } from '@/lib/assets';
 import { href } from '@/lib/format';
 import { CONVERSION_STRATEGIES, loadMultiBond, loadMultiLineups, multiHref } from '@/lib/multiBond';
@@ -59,6 +60,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <PreUpdateNote season={season} /><Missing reason="该赛季没有多盟约流派数据" /></div>);
   const op = new Map(d.operators.map((o) => [o.id, o]));
   const st = new Map(d.strategies.map((x) => [x.id, x]));
+  const bondNames = new Map(d.bonds.map((b) => [b.id, b.name]));
   const update = updateLabel(season);
   const S = d.season;
   const since = (it: { claims: { date?: string | null }[] }) => it.claims.filter((c) => eraOf(S, c.date) === 'current').length;
@@ -69,11 +71,11 @@ export default async function Page({ params }: { params: Promise<{ season: strin
     const s = it.strategyId ? st.get(it.strategyId) : undefined;
     const era = eraOfItem(season, it.claims);
     return {
-      id: it.id, href: multiHref(season, it.id), name: it.name, aliases: it.aliases, bondIds: it.bondIds,
+      kw: kwOf(it.name, ...it.aliases, ...it.bondIds.map((b) => bondNames.get(b)), s?.name), id: it.id, href: multiHref(season, it.id), name: it.name, aliases: it.aliases, bondIds: it.bondIds,
       strat: s ? { id: s.id, name: s.name, img: assetPath(season, 'strat', s.id) } : null,
       conversion: !!it.strategyId && CONVERSION_STRATEGIES.has(it.strategyId), claims: it.claims.length,
       claimsSince: since(it), era, impact: impactBrief(season, [it.bondIds, it.strategyId, it.conversions], era),
-      lineup: l ? { faces: l.opIds.map((id) => ({ name: op.get(id)?.name ?? id, img: assetPath(season, 'op', id) })), stack: l.stackTypical, converted: !!x?.converted } : null,
+      lineup: l ? { faces: l.opIds.map((id) => ({ id, name: op.get(id)?.name ?? id, img: assetPath(season, 'op', id) })), stack: l.stackTypical, converted: !!x?.converted } : null,
       noLineup: !x ? '引擎阵容还没算出来' : l ? null : x.baseInfeasible ?? '引擎没有找到阵容',
     };
   });

@@ -9,6 +9,7 @@ import path from 'node:path';
 import { loadCurated, loadSeason } from './data';
 import { loadCoreBondStacks, loadRunGuides, orderedPairs } from './research';
 import { assetPath } from './assets';
+import { seasonKw } from './keywords';
 import { aliasesByEntity } from './nicknames';
 import { bossSlug, mapSlug } from './enemies';
 import { eraOfItem, updateLabel, type ItemEra } from './eras';
@@ -137,7 +138,7 @@ export interface BriefLeader {
   coreHp: Record<string, number>;
 }
 export interface BriefFoe { type: string; name: string; desc: string; img: string | null }
-export interface BriefOp { id: string; slug: string; name: string; img: string | null; tier: number | null; bondIds: string[]; nick: string[] }
+export interface BriefOp { id: string; slug: string; name: string; img: string | null; tier: number | null; bondIds: string[]; nick: string[]; /** search key, see hitKw */ kw: string }
 export interface Brief { modes: BriefMode[]; maps: BriefMap[]; leaders: BriefLeader[]; foes: BriefFoe[]; ops: BriefOp[] }
 
 export function loadBrief(season: string): Brief {
@@ -154,6 +155,7 @@ export function loadBrief(season: string): Brief {
     const seen = new Set(b.appearances.map((a) => a.modeId));
     return Object.fromEntries(Object.entries(b.hp).filter(([k]) => seen.has(k) && !b.hpUnusedModeIds.includes(k)));
   };
+  const kw = seasonKw(season);
   const nick = aliasesByEntity(loadCurated<Pick<AliasFile, 'items'>>(season, 'aliases.json', { items: [] }));
   return {
     modes,
@@ -176,6 +178,6 @@ export function loadBrief(season: string): Brief {
       type: t.type, name: t.name.replace(/^特训敌人·/, ''), desc: t.description, img: t.random?.showEnemyId ? assetPath(season, 'enemy', t.random.showEnemyId) : null,
     })),
     ops: d.operators.filter((o) => !o.isSpecial).sort((a, b) => (a.tier ?? 0) - (b.tier ?? 0) || a.name.localeCompare(b.name, 'zh'))
-      .map((o) => ({ id: o.id, slug: o.id.slice(o.id.indexOf('.') + 1), name: o.name, img: assetPath(season, 'op', o.id), tier: o.tier ?? null, bondIds: o.bondIds, nick: nick.get(o.id) ?? [] })),
+      .map((o) => ({ id: o.id, slug: o.id.slice(o.id.indexOf('.') + 1), name: o.name, img: assetPath(season, 'op', o.id), tier: o.tier ?? null, bondIds: o.bondIds, nick: nick.get(o.id) ?? [], kw: kw(o.id, o.name, o.appellation) })),
   };
 }

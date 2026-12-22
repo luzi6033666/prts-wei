@@ -1,6 +1,7 @@
 import { seasonMeta } from '@/lib/pageMeta';
 import BondsBrowser, { type BondRow } from '@/components/BondsBrowser';
 import { PageHead } from '@/components/ui';
+import { seasonKw } from '@/lib/keywords';
 import { getView, seasonParams } from '@/lib/view';
 
 export const dynamicParams = false;
@@ -12,8 +13,9 @@ const MS_LABEL: Record<string, string> = { people: '人数', every_layers: '每'
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;
   const { d, r } = getView(season);
+  const kw = seasonKw(season);
   const rows: BondRow[] = d.bonds.map((b) => ({
-    id: b.id, name: b.name, kind: b.kind, count: b.activation.count, phaseCounts: b.activation.phaseCounts, condition: b.activation.condition ?? null,
+    kw: kw(b.id, b.name), id: b.id, name: b.name, kind: b.kind, count: b.activation.count, phaseCounts: b.activation.phaseCounts, condition: b.activation.condition ?? null,
     members: b.memberIds.length, stackers: r.bondStackers.get(b.id)?.length ?? 0, strategies: r.bondStrategies.get(b.id)?.length ?? 0,
     milestones: b.effect.milestones.map((m) => m.type === 'people' ? m.value + '人' : (MS_LABEL[m.type] ?? '') + m.value + '层'),
     hasLayerMs: b.effect.milestones.some((m) => m.type !== 'people'),

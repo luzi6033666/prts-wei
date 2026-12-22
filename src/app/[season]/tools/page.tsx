@@ -17,7 +17,7 @@ export default async function Page({ params }: P) {
   return (
     <div>
       <PageHead kicker="TOOLS · 社区工具" title="社区工具"
-        sub={<>玩家自己做的卫戍协议工具，和本站无关。本站只算盟约和叠层（<Link href={`/${season}/calculator/`} className="lnk">阵容计算器</Link>），不读对局、不算伤害；要实时输出、伤害估算或开局自动识别，可以看下面这些。</>} />
+        sub={<>玩家自己做的卫戍协议工具，和本站无关。本站只算盟约和叠层（<Link href={`/${season}/calculator/`} className="lnk">阵容计算器</Link>、<Link href={`/${season}/builder/`} className="lnk">手动配队</Link>），不读对局、不算伤害；要实时输出、伤害估算或开局自动识别，可以看下面这些。</>} />
       <div className="grid gap-3 lg:grid-cols-2">
         {f.tools.map((t) => (
           <article key={t.id} id={t.id} data-tool={t.id} className="scroll-mt-28 rounded-[var(--r-lg)] border border-line bg-panel p-4">
@@ -25,7 +25,7 @@ export default async function Page({ params }: P) {
               <h2 className="text-base font-medium text-ink">{t.name}</h2>
               <Tag tone="accent">{t.kind}</Tag>
             </div>
-            <p className="mt-1 text-xs text-dim">{t.author}{t.aka ? ' · ' + t.aka : ''} · {t.platforms.join(' / ')}{t.license ? ' · ' + t.license : ''}</p>
+            <p className="mt-1 text-xs text-dim">{[t.author, t.aka, t.platforms.join(' / '), t.license].filter(Boolean).join('，')}</p>
             <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
               {t.links.map((l) => <a key={l.url} className="lnk" href={l.url} target="_blank" rel="noopener noreferrer nofollow">{l.label} ↗</a>)}
             </div>

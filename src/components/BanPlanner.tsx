@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { href, BAND_TYPE_LABEL } from '@/lib/format';
 import { Prov } from './ui';
 import { BondChip } from './BondChip';
+import { Skeleton } from './feedback';
+import { useReorder } from '@/lib/motion';
 import { ImpactLine, VersionChip } from './VersionChip';
 import { rankStrategies, type BanPlanData, type RankedStrategy, type BondEvidence, type ScanCard } from '@/engine/banPlan';
 
@@ -101,11 +103,11 @@ function StrategyCard({ r, rank, tied = false, season, bondName, kindOf, scan, c
   const s = r.s;
   const missingIds = [...new Set(r.missing.map((e) => e.bondId))];
   return (
-    <li className="frame">
+    <li className="frame" data-k={r.s.strategyId}>
       <div className="p-3 sm:px-4">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
           {rank !== null
-            ? <span className="num min-w-[3.25rem] text-[15px] font-semibold text-accent" data-rank={rank} title={tied ? '和其他指令同分并列' : undefined}>#{rank}{tied && <small className="ml-1 text-[11px] font-normal text-dim">并列</small>}</span>
+            ? <span className="num text-[15px] font-semibold text-accent" data-rank={rank} title={tied ? '和其他指令同分并列' : undefined}>{tied && <small className="mr-0.5 text-[11px] font-normal text-dim">并列</small>}#{rank}</span>
             : <span className="tg">通用</span>}
           <a href={href.strat(season, s.strategyId)} className="inline-flex items-center gap-1.5 text-[15px] font-medium text-ink hover:text-accent">{/* eslint-disable-next-line @next/next/no-img-element */}{img && <img src={img} alt="" width={24} height={24} loading="lazy" className="th h-6 w-6" />}{s.name}</a>
           <span className="text-xs text-dim">{s.initiator ?? '发起人未知'} · {s.bandType ? (BAND_TYPE_LABEL[s.bandType] ?? s.bandType) : '类型未知'}</span>
@@ -139,7 +141,7 @@ function BondGroup({ title, bonds, checked, onToggle, season }: {
         {bonds.length ? (
           <div className="flex flex-wrap gap-1.5">
             {bonds.map((b) => (
-              <label key={b.id} className="inline-flex min-w-0 cursor-pointer items-center gap-1.5 rounded-[var(--r-md)] py-0.5 pl-1 pr-0.5 text-[13px] has-[:checked]:bg-accent/10 [&:not(:has(:checked))_.bchip]:opacity-50">
+              <label key={b.id} className="inline-flex min-w-0 cursor-pointer select-none items-center gap-1.5 rounded-[var(--r-md)] border border-line2 py-1 pl-2 pr-1 text-[13px] transition-colors hover:border-field has-[:checked]:border-accent/60 has-[:checked]:bg-accent/8 [&:not(:has(:checked))_.bchip]:opacity-45 [&:not(:has(:checked))_.bchip]:line-through">
                 <input
                   type="checkbox"
                   data-bond-id={b.id}
@@ -191,6 +193,7 @@ export default function BanPlanner({ season }: { season: string }) {
   const kindOf = (id: string) => kindMap.get(id) ?? 'additional';
   const runIds = useMemo(() => new Set(plan?.runGuideIds ?? []), [plan]);
   const scored = ranked.filter((r) => r.score > 0);
+  const listRef = useReorder<HTMLOListElement>(scored.map((r) => r.s.strategyId).join() + showAll);
   const generic = ranked.filter((r) => r.score === 0);
   const core = plan?.bonds.filter((b) => b.kind === 'core') ?? [];
   const add = plan?.bonds.filter((b) => b.kind === 'additional') ?? [];
@@ -210,7 +213,7 @@ export default function BanPlanner({ season }: { season: string }) {
 
   return (
     <div id="ban-planner">
-      <header className="scan mb-8 mt-8 md:mt-10">
+      <header className="scan mb-6 mt-6 md:mt-7">
         <div className="eyebrow">开局 / 挑指令</div>
         <h1 className="mt-2 text-[26px] leading-tight md:text-[28px]">这局给的指令怎么挑</h1>
         <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted">勾上这局能用的盟约，下面按指令和这些盟约的关联排好序，点进去看流派怎么打。从<a href={'/' + season + '/'} className="lnk">开局流程</a>跳过来时，模式和缺席的盟约已经带上了。</p>
@@ -218,18 +221,16 @@ export default function BanPlanner({ season }: { season: string }) {
 
       {err && (
         <div className="frame cut mb-3">
-          <div className="cut bg-panel p-3 text-sm text-warn">指令数据加载失败：{err}。未伪造或填充任何数据，请稍后重试。</div>
+          <div className="cut bg-panel p-3 text-sm text-warn">指令数据加载失败：{err}。刷新再试一次。</div>
         </div>
       )}
       {!plan && !err && (
-        <div className="frame cut mb-3">
-          <div className="cut bg-panel p-3 text-sm text-muted">正在加载指令数据…</div>
-        </div>
+        <Skeleton rows={6} h={92} cols="lg:grid-cols-2" label="正在加载指令数据" />
       )}
 
       {plan && (
         <>
-          <p className="mb-8 flex flex-wrap items-start gap-2 rounded-[var(--r-md)] bg-panel2 px-3 py-2 text-xs leading-relaxed text-muted">
+          <p className="mb-6 flex flex-wrap items-start gap-2 rounded-[var(--r-md)] bg-panel2 px-3 py-2 text-xs leading-relaxed text-muted">
             <Prov k="calc" />
             <span className="min-w-0 flex-1">游戏数据里没有每局 ban 哪些盟约的规则（只有各模式固定的盟约池），所以这里不模拟 ban 规则。排序只看指令和你勾的盟约在游戏数据里的关联，不代表游戏推荐，玩家经验也不参与。</span>
           </p>
@@ -263,7 +264,7 @@ export default function BanPlanner({ season }: { season: string }) {
             <div className="sec-h"><code>2</code><h2>指令排序</h2><small>同分的并列，组内按名称排，先后不代表优劣</small></div>
             <div id="ban-ranking">
               {scored.length > 0 ? (
-                <ol className="space-y-2">
+                <ol ref={listRef} className="stag grid items-start gap-2 lg:grid-cols-2">
                   {(showAll ? scored : scored.slice(0, FOLD)).map((r) => (
                     <StrategyCard
                       key={r.s.strategyId}
@@ -297,7 +298,7 @@ export default function BanPlanner({ season }: { season: string }) {
                   通用指令：游戏数据里和勾选的盟约没关联 <span className="num text-xs">（{generic.length}）</span>
                 </summary>
                 {generic.length > 0 ? (
-                  <ul className="mt-3 space-y-2">
+                  <ul className="mt-3 grid items-start gap-2 lg:grid-cols-2">
                     {generic.map((r) => (
                       <StrategyCard
                         key={r.s.strategyId}
@@ -320,7 +321,7 @@ export default function BanPlanner({ season }: { season: string }) {
           </section>
 
           {/* 社区 ban 位说法（D 级，默认折叠，不参与排序） */}
-          <details id="ban-community-notes" className="mb-6 rounded-[var(--r-lg)] border border-line bg-panel p-3">
+          <details id="ban-community-notes" className="mb-6 mt-2 rounded-[var(--r-lg)] border border-line bg-panel p-3">
             <summary className="cursor-pointer text-sm text-muted hover:text-ink">
               玩家对 ban 位的说法（{plan.communityNotes.length} 条，不参与排序）
             </summary>

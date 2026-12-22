@@ -1,5 +1,6 @@
 'use client';
 import { BondBlock } from './BondChip';
+import { Skeleton } from './feedback';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { DOC_TYPE_LABEL, DOC_TYPE_ORDER, runSearch, type SearchDoc, type DocType } from '@/lib/search';
@@ -66,7 +67,7 @@ export default function SearchClient({ seasons, current, tags }: { seasons: { id
     <div>
       <div className="flex flex-col gap-3 rounded-[var(--r-lg)] border border-line bg-panel p-3 sm:p-4">
         <div className="flex flex-col gap-2 md:flex-row md:items-center">
-          <input autoFocus aria-label="全站搜索" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="输入名称、效果或机制关键词（空格分隔多个词）" className="h-10 w-full flex-1 rounded-[var(--r-md)] border border-line2 bg-panel px-3 py-2 text-base outline-none placeholder:text-dim focus:border-accent" />
+          <input autoFocus aria-label="全站搜索" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="输入名称、效果或机制关键词（空格分隔多个词）" className="h-10 w-full flex-1 rounded-[var(--r-md)] border border-line2 bg-panel px-3 py-2 text-base placeholder:text-dim" />
           <select aria-label="搜索范围：赛季" value={season} onChange={(e) => setSeason(e.target.value)} className="h-10 rounded-[var(--r-md)] border border-line2 bg-panel px-2 text-sm outline-none focus:border-accent">
             {seasons.map((s) => <option key={s.id} value={s.id}>{s.name}{s.isCurrent ? '（当前）' : '（历史）'}</option>)}
           </select>
@@ -76,7 +77,7 @@ export default function SearchClient({ seasons, current, tags }: { seasons: { id
           {tags.map((t) => (
             <button key={t.tag} type="button" title={t.desc} onClick={() => toggle(t.tag)} aria-pressed={sel.includes(t.tag)} className={'rounded-[var(--r-sm)] border px-2 py-0.5 text-xs ' + (sel.includes(t.tag) ? 'border-accent/50 bg-accent/10 text-ink' : 'border-line bg-panel2 text-muted hover:text-ink')}>{t.tag}</button>
           ))}
-          {sel.length > 0 && <button type="button" onClick={() => setSel([])} className="ml-2 text-[11px] text-warn">清除标签</button>}
+          {sel.length > 0 && <button type="button" onClick={() => setSel([])} className="mini ml-2">清除标签</button>}
         </div>
         <div className="flex flex-wrap items-center gap-1">
           <span className="mr-1 text-[11px] text-muted">类型</span>
@@ -87,7 +88,7 @@ export default function SearchClient({ seasons, current, tags }: { seasons: { id
 
       <div className="mt-4">
         {err && <p className="text-sm text-warn">索引加载失败：{err}</p>}
-        {!docs && !err && <p className="text-sm text-muted">正在加载索引…</p>}
+        {!docs && !err && <Skeleton rows={6} h={52} label="正在加载索引" />}
         {docs && !active && (
           <div className="text-sm text-muted">
             已载入 <span className="num text-ink">{docs.length}</span> 条记录。试试：
@@ -95,7 +96,7 @@ export default function SearchClient({ seasons, current, tags }: { seasons: { id
             <p className="mt-2 text-xs text-dim">名字可以打拼音全拼或首字母（yinhui、yh），也认常见简称。名字对上的排最前，其次是机制标签，最后是效果文字。机制标签按特质和效果文字自动打的，鼠标停在标签上能看规则。</p>
           </div>
         )}
-        {docs && active && !hits.length && <p className="text-sm text-muted">没有匹配结果。</p>}
+        {docs && active && !hits.length && <p className="text-sm text-muted">没有匹配结果。换个简称、拼音首字母，或者去掉一个词试试。</p>}
         {grouped.map(([t, list]) => (
           <section key={t} className="mb-6">
             <h2 className="mb-2 text-sm font-semibold">{DOC_TYPE_LABEL[t]} <span className="num text-xs text-muted">{list.length}</span></h2>

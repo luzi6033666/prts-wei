@@ -1,6 +1,7 @@
 import { seasonMeta } from '@/lib/pageMeta';
 import { LimitIcon } from '@/components/StrategiesBrowser';
 import StrategiesBrowser, { type StratRow } from '@/components/StrategiesBrowser';
+import { seasonKw } from '@/lib/keywords';
 import { assetPath } from '@/lib/assets';
 import { PageHead } from '@/components/ui';
 import { availText } from '@/lib/format';
@@ -13,9 +14,10 @@ export const generateMetadata = seasonMeta('策略图鉴', ({ d }, name) => `${n
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;
   const { d } = getView(season);
+  const kw = seasonKw(season);
   const rows: StratRow[] = d.strategies.map((x) => ({
     img: assetPath(season, 'strat', x.id),
-    id: x.id, name: x.name, initiator: x.initiator, hp: x.initialHp, bandType: x.bandType, skillType: x.skill?.type ?? null,
+    kw: kw(x.id, x.name), id: x.id, name: x.name, initiator: x.initiator, hp: x.initialHp, bandType: x.bandType, skillType: x.skill?.type ?? null,
     cost: x.skill ? x.skill.cost : null, avail: x.skill && x.skill.availType === 'ROUND_RESET' ? availText(x.skill.availType, x.skill.availCount).text : null,
     effect: x.effect, bonds: [...new Set(x.relatedBondIds)], inactive: x.inactiveModeIds.length, unlock: x.unlock,
   }));

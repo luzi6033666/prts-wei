@@ -1,5 +1,6 @@
 import { seasonMeta } from '@/lib/pageMeta';
 import OperatorsBrowser, { type OpRow } from '@/components/OperatorsBrowser';
+import { seasonKw } from '@/lib/keywords';
 import { assetPath } from '@/lib/assets';
 import { PageHead } from '@/components/ui';
 import { profRank } from '@/lib/format';
@@ -12,9 +13,10 @@ export const generateMetadata = seasonMeta('干员图鉴', ({ d }, name) => `${n
 export default async function Page({ params }: { params: Promise<{ season: string }> }) {
   const { season } = await params;
   const { d } = getView(season);
+  const kw = seasonKw(season);
   const rows: OpRow[] = d.operators.map((o) => ({
     img: assetPath(season, 'op', o.id),
-    id: o.id, name: o.name, en: o.appellation ?? null, prof: o.profession, profName: o.professionName, tier: o.tier, rarity: o.rarity,
+    kw: kw(o.id, o.name, o.appellation), id: o.id, name: o.name, en: o.appellation ?? null, prof: o.profession, profName: o.professionName, tier: o.tier, rarity: o.rarity,
     bondIds: o.bondIds, traitType: o.trait.type, trait: o.trait.base ?? '', stack: stackedBondIds(o), hasStack: hasStacking(o), special: o.isSpecial,
   })).sort((a, b) => a.tier - b.tier || profRank(a.prof) - profRank(b.prof) || a.name.localeCompare(b.name, 'zh'));
   const bonds = d.bonds.map((b) => ({ id: b.id, name: b.name, kind: b.kind }));

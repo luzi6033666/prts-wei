@@ -3,6 +3,7 @@ import DiyBrowser, { type DiyRow } from '@/components/DiyBrowser';
 import { SourceList } from '@/components/Sources';
 import { ConfidenceBadge, Missing, PageHead, Section, TableWrap } from '@/components/ui';
 import { loadCurated, loadDiy } from '@/lib/data';
+import { seasonKw } from '@/lib/keywords';
 import { profRank, tierLabel } from '@/lib/format';
 import { aliasesByEntity } from '@/lib/nicknames';
 import type { AliasFile, DiyRule } from '@/lib/schema';
@@ -36,8 +37,9 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   const nick = aliasesByEntity(loadCurated<Pick<AliasFile, 'items'>>(season, 'aliases.json', { items: [] }));
   const pw = (p: { nationId: string | null; groupId: string | null; teamId: string | null; main: boolean }) =>
     (p.main ? '' : '副:') + [p.nationId, p.groupId, p.teamId].filter(Boolean).join('/');
+  const kw = seasonKw(season);
   const rows: DiyRow[] = diy.candidates.map((c) => ({
-    id: c.id, charId: c.charId, name: c.name, en: c.appellation, prof: c.profession, profName: c.professionName, position: c.position,
+    kw: kw(c.id, c.name, c.appellation), id: c.id, charId: c.charId, name: c.name, en: c.appellation, prof: c.profession, profName: c.professionName, position: c.position,
     bondIds: c.bondIds, altBondIds: c.altBondIds, via: c.bondVia, system: c.isSystem, nick: nick.get(c.id) ?? [],
     powers: c.powers.map(pw).filter((x) => x && x !== '副:').join(' · ') || '—', community: c.checks.community, communityNote: c.checks.communityNote, prts: c.checks.prtsPage,
   })).sort((a, b) => Number(a.system) - Number(b.system) || profRank(a.prof) - profRank(b.prof) || a.name.localeCompare(b.name, 'zh'));

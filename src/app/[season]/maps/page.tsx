@@ -1,4 +1,5 @@
 import { seasonMeta } from '@/lib/pageMeta';
+import MapsFilter from '@/components/MapsFilter';
 import { DeviceIcon, MapGrid } from '@/components/MapGrid';
 import { SourceList } from '@/components/Sources';
 import { Missing, PageHead, Tag } from '@/components/ui';
@@ -28,9 +29,10 @@ export default async function Page({ params }: { params: Promise<{ season: strin
       <PageHead kicker="MAP INDEX" title="地图一览"
         sub={<span>共 {maps.length} 张战场，每张含 {[...new Set(maps.map((m) => m.fields.length))].join('/')} 个场地。可出现模式与 PRTS 战场一览逐张比对{maps.every((m) => m.crossVerified) ? '一致。' : '，有差异，见详情。'}</span>} />
       <div className="mb-4 text-xs"><SourceList refs={srcIds} /></div>
-      <div className="grid gap-3 md:grid-cols-2">
+      <MapsFilter total={maps.length} modes={d.modes.filter((x) => maps.some((m) => m.modeIds.includes(x.id))).map((x) => ({ id: x.id, name: x.name, n: maps.filter((m) => m.modeIds.includes(x.id)).length }))}
+        devices={[...deviceKey.keys()].filter((x) => maps.some((m) => m.prts?.devices?.includes(x)))}>
         {maps.map((m) => (
-          <a key={m.id} href={mapHref(season, m)} className="frame cut frame-hover block">
+          <a key={m.id} href={mapHref(season, m)} data-map-modes={m.modeIds.join(' ')} data-map-devices={(m.prts?.devices ?? []).join('|')} className="frame cut frame-hover block">
             <div className="cut pnl p-3">
               <div className="flex flex-wrap items-baseline gap-2">
                 <span className="num text-lg text-accent">{m.code}</span>
@@ -48,7 +50,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
             </div>
           </a>
         ))}
-      </div>
+      </MapsFilter>
       <p className="mt-4 text-xs text-dim">每局按权重从这个模式的候选战场里抽一张（{sameWeight ? `目前每张权重都是 ${maps[0].weight}` : '各张权重不同，卡片上标了各自的权重'}）。每张战场的{fieldsText}场地各在什么情况下用，游戏数据里没写，未知。</p>
     </div>
   );
