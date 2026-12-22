@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calcQuery, decodeSquad, encodeSquad, parseSaved, refuses, squadCost, squadStates, suggest, type Squad, type SquadRules } from '@/lib/builder';
+import { calcQuery, canUpgrade, decodeSquad, encodeSquad, gearBonds, gearCost, gearSlots, isUsedUp, parseSaved, refuses, setGear, squadCost, squadStates, suggest, withGear, without, type Squad, type SquadRules } from '@/lib/builder';
 import { kwOf, seasonKw } from '@/lib/keywords';
 import { hitKw } from '@/lib/nicknames';
 import { EMPTY_VIEW, type Run } from '@/lib/run';
@@ -11,7 +11,7 @@ const ops = new Map(d.operators.map((o) => [o.id, o]));
 const R: SquadRules = { maxBoard: 8, maxDeck: 10, diyLimit: { 5: 2, 6: 2 } };
 const bond = (n: string) => d.bonds.find((b) => b.name === n)!;
 const members = (n: string) => d.operators.filter((o) => !o.isSpecial && o.bondIds.includes(bond(n).id)).map((o) => o.id);
-const squad = (board: string[], x: Partial<Squad> = {}): Squad => ({ board, deck: [], elite: [], ...x });
+const squad = (board: string[], x: Partial<Squad> = {}): Squad => ({ board, deck: [], elite: [], gear: {}, ...x });
 
 describe('手动配队', () => {
   it('a link gives the same squad back', () => {
@@ -68,6 +68,48 @@ describe('手动配队', () => {
   it('unreadable saved lineups count as none', () => {
     for (const bad of [null, '', '{', '{}', '[1,null,{"name":1}]']) expect(parseSaved(bad)).toEqual([]);
     expect(parseSaved('[{"name":"a","q":"on=x","t":1}]')).toHaveLength(1);
+  });
+});
+
+describe('手动配队：装备', () => {
+  const equip = new Map(d.equipment.map((e) => [e.id, e]));
+  const iso = d.equipment.find((e) => e.isomorph)!;
+  const plain = d.equipment.filter((e) => !e.isomorph && !isUsedUp(e) && canUpgrade(e));
+  const iron = d.operators.find((o) => o.states.base.equipSlots === 4)!;
+  const who = members('阿戈尔');
+  it('the link carries equipment and 进阶', () => {
+    const s = squad(who.slice(0, 2), { gear: { [who[0]]: [{ id: plain[0].id, adv: true }, { id: plain[1].id, adv: false }], [who[1]]: [{ id: plain[1].id, adv: false }] } });
+    expect(decodeSquad(new URLSearchParams(encodeSquad(s)), ops, R, equip)).toEqual({ squad: s, lost: 0 });
+  });
+  it('drops equipment nobody can carry: unknown, used up, past the slots, or for somebody outside the squad', () => {
+    const no = (id: string) => /trap_(\d+)/.exec(id)![1], used = d.equipment.find(isUsedUp)!;
+    const [a, b] = who.map((x) => x.slice(3));
+    const { squad: s, lost } = decodeSquad(new URLSearchParams(`on=${a}&eq=${a}:9999.${no(used.id)}.${no(plain[0].id)}.${no(plain[1].id)}.${no(plain[2].id)},${b}:${no(plain[0].id)}`), ops, R, equip);
+    expect(s.gear).toEqual({ [who[0]]: [{ id: plain[0].id, adv: false }, { id: plain[1].id, adv: false }] });
+    expect(lost).toBe(4);
+  });
+  it('暴躁铁皮 has 4 slots, 6 as 精锐, and loses the extra pieces when it is not', () => {
+    expect([gearSlots(iron, false), gearSlots(iron, true), gearSlots(ops.get(who[0]), true)]).toEqual([4, 6, 2]);
+    const six = plain.slice(0, 6).map((e) => ({ id: e.id, adv: false }));
+    const s = setGear(squad([iron.id], { elite: [iron.id] }), iron.id, six, ops);
+    expect(s.gear[iron.id]).toHaveLength(6);
+    expect(setGear({ ...s, elite: [] }, iron.id, s.gear[iron.id], ops).gear[iron.id]).toHaveLength(4);
+    expect(without(s, iron.id)).toEqual(squad([]));
+  });
+  it('变形同构体 makes the piece beside it count as its bond, and the calculator gets the same conversion', () => {
+    const piece = d.equipment.find((e) => e.isomorphBondId === bond('维多利亚').id)!;
+    const s = squad([who[0]], { gear: { [who[0]]: [{ id: iso.id, adv: false }, { id: piece.id, adv: false }] } });
+    const own = ops.get(who[0])!.bondIds;
+    expect(gearBonds(s.gear[who[0]], own, equip)).toEqual([bond('维多利亚').id]);
+    expect(gearBonds([s.gear[who[0]][1]], own, equip)).toEqual([]);
+    const n = (x: Squad) => squadStates(x, withGear(x, ops, equip), d.bonds).find((b) => b.bondId === bond('维多利亚').id)!.count;
+    expect(n(s) - n({ ...s, gear: {} })).toBe(1);
+    expect(new URLSearchParams(calcQuery(s, squadStates(s, ops, d.bonds), ops, equip)!).get('conv')).toBe(who[0].slice(3) + ':victoriaShip');
+  });
+  it('进阶 costs the pieces it is merged from', () => {
+    const e = plain[0], s = (adv: boolean) => squad([who[0]], { gear: { [who[0]]: [{ id: e.id, adv }] } });
+    expect(gearCost(s(false), equip)).toBe(e.price);
+    expect(gearCost(s(true), equip)).toBe(e.price! * e.upgradeNum!);
   });
 });
 

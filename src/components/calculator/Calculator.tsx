@@ -24,7 +24,7 @@ import { BondChip } from '@/components/BondChip';
 import { CopyButton, Num, Skeleton } from '@/components/feedback';
 import { Seg } from '@/components/filters';
 import { hitKw } from '@/lib/nicknames';
-import { encodeSquad } from '@/lib/builder';
+import { encodeSquad, gearOf } from '@/lib/builder';
 
 /** pin = locked on the board (方案里一定会有) */
 function PinIcon() {
@@ -381,7 +381,7 @@ export default function Calculator({ season }: { season: string }) {
               <span>不分高下的方案 <b className="num text-ink">{res.pareto.length}</b></span>
               {ms != null && <span>耗时 <b className="num text-ink">{ms}</b> ms</span>}
               <CopyButton id="calc-copy" className="mini" text={() => window.location.href}>复制链接</CopyButton>
-              {best && <Link id="calc-to-builder" className="mini" href={'/' + season + '/builder/?' + encodeSquad({ board: best.opIds, deck: [], elite })}>拿去手动改</Link>}
+              {best && <Link id="calc-to-builder" className="mini" href={'/' + season + '/builder/?' + encodeSquad({ board: best.opIds, deck: [], elite, gear: gearOf(d, res.conversions ?? []) })}>拿去手动改</Link>}
               <Prov k="calc" />
             </div>
             {res.diy && res.diy.dropped.length > 0 && <div className="border border-warn/60 bg-warn/10 p-2 text-xs text-warn">自选未计入：{res.diy.dropped.map((x) => `${opName.get(x.id)?.name ?? x.id}（${x.reason}）`).join('；')}</div>}
@@ -492,7 +492,7 @@ function ConvBox({ d, conv, setConv, usable, units, elite, bondMap, targets }: {
   const sel2 = 'h-7 rounded-[var(--r-sm)] border border-line2 bg-panel px-1.5 text-ink';
   return (
     <details className="mb-2 text-xs" id="calc-conv" open={conv.length > 0 || undefined}><summary className="cursor-pointer text-muted">变形同构体转职（{conv.length}）</summary>
-      <p className="mt-1 text-xs text-dim">带上变形同构体和某个盟约的对应装备，就多算这个盟约（变形同构体的天赋原文）。两件装备占两个装备栏，所以普通干员只能转一次。转职的干员固定在场上。</p>
+      <p className="mt-1 text-xs text-dim">带上变形同构体和某个盟约的对应装备，就多算这个盟约（变形同构体的天赋原文）。变形同构体自己占一个装备栏，普通干员只能转一次。暴躁铁皮栏位多，玩家说一件变形同构体能让其余几件都生效。转职的干员固定在场上。</p>
       {conv.length > 0 && (
         <div className="mt-1.5 flex flex-wrap gap-1">{conv.map((c) => { const on = usable.includes(c); return (
           <button key={c.opId + c.bondId} type="button" data-conv={c.opId + '>' + c.bondId} onClick={() => setConv(conv.filter((x) => x !== c))} title={on ? '点击移除' : '当前策略不给这个单位，或装备栏不够，这次不计入；点击移除'}

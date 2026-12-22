@@ -186,10 +186,13 @@ export function isomorphOptions(d: Pick<SeasonData, 'equipment'>): IsomorphOptio
     return [{ bondId: r.bondId, equipIds: r.equipIds, label }];
   });
 }
-/** Conversions one unit can carry: each takes two equipment slots (变形同构体 + the bond's equipment), so 2 slots → 1, 暴躁铁皮 4 → 2 (elite 6 → 3). */
+/**
+ * Conversions one unit can carry: one 变形同构体 works for every other piece it carries, so slots − 1: 2 slots → 1, 暴躁铁皮
+ * 4 → 3 (elite 6 → 5). Two posts by players say so (src-skimg-6470062_1 “只需要一个……同时生效5个转职”, src-skland-6469405 “转职最多5次”).
+ */
 export function conversionCap(o: Pick<Operator, 'states'>, elite: boolean): number {
   const slots = (elite ? o.states.elite.equipSlots : o.states.base.equipSlots) ?? 2;
-  return Math.max(0, Math.floor(slots / 2));
+  return Math.max(0, slots - 1);
 }
 
 function applyConversions(d: SeasonData, input: CalcInput): { d: SeasonData; input: CalcInput } {
@@ -540,7 +543,7 @@ const better = (a: [number, number], b: [number, number]) => a[0] > b[0] || (a[0
  * it does not belong to (and that has a conversion equipment), keeps the single best improvement, and stops when nothing improves.
  * One conversion per unit (变形同构体 + the bond equipment take two equipment slots); strategy units with four slots
  * (extraSlotUnit, e.g. “暴躁铁皮”: “卫戍协议中可以穿戴4件装备，精锐状态…可以额外穿戴2件装备”, its talent) may take two,
- * three when elite (input.eliteIds).
+ * three when elite (input.eliteIds). That is below conversionCap on purpose: five matching pieces on one unit is not a plan to suggest.
  */
 export function suggestConversions(d0: CalcData, input: CalcInput, max: number, obj: Objective = 'overall', trialWidth = 10): CalcResult {
   const conv: Conversion[] = [...(input.conversions ?? [])];

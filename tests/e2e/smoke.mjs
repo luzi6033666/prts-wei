@@ -12,6 +12,8 @@
  *   CHROME_PATH      chromium / headless-shell executable (default: newest in ~/.cache/ms-playwright)
  *   SCREENSHOT_DIR   if set, a viewport screenshot of each page is written there
  */
+import sharp from 'sharp';
+import { paintShot } from '../shotFixture.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -691,10 +693,57 @@ async function phase32(w, h, tag) {
   }
   await calm.close();
 }
+/** 手动配队: equipment by hand, and a lineup read off a (made-up) screenshot */
+async function gearAndShot(w, h, tag) {
+  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
+  const refs = JSON.parse(fs.readFileSync(path.join(root, 'public', 'shot', 'regulation-s1.json'), 'utf8'));
+  const data = await (await fetch(BASE + '/calc-data/regulation-s1.json')).json();
+  const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+  const page = await ctx.newPage(), errs = [];
+  page.on('pageerror', (e) => errs.push(e.message));
+  await page.goto(BASE + '/regulation-s1/builder/', { waitUntil: 'networkidle' });
+  const units = page.locator('#builder-board [data-unit]');
+  await page.locator('#builder-pool button').first().click();
+  await units.first().locator('[data-gear] button').first().click();
+  const iso = data.equipment.find((e) => e.isomorph), piece = data.equipment.find((e) => e.isomorphBondId === 'bond.victoriaShip');
+  await page.getByPlaceholder('装备名、拼音或效果').fill(iso.name);
+  await page.locator(`#builder-equip [data-equip="${iso.id}"]`).click();
+  await page.getByPlaceholder('装备名、拼音或效果').fill('');
+  await page.locator(`#builder-equip [data-equip="${piece.id}"]`).click();
+  await page.locator('#builder-carried button[aria-pressed]').last().click();
+  if (!(await page.locator('#builder-bonds [data-bond="bond.victoriaShip"]').count())) fail(tag, 'builder', '变形同构体 does not add the bond of the piece beside it');
+  if (!(await page.locator('#builder-equip button').first().isDisabled())) fail(tag, 'builder', 'a third piece fits into two slots');
+  await page.locator('#builder-gear-done').click();
+  const link = page.url();
+  if (!/[?&]eq=[^&]*\*/.test(decodeURIComponent(link))) fail(tag, 'builder', 'equipment not in the link: ' + link);
+  if (!/conv=/.test((await page.locator('#builder-to-calc').getAttribute('href')) ?? '')) fail(tag, 'builder', 'the calculator link has no conversion');
+  await page.goto(link, { waitUntil: 'networkidle' });
+  if ((await units.first().locator('[data-gear] img').count()) !== 2) fail(tag, 'builder', 'shared link lost the equipment');
+
+  const png = async (cards) => { const s = paintShot(refs, cards); return sharp(Buffer.from(s.data.buffer), { raw: { width: s.width, height: s.height, channels: 4 } }).png().toBuffer(); };
+  const ids = data.operators.filter((o) => !o.isSpecial && refs.chars.includes(o.id.slice(3))).slice(0, 8).map((o) => o.id);
+  const e = data.equipment.find((x) => x.upgradeNum > 0 && !/销毁|使用后/.test(x.effect.base));
+  const pick = async (buffer) => page.locator('#builder-shot + input').setInputFiles({ name: 'shot.png', mimeType: 'image/png', buffer });
+  await pick(await png(ids.map((id, i) => ({ charId: id.slice(3), elite: i === 0, gear: i === 0 ? [{ id: e.id, adv: true }] : [] }))));
+  await page.locator('#builder-shot-result').waitFor({ timeout: 20000 }).catch(() => fail(tag, 'builder', 'screenshot not read'));
+  const got = await units.evaluateAll((l) => l.map((x) => x.getAttribute('data-unit')));
+  if (got.join() !== ids.join()) fail(tag, 'builder', 'screenshot gave ' + got.join());
+  if (!new RegExp('elite=' + ids[0].slice(3)).test(page.url()) || !/eq=[^&]*\*/.test(decodeURIComponent(page.url()))) fail(tag, 'builder', '精锐 or 进阶 not read off the screenshot: ' + page.url());
+  // some other picture: says so and leaves the squad alone
+  await pick(await png([]));
+  await page.locator('#builder-msg', { hasText: '没在图里找到阵容' }).waitFor({ timeout: 20000 }).catch(() => fail(tag, 'builder', 'a picture without a lineup is not refused'));
+  if ((await units.count()) !== 8) fail(tag, 'builder', 'a refused picture changed the squad');
+  await page.locator('#builder-undo').click();
+  if ((await units.count()) !== 1) fail(tag, 'builder', 'undo does not bring back the squad from before the screenshot');
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail(tag, 'builder', 'page wider than the screen');
+  if (errs.length) fail(tag, 'gearAndShot', 'page errors: ' + errs.slice(0, 2).join(' | '));
+  await ctx.close();
+}
 await Promise.all([
   loads(1440, 900, 'desktop'), interactions(1440, 900, 'desktop'),
   loads(390, 844, 'mobile'), interactions(390, 844, 'mobile'),
   phase32(1440, 900, 'desktop'), phase32(390, 844, 'mobile'),
+  gearAndShot(1440, 900, 'desktop'), gearAndShot(390, 844, 'mobile'),
   (async () => { for (const w of [640, 680, 768, 1024, 1080, 1088]) await breakpoint(w); })(),
 ]);
 await browser.close();

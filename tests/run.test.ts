@@ -60,7 +60,7 @@ describe('pins', () => {
       expect(p.bonds.length).toBeGreaterThan(0);
       expect(p.calc).toContain('/calculator/?bonds=');
     }
-  });
+  }, 30000); // reads every guide; slow beside the browser tests
   it('names what the run lacks, and nothing without a run', () => {
     const pin = { bonds: [bond('阿戈尔'), bond('不屈'), bond('灵巧')], lineup: [{ name: '幽灵鲨', id: op('幽灵鲨').id }, { name: '归溟幽灵鲨', id: op('归溟幽灵鲨').id }] };
     expect(conflictsOf(null, pin)).toEqual({ bonds: [], ops: [] });

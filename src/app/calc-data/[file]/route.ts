@@ -33,15 +33,17 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
     })),
     strategies: d.strategies.map((s) => ({ id: s.id, name: s.name, initiator: s.initiator, effect: s.effect, components: s.components, bondEffectReplacements: s.bondEffectReplacements, relatedBondIds: s.relatedBondIds, declaredBondIds: s.declaredBondIds, operatorRefIds: s.operatorRefIds, equipmentRefIds: s.equipmentRefIds, skill: s.skill, grantsUnits: s.grantsUnits ?? [] })),
     // isomorphBondId / price / isomorph.rows: 变形同构体 转职 in the calculator (isomorphEquipFor picks the cheapest equipment per bond)
-    equipment: d.equipment.map((e) => ({ id: e.id, name: e.name, tier: e.tier, price: e.price, effect: { base: e.effect.base }, components: e.components, themeBondId: e.themeBondId,
+    equipment: d.equipment.map((e) => ({ id: e.id, name: e.name, tier: e.tier, price: e.price, upgradeNum: e.upgradeNum, effect: { base: e.effect.base, advanced: e.effect.advanced }, components: e.components, themeBondId: e.themeBondId,
       ...(e.isomorphBondId ? { isomorphBondId: e.isomorphBondId } : {}), ...(e.isomorph ? { isomorph: { talent: e.isomorph.talent, rows: e.isomorph.rows } } : {}) })),
     maps: (d.maps ?? []).map((m) => ({ id: m.id, code: m.code, name: m.name, fields: m.fields.map((f) => ({ index: f.index, width: f.width, height: f.height, grid: f.grid, palette: f.palette.map((p) => ({ ch: p.ch, kind: p.kind, deploy: p.deploy })), goals: f.goals, spawns: f.spawns, benchSegments: f.benchSegments })) })),
     events: [],
+    // 截图识别的比对数据有没有做过（scripts/build/build_shot_refs.mjs）
+    shot: fs.existsSync(path.join(process.cwd(), 'public', 'shot', sid + '.json')),
     // 干员头像路径（自托管缩略图，见 data/assets/<赛季>.json）
     opImg: Object.fromEntries(d.operators.flatMap((o) => { const p = assetPath(sid, 'op', o.id); return p ? [[o.id, p]] : []; })),
     equipImg: Object.fromEntries(d.equipment.flatMap((e) => { const p = assetPath(sid, 'equip', e.id); return p ? [[e.id, p]] : []; })),
-    // search keys (names, nicknames, pinyin) for operators, bonds and 自选 candidates; see hitKw
-    kw: Object.fromEntries([...d.operators.map((o) => [o.id, kw(o.id, o.name, o.appellation)]), ...d.bonds.map((b) => [b.id, kw(b.id, b.name)]), ...(diy?.candidates ?? []).map((c) => [c.id, kw(c.id, c.name)])]),
+    // search keys (names, nicknames, pinyin) for operators, bonds, equipment and 自选 candidates; see hitKw
+    kw: Object.fromEntries([...d.operators.map((o) => [o.id, kw(o.id, o.name, o.appellation)]), ...d.bonds.map((b) => [b.id, kw(b.id, b.name)]), ...d.equipment.map((e) => [e.id, kw(e.id, e.name)]), ...(diy?.candidates ?? []).map((c) => [c.id, kw(c.id, c.name)])]),
     // 精简：去掉 null/false 字段（客户端按可选字段读取）
     diy: diy && { ...diy, candidates: diy.candidates.map((c) => Object.fromEntries(Object.entries(c).filter(([, v]) => v != null && v !== false))) },
     modes: d.modes.map((m) => ({ id: m.id, name: m.name, code: m.code, type: m.type, difficulty: m.difficulty, unlockText: null, activeBondIds: m.activeBondIds, shopLevels: m.shopLevels })),

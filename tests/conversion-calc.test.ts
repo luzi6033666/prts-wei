@@ -36,11 +36,11 @@ describe('calculator: 变形同构体转职', () => {
     expect(o.get(bond('精准'))).toBe('精准狙击镜');
   });
 
-  it('one conversion per two equipment slots', () => {
+  it('one 变形同构体 converts with every other slot', () => {
     expect(conversionCap(op('锏'), false)).toBe(1);
     expect(conversionCap(op('锏'), true)).toBe(1);
     const bot = d.operators.find((o) => o.isSpecial && (o.states.base.equipSlots ?? 0) > 2);
-    if (bot) { expect(conversionCap(bot, false)).toBe(Math.floor(bot.states.base.equipSlots! / 2)); expect(conversionCap(bot, true)).toBe(Math.floor(bot.states.elite.equipSlots! / 2)); }
+    if (bot) { expect(conversionCap(bot, false)).toBe(bot.states.base.equipSlots! - 1); expect(conversionCap(bot, true)).toBe(bot.states.elite.equipSlots! - 1); }
   });
 
   it('四姓锏 on the payload: 锏 counts in a fourth bond and stacks it', async () => {

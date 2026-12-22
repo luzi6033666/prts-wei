@@ -83,6 +83,7 @@ cron 每 2 小时跑一次：
    - 点名它的引擎规则：按新文本改，补测试；
    - 点名它的考据条目：按新数据重写结论和来源，`asOf` 改成新版本块 id（页面上会显示“按 MM.DD 调整核对”）；
    - 新增的干员：确认头像缩略图（`scripts/build/fetch_assets.mjs`）和外号。
+   - 新增的干员、皮肤、装备：把 `scripts/build/build_shot_refs.mjs` 里的 `SHA` 换成素材仓库的最新提交再跑一次，截图导入才认得（缺了 `tests/shot.test.ts` 会报错）。
 2. `review_state.py accept <id…> --note "…"`，直到 `check` 干净。
 3. `python3 scripts/build/version_update.py resume`：把检出变基到主检出最新的提交上（每日刷新这期间提交的帖子和 PRTS 文本一起带上），重建数据，再过一遍闸门、`build:multi`、全部检查，然后 land、部署，提示条改成“已更新”。
 4. 官方公告逐条对一遍版本变化页（`/<赛季>/changes/`）。提示条过一段时间手动删掉。

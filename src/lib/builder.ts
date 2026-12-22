@@ -3,10 +3,21 @@
  * those are 精锐. Bond counting is the engine's own computeActivation, so the page and the calculator always agree.
  */
 import { computeActivation, SOLO_BOND, type BondState } from '@/engine/activation';
-import type { Bond, Operator } from './schema';
+import { encodeConversions } from './convParam';
+import type { Bond, Equipment, Operator } from './schema';
 
-export interface Squad { board: string[]; deck: string[]; elite: string[] }
-export const EMPTY_SQUAD: Squad = { board: [], deck: [], elite: [] };
+/** one piece of equipment somebody carries; `adv`: the 进阶 version */
+export interface Gear { id: string; adv: boolean }
+export interface Squad { board: string[]; deck: string[]; elite: string[]; /** operator → what it carries, at most gearSlots() pieces */ gear: Record<string, Gear[]> }
+/** taking somebody out takes the equipment along */
+export function without(s: Squad, id: string): Squad {
+  const gear = { ...s.gear }; delete gear[id];
+  const cut = (l: string[]) => l.filter((x) => x !== id);
+  return { board: cut(s.board), deck: cut(s.deck), elite: cut(s.elite), gear };
+}
+export const EMPTY_SQUAD: Squad = { board: [], deck: [], elite: [], gear: {} };
+export type GearInfo = Pick<Equipment, 'id' | 'name' | 'tier' | 'price' | 'upgradeNum' | 'effect'> & { isomorph?: Equipment['isomorph']; isomorphBondId?: string | null };
+type GearMap = ReadonlyMap<string, GearInfo>;
 export interface SquadRules { maxBoard: number; maxDeck: number; /** 自选 per tier */ diyLimit: Record<string, number> }
 
 const DIY = 'diy.';
@@ -17,11 +28,53 @@ const long = (s: string) => (isDiy(s) ? s : 'op.' + s);
 /** the character behind a 自选 id: the same one cannot fill two slots */
 export const diyChar = (id: string) => id.slice(DIY.length).replace(/\.t\d+$/, '');
 
+/** equip.trap_1041_acarm041 → 1041 (the number is unique within a season) */
+const gearNo = (id: string) => /trap_(\d+)/.exec(id)?.[1] ?? id;
+
+/** equipment slots, from the operator's own state: 2, and 4 (精锐 6) for 暴躁铁皮 */
+export const gearSlots = (o: Pick<Operator, 'states'> | undefined, elite: boolean): number => (elite ? o?.states.elite.equipSlots : o?.states.base.equipSlots) ?? 2;
+/** consumed when put on (盟约之币, 信标 …): nobody ends up carrying it */
+export const isUsedUp = (e: Pick<Equipment, 'effect'>) => /销毁|使用后/.test(e.effect.base ?? '');
+export const canUpgrade = (e: Pick<GearInfo, 'upgradeNum'> | undefined) => !!e && (e.upgradeNum ?? 0) > 0;
+
+/** the squad with `id` carrying `list` (cut to its slots); nobody keeps an empty entry */
+export function setGear(s: Squad, id: string, list: Gear[], ops: Map<string, Operator>): Squad {
+  const gear = { ...s.gear }, kept = list.slice(0, gearSlots(ops.get(id), s.elite.includes(id)));
+  if (kept.length) gear[id] = kept; else delete gear[id];
+  return { ...s, gear };
+}
+
+/** bonds the carried equipment adds: with 变形同构体, every other piece that the talent names adds its bond */
+export function gearBonds(list: Gear[] | undefined, own: readonly string[], equip: GearMap): string[] {
+  if (!list?.some((g) => equip.get(g.id)?.isomorph)) return [];
+  return [...new Set(list.map((g) => equip.get(g.id)?.isomorphBondId).filter((b): b is string => !!b && !own.includes(b)))];
+}
+
+/** the operators as they stand in this squad: whoever carries 变形同构体 also belongs to the added bonds */
+export function withGear(s: Squad, ops: Map<string, Operator>, equip: GearMap): Map<string, Operator> {
+  const out = new Map(ops);
+  for (const [id, list] of Object.entries(s.gear)) {
+    const o = ops.get(id), more = o ? gearBonds(list, o.bondIds, equip) : [];
+    if (o && more.length) out.set(id, { ...o, bondIds: [...o.bondIds, ...more] });
+  }
+  return out;
+}
+
+/** the calculator's conversions as carried equipment: one 变形同构体 per unit plus each bond's piece */
+export function gearOf(d: { equipment: readonly GearInfo[] }, conv: readonly { opId: string; equipId: string | null }[]): Record<string, Gear[]> {
+  const iso = d.equipment.find((e) => e.isomorph)?.id, gear: Record<string, Gear[]> = {};
+  if (iso) for (const c of conv) if (c.equipId) (gear[c.opId] ??= [{ id: iso, adv: false }]).push({ id: c.equipId, adv: false });
+  return gear;
+}
+
 export function encodeSquad(s: Squad): string {
   const parts: string[] = [];
   const all = new Set([...s.board, ...s.deck]);
   const put = (k: string, ids: string[]) => { if (ids.length) parts.push(k + '=' + ids.map((x) => encodeURIComponent(short(x))).join(',')); };
   put('on', s.board); put('deck', s.deck); put('elite', s.elite.filter((x) => all.has(x)));
+  // eq=char_x:1041.1073,char_y:1048* (* = 进阶)
+  const eq = [...all].filter((x) => s.gear[x]?.length).map((x) => encodeURIComponent(short(x)) + ':' + s.gear[x].map((g) => gearNo(g.id) + (g.adv ? '*' : '')).join('.'));
+  if (eq.length) parts.push('eq=' + eq.join(','));
   return parts.join('&');
 }
 
@@ -41,20 +94,33 @@ export function refuses(s: Squad, id: string, to: 'board' | 'deck', ops: Map<str
   return null;
 }
 
-/** a squad from a link: unknown operators, duplicates and anything over the limits are dropped (`lost` counts them) */
-export function decodeSquad(q: URLSearchParams, ops: Map<string, Operator>, r: SquadRules): { squad: Squad; lost: number } {
+/** a squad from a link: unknown operators or equipment, duplicates and anything over the limits are dropped (`lost` counts them) */
+export function decodeSquad(q: URLSearchParams, ops: Map<string, Operator>, r: SquadRules, equip: GearMap = new Map()): { squad: Squad; lost: number } {
   const list = (k: string) => (q.get(k) ?? '').split(',').filter(Boolean).map(long);
   let squad: Squad = { ...EMPTY_SQUAD }, lost = 0;
   for (const to of ['board', 'deck'] as const) for (const id of list(to === 'board' ? 'on' : 'deck')) {
     if (refuses(squad, id, to, ops, r)) lost += 1; else squad = { ...squad, [to]: [...squad[to], id] };
   }
   squad.elite = [...new Set(list('elite'))].filter((id) => squad.board.includes(id) || squad.deck.includes(id));
+  const byNo = new Map([...equip.values()].filter((e) => !isUsedUp(e)).map((e) => [gearNo(e.id), e]));
+  for (const part of (q.get('eq') ?? '').split(',').filter(Boolean)) {
+    const cut = part.lastIndexOf(':'), id = long(part.slice(0, cut)), nos = part.slice(cut + 1).split('.').filter(Boolean);
+    if (!squad.board.includes(id) && !squad.deck.includes(id)) { lost += nos.length; continue; }
+    const list = nos.flatMap((n) => { const e = byNo.get(n.replace('*', '')); return e ? [{ id: e.id, adv: n.endsWith('*') && canUpgrade(e) }] : []; });
+    squad = setGear(squad, id, list, ops);
+    lost += nos.length - (squad.gear[id]?.length ?? 0);
+  }
   return { squad, lost };
 }
 
 export function squadStates(s: Squad, ops: Map<string, Operator>, bonds: Bond[]): BondState[] {
   const get = (ids: string[]) => ids.map((id) => ops.get(id)).filter((o): o is Operator => !!o);
   return computeActivation({ board: get(s.board), deck: get(s.deck), elite: new Set(s.elite), bonds });
+}
+
+/** buying every piece of equipment (进阶 = upgradeNum copies) */
+export function gearCost(s: Squad, equip: GearMap): number {
+  return Object.values(s.gear).flat().reduce((sum, g) => { const e = equip.get(g.id); return sum + (e?.price ?? 0) * (g.adv ? e?.upgradeNum || 1 : 1); }, 0);
 }
 
 /** buying every copy needed at the shop's price (精锐 = upgradeFrom copies); null counts the ones without a price */
@@ -96,7 +162,7 @@ export function suggest(s: Squad, ops: Map<string, Operator>, bonds: Bond[], r: 
 }
 
 /** the calculator with this squad locked in: it fills the empty places. null without a bond to aim for */
-export function calcQuery(s: Squad, states: BondState[]): string | null {
+export function calcQuery(s: Squad, states: BondState[], ops?: Map<string, Operator>, equip?: GearMap): string | null {
   const by = (kind: string, on: boolean) => states.filter((x) => x.kind === kind && x.distinct > 0 && x.active === on).sort((a, b) => b.distinct - a.distinct).map((x) => x.bondId);
   const core = by('core', true);
   const bonds = core.length ? core : [...by('core', false), ...by('additional', true), ...by('additional', false)].slice(0, 1);
@@ -104,6 +170,8 @@ export function calcQuery(s: Squad, states: BondState[]): string | null {
   const p = [`bonds=${bonds.join(',')}`, `locked=${s.board.map(short).join(',')}`];
   const elite = s.elite.filter((x) => s.board.includes(x)); if (elite.length) p.push('elite=' + elite.map(short).join(','));
   const diy = s.board.filter(isDiy); if (diy.length) p.push('diy=' + diy.map((x) => x.slice(DIY.length)).join(','));
+  const conv = ops && equip ? s.board.filter((x) => !isDiy(x)).flatMap((x) => gearBonds(s.gear[x], ops.get(x)?.bondIds ?? [], equip).map((bondId) => ({ opId: x, bondId }))) : [];
+  if (conv.length) p.push('conv=' + encodeConversions(conv));
   return p.join('&');
 }
 
