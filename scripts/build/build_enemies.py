@@ -49,6 +49,7 @@ VERIFIED_AT = SUB['_meta']['accessed'][:10]
 MODES = jload(OUT, 'modes.json')
 MODE_NAME = {m['id']: m['name'] for m in MODES}
 EVENTS = jload(OUT, 'events.json')['events']
+STRATS = jload(OUT, 'strategies.json')
 REC = open(os.path.join(RAW, 'guicheng_record.wiki'), encoding='utf-8').read()
 BF = open(os.path.join(RAW, 'guicheng_battlefield.wiki'), encoding='utf-8').read()
 GD = 'src-gd-kengxxiao'
@@ -285,7 +286,7 @@ def build_enemies():
 
     def ent(eid):
         if eid not in ents:
-            ents[eid] = {'special': [], 'bounty': []}
+            ents[eid] = {'special': [], 'bounty': [], 'strategies': []}
         return ents[eid]
 
     attached_to = {}
@@ -321,6 +322,15 @@ def build_enemies():
                 eid = bb.get('enemy_id')
                 if isinstance(eid, str) and eid.startswith('enemy_'):
                     ent(eid)['bounty'].append({'eventId': ev['id'], 'effectId': key, 'variant': variant, 'coin': bb.get('coin'), 'buffKey': b['key']})
+    # enemies a strategy brings in (“神秘顾客”: enemylist, from round 5). It sends a “_2” version; the handbook has the plain one
+    for s in STRATS:
+        for rows in (s.get('params') or {}).values():
+            for p in rows if isinstance(rows, list) else []:
+                for k in (p.get('enemylist') or '').split(',') if isinstance(p, dict) else []:
+                    eid = k if handbook(k) else re.sub(r'_\d+$', '', k)
+                    if k:
+                        ent(eid)['strategies'].append({'strategyId': s['id'], 'round': int(p['round']) if p.get('round') else None, 'variant': eid != k})
+    strat_text = {s['id']: s['effect'] for s in STRATS}
     out = []
     for eid, e in ents.items():
         h = handbook(eid)
@@ -332,7 +342,8 @@ def build_enemies():
         base_links = [b for b in e['bounty'] if b['variant'] is None]
         # 悬赏 event text names the enemy it adds (events.json is itself cross-verified with PRTS); '_e' variants are not named
         cross_bounty = bool(base_links) and all(h['name'] in (ev_text[b['eventId']] or '') for b in base_links)
-        cross = (cross_special or not e['special']) and (cross_bounty or not e['bounty'])
+        cross_strat = all(h['name'] in (strat_text[x['strategyId']] or '') for x in e['strategies'])   # strategies.json is cross-verified with PRTS
+        cross = (cross_special or not e['special']) and (cross_bounty or not e['bounty']) and cross_strat
         ra = rnd.get(eid)
         st = stat_block(eid)
         ov = OVR.get(eid)
@@ -343,13 +354,15 @@ def build_enemies():
             refs.append({'sourceId': GD, 'ref': 'effectBuffInfoDataDict.' + ','.join(sorted({b['effectId'] for b in e['bounty']}))})
         if listed:
             refs.append({'sourceId': 'src-prts-record', 'ref': '敌方资料·战术特训敌人（' + '、'.join(listed) + '）'})
+        for x in e['strategies']:
+            refs.append({'sourceId': GD, 'ref': 'bandDataListDict.' + x['strategyId'][len('strat.'):]})
         if e['bounty'] and cross_bounty:
             refs.append({'sourceId': 'src-prts-record', 'ref': '机变阶段·敌人轮选'})
         out.append({
             'id': 'enemy.' + eid, 'seasonId': SEASON_ID, 'enemyId': eid, 'name': h['name'], 'enemyIndex': h['enemyIndex'], 'enemyLevel': h['enemyLevel'],
             'description': h['description'], 'abilities': h['abilities'], 'damageType': h['damageType'],
-            'categories': [c for c, ok in (('special', e['special']), ('bounty', e['bounty'])) if ok],
-            'special': e['special'], 'bounty': e['bounty'],
+            'categories': [c for c, ok in (('special', e['special']), ('bounty', e['bounty']), ('strategy', e['strategies'])) if ok],
+            'special': e['special'], 'bounty': e['bounty'], 'strategies': e['strategies'],
             'rewardType': reward.get(eid),
             'randomAttr': ({k: ra[k] for k in ('level', 'isFlyEnemy', 'enemyBattleEffectivenessFactor', 'extraEnemyKeyList', 'extraEnemyIdentifier')} if ra else None),
             'stats': ({**st, 'autochessOverride': (ov['overwritten'] or {}).get('attributes') if ov else None} if st else None),

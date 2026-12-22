@@ -68,6 +68,8 @@ def parse(lines):
         if not runs:
             continue
         r = runs[-1]
+        if line.startswith('gate| '):   # output of a failed test or build, not of the run itself
+            continue
         r.auth = r.auth or bool(AUTH.search(line))
         # only raw stderr continues an error: a line of the log itself starts with a timestamp or a marker
         if cont and line.strip() and not STAMPED.match(line):

@@ -140,9 +140,11 @@ else
   restore_multi; echo "!! multi-bond refresh failed; keeping the previous version"
 fi
 
-npm run -s test:py   || restore "python tests failed"
-npx vitest run >/dev/null 2>&1 || restore "vitest failed"
-npm run -s build >/dev/null 2>&1 || restore "build failed"
+# their output stays out of this log (the tests print fake errors, 12-23: “agy 登录失效”); a failure's last lines go in, marked
+gate() { local n=$1; shift; "$@" > "/tmp/prts-gate-$n.log" 2>&1 || { tail -12 "/tmp/prts-gate-$n.log" | sed 's/^/gate| /'; restore "$n failed"; }; }
+gate "python tests" npm run -s test:py
+gate vitest npx vitest run
+gate build npm run -s build
 [ -f "out/regulation-s1/guides/updates/index.html" ] || restore "updates page missing from build"
 
 if [ "${1:-}" = "--dry" ]; then echo "dry run: gates passed, ${NEW:-0} new posts, PRTS changed=$PRTS_CHANGED; not deploying"; exit 0; fi

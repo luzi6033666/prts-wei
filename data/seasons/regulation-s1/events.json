@@ -165,29 +165,6 @@
    "id": "event.008",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
-   "name": "山海众头目·多轮悬赏",
-   "effect": "之后的每场作战添加1只山海众头目，将其击倒者获得1资金",
-   "bondIds": [],
-   "effectId": "enemyeffect_4",
-   "goldReward": 1,
-   "sources": [
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "effectInfoDataDict.enemyeffect_4"
-    },
-    {
-     "sourceId": "src-prts-record",
-     "ref": "机变阶段"
-    }
-   ],
-   "crossVerified": true,
-   "confidence": "B",
-   "verifiedAt": "2026-12-04"
-  },
-  {
-   "id": "event.009",
-   "seasonId": "regulation-s1",
-   "group": "机变阶段·敌人轮选",
    "name": "源石虫·特训",
    "effect": "为自身下场作战添加1只源石虫，但不获得资金",
    "bondIds": [],
@@ -208,7 +185,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.010",
+   "id": "event.009",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "碎骨·悬赏",
@@ -231,7 +208,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.011",
+   "id": "event.010",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "萨卡兹百夫长·悬赏",
@@ -254,7 +231,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.012",
+   "id": "event.011",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "弑君者·悬赏",
@@ -277,7 +254,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.013",
+   "id": "event.012",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "泥岩·悬赏",
@@ -300,7 +277,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.014",
+   "id": "event.013",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "腐败骑士·悬赏",
@@ -323,7 +300,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.015",
+   "id": "event.014",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "凋零骑士·悬赏",
@@ -346,7 +323,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.016",
+   "id": "event.015",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "“遗弃者”·悬赏",
@@ -369,7 +346,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.017",
+   "id": "event.016",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "喷气人·悬赏",
@@ -392,7 +369,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.018",
+   "id": "event.017",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "杰斯顿·威廉姆斯·悬赏",
@@ -415,7 +392,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.019",
+   "id": "event.018",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "W·悬赏",
@@ -438,7 +415,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.020",
+   "id": "event.019",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "“鼠王”·悬赏",
@@ -461,7 +438,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.021",
+   "id": "event.020",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "“庞贝”·悬赏",
@@ -484,7 +461,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.022",
+   "id": "event.021",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "大鲍勃·悬赏",
@@ -507,7 +484,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.023",
+   "id": "event.022",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "“自在”·悬赏",
@@ -530,7 +507,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.024",
+   "id": "event.023",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "锏·悬赏",
@@ -553,7 +530,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.025",
+   "id": "event.024",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "扎罗，“狼之主”·悬赏",
@@ -576,7 +553,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.026",
+   "id": "event.025",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "“墓碑”·悬赏",
@@ -599,7 +576,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.027",
+   "id": "event.026",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "迷路的巨像·悬赏",
@@ -622,7 +599,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.028",
+   "id": "event.027",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "澪·悬赏",
@@ -645,7 +622,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.029",
+   "id": "event.028",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "“巨大的丑东西”·悬赏",
@@ -668,7 +645,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.030",
+   "id": "event.029",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "“复仇者”·悬赏",
@@ -691,7 +668,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.031",
+   "id": "event.030",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "“邪魔的利刃”·悬赏",
@@ -714,7 +691,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.032",
+   "id": "event.031",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "陷落雪祀·悬赏",
@@ -737,7 +714,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.033",
+   "id": "event.032",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "纠缠藤蔓·悬赏",
@@ -760,145 +737,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.034",
-   "seasonId": "regulation-s1",
-   "group": "机变阶段·敌人轮选",
-   "name": "多轮悬赏 · 假想敌：蚀裂",
-   "effect": "后续每场作战添加1只假想敌：蚀裂（被击倒时造成持续伤害），击倒它的你或队友获得1资金",
-   "bondIds": [],
-   "effectId": "enemyInitial_1",
-   "goldReward": 1,
-   "sources": [
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "effectInfoDataDict.enemyInitial_1"
-    },
-    {
-     "sourceId": "src-prts-record",
-     "ref": "机变阶段"
-    }
-   ],
-   "crossVerified": true,
-   "confidence": "B",
-   "verifiedAt": "2026-12-04"
-  },
-  {
-   "id": "event.035",
-   "seasonId": "regulation-s1",
-   "group": "机变阶段·敌人轮选",
-   "name": "多轮悬赏 · 假想敌：淤困",
-   "effect": "后续每场作战添加1只假想敌：淤困（可造成元素损伤），击倒它的你或队友获得1资金",
-   "bondIds": [],
-   "effectId": "enemyInitial_2",
-   "goldReward": 1,
-   "sources": [
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "effectInfoDataDict.enemyInitial_2"
-    },
-    {
-     "sourceId": "src-prts-record",
-     "ref": "机变阶段"
-    }
-   ],
-   "crossVerified": true,
-   "confidence": "B",
-   "verifiedAt": "2026-12-04"
-  },
-  {
-   "id": "event.036",
-   "seasonId": "regulation-s1",
-   "group": "机变阶段·敌人轮选",
-   "name": "多轮悬赏 · 假想敌：骨刺",
-   "effect": "后续每场作战添加1只假想敌：骨刺（拥有隐匿），击倒它的你或队友获得1资金",
-   "bondIds": [],
-   "effectId": "enemyInitial_3",
-   "goldReward": 1,
-   "sources": [
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "effectInfoDataDict.enemyInitial_3"
-    },
-    {
-     "sourceId": "src-prts-record",
-     "ref": "机变阶段"
-    }
-   ],
-   "crossVerified": true,
-   "confidence": "B",
-   "verifiedAt": "2026-12-04"
-  },
-  {
-   "id": "event.037",
-   "seasonId": "regulation-s1",
-   "group": "机变阶段·敌人轮选",
-   "name": "多轮悬赏 · 假想敌：黑云",
-   "effect": "后续每场作战添加1只假想敌：黑云（空中敌人），击倒它的你或队友获得1资金",
-   "bondIds": [],
-   "effectId": "enemyInitial_4",
-   "goldReward": 1,
-   "sources": [
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "effectInfoDataDict.enemyInitial_4"
-    },
-    {
-     "sourceId": "src-prts-record",
-     "ref": "机变阶段"
-    }
-   ],
-   "crossVerified": true,
-   "confidence": "B",
-   "verifiedAt": "2026-12-04"
-  },
-  {
-   "id": "event.038",
-   "seasonId": "regulation-s1",
-   "group": "机变阶段·敌人轮选",
-   "name": "多轮悬赏 · 假想敌：再生",
-   "effect": "后续每场作战添加1只假想敌：再生（需要一定攻击次数击破），击倒它的你或队友获得1资金",
-   "bondIds": [],
-   "effectId": "enemyInitial_5",
-   "goldReward": 1,
-   "sources": [
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "effectInfoDataDict.enemyInitial_5"
-    },
-    {
-     "sourceId": "src-prts-record",
-     "ref": "机变阶段"
-    }
-   ],
-   "crossVerified": true,
-   "confidence": "B",
-   "verifiedAt": "2026-12-04"
-  },
-  {
-   "id": "event.039",
-   "seasonId": "regulation-s1",
-   "group": "机变阶段·敌人轮选",
-   "name": "多轮悬赏 · 假想敌：镜膜",
-   "effect": "后续每场作战添加1只假想敌：镜膜（拥有折射），击倒它的你或队友获得1资金",
-   "bondIds": [],
-   "effectId": "enemyInitial_6",
-   "goldReward": 1,
-   "sources": [
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "effectInfoDataDict.enemyInitial_6"
-    },
-    {
-     "sourceId": "src-prts-record",
-     "ref": "机变阶段"
-    }
-   ],
-   "crossVerified": true,
-   "confidence": "B",
-   "verifiedAt": "2026-12-04"
-  },
-  {
-   "id": "event.040",
+   "id": "event.033",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·飞行I",
@@ -921,7 +760,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.041",
+   "id": "event.034",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·飞行II",
@@ -944,7 +783,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.042",
+   "id": "event.035",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·飞行II",
@@ -967,7 +806,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.043",
+   "id": "event.036",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·频次I",
@@ -990,7 +829,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.044",
+   "id": "event.037",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·频次II",
@@ -1013,7 +852,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.045",
+   "id": "event.038",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·频次III",
@@ -1036,7 +875,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.046",
+   "id": "event.039",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·损伤I",
@@ -1059,7 +898,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.047",
+   "id": "event.040",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·损伤II",
@@ -1082,7 +921,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.048",
+   "id": "event.041",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·损伤III",
@@ -1105,7 +944,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.049",
+   "id": "event.042",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·损伤II",
@@ -1128,7 +967,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.050",
+   "id": "event.043",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·持续I",
@@ -1151,7 +990,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.051",
+   "id": "event.044",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·持续II",
@@ -1174,7 +1013,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.052",
+   "id": "event.045",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·持续III",
@@ -1197,7 +1036,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.053",
+   "id": "event.046",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·飞行II",
@@ -1220,7 +1059,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.054",
+   "id": "event.047",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·隐匿I",
@@ -1243,7 +1082,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.055",
+   "id": "event.048",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·隐匿I",
@@ -1266,7 +1105,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.056",
+   "id": "event.049",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·隐匿III",
@@ -1289,7 +1128,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.057",
+   "id": "event.050",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·折射I",
@@ -1312,7 +1151,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.058",
+   "id": "event.051",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·折射II",
@@ -1335,7 +1174,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.059",
+   "id": "event.052",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·折射III",
@@ -1358,7 +1197,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.060",
+   "id": "event.053",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异III",
@@ -1381,7 +1220,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.061",
+   "id": "event.054",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异III",
@@ -1404,7 +1243,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.062",
+   "id": "event.055",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异III",
@@ -1427,7 +1266,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.063",
+   "id": "event.056",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异III",
@@ -1450,7 +1289,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.064",
+   "id": "event.057",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异III",
@@ -1473,7 +1312,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.065",
+   "id": "event.058",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异III",
@@ -1496,7 +1335,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.066",
+   "id": "event.059",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异III",
@@ -1519,7 +1358,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.067",
+   "id": "event.060",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异III",
@@ -1542,7 +1381,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.068",
+   "id": "event.061",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异II",
@@ -1565,7 +1404,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.069",
+   "id": "event.062",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异II",
@@ -1588,7 +1427,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.070",
+   "id": "event.063",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·损伤I",
@@ -1611,7 +1450,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.071",
+   "id": "event.064",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异I",
@@ -1634,7 +1473,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.072",
+   "id": "event.065",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异III",
@@ -1657,7 +1496,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.073",
+   "id": "event.066",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·飞行I",
@@ -1680,7 +1519,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.074",
+   "id": "event.067",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·飞行II",
@@ -1703,7 +1542,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.075",
+   "id": "event.068",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·频次I",
@@ -1726,7 +1565,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.076",
+   "id": "event.069",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·频次II",
@@ -1749,7 +1588,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.077",
+   "id": "event.070",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·损伤II",
@@ -1772,7 +1611,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.078",
+   "id": "event.071",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·损伤II",
@@ -1795,7 +1634,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.079",
+   "id": "event.072",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·持续I",
@@ -1818,7 +1657,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.080",
+   "id": "event.073",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·持续II",
@@ -1841,7 +1680,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.081",
+   "id": "event.074",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·隐匿I",
@@ -1864,7 +1703,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.082",
+   "id": "event.075",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·隐匿II",
@@ -1887,7 +1726,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.083",
+   "id": "event.076",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·折射II",
@@ -1910,7 +1749,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.084",
+   "id": "event.077",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·折射II",
@@ -1933,7 +1772,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.085",
+   "id": "event.078",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异I",
@@ -1956,7 +1795,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.086",
+   "id": "event.079",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异I",
@@ -1979,7 +1818,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.087",
+   "id": "event.080",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异I",
@@ -2002,7 +1841,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.088",
+   "id": "event.081",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异II",
@@ -2025,7 +1864,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.089",
+   "id": "event.082",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异II",
@@ -2048,7 +1887,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.090",
+   "id": "event.083",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异III",
@@ -2071,7 +1910,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.091",
+   "id": "event.084",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异III",
@@ -2094,7 +1933,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.092",
+   "id": "event.085",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·损伤I",
@@ -2117,7 +1956,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.093",
+   "id": "event.086",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异I",
@@ -2140,7 +1979,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.094",
+   "id": "event.087",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异I",
@@ -2163,7 +2002,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.095",
+   "id": "event.088",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异II",
@@ -2186,7 +2025,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.096",
+   "id": "event.089",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异II",
@@ -2209,7 +2048,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.097",
+   "id": "event.090",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·损伤III",
@@ -2232,7 +2071,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.098",
+   "id": "event.091",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异III",
@@ -2255,7 +2094,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.099",
+   "id": "event.092",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异I",
@@ -2278,7 +2117,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.100",
+   "id": "event.093",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异I",
@@ -2301,7 +2140,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.101",
+   "id": "event.094",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·折射I",
@@ -2324,7 +2163,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.102",
+   "id": "event.095",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·飞行II",
@@ -2347,7 +2186,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.103",
+   "id": "event.096",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异II",
@@ -2370,7 +2209,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.104",
+   "id": "event.097",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·损伤III",
@@ -2393,7 +2232,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.105",
+   "id": "event.098",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·持续I",
@@ -2416,7 +2255,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.106",
+   "id": "event.099",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·频次I",
@@ -2439,7 +2278,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.107",
+   "id": "event.100",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异I",
@@ -2462,7 +2301,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.108",
+   "id": "event.101",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异II",
@@ -2485,7 +2324,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.109",
+   "id": "event.102",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·损伤II",
@@ -2508,7 +2347,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.110",
+   "id": "event.103",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·损伤III",
@@ -2531,7 +2370,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.111",
+   "id": "event.104",
    "seasonId": "regulation-s1",
    "group": "机变阶段·敌人轮选",
    "name": "悬赏·特异II",
@@ -2554,99 +2393,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.112",
-   "seasonId": "regulation-s1",
-   "group": "机变阶段·敌人轮选",
-   "name": "鸭爵·悬赏",
-   "effect": "为自身下场作战添加1只鸭爵，将其击倒者获得3资金",
-   "bondIds": [],
-   "effectId": "enemyeffect_5",
-   "goldReward": 3,
-   "sources": [
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "effectInfoDataDict.enemyeffect_5"
-    },
-    {
-     "sourceId": "src-prts-record",
-     "ref": "机变阶段"
-    }
-   ],
-   "crossVerified": true,
-   "confidence": "B",
-   "verifiedAt": "2026-12-04"
-  },
-  {
-   "id": "event.113",
-   "seasonId": "regulation-s1",
-   "group": "机变阶段·敌人轮选",
-   "name": "高普尼克·悬赏",
-   "effect": "为自身下场作战添加1只高普尼克，将其击倒者获得3资金",
-   "bondIds": [],
-   "effectId": "enemyeffect_6",
-   "goldReward": 3,
-   "sources": [
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "effectInfoDataDict.enemyeffect_6"
-    },
-    {
-     "sourceId": "src-prts-record",
-     "ref": "机变阶段"
-    }
-   ],
-   "crossVerified": true,
-   "confidence": "B",
-   "verifiedAt": "2026-12-04"
-  },
-  {
-   "id": "event.114",
-   "seasonId": "regulation-s1",
-   "group": "机变阶段·敌人轮选",
-   "name": "流泪小子·悬赏",
-   "effect": "为自身下场作战添加1只流泪小子，将其击倒者获得3资金",
-   "bondIds": [],
-   "effectId": "enemyeffect_7",
-   "goldReward": 3,
-   "sources": [
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "effectInfoDataDict.enemyeffect_7"
-    },
-    {
-     "sourceId": "src-prts-record",
-     "ref": "机变阶段"
-    }
-   ],
-   "crossVerified": true,
-   "confidence": "B",
-   "verifiedAt": "2026-12-04"
-  },
-  {
-   "id": "event.115",
-   "seasonId": "regulation-s1",
-   "group": "机变阶段·敌人轮选",
-   "name": "圆仔·悬赏",
-   "effect": "为自身下场作战添加1只圆仔，将其击倒者获得3资金-->",
-   "bondIds": [],
-   "effectId": "enemyeffect_8",
-   "goldReward": 3,
-   "sources": [
-    {
-     "sourceId": "src-gd-kengxxiao",
-     "ref": "effectInfoDataDict.enemyeffect_8"
-    },
-    {
-     "sourceId": "src-prts-record",
-     "ref": "机变阶段"
-    }
-   ],
-   "crossVerified": false,
-   "confidence": "C",
-   "verifiedAt": "2026-12-04"
-  },
-  {
-   "id": "event.116",
+   "id": "event.105",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "列装",
@@ -2669,7 +2416,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.117",
+   "id": "event.106",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "歌蕾蒂娅的盟誓",
@@ -2695,7 +2442,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.118",
+   "id": "event.107",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "老鲤的盟誓",
@@ -2721,7 +2468,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.119",
+   "id": "event.108",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "白铁的盟誓",
@@ -2747,7 +2494,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.120",
+   "id": "event.109",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "锏的盟誓",
@@ -2774,7 +2521,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.121",
+   "id": "event.110",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "佩佩的盟誓",
@@ -2800,7 +2547,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.122",
+   "id": "event.111",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "远牙的盟誓",
@@ -2826,7 +2573,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.123",
+   "id": "event.112",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "斥罪的盟誓",
@@ -2852,7 +2599,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.124",
+   "id": "event.113",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "赫拉格的盟誓",
@@ -2878,7 +2625,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.125",
+   "id": "event.114",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "流明的盟誓",
@@ -2904,7 +2651,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.126",
+   "id": "event.115",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "艾雅法拉的盟誓",
@@ -2930,7 +2677,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.127",
+   "id": "event.116",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "耶拉的盟誓",
@@ -2956,7 +2703,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.128",
+   "id": "event.117",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "财富",
@@ -2979,7 +2726,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.129",
+   "id": "event.118",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "补给",
@@ -3002,7 +2749,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.130",
+   "id": "event.119",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "整备",
@@ -3025,7 +2772,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.131",
+   "id": "event.120",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "升华",
@@ -3048,7 +2795,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.132",
+   "id": "event.121",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "炎盟约驰援",
@@ -3073,7 +2820,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.133",
+   "id": "event.122",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "谢拉格驰援",
@@ -3098,7 +2845,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.134",
+   "id": "event.123",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "萨尔贡驰援",
@@ -3123,7 +2870,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.135",
+   "id": "event.124",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "叙拉古驰援",
@@ -3148,7 +2895,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.136",
+   "id": "event.125",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "卡西米尔驰援",
@@ -3173,7 +2920,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.137",
+   "id": "event.126",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "乌萨斯驰援",
@@ -3198,7 +2945,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.138",
+   "id": "event.127",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "维多利亚驰援",
@@ -3223,7 +2970,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.139",
+   "id": "event.128",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "阿戈尔驰援",
@@ -3248,7 +2995,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.140",
+   "id": "event.129",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "伊比利亚驰援",
@@ -3273,7 +3020,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.141",
+   "id": "event.130",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "莱塔尼亚驰援",
@@ -3298,7 +3045,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.142",
+   "id": "event.131",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "自愈",
@@ -3321,7 +3068,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.143",
+   "id": "event.132",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "火力",
@@ -3344,7 +3091,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.144",
+   "id": "event.133",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "征召",
@@ -3367,7 +3114,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.145",
+   "id": "event.134",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "无瑕",
@@ -3390,7 +3137,7 @@
    "verifiedAt": "2026-12-04"
   },
   {
-   "id": "event.146",
+   "id": "event.135",
    "seasonId": "regulation-s1",
    "group": "机变阶段·联合增益/减益",
    "name": "锐利",

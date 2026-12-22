@@ -23,7 +23,8 @@ KINDS = {
     'equipment': (lambda d: d, ['name', 'tier', 'price', 'hideInShop', 'effect', 'params', 'giveBondId', 'themeBondId', 'fuse']),
     'modes': (lambda d: d, ['name', 'difficulty', 'unlockText', 'activeBondIds', 'shopLevels']),
     'bosses': (lambda d: d, ['name', 'weight', 'abilities', 'damageType', 'hp', 'hpUnusedModeIds', 'stats']),
-    'enemies': (lambda d: d.get('enemies', []), ['name', 'damageType', 'categories', 'special', 'stats']),
+    # categories left out: our own label, it follows which PRTS sections and strategies name the enemy
+    'enemies': (lambda d: d.get('enemies', []), ['name', 'damageType', 'special', 'stats']),
     'maps': (lambda d: d, ['name', 'modeIds', 'weight', 'weightShare']),
 }
 # parts of a field that come from PRTS (player-edited wording, formulas) rather than the game: PRTS edits between two

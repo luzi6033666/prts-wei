@@ -1403,11 +1403,10 @@
   "recruitableOperators": 142,
   "strategies": 61,
   "equipment": 70,
-  "events": 146,
+  "events": 135,
   "modes": 26
  },
  "buildIssues": [
-  "trait text differs PRTS vs gamedata: 海沫",
-  "event 圆仔·悬赏: PRTS text differs from gamedata"
+  "trait text differs PRTS vs gamedata: 海沫"
  ]
 }

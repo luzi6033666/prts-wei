@@ -10,6 +10,7 @@ import { DevData, GameText, KV, Missing, PageHead, Section, TableWrap, Tag } fro
 import { assetPath } from '@/lib/assets';
 import { APPLY_WAY_LABEL, DAMAGE_LABEL, ENEMY_LEVEL_LABEL, MOTION_LABEL, STAT_LABEL, bossSlug, enemyHref, enemyIndex, enemySlug, fmtInt, modesText } from '@/lib/enemies';
 import type { Boss, Enemy } from '@/lib/schema';
+import { href } from '@/lib/format';
 import { getView, seasonIds } from '@/lib/view';
 
 export const dynamicParams = false;
@@ -158,6 +159,7 @@ export default async function Page({ params }: P) {
       {head(e.name, <span className="flex flex-wrap items-center gap-2">
         {e.special.map((x) => <Tag key={x.type} tone="accent">{x.typeName.replace('特训敌人·', '特训·')}{x.role === 'attached' ? '（随行）' : ''}</Tag>)}
         {e.categories.includes('bounty') && <Tag tone="yellow">悬赏</Tag>}
+        {e.categories.includes('strategy') && <Tag tone="yellow">策略带来</Tag>}
         {e.enemyLevel && <Tag>{ENEMY_LEVEL_LABEL[e.enemyLevel] ?? e.enemyLevel}</Tag>}
         {e.damageType.map((x) => <Tag key={x}>{DAMAGE_LABEL[x] ?? x}伤害</Tag>)}
         <a className="lnk text-xs" href={'/' + season + '/enemies/'}>← 领袖与敌人</a>
@@ -178,6 +180,14 @@ export default async function Page({ params }: P) {
                     {x.attachedTo.length > 0 && <div className="text-xs">作为随行出现于：{x.attachedTo.map((a, i) => <span key={a.enemyId + a.as}>{i > 0 && '、'}{link(a.enemyId)}<span className="text-dim">（{a.as === 'normal' ? '普通' : '精英'}）</span></span>)}</div>}
                   </li>
                 ))}
+              </ul>
+            </Section>
+          )}
+          {!!e.strategies?.length && (
+            <Section title="由策略带来" code="04">
+              <ul className="space-y-1 text-sm">
+                {e.strategies.map((x) => { const s = d.strategies.find((y) => y.id === x.strategyId); return s && (
+                  <li key={x.strategyId}><a className="lnk" href={href.strat(season, s.id)}>{s.name}</a>{x.round != null && <>：从第 <span className="num">{x.round}</span> 回合起可能遇到</>}{x.variant && <span className="text-xs text-dim">。出场的是它的另一个版本，数值可能和右边不同。</span>}</li>); })}
               </ul>
             </Section>
           )}

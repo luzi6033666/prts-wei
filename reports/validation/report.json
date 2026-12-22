@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-22T15:46:03.246Z",
+ "generatedAt": "2026-12-22T23:29:28.943Z",
  "summary": {
   "regulation-s1": {
    "bonds": 26,
    "operators": 144,
    "strategies": 61,
    "equipment": 70,
-   "events": 146,
+   "events": 135,
    "modes": 26,
    "bosses": 16,
    "enemies": 260,
@@ -46,7 +46,7 @@
  },
  "counts": {
   "error": 0,
-  "warn": 42,
+  "warn": 41,
   "info": 181
  },
  "findings": [
@@ -76,13 +76,6 @@
    "check": "not-cross-verified",
    "message": "single-source entity",
    "id": "strat.band_kjerag2"
-  },
-  {
-   "level": "warn",
-   "season": "regulation-s1",
-   "check": "not-cross-verified",
-   "message": "single-source entity",
-   "id": "event.115"
   },
   {
    "level": "warn",

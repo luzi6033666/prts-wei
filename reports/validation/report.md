@@ -1,26 +1,25 @@
 # 数据质量检查报告
 
-生成时间：2026-12-22T15:46:03.247Z
+生成时间：2026-12-22T23:29:28.944Z
 
 | 赛季 | 盟约 | 干员 | 策略 | 装备 | 机变 | 模式 |
 |---|---|---|---|---|---|---|
-| regulation-s1 | 26 | 144 | 61 | 70 | 146 | 26 |
+| regulation-s1 | 26 | 144 | 61 | 70 | 135 | 26 |
 | regulation-s1-1108 | 26 | 143 | 61 | 70 | 146 | 26 |
 | alliance-2 | 23 | 121 | 40 | 59 | 173 | 9 |
 | alliance-1 | 18 | 96 | 30 | 46 | 93 | 7 |
 
-**错误 0 · 警告 42 · 提示 181**
+**错误 0 · 警告 41 · 提示 181**
 
 ## info · regulation-s1 · phase-unknown（1）
 
 - 修订期日期未公布：上线后需关注官方公告并更新 season 定义
 
-## warn · regulation-s1 · not-cross-verified（14）
+## warn · regulation-s1 · not-cross-verified（13）
 
 - `strat.band_dance` single-source entity
 - `strat.band_breakaway` single-source entity
 - `strat.band_kjerag2` single-source entity
-- `event.115` single-source entity
 - `map.act3autochess_m01` single-source entity
 - `map.act3autochess_m02` single-source entity
 - `map.act3autochess_m03` single-source entity

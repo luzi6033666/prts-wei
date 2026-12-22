@@ -105,6 +105,8 @@ def parse(text):
     js = text.find('==机变阶段=='); je = text.find('== 装备数据库 ==')
     if js >= 0:
         seg = text[js:je if je > 0 else len(text)]
+        # editors park rows in a comment (12-22: 11 悬赏 “never seen in the game”): readers do not see them, neither do we
+        seg = re.sub(r'<!--.*?-->', '', seg, flags=re.S)
         sub = None
         pending = None
         for line in seg.split('\n'):

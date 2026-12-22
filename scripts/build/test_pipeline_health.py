@@ -148,6 +148,9 @@ class TestMain(unittest.TestCase):
         calls = self.main(gone + daily('2026-12-12', 'no new documents; done'), name='refresh')
         self.assertIn(('clear', 'stall-refresh', '卫戍协议研究所：攻略动态每日更新恢复了（12-12 成功）。'), calls)
 
+    def test_output_of_a_failed_gate_is_not_the_runs_own(self):
+        self.assertEqual(self.main(daily('2026-12-23', 'gate| [agy] agy 登录失效，剩下的 3 批留到下次', '!! build failed — restoring data files, nothing deployed'), name='refresh'), [])
+
     def test_missing_log_is_quiet(self):
         self.assertEqual(ph.main(['pipeline_health.py', 'asr', '--log', os.path.join(tempfile.mkdtemp(), 'none.log')]), 0)
         self.assertEqual(self.calls, [])

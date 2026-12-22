@@ -192,6 +192,7 @@ for (const { id: sid } of index.seasons) {
         for (const k of [...(x.attachedNormal ?? []), ...(x.attachedElite ?? []), ...x.attachedTo.map((a) => a.enemyId)]) if (!enemyIds.has(k)) add('info', sid, 'enemy-ref-outside', `attached enemy ${k} is not an entity`, e.id);
       }
       for (const x of e.bounty) if (!eventIds.has(x.eventId)) dangling('event', x.eventId, e.id);
+      for (const x of e.strategies ?? []) if (!strats.some((s) => s.id === x.strategyId)) dangling('strategy', x.strategyId, e.id);
     }
     for (const m of maps) {
       for (const x of m.modeIds) if (!modeIds.has(x)) dangling('mode', x, m.id);

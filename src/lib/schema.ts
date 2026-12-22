@@ -275,7 +275,7 @@ export const Enemy = z.object({
   id: z.string().startsWith('enemy.'), seasonId: z.string(), enemyId: z.string(), name: z.string().min(1),
   enemyIndex: z.string().nullable(), enemyLevel: z.string().nullable(), description: z.string().nullable(),
   abilities: z.array(Ability), damageType: z.array(z.string()),
-  categories: z.array(z.enum(['special', 'bounty'])).min(1),
+  categories: z.array(z.enum(['special', 'bounty', 'strategy'])).min(1),
   special: z.array(z.object({
     type: z.string(), typeName: z.string(), role: z.enum(['main', 'attached']),
     randomWeight: z.number().optional(), isInFirstHalf: z.boolean().optional(),
@@ -283,6 +283,8 @@ export const Enemy = z.object({
     attachedTo: z.array(z.object({ enemyId: z.string(), as: z.enum(['normal', 'elite']) })), note: z.string().optional(),
   })),
   bounty: z.array(z.object({ eventId: z.string(), effectId: z.string(), variant: z.string().nullable(), coin: z.number().nullable().optional(), buffKey: z.string() })),
+  /** strategies that bring this enemy in; `variant`: they send another version of it, with its own numbers */
+  strategies: z.array(z.object({ strategyId: z.string(), round: z.number().nullable(), variant: z.boolean() })).optional(),
   rewardType: z.string().nullable().optional(),
   randomAttr: z.object({ level: z.number(), isFlyEnemy: z.boolean(), enemyBattleEffectivenessFactor: z.number(), extraEnemyKeyList: z.array(z.string()).nullable(), extraEnemyIdentifier: z.number() }).nullable(),
   stats: EnemyStats.extend({ autochessOverride: z.record(z.string(), z.union([z.number(), z.boolean()])).nullable() }).nullable(),

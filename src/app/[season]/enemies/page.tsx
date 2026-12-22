@@ -40,7 +40,9 @@ export default async function Page({ params }: { params: Promise<{ season: strin
     hidden: hidden ? { href: enemyHref(season, bossSlug(hidden)), hp: hpModes.map((m) => (m.id in hidden.hp && !hidden.hpUnusedModeIds.includes(m.id) ? hidden.hp[m.id] : null)) } : null,
   }));
   const init = Math.max(0, hpModes.findIndex((m) => m.id === 'mode.mode_multi_normal'));
-  const bounty = enemies.filter((e) => !e.categories.includes('special'));
+  const bounty = enemies.filter((e) => !e.categories.includes('special') && e.categories.includes('bounty'));
+  const byStrategy = enemies.filter((e) => e.categories.every((c) => c === 'strategy'));
+  const strategies = d.strategies.filter((s) => byStrategy.some((e) => e.strategies?.some((x) => x.strategyId === s.id)));
   const srcIds = [...new Set([...bosses, ...enemies].flatMap((e) => e.sources.map((s) => s.sourceId)))];
   const allCross = [...bosses, ...enemies].every((e) => e.crossVerified);
   const lnk = (e: Enemy) => <a href={enemyHref(season, enemySlug(e))} className="inline-flex items-center gap-1 align-middle hover:text-accent"><Thumb season={season} kind="enemy" id={e.enemyId} />{e.name}</a>;
@@ -56,7 +58,7 @@ export default async function Page({ params }: { params: Promise<{ season: strin
   return (
     <div>
       <PageHead kicker="ENEMY INDEX" title="领袖与敌人"
-        sub={<span>领袖 {leaders.length} 名（另有 {bosses.length - leaders.length} 个“隐秘核心”形态）· 特训敌人 {enemies.length - bounty.length} 种 · 仅出现在悬赏中的敌人 {bounty.length} 种。{allCross && <span className="ml-1">名单与生命值已与 PRTS 逐条比对一致。</span>}</span>} />
+        sub={<span>领袖 {leaders.length} 名（另有 {bosses.length - leaders.length} 个“隐秘核心”形态）· 特训敌人 {enemies.length - bounty.length - byStrategy.length} 种 · 仅出现在悬赏中的敌人 {bounty.length} 种{byStrategy.length > 0 && ` · 策略带来的敌人 ${byStrategy.length} 种`}。{allCross && <span className="ml-1">名单与生命值已与 PRTS 逐条比对一致。</span>}</span>} />
       <div className="mb-4 text-xs"><SourceList refs={srcIds} /></div>
 
       <Section title="领袖生命值" code="L-01" note="“隐秘核心”是领袖的另一种形态，只在隐秘核心回合出场">
@@ -96,6 +98,12 @@ export default async function Page({ params }: { params: Promise<{ season: strin
         <p className="text-sm leading-7">{bounty.map((e, i) => <span key={e.id}>{i > 0 && '、'}{lnk(e)}</span>)}</p>
         <p className="mt-2 text-xs text-dim">悬赏效果的完整列表见 <a className="lnk" href={href.season(season) + 'events/'}>机变阶段</a>。</p>
       </Section>
+      {byStrategy.length > 0 && (
+        <Section title="策略带来的敌人" code="L-04">
+          <p className="text-sm leading-7">{byStrategy.map((e, i) => <span key={e.id}>{i > 0 && '、'}{lnk(e)}</span>)}</p>
+          <p className="mt-2 text-xs text-dim">你或队友选了{strategies.map((s, i) => <span key={s.id}>{i > 0 && '、'}<a className="lnk" href={href.strat(season, s.id)}>{s.name}</a></span>)}才会遇到。</p>
+        </Section>
+      )}
     </div>
   );
 }
