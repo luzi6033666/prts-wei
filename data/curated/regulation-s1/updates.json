@@ -2,19 +2,8 @@
  "_meta": {
   "grade": "D",
   "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串，且概括里的数字都能在引文中找到（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
-  "lastRun": "2026-12-22T06:20+08:00",
+  "lastRun": "2026-12-23T07:36+08:00",
   "runs": [
-   {
-    "at": "2026-11-15T00:04+08:00",
-    "newDocuments": 1,
-    "postsWithClaims": 0,
-    "claims": 0,
-    "rejectedClaims": 0,
-    "failedBatches": 0,
-    "models": [
-     "gemini-3.8-flash-medium"
-    ]
-   },
    {
     "at": "2026-11-15T06:20+08:00",
     "newDocuments": 9,
@@ -330,6 +319,17 @@
     "postsWithClaims": 7,
     "claims": 20,
     "rejectedClaims": 9,
+    "failedBatches": 0,
+    "models": [
+     "gemini-4-hydrogen-high"
+    ]
+   },
+   {
+    "at": "2026-12-23T07:36+08:00",
+    "newDocuments": 2,
+    "postsWithClaims": 1,
+    "claims": 21,
+    "rejectedClaims": 14,
     "failedBatches": 0,
     "models": [
      "gemini-4-hydrogen-high"
@@ -810,6 +810,331 @@
       }
      ],
      "archetypeId": "community.029"
+    }
+   ]
+  },
+  {
+   "postId": "biliasr:BV1c6UHzKEid_0",
+   "url": "https://www.bilibili.com/video/BV1c6UHzKEid",
+   "title": "卫戍协议p2复奏攻略·二期（视频语音 AI 转写）",
+   "author": "Seoulbusuto",
+   "date": "2026-12-20",
+   "platform": "B 站（视频语音 AI 转写）",
+   "addedAt": "2026-12-23",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "四合院体系",
+     "subject": null,
+     "phase": null,
+     "statement": "四合院（远见）体系通过空弦、华法琳、佩佩、银灰等干员特性相互叠加，实现单回合大量叠层。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "四合院就是空闲,然后花花林,配配,银辉,这种牌。它通过它们之间的特性相互叠加来达到一回合内叠很多层的这种效果"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "archetype",
+     "archetype": "大倍数体系",
+     "subject": null,
+     "phase": null,
+     "statement": "大倍数体系先靠可露希尔与塞雷娅（或佩佩、银灰）叠满投资人，再靠铃兰配合Logos等干员进行叠层。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "然后大背数的话就是,呃,在可罗西尔和赛利亚批发完投资人。或者说佩佩银辉去敲投资人。把投资人叠满之后。然后的话靠林兰对着logos这类牌去进行个叠层"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "archetype",
+     "archetype": "手动买卖流",
+     "subject": null,
+     "phase": null,
+     "statement": "纯投资人手动买卖打法主要靠反复买卖施怀雅赚钱，再靠买卖仇白等干员进行叠层。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "就是靠,靠买卖社会亚去进行一个赚钱。然后再靠买卖球白啊这些牌去进行个叠层"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "economy",
+     "archetype": "打钱流",
+     "subject": null,
+     "phase": null,
+     "statement": "打钱玩法的目标是让单回合拥有约20多块真钱，从而达到走地玩法的上限。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "然后补充一下就是打钱。它的一个目的的话是让你就是。一回合内有大概。20多块钱的真钱。然后话。你基本上就可以做到那种走地玩法的。上限了"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "economy",
+     "archetype": "半倒转",
+     "subject": null,
+     "phase": null,
+     "statement": "单回合真钱加上奇迹或买卖奥斯塔赚取的免费刷新假钱合计约50块时，基本可实现类似倒转的效果。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "如果你的。真钱加假钱就是。像这种奇迹。免费刷新的钱。或者说是你买卖奥斯塔。赚的免费刷新层数。你加起来一共有50块钱左右的话。基本上就能实现一个。类似倒转的效果"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "投资人体系",
+     "subject": null,
+     "phase": "前期",
+     "statement": "投资人路径的升本节奏为：打掉第一个3块巡场怪后升3本，打掉第二个后升4本。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "然后呢,打掉第一个三块旋长之后去升三。然后打掉第二个三块旋长之后去升四。投资人的路径的话就是这样"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "远见体系",
+     "subject": null,
+     "phase": "三本",
+     "statement": "远见体系在第一次升本后可考虑碰4本寻找华法琳和寒檀，或先抓对子、打完第二个3块怪后再合成碰4本。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "然后运渐路径的话,在第一次升完之后的话是可以考虑去碰四。去找一下这个花帆林和寒谈"
+      },
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "然后的话也可以考虑打完第一个三本之后去抓对子。然后呢,在第二个三块钱打完之后再去碰"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "伊桑",
+     "phase": "三本",
+     "statement": "伊桑具有检索效果，可用于检索投资人，在远见被ban时也可检索远见，非常实用。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "伊桑的话是因为他有一个检索效果,无论是在远见被搬的情况下去检索远见,还是说更常见的去检索投资人。都是非常好用的"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "投资人体系",
+     "subject": "施怀雅",
+     "phase": "三本",
+     "statement": "施怀雅是投资人体系真钱的来源，同时本身也是优质对子并能起到存钱作用。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "然后施坏亚的话就可以去刷真钱,所以也放在这里了"
+      },
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "当然,除此之后他在一个只是量投资人的情况下,他也是一个非常优质的对子。然后同时他那样的话还可以起到一个存钱的作用"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "霍尔海雅",
+     "phase": "四本",
+     "statement": "霍尔海雅当前版本叠层能力较弱，但因拥有奥术户口可更早开始叠层以保障结局战力。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "没有放霍海雅的话是因为霍海雅的叠层放在这个版本确实不够看。它本质比较关键,它是因为它的户口比较高贵嘛。新转奥术户口,可以更早的开始叠层"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "四合院体系",
+     "subject": "华法琳",
+     "phase": "四本",
+     "statement": "华法琳是四合院体系中让空弦发挥转接头作用的必要组件。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "画法林的话是四合院的体系下,把空闲转接头作用真正发挥出来的一个必要组件"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "投资人体系",
+     "subject": "可露希尔",
+     "phase": "五本",
+     "statement": "可露希尔可配合塞雷娅等干员快速叠满100层投资人，压缩成型回合数。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "可以配合可露希尔去压缩满100投资人的回合数"
+      },
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "在可罗西尔和赛利亚批发完投资人"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "投资人体系",
+     "subject": "塞雷娅",
+     "phase": "五本",
+     "statement": "塞雷娅可协助可露希尔快速叠加投资人层数。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "然后塞雷娅的话是协助克鲁西尔去进行一个叠投子人。这个非常非常快"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "大倍数体系",
+     "subject": "铃兰",
+     "phase": "五本",
+     "statement": "铃兰在满投资人后可对着Logos叠层，或对着施怀雅拿真钱、对着奥斯塔拿假钱。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "然后琳兰的话则是就是在满投子人之后,去对着Logos去批发奥术软件。或者说对着这个施华亚拿钱,或者对着奥斯塔去拿一些假钱。都是可以的"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "Logos",
+     "phase": "六本",
+     "statement": "Logos既是终局输出核心，也是远见叠层手和投资人体系受益者，能将投资人与远见体系串联。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "Logos的话是它作为终端,然后同时也作为一个远见的叠层手。远见叠层手和这个投资人体系的受益者"
+      },
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "就是有Logos的话,才可以把这个投资人体系和这个远见体系串联在一起"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "帕拉斯",
+     "phase": "六本",
+     "statement": "帕拉斯可补充投资人或远见层数，并回收满投资人后废弃的塞雷娅（转职谢拉格或维多利亚）叠维多利亚和灵巧。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "帕拉斯的话是帮你做一个中期的一个叠层。去补投资人次,去补投资人的层数。然后或者说去补远见的层数"
+      },
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "以及回收那个在叠满投资人之后废弃的这个赛利亚。比如说给赛利亚转个蟹或者转个围。然后再对着帕拉斯,这样的话可以叠维多利亚和灵巧"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "耶拉",
+     "phase": "三本",
+     "statement": "三本耶拉可用于获取冰来转职谢拉格。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "三本耶拉。拿冰。去转歇"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "锏",
+     "phase": "六本",
+     "statement": "六本锏可用于叠加谢拉格层数。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "六本有个简。简单的话去叠蟹"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "精准",
+     "phase": null,
+     "statement": "精准盟约缺乏爆发式叠层手段，通常需要额外补层牌或转职配合。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "因为精准没有那种很暴力的叠层嘛"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": "投资人体系",
+     "subject": "奇迹",
+     "phase": null,
+     "statement": "打钱玩法中奇迹无需叠满，只需叠高来配合远见和投资人体系做润滑即可。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "这个奇迹的话我们不是叠满,奇迹的话我们只是就是叠高,然后来配合元件和投资人体系,来进行一个润滑"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "ban",
+     "archetype": null,
+     "subject": "维多利亚、谢拉格",
+     "phase": "后期",
+     "statement": "当维多利亚和谢拉格同时被ban时，可以不进行转职而直接叠满奥术。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1c6UHzKEid_0",
+       "quote": "然后最后的话就是应该是扳围。然后也扳卸了。所以没有进行一个转值。就把奥树给给叠满了"
+      }
+     ],
+     "archetypeId": null
     }
    ]
   },
@@ -20331,53 +20656,6 @@
       {
        "postId": "biliasr:BV1TBy5zSEaE_0",
        "quote": "咱们就开始找灵智,然后抽出六谢拉格,然后开始动风"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1KByvzgEhT_0",
-   "url": "https://www.bilibili.com/video/BV1KByvzgEhT",
-   "title": "【卫戍协议：规程】必玩轮椅策略-凤丸全攻略教程（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-22",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-12-19",
-   "claims": [
-    {
-     "type": "timeline",
-     "archetype": "风丸低本流",
-     "subject": "风丸",
-     "phase": "1本-3本",
-     "statement": "风丸低本玩法在1本买角峰、夏栎等一阶干员，利用技能凑出三个对子后升3本全部合成，借此在3本领先三个四阶干员。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1KByvzgEhT_0",
-       "quote": "一阶的话就是去找角峰,夏立,还有其他的一些一阶,然后通过你这个技能合成去低,去卡,然后当你的阵容有三个队子的时候,咱们再去升到三级"
-      },
-      {
-       "postId": "biliasr:BV1KByvzgEhT_0",
-       "quote": "也就为着你的话呢,在三级时就可以,比别人领先三个这样的,四阶干员,所以它这边其实你的优势是很大的"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "风丸高本流",
-     "subject": "风丸",
-     "phase": "5本-6本",
-     "statement": "风丸高本玩法开局速升5或6本，冻结高阶干员后用技能刷同阶检索所需五六阶核心(如火神等)。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1KByvzgEhT_0",
-       "quote": "第二种的话就是卡高本,卡高本的意思就是,开局直接数本,数到五本,数到五本或者六本,然后这边我们就去刷五六本的金色和橙色类干员"
-      },
-      {
-       "postId": "biliasr:BV1KByvzgEhT_0",
-       "quote": "因为六阶的单位相对是比较少的,所以你的话呢,说它是很容易刷到你需要的那个干员的,比如说你队友需要的火城"
       }
      ],
      "archetypeId": null
