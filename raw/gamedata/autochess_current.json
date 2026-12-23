@@ -1,10 +1,10 @@
 {
  "_meta": {
   "source_repo": "https://github.com/Kengxxiao/ArknightsGameData",
-  "commit": "a4a8be6de10f69f96490c0d3e7282759b8b0941c",
+  "commit": "947d8064edd40d0b0174d6cb87525d5153944d84",
   "file": "zh_CN/gamedata/excel/activity_table.json",
-  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/a4a8be6de10f69f96490c0d3e7282759b8b0941c/zh_CN/gamedata/excel/activity_table.json",
-  "accessed": "2026-12-04 13:03 UTC+8",
+  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/947d8064edd40d0b0174d6cb87525d5153944d84/zh_CN/gamedata/excel/activity_table.json",
+  "accessed": "2026-12-23 22:40 UTC+8",
   "activity_basicInfo": {
    "id": "act3autochess",
    "type": "AUTOCHESS",
@@ -29,8 +29,8 @@
    "startTime_cn": "2026-11-08 16:00 UTC+8",
    "endTime_cn": "2099-09-09 03:59 UTC+8"
   },
-  "commit_message": "[CN UPDATE] Client:2.8.01 Data:26-11-27-15-06-12-14016618",
-  "data_version_txt": "Stream://torappu-data/v080/rel80.0\nChange:129750 on 2026/11/27\nVersionControl:80.0.0\n",
+  "commit_message": "[CN UPDATE] Client:2.8.01 Data:26-12-17-13-52-54-91223755",
+  "data_version_txt": "Stream://torappu-data/v080/rel80.0\nChange:130719 on 2026/12/08\nVersionControl:80.4.0\n",
   "paths": {
    "season": "activity.AUTOCHESS.act3autochess (keyed by versionId, e.g. V3_1)",
    "global": "autoChessData"
@@ -110226,6 +110226,150 @@
      "enemyPrice": 0,
      "showTag": null,
      "displayInHUD": false
+    },
+    "aceffect_enemy_40": {
+     "effectId": "aceffect_enemy_40",
+     "effectType": "ENEMY",
+     "effectCounterType": "NONE",
+     "continuedRound": -1,
+     "effectName": "攻坚装备LXI",
+     "effectDesc": "所有敌人最大生命值<@ba.vup>+25%</>",
+     "effectDecoIconId": "icon_team_buff",
+     "enemyPrice": 0,
+     "showTag": null,
+     "displayInHUD": false
+    },
+    "aceffect_enemy_41": {
+     "effectId": "aceffect_enemy_41",
+     "effectType": "ENEMY",
+     "effectCounterType": "NONE",
+     "continuedRound": -1,
+     "effectName": "攻坚装备LXII",
+     "effectDesc": "所有敌人攻击力<@ba.vup>+5%</>，最大生命值<@ba.vup>+20%</>",
+     "effectDecoIconId": "icon_team_buff",
+     "enemyPrice": 0,
+     "showTag": null,
+     "displayInHUD": false
+    },
+    "aceffect_enemy_42": {
+     "effectId": "aceffect_enemy_42",
+     "effectType": "ENEMY",
+     "effectCounterType": "NONE",
+     "continuedRound": -1,
+     "effectName": "攻坚装备LXIII",
+     "effectDesc": "所有敌人攻击力<@ba.vup>+5%</>，最大生命值<@ba.vup>+30%</>",
+     "effectDecoIconId": "icon_team_buff",
+     "enemyPrice": 0,
+     "showTag": null,
+     "displayInHUD": false
+    },
+    "aceffect_enemy_43": {
+     "effectId": "aceffect_enemy_43",
+     "effectType": "ENEMY",
+     "effectCounterType": "NONE",
+     "continuedRound": -1,
+     "effectName": "攻坚装备LXIV",
+     "effectDesc": "所有敌人攻击力<@ba.vup>+10%</>，最大生命值<@ba.vup>+20%</>",
+     "effectDecoIconId": "icon_team_buff",
+     "enemyPrice": 0,
+     "showTag": null,
+     "displayInHUD": false
+    },
+    "aceffect_enemy_44": {
+     "effectId": "aceffect_enemy_44",
+     "effectType": "ENEMY",
+     "effectCounterType": "NONE",
+     "continuedRound": -1,
+     "effectName": "攻坚装备LXV",
+     "effectDesc": "所有敌人最大生命值<@ba.vup>+20%</>",
+     "effectDecoIconId": "icon_team_buff",
+     "enemyPrice": 0,
+     "showTag": null,
+     "displayInHUD": false
+    },
+    "aceffect_enemy_45": {
+     "effectId": "aceffect_enemy_45",
+     "effectType": "ENEMY",
+     "effectCounterType": "NONE",
+     "continuedRound": -1,
+     "effectName": "攻坚装备LXVI",
+     "effectDesc": "所有敌人攻击力<@ba.vup>+10%</>，最大生命值<@ba.vup>+10%</>",
+     "effectDecoIconId": "icon_team_buff",
+     "enemyPrice": 0,
+     "showTag": null,
+     "displayInHUD": false
+    },
+    "aceffect_enemy_46": {
+     "effectId": "aceffect_enemy_46",
+     "effectType": "ENEMY",
+     "effectCounterType": "NONE",
+     "continuedRound": -1,
+     "effectName": "攻坚装备LXVII",
+     "effectDesc": "所有敌人最大生命值<@ba.vup>+7%</>",
+     "effectDecoIconId": "icon_team_buff",
+     "enemyPrice": 0,
+     "showTag": null,
+     "displayInHUD": false
+    },
+    "aceffect_enemy_47": {
+     "effectId": "aceffect_enemy_47",
+     "effectType": "ENEMY",
+     "effectCounterType": "NONE",
+     "continuedRound": -1,
+     "effectName": "攻坚装备LXVIII",
+     "effectDesc": "所有敌人攻击力<@ba.vup>+10%</>，最大生命值<@ba.vup>+20%</>，攻击速度<@ba.vup>+5</>",
+     "effectDecoIconId": "icon_team_buff",
+     "enemyPrice": 0,
+     "showTag": null,
+     "displayInHUD": false
+    },
+    "aceffect_enemy_48": {
+     "effectId": "aceffect_enemy_48",
+     "effectType": "ENEMY",
+     "effectCounterType": "NONE",
+     "continuedRound": -1,
+     "effectName": "攻坚装备LXIX",
+     "effectDesc": "所有敌人最大生命值<@ba.vup>+5%</>，攻击速度<@ba.vup>+5</>，移动速度<@ba.vup>+15%</>",
+     "effectDecoIconId": "icon_team_buff",
+     "enemyPrice": 0,
+     "showTag": null,
+     "displayInHUD": false
+    },
+    "aceffect_enemy_49": {
+     "effectId": "aceffect_enemy_49",
+     "effectType": "ENEMY",
+     "effectCounterType": "NONE",
+     "continuedRound": -1,
+     "effectName": "攻坚装备LXX",
+     "effectDesc": "所有敌人攻击力<@ba.vup>+5%</>，最大生命值<@ba.vup>+15%</>",
+     "effectDecoIconId": "icon_team_buff",
+     "enemyPrice": 0,
+     "showTag": null,
+     "displayInHUD": false
+    },
+    "aceffect_enemy_50": {
+     "effectId": "aceffect_enemy_50",
+     "effectType": "ENEMY",
+     "effectCounterType": "NONE",
+     "continuedRound": -1,
+     "effectName": "攻坚装备LXXI",
+     "effectDesc": "所有敌人攻击力<@ba.vup>+5%</>，最大生命值<@ba.vup>+10%</>",
+     "effectDecoIconId": "icon_team_buff",
+     "enemyPrice": 0,
+     "showTag": null,
+     "displayInHUD": false
+    },
+    "aceffect_enemy_51": {
+     "effectId": "aceffect_enemy_51",
+     "effectType": "ENEMY",
+     "effectCounterType": "NONE",
+     "continuedRound": -1,
+     "effectName": "攻坚装备LXXII",
+     "effectDesc": "所有敌人攻击力<@ba.vup>+10%</>，最大生命值<@ba.vup>+15%</>",
+     "effectDecoIconId": "icon_team_buff",
+     "enemyPrice": 0,
+     "showTag": null,
+     "displayInHUD": false
     }
    },
    "skillInfoDataDict": {
@@ -124295,6 +124439,380 @@
        {
         "key": "max_hp",
         "value": 1.1,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest|enemy_9016_acstmr|enemy_9023_acdums"
+       }
+      ]
+     }
+    ],
+    "aceffect_enemy_40": [
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "max_hp",
+        "value": 1.25,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest|enemy_9016_acstmr|enemy_9023_acdums"
+       }
+      ]
+     }
+    ],
+    "aceffect_enemy_41": [
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "atk",
+        "value": 1.05,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest"
+       }
+      ]
+     },
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "max_hp",
+        "value": 1.2,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest|enemy_9016_acstmr|enemy_9023_acdums"
+       }
+      ]
+     }
+    ],
+    "aceffect_enemy_42": [
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "atk",
+        "value": 1.05,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest"
+       }
+      ]
+     },
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "max_hp",
+        "value": 1.3,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest|enemy_9016_acstmr|enemy_9023_acdums"
+       }
+      ]
+     }
+    ],
+    "aceffect_enemy_43": [
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "atk",
+        "value": 1.1,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest"
+       }
+      ]
+     },
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "max_hp",
+        "value": 1.2,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest|enemy_9016_acstmr|enemy_9023_acdums"
+       }
+      ]
+     }
+    ],
+    "aceffect_enemy_44": [
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "max_hp",
+        "value": 1.2,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest|enemy_9016_acstmr|enemy_9023_acdums"
+       }
+      ]
+     }
+    ],
+    "aceffect_enemy_45": [
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "atk",
+        "value": 1.1,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest"
+       }
+      ]
+     },
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "max_hp",
+        "value": 1.1,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest|enemy_9016_acstmr|enemy_9023_acdums"
+       }
+      ]
+     }
+    ],
+    "aceffect_enemy_46": [
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "max_hp",
+        "value": 1.07,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest|enemy_9016_acstmr|enemy_9023_acdums"
+       }
+      ]
+     }
+    ],
+    "aceffect_enemy_47": [
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "atk",
+        "value": 1.1,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest"
+       }
+      ]
+     },
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "max_hp",
+        "value": 1.2,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest|enemy_9016_acstmr|enemy_9023_acdums"
+       }
+      ]
+     },
+     {
+      "key": "enemy_attribute_add",
+      "blackboard": [
+       {
+        "key": "attack_speed",
+        "value": 5.0,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest"
+       }
+      ]
+     }
+    ],
+    "aceffect_enemy_48": [
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "max_hp",
+        "value": 1.05,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest|enemy_9016_acstmr|enemy_9023_acdums"
+       }
+      ]
+     },
+     {
+      "key": "env_gbuff_new",
+      "blackboard": [
+       {
+        "key": "key",
+        "value": 0.0,
+        "valueStr": "enemy_move_speed_mul"
+       },
+       {
+        "key": "move_speed",
+        "value": 0.15,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest"
+       }
+      ]
+     },
+     {
+      "key": "enemy_attribute_add",
+      "blackboard": [
+       {
+        "key": "attack_speed",
+        "value": 5.0,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest"
+       }
+      ]
+     }
+    ],
+    "aceffect_enemy_49": [
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "atk",
+        "value": 1.05,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest"
+       }
+      ]
+     },
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "max_hp",
+        "value": 1.15,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest|enemy_9016_acstmr|enemy_9023_acdums"
+       }
+      ]
+     }
+    ],
+    "aceffect_enemy_50": [
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "atk",
+        "value": 1.05,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest"
+       }
+      ]
+     },
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "max_hp",
+        "value": 1.1,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest|enemy_9016_acstmr|enemy_9023_acdums"
+       }
+      ]
+     }
+    ],
+    "aceffect_enemy_51": [
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "atk",
+        "value": 1.1,
+        "valueStr": null
+       },
+       {
+        "key": "enemy_exclude",
+        "value": 0.0,
+        "valueStr": "enemy_9012_acloon|enemy_9024_acsgnt|enemy_9025_aclts|enemy_9026_acltm|enemy_9038_achest"
+       }
+      ]
+     },
+     {
+      "key": "enemy_attribute_mul",
+      "blackboard": [
+       {
+        "key": "max_hp",
+        "value": 1.15,
         "valueStr": null
        },
        {

@@ -56,11 +56,11 @@
  {
   "id": "src-gd-kengxxiao",
   "name": "Kengxxiao/ArknightsGameData（解包主源）",
-  "url": "https://github.com/Kengxxiao/ArknightsGameData/tree/a4a8be6de10f69f96490c0d3e7282759b8b0941c",
+  "url": "https://github.com/Kengxxiao/ArknightsGameData/tree/947d8064edd40d0b0174d6cb87525d5153944d84",
   "type": "unpacked",
-  "version": "a4a8be6de10f · Client 2.8.01 · Data 26-11-27-15-06-12",
+  "version": "947d8064edd4 · Client 2.8.01 · Data 26-12-17-13-52-54",
   "grade": "B",
-  "accessedAt": "2026-12-04",
+  "accessedAt": "2026-12-23",
   "note": "客户端配置表；与 PRTS 一致时记 B。表内数值不等于实际运行行为"
  },
  {

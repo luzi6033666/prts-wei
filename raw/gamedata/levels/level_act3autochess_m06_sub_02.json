@@ -1,10 +1,10 @@
 {
  "_meta": {
   "source_repo": "https://github.com/Kengxxiao/ArknightsGameData",
-  "commit": "a4a8be6de10f69f96490c0d3e7282759b8b0941c",
+  "commit": "947d8064edd40d0b0174d6cb87525d5153944d84",
   "file": "zh_CN/gamedata/levels/activities/act3autochess/level_act3autochess_m06/level_act3autochess_m06_sub_02.json",
-  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/a4a8be6de10f69f96490c0d3e7282759b8b0941c/zh_CN/gamedata/levels/activities/act3autochess/level_act3autochess_m06/level_act3autochess_m06_sub_02.json",
-  "accessed": "2026-12-04",
+  "raw_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/947d8064edd40d0b0174d6cb87525d5153944d84/zh_CN/gamedata/levels/activities/act3autochess/level_act3autochess_m06/level_act3autochess_m06_sub_02.json",
+  "accessed": "2026-12-23",
   "note": "trimmed: options, mapData, routes, predefines.tokenInsts (key/position/direction/hidden/alias)"
  },
  "options": {
