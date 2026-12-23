@@ -1,6 +1,6 @@
 # 数据质量检查报告
 
-生成时间：2026-12-23T15:03:27.863Z
+生成时间：2026-12-23T22:50:32.980Z
 
 | 赛季 | 盟约 | 干员 | 策略 | 装备 | 机变 | 模式 |
 |---|---|---|---|---|---|---|
@@ -9,14 +9,15 @@
 | alliance-2 | 23 | 121 | 40 | 59 | 173 | 9 |
 | alliance-1 | 18 | 96 | 30 | 46 | 93 | 7 |
 
-**错误 0 · 警告 41 · 提示 181**
+**错误 0 · 警告 42 · 提示 181**
 
 ## info · regulation-s1 · phase-unknown（1）
 
 - 修订期日期未公布：上线后需关注官方公告并更新 season 定义
 
-## warn · regulation-s1 · not-cross-verified（13）
+## warn · regulation-s1 · not-cross-verified（14）
 
+- `op.char_1037_amiya3` single-source entity
 - `strat.band_dance` single-source entity
 - `strat.band_breakaway` single-source entity
 - `strat.band_kjerag2` single-source entity

@@ -15314,14 +15314,10 @@
    {
     "sourceId": "src-gd-kengxxiao",
     "ref": "character_table/skill_table"
-   },
-   {
-    "sourceId": "src-prts-record",
-    "ref": "干员数据库"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
+  "crossVerified": false,
+  "confidence": "C",
   "verifiedAt": "2026-12-23",
   "equipmentRefIds": []
  },

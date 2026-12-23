@@ -1407,6 +1407,7 @@
   "modes": 26
  },
  "buildIssues": [
-  "trait text differs PRTS vs gamedata: 海沫"
+  "trait text differs PRTS vs gamedata: 海沫",
+  "operator 阿米娅 not in PRTS"
  ]
 }

@@ -4,8 +4,8 @@
   "from": "updates.json claims + raw/community/multi_bond/agy_archetypes.json (claude-sonnet-4-6, 2026-11-21)",
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
-   "noClaims": 62,
-   "strategy": 11,
+   "noClaims": 63,
+   "strategy": 10,
    "bond": 25,
    "conversion": 1
   }
@@ -944,6 +944,17 @@
    "conversions": [],
    "claims": [
     {
+     "postId": "biliasr:BV1f7SwzGEwc_0",
+     "url": "https://www.bilibili.com/video/BV1f7SwzGEwc",
+     "title": "【卫戍协议】拒绝坐牢！五套低难度高下限阵容，萌新直接抄作业！（视频语音 AI 转写）",
+     "author": "言情小说女主",
+     "date": "2026-12-22",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "灵巧炎阵容必须自带火陈，仇白推荐一技能，新手策略推荐拜松，没有华法琳也可玩但需要一定熟练度。",
+     "quote": "然后是第二套零巧言,这套阵容必须自带一个火尘,筹白推荐一技能。新手推荐策略选择败松，没有划法龄其实也能玩,就是稍微要点熟练度"
+    },
+    {
      "postId": "biliasr:BV11ek8zSERZ_0",
      "url": "https://www.bilibili.com/video/BV11ek8zSERZ",
      "title": "【卫戍协议：规程】无需倒转也能轻松玩铃兰炎，全程思路解说（视频语音 AI 转写）",
@@ -1104,6 +1115,10 @@
    ],
    "confidence": "D",
    "sources": [
+    {
+     "sourceId": "src-bili-BV1f7SwzGEwc",
+     "ref": "biliasr:BV1f7SwzGEwc_0"
+    },
     {
      "sourceId": "src-skland-6520766",
      "ref": "skland:6520766"
@@ -2978,6 +2993,159 @@
     {
      "sourceId": "src-bili-BV1oWss6FEw4",
      "ref": "biliasr:BV1oWss6FEw4_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_lethania_skillful",
+   "name": "灵巧奥术莱塔尼亚",
+   "aliases": [],
+   "bondIds": [
+    "bond.lethaniaShip",
+    "bond.skillfulShip",
+    "bond.arcaneShip"
+   ],
+   "strategyId": null,
+   "conversions": [
+    {
+     "op": "艾雅法拉",
+     "opId": "op.char_180_amgoat",
+     "bondId": "bond.kjeragShip",
+     "quote": "最后转谢的小羊和vvan伤害还挺高的",
+     "postId": "bili:BV1xtUHz5EP5"
+    },
+    {
+     "op": "薇薇安娜",
+     "opId": "op.char_4098_vvana",
+     "bondId": "bond.kjeragShip",
+     "quote": "最后转谢的小羊和vvan伤害还挺高的",
+     "postId": "bili:BV1xtUHz5EP5"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "biliasr:BV14DUmzWEZi_0",
+     "url": "https://www.bilibili.com/video/BV14DUmzWEZi",
+     "title": "超高下限！灵巧奥术莱塔尼亚运营思路保姆级解说一图流【卫戍协议：规程】（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-23",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "灵巧奥术莱塔尼亚强度不算顶尖（结局约20%播报），但不抢空弦等精准卡可帮队友滤牌，且终端术士羊是四本卡易精锐，适合保下限。",
+     "quote": "目前莱塔尼亚的强度并不是最顶尖的那一档,正常发育到结局一般可能也就只有20%播报,不过这套构筑的优点是不抢空闲等精准卡,可以帮助队友绿牌"
+    },
+    {
+     "postId": "biliasr:BV14DUmzWEZi_0",
+     "url": "https://www.bilibili.com/video/BV14DUmzWEZi",
+     "title": "超高下限！灵巧奥术莱塔尼亚运营思路保姆级解说一图流【卫戍协议：规程】（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-23",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "ban",
+     "statement": "玩灵巧奥术莱塔尼亚前需查看ban位，华法琳最好不要被ban，否则叠层会非常难受。",
+     "quote": "打之前推荐看一下半位,华法琳最好不能备办,不然的话叠层会非常难受"
+    },
+    {
+     "postId": "biliasr:BV14DUmzWEZi_0",
+     "url": "https://www.bilibili.com/video/BV14DUmzWEZi",
+     "title": "超高下限！灵巧奥术莱塔尼亚运营思路保姆级解说一图流【卫戍协议：规程】（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-23",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "灵巧奥术莱塔尼亚配置中，维维安娜需带模组，维维安娜、简和霍尔海雅均需带一技能，其余干员默认配置无需外援。",
+     "quote": "VVANDA记得改善玩模组,然后VVANDA和剪辑的改善一技能,其余干员都是默认配置,不需要带外援"
+    },
+    {
+     "postId": "biliasr:BV14DUmzWEZi_0",
+     "url": "https://www.bilibili.com/video/BV14DUmzWEZi",
+     "title": "超高下限！灵巧奥术莱塔尼亚运营思路保姆级解说一图流【卫戍协议：规程】（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-23",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "灵巧奥术莱塔尼亚选惊雷策略上限最高，技能可增加友方干员最大叠层数，前期给云迹，中后期给华法琳面对的干员。",
+     "quote": "尖雷的技能可以增加五方干员的最大叠层数,是上线最高的打法。技能前期是可以给允星的,中后期给华法琳面对的干员"
+    },
+    {
+     "postId": "biliasr:BV14DUmzWEZi_0",
+     "url": "https://www.bilibili.com/video/BV14DUmzWEZi",
+     "title": "超高下限！灵巧奥术莱塔尼亚运营思路保姆级解说一图流【卫戍协议：规程】（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-23",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "strategy_opinion",
+     "statement": "在ban卡西米尔的局玩灵巧奥术莱塔尼亚推荐选燕尾策略，5本后技能稳定发维维安娜，6本后有概率发简。",
+     "quote": "燕尾推荐是在半卡西米尔的局玩,技能是可以直接发一张等级不高于当前商店等级的卡西米尔干员。升到五本以后是稳定给VVANDA的,升到六本以后还有概率给减"
+    },
+    {
+     "postId": "biliasr:BV14DUmzWEZi_0",
+     "url": "https://www.bilibili.com/video/BV14DUmzWEZi",
+     "title": "超高下限！灵巧奥术莱塔尼亚运营思路保姆级解说一图流【卫戍协议：规程】（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-23",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "灵巧奥术莱塔尼亚五本卡优先级为维维安娜>阿米娅/M3/理云/银灰>奶羊>隐德莱希/佩佩/塑光星源；六本卡为缪缪>简>魔王/帕拉斯。",
+     "quote": "五本卡最优先的是维莲娜,其次是阿米娅M3,里云银辉,然后是奶羊,最后才是尹德莱西,佩佩,还有塑光星元"
+    },
+    {
+     "postId": "biliasr:BV14DUmzWEZi_0",
+     "url": "https://www.bilibili.com/video/BV14DUmzWEZi",
+     "title": "超高下限！灵巧奥术莱塔尼亚运营思路保姆级解说一图流【卫戍协议：规程】（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-23",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "灵巧奥术莱塔尼亚中期开二奥术，非隐匿怪不建议上三奥术，否则敌人死太快导致叠不起层。",
+     "quote": "中期开二奥术,非隐匿怪的话一般是不用上三奥术的,不然敌人死太快,叠不起层了"
+    },
+    {
+     "postId": "biliasr:BV14DUmzWEZi_0",
+     "url": "https://www.bilibili.com/video/BV14DUmzWEZi",
+     "title": "超高下限！灵巧奥术莱塔尼亚运营思路保姆级解说一图流【卫戍协议：规程】（视频语音 AI 转写）",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-23",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "mechanic",
+     "statement": "主C术士小羊三技能缩短攻击间隔，176层灵巧即可达4帧攻击间隔（3帧需290层较难达成）；打小体型boss最好堵门。",
+     "quote": "主C是数是羊,三技能有缩短攻击间隔,所以176灵巧,攻击间隔就是四帧了。三针下线需要跌290层,比较难达成"
+    },
+    {
+     "postId": "bili:BV1xtUHz5EP5",
+     "url": "https://www.bilibili.com/video/BV1xtUHz5EP5",
+     "title": "【卫戍协议：规程】小贾队592莱塔尼亚165谢拉格164卡西米尔127灵巧124聚合25奥术 4人终极冰锁+假想敌：械",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-20",
+     "platform": "B 站",
+     "type": "archetype",
+     "statement": "新版莱塔尼亚可放弃精准改叠灵巧奥术，适合与固排一起玩时尝试。",
+     "quote": "新版莱放弃精准去叠灵巧奥术也还凑合"
+    },
+    {
+     "postId": "bili:BV1xtUHz5EP5",
+     "url": "https://www.bilibili.com/video/BV1xtUHz5EP5",
+     "title": "【卫戍协议：规程】小贾队592莱塔尼亚165谢拉格164卡西米尔127灵巧124聚合25奥术 4人终极冰锁+假想敌：械",
+     "author": "柠檬味の小小猪",
+     "date": "2026-12-20",
+     "platform": "B 站",
+     "type": "operator_value",
+     "statement": "莱塔尼亚体系中转谢拉格的艾雅法拉和薇薇安娜伤害较高；薇薇安娜应带Y模组和1技能，带Delta模组和3技能会偷吃灼燃爆条。",
+     "quote": "最后转谢的小羊和vvan伤害还挺高的，不过vvan不小心带成delta模组和3技能偷吃对面灼燃爆条了就是了，正常应该带y模组和1技能的"
+    }
+   ],
+   "evidence": [
+    "灵巧奥术莱塔尼亚：流派名包含灵巧、奥术、莱塔尼亚三个盟约，帖子 [bili:BV1xtUHz5EP5] 原文提到「新版莱放弃精准去叠灵巧奥术」，且原文未提及任何策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV14DUmzWEZi",
+     "ref": "biliasr:BV14DUmzWEZi_0"
+    },
+    {
+     "sourceId": "src-bili-BV1xtUHz5EP5",
+     "ref": "bili:BV1xtUHz5EP5"
     }
    ]
   },
@@ -8140,6 +8308,144 @@
    ]
   },
   {
+   "id": "multi.egir_indom_kazimierz.band_breakaway",
+   "name": "3本Misery阿戈尔卡西米尔",
+   "aliases": [],
+   "bondIds": [
+    "bond.egirShip",
+    "bond.kazimierzShip",
+    "bond.indomShip"
+   ],
+   "strategyId": "strat.band_breakaway",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6585790",
+     "url": "https://www.skland.com/article?id=6585790",
+     "title": "卫戍协议小众低本拼好饭阵容，有阿戈尔卡西米尔不屈就可以玩",
+     "author": "白琳琅",
+     "date": "2026-12-23",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "3本Misery阿戈尔卡西米尔体系低本成型不吃牌运且不抢高本牌，核心构筑为幽灵鲨、安哲拉、砾、瑕光、斯卡蒂、深巡、叔叔。",
+     "quote": "省流，阵容构筑如下 1本幽灵鲨，（野鬃），（摆渡人） 2本（安哲拉），砾 3本瑕光，斯卡蒂，深巡 4本叔叔"
+    },
+    {
+     "postId": "skland:6585790",
+     "url": "https://www.skland.com/article?id=6585790",
+     "title": "卫戍协议小众低本拼好饭阵容，有阿戈尔卡西米尔不屈就可以玩",
+     "author": "白琳琅",
+     "date": "2026-12-23",
+     "platform": "森空岛",
+     "type": "mechanic",
+     "statement": "满不屈且3不屈时，Misery技能选中的干员会无限再部署实现全场充能；配合精锐深巡可在ban灵巧局快速给主C叠满攻速。",
+     "quote": "在满不屈且3不屈的情况下，使用misery分队技能的干员会无限再部署，达到全场技力充能"
+    },
+    {
+     "postId": "skland:6585790",
+     "url": "https://www.skland.com/article?id=6585790",
+     "title": "卫戍协议小众低本拼好饭阵容，有阿戈尔卡西米尔不屈就可以玩",
+     "author": "白琳琅",
+     "date": "2026-12-23",
+     "platform": "森空岛",
+     "type": "mechanic",
+     "statement": "满不屈前Misery技能只给其他干员用且场下须有备选干员；不要将叔叔和砾放进瑕光奶范围，否则砾死不了且叔叔无法重置攻击力。",
+     "quote": "分队技能在满不屈之前只给其他干员使用，场下必须备有至少一位干员，否则分队技能不生效，最好场下最右边有只砾"
+    },
+    {
+     "postId": "skland:6585790",
+     "url": "https://www.skland.com/article?id=6585790",
+     "title": "卫戍协议小众低本拼好饭阵容，有阿戈尔卡西米尔不屈就可以玩",
+     "author": "白琳琅",
+     "date": "2026-12-23",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "3本Misery体系通常不上4本，若牌运差一直碰不出叔叔，可在11回合左右升4本找叔叔。",
+     "quote": "如果牌运较差一直不能在3本碰出叔叔，可以考虑上4找叔叔，时间节点最好是11回合左右"
+    }
+   ],
+   "evidence": [
+    "3本Misery阿戈尔卡西米尔：流派名包含阿戈尔、卡西米尔与发起人Misery（对应策略「消解空间」），帖子skland:6585790提到「在满不屈且3不屈的情况下，使用misery分队技能的干员会无限再部署」，由此确定盟约包含不屈。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6585790",
+     "ref": "skland:6585790"
+    }
+   ]
+  },
+  {
+   "id": "multi.egir_indom_kazimierz_skillful_ursus.band_mech",
+   "name": "大丑卡阿乌拼盘",
+   "aliases": [],
+   "bondIds": [
+    "bond.kazimierzShip",
+    "bond.egirShip",
+    "bond.ursusShip",
+    "bond.skillfulShip",
+    "bond.indomShip"
+   ],
+   "strategyId": "strat.band_mech",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6583038",
+     "url": "https://www.skland.com/article?id=6583038",
+     "title": "卫戍最强（？）卡西米尔（？）/阿戈尔（？）/乌萨斯攻略·草率未排版",
+     "author": "李godam",
+     "date": "2026-12-23",
+     "platform": "森空岛",
+     "type": "archetype",
+     "statement": "大丑二灵巧+三不屈+卡阿/乌阿/卡乌拼盘成型简单，穷局也能稳定单砍四人份隐秘（越穷越突出，尤其乌丑），但胡局抢播报能力一般。",
+     "quote": "强度在于成型简单，且穷局也能较为稳定的砍四人份隐秘，越穷能力也突出，尤其乌丑，但胡局抢播报能力一般"
+    },
+    {
+     "postId": "skland:6583038",
+     "url": "https://www.skland.com/article?id=6583038",
+     "title": "卫戍最强（？）卡西米尔（？）/阿戈尔（？）/乌萨斯攻略·草率未排版",
+     "author": "李godam",
+     "date": "2026-12-23",
+     "platform": "森空岛",
+     "type": "ban",
+     "statement": "大丑三不屈拼盘在卡、萨尔贡、灵巧、不屈或灵巧+不屈被ban时很难受，全ban时开阿或乌也别玩；不屈不完全等于无不屈。",
+     "quote": "糟心ban位： 卡（砾）、萨尔贡（佩佩、森蚺、挖矿神）、灵巧（很多）、不屈（风丸）、灵巧不屈（隐德莱希） 全ban开阿、乌也别玩"
+    },
+    {
+     "postId": "skland:6583038",
+     "url": "https://www.skland.com/article?id=6583038",
+     "title": "卫戍最强（？）卡西米尔（？）/阿戈尔（？）/乌萨斯攻略·草率未排版",
+     "author": "李godam",
+     "date": "2026-12-23",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "大丑拼盘利用前七回合强势，视ban位和牌浪低本抓叔叔、砾、风丸、灵巧、远见，或7-8回合上五本抓隐德莱希、佩佩等核心。",
+     "quote": "凭借大丑前七回合的强势，根据ban位和牌浪，灵活选择低本抓叔叔、砾、风丸、灵巧、远见，或是七到八回合五本抓隐、佩、帕、克、刀、蛋、头等"
+    },
+    {
+     "postId": "skland:6583038",
+     "url": "https://www.skland.com/article?id=6583038",
+     "title": "卫戍最强（？）卡西米尔（？）/阿戈尔（？）/乌萨斯攻略·草率未排版",
+     "author": "李godam",
+     "date": "2026-12-23",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "大丑拼盘不刚需克莱门莎，有信标可传给玩阿戈尔的队友；装备骨刀优先给叔叔，其次大丑，克莱门莎不缺倍率。",
+     "quote": "物：动力弩、存折、玩偶、骨刀(优先给叔叔，其次大丑，克姐不缺倍率)、狙击镜、多动能补剂等"
+    }
+   ],
+   "evidence": [
+    "大丑卡阿乌拼盘：流派名缩写「卡阿乌」对应卡西米尔、阿戈尔、乌萨斯，帖子skland:6583038结论指出「大丑二灵巧+三不屈+卡阿/乌阿/卡乌拼盘」及ban位「灵巧（很多）、不屈（风丸）」，未提及策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6583038",
+     "ref": "skland:6583038"
+    }
+   ]
+  },
+  {
    "id": "multi.arcane_doc_lethania_preci.band_damaztic",
    "name": "变形者莱塔尼亚",
    "aliases": [],
@@ -10484,67 +10790,6 @@
     {
      "sourceId": "src-bili-BV1x6y5z7EKy",
      "ref": "biliasr:BV1x6y5z7EKy_0"
-    }
-   ]
-  },
-  {
-   "id": "multi.arcane_lethania_skillful",
-   "name": "灵巧奥术莱塔尼亚",
-   "aliases": [],
-   "bondIds": [
-    "bond.lethaniaShip",
-    "bond.skillfulShip",
-    "bond.arcaneShip"
-   ],
-   "strategyId": null,
-   "conversions": [
-    {
-     "op": "艾雅法拉",
-     "opId": "op.char_180_amgoat",
-     "bondId": "bond.kjeragShip",
-     "quote": "最后转谢的小羊和vvan伤害还挺高的",
-     "postId": "bili:BV1xtUHz5EP5"
-    },
-    {
-     "op": "薇薇安娜",
-     "opId": "op.char_4098_vvana",
-     "bondId": "bond.kjeragShip",
-     "quote": "最后转谢的小羊和vvan伤害还挺高的",
-     "postId": "bili:BV1xtUHz5EP5"
-    }
-   ],
-   "claims": [
-    {
-     "postId": "bili:BV1xtUHz5EP5",
-     "url": "https://www.bilibili.com/video/BV1xtUHz5EP5",
-     "title": "【卫戍协议：规程】小贾队592莱塔尼亚165谢拉格164卡西米尔127灵巧124聚合25奥术 4人终极冰锁+假想敌：械",
-     "author": "柠檬味の小小猪",
-     "date": "2026-12-20",
-     "platform": "B 站",
-     "type": "archetype",
-     "statement": "新版莱塔尼亚可放弃精准改叠灵巧奥术，适合与固排一起玩时尝试。",
-     "quote": "新版莱放弃精准去叠灵巧奥术也还凑合"
-    },
-    {
-     "postId": "bili:BV1xtUHz5EP5",
-     "url": "https://www.bilibili.com/video/BV1xtUHz5EP5",
-     "title": "【卫戍协议：规程】小贾队592莱塔尼亚165谢拉格164卡西米尔127灵巧124聚合25奥术 4人终极冰锁+假想敌：械",
-     "author": "柠檬味の小小猪",
-     "date": "2026-12-20",
-     "platform": "B 站",
-     "type": "operator_value",
-     "statement": "莱塔尼亚体系中转谢拉格的艾雅法拉和薇薇安娜伤害较高；薇薇安娜应带Y模组和1技能，带Delta模组和3技能会偷吃灼燃爆条。",
-     "quote": "最后转谢的小羊和vvan伤害还挺高的，不过vvan不小心带成delta模组和3技能偷吃对面灼燃爆条了就是了，正常应该带y模组和1技能的"
-    }
-   ],
-   "evidence": [
-    "灵巧奥术莱塔尼亚：流派名包含灵巧、奥术、莱塔尼亚三个盟约，帖子 [bili:BV1xtUHz5EP5] 原文提到「新版莱放弃精准去叠灵巧奥术」，且原文未提及任何策略。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-bili-BV1xtUHz5EP5",
-     "ref": "bili:BV1xtUHz5EP5"
     }
    ]
   }
