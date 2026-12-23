@@ -59,16 +59,167 @@
    "latest": "c9e02612fd",
    "diffs": 0,
    "needsResync": false
+  },
+  {
+   "at": "2026-12-23T22:40+08:00",
+   "latest": "947d8064ed",
+   "diffs": 24,
+   "needsResync": true
   }
  ],
- "checkedAt": "2026-12-17T18:40+08:00",
+ "checkedAt": "2026-12-23T22:40+08:00",
  "pinned": "a4a8be6de10f69f96490c0d3e7282759b8b0941c",
  "latest": {
-  "sha": "c9e02612fd2129653135c27b6e4409440caf14cf",
-  "date": "2026-12-17T10:01:22Z",
-  "message": "[CN UPDATE] Client:2.8.01 Data:26-12-16-16-43-14-34448931"
+  "sha": "947d8064edd40d0b0174d6cb87525d5153944d84",
+  "date": "2026-12-23T12:41:29Z",
+  "message": "[CN UPDATE] Client:2.8.01 Data:26-12-17-13-52-54-91223755"
  },
  "scope": "act3autochess + 252 名本赛季干员/装备的 character_table 条目 + autochess 相关 buff 模板",
- "differences": [],
- "needsResync": false
+ "differences": [
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectBuffInfoDataDict/aceffect_enemy_40",
+   "kind": "added",
+   "sig": "1c06942a3d77d2ab",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectBuffInfoDataDict/aceffect_enemy_41",
+   "kind": "added",
+   "sig": "f748ad8649477748",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectBuffInfoDataDict/aceffect_enemy_42",
+   "kind": "added",
+   "sig": "c84ba43bc234fdfa",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectBuffInfoDataDict/aceffect_enemy_43",
+   "kind": "added",
+   "sig": "800c4092ff9f8c09",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectBuffInfoDataDict/aceffect_enemy_44",
+   "kind": "added",
+   "sig": "88aee48eb30eaee5",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectBuffInfoDataDict/aceffect_enemy_45",
+   "kind": "added",
+   "sig": "31f2cb4e4b54a380",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectBuffInfoDataDict/aceffect_enemy_46",
+   "kind": "added",
+   "sig": "c9897e6a65b53054",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectBuffInfoDataDict/aceffect_enemy_47",
+   "kind": "added",
+   "sig": "ca5214d379a31cc0",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectBuffInfoDataDict/aceffect_enemy_48",
+   "kind": "added",
+   "sig": "6f861804b5fc2a57",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectBuffInfoDataDict/aceffect_enemy_49",
+   "kind": "added",
+   "sig": "6887ef3259ddcf03",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectBuffInfoDataDict/aceffect_enemy_50",
+   "kind": "added",
+   "sig": "b54b57726bea8b53",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectBuffInfoDataDict/aceffect_enemy_51",
+   "kind": "added",
+   "sig": "5e8e134bd9952017",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectInfoDataDict/aceffect_enemy_40",
+   "kind": "added",
+   "sig": "e80f9f490694fbbd",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectInfoDataDict/aceffect_enemy_41",
+   "kind": "added",
+   "sig": "befc779bbe6f86eb",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectInfoDataDict/aceffect_enemy_42",
+   "kind": "added",
+   "sig": "19731270a4e31c41",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectInfoDataDict/aceffect_enemy_43",
+   "kind": "added",
+   "sig": "dc3d83fbd5c9977b",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectInfoDataDict/aceffect_enemy_44",
+   "kind": "added",
+   "sig": "68ef7592d4b03608",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectInfoDataDict/aceffect_enemy_45",
+   "kind": "added",
+   "sig": "a310d9694197b351",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectInfoDataDict/aceffect_enemy_46",
+   "kind": "added",
+   "sig": "460cf7813adf883b",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectInfoDataDict/aceffect_enemy_47",
+   "kind": "added",
+   "sig": "4ce18dfc14e5d2e6",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectInfoDataDict/aceffect_enemy_48",
+   "kind": "added",
+   "sig": "d825b4d14ddcb81d",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectInfoDataDict/aceffect_enemy_49",
+   "kind": "added",
+   "sig": "419c9bba0bfc1e1b",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectInfoDataDict/aceffect_enemy_50",
+   "kind": "added",
+   "sig": "5263a026a361dcef",
+   "reviewed": null
+  },
+  {
+   "path": "activity.AUTOCHESS.act3autochess/V3_1_1/effectInfoDataDict/aceffect_enemy_51",
+   "kind": "added",
+   "sig": "2747b8a4995b6797",
+   "reviewed": null
+  }
+ ],
+ "needsResync": true
 }
