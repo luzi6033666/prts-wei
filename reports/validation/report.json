@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T22:50:32.979Z",
+ "generatedAt": "2026-12-24T22:50:08.698Z",
  "summary": {
   "regulation-s1": {
    "bonds": 26,
@@ -46,7 +46,7 @@
  },
  "counts": {
   "error": 0,
-  "warn": 42,
+  "warn": 43,
   "info": 181
  },
  "findings": [
@@ -55,6 +55,13 @@
    "season": "regulation-s1",
    "check": "phase-unknown",
    "message": "修订期日期未公布：上线后需关注官方公告并更新 season 定义"
+  },
+  {
+   "level": "warn",
+   "season": "regulation-s1",
+   "check": "not-cross-verified",
+   "message": "single-source entity",
+   "id": "bond.miraShip"
   },
   {
    "level": "warn",

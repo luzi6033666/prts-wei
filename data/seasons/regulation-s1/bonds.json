@@ -1542,8 +1542,8 @@
     "ref": "盟约报告"
    }
   ],
-  "crossVerified": true,
-  "confidence": "B",
+  "crossVerified": false,
+  "confidence": "C",
   "verifiedAt": "2026-12-23",
   "equipmentRefIds": [
    "equip.trap_1142_acarm142"
