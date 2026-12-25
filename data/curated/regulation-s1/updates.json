@@ -2,19 +2,8 @@
  "_meta": {
   "grade": "D",
   "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串，且概括里的数字都能在引文中找到（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
-  "lastRun": "2026-12-25T06:20+08:00",
+  "lastRun": "2026-12-26T06:20+08:00",
   "runs": [
-   {
-    "at": "2026-11-17T06:20+08:00",
-    "newDocuments": 13,
-    "postsWithClaims": 9,
-    "claims": 39,
-    "rejectedClaims": 1,
-    "failedBatches": 0,
-    "models": [
-     "gemini-3.8-flash-medium"
-    ]
-   },
    {
     "at": "2026-11-18T06:20+08:00",
     "newDocuments": 11,
@@ -334,10 +323,270 @@
     "models": [
      "claude-opus-5-5-medium"
     ]
+   },
+   {
+    "at": "2026-12-26T06:20+08:00",
+    "newDocuments": 19,
+    "postsWithClaims": 11,
+    "claims": 32,
+    "rejectedClaims": 12,
+    "failedBatches": 0,
+    "models": [
+     "claude-opus-5-5-medium"
+    ]
    }
   ]
  },
  "posts": [
+  {
+   "postId": "skland:6596446",
+   "url": "https://www.skland.com/article?id=6596446",
+   "title": "卫戍协议玩不明白请先去单人模式练习而不是来祸害野排队友",
+   "author": "HanVeena",
+   "date": "2026-12-26",
+   "platform": "森空岛",
+   "addedAt": "2026-12-26",
+   "claims": [
+    {
+     "type": "operator_value",
+     "archetype": "大炎",
+     "subject": "烛煌",
+     "phase": "后期",
+     "statement": "凑六炎时应该下掉拜松换上烛煌。塞雷娅应该对着风絮放，而不是对着金镜匠。",
+     "quotes": [
+      {
+       "postId": "skland:6596446",
+       "quote": "凑六炎不把拜松换烛煌的"
+      },
+      {
+       "postId": "skland:6596446",
+       "quote": "塞雷娅不对着风絮放，对着金镜匠放的"
+      }
+     ],
+     "archetypeId": "community.032"
+    }
+   ]
+  },
+  {
+   "postId": "skland:6596372",
+   "url": "https://www.skland.com/article?id=6596372",
+   "title": "关于一些森蚺策略的游玩感受以及建议",
+   "author": "猫眼",
+   "date": "2026-12-26",
+   "platform": "森空岛",
+   "addedAt": "2026-12-26",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "暴躁铁皮",
+     "phase": null,
+     "statement": "下半赛季更新砍掉了最稳的二本流大丑。现在大丑追上限全靠博士投影，没有投影就无法精二，策略很尴尬。",
+     "quotes": [
+      {
+       "postId": "skland:6596372",
+       "quote": "下半更新之后这个策略砍掉了最稳的二本流大丑"
+      },
+      {
+       "postId": "skland:6596372",
+       "quote": "没有投影就不能精二本质让大丑这个策略很尴尬"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "bili:BV18aSVzaEWD",
+   "url": "https://www.bilibili.com/video/BV18aSVzaEWD",
+   "title": "【卫戍协议：规程】铃兰队640叙拉古374迅捷324维多利亚 4人终极帝国余晖+假想敌：械（双50%播报）",
+   "author": "柠檬味の小小猪",
+   "date": "2026-12-26",
+   "platform": "B 站",
+   "addedAt": "2026-12-26",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "铃兰队叙拉古维多利亚",
+     "subject": "铃兰",
+     "phase": null,
+     "statement": "铃兰队9回合凑齐3投资人+铃兰。一本锁锤子给忍冬转职叠层，最终6叙拉古6维多利亚通关。",
+     "quotes": [
+      {
+       "postId": "bili:BV18aSVzaEWD",
+       "quote": "野排神秘胡局，9回合凑齐3投资+铃兰"
+      },
+      {
+       "postId": "bili:BV18aSVzaEWD",
+       "quote": "1本锁了一个锤子以后给忍冬转职猛猛叠层"
+      },
+      {
+       "postId": "bili:BV18aSVzaEWD",
+       "quote": "最后也是成功6叙6维10秒毁灭一切"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "假想敌：械",
+     "phase": "BOSS",
+     "statement": "隐藏的械手臂，在其同方向和同一列的干员受50%减伤。贝洛内应该放在斥罪的位置，正常输出约为斥罪的2倍。",
+     "quotes": [
+      {
+       "postId": "bili:BV18aSVzaEWD",
+       "quote": "隐藏械手臂的同方向和同一列有50%减伤"
+      },
+      {
+       "postId": "bili:BV18aSVzaEWD",
+       "quote": "贝洛内应该放斥罪位置的，正常来说贝洛内输出是斥罪2倍"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6595286",
+   "url": "https://www.skland.com/article?id=6595286",
+   "title": "个人填写的卫戍协议问卷",
+   "author": "影落疏棂",
+   "date": "2026-12-25",
+   "platform": "森空岛",
+   "addedAt": "2026-12-26",
+   "claims": [
+    {
+     "type": "ban",
+     "archetype": null,
+     "subject": "卡西米尔",
+     "phase": "开局",
+     "statement": "ban卡西米尔却不ban不屈和突袭，等于多ban了两个附加盟约，还往牌库塞了两种垃圾牌。",
+     "quotes": [
+      {
+       "postId": "skland:6595286",
+       "quote": "ban卡西米尔不ban不屈突袭，相当于多ban两个附加盟约并往牌库再塞两种垃圾牌来污染牌库"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": null,
+     "phase": null,
+     "statement": "第一次更新调整了敌人权重、增加了BOSS血量、大幅削弱小怪。同时削弱了FF0、霍尔海雅等的叠层特质，纯走地时精准、奥术更难叠。",
+     "quotes": [
+      {
+       "postId": "skland:6595286",
+       "quote": "第一次更新调整敌方种类的权重和部分干员的特质，增加boss血量以及大幅削弱敌方小怪的数值"
+      },
+      {
+       "postId": "skland:6595286",
+       "quote": "部分干员的叠层特质被削弱（比如ff0，霍尔海雅等"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "小体型BOSS",
+     "phase": "BOSS",
+     "statement": "对家玩突袭不屈时，小体型BOSS会被打飞到自己这边卡住。矩兽附带的沙刀哥隐匿、伤害高，容易突破阵线。铳上次更新被削了平A范围和攻速。",
+     "quotes": [
+      {
+       "postId": "skland:6595286",
+       "quote": "光是对家如果有一个玩突袭不屈的，还会直接飞到自己这边来卡一整把boss"
+      },
+      {
+       "postId": "skland:6595286",
+       "quote": "矩兽附带的小怪有沙刀哥，隐匿和高额伤害，容易突破阵线"
+      },
+      {
+       "postId": "skland:6595286",
+       "quote": "上次更新削弱了铳的平a范围和攻速"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6594581",
+   "url": "https://www.skland.com/article?id=6594581",
+   "title": "卫戍协议【规程】调查问卷的意见",
+   "author": "轻风laughter",
+   "date": "2026-12-25",
+   "platform": "森空岛",
+   "addedAt": "2026-12-26",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "公共牌库",
+     "phase": null,
+     "statement": "同名干员卡位四人共享：精一占1位，精二占3位，计数满了就移出公共池。社区认为开局时每人能刷到的牌已经固定。",
+     "quotes": [
+      {
+       "postId": "skland:6594581",
+       "quote": "同名干员卡位在四人之间共享，精一占1位、精二占3位，某个干员计数满了就直接移出公共池"
+      },
+      {
+       "postId": "skland:6594581",
+       "quote": "开局时每个人卡池里能刷到的牌已经被固定"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "远见/投资人",
+     "phase": null,
+     "statement": "远见叠到一定层数后，干员购买价格永久-1。投资人让“获得时”类特质触发两次。",
+     "quotes": [
+      {
+       "postId": "skland:6594581",
+       "quote": "远见叠到一定层数后干员购买价格永久-1，投资人则让“获得时”类特质触发两次"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "叙拉古",
+     "phase": null,
+     "statement": "新版6叙拉古不加攻击也不加伤害。有玩家实测310层叙拉古+102层精准仍打不完BOSS，被认为很弱。",
+     "quotes": [
+      {
+       "postId": "skland:6594581",
+       "quote": "新版6叙拉古大盟约不加攻击力，也不加伤害"
+      },
+      {
+       "postId": "skland:6594581",
+       "quote": "有玩家实测310层叙拉古+102层精准仍然刮不完Boss"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "寻呼模块",
+     "phase": null,
+     "statement": "寻呼模块是三选一刷新本盟约干员，但限制为不高于当前调度中心等级，高本阶段常给不出关键牌。",
+     "quotes": [
+      {
+       "postId": "skland:6594581",
+       "quote": "寻呼模块三选一刷新本盟约干员，但“不高于当前调度中心等级”的限制"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
   {
    "postId": "skland:6594233",
    "url": "https://www.skland.com/article?id=6594233",
@@ -437,6 +686,31 @@
    ]
   },
   {
+   "postId": "bili:BV1vZSaz4Eqo",
+   "url": "https://www.bilibili.com/video/BV1vZSaz4Eqo",
+   "title": "【卫戍协议：规程】不要只剩远见四合院！卫戍协议自制娱乐向平衡调整",
+   "author": "地平线级大型驱逐舰",
+   "date": "2026-12-25",
+   "platform": "B 站",
+   "addedAt": "2026-12-26",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "四合院",
+     "subject": "远见",
+     "phase": null,
+     "statement": "有玩家认为现在大家都去叠四合院，根本原因是经济太穷。",
+     "quotes": [
+      {
+       "postId": "bili:BV1vZSaz4Eqo",
+       "quote": "现在的环境下大家都去叠四合院其实还是因为太穷"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
    "postId": "skland:6592888",
    "url": "https://www.skland.com/article?id=6592888",
    "title": "关于卫戍协议，大肥鱼有话说……（以下内容为AI生成，请仔细甄别））",
@@ -516,6 +790,179 @@
       {
        "postId": "skland:6592453",
        "quote": "还是去小红书上搜攻略可以沉默然后杀掉"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "biliasr:BV11WSxzxE5F_0",
+   "url": "https://www.bilibili.com/video/BV11WSxzxE5F?t=1",
+   "title": "什么叫做你七回合还待在一本？补丁后/一本流复奏/玩法介绍，学会取舍，尊重战力（视频语音 AI 转写）",
+   "author": "深糖幻梦QAQ",
+   "date": "2026-12-24",
+   "platform": "B 站（视频语音 AI 转写）",
+   "addedAt": "2026-12-26",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "一本复奏流（精灵奥散人）",
+     "subject": "二重奏",
+     "phase": null,
+     "statement": "更新后演示一本复奏流打法。这一局的主要发展方向是精灵奥散人。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV11WSxzxE5F_0",
+       "quote": "本期为大家带来一本流副作的《更新后打法演示》"
+      },
+      {
+       "postId": "biliasr:BV11WSxzxE5F_0",
+       "quote": "根据板子,这把的主要发展方向为精灵奥散人"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "一本复奏流（精灵奥散人）",
+     "subject": "EW",
+     "phase": "开局",
+     "statement": "更新前可以带EW追关底上限。更新后想提高道中稳定性，就不推荐再带。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV11WSxzxE5F_0",
+       "quote": "更新前可以带EW追关底上线,但更新后,如果希望提高道中稳定性,就不推荐继续携带了"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "一本复奏流（精灵奥散人）",
+     "subject": null,
+     "phase": "一本",
+     "statement": "商店没补出更多三连时有两种打法：连升两本后卖牌碰四，或继续拿三连碰二再找对子。水温提高后作者更推荐后者，也就是慢启动。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV11WSxzxE5F_0",
+       "quote": "这边分两种打法,一种是直言连升两本后卖牌碰四,第二种是继续拿下三连碰二后搜更多对子"
+      },
+      {
+       "postId": "biliasr:BV11WSxzxE5F_0",
+       "quote": "在水温提高后,我现在是更提倡后者的,慢启动可以提供更高的战力和后续更稳定的发育"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "一本复奏流（精灵奥散人）",
+     "subject": "渡桥",
+     "phase": "一本",
+     "statement": "推荐拿渡桥。复奏要的经济本来就是为了找牌，远见正好是要的牌，还能叠少量层数。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV11WSxzxE5F_0",
+       "quote": "燕提供的经济本就是为了找牌,远见就是我们要的牌,且还能提供少量阶层"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "economy",
+     "archetype": "一本复奏流（精灵奥散人）",
+     "subject": "二重奏",
+     "phase": null,
+     "statement": "其他策略花6块买一个三连可能亏，复奏这样买一定稳赚不赔。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV11WSxzxE5F_0",
+       "quote": "对其他策略来说,六块买一个三连可能是比较亏的,但我们是副奏,这一定是文赚不赔的"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "一本复奏流（精灵奥散人）",
+     "subject": "佩佩",
+     "phase": "中期",
+     "statement": "三连三张都有用时，佩佩明显是最好的选择。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV11WSxzxE5F_0",
+       "quote": "第一抓三张都有用,但显然还是佩佩最好"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "一本复奏流（精灵奥散人）",
+     "subject": "叶莺",
+     "phase": null,
+     "statement": "把叶莺换成渡桥能多叠层，但水温提升后要重视战力，不带奶很容易扛不住线。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV11WSxzxE5F_0",
+       "quote": "这一把叶鹰换成镀桥可以多摊层数,但水温提升后要尊重站里,不带奶很容易会扛不住线"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "一本复奏流（精灵奥散人）",
+     "subject": "塔露拉",
+     "phase": "中期",
+     "statement": "塔露拉能立刻提供很强的战力，局势急转直下时可以放弃叠层直接上她，缺点是占人口。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV11WSxzxE5F_0",
+       "quote": "塔露拉是很强的即时站里,但目前场上人口拥挤"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "一本复奏流（精灵奥散人）",
+     "subject": "可露希尔",
+     "phase": "中期",
+     "statement": "可以买可露希尔再用寻呼来点亮投资人。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV11WSxzxE5F_0",
+       "quote": "这里可以考虑买可露希尔加用寻呼来亮投资人"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "寻呼模块",
+     "phase": null,
+     "statement": "寻呼可以定向检索某个盟约的干员，比如用它检索卡西米尔的小鹿三连。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV11WSxzxE5F_0",
+       "quote": "这把进了卡西米尔,直接用寻呼定向检索小鹿的三连"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": null,
+     "phase": null,
+     "statement": "作者认为这次更新对难度调整不大，只是从乱玩都输不了，变成不认真玩可能会输。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV11WSxzxE5F_0",
+       "quote": "只是从乱玩都输不了,变成了不认真玩可能会输的程度"
       }
      ],
      "archetypeId": null
@@ -1394,6 +1841,196 @@
       }
      ],
      "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6580267_3",
+   "url": "https://www.skland.com/article?id=6580267",
+   "title": "卫戍协议灵巧叠层攻略！（图片 AI 转录）",
+   "author": "不是iris",
+   "date": "2026-12-22",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-26",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": "灵巧叠层流",
+     "subject": "站位",
+     "phase": null,
+     "statement": "FF0前面和佩佩后面的位置放霜叶、奥尔佳、水月、仇白。没有她们的话，可以换霍尔海雅、黑键、云迹等其他叠层C或灵巧干员。",
+     "quotes": [
+      {
+       "postId": "skimg2:6580267_3",
+       "quote": "放在ff0前面和佩佩后面的人选"
+      },
+      {
+       "postId": "skimg2:6580267_3",
+       "quote": "霍尔海雅/黑键/云迹"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6580267_2",
+   "url": "https://www.skland.com/article?id=6580267",
+   "title": "卫戍协议灵巧叠层攻略！（图片 AI 转录）",
+   "author": "不是iris",
+   "date": "2026-12-22",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-26",
+   "claims": [
+    {
+     "type": "timeline",
+     "archetype": "灵巧叠层流",
+     "subject": null,
+     "phase": "前期",
+     "statement": "前几回合有对子就抓对子，战力优先、不用速本，最好拿高悬赏。优先开户口，灵巧、精准、奇迹、远见都可以准备。",
+     "quotes": [
+      {
+       "postId": "skimg2:6580267_2",
+       "quote": "战力优先 不用速本 最好拿高悬赏"
+      },
+      {
+       "postId": "skimg2:6580267_2",
+       "quote": "开户口优先！灵巧/精准/奇迹/远见都可以准备开起来"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6580267_1",
+   "url": "https://www.skland.com/article?id=6580267",
+   "title": "卫戍协议灵巧叠层攻略！（图片 AI 转录）",
+   "author": "不是iris",
+   "date": "2026-12-22",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-26",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": "灵巧叠层流",
+     "subject": "大嘴莫布",
+     "phase": null,
+     "statement": "推荐大嘴莫布分队：非常灵活，抓到叠层手就能临时精锐叠层。推荐变形者集群：抓不到牌随时可以转职，可以给雅雅转灵巧助力叠层。",
+     "quotes": [
+      {
+       "postId": "skimg2:6580267_1",
+       "quote": "非常灵活 抓到任何叠层手"
+      },
+      {
+       "postId": "skimg2:6580267_1",
+       "quote": "可以给雅雅转灵巧助力叠层"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6580265_0",
+   "url": "https://www.skland.com/article?id=6580265",
+   "title": "卫戍协议奇迹电表倒转一图流攻略～（图片 AI 转录）",
+   "author": "不是iris",
+   "date": "2026-12-22",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2026-12-26",
+   "claims": [
+    {
+     "type": "timeline",
+     "archetype": "电表倒转",
+     "subject": "云迹",
+     "phase": "二本",
+     "statement": "留在二本找两个金云迹，先点亮奇迹。星极、复奏性价比低，通常不买。",
+     "quotes": [
+      {
+       "postId": "skimg2:6580265_0",
+       "quote": "留在二本找两个金云迹。奇迹先点亮"
+      },
+      {
+       "postId": "skimg2:6580265_0",
+       "quote": "星极、复奏性价比低，通常不买"
+      }
+     ],
+     "archetypeId": "community.005"
+    },
+    {
+     "type": "mechanic",
+     "archetype": "电表倒转",
+     "subject": "星源",
+     "phase": "二本",
+     "statement": "各盟约都是0层时，别同时开奇迹和其他盟约，否则星源可能把层数加给其他盟约。助力每回合叠2/4层。",
+     "quotes": [
+      {
+       "postId": "skimg2:6580265_0",
+       "quote": "全是 0 层时，别同时开奇迹和其他盟约，否则星源可能把层数加给其他盟约"
+      },
+      {
+       "postId": "skimg2:6580265_0",
+       "quote": "助力每回合叠 2 / 4 层"
+      }
+     ],
+     "archetypeId": "community.005"
+    },
+    {
+     "type": "operator_value",
+     "archetype": "电表倒转",
+     "subject": "渡桥/空弦",
+     "phase": "二本",
+     "statement": "渡桥和空弦都要对着云迹叠远见。",
+     "quotes": [
+      {
+       "postId": "skimg2:6580265_0",
+       "quote": "渡桥、空弦都对着云迹叠远见"
+      }
+     ],
+     "archetypeId": "community.005"
+    },
+    {
+     "type": "economy",
+     "archetype": "电表倒转",
+     "subject": "真理",
+     "phase": "二本",
+     "statement": "真理1块钱，存钱时可以卖掉。",
+     "quotes": [
+      {
+       "postId": "skimg2:6580265_0",
+       "quote": "真理 1 块钱，存钱时可以卖掉"
+      }
+     ],
+     "archetypeId": "community.005"
+    },
+    {
+     "type": "operator_value",
+     "archetype": "电表倒转",
+     "subject": "塞雷娅",
+     "phase": "第9~13回合",
+     "statement": "双塞雷娅对着金可露希尔，有机会一回合把投资人叠到100层。",
+     "quotes": [
+      {
+       "postId": "skimg2:6580265_0",
+       "quote": "双塞雷娅对金可露希尔，有机会一回合叠到 100 层"
+      }
+     ],
+     "archetypeId": "community.005"
+    },
+    {
+     "type": "mechanic",
+     "archetype": "电表倒转",
+     "subject": "薇薇安娜/锏",
+     "phase": "准备",
+     "statement": "开局前把薇薇安娜和锏都换成一技能。",
+     "quotes": [
+      {
+       "postId": "skimg2:6580265_0",
+       "quote": "薇薇安娜和锏都换一技能"
+      }
+     ],
+     "archetypeId": "community.005"
     }
    ]
   },
@@ -20539,491 +21176,6 @@
       {
        "postId": "biliasr:BV1DryXzcEbY_0",
        "quote": "因为你能递两次和正常的干员相比你就算拼出售价格你都比便高一块钱嘛"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1BxyXz3EZ4_0",
-   "url": "https://www.bilibili.com/video/BV1BxyXz3EZ4",
-   "title": "卫戍协议 EP.02｜盟约怎么选（视频语音 AI 转写）",
-   "author": "鲸鲸女儿真可爱",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-27",
-   "claims": [
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": "十核心盟约分类",
-     "phase": null,
-     "statement": "十核心盟约分传统输出（炎/萨尔贡/叙拉古/伊比利亚）、成长（乌萨斯/卡西米尔/维多利亚/谢拉格）与机制型（莱塔尼亚召唤、阿戈尔吞噬身前一格干员）。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1BxyXz3EZ4_0",
-       "quote": "第一组是传输出行,盐、萨尔贡、叙拉谷、伊比利亚"
-      },
-      {
-       "postId": "biliasr:BV1BxyXz3EZ4_0",
-       "quote": "第二组是成长型,乌萨斯、卡西米尔、维多利亚、谢拉格"
-      },
-      {
-       "postId": "biliasr:BV1BxyXz3EZ4_0",
-       "quote": "第三组是机智型,莱塔尼亚和阿戈尔。莱塔尼亚靠击杀召唤一个小结,走的是铺长路线。阿戈尔更特殊,他会吞噬身前一格的盖人"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1AGyDzVEfU_0",
-   "url": "https://www.bilibili.com/video/BV1AGyDzVEfU",
-   "title": "【笋干/卫戍】不推荐在ban电狗或者云迹的局硬玩大丑（视频语音 AI 转写）",
-   "author": "Dr无微",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-29",
-   "claims": [
-    {
-     "type": "ban",
-     "archetype": "暴躁铁皮",
-     "subject": "承曦格雷伊/云迹",
-     "phase": null,
-     "statement": "承曦格雷伊或云迹只要被Ban其一就不推荐玩暴躁铁皮（大丑），因为意味着灵巧+精准或灵巧+奇迹同时被Ban。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1AGyDzVEfU_0",
-       "quote": "我不推荐你,电狗和云记办了一个,我都不推荐你玩,你想啊,办电狗,为什么会办电狗,一定是办了灵巧和精准"
-      }
-     ],
-     "archetypeId": "community.002"
-    },
-    {
-     "type": "timeline",
-     "archetype": "暴躁铁皮",
-     "subject": "夜莺",
-     "phase": "道中",
-     "statement": "大丑道中想稳兜隐匿减阻挡变色龙、左手和恶心远程怪，需上本找夜莺开高聚合和协防并开圣域对策。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1AGyDzVEfU_0",
-       "quote": "大丑到中想兜的,够稳,想什么样的怪都兜的路,就得上本去找,去找叶阴,去找高具"
-      },
-      {
-       "postId": "biliasr:BV1AGyDzVEfU_0",
-       "quote": "那个隐匿剪阻挡的变色龙,左手,甚至包括,那些更,那些比较恶心的远程怪,大部分都能被一个夜莺直接对策了"
-      }
-     ],
-     "archetypeId": "community.002"
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV19YyXziEyE_0",
-   "url": "https://www.bilibili.com/video/BV19YyXziEyE",
-   "title": "【卫戍协议：规程】传奇全能策略-怒潮凛冬全攻略教程（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-27",
-   "claims": [
-    {
-     "type": "strategy_opinion",
-     "archetype": "乌萨斯",
-     "subject": "凛冬",
-     "phase": null,
-     "statement": "凛冬被动为花5块钱检索1名不超过当前策略等级的乌萨斯干员，每购买1名乌萨斯干员该技能可减费1块钱。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV19YyXziEyE_0",
-       "quote": "领冻的被动天赋是,你可以花五块钱去检索一名乌萨死人。这个乌萨死人的话呢,他是不可以超过你这个策略等级的"
-      },
-      {
-       "postId": "biliasr:BV19YyXziEyE_0",
-       "quote": "而且他这个技能的话呢,你没买一个乌萨死干员,那么这边你就可以减一块钱"
-      }
-     ],
-     "archetypeId": "community.025"
-    },
-    {
-     "type": "timeline",
-     "archetype": "乌萨斯",
-     "subject": "凛冬",
-     "phase": "三本至四本",
-     "statement": "凛冬升到三本买一波干员后升四本，利用技能机制卡出四阶老将军即可起飞。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV19YyXziEyE_0",
-       "quote": "开局升到三本之后,咱们买一波干员,升四本,升四本之后,利用你这个卡的机制,运气好的话,获得老将军又起飞"
-      }
-     ],
-     "archetypeId": "community.025"
-    }
-   ]
-  },
-  {
-   "postId": "bili:BV1BxyXz3EZ4",
-   "url": "https://www.bilibili.com/video/BV1BxyXz3EZ4",
-   "title": "卫戍协议 EP.02｜盟约怎么选",
-   "author": "鲸鲸女儿真可爱",
-   "date": "2026-11-23",
-   "platform": "B 站",
-   "addedAt": "2026-11-25",
-   "claims": [
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": null,
-     "phase": null,
-     "statement": "10个核心盟约均需3人激活、6名不同干员同时在场解锁质变；8个附加盟约多数需2人，仅投资人需3人；开局简报未选中的那组核心整局买不到。",
-     "quotes": [
-      {
-       "postId": "bili:BV1BxyXz3EZ4",
-       "quote": "核心盟约 10 个，每个都要 3 人激活；附加盟约 8 个，多数 2 人，只有投资人要 3 人"
-      },
-      {
-       "postId": "bili:BV1BxyXz3EZ4",
-       "quote": "6 名不同干员同时在场，才解锁质变效果"
-      },
-      {
-       "postId": "bili:BV1BxyXz3EZ4",
-       "quote": "开局简报只给两组核心，没选中的那组干员整局买不到——买人之前主线就定了"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": "远见/奇迹/助力",
-     "phase": null,
-     "statement": "远见与奇迹放在整备区也算激活，可只占手牌不占战场；助力在休整期结束时使所有已激活盟约+2层，是层数体系发动机。",
-     "quotes": [
-      {
-       "postId": "bili:BV1BxyXz3EZ4",
-       "quote": "远见 / 奇迹：放在整备区也算激活，可以只占手牌、不占战场"
-      },
-      {
-       "postId": "bili:BV1BxyXz3EZ4",
-       "quote": "助力：休整期结束所有已激活盟约 +2 层，是整个层数体系的发动机"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skland:6507318",
-   "url": "https://www.skland.com/article?id=6507318",
-   "title": "卫戍建议书（叠层为何有上限？）",
-   "author": "玫瑰留霜星",
-   "date": "2026-11-22",
-   "platform": "森空岛",
-   "addedAt": "2026-11-23",
-   "claims": [
-    {
-     "type": "operator_value",
-     "archetype": null,
-     "subject": "地灵",
-     "phase": null,
-     "statement": "地灵击杀敌人可叠加至多2层莱塔尼亚盟约，慕斯在场时可使激活的维多利亚盟约层数加1。",
-     "quotes": [
-      {
-       "postId": "skland:6507318",
-       "quote": "地灵小姐（每击杀一次敌人获得一点莱塔尼亚至多叠加2）和慕斯小姐（在场时使已激活的维多利亚层数叠加一"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skland:6507277",
-   "url": "https://www.skland.com/article?id=6507277",
-   "title": "卫戍协议32连胜了",
-   "author": "吉卡",
-   "date": "2026-11-22",
-   "platform": "森空岛",
-   "addedAt": "2026-11-23",
-   "claims": [
-    {
-     "type": "ban",
-     "archetype": null,
-     "subject": "叙拉古",
-     "phase": null,
-     "statement": "叙拉古在非隐匿关卡好玩且战力强，但在玩家匹配中常遭遇极高概率的被禁（ban）。",
-     "quotes": [
-      {
-       "postId": "skland:6507277",
-       "quote": "叙拉古太好玩了只要不是隐匿图看到没禁就会抓（但是怎么感觉排10把禁9把叙"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skland:6506918",
-   "url": "https://www.skland.com/article?id=6506918",
-   "title": "400杯，卫戍协议个人攻略",
-   "author": "沐晴mq",
-   "date": "2026-11-22",
-   "platform": "森空岛",
-   "addedAt": "2026-11-23",
-   "claims": [
-    {
-     "type": "bond_opinion",
-     "archetype": null,
-     "subject": "莱塔尼亚",
-     "phase": null,
-     "statement": "莱塔尼亚盟约极其超模，即使ban掉许多精准灵巧奥术小盟约也能玩，伤害最大化需多叠灵巧。",
-     "quotes": [
-      {
-       "postId": "skland:6506918",
-       "quote": "莱，不用说，纯超模，ban许多精灵奥小盟约都能打。不过要多注意想伤害最大化需要多叠些灵巧"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "bond_opinion",
-     "archetype": null,
-     "subject": "炎",
-     "phase": null,
-     "statement": "炎阵营超模干员众多且体系自洽，但切忌开6炎；风絮、乌尔比安、仇白、引航者艾雅法拉等干员非常强力。",
-     "quotes": [
-      {
-       "postId": "skland:6506918",
-       "quote": "炎，超模干员非常多，只要不开六炎，体系自洽。风絮，余，仇白，火陈都是非常超模"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "bond_opinion",
-     "archetype": null,
-     "subject": "维多利亚",
-     "phase": null,
-     "statement": "维多利亚围绕DJ运营，后期高层数爆发极高，但前期过渡困难，本家战力严重不足且依赖队友兜底。",
-     "quotes": [
-      {
-       "postId": "skland:6506918",
-       "quote": "围绕dj运营。后期层数高了很暴力，但是前期过度更加困难，本家战力严重不足"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "bond_opinion",
-     "archetype": null,
-     "subject": "阿戈尔",
-     "phase": null,
-     "statement": "阿戈尔的克莱门莎叠灵巧后输出极高易打出高额播报，但需速本找歌蕾蒂娅且道中压力极大。",
-     "quotes": [
-      {
-       "postId": "skland:6506918",
-       "quote": "阿格尔，克莱门莎非常强大，只需要叠一些灵巧就能打出非常高的播报。但需要速本找歌帝"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "archetype",
-     "archetype": "三本伊比利亚流",
-     "subject": "伊比利亚",
-     "phase": null,
-     "statement": "伊比利亚只推荐打三本流（凑齐6本家坚守聚合），中期兜底能力出色，但对付飞行与隐匿怪吃力。",
-     "quotes": [
-      {
-       "postId": "skland:6506918",
-       "quote": "伊比利亚，只推荐三本流，6本家坚守聚合。中期兜底能力非常出色，但阵营面对飞行和隐匿敌人非常吃力"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "bond_opinion",
-     "archetype": null,
-     "subject": "叙拉古",
-     "phase": null,
-     "statement": "叙拉古若非老策略则完全缺乏生存，阵营加成弱于灵巧，输出局限于精准，无法兜底且上限不高。",
-     "quotes": [
-      {
-       "postId": "skland:6506918",
-       "quote": "不是老叙拉古策略完全没生存，阵营加成不如灵巧，输出只能走精准，既没法兜底，上限也不高"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skland:6506366",
-   "url": "https://www.skland.com/article?id=6506366",
-   "title": "卫戍，生气暴怒",
-   "author": "秩序静光",
-   "date": "2026-11-22",
-   "platform": "森空岛",
-   "addedAt": "2026-11-23",
-   "claims": [
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": "卡池",
-     "phase": null,
-     "statement": "卡池机制为：只要队友没有把卡池中某张牌抓完，该卡牌在商店的刷新概率就保持不变。",
-     "quotes": [
-      {
-       "postId": "skland:6506366",
-       "quote": "牌库好像改了，队友只要没抢完牌刷新率就不变"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": null,
-     "phase": null,
-     "statement": "特定Boss如机械类具备极高减伤考验生存，阿戈尔阵营极易被攻击次数盾与飞行怪克制。",
-     "quotes": [
-      {
-       "postId": "skland:6506366",
-       "quote": "尤其是什么之械，减伤逆天，没生存根本不好打，阿戈尔又会被次数+飞行腐乳"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skland:6505904",
-   "url": "https://www.skland.com/article?id=6505904",
-   "title": "[卫戍协议：规程] 佩佩“精灵坚迅”萨尔贡，稳定兜底狂胜13回合（追加视频攻略）",
-   "author": "终结之暗",
-   "date": "2026-11-22",
-   "platform": "森空岛",
-   "addedAt": "2026-11-23",
-   "claims": [
-    {
-     "type": "strategy_opinion",
-     "archetype": "精灵坚迅萨尔贡",
-     "subject": "佩佩",
-     "phase": null,
-     "statement": "佩佩策略效果稳定，能轻松获取本家干员并触发3连晋升，被评为最强本家策略。",
-     "quotes": [
-      {
-       "postId": "skland:6505904",
-       "quote": "佩佩是我认为最强的本家策略，效果稳定能很轻易的拿到本家干员和3连"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "bond_opinion",
-     "archetype": null,
-     "subject": "萨尔贡",
-     "phase": null,
-     "statement": "萨尔贡新版6人盟约效果虽削弱了对Boss的输出伤害，但大幅提升了道中的控制能力。",
-     "quotes": [
-      {
-       "postId": "skland:6505904",
-       "quote": "萨尔贡的新6人效果虽然减弱了对boss的输出，但是极大加强道中的控制效果"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "精灵坚迅萨尔贡",
-     "subject": null,
-     "phase": "二本至四本",
-     "statement": "二本触发的3连可以锁定至升三本后再拿四本牌；升四本后则直接3连拿取五本的佩佩与鸿雪。",
-     "quotes": [
-      {
-       "postId": "skland:6505904",
-       "quote": "2本的3连可以一直锁，等升3时再3连。4本则直接3连因为佩佩和鸿雪都在5本"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skland:6505459",
-   "url": "https://www.skland.com/article?id=6505459",
-   "title": "卫戍协议单人n19萨尔贡攻略",
-   "author": "老鬼鸽了",
-   "date": "2026-11-22",
-   "platform": "森空岛",
-   "addedAt": "2026-11-22",
-   "claims": [
-    {
-     "type": "ban",
-     "archetype": "单人萨尔贡",
-     "subject": "萨尔贡",
-     "phase": "开局",
-     "statement": "单人高难萨尔贡若遇到奥术或精准被ban应直接重开。",
-     "quotes": [
-      {
-       "postId": "skland:6505459",
-       "quote": "1.奥术精准被ban直接重开。都单人了不要想着硬玩除了中道崩殂没别的下场，专心打磨盟约纯度就行了"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "单人萨尔贡",
-     "subject": "萨尔贡",
-     "phase": "开局至四本",
-     "statement": "开局保留对子速升四本，停在四本凑对子直到D出鸿雪、空弦与霍尔海雅，精二并凑齐六萨尔贡再升本。",
-     "quotes": [
-      {
-       "postId": "skland:6505459",
-       "quote": "3.⭐开局多保留对子速升四本，到四本停手一直凑对子直到d出鸿太狼+空弦+霍尔海雅，其中两个精二以及凑齐6萨尔贡后可以考虑继续升本补充输出位"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "萨尔贡",
-     "subject": "鸿雪",
-     "phase": "第10回合前",
-     "statement": "鸿雪是萨尔贡叠层的绝对核心，若在第10回合前仍未刷到可以考虑重开。",
-     "quotes": [
-      {
-       "postId": "skland:6505459",
-       "quote": "●鸿雪：叠层核心，第10回合还d不到可以准备重开了"
-      }
-     ],
-     "archetypeId": "community.021"
-    }
-   ]
-  },
-  {
-   "postId": "skland:6505313",
-   "url": "https://www.skland.com/article?id=6505313",
-   "title": "分享一局极其逆天的卫戍对局",
-   "author": "阡上花寂",
-   "date": "2026-11-22",
-   "platform": "森空岛",
-   "addedAt": "2026-11-22",
-   "claims": [
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": "奇迹",
-     "phase": null,
-     "statement": "奇迹盟约叠至100层以上时，刷新商店必定至少出现一张与商店等级相同的干员。",
-     "quotes": [
-      {
-       "postId": "skland:6505313",
-       "quote": "100奇迹：刷新商店至少有一张等于商店等级的卡"
       }
      ],
      "archetypeId": null

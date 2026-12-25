@@ -4,9 +4,9 @@
   "from": "updates.json claims + raw/community/multi_bond/agy_archetypes.json (claude-sonnet-4-6, 2026-11-21)",
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
-   "noClaims": 66,
+   "noClaims": 69,
    "strategy": 9,
-   "bond": 25,
+   "bond": 23,
    "conversion": 1
   }
  },
@@ -1015,17 +1015,15 @@
    ]
   },
   {
-   "id": "multi.arcane_preci_skillful.band_mech",
+   "id": "multi.arcane_preci_skillful",
    "name": "精灵奥",
-   "aliases": [
-    "森蚺精灵奥"
-   ],
+   "aliases": [],
    "bondIds": [
     "bond.preciShip",
     "bond.skillfulShip",
     "bond.arcaneShip"
    ],
-   "strategyId": "strat.band_mech",
+   "strategyId": null,
    "conversions": [],
    "claims": [
     {
@@ -1250,23 +1248,10 @@
     }
    ],
    "evidence": [
-    "森蚺精灵奥：依据流派名缩写精灵奥对应精准、灵巧与奥术盟约，策略依据[skimg2:6503695_0]及森蚺对应「暴躁铁皮」。",
     "精灵奥：流派名「精灵奥」=精（精准）+灵（灵巧）+奥（奥术）；[skland:6502830] 原文「追精准灵巧奥术」「开出三精准三奥术」印证。"
    ],
    "confidence": "D",
    "sources": [
-    {
-     "sourceId": "src-skland-6502830",
-     "ref": "skland:6502830"
-    },
-    {
-     "sourceId": "src-skland-6503695",
-     "ref": "skimg2:6503695_0"
-    },
-    {
-     "sourceId": "src-bili-BV11XWR6ZEEd",
-     "ref": "biliasr:BV11XWR6ZEEd_0"
-    },
     {
      "sourceId": "src-bili-BV1dwUQzkExb",
      "ref": "bili:BV1dwUQzkExb"
@@ -1282,6 +1267,18 @@
     {
      "sourceId": "src-bili-BV1M1yrzfEZd",
      "ref": "biliasr:BV1M1yrzfEZd_0"
+    },
+    {
+     "sourceId": "src-skland-6502830",
+     "ref": "skland:6502830"
+    },
+    {
+     "sourceId": "src-skland-6503695",
+     "ref": "skimg2:6503695_0"
+    },
+    {
+     "sourceId": "src-bili-BV11XWR6ZEEd",
+     "ref": "biliasr:BV11XWR6ZEEd_0"
     }
    ]
   },
@@ -3846,6 +3843,249 @@
     {
      "sourceId": "src-skland-6538347",
      "ref": "skland:6538347"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_preci_skillful.band_bonus",
+   "name": "一本复奏流（精灵奥散人）",
+   "aliases": [],
+   "bondIds": [
+    "bond.preciShip",
+    "bond.skillfulShip",
+    "bond.arcaneShip"
+   ],
+   "strategyId": "strat.band_bonus",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV11WSxzxE5F_0",
+     "url": "https://www.bilibili.com/video/BV11WSxzxE5F?t=1",
+     "title": "什么叫做你七回合还待在一本？补丁后/一本流复奏/玩法介绍，学会取舍，尊重战力（视频语音 AI 转写）",
+     "author": "深糖幻梦QAQ",
+     "date": "2026-12-24",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "更新后演示一本复奏流打法。这一局的主要发展方向是精灵奥散人。",
+     "quote": "本期为大家带来一本流副作的《更新后打法演示》"
+    },
+    {
+     "postId": "biliasr:BV11WSxzxE5F_0",
+     "url": "https://www.bilibili.com/video/BV11WSxzxE5F?t=1",
+     "title": "什么叫做你七回合还待在一本？补丁后/一本流复奏/玩法介绍，学会取舍，尊重战力（视频语音 AI 转写）",
+     "author": "深糖幻梦QAQ",
+     "date": "2026-12-24",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "更新前可以带EW追关底上限。更新后想提高道中稳定性，就不推荐再带。",
+     "quote": "更新前可以带EW追关底上线,但更新后,如果希望提高道中稳定性,就不推荐继续携带了"
+    },
+    {
+     "postId": "biliasr:BV11WSxzxE5F_0",
+     "url": "https://www.bilibili.com/video/BV11WSxzxE5F?t=1",
+     "title": "什么叫做你七回合还待在一本？补丁后/一本流复奏/玩法介绍，学会取舍，尊重战力（视频语音 AI 转写）",
+     "author": "深糖幻梦QAQ",
+     "date": "2026-12-24",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "商店没补出更多三连时有两种打法：连升两本后卖牌碰四，或继续拿三连碰二再找对子。水温提高后作者更推荐后者，也就是慢启动。",
+     "quote": "这边分两种打法,一种是直言连升两本后卖牌碰四,第二种是继续拿下三连碰二后搜更多对子"
+    },
+    {
+     "postId": "biliasr:BV11WSxzxE5F_0",
+     "url": "https://www.bilibili.com/video/BV11WSxzxE5F?t=1",
+     "title": "什么叫做你七回合还待在一本？补丁后/一本流复奏/玩法介绍，学会取舍，尊重战力（视频语音 AI 转写）",
+     "author": "深糖幻梦QAQ",
+     "date": "2026-12-24",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "推荐拿渡桥。复奏要的经济本来就是为了找牌，远见正好是要的牌，还能叠少量层数。",
+     "quote": "燕提供的经济本就是为了找牌,远见就是我们要的牌,且还能提供少量阶层"
+    },
+    {
+     "postId": "biliasr:BV11WSxzxE5F_0",
+     "url": "https://www.bilibili.com/video/BV11WSxzxE5F?t=1",
+     "title": "什么叫做你七回合还待在一本？补丁后/一本流复奏/玩法介绍，学会取舍，尊重战力（视频语音 AI 转写）",
+     "author": "深糖幻梦QAQ",
+     "date": "2026-12-24",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "economy",
+     "statement": "其他策略花6块买一个三连可能亏，复奏这样买一定稳赚不赔。",
+     "quote": "对其他策略来说,六块买一个三连可能是比较亏的,但我们是副奏,这一定是文赚不赔的"
+    },
+    {
+     "postId": "biliasr:BV11WSxzxE5F_0",
+     "url": "https://www.bilibili.com/video/BV11WSxzxE5F?t=1",
+     "title": "什么叫做你七回合还待在一本？补丁后/一本流复奏/玩法介绍，学会取舍，尊重战力（视频语音 AI 转写）",
+     "author": "深糖幻梦QAQ",
+     "date": "2026-12-24",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "三连三张都有用时，佩佩明显是最好的选择。",
+     "quote": "第一抓三张都有用,但显然还是佩佩最好"
+    },
+    {
+     "postId": "biliasr:BV11WSxzxE5F_0",
+     "url": "https://www.bilibili.com/video/BV11WSxzxE5F?t=1",
+     "title": "什么叫做你七回合还待在一本？补丁后/一本流复奏/玩法介绍，学会取舍，尊重战力（视频语音 AI 转写）",
+     "author": "深糖幻梦QAQ",
+     "date": "2026-12-24",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "把叶莺换成渡桥能多叠层，但水温提升后要重视战力，不带奶很容易扛不住线。",
+     "quote": "这一把叶鹰换成镀桥可以多摊层数,但水温提升后要尊重站里,不带奶很容易会扛不住线"
+    },
+    {
+     "postId": "biliasr:BV11WSxzxE5F_0",
+     "url": "https://www.bilibili.com/video/BV11WSxzxE5F?t=1",
+     "title": "什么叫做你七回合还待在一本？补丁后/一本流复奏/玩法介绍，学会取舍，尊重战力（视频语音 AI 转写）",
+     "author": "深糖幻梦QAQ",
+     "date": "2026-12-24",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "塔露拉能立刻提供很强的战力，局势急转直下时可以放弃叠层直接上她，缺点是占人口。",
+     "quote": "塔露拉是很强的即时站里,但目前场上人口拥挤"
+    },
+    {
+     "postId": "biliasr:BV11WSxzxE5F_0",
+     "url": "https://www.bilibili.com/video/BV11WSxzxE5F?t=1",
+     "title": "什么叫做你七回合还待在一本？补丁后/一本流复奏/玩法介绍，学会取舍，尊重战力（视频语音 AI 转写）",
+     "author": "深糖幻梦QAQ",
+     "date": "2026-12-24",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "可以买可露希尔再用寻呼来点亮投资人。",
+     "quote": "这里可以考虑买可露希尔加用寻呼来亮投资人"
+    }
+   ],
+   "evidence": [
+    "一本复奏流（精灵奥散人）：盟约取自流派名缩写「精灵奥散人」，即精准、灵巧、奥术，帖子[biliasr:BV11WSxzxE5F_0]里也说「主要发展方向是精灵奥散人」。策略取自流派名里的「复奏」，对应发起人为复奏的「二重奏」，同一帖子也写了「我们是副奏」（应为“复奏”）。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV11WSxzxE5F",
+     "ref": "biliasr:BV11WSxzxE5F_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.arcane_preci_skillful.band_mech",
+   "name": "森蚺精灵奥",
+   "aliases": [],
+   "bondIds": [
+    "bond.preciShip",
+    "bond.skillfulShip",
+    "bond.arcaneShip"
+   ],
+   "strategyId": "strat.band_mech",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "timeline",
+     "statement": "前期拿高质牌过渡，升三本后追精准、灵巧、奥术并抓聚合，靠合对子凑四本干员再升四本。",
+     "quote": "前期抓高质牌过度，升三本之后开始追精准灵巧奥术，顺便抓一些聚合 至少开出二精准二奥术，且靠合对子合出四本的精准或者奥术干员再考虑上四本"
+    },
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "霍尔海雅是精灵奥核心枢纽，有她才能同时凑齐三精准三奥术三聚合，被ban则不建议玩。",
+     "quote": "霍尔海雅很关键，被搬了不建议玩。有她才能开出三精准三奥术三聚合，除非你有转职"
+    },
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "operator_value",
+     "statement": "艾雅法拉佩戴两个精准镜后伤害完全溢出；空弦在精准体系中伤害表现尚可。",
+     "quote": "带两个精准镜的话，小羊伤害就已经完全溢出了，空弦伤害也还可以看"
+    },
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "bond_opinion",
+     "statement": "打高伤害BOSS时道中可放弃的三聚合必不可少，否则容易被秒；有瑶或夜莺协防时二聚合也够。",
+     "quote": "道中完全可以舍弃三聚合，但是BOSS大概不行，在遇到高伤害BOSS的时候，没有三聚合很容易被BOSS直接一下秒。（但是如果有瑶可以只开二聚合，瑶神还是太权威了"
+    },
+    {
+     "postId": "skland:6502830",
+     "url": "https://www.skland.com/article?id=6502830",
+     "title": "卫戍协议本质精灵奥喵",
+     "author": "苍道",
+     "date": "2026-11-21",
+     "platform": "森空岛",
+     "type": "ban",
+     "statement": "只要霍尔海雅在，且精准和奥术没有同时被ban，精灵奥体系就可以玩。",
+     "quote": "一般来说，只要霍尔海雅在，且精准奥术有一个没被搬就可以玩"
+    },
+    {
+     "postId": "skimg2:6503695_0",
+     "url": "https://www.skland.com/article?id=6503695",
+     "title": "源石虫也能看懂的森蚺策略の新手向教程（图片 AI 转录）",
+     "author": "克林霉喵",
+     "date": "2026-11-21",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "升二本全力找干员培养大丑至精二，期间遇到渡桥、云迹、承曦格雷伊直接抓取。",
+     "quote": "升二本，然后全力找，买到了直接给大丑直到凑出精二，期间看见右边这三个：渡桥、云迹、承曦格雷伊，直接抓"
+    },
+    {
+     "postId": "skimg2:6503695_0",
+     "url": "https://www.skland.com/article?id=6503695",
+     "title": "源石虫也能看懂的森蚺策略の新手向教程（图片 AI 转录）",
+     "author": "克林霉喵",
+     "date": "2026-11-21",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "三合一晋升奖励优先选择空弦用于叠层，除购买电话之外注意攒钱。",
+     "quote": "三合一优先选择空弦叠，除了电话之外可以买和攒钱"
+    },
+    {
+     "postId": "biliasr:BV11XWR6ZEEd_0",
+     "url": "https://www.bilibili.com/video/BV11XWR6ZEEd",
+     "title": "开局精准灵巧奥术全ban了，这也能活到14回合打Boss？（视频语音 AI 转写）",
+     "author": "承影_chengying",
+     "date": "2026-11-12",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "ban",
+     "statement": "精准与奥术或灵巧双ban会导致艾雅法拉与承曦格雷伊出局，一本轮椅精灵奥流派将无法成行。",
+     "quote": "精准和奥术双斑、雅雅出局。精准和灵巧双斑、格雷一出局。第一本轮椅金零奥根本没办法摇"
+    }
+   ],
+   "evidence": [
+    "森蚺精灵奥：依据流派名缩写精灵奥对应精准、灵巧与奥术盟约，策略依据[skimg2:6503695_0]及森蚺对应「暴躁铁皮」。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6502830",
+     "ref": "skland:6502830"
+    },
+    {
+     "sourceId": "src-skland-6503695",
+     "ref": "skimg2:6503695_0"
+    },
+    {
+     "sourceId": "src-bili-BV11XWR6ZEEd",
+     "ref": "biliasr:BV11XWR6ZEEd_0"
     }
    ]
   },
