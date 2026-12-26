@@ -2,19 +2,8 @@
  "_meta": {
   "grade": "D",
   "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串，且概括里的数字都能在引文中找到（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
-  "lastRun": "2026-12-26T06:20+08:00",
+  "lastRun": "2026-12-27T06:20+08:00",
   "runs": [
-   {
-    "at": "2026-11-18T06:20+08:00",
-    "newDocuments": 11,
-    "postsWithClaims": 10,
-    "claims": 36,
-    "rejectedClaims": 7,
-    "failedBatches": 0,
-    "models": [
-     "gemini-3.8-flash-medium"
-    ]
-   },
    {
     "at": "2026-11-19T06:20+08:00",
     "newDocuments": 40,
@@ -334,10 +323,250 @@
     "models": [
      "claude-opus-5-5-medium"
     ]
+   },
+   {
+    "at": "2026-12-27T06:20+08:00",
+    "newDocuments": 9,
+    "postsWithClaims": 4,
+    "claims": 21,
+    "rejectedClaims": 5,
+    "failedBatches": 0,
+    "models": [
+     "claude-opus-5-5-medium"
+    ]
    }
   ]
  },
  "posts": [
+  {
+   "postId": "skland:6597128",
+   "url": "https://www.skland.com/article?id=6597128",
+   "title": "［卫戍协议：规程］问卷反馈内容，留个记录看会不会改",
+   "author": "终结之暗",
+   "date": "2026-12-26",
+   "platform": "森空岛",
+   "addedAt": "2026-12-27",
+   "claims": [
+    {
+     "type": "operator_value",
+     "archetype": "阿戈尔",
+     "subject": "克莱门莎",
+     "phase": null,
+     "statement": "阿戈尔的输出全部依赖克莱门莎",
+     "quotes": [
+      {
+       "postId": "skland:6597128",
+       "quote": "同时所有的输出也都依赖克莱门莎"
+      }
+     ],
+     "archetypeId": "community.018"
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "维多利亚",
+     "phase": null,
+     "statement": "维多利亚叠层太依赖杰西卡，主流搭配是杰西卡+塞雷娅",
+     "quotes": [
+      {
+       "postId": "skland:6597128",
+       "quote": "但是叠层太依赖杰西卡"
+      },
+      {
+       "postId": "skland:6597128",
+       "quote": "为什么不用杰西卡+赛雷娅"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "莫菲丝",
+     "phase": null,
+     "statement": "莫菲丝强度过高，抓到她基本就定局了",
+     "quotes": [
+      {
+       "postId": "skland:6597128",
+       "quote": "抓到莫菲丝就已经结束了"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "莱塔尼亚",
+     "phase": null,
+     "statement": "削弱后黑键在莱塔尼亚里完全没用；车尔尼策略也偏弱",
+     "quotes": [
+      {
+       "postId": "skland:6597128",
+       "quote": "削弱后黑键完全没用了"
+      },
+      {
+       "postId": "skland:6597128",
+       "quote": "车尔尼策略也是比较弱的"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "谢拉格",
+     "phase": null,
+     "statement": "谢拉格搭配3坚守，道中保护能力强，打BOSS生存也不错",
+     "quotes": [
+      {
+       "postId": "skland:6597128",
+       "quote": "我个人是很喜欢这次和3坚守配合的谢拉格的"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": "四合院",
+     "subject": "助力",
+     "phase": null,
+     "statement": "助力和主流的四合院完全不搭；主流打法不太贪时仍叠精准、灵巧、远见",
+     "quotes": [
+      {
+       "postId": "skland:6597128",
+       "quote": "主流所谓四合院也和助力完全不能配合"
+      },
+      {
+       "postId": "skland:6597128",
+       "quote": "只要不太贪还是继续精准灵巧远见就行了"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "夜莺/伊桑",
+     "phase": null,
+     "statement": "夜莺作为4本叠层效率太低，不如3本风絮；伊桑的奥术和突袭完全没用",
+     "quotes": [
+      {
+       "postId": "skland:6597128",
+       "quote": "夜莺作为4本叠层效率太低还不如3本风絮"
+      },
+      {
+       "postId": "skland:6597128",
+       "quote": "还有伊桑奥术和突袭完全没有用"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": null,
+     "phase": "5本",
+     "statement": "5本及以上干员有明显的数量限制，队友拿到后自己再出的概率大降，找5本干员比找6本还难",
+     "quotes": [
+      {
+       "postId": "skland:6597128",
+       "quote": "再叠加5本及以上的干员有明显的数量限制"
+      },
+      {
+       "postId": "skland:6597128",
+       "quote": "找5本干员比6本要难"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6597099",
+   "url": "https://www.skland.com/article?id=6597099",
+   "title": "卫戍协议挂人",
+   "author": "泰拉的伊吕波",
+   "date": "2026-12-26",
+   "platform": "森空岛",
+   "addedAt": "2026-12-27",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "灵巧聚合阿戈尔",
+     "subject": "阿戈尔",
+     "phase": null,
+     "statement": "现在最常见的阿戈尔打法是灵巧+聚合",
+     "quotes": [
+      {
+       "postId": "skland:6597099",
+       "quote": "现在最常见的阿戈尔就是灵巧聚合阿戈尔吧"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skland:6597030",
+   "url": "https://www.skland.com/article?id=6597030",
+   "title": "[卫戍协议 规程]建议2026-12-26",
+   "author": "万象非我",
+   "date": "2026-12-26",
+   "platform": "森空岛",
+   "addedAt": "2026-12-27",
+   "claims": [
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "萨尔贡",
+     "phase": null,
+     "statement": "盟约强度差距大：萨尔贡的上限够不着维多利亚、莱塔尼亚的下限",
+     "quotes": [
+      {
+       "postId": "skland:6597030",
+       "quote": "当前萨尔贡的上限都摸不到维多利亚、莱塔尼亚的下限"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "乌萨斯",
+     "phase": null,
+     "statement": "乌萨斯经过两轮小调整后明显变弱；中后期战力过于依赖5本的冻河和凛冬",
+     "quotes": [
+      {
+       "postId": "skland:6597030",
+       "quote": "乌萨斯在两轮小调整后明显变得非常弱势了"
+      },
+      {
+       "postId": "skland:6597128",
+       "quote": "中后期的战斗力过于依赖5本的冻河和凛冬"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "卡西米尔",
+     "phase": null,
+     "statement": "卡西米尔弱，亟需优化；本家干员除玛恩纳和锏外既没机制也没数值",
+     "quotes": [
+      {
+       "postId": "skland:6597030",
+       "quote": "卡西米尔是亟需优化的阵营策略"
+      },
+      {
+       "postId": "skland:6597128",
+       "quote": "除了玛恩纳和锏即没机制也没数值"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
   {
    "postId": "skland:6596446",
    "url": "https://www.skland.com/article?id=6596446",
@@ -390,6 +619,163 @@
       {
        "postId": "skland:6596372",
        "quote": "没有投影就不能精二本质让大丑这个策略很尴尬"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "biliasr:BV14vS3zQEjM_0",
+   "url": "https://www.bilibili.com/video/BV14vS3zQEjM",
+   "title": "【卫戍协议∶规程】四合院进阶教学！从零教会您叠出几百层盟约！（视频语音 AI 转写）",
+   "author": "取之_有道",
+   "date": "2026-12-26",
+   "platform": "B 站（视频语音 AI 转写）",
+   "addedAt": "2026-12-27",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "四合院",
+     "subject": null,
+     "phase": null,
+     "statement": "四合院是越早启动越好的叠层流派，早启动发育更好，也能更早叠高层数帮队友兜底；更新后作者实测影响不大，仍推荐",
+     "quotes": [
+      {
+       "postId": "biliasr:BV14vS3zQEjM_0",
+       "quote": "四合院是一个一步快步步快的玩法,越早启动发育就越好"
+      },
+      {
+       "postId": "biliasr:BV14vS3zQEjM_0",
+       "quote": "最近的调整加强了道中敌人难度,水温向上,但是我实测下来影响不大"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": "四合院",
+     "subject": "复奏分队",
+     "phase": null,
+     "statement": "复奏每回合首次晋升时多给一次晋升奖励，即碰对子时可额外三选一，过牌量很大，启动更快",
+     "quotes": [
+      {
+       "postId": "biliasr:BV14vS3zQEjM_0",
+       "quote": "在碰对子的时候可以额外进行一次三选一"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "ban",
+     "archetype": "四合院",
+     "subject": "空弦/华法琳/阿米娅",
+     "phase": null,
+     "statement": "空弦、华法琳或阿米娅被ban时不宜选尖雷策略",
+     "quotes": [
+      {
+       "postId": "biliasr:BV14vS3zQEjM_0",
+       "quote": "这个策略推荐在空闲华法琳和阿米娅都不被ban的时候玩"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": "四合院",
+     "subject": "薇薇安娜/银灰/M3/阿米娅",
+     "phase": null,
+     "statement": "薇薇安娜、银灰、M3、阿米娅的叠层效果可以叠加；银灰和M3的百分比加成之间是加算",
+     "quotes": [
+      {
+       "postId": "biliasr:BV14vS3zQEjM_0",
+       "quote": "薇薇安娜、银辉、M3、阿米娅的叠层效果可以任意叠加"
+      },
+      {
+       "postId": "biliasr:BV14vS3zQEjM_0",
+       "quote": "银辉和M3两个百分比加成的效果是加算"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": "四合院",
+     "subject": "华法琳",
+     "phase": null,
+     "statement": "两个同为普通或同为精锐的华法琳叠层不能叠加，但精锐和普通华法琳各算各的，可以叠加",
+     "quotes": [
+      {
+       "postId": "biliasr:BV14vS3zQEjM_0",
+       "quote": "两个普通华法琳或者两个精锐华法琳给先前人的叠层不能叠加"
+      },
+      {
+       "postId": "biliasr:BV14vS3zQEjM_0",
+       "quote": "精锐华法琳和普通华法琳的叠层效果相互独立,可以叠加"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": "四合院",
+     "subject": "空弦",
+     "phase": null,
+     "statement": "站位：空弦身边四格最好放一精锐一普通两个华法琳；空弦开一次技能会分别触发两个华法琳，能吃到两次阿米娅的额外叠层",
+     "quotes": [
+      {
+       "postId": "biliasr:BV14vS3zQEjM_0",
+       "quote": "空闲身边四格的最优劫就是像一斤一白两个华法琳"
+      },
+      {
+       "postId": "biliasr:BV14vS3zQEjM_0",
+       "quote": "空闲开启一次技能分别触发两个华法琳的叠层效果,能够吃到两次阿米娅的额外叠层效果"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "四合院",
+     "subject": null,
+     "phase": "1-3回合",
+     "statement": "前两回合买四张牌，第三回合能碰对子就升2本",
+     "quotes": [
+      {
+       "postId": "biliasr:BV14vS3zQEjM_0",
+       "quote": "前两个回合买四张牌。第三个回合能碰对子像二碰三"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "四合院",
+     "subject": "空弦",
+     "phase": "3本-4本",
+     "statement": "3本停两个回合找空弦和元件卡，第六回合左右升4本；4本找霍尔海雅、华法琳等",
+     "quotes": [
+      {
+       "postId": "biliasr:BV14vS3zQEjM_0",
+       "quote": "可以在三本地两个回合缴空闲和元件卡。六回合左右像四"
+      },
+      {
+       "postId": "biliasr:BV14vS3zQEjM_0",
+       "quote": "四本缴霍尔海雅,华法琳,寒台"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "economy",
+     "archetype": null,
+     "subject": "远见",
+     "phase": "第14回合",
+     "statement": "已修复第14回合叠远见不给钱的bug",
+     "quotes": [
+      {
+       "postId": "biliasr:BV14vS3zQEjM_0",
+       "quote": "因为修复了14回合叠远键不给钱的bug"
       }
      ],
      "archetypeId": null
@@ -20988,194 +21374,6 @@
       {
        "postId": "biliasr:BV1ZJyjzzEH5_0",
        "quote": "像佩佩入两波就飞天了,因为佩佩有23D险而已"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1XbyjzYEXe_0",
-   "url": "https://www.bilibili.com/video/BV1XbyjzYEXe",
-   "title": "【卫戍协议：规程】看脸上限流策略-焰尾全攻略教程（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-12-18",
-   "claims": [
-    {
-     "type": "strategy_opinion",
-     "archetype": null,
-     "subject": "焰尾",
-     "phase": null,
-     "statement": "焰尾被动检索卡西米尔干员初始花6元、每回合减2元，三回合可白嫖一次，但血量低且前期像白板，与需高本相冲突。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1XbyjzYEXe_0",
-       "quote": "首先他要的资金可以随着回合进行减少,每一回合减二。初始上检索是六,然后你的话就意味着你减三回合就可以白嫖一个卡西面当前回合中心等级以下的干员"
-      },
-      {
-       "postId": "biliasr:BV1XbyjzYEXe_0",
-       "quote": "但是他的血量就不高了。这个血量正常来说的话,就是被三波入就入没了,属于是那种短命型的角色,也就意味着跟他的这个能力呢,会有一定的相冲"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "strategy_opinion",
-     "archetype": null,
-     "subject": "玛恩纳",
-     "phase": null,
-     "statement": "相比焰尾，玛恩纳有18血且获得卡西米尔干员可额外得1元（最多3元），生存与前期资金运营更稳。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1XbyjzYEXe_0",
-       "quote": "平行理来论的话,我觉得不如马安娜的那个被动来的实在,马安娜这是还要18滴血呢,然后他的被动是获得一个卡锡秒,概念是可以获得多的一块钱,最多获得三块"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "economy",
-     "archetype": null,
-     "subject": null,
-     "phase": "第一回合",
-     "statement": "第一回合基础只给4块钱资金。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1XbyjzYEXe_0",
-       "quote": "你第一回合甚至用不着他这个技能,第一回合只给四块钱,他第一回合六块钱,然后你第二回合他两块钱了"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1UwyXzoEQq_0",
-   "url": "https://www.bilibili.com/video/BV1UwyXzoEQq?t=1",
-   "title": "【卫戍协议：规程】轮椅检索策略-引星棘刺全攻略教程（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-26",
-   "claims": [
-    {
-     "type": "mechanic",
-     "archetype": "伊比利亚",
-     "subject": "旅骨/棘刺/温蒂/深靛",
-     "phase": null,
-     "statement": "旅骨按自身与前一名干员售价叠层、棘刺按全队卖出收益叠层；前期拿到的温蒂和深靛不要轻易卖掉，可抬高售价从而大幅提高叠层。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1UwyXzoEQq_0",
-       "quote": "温地和森定有一个非常好的点,就是他们会增加售卖的金额，从而使你一笔地压售卖的钱会获得更高"
-      },
-      {
-       "postId": "biliasr:BV1UwyXzoEQq_0",
-       "quote": "对于股的话呢,是通过售卖自己和前面那个人的价格来进行一个定价的，你前面那个人卖的越贵,你跌的越多"
-      },
-      {
-       "postId": "biliasr:BV1UwyXzoEQq_0",
-       "quote": "然后一笔地压的极次就是你全对加起来的卖出收益来换取你现在的叠层数"
-      }
-     ],
-     "archetypeId": "community.017"
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1J2yHz4Exm_0",
-   "url": "https://www.bilibili.com/video/BV1J2yHz4Exm",
-   "title": "【卫戍协议：规程】防空版高达策略-pith攻略！五阵容调和之力（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-28",
-   "claims": [
-    {
-     "type": "strategy_opinion",
-     "archetype": null,
-     "subject": "罗德岛法师",
-     "phase": "前期",
-     "statement": "罗德岛法师策略初始24血，开局免费送1个不花钱的群法模板罗德岛法师，对空能力强。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1J2yHz4Exm_0",
-       "quote": "首先啊,他的话24滴下会送你一个罗德岛法师"
-      },
-      {
-       "postId": "biliasr:BV1J2yHz4Exm_0",
-       "quote": "但是呢,他这个法师是白嫖的,他不需要花钱买"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": "调和",
-     "phase": null,
-     "statement": "罗德岛法师与六阶魔王均为调和单位，在场即算各个大阵营干员，能提前凑出羁绊叠层（如阿戈尔只需幽灵鲨加安哲拉）。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1J2yHz4Exm_0",
-       "quote": "这个玩意儿就跟那边六阶的魔王是一个道理的,也就意味着有他在的队伍的话呢,将会更早的凑出羁伴加成"
-      },
-      {
-       "postId": "biliasr:BV1J2yHz4Exm_0",
-       "quote": "比如说阿戈尔那一类的话呢,你只需要拿个幽灵狩,加一个安哲拉就可以凑出来,上阿戈尔就开始叠层了"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "二本罗德岛法师",
-     "subject": "罗德岛法师",
-     "phase": "二本",
-     "statement": "罗德岛法师需卡二本约4回合，利用二阶电话稳定检索批发该法师（不会出魔王）升至精二再上本，转职精准或奥术很强。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1J2yHz4Exm_0",
-       "quote": "因为我们这款游戏的话呢,他调和只有两个,一般来说的话呢,那个电话在二截,然后你的话呢,通过那个二截的电话是可以不断批发他出来的"
-      },
-      {
-       "postId": "biliasr:BV1J2yHz4Exm_0",
-       "quote": "一般来说我们在二本停留大概四个回合,然后再去上本,在这个时候我们可以找一下本家阵容的人开始叠层"
-      },
-      {
-       "postId": "biliasr:BV1J2yHz4Exm_0",
-       "quote": "特别是精准转职其实挺厉害的,他是可以放到精准去使用,或者放到奥术使用的"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1DryXzcEbY_0",
-   "url": "https://www.bilibili.com/video/BV1DryXzcEbY",
-   "title": "【卫戍协议：规程】传奇策略复奏-1本卡对子，速三四直接阵容成型（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-27",
-   "claims": [
-    {
-     "type": "strategy_opinion",
-     "archetype": null,
-     "subject": "复奏",
-     "phase": null,
-     "statement": "复奏策略合成次数越多收益翻倍越多，多拿的干员即便卖出也比正常高1块钱收益。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1DryXzcEbY_0",
-       "quote": "也就为着你合成知识越多时他所获得的收益就会翻得越多"
-      },
-      {
-       "postId": "biliasr:BV1DryXzcEbY_0",
-       "quote": "因为你能递两次和正常的干员相比你就算拼出售价格你都比便高一块钱嘛"
       }
      ],
      "archetypeId": null
