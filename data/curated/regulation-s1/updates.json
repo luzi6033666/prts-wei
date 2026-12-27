@@ -2,19 +2,8 @@
  "_meta": {
   "grade": "D",
   "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串，且概括里的数字都能在引文中找到（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
-  "lastRun": "2026-12-27T06:20+08:00",
+  "lastRun": "2026-12-28T06:20+08:00",
   "runs": [
-   {
-    "at": "2026-11-19T06:20+08:00",
-    "newDocuments": 40,
-    "postsWithClaims": 34,
-    "claims": 104,
-    "rejectedClaims": 36,
-    "failedBatches": 0,
-    "models": [
-     "gemini-3.8-flash-medium"
-    ]
-   },
    {
     "at": "2026-11-20T06:20+08:00",
     "newDocuments": 40,
@@ -334,10 +323,333 @@
     "models": [
      "claude-opus-5-5-medium"
     ]
+   },
+   {
+    "at": "2026-12-28T06:20+08:00",
+    "newDocuments": 5,
+    "postsWithClaims": 4,
+    "claims": 18,
+    "rejectedClaims": 0,
+    "failedBatches": 0,
+    "models": [
+     "gemini-4-hydrogen-high"
+    ]
    }
   ]
  },
  "posts": [
+  {
+   "postId": "skland:6600942",
+   "url": "https://www.skland.com/article?id=6600942",
+   "title": "卫戍协议的当务之急是出一个摸头的表情",
+   "author": "香甜铃兰的小脚",
+   "date": "2026-12-28",
+   "platform": "森空岛",
+   "addedAt": "2026-12-28",
+   "claims": [
+    {
+     "type": "operator_value",
+     "archetype": "pith阿戈尔",
+     "subject": "克莱门沙",
+     "phase": null,
+     "statement": "克莱门沙（克小妹）是pith阿戈尔体系需要抓取的关键干员，队友提前拿取会导致自己抓不到。",
+     "quotes": [
+      {
+       "postId": "skland:6600942",
+       "quote": "于是选了pith阿戈尔"
+      },
+      {
+       "postId": "skland:6600942",
+       "quote": "然后就看见他赫然抓了这么个克莱门沙。 最后的结局是我到死也没抓到克小妹"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "biliasr:BV1rk23zKE2P_0",
+   "url": "https://www.bilibili.com/video/BV1rk23zKE2P",
+   "title": "卫戍协议：规程pith阿戈尔前期抓位与打投石车教学（视频语音 AI 转写）",
+   "author": "カワカミ",
+   "date": "2026-12-27",
+   "platform": "B 站（视频语音 AI 转写）",
+   "addedAt": "2026-12-28",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": "Pith",
+     "subject": "Pith",
+     "phase": "前期",
+     "statement": "Pith前期战力很高，第3回合除投袭车外基本都能稳吃3块钱悬赏，打投袭车需要有盾扛伤。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "那么说一下我们玩Piece除了投袭车,基本上三块钱选赏都是可以稳吃的。投袭车需要有盾去吃伤害"
+      },
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "因为Piece前击战力非常高"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": null,
+     "subject": null,
+     "phase": "前两回合",
+     "statement": "前两回合抓位优先保证一盾一奶，若没有奶妈也可以先用两个盾将就过渡。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "前两回合的爪尾优先保证一顿一奶,有条件就无法消。如果没有奶妈那么两个盾也将就用"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": null,
+     "subject": "小道具",
+     "phase": "一本",
+     "statement": "一本多余的1块钱可购买盾牌、饮料、减阻挡衣等小道具，其中饮料可当作半个奶妈使用。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "多的一块钱买一下小道具。一本的几个小道具,比如说盾牌饮料,还有这个衣服都是可以买一下的"
+      },
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "还有饮料也可以当做半个奶妈用"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "褐果、夏栎",
+     "phase": "一本",
+     "statement": "一本奶妈干员中褐果最好，夏栎其次。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "一本奶妈的话喝过最好。下利其次"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": null,
+     "subject": "投袭车悬赏",
+     "phase": "第3回合",
+     "statement": "野排不建议自己选投袭车而把好打的3块钱悬赏让给路人，因为路人通常不敢选3块悬赏。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "野牌的话就别选投袭车了。路人一般不敢选三块。你选完投袭车,把好打的三块钱让给他们选。结果他们一个都不选,那就小丑了"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "拜松",
+     "phase": null,
+     "statement": "拜松对法术伤害抗性极差，但面对投袭车等物理伤害时坦度较高、更能扛。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "拜松的弹度是比镜匠高的,但是对法术伤害抗性极差。像投袭车物理伤害还是拜松更能扛一点"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "投袭车",
+     "phase": null,
+     "statement": "投袭车优先锁定后部署的单位；常规从左到右部署时右列仇恨更高，同一列则靠下仇恨更高。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "那么投袭车所敌是后部署的仇恨高。一般部署顺序是从左到右,所以右列仇恨更高。同一列的话则是靠下的仇恨更高"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "投袭车、不屈",
+     "phase": null,
+     "statement": "打投袭车时若中途触发不屈复活等部署效果会立刻成为最高仇恨，容易导致乱仇恨内鬼。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "如果说中途有触发部区复活等部署的话,那么会立刻变成仇恨最高。所以打投袭车的时候部区容易乱仇恨内鬼"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "减阻挡衣",
+     "phase": null,
+     "statement": "给苏苏洛使用减阻挡装备使其阻挡变为零后，可以放入中间位置。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "我们这里给缩草吃一个减阻挡。这样阻挡零就可以放入中间吧"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "拉普兰德",
+     "phase": null,
+     "statement": "拉普兰德的沉默效果可以对策部分复苏敌人。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "拉狗沉默可以对策部分复苏敌人"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": null,
+     "subject": "深淀",
+     "phase": "一本",
+     "statement": "深淀（秘术师）造成法术伤害且攻击力高达900多，高于斯卡蒂的800多。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "首先神殿是法虾，其次神殿秘术师攻击力非常高，有900多，当预料很好，斯卡蒂也才800多"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "投袭车",
+     "phase": null,
+     "statement": "投袭车法抗为零，使用Pith和深淀等法伤干员攻击时能打出很高伤害。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "投袭车的法抗是零所以TIS和圣殿打他都很厚"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": null,
+     "subject": "悬赏波次",
+     "phase": "悬赏波次",
+     "statement": "在压力特别大的悬赏波次，可以考虑拉满战力去搏一下给队友兜底并吃队友悬赏。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1rk23zKE2P_0",
+       "quote": "尤其压力特别大的选想波子，可以考虑拉满战力去搏一下兜底选想，像这里就吃到队友选想了"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "bili:BV1Cx2jzpEuV",
+   "url": "https://www.bilibili.com/video/BV1Cx2jzpEuV",
+   "title": "慢本奇迹倒转攻略现在水温的全局参考",
+   "author": "卑微_の中二骚年",
+   "date": "2026-12-27",
+   "platform": "B 站",
+   "addedAt": "2026-12-28",
+   "claims": [
+    {
+     "type": "archetype",
+     "archetype": "慢本奇迹倒转",
+     "subject": "慢本奇迹倒转",
+     "phase": null,
+     "statement": "慢本奇迹倒转是当前版本需要注重道中运营细节的流派，挑选合适的ban位可提高成功率。",
+     "quotes": [
+      {
+       "postId": "bili:BV1Cx2jzpEuV",
+       "quote": "慢本奇迹倒转攻略现在水温的全局参考"
+      },
+      {
+       "postId": "bili:BV1Cx2jzpEuV",
+       "quote": "对比更新之前，道中的运营更需要细节，新手可以挑适合倒转的ban位来玩"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "ban",
+     "archetype": "慢本奇迹倒转",
+     "subject": "萨尔贡、炎",
+     "phase": null,
+     "statement": "包含萨尔贡和炎（未被ban）的对局对倒转非常友好，成功率更高，适合新手游玩。",
+     "quotes": [
+      {
+       "postId": "bili:BV1Cx2jzpEuV",
+       "quote": "新手可以挑适合倒转的ban位来玩，比如有萨尔贡和炎的对局，这种局对倒转非常友好，成功率会高一些"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "慢本奇迹倒转",
+     "subject": "云迹",
+     "phase": null,
+     "statement": "云迹对慢本奇迹倒转极为关键，若直到第8回合才来或一直不来容易导致倒转失败。",
+     "quotes": [
+      {
+       "postId": "bili:BV1Cx2jzpEuV",
+       "quote": "七局倒转成功，两局失败，两局里面一局直到8回合才来一个云迹，一局一直没有云迹"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "bili:BV18g25zREnT",
+   "url": "https://www.bilibili.com/video/BV18g25zREnT",
+   "title": "【卫戍协议】耗时6小时42分，九人口20盟约，万层倒转留念",
+   "author": "森水有鲸",
+   "date": "2026-12-27",
+   "platform": "B 站",
+   "addedAt": "2026-12-28",
+   "claims": [
+    {
+     "type": "ban",
+     "archetype": "倒转",
+     "subject": "精准、灵巧",
+     "phase": null,
+     "statement": "精准和灵巧双ban导致承曦格雷伊无法进池，会显著降低倒转叠层上限，仅靠刷新找随身身份牌十分耗时。",
+     "quotes": [
+      {
+       "postId": "bili:BV18g25zREnT",
+       "quote": "这把精准和灵巧双ban，承曦格雷伊没能进池，感觉叠层上限低了不少，单靠刷新找随身身份牌实在太费时间了"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
   {
    "postId": "skland:6597128",
    "url": "https://www.skland.com/article?id=6597128",
@@ -21134,246 +21446,6 @@
       {
        "postId": "biliasr:BV1bkyXz8ED1_0",
        "quote": "因为容易第三波的时候刚好是什么卡西米尔的左右手。那玩意要不出9个要不出7个"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1bCyXzfExo_0",
-   "url": "https://www.bilibili.com/video/BV1bCyXzfExo",
-   "title": "【卫戍协议：规程】设计师传奇之作-车尼尔全攻略教程（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-27",
-   "claims": [
-    {
-     "type": "strategy_opinion",
-     "archetype": "车尔尼莱塔尼亚",
-     "subject": "车尔尼",
-     "phase": null,
-     "statement": "车尔尼24血偏低，被动每回合可花钱抽不高于自身等级的莱塔尼亚干员且每次涨价1块；容易一直给低费牌下限极低，作者更推荐变形者。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1bCyXzfExo_0",
-       "quote": "首先车鸟的话呢,24滴血"
-      },
-      {
-       "postId": "biliasr:BV1bCyXzfExo_0",
-       "quote": "他的被动技能是每一回合,你可以点击他的头像,可以消耗特定的金额获得一名莱塔利亚干员。但这个莱塔利亚干员是不可以高于他自身等级的"
-      },
-      {
-       "postId": "biliasr:BV1bCyXzfExo_0",
-       "quote": "而且每次购买后,你的这个价位就会升一块钱"
-      },
-      {
-       "postId": "biliasr:BV1bCyXzfExo_0",
-       "quote": "我去玩莱塔利亚绝对不会去玩车尼尔,我会玩变形者"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1b3ypzgEdM_0",
-   "url": "https://www.bilibili.com/video/BV1b3ypzgEdM",
-   "title": "【一图流】场均满奇迹！不怕小体型！北辰&amp;血狼二本大丑最终优化！（视频语音 AI 转写）",
-   "author": "天上星际大牛",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-12-18",
-   "claims": [
-    {
-     "type": "archetype",
-     "archetype": "二本流大丑",
-     "subject": "暴躁铁皮",
-     "phase": null,
-     "statement": "二本流大丑（暴躁铁皮）场均叠满奇迹，道中兜底没压力，被称为当前版本最优解",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1b3ypzgEdM_0",
-       "quote": "二本流大丑的强度又上了一个新牌阶。场均叠满奇迹,道中兜底毫无压力"
-      },
-      {
-       "postId": "biliasr:BV1b3ypzgEdM_0",
-       "quote": "速刷云记的提升,道中强,结局也强,是当前版本的最优解"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "economy",
-     "archetype": "二本流大丑",
-     "subject": "奇迹",
-     "phase": null,
-     "statement": "多数对局叠满325奇迹、实现100%刷新难度不大；满层后刷新不花钱，所以BOSS前挖矿都要拿",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1b3ypzgEdM_0",
-       "quote": "叠满325奇迹,实现100%刷新难度并不大"
-      },
-      {
-       "postId": "biliasr:BV1b3ypzgEdM_0",
-       "quote": "boss前挖矿无脑拿,就算是13回合挖矿也是赚的,因为满层奇迹后刷新不用花钱"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "二本流大丑",
-     "subject": "云记",
-     "phase": null,
-     "statement": "运营重点是云记和玩偶加挖矿；奇迹叠高之前只拿前三个电话，电狗也不必见到就拿",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1b3ypzgEdM_0",
-       "quote": "所以我们的运营思路应该直分云记和玩偶,起飞挖矿两手抓"
-      },
-      {
-       "postId": "biliasr:BV1b3ypzgEdM_0",
-       "quote": "高奇迹之前只拿前三个电话,电狗也不用看到就拿"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "二本流大丑",
-     "subject": null,
-     "phase": "奇迹满后",
-     "statement": "奇迹叠满后遇到小体型BOSS可以升本，找不屈者之盾和仇白",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1b3ypzgEdM_0",
-       "quote": "奇迹点满之后面对小体型boss可以升本,找不退者之盾和丑白"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1aiyXzeEro_0",
-   "url": "https://www.bilibili.com/video/BV1aiyXzeEro",
-   "title": "【卫戍协议：规程】传奇叠层策略-克莱门莎全攻略教程（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-26",
-   "claims": [
-    {
-     "type": "strategy_opinion",
-     "archetype": "阿戈尔",
-     "subject": "克莱门莎",
-     "phase": null,
-     "statement": "克莱门莎有26血（高于佩佩的23血）且可按阿戈尔干员阶级额外增加叠层，但完全没有检索手段，容易刷不到核心。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1aiyXzeEro_0",
-       "quote": "克莱门莎是阿哥本家的人,但是他的血量只有26滴血。你要知道同等阶级的配配才23滴血"
-      },
-      {
-       "postId": "biliasr:BV1aiyXzeEro_0",
-       "quote": "他的被动呢,是你使用阿哥干员叠成时,可以额外获得成数。这个成数跟你阿哥干员的阶级有关"
-      },
-      {
-       "postId": "biliasr:BV1aiyXzeEro_0",
-       "quote": "克莱门莎本身虽然有加强叠成能力的天赋可以让你阿戈尔更加的强势,但是呢缺乏少人的能力,他是没有减锁手段的"
-      }
-     ],
-     "archetypeId": "community.018"
-    },
-    {
-     "type": "bond_opinion",
-     "archetype": "阿戈尔",
-     "subject": "阿戈尔",
-     "phase": null,
-     "statement": "当前版本阿戈尔变相加强但自身叠层极慢，且最怕飞机和次数怪，需外援灵知或高攻速精准等应对次数怪。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1aiyXzeEro_0",
-       "quote": "这个版本的阿戈尔程度很高,因为主盟约大部分都被砍得很惨,只有阿哥是变相加强那种"
-      },
-      {
-       "postId": "biliasr:BV1aiyXzeEro_0",
-       "quote": "因为这个版本的阿戈尔叠成特别慢"
-      },
-      {
-       "postId": "biliasr:BV1aiyXzeEro_0",
-       "quote": "阿哥最怕什么,一个飞机,另外一个的话呢,就是次数,次数阿哥真的没办法"
-      }
-     ],
-     "archetypeId": "community.018"
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1ZJyjzzEH5_0",
-   "url": "https://www.bilibili.com/video/BV1ZJyjzzEH5",
-   "title": "【卫戍协议：规程】传奇大区策略-娜仁图亚全攻略教程（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-27",
-   "claims": [
-    {
-     "type": "strategy_opinion",
-     "archetype": null,
-     "subject": "娜仁图亚",
-     "phase": null,
-     "statement": "娜仁图亚属萨尔贡策略，上限比佩佩高且能替换流沙地板、血量更高（24血），但没有本家检索能力、下限更低且非常吃发牌运气。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1ZJyjzzEH5_0",
-       "quote": "它跟佩佩比起来相对于上限高,但它下限比佩佩低很多。因为阿伦图亚是没有本家解锁环境的,它只提供了生本"
-      },
-      {
-       "postId": "biliasr:BV1ZJyjzzEH5_0",
-       "quote": "阿伦图亚的话呢,基础显量24G显,它比那边的佩佩要高多了"
-      },
-      {
-       "postId": "biliasr:BV1ZJyjzzEH5_0",
-       "quote": "它可以把萨尔共的流沙地板,就是那个cost初学的地板给它换成真正意义上有用的天赋"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "economy",
-     "archetype": null,
-     "subject": "娜仁图亚",
-     "phase": null,
-     "statement": "娜仁图亚被动为购买3个萨尔贡干员后可降低当前升本费用（如从11块降至8块），每个阶段最多减费一次。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1ZJyjzzEH5_0",
-       "quote": "当你购买三个钢源时,可以帮这边的升级降钱。也就意味着,别人正常的升级是要11块钱的。你通过阿伦图亚的被动,卡被动的方式可以让它降成8块钱"
-      },
-      {
-       "postId": "biliasr:BV1ZJyjzzEH5_0",
-       "quote": "每个阶层最多降一次,也就意味着你的话比别人生本更快"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "strategy_opinion",
-     "archetype": null,
-     "subject": "佩佩",
-     "phase": null,
-     "statement": "佩佩初始血量为23点，没有升本减费能力，但有本家检索且生存与前期过渡比娜仁图亚更舒服。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1ZJyjzzEH5_0",
-       "quote": "佩佩是没有生本能力,但是它有本家解锁能力,且它的生存能力相对于较高"
-      },
-      {
-       "postId": "biliasr:BV1ZJyjzzEH5_0",
-       "quote": "像佩佩入两波就飞天了,因为佩佩有23D险而已"
       }
      ],
      "archetypeId": null
