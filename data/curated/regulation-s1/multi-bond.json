@@ -4,9 +4,9 @@
   "from": "updates.json claims + raw/community/multi_bond/agy_archetypes.json (claude-sonnet-4-6, 2026-11-21)",
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
-   "noClaims": 70,
-   "strategy": 9,
-   "bond": 23,
+   "noClaims": 72,
+   "bond": 22,
+   "strategy": 8,
    "conversion": 1
   }
  },
@@ -8884,6 +8884,118 @@
     {
      "sourceId": "src-skland-6583038",
      "ref": "skland:6583038"
+    }
+   ]
+  },
+  {
+   "id": "multi.iberia_preci_skillful_swift.band_damaztic",
+   "name": "精灵迅大变伊",
+   "aliases": [],
+   "bondIds": [
+    "bond.iberiaShip",
+    "bond.preciShip",
+    "bond.skillfulShip",
+    "bond.swiftShip"
+   ],
+   "strategyId": "strat.band_damaztic",
+   "conversions": [
+    {
+     "op": "艾丽妮",
+     "opId": "op.char_4009_irene",
+     "bondId": "bond.preciShip",
+     "quote": "15回合:艾丽妮（精准转）",
+     "postId": "skimg2:6599364_0"
+    },
+    {
+     "op": "空弦",
+     "opId": "op.char_332_archet",
+     "bondId": "bond.iberiaShip",
+     "quote": "空弦（伊比利亚转）",
+     "postId": "skimg2:6599364_0"
+    },
+    {
+     "op": "海沫",
+     "opId": "op.char_4066_highmo",
+     "bondId": "bond.swiftShip",
+     "quote": "常规转职为海沫迅捷转",
+     "postId": "skimg2:6599364_0"
+    },
+    {
+     "op": "维什戴尔",
+     "opId": null,
+     "bondId": "bond.iberiaShip",
+     "quote": "天胡可卖空弦将伊比利亚转给维什戴尔或逻各斯/蕾缪安",
+     "postId": "skimg2:6599364_0"
+    },
+    {
+     "op": "逻各斯",
+     "opId": "op.char_4133_logos",
+     "bondId": "bond.iberiaShip",
+     "quote": "天胡可卖空弦将伊比利亚转给维什戴尔或逻各斯/蕾缪安",
+     "postId": "skimg2:6599364_0"
+    },
+    {
+     "op": "蕾缪安",
+     "opId": "op.char_4193_lemuen",
+     "bondId": "bond.iberiaShip",
+     "quote": "天胡可卖空弦将伊比利亚转给维什戴尔或逻各斯/蕾缪安",
+     "postId": "skimg2:6599364_0"
+    }
+   ],
+   "claims": [
+    {
+     "postId": "skimg2:6599364_0",
+     "url": "https://www.skland.com/article?id=6599364",
+     "title": "精灵迅大变伊思路分享，完整版在卫戍攻略里（图片 AI 转录）",
+     "author": "xingmou",
+     "date": "2026-12-27",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "ban",
+     "statement": "「精灵迅大变伊」阵容若华法琳被ban则无法玩，空弦被ban极难玩，格雷伊被ban则需手动找狙击镜。",
+     "quote": "本攻略华法琳被ban玩不了，空弦被ban很难玩"
+    },
+    {
+     "postId": "skimg2:6599364_0",
+     "url": "https://www.skland.com/article?id=6599364",
+     "title": "精灵迅大变伊思路分享，完整版在卫戍攻略里（图片 AI 转录）",
+     "author": "xingmou",
+     "date": "2026-12-27",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "精灵迅大变伊中艾丽妮带1技能可吃满迅捷打更高播报；常规转职为海沫迅捷转、空弦伊比利亚转、后期精准转艾丽妮。",
+     "quote": "艾丽妮携带1可以吃满迅捷更高播报，喜欢哇嘎带32都是可以的"
+    },
+    {
+     "postId": "skimg2:6599364_0",
+     "url": "https://www.skland.com/article?id=6599364",
+     "title": "精灵迅大变伊思路分享，完整版在卫戍攻略里（图片 AI 转录）",
+     "author": "xingmou",
+     "date": "2026-12-27",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "3本抓人优先级为旅骨=海沫>空弦=格雷伊>卡涅利安（有空弦抓远见），碰4优先华法琳>W>流明>温蒂，缺远见钱不够则不优先霍尔海雅。",
+     "quote": "3本开始抓人优先级旅骨=海沫>空弦=格雷伊>卡涅利安，有空弦记得抓一张任意远见"
+    },
+    {
+     "postId": "skimg2:6599364_0",
+     "url": "https://www.skland.com/article?id=6599364",
+     "title": "精灵迅大变伊思路分享，完整版在卫戍攻略里（图片 AI 转录）",
+     "author": "xingmou",
+     "date": "2026-12-27",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "timeline",
+     "statement": "15回合标准为艾丽妮、空弦、旅骨、引星棘刺、华法琳、瑰盐、海沫加流明/棘刺/塞雷娅；天胡可卖空弦将伊比利亚转给维什戴尔或逻各斯/蕾缪安。",
+     "quote": "15回合:艾丽妮（精准转），空弦（伊比利亚转），旅骨，引星棘刺，华法琳，瑰盐，海沫，流明/棘刺/塞雷娅"
+    }
+   ],
+   "evidence": [
+    "精灵迅大变伊：流派名「精灵迅大变伊」缩写「精」「灵」「迅」「伊」分别对应精准、灵巧、迅捷、伊比利亚，「大变」对应策略变形同构，帖子[skimg2:6599364_0]也印证了迅捷、精准转与伊比利亚转。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6599364",
+     "ref": "skimg2:6599364_0"
     }
    ]
   },

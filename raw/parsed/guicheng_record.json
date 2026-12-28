@@ -2429,8 +2429,8 @@
     "坚守"
    ],
    "trait_type": "整备能力",
-   "trait_base": "售出价格为3",
-   "trait_elite": "售出价格为6",
+   "trait_base": "{{修正|<获得时>售出价格改为3 |原文=售出价格为3|原因=6|group=注|bc=#41CF88}}",
+   "trait_elite": "{{修正|<获得时>售出价格改为6 |原文=售出价格为6|原因=6|group=注|bc=#41CF88}}",
    "extra_params": {
     "原型": "Misery(卫戍协议)"
    }

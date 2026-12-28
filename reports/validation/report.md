@@ -1,6 +1,6 @@
 # 数据质量检查报告
 
-生成时间：2026-12-27T22:28:40.528Z
+生成时间：2026-12-28T22:54:45.001Z
 
 | 赛季 | 盟约 | 干员 | 策略 | 装备 | 机变 | 模式 |
 |---|---|---|---|---|---|---|
@@ -9,7 +9,7 @@
 | alliance-2 | 23 | 121 | 40 | 59 | 173 | 9 |
 | alliance-1 | 18 | 96 | 30 | 46 | 93 | 7 |
 
-**错误 0 · 警告 43 · 提示 181**
+**错误 0 · 警告 1475 · 提示 181**
 
 ## info · regulation-s1 · phase-unknown（1）
 
@@ -66,6 +66,50 @@
 - run-guides.json: op.char_455_nothin is only in an archived version (left the roster in an in-season update)
 - run-guides.json: op.char_4221_ju is only in an archived version (left the roster in an in-season update)
 
+## warn · regulation-s1-1108 · stale（733）
+
+- `bond.egirShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.iberiaShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.kazimierzShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.kjeragShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.lethaniaShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.sargonShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.siracusaShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.ursusShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.victoriaShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.yanShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.arcaneShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.deputShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.docShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.emptyShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.indomShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.investShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.maniShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.miraShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.preciShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.raidShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.skillfulShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.soloShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.steadShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.suntShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.swiftShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.visiShip` verifiedAt 2026-11-12 older than 45 days
+- `op.char_127_estell` verifiedAt 2026-11-12 older than 45 days
+- `op.char_140_whitew` verifiedAt 2026-11-12 older than 45 days
+- `op.char_143_ghost` verifiedAt 2026-11-12 older than 45 days
+- `op.char_183_skgoat` verifiedAt 2026-11-12 older than 45 days
+- `op.char_185_frncat` verifiedAt 2026-11-12 older than 45 days
+- `op.char_193_frostl` verifiedAt 2026-11-12 older than 45 days
+- `op.char_194_leto` verifiedAt 2026-11-12 older than 45 days
+- `op.char_199_yak` verifiedAt 2026-11-12 older than 45 days
+- `op.char_219_meteo` verifiedAt 2026-11-12 older than 45 days
+- `op.char_325_bison` verifiedAt 2026-11-12 older than 45 days
+- `op.char_328_cammou` verifiedAt 2026-11-12 older than 45 days
+- `op.char_347_jaksel` verifiedAt 2026-11-12 older than 45 days
+- `op.char_367_swllow` verifiedAt 2026-11-12 older than 45 days
+- `op.char_4041_chnut` verifiedAt 2026-11-12 older than 45 days
+- …另有 693 条，见 report.json
+
 ## info · regulation-s1-1108 · not-cross-verified（1）
 
 - `event.115` single-source entity
@@ -82,6 +126,50 @@
 - `diy.char_213_mostma` bond assignment depends on the matching rule
 - `diy.char_1020_reed2` bond assignment depends on the matching rule
 - `diy.char_1041_angel2` bond assignment depends on the matching rule
+
+## warn · alliance-2 · stale（416）
+
+- `bond.egirShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.kazimierzShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.kjeragShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.lateranoShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.sargonShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.siracusaShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.victoriaShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.yanShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.arcaneShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.deputShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.emptyShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.indomShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.investShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.maniShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.miraShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.preciShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.raidShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.skillfulShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.soloShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.steadShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.suntShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.swiftShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.visiShip` verifiedAt 2026-11-12 older than 45 days
+- `op.char_102_texas` verifiedAt 2026-11-12 older than 45 days
+- `op.char_107_liskam` verifiedAt 2026-11-12 older than 45 days
+- `op.char_127_estell` verifiedAt 2026-11-12 older than 45 days
+- `op.char_145_prove` verifiedAt 2026-11-12 older than 45 days
+- `op.char_183_skgoat` verifiedAt 2026-11-12 older than 45 days
+- `op.char_196_sunbr` verifiedAt 2026-11-12 older than 45 days
+- `op.char_199_yak` verifiedAt 2026-11-12 older than 45 days
+- `op.char_253_greyy` verifiedAt 2026-11-12 older than 45 days
+- `op.char_258_podego` verifiedAt 2026-11-12 older than 45 days
+- `op.char_290_vigna` verifiedAt 2026-11-12 older than 45 days
+- `op.char_306_leizi` verifiedAt 2026-11-12 older than 45 days
+- `op.char_337_utage` verifiedAt 2026-11-12 older than 45 days
+- `op.char_4100_caper` verifiedAt 2026-11-12 older than 45 days
+- `op.char_4137_udflow` verifiedAt 2026-11-12 older than 45 days
+- `op.char_4151_tinman` verifiedAt 2026-11-12 older than 45 days
+- `op.char_469_indigo` verifiedAt 2026-11-12 older than 45 days
+- `op.char_494_vendla` verifiedAt 2026-11-12 older than 45 days
+- …另有 376 条，见 report.json
 
 ## info · alliance-2 · not-cross-verified（72）
 
@@ -167,6 +255,50 @@
 - `op.char_1014_nearl2` trait mentions item “【卡西米尔】每叠加3层，本干员再部署时间-3%，攻击速度+1” not in shop equipment table (generated-only item)
 - `op.char_1014_nearl2` trait mentions item “【卡西米尔】每叠加3层，攻击速度+1” not in shop equipment table (generated-only item)
 - `op.char_1038_whitw2` trait mentions item “击倒敌人时，使已激活的【叙拉古】层数+2” not in shop equipment table (generated-only item)
+
+## warn · alliance-1 · stale（283）
+
+- `bond.egirShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.kjeragShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.lateranoShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.sargonShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.victoriaShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.yanShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.deputShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.emptyShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.indomShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.investShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.maniShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.miraShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.preciShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.raidShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.skillfulShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.steadShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.swiftShip` verifiedAt 2026-11-12 older than 45 days
+- `bond.visiShip` verifiedAt 2026-11-12 older than 45 days
+- `op.char_102_texas` verifiedAt 2026-11-12 older than 45 days
+- `op.char_109_fmout` verifiedAt 2026-11-12 older than 45 days
+- `op.char_133_mm` verifiedAt 2026-11-12 older than 45 days
+- `op.char_140_whitew` verifiedAt 2026-11-12 older than 45 days
+- `op.char_143_ghost` verifiedAt 2026-11-12 older than 45 days
+- `op.char_150_snakek` verifiedAt 2026-11-12 older than 45 days
+- `op.char_198_blackd` verifiedAt 2026-11-12 older than 45 days
+- `op.char_215_mantic` verifiedAt 2026-11-12 older than 45 days
+- `op.char_230_savage` verifiedAt 2026-11-12 older than 45 days
+- `op.char_290_vigna` verifiedAt 2026-11-12 older than 45 days
+- `op.char_306_leizi` verifiedAt 2026-11-12 older than 45 days
+- `op.char_4004_pudd` verifiedAt 2026-11-12 older than 45 days
+- `op.char_4100_caper` verifiedAt 2026-11-12 older than 45 days
+- `op.char_498_inside` verifiedAt 2026-11-12 older than 45 days
+- `op.char_616_pithst` verifiedAt 2026-11-12 older than 45 days
+- `op.char_108_silent` verifiedAt 2026-11-12 older than 45 days
+- `op.char_199_yak` verifiedAt 2026-11-12 older than 45 days
+- `op.char_237_gravel` verifiedAt 2026-11-12 older than 45 days
+- `op.char_271_spikes` verifiedAt 2026-11-12 older than 45 days
+- `op.char_279_excu` verifiedAt 2026-11-12 older than 45 days
+- `op.char_304_zebra` verifiedAt 2026-11-12 older than 45 days
+- `op.char_337_utage` verifiedAt 2026-11-12 older than 45 days
+- …另有 243 条，见 report.json
 
 ## info · alliance-1 · not-cross-verified（50）
 
