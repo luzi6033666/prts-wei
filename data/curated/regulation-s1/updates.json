@@ -2,19 +2,8 @@
  "_meta": {
   "grade": "D",
   "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串，且概括里的数字都能在引文中找到（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
-  "lastRun": "2026-12-29T06:20+08:00",
+  "lastRun": "2026-12-30T06:20+08:00",
   "runs": [
-   {
-    "at": "2026-11-21T06:20+08:00",
-    "newDocuments": 40,
-    "postsWithClaims": 34,
-    "claims": 100,
-    "rejectedClaims": 26,
-    "failedBatches": 0,
-    "models": [
-     "gemini-3.8-flash-medium"
-    ]
-   },
    {
     "at": "2026-11-22T06:20+08:00",
     "newDocuments": 100,
@@ -334,10 +323,712 @@
     "models": [
      "gemini-4-hydrogen-high"
     ]
+   },
+   {
+    "at": "2026-12-30T06:20+08:00",
+    "newDocuments": 2,
+    "postsWithClaims": 1,
+    "claims": 40,
+    "rejectedClaims": 0,
+    "failedBatches": 0,
+    "models": [
+     "gemini-4-hydrogen-high"
+    ]
    }
   ]
  },
  "posts": [
+  {
+   "postId": "skland:6604218",
+   "url": "https://www.skland.com/article?id=6604218",
+   "title": "卫戍通用策略简评",
+   "author": "溪谷",
+   "date": "2026-12-29",
+   "platform": "森空岛",
+   "addedAt": "2026-12-30",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "复奏",
+     "phase": null,
+     "statement": "策略「复奏」被作者评为T0级，属于强烈推荐游玩体验的策略。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0/强烈推荐游玩体验 1、复奏：无需多言"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "雅拉",
+     "phase": null,
+     "statement": "策略「雅拉」被作者评为T0级，定位类似小复奏，强烈推荐游玩。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0/强烈推荐游玩体验 1、复奏：无需多言 2、雅拉：小复奏"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "坚雷",
+     "phase": null,
+     "statement": "策略「坚雷」被作者评为T0级，但最强状态较依赖部分卡，且吃ban位。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0/强烈推荐游玩体验"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "3、坚雷：最强状态比较依赖部分卡，吃ban位"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "铃兰",
+     "phase": null,
+     "statement": "策略「铃兰」被作者评为T0级，属于强烈推荐游玩体验的策略。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0/强烈推荐游玩体验"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "4、铃兰：无需多言"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "昆图斯",
+     "phase": null,
+     "statement": "策略「昆图斯」被作者评为T0级，属于强烈推荐游玩体验的策略。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0/强烈推荐游玩体验"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "5、昆图斯：无需多言"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "大变",
+     "phase": null,
+     "statement": "策略「大变」被作者评为T0级，特点是上本压力小。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0/强烈推荐游玩体验"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "6、大变：上本压力小"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "杰西卡",
+     "phase": null,
+     "statement": "策略「杰西卡」被作者评为T0级，属于通用策略，具备定向检索能力。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0/强烈推荐游玩体验"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "7、杰西卡：通用策略，定向检索"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "大丑",
+     "phase": null,
+     "statement": "策略「大丑」被评为T0.5级，属于本质强策略但略逊于T0，玩法较多。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0.5/本质强策略，只是比不了t0"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "1、大丑/优等生：大丑玩法比较多"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "优等生",
+     "phase": null,
+     "statement": "策略「优等生」被评为T0.5级，基本玩法为调和阿戈尔或玩多大盟约。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0.5/本质强策略，只是比不了t0"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "1、大丑/优等生：大丑玩法比较多，优等生基本就是调和阿戈尔或者玩多大盟约"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "拜松",
+     "phase": null,
+     "statement": "策略「拜松」被评为T0.5级，本质属于经济策略。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0.5/本质强策略，只是比不了t0"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "2、拜松/诗怀雅：本质经济策略"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "诗怀雅",
+     "phase": null,
+     "statement": "策略「诗怀雅」目前列为T0.5级，本质是经济策略，但启动慢且上限低，作者认为也许应下调至T1。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0.5/本质强策略，只是比不了t0"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "2、拜松/诗怀雅：本质经济策略，诗怀雅启动慢上限低也许应该下调到t1"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "坎诺特",
+     "phase": null,
+     "statement": "策略「坎诺特」被评为T0.5级，玩法基本属于类速本。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0.5/本质强策略，只是比不了t0"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "3、坎诺特/小贾/信仰搅拌机/老鲤：基本都是类速本，小贾上下限都高，老鲤最差，也许应该放到t1"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "小贾",
+     "phase": null,
+     "statement": "策略「小贾」被评为T0.5级，玩法属于类速本，上下限都很高。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0.5/本质强策略，只是比不了t0"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "3、坎诺特/小贾/信仰搅拌机/老鲤：基本都是类速本，小贾上下限都高，老鲤最差，也许应该放到t1"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "信仰搅拌机",
+     "phase": null,
+     "statement": "策略「信仰搅拌机」被评为T0.5级，玩法基本属于类速本。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0.5/本质强策略，只是比不了t0"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "3、坎诺特/小贾/信仰搅拌机/老鲤：基本都是类速本，小贾上下限都高，老鲤最差，也许应该放到t1"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "老鲤",
+     "phase": null,
+     "statement": "策略「老鲤」目前列为T0.5级，属于类速本，但在同类策略中最差，作者认为也许应放到T1。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0.5/本质强策略，只是比不了t0"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "3、坎诺特/小贾/信仰搅拌机/老鲤：基本都是类速本，小贾上下限都高，老鲤最差，也许应该放到t1"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "渡桥",
+     "phase": null,
+     "statement": "策略「渡桥」被评为T0.5级，属于一次性策略，速本和低本都有玩法。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0.5/本质强策略，只是比不了t0"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "4、渡桥/夕/缪缪：一次性策略，速本和低本都有玩法"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "夕",
+     "phase": null,
+     "statement": "策略「夕」被评为T0.5级，属于一次性策略，速本和低本都有玩法。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0.5/本质强策略，只是比不了t0"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "4、渡桥/夕/缪缪：一次性策略，速本和低本都有玩法"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "缪缪",
+     "phase": null,
+     "statement": "策略「缪缪」被评为T0.5级，属于一次性策略，速本和低本都有玩法。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0.5/本质强策略，只是比不了t0"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "4、渡桥/夕/缪缪：一次性策略，速本和低本都有玩法"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "追随者",
+     "phase": null,
+     "statement": "策略「追随者」被评为T0.5级，特点是上下限差距较大。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0.5/本质强策略，只是比不了t0"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "5、歌利亚/追随者：追随者上下限差距大，歌利亚主要是速五本玩法"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "歌利亚",
+     "phase": null,
+     "statement": "策略「歌利亚」被评为T0.5级，主要是速五本玩法。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t0.5/本质强策略，只是比不了t0"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "5、歌利亚/追随者：追随者上下限差距大，歌利亚主要是速五本玩法"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "巫恋",
+     "phase": null,
+     "statement": "策略「巫恋」被评为T1级（没那么强但依然很好），比较吃伊桑。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t1/没那么强，但依然很好 1、巫恋：吃伊桑"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "大嘴",
+     "phase": null,
+     "statement": "策略「大嘴」被评为T1级，花一块钱可cos一回合精锐，部分卡可提前叠层，打BOSS时精锐压力减一。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t1/没那么强，但依然很好"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "2、大嘴：一块钱让cos一回合精锐，部分卡可以提前叠层，打boss精锐压力-1"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "风丸",
+     "phase": null,
+     "statement": "策略「风丸」被评为T1级，本质属于过牌，可以减少不必要的冻牌。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t1/没那么强，但依然很好"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "3、风丸：本质过牌，可以减少不必要的冻牌"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "芬",
+     "phase": null,
+     "statement": "策略「芬」被评为T1级，整体依然很好但信标来得太晚。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t1/没那么强，但依然很好"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "4、芬：信标来的太晚"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "阿米娅",
+     "phase": null,
+     "statement": "策略「阿米娅」被评为T1级，打BOSS时加生在抗一击线上很重要，综合排名为阿米娅＞罗素＞陈（骰子出来另算）。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t1/没那么强，但依然很好"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "5、阿米娅/罗素/陈：打boss加生在抗一击线上很重要，道中陈也许收悬赏有用，总的阿米娅＞罗素＞陈，骰子出来另算"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "罗素",
+     "phase": null,
+     "statement": "策略「罗素」被评为T1级，打BOSS时加生在抗一击线上很重要，综合评价介于阿米娅与陈之间（骰子出来另算）。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t1/没那么强，但依然很好"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "5、阿米娅/罗素/陈：打boss加生在抗一击线上很重要，道中陈也许收悬赏有用，总的阿米娅＞罗素＞陈，骰子出来另算"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "陈",
+     "phase": null,
+     "statement": "策略「陈」被评为T1级，打BOSS加生对抗一击线很重要且道中也许能收悬赏，综合排名低于阿米娅和罗素（骰子出来另算）。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t1/没那么强，但依然很好"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "5、阿米娅/罗素/陈：打boss加生在抗一击线上很重要，道中陈也许收悬赏有用，总的阿米娅＞罗素＞陈，骰子出来另算"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "机械师",
+     "phase": null,
+     "statement": "策略「机械师」被评为T1级，整体依然很好，但比较吃ban位。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t1/没那么强，但依然很好"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "6、机械师/苏苏洛：比较吃ban位"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "苏苏洛",
+     "phase": null,
+     "statement": "策略「苏苏洛」被评为T1级，整体依然很好，但比较吃ban位。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t1/没那么强，但依然很好"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "6、机械师/苏苏洛：比较吃ban位"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "鸭爵",
+     "phase": null,
+     "statement": "策略「鸭爵」被评为T2级（也许能用），属于经济策略，但看不出作用大小，作者感觉不如歌利亚。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t2/也许能用 1、鸭爵：经济策略，但是看不出来作用大小，感觉不如歌利亚"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "布丁",
+     "phase": null,
+     "statement": "策略「布丁」被评为T2级，本质是战力但提供不多，作者评价为“拉”。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t2/也许能用 1、鸭爵"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "2、布丁：本来以为会和转职蛋能在战斗阶段联动，但是不能，本质战力但是不多，拉"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "布丁",
+     "phase": null,
+     "statement": "策略「布丁」不能和转职蛋在战斗阶段产生联动。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "2、布丁：本来以为会和转职蛋能在战斗阶段联动，但是不能"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "三船",
+     "phase": null,
+     "statement": "策略「三船」被评为T2级，对叠层有用但作用不多，作者评价为“拉”。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t2/也许能用 1、鸭爵"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "3、三船：叠层有用，但是不多，拉"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "天空盒",
+     "phase": null,
+     "statement": "策略「天空盒」被评为T2级，作者评价为“拉”并反问为什么不玩坎诺特。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t2/也许能用 1、鸭爵"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "4、天空盒：为什么不玩坎诺特？拉"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "寻宝人",
+     "phase": null,
+     "statement": "策略「寻宝人」被评为T2级，能存一个就算胜利，强度只存在于理想，作者评价为“拉”。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t2/也许能用 1、鸭爵"
+      },
+      {
+       "postId": "skland:6604218",
+       "quote": "5、寻宝人：能存一个就是胜利，强度只存在于理想，拉"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "touch",
+     "phase": null,
+     "statement": "策略「touch」（28血）被作者归为T3级“何意味？”。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t3/何意味？ touch28血/妮芙28血/华法林24血/但书26血/桑椹24血"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "妮芙",
+     "phase": null,
+     "statement": "策略「妮芙」（28血）被作者归为T3级“何意味？”。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t3/何意味？ touch28血/妮芙28血/华法林24血/但书26血/桑椹24血"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "华法林",
+     "phase": null,
+     "statement": "策略「华法林」（24血）被作者归为T3级“何意味？”。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t3/何意味？ touch28血/妮芙28血/华法林24血/但书26血/桑椹24血"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "但书",
+     "phase": null,
+     "statement": "策略「但书」（26血）被作者归为T3级“何意味？”。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t3/何意味？ touch28血/妮芙28血/华法林24血/但书26血/桑椹24血"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "桑椹",
+     "phase": null,
+     "statement": "策略「桑椹」（24血）被作者归为T3级“何意味？”。",
+     "quotes": [
+      {
+       "postId": "skland:6604218",
+       "quote": "t3/何意味？ touch28血/妮芙28血/华法林24血/但书26血/桑椹24血"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
   {
    "postId": "skland:6602785",
    "url": "https://www.skland.com/article?id=6602785",
@@ -21725,107 +22416,6 @@
       {
        "postId": "biliasr:BV1rqySzTEHo_1",
        "quote": "这里可以看到,我们就单单买买筹白,都有132灵巧"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1rqySzTEHo_0",
-   "url": "https://www.bilibili.com/video/BV1rqySzTEHo",
-   "title": "13回合联防34左手？复奏999炎全局思路教学（第二期）（视频语音 AI 转写，第 1/2 段）",
-   "author": "潮语澪丶",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-26",
-   "claims": [
-    {
-     "type": "timeline",
-     "archetype": "复奏",
-     "subject": null,
-     "phase": "1~4本",
-     "statement": "复奏不建议二回合有对子就直接升本，在一本牌库小时攒大量对子和战力吃悬赏，之后二碰三碰一次、留对子等升本再碰（四本强卡多）。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1rqySzTEHo_0",
-       "quote": "只有一本排库小的时候拿大量队子,后面才有本剪去碰"
-      },
-      {
-       "postId": "biliasr:BV1rqySzTEHo_0",
-       "quote": "步骤如果完颜二碰三碰一次就行了。我们手里还有一个对子。剩本再碰,四本强卡很多"
-      }
-     ],
-     "archetypeId": "community.001"
-    },
-    {
-     "type": "timeline",
-     "archetype": "复奏炎",
-     "subject": "投资人/远见",
-     "phase": "三本",
-     "statement": "三本除了碰对子外优先找投资人和远见早点点亮提款；在投资人未开前获得类收益牌不拿或少拿，开了投资人后获得类收益均为双倍。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1rqySzTEHo_0",
-       "quote": "我们这里三本除了对子,优先找投资源和远见。早点点亮早点提款,发育会更兽滑"
-      },
-      {
-       "postId": "biliasr:BV1rqySzTEHo_0",
-       "quote": "有投资人优先把投资人开了。后续我们的获得类都是双倍"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": "复奏炎",
-     "subject": "阿米娅玩偶/寒檀/空弦/渡桥",
-     "phase": "八回合前",
-     "statement": "阿米娅玩偶在8回合前遇到可拿、之后不拿；远见开启后寒檀和空弦战力与叠层都强于渡桥，且空弦比寒檀能多凑炎。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1rqySzTEHo_0",
-       "quote": "六回合阿米娅玩偶直接拿。我个人习惯八回合前遇到就拿,后面不拿"
-      },
-      {
-       "postId": "biliasr:BV1rqySzTEHo_0",
-       "quote": "渡调没必要了。我们远见开了。韩潭空闲战力叠层都比渡调强"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "ban",
-     "archetype": "复奏炎",
-     "subject": "华法琳/灵巧",
-     "phase": null,
-     "statement": "当华法琳被ban且机械维多利亚等受限时，可转向奥术灵巧，留仇白对子通过买卖叠灵巧，并提前抓取灵巧转职手套。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1rqySzTEHo_0",
-       "quote": "华法琳也被ban了。所以我们这把还要脚手套。不然要多像个灵桥"
-      },
-      {
-       "postId": "biliasr:BV1rqySzTEHo_0",
-       "quote": "配配灵巧不好跌。灵巧叠层我们有投资人。后面注意留下球白对子。买卖就能跌了"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "mechanic",
-     "archetype": "复奏炎",
-     "subject": "奥术法阵/转职装备",
-     "phase": null,
-     "statement": "遇高法抗折射怪时需上奥术法阵否则打不动；另外道中遇到结尾需要的转职等关键装备要提前买，后期大概率刷不到。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1rqySzTEHo_0",
-       "quote": "奥术法阵上了我这波绝对打得过。可惜了"
-      },
-      {
-       "postId": "biliasr:BV1rqySzTEHo_0",
-       "quote": "所以道中看到结尾需要的装备的时候一定要提前买。后面大概率绞不到的"
       }
      ],
      "archetypeId": null
