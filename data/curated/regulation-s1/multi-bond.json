@@ -4,7 +4,7 @@
   "from": "updates.json claims + raw/community/multi_bond/agy_archetypes.json (claude-sonnet-4-6, 2026-11-21)",
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
-   "noClaims": 72,
+   "noClaims": 74,
    "bond": 22,
    "strategy": 8,
    "conversion": 1
@@ -7416,6 +7416,88 @@
    ]
   },
   {
+   "id": "multi.kazimierz_skillful",
+   "name": "灵巧卡西米尔",
+   "aliases": [],
+   "bondIds": [
+    "bond.kazimierzShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": null,
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "biliasr:BV1Cj1fzvEtt_0",
+     "url": "https://www.bilibili.com/video/BV1Cj1fzvEtt",
+     "title": "卫戍协议规程最不怕送的马头盟约（视频语音 AI 转写）",
+     "author": "网友筑顺紫",
+     "date": "2026-12-28",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "archetype",
+     "statement": "灵巧卡西米尔打法通过灵巧与突袭手雷补足卡西米尔输出与生存，靠电狗获取灵巧手套并见突袭手雷就抓。",
+     "quote": "本期视频为大家带来一把大便灵巧卡的上限局"
+    },
+    {
+     "postId": "biliasr:BV1Cj1fzvEtt_0",
+     "url": "https://www.bilibili.com/video/BV1Cj1fzvEtt",
+     "title": "卫戍协议规程最不怕送的马头盟约（视频语音 AI 转写）",
+     "author": "网友筑顺紫",
+     "date": "2026-12-28",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "timeline",
+     "statement": "灵巧卡西米尔3回合升二本，4回合升三本并停2-3回合搜牌，约8-9回合升四本，搜出精锐玛恩纳后升五本。",
+     "quote": "深本节奏上三回合二本,四回合三本,然后在三本停二到三回合"
+    },
+    {
+     "postId": "biliasr:BV1Cj1fzvEtt_0",
+     "url": "https://www.bilibili.com/video/BV1Cj1fzvEtt",
+     "title": "卫戍协议规程最不怕送的马头盟约（视频语音 AI 转写）",
+     "author": "网友筑顺紫",
+     "date": "2026-12-28",
+     "platform": "B 站（视频语音 AI 转写）",
+     "type": "operator_value",
+     "statement": "灵巧卡西米尔阵容在四本必抓赫德雷与玛恩纳，五本必抓薇薇安娜。",
+     "quote": "四本赫德雷马安娜必抓"
+    },
+    {
+     "postId": "bili:BV1ndkizfENv",
+     "url": "https://www.bilibili.com/video/BV1ndkizfENv",
+     "title": "【卫戍协议：规程】也许新版本卡西米尔反而加强了",
+     "author": "曾苍洛翌_曾",
+     "date": "2026-12-03",
+     "platform": "B 站",
+     "type": "archetype",
+     "statement": "新版本灵巧大量下放使灵巧卡西米尔成为可行强力玩法；无转职时3不屈、6卡、灵巧需三选二，有转职则强度质变。",
+     "quote": "现版本灵巧大量下放再加上隐德来希改为优质叠层手我认为灵巧卡已经是不错的一个玩法了"
+    },
+    {
+     "postId": "bili:BV1ndkizfENv",
+     "url": "https://www.bilibili.com/video/BV1ndkizfENv",
+     "title": "【卫戍协议：规程】也许新版本卡西米尔反而加强了",
+     "author": "曾苍洛翌_曾",
+     "date": "2026-12-03",
+     "platform": "B 站",
+     "type": "operator_value",
+     "statement": "新版本隐德来希改为优质叠层手，大幅提升了卡西米尔与灵巧的适配度。",
+     "quote": "由于新版本是灵巧版本尤其是隐德来希的加强，卡西米尔和灵巧的适配度进一步上升"
+    }
+   ],
+   "evidence": [
+    "灵巧卡西米尔：依据流派名及帖子[bili:BV1ndkizfENv]原文「卡西米尔和灵巧的适配度进一步上升」，未提及任何策略。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-bili-BV1Cj1fzvEtt",
+     "ref": "biliasr:BV1Cj1fzvEtt_0"
+    },
+    {
+     "sourceId": "src-bili-BV1ndkizfENv",
+     "ref": "bili:BV1ndkizfENv"
+    }
+   ]
+  },
+  {
    "id": "multi.arcane_iberia_preci_skillful.band_substitute",
    "name": "奥精棘",
    "aliases": [],
@@ -10778,51 +10860,6 @@
     {
      "sourceId": "src-skland-6533731",
      "ref": "skland:6533731"
-    }
-   ]
-  },
-  {
-   "id": "multi.kazimierz_skillful",
-   "name": "灵巧卡西米尔",
-   "aliases": [],
-   "bondIds": [
-    "bond.kazimierzShip",
-    "bond.skillfulShip"
-   ],
-   "strategyId": null,
-   "conversions": [],
-   "claims": [
-    {
-     "postId": "bili:BV1ndkizfENv",
-     "url": "https://www.bilibili.com/video/BV1ndkizfENv",
-     "title": "【卫戍协议：规程】也许新版本卡西米尔反而加强了",
-     "author": "曾苍洛翌_曾",
-     "date": "2026-12-03",
-     "platform": "B 站",
-     "type": "archetype",
-     "statement": "新版本灵巧大量下放使灵巧卡西米尔成为可行强力玩法；无转职时3不屈、6卡、灵巧需三选二，有转职则强度质变。",
-     "quote": "现版本灵巧大量下放再加上隐德来希改为优质叠层手我认为灵巧卡已经是不错的一个玩法了"
-    },
-    {
-     "postId": "bili:BV1ndkizfENv",
-     "url": "https://www.bilibili.com/video/BV1ndkizfENv",
-     "title": "【卫戍协议：规程】也许新版本卡西米尔反而加强了",
-     "author": "曾苍洛翌_曾",
-     "date": "2026-12-03",
-     "platform": "B 站",
-     "type": "operator_value",
-     "statement": "新版本隐德来希改为优质叠层手，大幅提升了卡西米尔与灵巧的适配度。",
-     "quote": "由于新版本是灵巧版本尤其是隐德来希的加强，卡西米尔和灵巧的适配度进一步上升"
-    }
-   ],
-   "evidence": [
-    "灵巧卡西米尔：依据流派名及帖子[bili:BV1ndkizfENv]原文「卡西米尔和灵巧的适配度进一步上升」，未提及任何策略。"
-   ],
-   "confidence": "D",
-   "sources": [
-    {
-     "sourceId": "src-bili-BV1ndkizfENv",
-     "ref": "bili:BV1ndkizfENv"
     }
    ]
   },

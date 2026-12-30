@@ -2,19 +2,8 @@
  "_meta": {
   "grade": "D",
   "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串，且概括里的数字都能在引文中找到（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
-  "lastRun": "2026-12-30T06:20+08:00",
+  "lastRun": "2026-12-31T06:20+08:00",
   "runs": [
-   {
-    "at": "2026-11-22T06:20+08:00",
-    "newDocuments": 100,
-    "postsWithClaims": 65,
-    "claims": 256,
-    "rejectedClaims": 62,
-    "failedBatches": 0,
-    "models": [
-     "gemini-3.8-flash-medium"
-    ]
-   },
    {
     "at": "2026-11-23T06:20+08:00",
     "newDocuments": 100,
@@ -334,10 +323,103 @@
     "models": [
      "gemini-4-hydrogen-high"
     ]
+   },
+   {
+    "at": "2026-12-31T06:20+08:00",
+    "newDocuments": 7,
+    "postsWithClaims": 5,
+    "claims": 16,
+    "rejectedClaims": 3,
+    "failedBatches": 0,
+    "models": [
+     "gemini-4-hydrogen-high"
+    ]
    }
   ]
  },
  "posts": [
+  {
+   "postId": "bili:BV1Aa2rzxEcL",
+   "url": "https://www.bilibili.com/video/BV1Aa2rzxEcL",
+   "title": "【久城/切片】复奏强不强跟玩家有关系 他就是看你懂不懂升本节奏和懂不懂找关键牌 你什么都不懂的话不就是纯区",
+   "author": "爱吃包鼠鼠",
+   "date": "2026-12-30",
+   "platform": "B 站",
+   "addedAt": "2026-12-31",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "复奏",
+     "phase": null,
+     "statement": "复奏的强度取决于玩家是否掌握升本节奏与找关键牌，若不理解则会很弱。",
+     "quotes": [
+      {
+       "postId": "bili:BV1Aa2rzxEcL",
+       "quote": "复奏强不强跟玩家有关系 他就是看你懂不懂升本节奏和懂不懂找关键牌 你什么都不懂的话不就是纯区"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "bili:BV16B2uzcEDS",
+   "url": "https://www.bilibili.com/video/BV16B2uzcEDS",
+   "title": "禁精准奥术远见，复奏兜底一本流-6t升本证明局",
+   "author": "深糖幻梦QAQ",
+   "date": "2026-12-30",
+   "platform": "B 站",
+   "addedAt": "2026-12-31",
+   "claims": [
+    {
+     "type": "ban",
+     "archetype": "复奏一本流",
+     "subject": "精准、奥术、远见",
+     "phase": null,
+     "statement": "精准、奥术、远见被禁时，可用复奏一本流作为兜底打法，并在6回合升本。",
+     "quotes": [
+      {
+       "postId": "bili:BV16B2uzcEDS",
+       "quote": "禁精准奥术远见，复奏兜底一本流-6t升本证明局"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "archetype",
+     "archetype": "复奏一本流",
+     "subject": "复奏",
+     "phase": null,
+     "statement": "以复奏策略兜底的一本流打法，适用于精准、奥术、远见被禁的对局，6t升本。",
+     "quotes": [
+      {
+       "postId": "bili:BV16B2uzcEDS",
+       "quote": "禁精准奥术远见，复奏兜底一本流-6t升本证明局"
+      }
+     ],
+     "archetypeId": "community.001"
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "三连",
+     "phase": null,
+     "statement": "获取3名相同干员（星极只需2名）可触发三连，额外获得1名当前等阶+1的干员。",
+     "quotes": [
+      {
+       "postId": "bili:BV16B2uzcEDS",
+       "quote": "三连：获取三个相同的干员（星极由于特性原因为两个）后，会额外获取一个当前等阶+1的干员"
+      },
+      {
+       "postId": "bili:BV16B2uzcEDS",
+       "quote": "碰四/碰五：在三本时三连，会获取一个四本干员；同理，在四本时三连，则会获取一个五本干员，以此类推"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
   {
    "postId": "skland:6604218",
    "url": "https://www.skland.com/article?id=6604218",
@@ -1176,6 +1258,275 @@
       {
        "postId": "skland:6600942",
        "quote": "然后就看见他赫然抓了这么个克莱门沙。 最后的结局是我到死也没抓到克小妹"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "biliasr:BV1We2nzYEiR_0",
+   "url": "https://www.bilibili.com/video/BV1We2nzYEiR",
+   "title": "[卫戍协议-规程]_同时点亮23个盟约的理论上限[Astra6.3]（视频语音 AI 转写）",
+   "author": "BRFlower",
+   "date": "2026-12-28",
+   "platform": "B 站（视频语音 AI 转写）",
+   "addedAt": "2026-12-31",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "远见、奇迹、投资人、绝技",
+     "phase": null,
+     "statement": "远见、奇迹、投资人可通过整备区7名干员点亮（不占上场位），场上2名精锐干员还能额外点亮绝技。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1We2nzYEiR_0",
+       "quote": "先把四个不用专门上人的盟约拿到手"
+      },
+      {
+       "postId": "biliasr:BV1We2nzYEiR_0",
+       "quote": "这七人只占整备区。场上两人精锐,还能开绝技"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "暴躁铁皮",
+     "phase": null,
+     "statement": "普通干员2个装备栏转职只能多拿1个盟约；精锐暴躁铁皮有6个装备栏（1球5装）加自带协防可参与6个盟约。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1We2nzYEiR_0",
+       "quote": "普通干员有两个装备篮,只能多拿一个盟约,精锐大丑有六个装备篮"
+      },
+      {
+       "postId": "biliasr:BV1We2nzYEiR_0",
+       "quote": "一个球能配五件装备,再加上自带的鞋房,一台就能参与六个盟约"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "暴躁铁皮",
+     "phase": null,
+     "statement": "多台暴躁铁皮的协防只算1次，且同一盟约内再多暴躁铁皮也只计1人，需与其他干员搭档。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1We2nzYEiR_0",
+       "quote": "两台大丑的协防合起来只算一次,所以让第一台补五个核心,第二台补五个附加"
+      },
+      {
+       "postId": "biliasr:BV1We2nzYEiR_0",
+       "quote": "同一个盟约里,大丑再多也只算一个人,要开十八个双人盟约,每个都要有别人搭档"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "调和、独行、助力",
+     "phase": null,
+     "statement": "魔王上场可点亮调和，调和与独行仅需1人，其余双人盟约需2人；助力无法转职，需靠迷迭香与帕拉斯点亮。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1We2nzYEiR_0",
+       "quote": "接下来,让魔王上场,点亮调和,每个核心盟约,凑齐两名不同干员就够了"
+      },
+      {
+       "postId": "biliasr:BV1We2nzYEiR_0",
+       "quote": "调和和独行各要一分,其余盟约每个都要两分"
+      },
+      {
+       "postId": "biliasr:BV1We2nzYEiR_0",
+       "quote": "注意迷迭香和帕拉斯,他们负责点量不能转值的助力"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "博士投影、投机骰子、幻化为真",
+     "phase": null,
+     "statement": "可用博士投影将暴躁铁皮升为精锐，再用投机骰子换取夕的「幻化为真」复制第二台，且两台转职需完全错开。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1We2nzYEiR_0",
+       "quote": "先用博士投影把大丑升到精锐,再用投机骰子,争取换到西的幻化为真,复制一台"
+      },
+      {
+       "postId": "biliasr:BV1We2nzYEiR_0",
+       "quote": "两台大丑的转值完全错开"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "biliasr:BV1Dr1fzEEu3_0",
+   "url": "https://www.bilibili.com/video/BV1Dr1fzEEu3",
+   "title": "【卫戍协议∶规程】终端构筑教学！从原理教会您构筑终端！（视频语音 AI 转写）",
+   "author": "取之_有道",
+   "date": "2026-12-28",
+   "platform": "B 站（视频语音 AI 转写）",
+   "addedAt": "2026-12-31",
+   "claims": [
+    {
+     "type": "mechanic",
+     "archetype": null,
+     "subject": "终端",
+     "phase": null,
+     "statement": "终端指BOSS战主力输出角色；构建强终端需凑齐攻击力、攻速、增伤三乘区并均衡叠层，堆单一乘区会稀释。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1Dr1fzEEu3_0",
+       "quote": "所谓终端,就是只在boss战能够打出足够高的伤害,来帮助我们通关的角色"
+      },
+      {
+       "postId": "biliasr:BV1Dr1fzEEu3_0",
+       "quote": "想要造出一个好的终端,一般全三个是刚需"
+      },
+      {
+       "postId": "biliasr:BV1Dr1fzEEu3_0",
+       "quote": "我们可以简单的把攻击力、攻速和增相理解为一个城市的三个组成部分"
+      },
+      {
+       "postId": "biliasr:BV1Dr1fzEEu3_0",
+       "quote": "点数分配到单一城区的效果很差。这也就是我们常说的嬉戏"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "阿戈尔、灵巧",
+     "phase": null,
+     "statement": "阿戈尔提供攻击力、灵巧提供攻速，但阿戈尔难以叠谢拉格或维多利亚，缺少增伤乘区导致伤害偏低，需靠装备补增伤。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1Dr1fzEEu3_0",
+       "quote": "阿戈尔提供攻击力。灵桥提供攻速。但是阿戈尔很难叠谢拉格或者维多利亚"
+      },
+      {
+       "postId": "biliasr:BV1Dr1fzEEu3_0",
+       "quote": "所以缺小增相区的克莱门虾消害就要相对低好多。只能通过装备想办法去缴增相区间"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "谢拉格、维多利亚",
+     "phase": null,
+     "statement": "阵容应尝试兼叠并给终端转职谢拉格或维多利亚补增伤，如霍尔海雅转职谢拉格，或用佩佩、空弦、魔王兼叠谢拉格。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1Dr1fzEEu3_0",
+       "quote": "应该想办法叠一些谢拉格或者维多利亚,并且给终端转机谢拉格或者维多利亚"
+      },
+      {
+       "postId": "biliasr:BV1Dr1fzEEu3_0",
+       "quote": "给叠加自信盟约的例如霍尔海雅,人动转机谢拉格,来叠谢拉格"
+      },
+      {
+       "postId": "biliasr:BV1Dr1fzEEu3_0",
+       "quote": "用通用的叠层小物比如佩佩,空闲叠谢拉格,以及走地依靠魔王,减叠谢拉格"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "biliasr:BV1Cj1fzvEtt_0",
+   "url": "https://www.bilibili.com/video/BV1Cj1fzvEtt",
+   "title": "卫戍协议规程最不怕送的马头盟约（视频语音 AI 转写）",
+   "author": "网友筑顺紫",
+   "date": "2026-12-28",
+   "platform": "B 站（视频语音 AI 转写）",
+   "addedAt": "2026-12-31",
+   "claims": [
+    {
+     "type": "bond_opinion",
+     "archetype": null,
+     "subject": "卡西米尔、不屈、突袭、灵巧",
+     "phase": null,
+     "statement": "卡西米尔传统搭不屈与突袭易因道中战力不足漏怪，且突袭较弱；当前环境不屈优先级不高，灵巧更为关键。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1Cj1fzvEtt_0",
+       "quote": "卡西米尔最常睡的配置是蝶步驱和突袭"
+      },
+      {
+       "postId": "biliasr:BV1Cj1fzvEtt_0",
+       "quote": "但是问题也很明显,道中战力明显不足"
+      },
+      {
+       "postId": "biliasr:BV1Cj1fzvEtt_0",
+       "quote": "在现在这个环境下,布区的优先级不高,而灵巧非常重要"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "archetype",
+     "archetype": "灵巧卡西米尔",
+     "subject": "卡西米尔、灵巧",
+     "phase": null,
+     "statement": "灵巧卡西米尔打法通过灵巧与突袭手雷补足卡西米尔输出与生存，靠电狗获取灵巧手套并见突袭手雷就抓。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1Cj1fzvEtt_0",
+       "quote": "本期视频为大家带来一把大便灵巧卡的上限局"
+      },
+      {
+       "postId": "biliasr:BV1Cj1fzvEtt_0",
+       "quote": "而灵巧手套可以靠电狗获取。同时突袭手雷看到就抓"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "timeline",
+     "archetype": "灵巧卡西米尔",
+     "subject": null,
+     "phase": "1-9回合/升本节奏",
+     "statement": "灵巧卡西米尔3回合升二本，4回合升三本并停2-3回合搜牌，约8-9回合升四本，搜出精锐玛恩纳后升五本。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1Cj1fzvEtt_0",
+       "quote": "深本节奏上三回合二本,四回合三本,然后在三本停二到三回合"
+      },
+      {
+       "postId": "biliasr:BV1Cj1fzvEtt_0",
+       "quote": "大约在八到九回合上四,搜出精锐马安娜即可上五"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "灵巧卡西米尔",
+     "subject": "赫德雷、玛恩纳、薇薇安娜",
+     "phase": "四本-五本",
+     "statement": "灵巧卡西米尔阵容在四本必抓赫德雷与玛恩纳，五本必抓薇薇安娜。",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1Cj1fzvEtt_0",
+       "quote": "四本赫德雷马安娜必抓"
+      },
+      {
+       "postId": "biliasr:BV1Cj1fzvEtt_0",
+       "quote": "五本隐隐微微安娜必抓"
       }
      ],
      "archetypeId": null
@@ -22203,219 +22554,6 @@
       {
        "postId": "skland:6508127",
        "quote": "二技能超绝回转，但是现在很多人都开始带三，毕竟三技能打完不死的基本打不过，但是阿戈尔本来为数不多的对空以及大范围伤害都依赖于克莱门莎"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "skimg2:6509353_0",
-   "url": "https://www.skland.com/article?id=6509353",
-   "title": "一些复奏不倒转玩法思路（图片 AI 转录）",
-   "author": "Mariena_柏安",
-   "date": "2026-11-23",
-   "platform": "森空岛（图片 AI 转录）",
-   "addedAt": "2026-12-08",
-   "claims": [
-    {
-     "type": "ban",
-     "archetype": "复奏叙拉古",
-     "subject": "精准",
-     "phase": null,
-     "statement": "复奏叙拉古的前提是精准不被ban，适合应对频次、折射、复活等非高攻敌人。",
-     "quotes": [
-      {
-       "postId": "skimg2:6509353_0",
-       "quote": "精准不ban，适合频次折射复活等非高攻怪"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "bond_opinion",
-     "archetype": "复奏叙拉古",
-     "subject": "叙拉古",
-     "phase": null,
-     "statement": "复奏叙拉古全程不刚需6叙，叙拉古叠层可替代灵巧攻速，靠三精准和小盟约存活输出。",
-     "quotes": [
-      {
-       "postId": "skimg2:6509353_0",
-       "quote": "全程不刚需六叙，主要依靠三精准小盟约存活，叙拉古叠层可以替代灵巧带来的攻速加成"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1zoyjz5EfC_0",
-   "url": "https://www.bilibili.com/video/BV1zoyjz5EfC",
-   "title": "【卫戍协议：规程】传奇红温策略-望全攻略教程（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-26",
-   "claims": [
-    {
-     "type": "strategy_opinion",
-     "archetype": "炎国",
-     "subject": "望",
-     "phase": null,
-     "statement": "望只有23血，配前期偏弱的炎国易掉血，上限高下限低；但被动召龙和轮调技能可改善炎国羁绊与检索。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1zoyjz5EfC_0",
-       "quote": "旺哥的血量的话呢,它是23D血的一个血量"
-      },
-      {
-       "postId": "biliasr:BV1zoyjz5EfC_0",
-       "quote": "这个技能可以说,玩得好上线高,玩得不好下线低,非常低的那一类"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "mechanic",
-     "archetype": "炎国",
-     "subject": "望",
-     "phase": null,
-     "statement": "望凑齐6个炎国干员可召唤1条伤害高且可对群的龙，凑齐9个炎国干员可获得2条龙。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1zoyjz5EfC_0",
-       "quote": "哥的被动是复刻了上一次严国的被动,凑六个严国人可以召唤一条大驱"
-      },
-      {
-       "postId": "biliasr:BV1zoyjz5EfC_0",
-       "quote": "如果你抽出来九个严国人,你还可以获得两条趋"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "timeline",
-     "archetype": "炎国",
-     "subject": "望",
-     "phase": "前中期",
-     "statement": "望带炎国开局买2人升2本再卖1人升3本，用聚合和精准/坚守过渡，4本找余凑6炎国，并用1阶轮调卡松柏三连找高阶。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1zoyjz5EfC_0",
-       "quote": "前期买两个干员,然后这边的话呢,我们升二级。然后升二级之后卖一个干员,送三级,升三级之后干嘛呢?开始买人"
-      },
-      {
-       "postId": "biliasr:BV1zoyjz5EfC_0",
-       "quote": "直到我们打到四本,然后这边找到鱼凑出来六区,那么这边我们的运营就差不多高一段落了"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1zjyjzrE7E_0",
-   "url": "https://www.bilibili.com/video/BV1zjyjzrE7E",
-   "title": "能活后期才有环境！传奇叠层手-三船光平全攻略教程【卫戍协议：规程】（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-25",
-   "claims": [
-    {
-     "type": "strategy_opinion",
-     "archetype": null,
-     "subject": "老爷爷",
-     "phase": null,
-     "statement": "老爷爷策略初始仅22血且前期近似白板、需卖人叠层导致极易暴毙，但后期售卖高阶干员能给所有已激活盟约提供高额全体加层，上限极高下限极低。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1zjyjzrE7E_0",
-       "quote": "首先这个老爷爷的话呢,他的初始血量是22滴血,这个血量跟变形者有的一比啊"
-      },
-      {
-       "postId": "biliasr:BV1zjyjzrE7E_0",
-       "quote": "前期是个白板,后期的话呢,才能发力。而且是超后期才能发力"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "mechanic",
-     "archetype": null,
-     "subject": "老爷爷",
-     "phase": null,
-     "statement": "老爷爷策略卖干员提供的层数等于该干员阶级数，且只加在当前已激活的盟约上，未激活的盟约不会获得层数；后期约六本时尽量卖高阶干员收益更高。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1zjyjzrE7E_0",
-       "quote": "他的词条效果是你售卖一个阶级的干员,那么他会根据这个阶级的干员提供你现在以激活的成数"
-      },
-      {
-       "postId": "biliasr:BV1zjyjzrE7E_0",
-       "quote": "注意啊,是以激活你卖的想用。如果是未激活的话,那你卖了之后它是没有用的"
-      },
-      {
-       "postId": "biliasr:BV1zjyjzrE7E_0",
-       "quote": "大概在六级的时候,我们就可以开始变相卖人了。卖人时尽量卖高阶干员"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1smyjznE3E_0",
-   "url": "https://www.bilibili.com/video/BV1smyjznE3E",
-   "title": "【卫戍协议：规程】离谱绝活策略-寻宝人全攻略教程（视频语音 AI 转写）",
-   "author": "晓杰425",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-26",
-   "claims": [
-    {
-     "type": "economy",
-     "archetype": "保障",
-     "subject": "阿米娅玩偶/可露希尔玩偶",
-     "phase": "中后期",
-     "statement": "保障可顺带购买阿米娅玩偶和可露希尔玩偶增加回合金收益，加上宝箱叠利打到后期可领先队友十多块钱。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1smyjznE3E_0",
-       "quote": "顺带的买一下阿米娅玩偶和可鲁西亚玩偶增加一个回合金的收益"
-      },
-      {
-       "postId": "biliasr:BV1smyjznE3E_0",
-       "quote": "打到回合结束时，你会领先队友大概是10多块钱的收益"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "biliasr:BV1rqySzTEHo_1",
-   "url": "https://www.bilibili.com/video/BV1rqySzTEHo?t=1311",
-   "title": "13回合联防34左手？复奏999炎全局思路教学（第二期）（视频语音 AI 转写，第 2/2 段）",
-   "author": "潮语澪丶",
-   "date": "2026-11-23",
-   "platform": "B 站（视频语音 AI 转写）",
-   "addedAt": "2026-11-26",
-   "claims": [
-    {
-     "type": "timeline",
-     "archetype": "复奏炎",
-     "subject": "仇白",
-     "phase": "后期",
-     "statement": "炎层数叠满后不要再花钱刷炎牌，应把钱用来找装备和奥术、灵巧；仅靠买卖仇白即可叠出132层灵巧。",
-     "quotes": [
-      {
-       "postId": "biliasr:BV1rqySzTEHo_1",
-       "quote": "我们眼砸满了。不要浪费钱再去转牌。去找装备"
-      },
-      {
-       "postId": "biliasr:BV1rqySzTEHo_1",
-       "quote": "这里可以看到,我们就单单买买筹白,都有132灵巧"
       }
      ],
      "archetypeId": null
