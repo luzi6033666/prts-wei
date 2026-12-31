@@ -2,19 +2,8 @@
  "_meta": {
   "grade": "D",
   "note": "定期增量检索：agy 只读取新帖正文抽取结论，每条结论至少有 1 条引文是原帖正文的连续子串，且概括里的数字都能在引文中找到（核对不通过的丢弃）。自动抽取，未经人工复查，也没有并入成套攻略；statement 是模型的概括，可能有理解偏差，以引文与原帖为准。",
-  "lastRun": "2026-12-31T06:20+08:00",
+  "lastRun": "2027-01-01T06:20+08:00",
   "runs": [
-   {
-    "at": "2026-11-23T06:20+08:00",
-    "newDocuments": 100,
-    "postsWithClaims": 80,
-    "claims": 225,
-    "rejectedClaims": 70,
-    "failedBatches": 0,
-    "models": [
-     "gemini-3.8-flash-medium"
-    ]
-   },
    {
     "at": "2026-11-25T13:13+08:00",
     "newDocuments": 100,
@@ -334,10 +323,268 @@
     "models": [
      "gemini-4-hydrogen-high"
     ]
+   },
+   {
+    "at": "2027-01-01T06:20+08:00",
+    "newDocuments": 3,
+    "postsWithClaims": 3,
+    "claims": 15,
+    "rejectedClaims": 4,
+    "failedBatches": 0,
+    "models": [
+     "claude-opus-5-5-medium"
+    ]
    }
   ]
  },
  "posts": [
+  {
+   "postId": "skland:6611184",
+   "url": "https://www.skland.com/article?id=6611184",
+   "title": "没想到在卫戍协议第一次发帖是挂人",
+   "author": "弗雷姆Flame",
+   "date": "2026-12-31",
+   "platform": "森空岛",
+   "addedAt": "2027-01-01",
+   "claims": [
+    {
+     "type": "ban",
+     "archetype": "四合院",
+     "subject": "信仰搅拌机",
+     "phase": null,
+     "statement": "大丑被别人选走、场上又有复奏时，玩家改选信仰搅拌机拿钱升本找牌，最后凑出了四合院",
+     "quotes": [
+      {
+       "postId": "skland:6611184",
+       "quote": "看到大丑被抢并且有复奏所以选择了信仰搅拌机拿钱升本找牌，也很胡，弄出来四合院"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "archetype",
+     "archetype": "不屈丑",
+     "subject": "暴躁铁皮",
+     "phase": null,
+     "statement": "帖主认为不屈丑（暴躁铁皮配不屈）打法不怎么样",
+     "quotes": [
+      {
+       "postId": "skland:6611184",
+       "quote": "这个玩大丑的应该是玩不屈丑，说实话很不咋地"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "skimg2:6606728_0",
+   "url": "https://www.skland.com/article?id=6606728",
+   "title": "【卫戍协议：规程】泛用型策略也有流派倾向！一张图带你看懂部分泛用型策略倾向玩法（图片 AI 转录）",
+   "author": "多索雷斯女王",
+   "date": "2026-12-30",
+   "platform": "森空岛（图片 AI 转录）",
+   "addedAt": "2027-01-01",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "大帝",
+     "phase": null,
+     "statement": "大帝策略能让干员再部署时间减半，适合靠再部署叠层的卡西米尔与不屈",
+     "quotes": [
+      {
+       "postId": "skimg2:6606728_0",
+       "quote": "大帝策略的效果可以让干员再部署时间缩短一半，而卡西米尔与不屈高度依赖再部署进行叠层"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "卡莱莎",
+     "phase": null,
+     "statement": "卡莱莎策略在干员被击倒时给全体加攻，适合会多次击倒干员的卡西米尔和阿戈尔",
+     "quotes": [
+      {
+       "postId": "skimg2:6606728_0",
+       "quote": "卡莱莎策略的效果可以让干员被击倒时让全体加攻，而卡西米尔和阿戈尔都会多次击倒干员"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "罗素",
+     "phase": null,
+     "statement": "罗素策略提升精锐干员数值，适合低本就接近完全体的谢拉格、伊比利亚",
+     "quotes": [
+      {
+       "postId": "skimg2:6606728_0",
+       "quote": "罗素策略的效果可以让精锐干员的数值提升，而谢拉格和伊比利亚两个大盟约可以做到低本就几乎是完全体"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "卡西米尔",
+     "subject": "砾",
+     "phase": null,
+     "statement": "百炼嘉维尔策略能让指定干员立即被击倒，并获得两次额外复活，和砾非常契合",
+     "quotes": [
+      {
+       "postId": "skimg2:6606728_0",
+       "quote": "百炼嘉维尔策略的效果可以让指定干员立即击倒并有两次额外复活次数，与砾高度适配"
+      }
+     ],
+     "archetypeId": "community.015"
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": "奇迹倒转",
+     "subject": "夕",
+     "phase": "前期",
+     "statement": "夕策略能复制一名干员及其装备；前期复制金云迹可以加快奇迹叠层",
+     "quotes": [
+      {
+       "postId": "skimg2:6606728_0",
+       "quote": "夕策略的效果为可以复制一个指定干员及其装备。在前期将金云迹复制后可以加速奇迹的叠层"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": "奇迹倒转",
+     "subject": "缪尔赛思",
+     "phase": "前期",
+     "statement": "缪尔赛思策略能立刻让一名干员点金；前期把云迹点金可以快速加快奇迹叠层",
+     "quotes": [
+      {
+       "postId": "skimg2:6606728_0",
+       "quote": "缪尔赛思策略的效果为立刻使一个干员点金。在前期将云迹点金后，可以快速加速奇迹的叠层"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": "叙拉古/炎",
+     "subject": "铃兰",
+     "phase": null,
+     "statement": "铃兰策略能触发一名己方干员的获得时特质，适合本家获得时特质很强的叙拉古和炎",
+     "quotes": [
+      {
+       "postId": "skimg2:6606728_0",
+       "quote": "铃兰策略的效果为选择一名我方干员后触发其获得时特质。叙拉古和炎的本家干员有强力的获得时特质与其配合"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "operator_value",
+     "archetype": "炎",
+     "subject": "风絮",
+     "phase": null,
+     "statement": "拜松策略花一定费用买下调度中心内所有干员，和风絮的特质高度契合，能稳定叠满层",
+     "quotes": [
+      {
+       "postId": "skimg2:6606728_0",
+       "quote": "拜松策略的效果为花费一定费用并购买调度中心内的所有干员，与风絮的特质高度契合，能够稳定吃满叠层"
+      }
+     ],
+     "archetypeId": "community.032"
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": "阿戈尔",
+     "subject": "Pith",
+     "phase": "开局",
+     "statement": "Pith策略开局获得“优等生”，配合阿戈尔策略效果白值很高，能稳定兜底道中",
+     "quotes": [
+      {
+       "postId": "skimg2:6606728_0",
+       "quote": "Pith策略的效果为开局时获得“优等生”其配合阿戈尔策略效果能做到极高白值稳定道中兜底"
+      }
+     ],
+     "archetypeId": "community.018"
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": "空弦四合院",
+     "subject": "坚雷",
+     "phase": null,
+     "statement": "坚雷策略能提高一名干员在作战中的叠层上限，非常适合空弦四合院体系",
+     "quotes": [
+      {
+       "postId": "skimg2:6606728_0",
+       "quote": "坚雷策略的效果为选择一名干员使其在作战中的叠层上限提升，高度契合空弦四合院体系"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": "炎/维多利亚/伊比利亚",
+     "subject": "苏苏洛",
+     "phase": null,
+     "statement": "苏苏洛策略让休整期结束时的特质重复触发，适合叠层卡都是休整期结束时特质的炎、维多利亚、伊比利亚",
+     "quotes": [
+      {
+       "postId": "skimg2:6606728_0",
+       "quote": "苏苏洛策略的效果为使休整期结束时的干员特质重复触发，而这三家的叠层卡均为休整期结束时特质"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
+  {
+   "postId": "biliasr:BV1Aa2rzxEcL_0",
+   "url": "https://www.bilibili.com/video/BV1Aa2rzxEcL",
+   "title": "【久城/切片】复奏强不强跟玩家有关系 他就是看你懂不懂升本节奏和懂不懂找关键牌 你什么都不懂的话不就是纯区（视频语音 AI 转写）",
+   "author": "爱吃包鼠鼠",
+   "date": "2026-12-30",
+   "platform": "B 站（视频语音 AI 转写）",
+   "addedAt": "2027-01-01",
+   "claims": [
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "二重奏（复奏分队）",
+     "phase": null,
+     "statement": "复奏强不强主要看玩家水平，懂升本节奏、知道要找哪些关键牌的人才能玩强，玩不好别怪牌运",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1Aa2rzxEcL_0",
+       "quote": "副奏这个策略就是看你懂不懂升本节奏和懂不懂找关键牌"
+      },
+      {
+       "postId": "biliasr:BV1Aa2rzxEcL_0",
+       "quote": "副奏强不强跟玩家有关系"
+      }
+     ],
+     "archetypeId": null
+    },
+    {
+     "type": "strategy_opinion",
+     "archetype": null,
+     "subject": "二重奏（复奏分队）",
+     "phase": null,
+     "statement": "主播认为野排里的复奏玩家大多玩不好，复奏的强度基本只体现在会玩的人（主播）手里",
+     "quotes": [
+      {
+       "postId": "biliasr:BV1Aa2rzxEcL_0",
+       "quote": "野牌副奏我觉得大部分都是区域,真的很少见到野牌副奏会玩的"
+      }
+     ],
+     "archetypeId": null
+    }
+   ]
+  },
   {
    "postId": "bili:BV1Aa2rzxEcL",
    "url": "https://www.bilibili.com/video/BV1Aa2rzxEcL",
@@ -22383,177 +22630,6 @@
       {
        "postId": "bili:BV1NbyQznE6o",
        "quote": "这把ban精准，空弦雅雅都没了，精准层数根本叠不起来"
-      }
-     ],
-     "archetypeId": null
-    }
-   ]
-  },
-  {
-   "postId": "bili:BV13SyozGEy2",
-   "url": "https://www.bilibili.com/video/BV13SyozGEy2",
-   "title": "大肥鱼别欺负软糯小祥了",
-   "author": "星月协鸣",
-   "date": "2026-11-24",
-   "platform": "B 站",
-   "addedAt": "2026-11-25",
-   "claims": [
-    {
-     "type": "operator_value",
-     "archetype": "阿戈尔",
-     "subject": "克莱门莎",
-     "phase": "后期",
-     "statement": "阿戈尔体系中克莱门莎配双精锐元素瓶与灵巧转职输出极强，但须注意站位防止主C持续被晕导致伤害大降。",
-     "quotes": [
-      {
-       "postId": "bili:BV13SyozGEy2",
-       "quote": "如果祥子和克莱门莎换个位置，输出至少翻倍"
-      },
-      {
-       "postId": "bili:BV13SyozGEy2",
-       "quote": "部分干员配置：小怀表红蒂、双精锐元素瓶克莱门莎、灵巧转职克莱门莎"
-      }
-     ],
-     "archetypeId": "community.018"
-    }
-   ]
-  },
-  {
-   "postId": "skland:6508516",
-   "url": "https://www.skland.com/article?id=6508516",
-   "title": "卫戍协议复奏策略莱塔尼亚思路分享",
-   "author": "青灯a",
-   "date": "2026-11-23",
-   "platform": "森空岛",
-   "addedAt": "2026-11-25",
-   "claims": [
-    {
-     "type": "timeline",
-     "archetype": "复奏莱塔尼亚",
-     "subject": null,
-     "phase": "1~4回合",
-     "statement": "复奏莱塔尼亚1~2回合找对子锁商店；3回合升二本补战力拿装备暂不晋升，悬赏选1~2元怪；4回合升三晋升听四本，优先级霍尔海雅＞黑键＞小羊＞夜莺。",
-     "quotes": [
-      {
-       "postId": "skland:6508516",
-       "quote": "1～2回合找对子，最好保证能有至少一个干员可晋升，如果有可晋升则锁住商店"
-      },
-      {
-       "postId": "skland:6508516",
-       "quote": "3回合升二本，抓一位干员补战力（注意不要晋升）+拿一件装备（最好是金币"
-      },
-      {
-       "postId": "skland:6508516",
-       "quote": "4回合升三本，然后晋升听四本牌"
-      },
-      {
-       "postId": "skland:6508516",
-       "quote": "四本牌优先级：霍尔海雅＞黑键＞小羊＞夜莺＞其他"
-      }
-     ],
-     "archetypeId": "community.013"
-    },
-    {
-     "type": "timeline",
-     "archetype": "复奏莱塔尼亚",
-     "subject": null,
-     "phase": "6~13回合",
-     "statement": "复奏莱塔尼亚6~8回合升四本，五本优先级奶羊＞薇薇安娜＞M3＞精奥叠层卡及阿米娅；四本三核未晋升≤1时升五本（约11~13回合），一般不升六本。",
-     "quotes": [
-      {
-       "postId": "skland:6508516",
-       "quote": "6～8回合上四本，五本牌优先级：奶羊＞薇薇安娜＞M3＞通用精奥叠层卡以及阿米娅"
-      },
-      {
-       "postId": "skland:6508516",
-       "quote": "建议在四本干员（即黑键霍尔海雅小羊）未晋升人数≤1时上本，通常在11～13回合上五本"
-      },
-      {
-       "postId": "skland:6508516",
-       "quote": "因为复奏策略有极强的检索高本牌的能力所以几乎没有必要上六本"
-      }
-     ],
-     "archetypeId": "community.013"
-    },
-    {
-     "type": "operator_value",
-     "archetype": "复奏莱塔尼亚",
-     "subject": "车尔尼",
-     "phase": "三本",
-     "statement": "三本期间莱塔尼亚最优先抓车尔尼，其给的小鼓搭配小羊或无小羊时的奏者均是中期核心战力。",
-     "quotes": [
-      {
-       "postId": "skland:6508516",
-       "quote": "三本期间莱本家干员最优先抓车尔尼，没有小羊的情况下可以抓复奏"
-      },
-      {
-       "postId": "skland:6508516",
-       "quote": "车尔尼给的小鼓很重要，没小羊时小鼓复奏是核心战力，小鼓小羊也是中期的核心战力"
-      }
-     ],
-     "archetypeId": "community.013"
-    },
-    {
-     "type": "mechanic",
-     "archetype": "复奏莱塔尼亚",
-     "subject": "莱塔尼亚",
-     "phase": "中后期",
-     "statement": "莱塔尼亚小节提供阻挡且能吃聚合，只需薇薇安娜单地面；常规波次后置小羊方便叠层，左手野猪前置小羊；隐匿图凑三奥，打大盘鸡需隔开召唤物吸火。",
-     "quotes": [
-      {
-       "postId": "skland:6508516",
-       "quote": "由于小节可以提供阻挡，成型的莱塔尼亚可以只上vvan一个地面"
-      },
-      {
-       "postId": "skland:6508516",
-       "quote": "点亮聚合的情况下小节是可以吃到聚合的，此时战力够强可以堵红门"
-      },
-      {
-       "postId": "skland:6508516",
-       "quote": "常规怪物波次可以后置小羊让其他角色叠层，如果是左手，野猪这种怪数量少但个体强度高的波次则应该前置小羊"
-      },
-      {
-       "postId": "skland:6508516",
-       "quote": "面对带有“帝国炮火先兆者”（大盘鸡）的波次要注意把薇薇安娜/鸟笼/m3的重构体与大部队隔开吸引火力"
-      }
-     ],
-     "archetypeId": "community.013"
-    }
-   ]
-  },
-  {
-   "postId": "skland:6508127",
-   "url": "https://www.skland.com/article?id=6508127",
-   "title": "卫戍干员技能怎么带？",
-   "author": "译之呓",
-   "date": "2026-11-23",
-   "platform": "森空岛",
-   "addedAt": "2026-11-23",
-   "claims": [
-    {
-     "type": "operator_value",
-     "archetype": null,
-     "subject": "黑键",
-     "phase": null,
-     "statement": "黑键二技能受莱塔尼亚盟约大幅提升，但由于乐谱阻挡怪物，黑键置于前排极易暴毙。",
-     "quotes": [
-      {
-       "postId": "skland:6508127",
-       "quote": "由于莱塔尼亚的效果，黑键二技能得到了大幅提升，但问题是尽管乐谱能阻挡怪物，很多情况下黑键放前面就是容易暴毙"
-      }
-     ],
-     "archetypeId": null
-    },
-    {
-     "type": "operator_value",
-     "archetype": null,
-     "subject": "克莱门莎",
-     "phase": null,
-     "statement": "克莱门莎二技能回转极快且提供关键对空与广域伤害，三技能虽爆发高但手短且对空受限。",
-     "quotes": [
-      {
-       "postId": "skland:6508127",
-       "quote": "二技能超绝回转，但是现在很多人都开始带三，毕竟三技能打完不死的基本打不过，但是阿戈尔本来为数不多的对空以及大范围伤害都依赖于克莱门莎"
       }
      ],
      "archetypeId": null
