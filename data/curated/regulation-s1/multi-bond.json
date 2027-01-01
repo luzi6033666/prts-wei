@@ -4,7 +4,7 @@
   "from": "updates.json claims + raw/community/multi_bond/agy_archetypes.json (claude-sonnet-4-6, 2026-11-21)",
   "note": "玩家社区里由多个盟约组成的流派。盟约组合与策略由 agy 从流派名和结论原文读出，再逐项核对（盟约须出现在流派名或结论里，策略须以名称/发起人/昵称出现）；自动整理，未经人工复查。结论与引文同攻略动态。",
   "dropped": {
-   "noClaims": 74,
+   "noClaims": 75,
    "bond": 22,
    "strategy": 8,
    "conversion": 1
@@ -2875,6 +2875,162 @@
     {
      "sourceId": "src-bili-BV1E5WN6rEpR",
      "ref": "biliasr:BV1E5WN6rEpR_0"
+    }
+   ]
+  },
+  {
+   "id": "multi.skillful_swift_yan.band_closeout",
+   "name": "拜松迅捷灵巧走地炎",
+   "aliases": [],
+   "bondIds": [
+    "bond.yanShip",
+    "bond.swiftShip",
+    "bond.skillfulShip"
+   ],
+   "strategyId": "strat.band_closeout",
+   "conversions": [],
+   "claims": [
+    {
+     "postId": "skimg2:6602640_4",
+     "url": "https://www.skland.com/article?id=6602640",
+     "title": "【12月卫戍协议】不追100投资人：拜松迅捷灵巧（图片 AI 转录）",
+     "author": "向上的杨怀煦",
+     "date": "2026-12-31",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "华法琳是核心，先给陨星叠层抬技能循环，迅捷叠起来后再转给仇白",
+     "quote": "先抬技能循环，迅捷起来再转仇白"
+    },
+    {
+     "postId": "skimg2:6602640_4",
+     "url": "https://www.skland.com/article?id=6602640",
+     "title": "【12月卫戍协议】不追100投资人：拜松迅捷灵巧（图片 AI 转录）",
+     "author": "向上的杨怀煦",
+     "date": "2026-12-31",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "火陈是提高上限的可选件，可以不上，没有时靠仇白1技能加迅捷/灵巧兜底",
+     "quote": "能，仇白1技能+迅捷/灵巧可兜底"
+    },
+    {
+     "postId": "skimg2:6602640_4",
+     "url": "https://www.skland.com/article?id=6602640",
+     "title": "【12月卫戍协议】不追100投资人：拜松迅捷灵巧（图片 AI 转录）",
+     "author": "向上的杨怀煦",
+     "date": "2026-12-31",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "可以转变形者：3炎加3维。有涤火杰西卡和1球就配维娜，有2球就转余/火陈，没有球也没有维娜时别强转",
+     "quote": "3炎+3维；涤火杰西卡+1球配维娜/2球转余/火陈；无球无维娜别强转"
+    },
+    {
+     "postId": "skimg2:6602640_3",
+     "url": "https://www.skland.com/article?id=6602640",
+     "title": "【12月卫戍协议】不追100投资人：拜松迅捷灵巧（图片 AI 转录）",
+     "author": "向上的杨怀煦",
+     "date": "2026-12-31",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "economy",
+     "statement": "拜松打包一次要9块。4本打包前要留够9块，免得刷到一半钱不够",
+     "quote": "9块提醒：4本打包前留够9块，别刷到一半不够"
+    },
+    {
+     "postId": "skimg2:6602640_3",
+     "url": "https://www.skland.com/article?id=6602640",
+     "title": "【12月卫戍协议】不追100投资人：拜松迅捷灵巧（图片 AI 转录）",
+     "author": "向上的杨怀煦",
+     "date": "2026-12-31",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "economy",
+     "statement": "打包时各经济干员的收益：温蒂卖3块，诗怀雅+1块，褐果/波登可下回合+1块，奥斯塔免费刷新",
+     "quote": "| 温蒂 | 卖 3 块 |"
+    },
+    {
+     "postId": "skimg2:6602640_2",
+     "url": "https://www.skland.com/article?id=6602640",
+     "title": "【12月卫戍协议】不追100投资人：拜松迅捷灵巧（图片 AI 转录）",
+     "author": "向上的杨怀煦",
+     "date": "2026-12-31",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "mechanic",
+     "statement": "余开3技能时，仇白的攻击范围最多只能到余身前一格。再往前会一直把怪捆住，余就叠不了层",
+     "quote": "余3技能，仇白攻击范围最多到余身前一格；再往前会一直捆怪，余叠不了层"
+    },
+    {
+     "postId": "skimg2:6602640_1",
+     "url": "https://www.skland.com/article?id=6602640",
+     "title": "【12月卫戍协议】不追100投资人：拜松迅捷灵巧（图片 AI 转录）",
+     "author": "向上的杨怀煦",
+     "date": "2026-12-31",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "青枳必抓，给自己和身后的干员叠层，同时撑起坚守",
+     "quote": "给自身和身后叠层，兼撑坚守"
+    },
+    {
+     "postId": "skimg2:6602640_1",
+     "url": "https://www.skland.com/article?id=6602640",
+     "title": "【12月卫戍协议】不追100投资人：拜松迅捷灵巧（图片 AI 转录）",
+     "author": "向上的杨怀煦",
+     "date": "2026-12-31",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "陨星必抓，1技能是强力击，前期是华法琳的主要叠层目标，后期让位给仇白",
+     "quote": "1技能强力击，前期华法琳主要目标"
+    },
+    {
+     "postId": "skimg2:6602640_1",
+     "url": "https://www.skland.com/article?id=6602640",
+     "title": "【12月卫戍协议】不追100投资人：拜松迅捷灵巧（图片 AI 转录）",
+     "author": "向上的杨怀煦",
+     "date": "2026-12-31",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "余是核心，3技能负责守线、打BOSS条、对空叠层，要优先保证余能叠层",
+     "quote": "3技能守线、爆BOSS条、对空叠层"
+    },
+    {
+     "postId": "skimg2:6602640_1",
+     "url": "https://www.skland.com/article?id=6602640",
+     "title": "【12月卫戍协议】不追100投资人：拜松迅捷灵巧（图片 AI 转录）",
+     "author": "向上的杨怀煦",
+     "date": "2026-12-31",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "W可选，1技能控场，每回合叠12层。迅捷叠满就下场，之后单标签继续占位收益变低",
+     "quote": "1技能控场，每回合12层；叠满可下"
+    },
+    {
+     "postId": "skimg2:6602640_0",
+     "url": "https://www.skland.com/article?id=6602640",
+     "title": "【12月卫戍协议】不追100投资人：拜松迅捷灵巧（图片 AI 转录）",
+     "author": "向上的杨怀煦",
+     "date": "2026-12-31",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "archetype",
+     "statement": "3炎加迅捷/灵巧加坚守，操作少、下限稳，不去追100投资人。拜松负责打包找对子，不是C位",
+     "quote": "3炎 + 迅捷/灵巧 + 坚守 | 低操作稳下限 | 不追100投资人"
+    },
+    {
+     "postId": "skimg2:6602640_0",
+     "url": "https://www.skland.com/article?id=6602640",
+     "title": "【12月卫戍协议】不追100投资人：拜松迅捷灵巧（图片 AI 转录）",
+     "author": "向上的杨怀煦",
+     "date": "2026-12-31",
+     "platform": "森空岛（图片 AI 转录）",
+     "type": "operator_value",
+     "statement": "仇白是核心主输出，1技能吃迅捷/灵巧层数。迅捷叠起来后，华法琳转去给她叠层",
+     "quote": "核心 | 主输出：1技能吃迅捷/灵巧，华法琳转目标"
+    }
+   ],
+   "evidence": [
+    "拜松迅捷灵巧走地炎：盟约依据流派名中的「迅捷」「灵巧」「炎」，[skimg2:6602640_4]也写了「仇白1技能+迅捷/灵巧可兜底」；策略依据流派名中的发起人「拜松」，即「打包速递｜拜松」，[skimg2:6602640_3]写了「拜松打包一次要9块」。[skimg2:6602640_4]里的「可以转变形者：3炎+3维」说的是换策略，不是干员转职，所以没有记为转职。"
+   ],
+   "confidence": "D",
+   "sources": [
+    {
+     "sourceId": "src-skland-6602640",
+     "ref": "skimg2:6602640_4"
     }
    ]
   },
